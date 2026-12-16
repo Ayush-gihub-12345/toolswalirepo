@@ -14,9 +14,15 @@ const securityHeaders = [
   ...(dev ? [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] : []),
 ];
 
+// qubittools.bookqubit.com reaches this Worker through BookQubit's Worker, and BookQubit's own static files answer
+// /_next/static on that address first. So built files load from this Worker's own address instead
+// (public/_headers lets the fonts load from there too).
+const ORIGIN = dev ? "https://qubittools-dev.toolsqubit.workers.dev" : "https://qubittools-prod.toolsqubit.workers.dev";
+
 /** @type {import('next').NextConfig} */
 export default {
   devIndicators: false,
+  assetPrefix: process.env.NODE_ENV === "production" ? ORIGIN : undefined,
   images: { unoptimized: true },
   async headers() { return [{ source: "/:path*", headers: securityHeaders }]; },
 };

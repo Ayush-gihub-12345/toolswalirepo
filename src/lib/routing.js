@@ -1,4 +1,4 @@
-import { MAIN } from "./app-address.js";
+export const MAIN = "https://www.bookqubit.com";
 
 /** What to do with a page address: { lang, rewrite?, redirect? }. Pure, so it is tested without Next. */
 export function pageRoute(pathname) {

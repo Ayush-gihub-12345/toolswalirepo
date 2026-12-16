@@ -211,3 +211,14 @@ describe("network tools wiring", () => {
     for (const id of ["speed-test", "my-ip", "ping-test", "dns-lookup", "connection-test", "send-files"]) expect(QUBIT_TOOLS.find((t) => t.id === id).privacy).toMatch(/\S/);
   });
 });
+
+import { CODE_LANGUAGES, codeLanguageById } from "@/lib/qubit/code-langs.js";
+
+describe("code runner languages", () => {
+  it("has unique ids, examples and engine notes", () => {
+    expect(new Set(CODE_LANGUAGES.map((l) => l.id)).size).toBe(CODE_LANGUAGES.length);
+    for (const l of CODE_LANGUAGES) { expect(l.example.trim().length).toBeGreaterThan(10); expect(l.engine).toBeTruthy(); }
+    expect(codeLanguageById("lua").label).toBe("Lua");
+    expect(codeLanguageById("nope")).toBeNull();
+  });
+});

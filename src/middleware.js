@@ -7,7 +7,7 @@ export function middleware(request) {
   const r = pageRoute(pathname);
   if (r.redirect) return NextResponse.redirect(`${r.redirect}${search}`, 308);
   const headers = new Headers(request.headers);
-  headers.set("x-qt-lang", r.lang);
+  headers.set("x-bq-lang", r.lang);
   if (r.rewrite) {
     const url = request.nextUrl.clone();
     url.pathname = r.rewrite;

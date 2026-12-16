@@ -1,0 +1,230 @@
+/* 3D Mode: "Calm 3D" (Preferences > Appearance > 3D Mode Theme). <html data-mode3d="true" data-theme3d="orbit|shelf|holo|iso">
+   is set by customize-prefs.js.
+   What 3D Mode does: book covers become 3D books (three-books.js; this file is their CSS fallback), covers and shelf cards
+   lean a few degrees toward the pointer (Tilt3D.jsx), the home hero gets a sparse floating-books scene (three-world.js),
+   the book page gets an interactive 3D book (Book3D.jsx), and surfaces use soft layered shadows lit from the top left, depth that follows the pointer.
+   Each 3D theme (orbit, shelf, holo, iso) brings its OWN colors and surface look, so the reader's color theme and visual style
+   are paused while 3D Mode is on (data-visual is forced to "default" in customize-prefs.js and the palette below wins with
+   !important). It does not turn text, buttons or chips into 3D objects: shadows are soft and come from one light. */
+
+:root[data-mode3d="true"] {
+  /* Three elevations, one light source (top left, so shadows fall to the lower right) */
+  --e1: 1px 1px 2px rgb(0 0 0 / .08), 2px 4px 8px rgb(0 0 0 / .08);
+  --e2: 2px 4px 6px rgb(0 0 0 / .08), 4px 10px 20px rgb(0 0 0 / .12);
+  --e3: 4px 8px 12px rgb(0 0 0 / .1), 8px 20px 36px rgb(0 0 0 / .18);
+  --shadow-1: var(--e1);
+  --shadow-2: var(--e2);
+  /* Resting angle of a cover, lift and scale on hover, and the cover's shadow (per 3D theme below) */
+  --t-rx: 1deg; --t-ry: -6deg; --t-lift: -4px; --t-scale: 1.02;
+  --t-shadow: -5px 8px 18px rgb(0 0 0 / .26);
+}
+:root[data-mode3d="true"][data-theme3d="orbit"] { --t-rx: 1deg; --t-ry: -6deg; --t-shadow: -5px 8px 18px rgb(0 0 0 / .26); }
+:root[data-mode3d="true"][data-theme3d="shelf"] { --t-rx: 0deg; --t-ry: -5deg; --t-shadow: 0 6px 0 -2px #8a5a2b, 0 12px 14px -6px rgb(60 35 10 / .42); }
+:root[data-mode3d="true"][data-theme3d="holo"]  { --t-rx: 2deg; --t-ry: -5deg; --t-shadow: 0 8px 20px rgb(34 150 220 / .3), 0 0 0 1px rgb(120 220 255 / .3); }
+:root[data-mode3d="true"][data-theme3d="iso"]   { --t-rx: 6deg; --t-ry: -12deg; --t-shadow: 5px 5px 0 color-mix(in srgb, var(--fg) 16%, transparent); --t-lift: -3px; }
+
+/* ---- CSS fallback for covers (used until Three.js has the picture, and for covers it cannot handle) ---- */
+:root[data-mode3d="true"] :is(.cover:not([style*="transform"]), .card-hover) {
+  transform: perspective(900px)
+    rotateX(calc(var(--t-rx) + var(--px-rx, 0deg)))
+    rotateY(calc(var(--t-ry) + var(--px-ry, 0deg)));
+  transform-style: preserve-3d;
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .25s;
+}
+:root[data-mode3d="true"] :is(.cover:not([style*="transform"]), .card-hover)[data-tilting] { transition: transform .08s linear, box-shadow .25s; }
+:root[data-mode3d="true"] .cover:not([style*="transform"]) { box-shadow: var(--t-shadow); }
+:root[data-mode3d="true"] .cover:not([style*="transform"]):hover {
+  transform: perspective(900px)
+    rotateX(calc(var(--t-rx) * .4 + var(--px-rx, 0deg)))
+    rotateY(calc(var(--t-ry) * .4 + var(--px-ry, 0deg)))
+    translateY(var(--t-lift)) scale(var(--t-scale));
+}
+:root[data-mode3d="true"] .cover:not([style*="transform"])::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 8%; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / .34), rgb(255 255 255 / .24) 28%, rgb(0 0 0 / .1) 60%, transparent);
+}
+:root[data-mode3d="true"][data-theme3d="holo"] .cover:not([style*="transform"])::before {
+  inset: 0; width: auto; opacity: 0; transition: opacity .3s, transform .6s; transform: translateX(-45%);
+  background: linear-gradient(115deg, transparent 20%, rgb(120 220 255 / .4) 40%, rgb(255 140 230 / .35) 55%, transparent 75%);
+}
+:root[data-mode3d="true"][data-theme3d="holo"] .cover:not([style*="transform"]):hover::before { opacity: 1; transform: translateX(35%); }
+:root[data-mode3d="true"] .card-hover { --t-rx: 0deg; --t-ry: 0deg; box-shadow: var(--e1); }
+:root[data-mode3d="true"] .card-hover:hover { transform: perspective(900px) rotateX(var(--px-rx, 0deg)) rotateY(var(--px-ry, 0deg)) translateY(-3px); box-shadow: var(--e3); }
+
+/* ---- Covers drawn by Three.js (three-books.js adds data-three and a canvas inside the cover) ----
+   The flat picture stays until the 3D one is ready, then they cross-fade (the canvas starts at opacity 0 and the script
+   sets data-three-ready). Layout and overlays (play button, badges) stay as they are. */
+:root[data-mode3d="true"] .cover[data-three] { transform: none !important; box-shadow: none !important; background: transparent !important; overflow: visible; will-change: auto; transition: none; }
+:root[data-mode3d="true"] .cover[data-three]::before,
+:root[data-mode3d="true"] .cover[data-three]::after { opacity: 0 !important; }
+:root[data-mode3d="true"] .cover[data-three] > img,
+:root[data-mode3d="true"] .cover[data-three] .book-cover { transition: opacity .2s ease; }
+:root[data-mode3d="true"] .cover[data-three-ready] > img,
+:root[data-mode3d="true"] .cover[data-three-ready] .book-cover { opacity: 0; }
+:root[data-mode3d="true"] canvas.bq3d-canvas { opacity: 0; transition: opacity .2s ease; }
+:root[data-mode3d="true"] .cover[data-three-ready] canvas.bq3d-canvas { opacity: 1; }
+
+/* ---- Home hero headline gets a light lift ---- */
+:root[data-mode3d="true"] .hero-glow h1 { text-shadow: 1px 2px 0 rgb(0 0 0 / .06), 3px 8px 18px rgb(0 0 0 / .14); }
+:root[data-mode3d="true"] :is(.card, .panel):not(.bq-drawer *) { box-shadow: var(--e1); }
+
+/* ---- Scroll depth (Tilt3D.jsx): sections swing in from below (scrolling down) or from above (scrolling up), swing out when they
+   leave, and lean like a drum while on screen (--sp = signed distance from the screen middle, --sa = its size) ---- */
+:root[data-mode3d="true"] .bq3d-rv { transition: opacity .5s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 50%; }
+:root[data-mode3d="true"] .bq3d-rv:not(.bq3d-in) { opacity: 0; transform: perspective(1200px) translateY(60px) translateZ(-120px) rotateX(10deg); }
+:root[data-mode3d="true"] .bq3d-rv[data-from="top"]:not(.bq3d-in) { transform: perspective(1200px) translateY(-60px) translateZ(-120px) rotateX(-10deg); }
+:root[data-mode3d="true"] .bq3d-rv.bq3d-in { opacity: 1; transform: perspective(1200px) rotateX(calc(var(--sp, 0) * -4deg)) translateZ(calc(var(--sa, 0) * -60px)); }
+:root[data-mode3d="true"] .bq3d-rv.bq3d-in.bq3d-live { transition: opacity .3s ease, transform .12s linear; }
+:root[data-mode3d="true"] .bq3d-rv[data-flat] { transform: none !important; }
+:root[data-mode3d="true"] .bq3d-rv[data-flat]:not(.bq3d-in) { opacity: 0; }
+
+/* ---- Real depth on cards and buttons: lean toward the pointer, a light glare that follows it, and a shadow that slides away ---- */
+:root[data-mode3d="true"] .card[data-tilting]:not(.bq-drawer *) {
+  transform: perspective(900px) rotateX(var(--px-rx, 0deg)) rotateY(var(--px-ry, 0deg)) translateZ(12px);
+  background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .2), transparent 58%);
+  box-shadow: var(--sx, 0px) var(--sy, 10px) 30px rgb(0 0 0 / .22), 0 2px 4px rgb(0 0 0 / .08);
+  transition: transform .08s linear, box-shadow .12s;
+}
+:root[data-mode3d="true"] .card-hover[data-tilting]:not(.bq-drawer *) { box-shadow: var(--sx, 0px) var(--sy, 10px) 30px rgb(0 0 0 / .22), 0 2px 4px rgb(0 0 0 / .08); }
+:root[data-mode3d="true"] .btn-primary:not(.bq-drawer *) {
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--color-brand-700) 85%, black), var(--e2);
+  transform: translateY(0); transition: transform .12s, box-shadow .12s;
+}
+:root[data-mode3d="true"] .btn-primary:not(.bq-drawer *):hover { transform: translateY(-2px); box-shadow: 0 6px 0 color-mix(in srgb, var(--color-brand-700) 85%, black), var(--e3); }
+:root[data-mode3d="true"] .btn-primary:not(.bq-drawer *):active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--color-brand-700) 85%, black), var(--e1); }
+
+/* ---- Home hero scene (three-world.js puts a canvas inside the hero section) ---- */
+canvas.bq3d-world { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; z-index: -1; pointer-events: none; }
+.bq3d-hero { position: relative; isolation: isolate; }
+
+/* ---- Book page: interactive 3D book (Book3D.jsx) ---- */
+.bq3d-book { position: relative; touch-action: pan-y; cursor: grab; }
+.bq3d-book:active { cursor: grabbing; }
+.bq3d-book canvas { display: block; width: 100%; height: 100%; max-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-mode3d="true"] .bq3d-rv:not(.bq3d-in), :root[data-mode3d="true"] .bq3d-rv.bq3d-in { opacity: 1; transform: none; }
+  :root[data-mode3d="true"] :is(.cover, .card-hover) { transition: none; }
+  :root[data-mode3d="true"] :is(.cover, .card-hover):hover { transform: perspective(900px) rotateX(var(--t-rx)) rotateY(var(--t-ry)); }
+}
+
+/* ---- Book page detail book: a canvas two cover-widths wide laid over the flat cover (which stays, so nothing moves) ---- */
+.bq3d-detail-wrap { position: relative; }
+.bq3d-detail { position: absolute; z-index: 5; left: 0; right: -100%; top: -8%; bottom: -8%; touch-action: pan-y; cursor: grab; pointer-events: none; outline-offset: 4px; }
+.bq3d-detail[data-ready] { pointer-events: auto; }
+html[dir="rtl"] .bq3d-detail { left: -100%; right: 0; }
+.bq3d-detail canvas.bq3d-detail-canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; transition: opacity .2s ease; }
+.bq3d-detail[data-ready] canvas.bq3d-detail-canvas { opacity: 1; }
+.cover[data-bq-3d] { transition: opacity .2s ease; }
+.cover[data-bq-3d] .book-cover, .cover[data-bq-3d] > img, .cover[data-bq-3d]::after { opacity: 0; transition: opacity .2s ease; }
+
+/* ================= Each 3D theme: its own palette (wins over any color theme, including a custom one) =================
+   Body text contrast on --bg and --surface is at least 4.5:1 in all four. */
+:root[data-mode3d="true"][data-theme3d="orbit"] {
+  color-scheme: light;
+  --bg: #eeebfb !important; --surface: #fbfaff !important; --surface-2: #e5e0f8 !important; --surface-3: #d7d0f0 !important;
+  --fg: #1d1a3a !important; --muted: #504b78 !important; --line: #d9d2f0 !important; --line-strong: #bdb3e2 !important;
+  --color-brand-50: #e7e2fa !important; --color-brand-100: #d6cef5 !important; --color-brand-400: #8f80e0 !important; --color-brand-500: #6c5bd0 !important;
+  --color-brand-600: #5a48c0 !important; --color-brand-700: #4636a0 !important;
+  --pill-bg: #e5e0f8 !important; --pill-fg: #4636a0 !important; --on-brand: #ffffff !important;
+  --ring: #6c5bd0 !important; --header-bg: rgb(238 235 251 / .94) !important;
+  --hero-glow: radial-gradient(60% 70% at 85% 0%, rgb(140 120 240 / .28), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(255 200 220 / .3), transparent 70%) !important;
+}
+:root[data-mode3d="true"][data-theme3d="shelf"] {
+  color-scheme: light;
+  --bg: #f6ecdc !important; --surface: #fffaf0 !important; --surface-2: #ecdcc0 !important; --surface-3: #dfc9a4 !important;
+  --fg: #38230f !important; --muted: #66502f !important; --line: #e3d0ae !important; --line-strong: #c8ab7c !important;
+  --color-brand-50: #f6e6cf !important; --color-brand-100: #ecd0a8 !important; --color-brand-400: #c58a4c !important; --color-brand-500: #a8662a !important;
+  --color-brand-600: #8d5220 !important; --color-brand-700: #6f4018 !important;
+  --pill-bg: #ecdcc0 !important; --pill-fg: #6f4018 !important; --on-brand: #ffffff !important;
+  --ring: #a8662a !important; --header-bg: rgb(246 236 220 / .95) !important;
+  --hero-glow: radial-gradient(70% 60% at 80% 0%, rgb(255 214 150 / .45), transparent 70%) !important;
+}
+:root[data-mode3d="true"][data-theme3d="holo"] {
+  color-scheme: dark;
+  --bg: #0b1220 !important; --surface: #131c30 !important; --surface-2: #1b2742 !important; --surface-3: #26355a !important;
+  --fg: #e8f1ff !important; --muted: #a2b5d8 !important; --line: #22304f !important; --line-strong: #364b7a !important;
+  --color-brand-50: #10303d !important; --color-brand-100: #174559 !important; --color-brand-400: #35c2e8 !important; --color-brand-500: #35c2e8 !important;
+  --color-brand-600: #67d3ee !important; --color-brand-700: #9ae2f5 !important;
+  --pill-bg: #1b2a48 !important; --pill-fg: #a9e6f7 !important; --on-brand: #04202b !important;
+  --ring: #67d3ee !important; --header-bg: rgb(11 18 32 / .94) !important;
+  --hero-glow: radial-gradient(60% 70% at 85% 0%, rgb(53 194 232 / .22), transparent 70%), radial-gradient(40% 50% at 5% 100%, rgb(180 110 255 / .2), transparent 70%) !important;
+}
+:root[data-mode3d="true"][data-theme3d="iso"] {
+  color-scheme: light;
+  --bg: #e9eef3 !important; --surface: #f8fafc !important; --surface-2: #dce4ec !important; --surface-3: #cbd6e1 !important;
+  --fg: #16212e !important; --muted: #44576b !important; --line: #cfd9e3 !important; --line-strong: #aebccb !important;
+  --color-brand-50: #fde8da !important; --color-brand-100: #fbd0b3 !important; --color-brand-400: #ee8a4d !important; --color-brand-500: #c4540f !important;
+  --color-brand-600: #a8460b !important; --color-brand-700: #873708 !important;
+  --pill-bg: #dce4ec !important; --pill-fg: #34495e !important; --on-brand: #ffffff !important;
+  --ring: #c4540f !important; --header-bg: rgb(233 238 243 / .95) !important;
+  --hero-glow: linear-gradient(135deg, rgb(255 255 255 / .6) 0 40%, transparent 40%), radial-gradient(60% 60% at 90% 0%, rgb(226 118 43 / .16), transparent 70%) !important;
+}
+
+/* ================= Each 3D theme: its own surface look (soft, one light from the top left) ================= */
+:root[data-mode3d="true"][data-theme3d="orbit"] :is(.card, .panel):not(.bq-drawer *) {
+  border-radius: 20px; background: linear-gradient(150deg, var(--surface), var(--surface-2)); border-color: transparent;
+  box-shadow: var(--e2), inset 1px 1px 0 rgb(255 255 255 / .7);
+}
+:root[data-mode3d="true"][data-theme3d="shelf"] :is(.card, .panel):not(.bq-drawer *) {
+  border-radius: 12px; border-bottom: 3px solid var(--line-strong); box-shadow: var(--e1);
+}
+:root[data-mode3d="true"][data-theme3d="holo"] :is(.card, .panel):not(.bq-drawer *) {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--surface-2) 80%, transparent), var(--surface));
+  border-color: rgb(103 211 238 / .28); box-shadow: 0 0 0 1px rgb(103 211 238 / .08), var(--e2), 0 0 28px rgb(53 194 232 / .08);
+}
+:root[data-mode3d="true"][data-theme3d="iso"] :is(.card, .panel):not(.bq-drawer *) {
+  border-radius: 8px; border-color: var(--line-strong); box-shadow: 4px 4px 0 color-mix(in srgb, var(--fg) 12%, transparent);
+}
+:root[data-mode3d="true"][data-theme3d="iso"] .btn-primary:not(.bq-drawer *) { border-radius: 10px; }
+:root[data-mode3d="true"][data-theme3d="shelf"] .hero-glow h1 { color: var(--color-brand-700); }
+
+/* keep each theme's own surface gradient under the moving glare */
+:root[data-mode3d="true"][data-theme3d="orbit"] .card[data-tilting]:not(.bq-drawer *) {
+  background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .55), transparent 58%), linear-gradient(150deg, var(--surface), var(--surface-2));
+}
+:root[data-mode3d="true"][data-theme3d="holo"] .card[data-tilting]:not(.bq-drawer *) {
+  background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(103 211 238 / .2), transparent 58%), linear-gradient(160deg, color-mix(in srgb, var(--surface-2) 80%, transparent), var(--surface));
+}
+
+/* ================= Full depth: text, chips, cards, header (light from the top left, so every edge falls to the lower right) =================
+   --ex-text = the side of extruded letters, --ex-edge = the thick edge of cards and chips. Set per 3D theme. */
+:root[data-mode3d="true"][data-theme3d="orbit"] { --ex-text: #9d90e6; --ex-edge: #b9aeea; --ex-glow: rgb(108 91 208 / .22); }
+:root[data-mode3d="true"][data-theme3d="shelf"] { --ex-text: #c79a5c; --ex-edge: #cdb083; --ex-glow: rgb(168 102 42 / .2); }
+:root[data-mode3d="true"][data-theme3d="holo"]  { --ex-text: #2a9fc0; --ex-edge: #0d3b52; --ex-glow: rgb(53 194 232 / .25); }
+:root[data-mode3d="true"][data-theme3d="iso"]   { --ex-text: #9fb0c2; --ex-edge: #a9b8c8; --ex-glow: rgb(22 33 46 / .18); }
+
+/* headings are solid letters with a visible side */
+:root[data-mode3d="true"] :is(h1, h2):not(.bq-drawer *) {
+  text-shadow: .03em .03em 0 var(--ex-text), .06em .06em 0 var(--ex-text), .09em .09em 0 var(--ex-text), .12em .12em 0 var(--ex-text), .16em .2em .25em var(--ex-glow);
+}
+:root[data-mode3d="true"] h3:not(.bq-drawer *) { text-shadow: .03em .03em 0 var(--ex-text), .06em .06em 0 var(--ex-text), .1em .14em .12em var(--ex-glow); }
+:root[data-mode3d="true"] .hero-glow h1 {
+  text-shadow: .03em .03em 0 var(--ex-text), .06em .06em 0 var(--ex-text), .09em .09em 0 var(--ex-text), .12em .12em 0 var(--ex-text), .15em .15em 0 var(--ex-text), .18em .18em 0 var(--ex-text), .24em .32em .3em var(--ex-glow);
+  transform: perspective(900px) rotateY(calc(var(--hx, 0) * 7deg)) rotateX(calc(var(--hy, 0) * -5deg));
+  transform-origin: 20% 50%; transition: transform .2s ease-out;
+}
+
+/* cards and panels are slabs: a stacked solid edge plus a soft cast shadow */
+:root[data-mode3d="true"][data-theme3d] :is(.card, .panel):not(.bq-drawer *) {
+  box-shadow: 1px 1px 0 var(--ex-edge), 2px 2px 0 var(--ex-edge), 3px 3px 0 var(--ex-edge), 4px 4px 0 var(--ex-edge), 5px 5px 0 var(--ex-edge), 12px 18px 26px var(--ex-glow);
+}
+:root[data-mode3d="true"][data-theme3d] .card[data-tilting]:not(.bq-drawer *) {
+  box-shadow: 1px 1px 0 var(--ex-edge), 2px 2px 0 var(--ex-edge), 3px 3px 0 var(--ex-edge), 4px 4px 0 var(--ex-edge), 5px 5px 0 var(--ex-edge), var(--sx, 12px) var(--sy, 18px) 34px var(--ex-glow);
+}
+
+/* chips and small buttons are keys: a thick base, lift on hover, press on click */
+:root[data-mode3d="true"][data-theme3d] :is(.pill, .btn-soft, .btn-ghost, .btn-icon, a[class*="rounded-full"][class*="border"], button[class*="rounded-full"][class*="border"]):not(.bq-drawer *, .btn-primary) {
+  box-shadow: 0 1px 0 var(--ex-edge), 0 2px 0 var(--ex-edge), 0 3px 0 var(--ex-edge), 0 4px 0 var(--ex-edge), 0 8px 12px var(--ex-glow);
+  transform: translateY(0); transition: transform .12s, box-shadow .12s;
+}
+:root[data-mode3d="true"][data-theme3d] :is(.pill, .btn-soft, .btn-ghost, .btn-icon, a[class*="rounded-full"][class*="border"], button[class*="rounded-full"][class*="border"]):not(.bq-drawer *, .btn-primary):hover {
+  transform: translateY(-2px); box-shadow: 0 1px 0 var(--ex-edge), 0 2px 0 var(--ex-edge), 0 3px 0 var(--ex-edge), 0 4px 0 var(--ex-edge), 0 5px 0 var(--ex-edge), 0 6px 0 var(--ex-edge), 0 12px 16px var(--ex-glow);
+}
+:root[data-mode3d="true"][data-theme3d] :is(.pill, .btn-soft, .btn-ghost, .btn-icon, a[class*="rounded-full"][class*="border"], button[class*="rounded-full"][class*="border"]):not(.bq-drawer *, .btn-primary):active {
+  transform: translateY(3px); box-shadow: 0 1px 0 var(--ex-edge), 0 3px 4px var(--ex-glow);
+}
+/* the search box and the header are raised too */
+:root[data-mode3d="true"] .site-header { box-shadow: 0 2px 0 var(--ex-edge), 0 4px 0 var(--ex-edge), 0 14px 22px var(--ex-glow); }
+:root[data-mode3d="true"] .input:not(.bq-drawer *) { box-shadow: inset 2px 3px 6px var(--ex-glow), 0 1px 0 #fff4; }
+@media (prefers-reduced-motion: reduce) { :root[data-mode3d="true"] .hero-glow h1 { transform: none; } }

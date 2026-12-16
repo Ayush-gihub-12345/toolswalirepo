@@ -1,54 +1,46 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { QUBIT_TOOLS, TOOL_CATEGORIES, searchTools } from "@/lib/qubit-tools.js";
+import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 
-function ToolCard({ t, lang }) {
+// One tool, compact: the coloured icon, the name and one line on what it does. On a phone two sit side by side, so the
+// line is left out there and the name carries the card.
+export function ToolCard({ t, lang }) {
   return (
     <li>
-      <Link href={`/${lang}/qubittools/${t.id}`} prefetch={false}
-        className="card card-hover group relative flex h-full flex-col gap-3 p-5 outline-none focus-visible:ring-4 focus-visible:ring-[color-mix(in_srgb,var(--ring)_30%,transparent)]">
-        <span aria-hidden className="grid h-12 w-12 place-items-center rounded-2xl text-white shadow-md transition-transform group-hover:scale-110" style={{ background: t.tone }}>
-          <Icon name={t.icon} size={24} />
+      <Link href={`/${lang}/qubittools/${t.id}`} prefetch={false} className="qt-tool">
+        <span aria-hidden className="qt-tool-icon" style={{ background: t.tone }}><Icon name={t.icon} size={20} /></span>
+        <span className="min-w-0">
+          <span className="qt-tool-name">{t.name}</span>
+          <span className="qt-tool-about">{t.about}</span>
         </span>
-        <div className="flex-1">
-          <h3 className="text-base font-bold leading-snug">{t.name}</h3>
-          <p className="text-muted mt-1 text-sm leading-relaxed">{t.about}</p>
-        </div>
-        <span aria-hidden className="absolute right-4 top-4 text-[var(--muted)] opacity-0 transition-opacity group-hover:opacity-100"><Icon name="arrowRight" size={18} /></span>
       </Link>
     </li>
   );
 }
 
-// The hub's search box and grid. `cat` comes from the URL (?cat=pdf); with no category and no search the tools are grouped by kind.
-export default function ToolGrid({ lang, cat }) {
-  const [q, setQ] = useState("");
-  const base = useMemo(() => (cat ? QUBIT_TOOLS.filter((t) => t.cat === cat) : QUBIT_TOOLS), [cat]);
-  const found = useMemo(() => { const ids = new Set(searchTools(q).map((t) => t.id)); return base.filter((t) => ids.has(t.id)); }, [base, q]);
-  const grouped = !cat && !q.trim();
-  return (
-    <div>
-      <div className="relative mx-auto mt-8 max-w-xl">
-        <span aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]"><Icon name="search" size={20} /></span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tools: merge, compress, QR, JSON…" aria-label="Search tools" className="input !h-14 !rounded-full !pl-12 text-base shadow-sm" />
-      </div>
-      <div className="mt-8">
-        {found.length === 0 && <p className="text-muted py-12 text-center">No tool matches &ldquo;{q}&rdquo;. Try &ldquo;pdf&rdquo; or &ldquo;image&rdquo;.</p>}
-        {grouped ? TOOL_CATEGORIES.map((c) => (
-          <section key={c.id} className="mb-10" aria-labelledby={`cat-${c.id}`}>
-            <div className="mb-4 flex items-baseline gap-3">
-              <h2 id={`cat-${c.id}`} className="text-xl font-extrabold">{c.label}</h2>
-              <p className="text-muted hidden text-sm sm:block">{c.about}</p>
-            </div>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{found.filter((t) => t.cat === c.id).map((t) => <ToolCard key={t.id} t={t} lang={lang} />)}</ul>
-          </section>
-        )) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{found.map((t) => <ToolCard key={t.id} t={t} lang={lang} />)}</ul>
-        )}
-      </div>
-    </div>
-  );
+const grid = "grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 2xl:grid-cols-4";
+
+// The hub's tools. `cat` is the kind of tool (/qubittools/pdf); `ids` is a theme's tool list (?for=business), kept in its order.
+// With neither, the tools are grouped by kind, each group linking to its own page.
+export default function ToolGrid({ lang, cat, ids }) {
+  const tools = ids ? ids.map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean) : cat ? QUBIT_TOOLS.filter((t) => t.cat === cat) : QUBIT_TOOLS;
+  if (cat || ids) return <ul className={grid}>{tools.map((t) => <ToolCard key={t.id} t={t} lang={lang} />)}</ul>;
+  return TOOL_CATEGORIES.map((c) => {
+    const inCat = tools.filter((t) => t.cat === c.id);
+    if (!inCat.length) return null;
+    return (
+      <section key={c.id} className="mt-10 first:mt-0" aria-labelledby={`cat-${c.id}`}>
+        <div className="mb-3 flex items-end justify-between gap-4">
+          <div className="min-w-0">
+            <h3 id={`cat-${c.id}`} className="text-lg font-bold">{c.label}</h3>
+            <p className="text-muted hidden truncate text-sm sm:block">{c.about}</p>
+          </div>
+          <Link href={`/${lang}/qubittools/${c.id}`} prefetch={false} className="qt-link shrink-0 text-sm">
+            All {inCat.length}<span className="sr-only"> {c.label} tools</span>
+          </Link>
+        </div>
+        <ul className={grid}>{inCat.map((t) => <ToolCard key={t.id} t={t} lang={lang} />)}</ul>
+      </section>
+    );
+  });
 }

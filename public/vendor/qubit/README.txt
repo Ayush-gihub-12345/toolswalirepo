@@ -3,4 +3,10 @@ Self-hosted libraries for QubitTools (loaded lazily, only on the tool that needs
 - pdf.js 4.10.38 (Apache-2.0)     pdf.min.mjs, pdf.worker.min.mjs   render PDF pages (PDF to JPG, compress)
 - qrcode-generator 1.4.4 (MIT)    qrcode.js             QR codes
 - jsQR 1.4.0 (Apache-2.0)         jsqr.js (+ jsqr-LICENSE.txt)   scan QR codes with the camera when the browser has no BarcodeDetector
+- marked 18.4.1 (MIT)             marked.umd.js (+ marked-LICENSE.txt)   Markdown to HTML (Markdown tools)
+- Turndown 7.2.5 (MIT)            turndown.umd.js, turndown-plugin-gfm.js (turndown-plugin-gfm 1.0.2, MIT) (+ turndown-LICENSE.txt)   HTML to Markdown
+- DOMPurify 3.5.1 (Apache-2.0 / MPL-2.0)   purify.min.js (+ dompurify-LICENSE.txt)   cleans the HTML shown in the Markdown tools
+- Tone.js 15.1.22 (MIT)          Tone.js (+ tone-LICENSE.txt)   synths, drums, effects and scheduling for the music instrument tools (Music instruments)
+- SheetJS 0.18.12 (Apache-2.0)   xlsx.full.min.js (+ xlsx-LICENSE.txt)   read and write Excel, ODS and CSV files (Excel tools)
+- mammoth 1.13.1 (BSD-2-Clause)   mammoth.browser.min.js (+ mammoth-LICENSE.txt)   read .docx files (Word tools)
 All work happens in the visitor's browser; files are never uploaded.

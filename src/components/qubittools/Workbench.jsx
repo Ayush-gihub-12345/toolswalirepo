@@ -6,12 +6,19 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { useFavs } from "@/lib/favs";
 
-const KEY = "bq:tools:recent";
-const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+export const RECENT_KEY = "bq:tools:recent";
+export const RECENT_EVENT = "bq:tools:recent-change";
+const KEY = RECENT_KEY;
+export const readRecent = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+
+// The rail's "remove" buttons: drop one tool from the recent list, or the whole list.
+const saveRecent = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list)); window.dispatchEvent(new Event(RECENT_EVENT)); } catch { /* storage off */ } };
+export const removeRecent = (id) => saveRecent(readRecent().filter((x) => x !== id));
+export const clearRecent = () => saveRecent([]);
 
 export function RecordRecent({ id }) {
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify([id, ...read().filter((x) => x !== id)].slice(0, 8))); } catch { /* storage off */ }
+    try { localStorage.setItem(KEY, JSON.stringify([id, ...readRecent().filter((x) => x !== id)].slice(0, 8))); window.dispatchEvent(new Event(RECENT_EVENT)); } catch { /* storage off */ }
   }, [id]);
   return null;
 }
@@ -19,7 +26,7 @@ export function RecordRecent({ id }) {
 export default function Workbench({ tools, lang }) {
   const { list } = useFavs();
   const [recent, setRecent] = useState([]);
-  useEffect(() => { setRecent(read()); }, []);
+  useEffect(() => { setRecent(readRecent()); }, []);
   const byId = new Map(tools.map((t) => [t.id, t]));
   const pinned = (list || []).filter((x) => x.kind === "tool" && x.save).map((x) => byId.get(x.href.split("/").pop())).filter(Boolean);
   const used = recent.map((id) => byId.get(id)).filter((t) => t && !pinned.includes(t));
@@ -28,7 +35,7 @@ export default function Workbench({ tools, lang }) {
     <div className="flex flex-wrap items-center gap-2">
       <span className="flex w-20 shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--muted)]"><Icon name={icon} size={14} />{label}</span>
       {items.map((t) => (
-        <Link key={t.id} href={`/${lang}/qubittools/${t.id}`} prefetch={false} className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] ps-1.5 pe-3 text-sm font-semibold text-[var(--fg)] hover:border-[#0ea5e9]">
+        <Link key={t.id} href={`/${lang}/qubittools/${t.id}`} prefetch={false} className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] ps-1.5 pe-3 text-sm font-semibold text-[var(--fg)] hover:border-[var(--qt-accent)]">
           <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg text-white" style={{ background: t.tone }}><Icon name={t.icon} size={15} /></span>{t.name}
         </Link>
       ))}

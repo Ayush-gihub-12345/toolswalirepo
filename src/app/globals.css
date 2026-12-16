@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./bookqubit-theme.css";
-
+@import "../customization/fonts/font-styles.css";
+@import "./qubittools.css";
 
 /* dark: utilities respond to the theme attribute, not OS preference */
 @custom-variant dark (&:where([data-theme="dark"] *, [data-theme="dark"], [data-theme="midnight"] *, [data-theme="midnight"], [data-theme="imperial"] *, [data-theme="imperial"]));
@@ -410,7 +411,7 @@ html.theme-sweep::view-transition-new(root) { animation: bq-theme-reveal 1050ms 
 *::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-brand-500) 55%, transparent); border-radius: 999px; }
 *::-webkit-scrollbar-thumb:hover { background: var(--color-brand-500); }
 @supports not selector(::-webkit-scrollbar) {
-- { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-brand-500) 55%, transparent) transparent; }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-brand-500) 55%, transparent) transparent; }
 }
 }
 .hscroll, .hscroll-none { scrollbar-width: none; }
@@ -721,3 +722,8 @@ html :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) { font-size: 11px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Side rail: small "remove" buttons on a row show only while the rail is open (hover) or has keyboard focus. */
+.side-rail .rail-act { opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+@media (hover: hover) { .side-rail:hover .rail-act { opacity: 1; pointer-events: auto; transition-delay: .18s; } }
+.side-rail:has(:focus-visible) .rail-act { opacity: 1; pointer-events: auto; }

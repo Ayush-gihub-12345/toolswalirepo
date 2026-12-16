@@ -8,20 +8,32 @@ import { targetSize, formatBytes, swapExt } from "@/lib/qubit/image-math.js";
 import { QUBIT_TOOLS, TOOL_CATEGORIES, toolById, toolsIn, searchTools } from "@/lib/qubit-tools.js";
 
 describe("registry", () => {
-  it("has 37 tools with unique ids in known categories", () => {
-    expect(QUBIT_TOOLS).toHaveLength(37);
-    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(37);
+  it("has 135 tools with unique ids in known categories", () => {
+    expect(QUBIT_TOOLS).toHaveLength(135);
+    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(135);
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     for (const t of QUBIT_TOOLS) expect(cats.has(t.cat)).toBe(true);
     expect(toolsIn("pdf")).toHaveLength(9);
-    expect(toolsIn("network")).toHaveLength(15);
+    expect(toolsIn("network")).toHaveLength(17);
+    expect(toolsIn("code")).toHaveLength(1);
+    expect(toolsIn("conversion")).toHaveLength(8);
+    expect(toolsIn("calendars")).toHaveLength(5);
+    expect(toolsIn("islamic")).toHaveLength(5);
+    expect(toolsIn("tarot")).toHaveLength(3);
+    expect(toolsIn("palmistry")).toHaveLength(2);
+    expect(toolsIn("css")).toHaveLength(7);
+    expect(toolsIn("audio")).toHaveLength(7);
+    expect(toolsIn("music")).toHaveLength(7);
+    expect(toolsIn("sleep")).toHaveLength(7);
+    expect(toolsIn("excel")).toHaveLength(7);
+    expect(toolsIn("word")).toHaveLength(6);
     expect(toolById("merge-pdf").name).toBe("Merge PDF");
     expect(toolById("nope")).toBeNull();
   });
   it("searches names, text and keywords", () => {
     expect(searchTools("merge").map((t) => t.id)).toContain("merge-pdf");
     expect(searchTools("jpeg").map((t) => t.id)).toContain("convert-image");
-    expect(searchTools("")).toHaveLength(37);
+    expect(searchTools("")).toHaveLength(135);
     expect(searchTools("fast.com").map((t) => t.id)).toContain("speed-test");
     expect(searchTools("nslookup").map((t) => t.id)).toContain("dns-lookup");
     expect(searchTools("zzzz")).toHaveLength(0);

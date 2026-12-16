@@ -1,0 +1,122 @@
+/* Visual styles (Preferences > Appearance > Visual Style). <html data-visual="..."> is set by customize-prefs.js.
+   "default" has no rules: it is the site as it is. Every other style is a set of --vs-* values (below) that the shared
+   rules apply to the same few kinds of things across the whole site, so each style reaches all pages:
+     surfaces  .card, .panel and any rounded box on the surface color (shelf cards, hero panels, sections)
+     chips     .pill, soft/ghost/secondary/icon buttons and every rounded bordered link or button (genre chips, tabs)
+     buttons   .btn-primary and the floating action button
+     inputs    .input (search, selects, forms)
+     covers    book covers (.cover) and the header / bottom bar
+   Only radius, borders, shadows and fills change, always from the active color theme's own variables, so all 16 themes
+   and Custom still work. The Preferences drawer itself is left alone so its sample tiles stay readable. */
+
+:root[data-visual]:not([data-visual="default"]) :is(.card, .panel, [class*="bg-[var(--surface)]"][class*="rounded-"]:not([class*="rounded-full"])):not(.bq-drawer, .bq-drawer *) {
+  border-radius: var(--vs-surf-r);
+  box-shadow: var(--vs-surf-shadow);
+  background-color: var(--vs-surf-bg);
+  -webkit-backdrop-filter: var(--vs-blur);
+  backdrop-filter: var(--vs-blur);
+}
+:root[data-visual]:not([data-visual="default"]) :is(.card, .panel):not(.bq-drawer *) { border: var(--vs-surf-border); }
+:root[data-visual]:not([data-visual="default"]) [class*="bg-[var(--surface)]"][class*="rounded-"][class*="border"]:not(.card, .panel, [class*="rounded-full"], .bq-drawer, .bq-drawer *) {
+  border-width: var(--vs-border-w);
+  border-color: var(--vs-border-c);
+}
+
+:root[data-visual]:not([data-visual="default"]) :is(.pill, .btn-soft, .btn-ghost, .btn-secondary, .btn-icon, a[class*="rounded-full"][class*="border"], button[class*="rounded-full"][class*="border"]):not(.bq-drawer *) {
+  border-radius: var(--vs-chip-r);
+  border-width: var(--vs-border-w);
+  border-style: var(--vs-chip-style);
+  border-color: var(--vs-border-c);
+  box-shadow: var(--vs-chip-shadow);
+}
+:root[data-visual]:not([data-visual="default"]) :is(.pill, .btn-soft, a[class*="rounded-full"][class*="border"][class*="bg-[var(--surface)]"]):not(.bq-drawer *) {
+  background-color: var(--vs-chip-bg);
+  -webkit-backdrop-filter: var(--vs-blur);
+  backdrop-filter: var(--vs-blur);
+}
+
+:root[data-visual]:not([data-visual="default"]) :is(.btn-primary, button.fixed[class*="bg-brand"]):not(.bq-drawer *) {
+  border-radius: var(--vs-btn-r);
+  border: var(--vs-btn-border);
+  box-shadow: var(--vs-btn-shadow);
+}
+:root[data-visual]:not([data-visual="default"]) :is(.btn-primary, .btn-soft):not(.bq-drawer *):active { transform: var(--vs-press); }
+
+:root[data-visual]:not([data-visual="default"]) .input:not(.bq-drawer *) {
+  border-width: var(--vs-border-w);
+  border-color: var(--vs-border-c);
+  box-shadow: var(--vs-input-shadow);
+}
+
+:root[data-visual]:not([data-visual="default"]) .cover:not(.bq-drawer *) {
+  border-radius: var(--vs-cover-r);
+  box-shadow: var(--vs-cover-shadow);
+}
+:root[data-visual]:not([data-visual="default"]) .cover:not(.bq-drawer *) :is(img, .book-cover) { border-radius: inherit; }
+
+:root[data-visual]:not([data-visual="default"]) .site-header { box-shadow: var(--vs-header-shadow); border-bottom-color: var(--vs-border-c); }
+
+/* Values for every style. Unlisted values fall back to the same as Minimal's. */
+:root[data-visual="minimal"] {
+  --vs-surf-r: 10px; --vs-surf-shadow: none; --vs-surf-bg: var(--surface); --vs-blur: none; --vs-surf-border: 1px solid var(--line);
+  --vs-border-w: 1px; --vs-border-c: var(--line); --vs-chip-r: var(--radius-pill); --vs-chip-style: solid; --vs-chip-shadow: none; --vs-chip-bg: transparent;
+  --vs-btn-r: var(--radius-pill); --vs-btn-border: 0 solid transparent; --vs-btn-shadow: none; --vs-press: none; --vs-input-shadow: none;
+  --vs-cover-r: 3px; --vs-cover-shadow: 0 0 0 1px var(--line); --vs-header-shadow: none;
+}
+:root[data-visual="clay"] {
+  --vs-surf-r: 26px; --vs-surf-bg: var(--surface); --vs-blur: none; --vs-surf-border: 0 solid transparent;
+  --vs-surf-shadow: inset 3px 3px 7px rgb(255 255 255 / .6), inset -3px -4px 8px rgb(0 0 0 / .06), 0 12px 24px color-mix(in srgb, var(--color-brand-500) 20%, transparent);
+  --vs-border-w: 0px; --vs-border-c: transparent; --vs-chip-r: 999px; --vs-chip-style: solid; --vs-chip-bg: var(--surface);
+  --vs-chip-shadow: inset 2px 2px 4px rgb(255 255 255 / .6), inset -2px -3px 5px rgb(0 0 0 / .06), 0 6px 12px color-mix(in srgb, var(--color-brand-500) 20%, transparent);
+  --vs-btn-r: 999px; --vs-btn-border: 0 solid transparent;
+  --vs-btn-shadow: inset 3px 3px 6px rgb(255 255 255 / .35), inset -3px -4px 8px rgb(0 0 0 / .2), 0 10px 18px color-mix(in srgb, var(--color-brand-600) 35%, transparent);
+  --vs-press: scale(.97); --vs-input-shadow: inset 2px 2px 5px rgb(0 0 0 / .08), inset -2px -2px 4px rgb(255 255 255 / .6);
+  --vs-cover-r: 14px; --vs-cover-shadow: inset 2px 2px 5px rgb(255 255 255 / .35), 0 12px 20px color-mix(in srgb, var(--color-brand-500) 30%, transparent);
+  --vs-header-shadow: 0 8px 20px color-mix(in srgb, var(--color-brand-500) 12%, transparent);
+}
+:root[data-visual="glass"] {
+  --vs-surf-r: 20px; --vs-surf-bg: color-mix(in srgb, var(--surface) 55%, transparent); --vs-blur: blur(14px) saturate(1.4);
+  --vs-surf-border: 1px solid color-mix(in srgb, #fff 40%, var(--line)); --vs-surf-shadow: 0 10px 32px rgb(0 0 0 / .1), inset 0 1px 0 rgb(255 255 255 / .35);
+  --vs-border-w: 1px; --vs-border-c: color-mix(in srgb, #fff 38%, var(--line)); --vs-chip-r: 999px; --vs-chip-style: solid; --vs-chip-bg: color-mix(in srgb, var(--surface) 50%, transparent);
+  --vs-chip-shadow: 0 4px 14px rgb(0 0 0 / .07), inset 0 1px 0 rgb(255 255 255 / .3);
+  --vs-btn-r: 999px; --vs-btn-border: 1px solid rgb(255 255 255 / .35); --vs-btn-shadow: 0 8px 22px color-mix(in srgb, var(--color-brand-600) 30%, transparent), inset 0 1px 0 rgb(255 255 255 / .35);
+  --vs-press: scale(.98); --vs-input-shadow: inset 0 1px 3px rgb(0 0 0 / .06);
+  --vs-cover-r: 12px; --vs-cover-shadow: 0 10px 26px rgb(0 0 0 / .22), 0 0 0 1px rgb(255 255 255 / .35);
+  --vs-header-shadow: 0 6px 24px rgb(0 0 0 / .06);
+}
+:root[data-visual="brutal"] {
+  --vs-surf-r: 8px; --vs-surf-bg: var(--surface); --vs-blur: none; --vs-surf-border: 2px solid var(--fg); --vs-surf-shadow: 4px 4px 0 var(--fg);
+  --vs-border-w: 2px; --vs-border-c: var(--fg); --vs-chip-r: 8px; --vs-chip-style: solid; --vs-chip-bg: var(--surface); --vs-chip-shadow: 3px 3px 0 var(--fg);
+  --vs-btn-r: 8px; --vs-btn-border: 2px solid var(--fg); --vs-btn-shadow: 4px 4px 0 var(--fg); --vs-press: translate(3px, 3px);
+  --vs-input-shadow: 3px 3px 0 var(--fg); --vs-cover-r: 2px; --vs-cover-shadow: 0 0 0 2px var(--fg), 5px 5px 0 2px var(--fg); --vs-header-shadow: 0 3px 0 var(--fg);
+}
+:root[data-visual="paper"] {
+  --vs-surf-r: 3px; --vs-surf-bg: var(--surface); --vs-blur: none; --vs-surf-border: 1px dashed color-mix(in srgb, var(--fg) 34%, transparent);
+  --vs-surf-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 12%, transparent);
+  --vs-border-w: 1px; --vs-border-c: color-mix(in srgb, var(--fg) 30%, transparent); --vs-chip-r: 3px; --vs-chip-style: dashed; --vs-chip-bg: transparent; --vs-chip-shadow: none;
+  --vs-btn-r: 3px; --vs-btn-border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); --vs-btn-shadow: 2px 2px 0 color-mix(in srgb, var(--fg) 25%, transparent); --vs-press: translate(1px, 1px);
+  --vs-input-shadow: none; --vs-cover-r: 2px; --vs-cover-shadow: 1px 1px 0 var(--line-strong), 4px 4px 0 -1px var(--surface-2), 5px 5px 0 -1px var(--line-strong);
+  --vs-header-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 18%, transparent);
+}
+:root[data-visual="neu"] {
+  --vs-surf-r: 22px; --vs-surf-bg: var(--surface-2); --vs-blur: none; --vs-surf-border: 0 solid transparent;
+  --vs-surf-shadow: -6px -6px 12px color-mix(in srgb, #fff 60%, transparent), 6px 6px 14px rgb(0 0 0 / .13);
+  --vs-border-w: 0px; --vs-border-c: transparent; --vs-chip-r: 999px; --vs-chip-style: solid; --vs-chip-bg: var(--surface-2);
+  --vs-chip-shadow: -3px -3px 7px color-mix(in srgb, #fff 55%, transparent), 3px 3px 8px rgb(0 0 0 / .12);
+  --vs-btn-r: 999px; --vs-btn-border: 0 solid transparent; --vs-btn-shadow: -3px -3px 8px color-mix(in srgb, #fff 40%, transparent), 4px 4px 10px color-mix(in srgb, var(--color-brand-700) 45%, transparent);
+  --vs-press: scale(.97); --vs-input-shadow: inset 3px 3px 6px rgb(0 0 0 / .1), inset -3px -3px 6px color-mix(in srgb, #fff 55%, transparent);
+  --vs-cover-r: 12px; --vs-cover-shadow: -4px -4px 9px color-mix(in srgb, #fff 45%, transparent), 6px 6px 14px rgb(0 0 0 / .22);
+  --vs-header-shadow: 0 6px 14px rgb(0 0 0 / .06);
+}
+
+/* Extras that are not just values */
+:root[data-visual="paper"] :is(h1, h2, h3, .font-display) { font-family: Georgia, "Times New Roman", Times, serif; }
+:root[data-visual="paper"] body { background-image: radial-gradient(color-mix(in srgb, var(--fg) 5%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+:root[data-visual="brutal"] :is(h1, h2, h3) { letter-spacing: -0.02em; font-weight: 800; }
+:root[data-visual="brutal"] .card-hover:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--fg); }
+:root[data-visual="minimal"] .card-hover:hover { transform: none; box-shadow: none; }
+:root[data-visual="clay"] .card-hover:hover { transform: translateY(-4px) scale(1.01); }
+:root[data-visual="glass"] .hero-glow { background-image: radial-gradient(60% 50% at 20% 0%, color-mix(in srgb, var(--color-brand-400) 30%, transparent), transparent), radial-gradient(50% 50% at 90% 10%, color-mix(in srgb, #38bdf8 25%, transparent), transparent); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-visual] .card-hover:hover { transform: none; }
+}

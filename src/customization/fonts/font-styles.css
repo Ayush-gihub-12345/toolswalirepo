@@ -1,0 +1,86 @@
+/* =====================================================================
+   Fonts
+   =====================================================================
+   The font files are loaded by next/font in app/layout.jsx (self-hosted, no request to Google). This file only maps
+   the CSS variables below to the family names. It used to start with @import url(fonts.googleapis.com ...) lines, but
+   an @import that comes after other rules is invalid CSS, so browsers ignored them and the build warned about each
+   one. They were removed; nothing was being loaded through them. */
+
+/* =====================================================================
+   Map CSS Variables to the loaded Fonts
+   ===================================================================== */
+:root {
+  /* Latin */
+  --f-inter: 'Inter', sans-serif;
+  --f-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --f-dm-sans: 'DM Sans', sans-serif;
+  --f-newsreader: 'Newsreader', serif;
+  --f-lora: 'Lora', serif;
+  --f-merriweather: 'Merriweather', serif;
+  --f-playfair: 'Playfair Display', serif;
+  --f-source-serif: 'Source Serif 4', serif;
+  --f-jetbrains-mono: 'JetBrains Mono', monospace;
+  --f-plex-mono: 'IBM Plex Mono', monospace;
+
+  /* Arabic / Urdu */
+  --f-noto-ar-sans: 'Noto Sans Arabic', sans-serif;
+  --f-noto-ar-naskh: 'Noto Naskh Arabic', serif;
+  --f-cairo: 'Cairo', sans-serif;
+  --f-tajawal: 'Tajawal', sans-serif;
+  --f-almarai: 'Almarai', sans-serif;
+
+  /* Devanagari / Hindi */
+  --f-noto-deva: 'Noto Sans Devanagari', sans-serif;
+  --f-hind: 'Hind', sans-serif;
+  --f-mukta: 'Mukta', sans-serif;
+  --f-poppins: 'Poppins', sans-serif;
+  --f-rozha-one: 'Rozha One', serif;
+
+  /* Bengali */
+  --f-noto-beng: 'Noto Sans Bengali', sans-serif;
+  --f-hind-siliguri: 'Hind Siliguri', sans-serif;
+  --f-galada: 'Galada', cursive;
+
+  /* Tamil */
+  --f-noto-tamil: 'Noto Sans Tamil', sans-serif;
+  --f-hind-madurai: 'Hind Madurai', sans-serif;
+
+  /* Telugu */
+  --f-noto-telugu: 'Noto Sans Telugu', sans-serif;
+  --f-hind-guntur: 'Hind Guntur', sans-serif;
+
+  /* Kannada & Malayalam */
+  --f-noto-kannada: 'Noto Sans Kannada', sans-serif;
+  --f-noto-malayalam: 'Noto Sans Malayalam', sans-serif;
+
+  /* Gujarati */
+  --f-noto-gujarati: 'Noto Sans Gujarati', sans-serif;
+  --f-hind-vadodara: 'Hind Vadodara', sans-serif;
+
+  /* Punjabi (Gurmukhi) */
+  --f-noto-gurmukhi: 'Noto Sans Gurmukhi', sans-serif;
+  --f-anek-gurmukhi: 'Anek Gurmukhi', sans-serif;
+
+  /* Japanese */
+  --f-noto-jp: 'Noto Sans JP', sans-serif;
+  --f-noto-serif-jp: 'Noto Serif JP', serif;
+  --f-mplus-1p: 'M PLUS 1p', sans-serif;
+  --f-kosugi: 'Kosugi', sans-serif;
+
+  /* Chinese */
+  --f-noto-sc: 'Noto Sans SC', sans-serif;
+  --f-noto-serif-sc: 'Noto Serif SC', serif;
+  --f-zcool-xiaowei: 'ZCOOL XiaoWei', serif;
+
+  /* Korean */
+  --f-noto-kr: 'Noto Sans KR', sans-serif;
+  --f-noto-serif-kr: 'Noto Serif KR', serif;
+
+  /* Thai */
+  --f-noto-thai: 'Noto Sans Thai', sans-serif;
+  --f-prompt: 'Prompt', sans-serif;
+
+  /* Hebrew */
+  --f-noto-hebrew: 'Noto Sans Hebrew', sans-serif;
+  --f-frank-ruhl: 'Frank Ruhl Libre', serif;
+}

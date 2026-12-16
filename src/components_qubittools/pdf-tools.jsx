@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { parseRanges, pagesLabel } from "@/lib/qubit/ranges.js";
+import Icon from "@/components/Icon";
+import { parseRanges, pagesLabel, formatRanges, toggleIndex } from "@/lib/qubit/ranges.js";
 import { makeZip } from "@/lib/qubit/zip.js";
 import { baseName, formatBytes } from "@/lib/qubit/image-math.js";
 import {
@@ -33,6 +34,53 @@ const PagesInput = ({ value, onChange, pages, placeholder = "1-3, 5, 8-" }) => (
     <input className="input" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} inputMode="text" />
   </Field>
 );
+
+// A grid of small page pictures. A page you press is marked (`selected` holds zero-based indexes) and pressing it again
+// unmarks it. Pictures are drawn one by one in the browser, so a long PDF fills in a few seconds; at most MAX_THUMBS
+// get a picture and the rest stay as numbered tiles you can still press.
+const MAX_THUMBS = 200;
+function PagePreview({ file, pages, selected, onToggle, mark = "Remove" }) {
+  const [shots, setShots] = useState([]);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let dead = false;
+    const urls = [];
+    setShots([]);
+    setFailed(false);
+    (async () => {
+      try {
+        const doc = await openWithPdfJs(file);
+        for (let i = 1; i <= Math.min(doc.numPages, MAX_THUMBS) && !dead; i++) {
+          const page = await doc.getPage(i);
+          const blob = await renderPage(page, Math.min(1, 170 / page.getViewport({ scale: 1 }).width), 0.7);
+          if (dead) break;
+          const url = URL.createObjectURL(blob);
+          urls.push(url);
+          setShots((all) => [...all, url]);
+        }
+      } catch { if (!dead) setFailed(true); }
+    })();
+    return () => { dead = true; urls.forEach((u) => URL.revokeObjectURL(u)); };
+  }, [file]);
+  const on = new Set(selected);
+  return (
+    <div>
+      {failed && <p className="text-muted mb-3 text-sm">The preview could not be drawn for this file. You can still type the pages above.</p>}
+      <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6" aria-label="Pages">
+        {Array.from({ length: pages }, (_, i) => (
+          <li key={i}>
+            <button type="button" onClick={() => onToggle(i)} aria-pressed={on.has(i)} aria-label={`${on.has(i) ? "Keep" : mark} page ${i + 1}`}
+              className={`group relative block w-full overflow-hidden rounded-xl border-2 bg-white text-start transition ${on.has(i) ? "border-red-500" : "border-[var(--line)] hover:border-[var(--line-strong)]"}`}>
+              {shots[i] ? <img src={shots[i]} alt="" className={`aspect-[3/4] w-full object-contain ${on.has(i) ? "opacity-40" : ""}`} /> : <span aria-hidden className="grid aspect-[3/4] w-full place-items-center bg-[var(--surface-2)] text-sm text-[var(--muted)]">{i < MAX_THUMBS && !failed ? "…" : ""}</span>}
+              {on.has(i) && <span aria-hidden className="absolute inset-0 grid place-items-center text-red-600"><Icon name="x" size={36} strokeWidth={2.6} /></span>}
+              <span className={`absolute bottom-1 start-1 rounded-md px-1.5 text-xs font-bold ${on.has(i) ? "bg-red-600 text-white" : "bg-black/65 text-white"}`}>{i + 1}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 // ---------- Merge ----------
 export function MergePdf() {
@@ -171,6 +219,9 @@ export function RemovePages() {
   const [pdf, pick, clear] = usePdf(job);
   const [ranges, setRanges] = useState("");
   const [out, setOut] = useState(null);
+  // What the box says, as page indexes; a half-typed or wrong entry marks nothing on the preview.
+  let marked = [];
+  try { marked = pdf && ranges.trim() ? parseRanges(ranges, pdf.pages) : []; } catch { marked = []; }
   const go = () => job.run(async () => {
     const PDFLib = await loadPdfLib();
     const doc = await openPdf(PDFLib, pdf.file);
@@ -186,6 +237,9 @@ export function RemovePages() {
         <>
           <FileList items={[pdf]} onRemove={clear} />
           <Panel title="Pages to remove"><PagesInput value={ranges} onChange={setRanges} pages={pdf.pages} placeholder="2, 4-6" /></Panel>
+          <Panel title={`Preview: press a page to remove it${marked.length ? ` (${marked.length} of ${pdf.pages} marked)` : ""}`}>
+            <PagePreview file={pdf.file} pages={pdf.pages} selected={marked} onToggle={(i) => setRanges(formatRanges(toggleIndex(marked, i)))} />
+          </Panel>
           <ActionBar onClick={go} busy={job.busy}>Remove pages</ActionBar>
         </>
       )}
