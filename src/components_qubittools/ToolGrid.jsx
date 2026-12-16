@@ -23,12 +23,13 @@ function ToolCard({ t, lang }) {
   );
 }
 
-// The hub's search box and grid. `cat` comes from the URL (?cat=pdf); with no category and no search the tools are grouped by kind.
-export default function ToolGrid({ lang, cat }) {
+// The hub's search box and grid. `cat` comes from the URL (?cat=pdf); `ids` is a theme's tool list (?for=business), kept in its order;
+// with neither and no search the tools are grouped by kind.
+export default function ToolGrid({ lang, cat, ids }) {
   const [q, setQ] = useState("");
-  const base = useMemo(() => (cat ? QUBIT_TOOLS.filter((t) => t.cat === cat) : QUBIT_TOOLS), [cat]);
-  const found = useMemo(() => { const ids = new Set(searchTools(q).map((t) => t.id)); return base.filter((t) => ids.has(t.id)); }, [base, q]);
-  const grouped = !cat && !q.trim();
+  const base = useMemo(() => (ids ? ids.map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean) : cat ? QUBIT_TOOLS.filter((t) => t.cat === cat) : QUBIT_TOOLS), [cat, ids]);
+  const found = useMemo(() => { const hit = new Set(searchTools(q).map((t) => t.id)); return base.filter((t) => hit.has(t.id)); }, [base, q]);
+  const grouped = !cat && !ids && !q.trim();
   return (
     <div>
       <div className="relative mx-auto mt-8 max-w-xl">

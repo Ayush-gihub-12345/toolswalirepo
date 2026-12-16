@@ -6,12 +6,19 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { useFavs } from "@/lib/favs";
 
-const KEY = "bq:tools:recent";
-const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+export const RECENT_KEY = "bq:tools:recent";
+export const RECENT_EVENT = "bq:tools:recent-change";
+const KEY = RECENT_KEY;
+export const readRecent = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+
+// The rail's "remove" buttons: drop one tool from the recent list, or the whole list.
+const saveRecent = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list)); window.dispatchEvent(new Event(RECENT_EVENT)); } catch { /* storage off */ } };
+export const removeRecent = (id) => saveRecent(readRecent().filter((x) => x !== id));
+export const clearRecent = () => saveRecent([]);
 
 export function RecordRecent({ id }) {
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify([id, ...read().filter((x) => x !== id)].slice(0, 8))); } catch { /* storage off */ }
+    try { localStorage.setItem(KEY, JSON.stringify([id, ...readRecent().filter((x) => x !== id)].slice(0, 8))); window.dispatchEvent(new Event(RECENT_EVENT)); } catch { /* storage off */ }
   }, [id]);
   return null;
 }
@@ -19,7 +26,7 @@ export function RecordRecent({ id }) {
 export default function Workbench({ tools, lang }) {
   const { list } = useFavs();
   const [recent, setRecent] = useState([]);
-  useEffect(() => { setRecent(read()); }, []);
+  useEffect(() => { setRecent(readRecent()); }, []);
   const byId = new Map(tools.map((t) => [t.id, t]));
   const pinned = (list || []).filter((x) => x.kind === "tool" && x.save).map((x) => byId.get(x.href.split("/").pop())).filter(Boolean);
   const used = recent.map((id) => byId.get(id)).filter((t) => t && !pinned.includes(t));

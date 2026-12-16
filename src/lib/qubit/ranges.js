@@ -23,3 +23,19 @@ export function parseRanges(text, total) {
 }
 
 export const pagesLabel = (n) => `${n} page${n === 1 ? "" : "s"}`;
+
+// The other way round: zero-based page indexes -> "1-3, 5" (sorted, runs joined). An empty list gives "".
+export function formatRanges(indexes) {
+  const pages = [...new Set(indexes)].filter((i) => Number.isInteger(i) && i >= 0).sort((a, b) => a - b).map((i) => i + 1);
+  const parts = [];
+  for (let i = 0; i < pages.length;) {
+    let j = i;
+    while (j + 1 < pages.length && pages[j + 1] === pages[j] + 1) j++;
+    parts.push(j > i ? `${pages[i]}-${pages[j]}` : `${pages[i]}`);
+    i = j + 1;
+  }
+  return parts.join(", ");
+}
+
+// A page ticked or unticked on the preview: the zero-based indexes after switching page `i`.
+export const toggleIndex = (indexes, i) => (indexes.includes(i) ? indexes.filter((x) => x !== i) : [...indexes, i]);

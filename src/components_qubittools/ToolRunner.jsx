@@ -2,8 +2,16 @@
 
 import dynamic from "next/dynamic";
 
-const Loading = () => <p className="text-muted py-10 text-center text-sm" role="status">Loading the tool…</p>;
-const pick = (loader, name) => dynamic(() => loader().then((m) => m[name]), { ssr: false, loading: Loading });
+const Loading = () => (
+  <p className="text-muted py-10 text-center text-sm" role="status">
+    Loading the tool…
+  </p>
+);
+const pick = (loader, name) =>
+  dynamic(() => loader().then((m) => m[name]), {
+    ssr: false,
+    loading: Loading,
+  });
 const pdf = () => import("./pdf-tools.jsx");
 const img = () => import("./image-tools.jsx");
 const txt = () => import("./text-tools.jsx");
@@ -11,8 +19,78 @@ const utl = () => import("./util-tools.jsx");
 const shr = () => import("./share-tools.jsx");
 const sht = () => import("./short-tools.jsx");
 const net = () => import("./net-tools.jsx");
+const cod = () => import("./code-tools.jsx");
+const mdt = () => import("./md-tools.jsx");
+const xls = () => import("./excel-tools.jsx");
+const wrd = () => import("./word-tools.jsx");
+const ast = () => import("./astro-tools.jsx");
+const cal = () => import("./calc-tools.jsx");
+const bio = () => import("./bio-tools.jsx");
+const chm = () => import("./chem-tools.jsx");
+const ipt = () => import("./ip-tools.jsx");
+const lov = () => import("./love-tools.jsx");
+const pet = () => import("./pet-tools.jsx");
+const aut = () => import("./auto-tools.jsx");
+const clt = () => import("./calendar-tools.jsx");
+const cnv = () => import("./convert-tools.jsx");
+const isl = () => import("./islamic-tools.jsx");
+const mys = () => import("./mystic-tools.jsx");
+const csx = () => import("./css-tools.jsx");
+const aud = () => import("./audio-tools.jsx");
+const mus = () => import("./music-tools.jsx");
+const slp = () => import("./sleep-tools.jsx");
 
 const TOOLS = {
+  "number-base-converter": pick(cnv, "NumberBase"),
+  "roman-numerals": pick(cnv, "RomanNumerals"),
+  "number-to-words": pick(cnv, "NumberToWords"),
+  "color-converter": pick(cnv, "ColorConverter"),
+  "fuel-economy-converter": pick(cnv, "FuelEconomy"),
+  "cooking-converter": pick(cnv, "CookingConverter"),
+  "time-zone-converter": pick(cnv, "TimeZoneConverter"),
+  "prayer-times": pick(isl, "PrayerTimes"),
+  "ramadan-timetable": pick(isl, "RamadanTimetable"),
+  "qibla-direction": pick(isl, "QiblaDirection"),
+  "zakat-calculator": pick(isl, "ZakatCalculator"),
+  "tasbih-counter": pick(isl, "TasbihCounter"),
+  "tarot-reading": pick(mys, "TarotReading"),
+  "daily-tarot": pick(mys, "DailyTarot"),
+  "tarot-card-meanings": pick(mys, "TarotMeanings"),
+  "palm-reader": pick(mys, "PalmReader"),
+  "palmistry-guide": pick(mys, "PalmistryGuide"),
+  "css-gradient": pick(csx, "GradientGenerator"),
+  "box-shadow": pick(csx, "BoxShadowGenerator"),
+  "border-radius": pick(csx, "BorderRadiusGenerator"),
+  "css-clamp": pick(csx, "ClampGenerator"),
+  "css-units": pick(csx, "CssUnitConverter"),
+  "css-minifier": pick(csx, "CssMinifier"),
+  "flexbox-playground": pick(csx, "FlexboxPlayground"),
+  "audio-trimmer": pick(aud, "AudioTrimmer"),
+  "audio-joiner": pick(aud, "AudioJoiner"),
+  "tone-generator": pick(aud, "ToneGenerator"),
+  "metronome": pick(aud, "Metronome"),
+  "tap-tempo": pick(aud, "TapTempo"),
+  "instrument-tuner": pick(aud, "InstrumentTuner"),
+  "note-frequency": pick(aud, "NoteFrequency"),
+  "virtual-piano": pick(mus, "VirtualPiano"),
+  "synthesizer": pick(mus, "Synthesizer"),
+  "drum-machine": pick(mus, "DrumMachine"),
+  "virtual-guitar": pick(mus, "VirtualGuitar"),
+  "chord-player": pick(mus, "ChordPlayer"),
+  "scale-finder": pick(mus, "ScaleFinder"),
+  "theremin": pick(mus, "Theremin"),
+  "sleep-mixer": pick(slp, "SleepMixer"),
+  "noise-generator": pick(slp, "NoiseGenerator"),
+  "rain-sounds": pick(slp, "RainSounds"),
+  "ocean-waves": pick(slp, "OceanWaves"),
+  "binaural-beats": pick(slp, "BinauralBeats"),
+  "lullaby-music-box": pick(slp, "LullabyMusicBox"),
+  "breathing-478": pick(slp, "BreathingGuide"),
+  "hijri-calendar": pick(clt, "HijriCalendar"),
+  "vedic-panchang": pick(clt, "VedicPanchang"),
+  "hindu-calendar": pick(clt, "HinduCalendar"),
+  "calendar-converter": pick(clt, "CalendarConverter"),
+  "date-calculator": pick(clt, "DateCalculator"),
   "merge-pdf": pick(pdf, "MergePdf"),
   "split-pdf": pick(pdf, "SplitPdf"),
   "compress-pdf": pick(pdf, "CompressPdf"),
@@ -50,6 +128,54 @@ const TOOLS = {
   "connection-test": pick(net, "ConnectionTest"),
   "user-agent": pick(net, "UserAgent"),
   "ip-range-cidr": pick(net, "IpRangeCidr"),
+  "code-runner": pick(cod, "CodeRunner"),
+  "markdown-editor": pick(mdt, "MarkdownEditor"),
+  "markdown-to-html": pick(mdt, "MarkdownToHtml"),
+  "html-to-markdown": pick(mdt, "HtmlToMarkdown"),
+  "markdown-to-pdf": pick(mdt, "MarkdownToPdf"),
+  "excel-viewer": pick(xls, "ExcelViewer"),
+  "excel-to-csv": pick(xls, "ExcelToCsv"),
+  "csv-to-excel": pick(xls, "CsvToExcel"),
+  "excel-to-json": pick(xls, "ExcelToJson"),
+  "json-to-excel": pick(xls, "JsonToExcel"),
+  "merge-excel": pick(xls, "MergeExcel"),
+  "split-excel": pick(xls, "SplitExcel"),
+  "word-viewer": pick(wrd, "WordViewer"),
+  "word-to-text": pick(wrd, "WordToText"),
+  "word-to-html": pick(wrd, "WordToHtml"),
+  "word-to-markdown": pick(wrd, "WordToMarkdown"),
+  "text-to-word": pick(wrd, "TextToWord"),
+  "word-stats": pick(wrd, "WordStats"),
+  "numerology-calculator": pick(ast, "NumerologyCalculator"),
+  "name-number": pick(ast, "NameNumber"),
+  "mulank-bhagyank": pick(ast, "MulankBhagyank"),
+  "zodiac-sign": pick(ast, "ZodiacSign"),
+  "moon-sign": pick(ast, "MoonSign"),
+  "moon-phase": pick(ast, "MoonPhase"),
+  "zodiac-compatibility": pick(ast, "ZodiacCompatibility"),
+  "percentage-calculator": pick(cal, "PercentageCalculator"),
+  "emi-calculator": pick(cal, "EmiCalculator"),
+  "scientific-calculator": pick(cal, "ScientificCalculator"),
+  "dna-sequence-tool": pick(bio, "DnaTool"),
+  "punnett-square": pick(bio, "PunnettSquare"),
+  "molar-mass-calculator": pick(chm, "MolarMassCalculator"),
+  "ph-calculator": pick(chm, "PhCalculator"),
+  "equation-balancer": pick(chm, "EquationBalancer"),
+  "ip-in-cidr": pick(ipt, "IpInCidr"),
+  "cidr-merge": pick(ipt, "CidrMerge"),
+  "love-calculator": pick(lov, "LoveCalculator"),
+  "days-together": pick(lov, "DaysTogether"),
+  "pet-age-calculator": pick(pet, "PetAge"),
+  "pet-feeding-calculator": pick(pet, "PetFeeding"),
+  "cron-builder": pick(aut, "CronBuilder"),
+  "mail-merge": pick(aut, "TemplateFiller"),
+  "basic-calculator": pick(cal, "BasicCalculator"),
+  "age-calculator": pick(cal, "AgeCalculator"),
+  "unit-converter": pick(cal, "UnitConverter"),
+  "bmi-calculator": pick(cal, "BmiCalculator"),
+  "discount-calculator": pick(cal, "DiscountCalculator"),
+  "tip-calculator": pick(cal, "TipCalculator"),
+  "simple-interest": pick(cal, "SimpleInterest"),
 };
 
 export const TOOL_IDS = Object.keys(TOOLS);
@@ -57,5 +183,9 @@ export const TOOL_IDS = Object.keys(TOOLS);
 export default function ToolRunner({ id, tone }) {
   const Tool = TOOLS[id];
   if (!Tool) return null;
-  return <div style={{ "--tool": tone }}><Tool /></div>;
+  return (
+    <div style={{ "--tool": tone }}>
+      <Tool />
+    </div>
+  );
 }
