@@ -112,12 +112,18 @@
 }
 
 /* Header that slides away while scrolling down and returns on any scroll up (ToolsHeader). --qt-nav-h is the header's
-   height on desktop (bar + chip row); things that stick below it follow it up when it hides. */
+   height on desktop (bar + chip row); sticky asides follow it up when it hides. The side rail stays where it is: a
+   strip in its top colour sits behind the header and shows when the header slides away, so no gap opens above it. */
 :root { --qt-nav-h: 114px; }
 html.qt-nav-hidden { --qt-nav-h: 0px; }
 .qt-nav { transition: transform .28s var(--ease-out, cubic-bezier(.2,.8,.2,1)), box-shadow .2s; will-change: transform; }
 .qt-nav.qt-nav-off { transform: translateY(-100%); box-shadow: none; }
 .qt-under-nav { transition: top .28s var(--ease-out, cubic-bezier(.2,.8,.2,1)), height .28s var(--ease-out, cubic-bezier(.2,.8,.2,1)); }
+.qt-rail::before {
+  content: ""; position: absolute; inset-inline-start: 0; bottom: 100%; width: 4rem; height: 114px;
+  background: color-mix(in srgb, var(--color-brand-500) 6%, var(--bg));
+  border-inline-end: 1px solid var(--line);
+}
 @media (prefers-reduced-motion: reduce) {
   .qt-nav, .qt-under-nav { transition: none; }
 }
