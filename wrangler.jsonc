@@ -1,0 +1,22 @@
+// QubitTools on its own Cloudflare account (not BookQubit's). Deploy: npm run deploy (prod), npm run deploy:dev.
+// qubittools.bookqubit.com reaches this Worker as a Cloudflare for SaaS custom hostname (see README.md).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qubittools-prod",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Share rooms (lib/qubit/rooms.js) keep a ten-minute connection note here; the table creates itself.
+  "d1_databases": [{ "binding": "DB", "database_name": "qubittools-prod", "database_id": "3a5c2d2a-8eb9-45f8-b41c-a8a0f977cc9c" }],
+  "routes": [],
+  "env": {
+    "dev": {
+      "name": "qubittools-dev",
+      "routes": [],
+      "vars": { "NEXT_PUBLIC_APP_ENV": "dev" },
+      "d1_databases": [{ "binding": "DB", "database_name": "qubittools-dev", "database_id": "69932fe2-c310-4b9e-a16a-ae9a943537b8" }]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+import { NextResponse } from "next/server";
+import { pageRoute } from "./lib/routing.js";
+
+// "/" is the hub, /xx/qubittools/... are the tools. Anything else belongs to BookQubit and goes back there.
+export function middleware(request) {
+  const { pathname, search } = request.nextUrl;
+  const r = pageRoute(pathname);
+  if (r.redirect) return NextResponse.redirect(`${r.redirect}${search}`, 308);
+  const headers = new Headers(request.headers);
+  headers.set("x-qt-lang", r.lang);
+  if (r.rewrite) {
+    const url = request.nextUrl.clone();
+    url.pathname = r.rewrite;
+    return NextResponse.rewrite(url, { request: { headers } });
+  }
+  return NextResponse.next({ request: { headers } });
+}
+
+export const config = { matcher: ["/((?!_next/|api/|vendor/|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)"] };

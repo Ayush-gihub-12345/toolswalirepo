@@ -1,0 +1,723 @@
+@import "tailwindcss";
+@import "./bookqubit-theme.css";
+
+
+/* dark: utilities respond to the theme attribute, not OS preference */
+@custom-variant dark (&:where([data-theme="dark"] *, [data-theme="dark"], [data-theme="midnight"] *, [data-theme="midnight"], [data-theme="imperial"] *, [data-theme="imperial"]));
+
+/* Tokens, the 9 themes and the shared component classes (.btn-*, .card, .pill, .cover, .input,
+   .nav-link, .menu-item, .skeleton ...) live in bookqubit-theme.css (BookQubit UI v2). */
+@theme {
+  /* Registers `surface` as a real Tailwind color token so opacity modifiers like bg-surface/85 generate CSS. */
+  --color-surface: var(--surface);
+  --color-ink-900: #211d17;
+  --color-ink-800: #2c2720;
+  /* User-selected font from FontProvider leads when active, falling back to script & system fonts. */
+  --font-body: var(--font-active-family, var(--font-jost)), var(--font-jost), var(--font-noto),
+    var(--font-deva), var(--font-beng), var(--font-taml), var(--font-telu), var(--font-gujr),
+    var(--font-knda), var(--font-mlym), var(--font-guru), var(--font-arab),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+}
+
+/* Theme-aware hero/CTA band: adapts to whichever theme is active */
+.band {
+  color: #fff;
+  background: color-mix(in srgb, var(--color-brand-700) 38%, #0d1512);
+}
+
+/* horizontal scroll rows — native scrollbar hidden, arrow buttons (HScrollRow) drive/assist scrolling instead */
+.hscroll {
+  @apply flex gap-4 overflow-x-auto;
+  /* Room for cover shadows and the hover lift, which a scroll box would otherwise cut off. */
+  padding: 8px 4px 16px; margin: -8px -4px -8px; scroll-padding-inline: 4px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.hscroll::-webkit-scrollbar { display: none; }
+.hscroll > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* Soft edge fades so cards appear to glide under the arrows rather than get
+   cut off by them — the row content never looks abruptly clipped. */
+.hscroll-fade {
+  position: absolute;
+  top: 0;
+  bottom: 4px;
+  width: 56px;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.hscroll-fade-visible { opacity: 1; }
+.hscroll-fade-left { left: -4px; background: linear-gradient(to right, var(--bg), transparent); }
+.hscroll-fade-right { right: -4px; background: linear-gradient(to left, var(--bg), transparent); }
+
+/* Round icon button — the shared visual style for every prev/next control
+   on the site (carousels + hero slider). Position is layered on separately
+   per context so this same look works both absolutely-positioned and inline. */
+.icon-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--color-brand-700);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn:hover {
+  background: var(--color-brand-600);
+  color: var(--on-brand, #fff);
+  border-color: var(--color-brand-700);
+}
+/* Used exclusively by HeroSlider's mobile-only corner prev/next buttons —
+   the only way to navigate the hero carousel by tap on a phone, so this
+   gets the same touch-friendly size as .icon-btn rather than a smaller one;
+   kept as a separate class in case a genuinely secondary/decorative use
+   ever wants a smaller variant. */
+.icon-btn-sm { width: 2.75rem; height: 2.75rem; }
+
+.hscroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.hscroll-btn:hover { transform: translateY(-50%); }
+.hscroll-btn:active { transform: translateY(-50%); }
+.hscroll-btn-left { left: 8px; }
+.hscroll-btn-right { right: 8px; }
+@media (max-width: 640px) {
+  /* Was shrinking to 2.1rem (33.6px) here — backwards from mobile touch-
+     target guidance (~44px minimum), and smaller than this same control's
+     own desktop size. Now grows slightly instead. .icon-btn-sm (still
+     2.1rem) remains for genuinely secondary/compact contexts that opt in
+     explicitly rather than every icon button shrinking by default. */
+  .icon-btn { width: 2.75rem; height: 2.75rem; }
+  .hscroll-fade { width: 36px; }
+}
+
+html { scroll-behavior: smooth; }
+
+/* Mobile width guard. `clip` (not `hidden`) so position:sticky keeps working; media never exceeds its box; and
+   grid/flex children may shrink below their content width, which is what pushed long names and fixed-width
+   cards past the screen edge on a phone. */
+html, body { max-width: 100%; overflow-x: clip; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+.grid > *, .flex > .min-w-0 { min-width: 0; }
+.card { min-width: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.012em; line-height: 1.18; text-wrap: balance; }
+
+/* The type roles, the same on every page of every app (BookQubit, Chapters, Prasang, Kan't Think, comics, tools):
+   page title (h1), section heading (h2), item title (h3), content (16px) and sub-content (14px, muted, Tailwind text-sm).
+   These rules sit outside any @layer, so they win over the size classes still written on individual headings. */
+:root { --fs-title: 1.75rem; --fs-heading: 1.375rem; --fs-item: 1.125rem; --fs-content: 1rem; --fs-sub: .875rem; }
+@media (min-width: 640px) { :root { --fs-title: 2.5rem; --fs-heading: 1.75rem; --fs-item: 1.25rem; } }
+body { font-size: var(--fs-content); }
+h1 { font-size: var(--fs-title); line-height: 1.12; }
+h2 { font-size: var(--fs-heading); line-height: 1.2; }
+h3 { font-size: var(--fs-item); line-height: 1.3; }
+/* Inside a pop-up, a card or the footer a heading names a small block: it takes the item size, not the section size. */
+:is([role="dialog"], .card, .panel, footer, aside) :is(h1, h2) { font-size: var(--fs-item); }
+:is(footer, aside) h3 { font-size: var(--fs-content); }
+/* One heading weight across the site: Jost is geometric, and extrabold reads as shouting. */
+:is(h1, h2, h3, h4):is(.font-bold, .font-extrabold, .font-black) { font-weight: 600; }
+
+/* Indic and Arabic-script text. Two things the Latin-tuned defaults get wrong:
+   (1) negative letter-spacing, which breaks up conjuncts and joined forms, so
+       it must be zero; (2) line-height, which these scripts need taller
+       because of their marks above and below the line. Tailwind's text-*
+       utilities set their own line-height, so this targets the text-bearing
+       elements directly, with enough specificity to beat a single utility. */
+html:is([lang="hi"], [lang="mr"], [lang="bn"], [lang="ta"], [lang="te"], [lang="gu"], [lang="kn"], [lang="ml"], [lang="pa"], [lang="ur"], [lang="ar"]) {
+  letter-spacing: 0;
+}
+html:is([lang="hi"], [lang="mr"], [lang="bn"], [lang="ta"], [lang="te"], [lang="gu"], [lang="kn"], [lang="ml"], [lang="pa"], [lang="ur"], [lang="ar"]) :is(h1, h2, h3, h4) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+html:is([lang="hi"], [lang="mr"], [lang="bn"], [lang="ta"], [lang="te"], [lang="gu"], [lang="kn"], [lang="ml"], [lang="pa"], [lang="ur"], [lang="ar"]) body :is(p, li, a, span, button, label, blockquote, dd, dt, summary) {
+  line-height: 1.7;
+}
+/* Nastaliq (Urdu) is a much taller script than Naskh; it needs real air. */
+html[lang="ur"] { --font-body: var(--font-active-family, var(--font-urdu)), var(--font-urdu), var(--font-arab), var(--font-noto), ui-sans-serif, system-ui, sans-serif; }
+html[lang="ur"] body :is(p, li, a, span, button, label, blockquote, dd, dt, summary) { line-height: 2.1; }
+
+/* Active user font selection from FontProvider */
+html[data-font-id] {
+  --font-body: var(--font-active-family), var(--font-jost), var(--font-noto),
+    var(--font-deva), var(--font-beng), var(--font-taml), var(--font-telu),
+    var(--font-gujr), var(--font-knda), var(--font-mlym), var(--font-guru),
+    var(--font-arab), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="ur"][data-font-id] {
+  --font-body: var(--font-active-family), var(--font-urdu), var(--font-arab),
+    var(--font-noto), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection { background: color-mix(in srgb, var(--color-brand-500) 30%, transparent); }
+
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--color-brand-600); color: var(--on-brand, #fff);
+  padding: 10px 18px; border-radius: 0 0 10px 0; font-weight: 600; font-size: 14px;
+}
+.skip-link:focus { left: 0; }
+
+/* consistent, accessible focus */
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* No scroll-triggered entrance on content sections. They used to fade and
+   slide up on load, which delays reading for no benefit; motion on this site
+   now only ever answers something the reader did. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+
+
+
+/* subtle brand-tinted background that adapts to every theme */
+.tint-brand { background: color-mix(in srgb, var(--color-brand-500) 12%, transparent); }
+
+
+
+
+.text-muted { color: var(--muted); }
+
+/* ── Navigation and wayfinding ─────────────────────────────────────────── */
+
+
+/* Floating panel shared by every dropdown. Motion only on open, and none at
+   all under reduced-motion. */
+.popover {
+  @apply rounded-xl border;
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.35);
+  animation: popover-in 0.14s ease-out;
+}
+@keyframes popover-in { from { opacity: 0; transform: translateY(-4px); } }
+
+
+/* Breadcrumb trail */
+.crumbs { @apply flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px]; color: var(--muted); }
+.crumbs a { @apply inline-flex items-center rounded underline-offset-4; min-height: 2rem; }
+.crumbs a:hover { color: var(--color-brand-700); text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--fg); font-weight: 500; }
+
+/* Tabs: a rule under the row, the active tab marked on that rule. Scrolls
+   sideways on a phone instead of wrapping into a second line. */
+.tabs {
+  @apply flex gap-1 overflow-x-auto border-b;
+  border-color: var(--line);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  @apply relative inline-flex shrink-0 items-center gap-2 px-3 text-sm font-medium transition-colors;
+  min-height: 2.75rem;
+  color: var(--muted);
+}
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"], .tab[aria-current="page"] { color: var(--color-brand-700); font-weight: 600; }
+.tab[aria-selected="true"]::after, .tab[aria-current="page"]::after {
+  content: ""; position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0;
+  height: 2px; background: var(--color-brand-600);
+}
+.tab-count { @apply rounded-full px-1.5 text-[11px] font-semibold tabular-nums; background: var(--pill-bg); color: var(--pill-fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .popover { animation: none; }
+}
+
+/* loading skeletons */
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.spinner {
+  display: inline-block; width: 11px; height: 11px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--color-brand-600) 25%, transparent);
+  border-top-color: var(--color-brand-700);
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.bg-surface { background: var(--surface); }
+.border-line { border-color: var(--line); }
+
+/* ── Additions for the reading/audio features (use the design tokens above) ───────────────── */
+/* The read-along highlight is "reading progress", which is exactly what the oxblood marker is for. */
+:root { --gold: var(--color-marker); }
+.font-editorial { font-family: var(--font-display); }
+/* Sepia reader mode: wrap long-form content in `.reader-sepia`; works inside any theme. */
+.reader-sepia {
+  --bg: #f4ecdd; --surface: #fbf5e8; --fg: #40331f; --muted: #6f5f45; --line: #e3d6bb;
+  background: var(--surface); color: var(--fg);
+  font-family: var(--font-display);
+  line-height: 1.75;
+}
+/* Skeleton shimmer: fixed-size placeholders keep layout shift near zero. */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+/* Reserve room at the end of the page for the docked mini player so it never hides content. */
+.player-spacer { height: 0; }
+body[data-player="on"] .player-spacer { height: 5.5rem; }
+/* With a footer the player sits beside its last row, so no blank strip is added under it. */
+body[data-player="on"] footer ~ .player-spacer { height: 0; }
+@media (min-width: 1024px) { body[data-player="on"] footer > div:last-child { padding-inline-end: 26rem; } }
+/* Phones: the player is a floating disc (FloatingPlayer.jsx), so no bar needs room at the bottom. */
+.float-player { --disc: clamp(2.25rem, 10.5vw, 2.5rem); position: fixed; z-index: 36; inset-inline-end: 1rem; width: var(--disc); height: var(--disc); bottom: calc(4.9rem + env(safe-area-inset-bottom)); transition: bottom .2s ease; }
+body:has([role="dialog"][aria-modal="true"]) .float-player { display: none; }
+@media (max-width: 1023px) { body[data-player="on"] .player-spacer { height: 0; } }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.player-seek { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px; cursor: pointer; background: linear-gradient(to right, var(--color-brand-600) var(--pct, 0%), var(--line-strong) var(--pct, 0%)); }
+.player-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--color-brand-600); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--color-brand-600); }
+.player-seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--color-brand-600); border: 2px solid var(--surface); }
+
+/* Side rail: flat buttons in the active THEME's own colour (no gradients or glow: this is a reading site). */
+.rail-bubble {
+  position: relative;
+  transition: background .2s ease, box-shadow .25s ease, transform .2s ease, color .2s ease;
+}
+/* ===================== Desktop chrome (header + side rail), v4 =====================
+   Warm and calm: the page content carries the weight, the chrome guides. Every colour comes from the active theme's
+   tokens (dark themes redefine --color-brand-700 as a light gold, so the same rules read well in all of them). */
+
+/* Side rail: a whisper of the theme's gold at the top, rounded icon tiles, a glowing tile for "you are here". */
+.rail-panel {
+  width: 100%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-500) 6%, var(--bg)) 0%, var(--bg) 55%);
+  transition: width .18s ease, box-shadow .18s ease;
+}
+.rail-label { opacity: 0; transition: opacity .12s ease; }
+/* Open over the page: the pointer rests on it (a short wait, so passing by does nothing) or a key moved focus into it. */
+@media (hover: hover) {
+  .side-rail:hover .rail-panel { width: 15rem; box-shadow: var(--shadow-2); transition-delay: .12s; }
+  .side-rail:hover .rail-label { opacity: 1; transition-delay: .18s; }
+}
+.side-rail:has(:focus-visible) .rail-panel { width: 15rem; box-shadow: var(--shadow-2); }
+.side-rail:has(:focus-visible) .rail-label { opacity: 1; }
+.side-rail .rail-orange, .side-rail .rail-orange .rail-bubble:not([data-active="true"]) { color: #f26a1b; }
+.side-rail .rail-orange .rail-bubble[data-active="true"] { color: #fff; background: #f26a1b; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .rail-panel, .rail-label { transition: none; } }
+.rail-bubble { width: 43px; height: 36px; border-radius: 14px; }
+.rail-bubble[data-active="true"] {
+  color: var(--color-brand-700);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-brand-500) 30%, var(--surface)), color-mix(in srgb, var(--color-brand-500) 12%, var(--surface)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand-500) 38%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--color-brand-500) 80%, transparent);
+}
+.group:hover .rail-bubble:not([data-active="true"]),
+.group:focus-visible .rail-bubble:not([data-active="true"]) { transform: translateY(-1px); }
+/* The Surprise me die: warm tile, soft shadow, a brighter edge on hover. No movement. */
+/* Side rail: app glyphs are grey while it is closed, their own colours once it opens. */
+.side-rail .rail-colour { display: none; }
+.side-rail:hover .rail-mono, .side-rail:has(:focus-visible) .rail-mono, .side-rail [aria-current="page"] .rail-mono { display: none; }
+.side-rail:hover .rail-colour, .side-rail:has(:focus-visible) .rail-colour, .side-rail [aria-current="page"] .rail-colour { display: block; }
+.die-tile { border-radius: 30%; background: linear-gradient(145deg, #ffb020 0%, #f2601c 55%, #d92d20 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 8px 16px -8px rgba(217, 45, 32, .75); }
+.rail-surprise:hover .die-tile { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 3px color-mix(in srgb, #f2601c 30%, transparent); }
+
+@media (min-width: 1024px) {
+  /* Header: a soft gold hairline instead of a hard border. */
+  .site-header { border-bottom-color: transparent; }
+  .site-header::after {
+    content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-brand-500) 45%, var(--line)) 18%, color-mix(in srgb, var(--color-brand-500) 45%, var(--line)) 82%, transparent);
+  }
+  /* Section links live in one tray; the current one is a raised chip with a gold dot. */
+  .nav-tray { gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-2) 72%, transparent); }
+  .nav-tray .nav-link { height: 34px; padding: 0 .9rem; gap: .4rem; border-radius: 999px; font-size: .9375rem; font-weight: 500;
+    color: var(--muted); box-shadow: none; transition: color .15s, background-color .15s, box-shadow .15s; }
+  .nav-tray .nav-link:hover { color: var(--fg); background: color-mix(in srgb, var(--surface) 75%, transparent); }
+  .nav-tray .nav-link[aria-expanded="true"] { color: var(--fg); background: var(--surface); box-shadow: var(--shadow-1); }
+  .nav-tray .nav-link[aria-current="page"] { color: var(--fg); background: var(--surface); box-shadow: var(--shadow-1), 0 0 0 1px var(--line); }
+  .nav-tray .nav-link[aria-current="page"]::before {
+    content: ""; width: 6px; height: 6px; flex: none; border-radius: 999px; background: var(--color-brand-500);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-500) 22%, transparent);
+  }
+  /* Quick actions: one matching tray of quiet icons that light up on hover. */
+  .nav-actions { gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-2) 72%, transparent); }
+  .nav-actions .btn-icon { width: 36px; min-height: 36px; background: transparent; border-color: transparent; color: var(--muted);
+    transition: color .15s, background-color .15s, box-shadow .15s; }
+  .nav-actions .btn-icon:hover { color: var(--fg); background: var(--surface); box-shadow: var(--shadow-1); border-color: transparent; }
+  .site-header .library-link { height: 40px; padding: 0 .9rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-brand-500) 35%, var(--line));
+    color: var(--fg); background: color-mix(in srgb, var(--color-brand-500) 8%, transparent); box-shadow: none; }
+  .site-header .library-link:hover, .site-header .library-link[aria-current="page"] { background: color-mix(in srgb, var(--color-brand-500) 16%, transparent); }
+}
+
+/* ---------- Theme change: the new theme washes in from the top-right corner to the bottom-left (View Transitions),
+   with gold sparkles riding the edge (lib/theme-client.js). Reduced motion: instant, no sparkles. ---------- */
+html.theme-sweep::view-transition-old(root), html.theme-sweep::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-sweep::view-transition-new(root) { animation: bq-theme-reveal 1050ms cubic-bezier(.65, 0, .25, 1) both; }
+@keyframes bq-theme-reveal { from { clip-path: circle(0% at 100% 0%); } to { clip-path: circle(145% at 100% 0%); } }
+.bq-sparkles { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden; }
+.bq-spark {
+  position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 999px;
+  background: radial-gradient(circle, #fff 0 22%, var(--color-brand-400, #e0ae34) 45%, transparent 70%);
+  box-shadow: 0 0 calc(var(--s) * 1.2) color-mix(in srgb, var(--color-brand-400, #e0ae34) 70%, transparent);
+  opacity: 0; transform: scale(.2); animation: bq-spark 760ms ease-out both;
+}
+.bq-spark-star { background: none; box-shadow: none; color: #fff; font-size: calc(var(--s) * 1.4); line-height: 1; text-align: center;
+  text-shadow: 0 0 8px var(--color-brand-400, #e0ae34), 0 0 18px var(--color-brand-400, #e0ae34); }
+@keyframes bq-spark {
+  0% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  30% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+  100% { opacity: 0; transform: scale(.4) translate(-14px, 14px) rotate(70deg); }
+}
+@media (prefers-reduced-motion: reduce) { .bq-sparkles { display: none; } html.theme-sweep::view-transition-new(root) { animation: none; } }
+
+/* Keyboard users always see where they are: a clear gold ring on every header and rail control. */
+.site-header :is(a, button):focus-visible,
+.side-rail :is(a, button):focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 999px; }
+.side-rail .rail-item:focus-visible { border-radius: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .rail-bubble { transform: none !important; }
+}
+.group:hover .rail-bubble:not([data-active="true"]),
+.group:focus-visible .rail-bubble:not([data-active="true"]) {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--color-brand-500) 18%, var(--surface-2));
+}
+.rail-toggle:hover {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--color-brand-500) 14%, var(--surface-2));
+}
+@media (prefers-reduced-motion: reduce) { .rail-bubble { transition: none; } .group:hover .rail-bubble { transform: none; } }
+
+/* Thin scrollbars in the active theme's colour, everywhere. Inside @layer base so any utility (for example
+   no-scrollbar on a swipe row) wins over it instead of being overridden by an unlayered rule. */
+@layer base {
+/* Thin (4px) rounded scrollbars in the active theme colour. Chrome and Safari use the ::-webkit-scrollbar rules (so the
+   width can be thinner than scrollbar-width: thin allows); Firefox has no such rules and gets scrollbar-width: thin. */
+*::-webkit-scrollbar { width: 4px; height: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-brand-500) 55%, transparent); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--color-brand-500); }
+@supports not selector(::-webkit-scrollbar) {
+- { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-brand-500) 55%, transparent) transparent; }
+}
+}
+.hscroll, .hscroll-none { scrollbar-width: none; }
+
+/* Hide the scrollbar entirely (swipe rows, chip rows). !important so it beats the themed thin scrollbar above. */
+.no-scrollbar { scrollbar-width: none !important; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+/* Text fields: no coloured outline or glow when focused (the field's border darkens instead). */
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; border-color: var(--muted) !important; }
+.input:focus { border-color: var(--line-strong) !important; box-shadow: none !important; }
+
+/* On shorter screens the side rail tightens; past that its list scrolls, with Surprise me pinned below. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .side-rail .rail-panel { padding-top: .5rem; gap: 0; }
+  .side-rail .rail-item { padding-top: .2rem; padding-bottom: .2rem; }
+  .side-rail .rail-bubble { height: 32px; }
+  .side-rail .rail-divider { margin-top: .25rem; margin-bottom: .25rem; }
+}
+@media (min-width: 1024px) and (max-height: 560px) {
+  .side-rail .rail-bubble { height: 30px; width: 40px; }
+  .side-rail .rail-divider { margin-top: .25rem; margin-bottom: .25rem; }
+}
+
+/* Phones and tablets: each header control sits in its own outlined round (Ask AI and search share one). */
+@media (max-width: 1023px) {
+  .site-header .hdr-round { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .site-header div.hdr-round > .btn-icon, .site-header .nav-actions > a.btn-icon { background-color: transparent; border: 0; }
+  .site-header .nav-actions > a.hdr-round { border: 1px solid var(--line); background: var(--surface); }
+}
+
+/* Phones: compact header icons, the same 34 px rounds as the tab bar's icons feel, so the header stays one light row. */
+@media (max-width: 639px) {
+  .site-header .btn-icon { width: 34px; min-height: 34px; }
+  .site-header .btn-icon svg { width: 17px; height: 17px; }
+}
+
+/* Instant navigation feedback (NavPending): a slim theme-coloured bar that eases towards the end while the page loads,
+   and a soft fade-in for the skeleton so very fast pages do not flash. */
+.nav-progress {
+  position: fixed; inset-inline: 0; top: 0; height: 3px; z-index: 2147483001; pointer-events: none; transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--color-brand-400, #e0ae34), var(--color-brand-500, #c9951c));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-brand-500, #c9951c) 60%, transparent);
+  animation: bq-nav-progress 8s cubic-bezier(.1, .7, .2, 1) forwards;
+}
+@keyframes bq-nav-progress { 0% { transform: scaleX(.02); } 20% { transform: scaleX(.45); } 60% { transform: scaleX(.8); } 100% { transform: scaleX(.95); } }
+.nav-pending { animation: bq-nav-fade .18s ease-out .08s both; }
+@keyframes bq-nav-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nav-progress { animation: none; transform: scaleX(.6); } .nav-pending { animation: none; } }
+
+/* Mood bookshelf spines (components/home/MoodShelf.jsx): light from the left, shade on the right, two head/tail bands. */
+.mood-spine{box-shadow:inset 7px 0 12px -8px rgb(255 255 255/.55),inset -9px 0 14px -9px rgb(0 0 0/.7),0 8px 14px -8px rgb(0 0 0/.6)}
+.mood-spine::before,.mood-spine::after{content:"";position:absolute;left:7px;right:7px;height:7px;border-block:1px solid currentColor;opacity:.4}
+.mood-spine::before{top:14px}.mood-spine::after{bottom:14px}
+.mood-spine:hover,.mood-spine:focus-visible{box-shadow:inset 7px 0 12px -8px rgb(255 255 255/.55),inset -9px 0 14px -9px rgb(0 0 0/.7),0 24px 30px -16px color-mix(in srgb,var(--color-brand-500) 60%,transparent)}
+
+/* ===================== Floating "Ask AI" button (AskFab) =====================
+   Bottom-right everywhere. On a phone it clears the 4rem tab bar; it steps up for the book action bar and the audio
+   player (which sit in the same corner); on desktop the audio player floats in this corner too, so it steps over it. */
+/* AI guide pilot: once it has written a book's summary, the older About text and summary sections give way to it. */
+body:has([data-guide-state]) [data-guide-replaces] { display: none; }
+
+/* The Chapters app has no bottom tab bar, so its floating player sits lower. */
+body:has(.chapters-app) .float-player { bottom: calc(6rem + env(safe-area-inset-bottom)); }
+@media (max-width: 639px) { body:has(.chapters-app) .float-player { display: none; } } /* the tab bar's round button is the player */
+@media (min-width: 640px) { body:has(.chapters-app) .float-player { bottom: calc(1rem + env(safe-area-inset-bottom)); } }
+.chapters-tabs { z-index: 34; }
+/* Narrow phones: smaller round buttons keep the Chapters header on one row. */
+@media (max-width: 419px) { .chapters-bar .btn-icon { width: 36px; min-height: 36px; } }
+body:has([role="dialog"][aria-modal="true"]) .chapters-tabs { display: none; }
+
+/* Phones: when the header slides away on scroll, bars stuck below it move up with it instead of hanging in mid-air. */
+@media (max-width: 1023px) {
+  .under-header { transition: top .3s ease; }
+  body:has(.site-header[data-hidden]) .under-header { top: 0; }
+}
+
+/* Where a note names AI or Open Library as its source: small, light Roboto. */
+.source-note { font-family: var(--font-body) !important; font-weight: 300 !important; font-size: 11px !important; line-height: 1.45 !important; letter-spacing: .01em; color: var(--muted); }
+
+/* Desktop only: phones and tablets have Ask AI in the header (Navbar.jsx). */
+.ask-fab {
+  position: fixed; z-index: 36; inset-inline-end: 1.25rem;
+  bottom: 1.25rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  width: 40px; height: 40px; padding: 0; border-radius: 999px; border: 0; cursor: pointer;
+  background: #5b4bdb; color: #fff; font: 700 14px/1 var(--font-sans, inherit);
+  box-shadow: 0 10px 24px -8px rgba(91, 75, 219, .65), 0 2px 6px rgba(0, 0, 0, .18);
+  transition: transform .15s ease, box-shadow .15s ease, bottom .2s ease;
+}
+.ask-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -8px rgba(91, 75, 219, .75), 0 2px 6px rgba(0, 0, 0, .2); }
+.ask-fab:focus-visible { outline: 3px solid color-mix(in srgb, #5b4bdb 40%, #fff); outline-offset: 3px; }
+@media (max-width: 1023px) { .ask-fab { display: none; } }
+body:has([aria-label="Audio player"]) .ask-fab { bottom: 6.5rem; }
+body:has(dialog[open], [role="dialog"][aria-modal="true"]) .ask-fab { display: none; }
+@media print { .ask-fab { display: none; } }
+
+/* Back to top (BackToTop.jsx): in the corner, lifted only when a bottom bar or the player disc is actually there. */
+.to-top { position: fixed; z-index: 36; inset-inline-end: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 999px; cursor: pointer; color: #fff; background: linear-gradient(145deg, var(--tt-from), var(--tt-to)); box-shadow: 0 10px 20px -8px var(--tt-to), inset 0 1px 0 rgba(255, 255, 255, .35); transition: bottom .42s cubic-bezier(.22, 1, .36, 1), opacity .3s, translate .3s, box-shadow .15s; }
+.to-top:focus-visible { outline: 3px solid var(--tt-to); outline-offset: 3px; }
+/* One shape per app. */
+.to-top[data-app="books"] { background: var(--surface); color: var(--color-brand-700); border: 1px solid var(--line); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45); }
+.to-top[data-app="prasang"] { border-radius: 50% 50% 50% 6px; }
+.to-top[data-app="comics"] { border-radius: 9px; background: #fff; color: #b4232a; border: 2.5px solid #17121a; box-shadow: 3px 3px 0 #17121a; rotate: -5deg; }
+.to-top[data-app="anime"] { border-radius: 15px 15px 15px 5px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tt-from) 30%, transparent), 0 10px 20px -8px var(--tt-to); }
+.to-top[data-app="play"] { border-radius: 14px; box-shadow: 0 5px 0 #035c41, 0 10px 16px -8px rgba(0, 0, 0, .5); }
+.to-top[data-app="play"]:active { translate: 0 4px; box-shadow: 0 1px 0 #035c41; }
+.to-top[data-app="qubittools"] { border-radius: 10px; background: var(--surface); color: var(--tt-to); border: 1px solid var(--line-strong); box-shadow: 0 3px 0 var(--line-strong), 0 8px 16px -10px rgba(0, 0, 0, .5); }
+.to-top[data-app="academy"] { color: #3b2204; }
+.to-top[data-app="think"] { border-radius: 46% 54% 52% 48% / 56% 46% 54% 44%; }
+/* Themes: on BQ Originals every app wears its own colours; on any other theme they all follow the theme the same way. */
+:root:not([data-theme="bq"]) { --app-accent: var(--color-brand-600); --app-on: var(--on-brand, #fff); --app-bright: color-mix(in srgb, var(--color-brand-500) 70%, #fff); }
+:root:not([data-theme="bq"]) .to-top { --tt-from: var(--color-brand-500) !important; --tt-to: var(--color-brand-700) !important; }
+:root:not([data-theme="bq"]) .to-top:not([data-app="books"], [data-app="qubittools"], [data-app="comics"]) { color: var(--on-brand, #fff); }
+:root:not([data-theme="bq"]) .to-top[data-app="comics"] { background: var(--surface); color: var(--color-brand-700); border-color: var(--fg); box-shadow: 3px 3px 0 var(--fg); }
+:root:not([data-theme="bq"]) .to-top[data-app="play"] { box-shadow: 0 5px 0 color-mix(in srgb, var(--color-brand-700) 60%, #000); }
+@media (max-width: 1023px) {
+  body:has(.tabbar:not([data-away], .chapters-tabs)) .to-top { bottom: calc(5.1rem + env(safe-area-inset-bottom)); }
+  body:has(.float-player) .to-top { bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  body:has(.float-player):has(.tabbar:not([data-away], .chapters-tabs)) .to-top { bottom: calc(8rem + env(safe-area-inset-bottom)); }
+  body:has(.tabbar[data-away]) .float-player { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
+/* Chapters' own bar is for phones only. */
+@media (max-width: 639px) {
+  body:has(.chapters-tabs:not([data-away])) .to-top { bottom: calc(5.1rem + env(safe-area-inset-bottom)); }
+  body:has(.float-player):has(.chapters-tabs:not([data-away])) .to-top { bottom: calc(8rem + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1024px) {
+  .to-top { inset-inline-end: 1.25rem; bottom: 1.25rem !important; }
+  body:has(.side-rail) .to-top { inset-inline: 6rem auto; }
+  body:has(.chapters-app) .to-top { inset-inline: 1.25rem auto; }
+}
+body:has([role="dialog"][aria-modal="true"]) .to-top { display: none; }
+/* On a book page the two sit in the action bar's row, one at each end, and the bar narrows to make room. */
+@media (max-width: 1023px) {
+  /* The book's own bar replaces the tab bar while it shows: one bar at the bottom, not two, and no back-to-top. */
+  
+  body:has([data-mobile-book-bar]:not([inert])) [data-tab-bar] { transform: translateY(120%); opacity: 0; pointer-events: none; }
+  body:has([data-mobile-book-bar]:not([inert])) .to-top { opacity: 0; pointer-events: none; }
+  /* Beside the Get book bar, on the same centre line: the bar sits .5rem up and is 58px tall (44px buttons, padding, border). */
+  body:has([data-mobile-book-bar]:not([inert])) .float-player { bottom: calc(.5rem + (58px - var(--disc)) / 2 + env(safe-area-inset-bottom)); inset-inline-end: max(.375rem, calc(50% - 17rem)); }
+  body:has(.float-player) [data-mobile-book-bar] { padding-inline-end: 3.25rem; }
+}
+:is(.to-top-arrow, .to-top-bar, .to-top-drift, .to-top-twinkle) { transform-box: fill-box; }
+.to-top-bar { transform-origin: bottom; animation: to-top-beat 1.1s ease-in-out infinite; }
+.to-top-drift { animation: to-top-rise 2.4s ease-in-out infinite; }
+.to-top-twinkle { transform-origin: center; animation: to-top-twinkle 1.8s ease-in-out infinite; }
+@keyframes to-top-beat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.5); } }
+@keyframes to-top-twinkle { 0%, 100% { transform: scale(1); } 50% { transform: scale(.55) rotate(45deg); } }
+.to-top-arrow { animation: to-top-rise 1.6s ease-in-out infinite; }
+@keyframes to-top-rise { 0%, 100% { transform: translateY(1.5px); } 50% { transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .to-top-arrow, .to-top-bar, .to-top-drift, .to-top-twinkle { animation: none; } }
+/* The full player rises from the bottom; the docked one slides in. */
+@keyframes player-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes player-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.player-up { animation: player-up .32s cubic-bezier(.2, .8, .2, 1); }
+.player-in { animation: player-in .24s ease-out; }
+@media (prefers-reduced-motion: reduce) { .player-up, .player-in { animation: none; } }
+
+/* Phone bottom bar (MobileTabBar). Frosted pill + filled Feed button; slides off while reading down, back on the way up. */
+.tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: flex; justify-content: center; align-items: center; gap: .5rem;
+  padding: 0 .65rem calc(.6rem + env(safe-area-inset-bottom)); pointer-events: none;
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .3s; }
+.tabbar[data-away] { transform: translateY(calc(100% + .5rem)); opacity: 0; }
+.tabbar[data-away] * { pointer-events: none !important; }
+.tabbar-pill { pointer-events: auto; position: relative; display: flex; flex: 1; min-width: 0; max-width: 26rem; height: 3.75rem; padding: .3rem;
+  border-radius: 1.4rem; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 18px 40px -18px rgba(15, 30, 35, .5); }
+.tabbar-glow { position: absolute; top: .3rem; bottom: .3rem; inset-inline-start: .3rem; width: calc((100% - .6rem) / var(--n));
+  transform: translateX(calc(var(--at) * 100%)); border-radius: 1.1rem; background: color-mix(in srgb, var(--color-brand-500, #2a7f86) 14%, transparent);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+[dir="rtl"] .tabbar-glow { transform: translateX(calc(var(--at) * -100%)); }
+.tabbar-item { position: relative; border: 0; background: transparent; cursor: pointer; font-family: inherit; display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+  border-radius: 1.1rem; font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--muted); transition: color .2s, transform .15s; -webkit-tap-highlight-color: transparent; }
+.tabbar-item:active { transform: scale(.92); }
+.tabbar-item[aria-current="page"] { color: var(--color-brand-700, #1f5f64); }
+.tabbar-item[aria-current="page"] svg { animation: tabbar-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes tabbar-pop { 40% { transform: translateY(-2px) scale(1.12); } }
+.tabbar-feed { pointer-events: auto; display: grid; place-items: center; flex-shrink: 0; width: 3.75rem; height: 3.75rem; border-radius: 1.4rem; color: #fff;
+  background: linear-gradient(150deg, #ff9a4d, #f2553d 55%, #d93a5a); box-shadow: 0 14px 28px -12px rgba(230, 70, 60, .75), 0 1px 0 rgba(255, 255, 255, .35) inset;
+  transition: transform .15s; -webkit-tap-highlight-color: transparent; }
+.tabbar-feed:active { transform: scale(.92); }
+.tabbar-feed[aria-current="page"] { outline: 2px solid color-mix(in srgb, #f2553d 45%, transparent); outline-offset: 3px; }
+:where([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"]) .tabbar-pill { box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 18px 40px -18px rgba(0, 0, 0, .8); }
+@media (max-width: 359px) { .tabbar-item { font-size: 9.5px; } .tabbar-feed { width: 3.4rem; } }
+/* Phones only: BookQubit's bar below 1024 px, Chapters' and Prasang's below 640 px (their headers carry the links above). */
+@media (min-width: 1024px) { .tabbar { display: none; } }
+@media (min-width: 640px) { .tabbar.chapters-tabs, .tabbar.pr-tabs { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tabbar, .tabbar-glow { transition: none; } .tabbar-item[aria-current="page"] svg { animation: none; } }
+
+/* Home: a tinted band that groups the non-book blocks (tools, games), so the page changes pace between shelves. */
+.home-band { margin-block: .75rem; padding-block: .5rem; background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-400) 7%, var(--bg)) 0%, color-mix(in srgb, var(--color-brand-400) 3%, var(--bg)) 100%); border-block: 1px solid color-mix(in srgb, var(--color-brand-400) 12%, var(--line)); }
+
+/* Bottom sheet: how panels with a close button open on phones (preferences, the main menu). It slides up from the
+   bottom over a dimmed page, with a grab handle on top, and stops short of the top so the page still shows above it. */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+.sheet-handle { display: block; width: 2.5rem; height: .3rem; margin: .55rem auto .15rem; border-radius: 99px; background: var(--line-strong); flex-shrink: 0; }
+@media (max-width: 639px) {
+  .sheet-phone { animation: sheet-up 280ms cubic-bezier(.22, 1, .36, 1) !important; }
+}
+.sheet-up { animation: sheet-up 280ms cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) { .sheet-phone, .sheet-up { animation: none !important; } }
+
+/* The language and theme panel (components/layout/PrefsMenu.jsx). The preview is a book page: paper, spine, a line set in
+   the chosen font. Theme choices are the same page, small. */
+.prefs-page { display: flex; align-items: center; gap: .9rem; padding: .7rem .9rem; border: 1px solid var(--line); border-inline-start: .45rem solid var(--color-brand-600); border-radius: .4rem; border-start-end-radius: 1.1rem; border-end-end-radius: 1.1rem; background: var(--bg); color: var(--fg); box-shadow: 0 12px 24px -20px rgba(0, 0, 0, .55); }
+.prefs-aa { flex: none; font-size: 2.3rem; font-weight: 700; line-height: 1; color: var(--color-brand-600); }
+.prefs-chip { border-radius: 99px; background: var(--surface-2); padding: .1rem .5rem; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.prefs-ico { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: .55rem; background: color-mix(in srgb, var(--color-brand-500) 14%, transparent); color: var(--color-brand-700); }
+.prefs-swatch { position: relative; display: flex; flex-direction: column; justify-content: center; gap: .3rem; width: 100%; height: 2.9rem; padding-inline: .8rem .6rem; overflow: hidden; border: 1px solid rgba(127, 127, 127, .3); border-radius: .65rem; }
+.prefs-swatch > i { position: absolute; inset-block: 0; inset-inline-start: 0; width: .32rem; }
+.prefs-swatch > b { display: block; height: .24rem; border-radius: 9px; background: currentColor; }
+.prefs-swatch > b + b { width: 60%; }
+.prefs-check { position: absolute; top: .25rem; inset-inline-end: .25rem; display: grid; place-items: center; width: 1.05rem; height: 1.05rem; border-radius: 99px; background: var(--color-brand-600); color: var(--on-brand); }
+
+/* Theme-tinted chips and pills: a light wash of the selected theme's own colour, so links read as part of the theme
+   (Sea looks teal, Night amber, BQ violet) without the rainbow of one colour per genre. */
+.chip-theme { background: color-mix(in srgb, var(--color-brand-400) 11%, var(--surface)); border: 1px solid color-mix(in srgb, var(--color-brand-500) 30%, var(--line)); color: var(--fg); transition: background-color .15s, border-color .15s; }
+.chip-theme:hover { background: color-mix(in srgb, var(--color-brand-400) 22%, var(--surface)); border-color: var(--color-brand-600); }
+.chip-theme .chip-ico { color: var(--color-brand-700); }
+.pill-theme { background: color-mix(in srgb, var(--color-brand-400) 15%, var(--surface)); color: var(--color-brand-700); transition: background-color .15s; }
+.pill-theme:hover { background: color-mix(in srgb, var(--color-brand-400) 26%, var(--surface)); }
+
+/* AnimeQubit: a soft fuchsia-to-violet wash under the hero, a banner over the title page and the AI box. */
+.anime-hero { background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #c026d3 16%, var(--bg)) 0%, transparent 55%), radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, #7c3aed 12%, var(--bg)) 0%, var(--bg) 60%); border-bottom: 1px solid var(--line); }
+.anime-banner { height: 11rem; background-color: var(--anime-key); background-size: cover; background-position: center; position: relative; }
+.anime-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, var(--bg) 100%); }
+@media (min-width: 640px) { .anime-banner { height: 17rem; } }
+/* The spotlight: always a dark scrim over the art, so the white text reads in every theme. */
+.anime-spot { position: relative; overflow: hidden; background: #140c2e; color: #fff; }
+.anime-spot-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.anime-spot-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16, 9, 38, .94) 0%, rgba(16, 9, 38, .72) 45%, rgba(16, 9, 38, .2) 100%), linear-gradient(0deg, rgba(16, 9, 38, .9) 0%, rgba(16, 9, 38, 0) 55%); }
+.anime-rank { margin-inline-end: -10px; position: relative; z-index: 1; pointer-events: none; font-size: 5.5rem; font-weight: 900; line-height: .9; color: var(--bg); -webkit-text-stroke: 3px #c026d3; paint-order: stroke fill; display: flex; align-items: flex-end; height: 180px; }
+@media (min-width: 640px) { .anime-rank { height: 225px; } }
+/* ComicQubit's header: a printed panel, ink border and halftone dots. */
+.comic-hero { border: 2px solid var(--fg); box-shadow: 6px 6px 0 var(--app-accent, #e5484d); background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--app-accent, #e5484d) 28%, transparent) 1.4px, transparent 0) 0 0 / 11px 11px, var(--surface); }
+.comic-jump { display: inline-flex; min-height: 2.25rem; align-items: center; border: 1.5px solid var(--fg); border-radius: 999px; background: var(--surface); padding: 0 .85rem; font-size: .85rem; font-weight: 700; color: var(--fg); }
+.comic-jump:hover { background: var(--fg); color: var(--bg); }
+/* Apex Play's scoreboard: a dark green cabinet in every theme. */
+.arcade { border-radius: 1.25rem; padding: 1.25rem; background: radial-gradient(120% 120% at 100% 0%, #0f5c3f 0%, #07281c 60%); box-shadow: inset 0 0 0 1px rgba(74, 222, 128, .25); }
+:root:not([data-theme="bq"]) .arcade { background: radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--color-brand-600) 45%, #0b0d10) 0%, #0b0d10 70%); box-shadow: none; }
+/* Academy's chalkboard. */
+.chalk { border-radius: 1.25rem; padding: 1.5rem; background: radial-gradient(90% 100% at 20% 0%, #1f4d41 0%, #14332b 70%); border: 8px solid #8a5a2b; }
+:root:not([data-theme="bq"]) .chalk { background: radial-gradient(90% 100% at 20% 0%, color-mix(in srgb, var(--color-brand-600) 40%, #101214) 0%, #101214 75%); border-color: color-mix(in srgb, var(--color-brand-600) 55%, #3a3a3a); }
+.anime-ask { background: linear-gradient(135deg, color-mix(in srgb, var(--app-accent, #c026d3) 9%, var(--surface)) 0%, color-mix(in srgb, var(--app-accent, #7c3aed) 7%, var(--surface)) 100%); border: 1px solid color-mix(in srgb, var(--app-accent, #c026d3) 22%, var(--line)); }
+
+/* The animated app loader (components/loader/AppLoader.jsx): the whole screen, only while moving to another app. */
+.al-full { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; overscroll-behavior: contain; background: var(--bg); }
+/* Solid at once: a fading loader let the page being left show through when the next one arrived quickly. */
+.nav-pending.al-full { animation: none; }
+.al-full .al { min-width: 100%; min-height: 100%; background: radial-gradient(60% 50% at 50% 42%, color-mix(in srgb, var(--al-from) 14%, var(--bg)), var(--bg) 75%); }
+
+.al-stage { position: relative; width: 148px; height: 148px; display: grid; place-items: center; }
+.al-mark { position: relative; z-index: 1; display: block; animation: al-bob 1.6s ease-in-out infinite; filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--al-to) 35%, transparent)); }
+.al-scene i { position: absolute; display: block; }
+.al-bar { width: 140px; height: 4px; border-radius: 9px; background: color-mix(in srgb, var(--al-from) 22%, transparent); overflow: hidden; position: relative; }
+.al-bar::after { content: ""; position: absolute; inset-block: 0; width: 45%; border-radius: inherit; background: linear-gradient(90deg, var(--al-from), var(--al-to)); animation: al-slide 1.1s ease-in-out infinite; }
+@keyframes al-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(-3deg); } }
+@keyframes al-slide { from { transform: translateX(-110%); } to { transform: translateX(250%); } }
+
+/* books: three volumes rising in turn */
+.al-books i { bottom: 4px; width: 14px; height: 44px; border-radius: 3px; background: var(--al-from); left: calc(18px + var(--i) * 48px); animation: al-rise 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * .18s); }
+.al-books .al-mark, .al-chapters .al-mark { transform-origin: 50% 100%; }
+@keyframes al-rise { 0%, 100% { transform: scaleY(.55); opacity: .35; transform-origin: bottom; } 50% { transform: scaleY(1); opacity: .75; transform-origin: bottom; } }
+/* comics: a burst of action lines */
+.al-comics .al-scene i { inset: 6px; border-radius: 999px; border: 3px dashed var(--al-from); opacity: .5; animation: al-burst 1.4s ease-out infinite; animation-delay: calc(var(--i) * .35s); }
+@keyframes al-burst { from { transform: scale(.45) rotate(0); opacity: .9; } to { transform: scale(1.15) rotate(40deg); opacity: 0; } }
+/* anime: petals circling the character */
+.al-anime i { left: 68px; top: 68px; width: 12px; height: 12px; border-radius: 80% 0 80% 0; background: var(--al-from); animation: al-orbit 2.4s linear infinite; animation-delay: calc(var(--i) * -.4s); }
+@keyframes al-orbit { from { transform: rotate(0) translateX(68px) rotate(0); } to { transform: rotate(360deg) translateX(68px) rotate(360deg); } }
+/* play: tumbling game pieces */
+.al-play i { bottom: 6px; left: calc(12px + var(--i) * 52px); width: 20px; height: 20px; border-radius: 5px; background: var(--al-from); animation: al-hop 1s cubic-bezier(.3, .7, .4, 1) infinite alternate; animation-delay: calc(var(--i) * .17s); }
+.al-play i:nth-child(2) { border-radius: 999px; }
+@keyframes al-hop { from { transform: translateY(0) rotate(0); opacity: .45; } to { transform: translateY(-34px) rotate(180deg); opacity: .9; } }
+/* tools: a turning cog ring */
+.al-qubittools i { inset: 10px; border-radius: 999px; border: 12px dotted var(--al-from); opacity: .45; animation: al-spin 2.6s linear infinite; }
+@keyframes al-spin { to { transform: rotate(360deg); } }
+/* academy: caps tossed */
+.al-academy i { bottom: 20px; left: calc(14px + var(--i) * 52px); width: 26px; height: 8px; background: var(--al-to); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); animation: al-toss 1.3s ease-out infinite; animation-delay: calc(var(--i) * .22s); }
+@keyframes al-toss { 0% { transform: translateY(0) rotate(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-110px) rotate(260deg); opacity: 0; } }
+/* think: thoughts drifting up */
+.al-think i { left: calc(100px + var(--i) * 12px); top: calc(96px - var(--i) * 34px); width: calc(10px + var(--i) * 6px); height: calc(10px + var(--i) * 6px); border-radius: 999px; background: var(--al-from); animation: al-think 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * .22s); }
+@keyframes al-think { 0%, 100% { transform: scale(.4); opacity: .2; } 50% { transform: scale(1); opacity: .85; } }
+/* chapters: pages flipping */
+.al-chapters i { bottom: 14px; left: 74px; width: 46px; height: 58px; border-radius: 2px 8px 8px 2px; background: color-mix(in srgb, var(--al-from) 60%, var(--surface)); transform-origin: left center; animation: al-flip 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * .2s); }
+@keyframes al-flip { 0% { transform: perspective(400px) rotateY(0); opacity: .9; } 100% { transform: perspective(400px) rotateY(-180deg); opacity: 0; } }
+/* prasang: a line of verse being written */
+.al-prasang i { left: 14px; bottom: 8px; height: 4px; width: 120px; border-radius: 9px; background: linear-gradient(90deg, var(--al-to), var(--al-from)); transform-origin: left; animation: al-write 1.5s ease-in-out infinite; }
+@keyframes al-write { 0% { transform: scaleX(0); } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .al-mark, .al-scene i, .al-bar::after { animation: none !important; } }
+
+/* Visibility and accessibility, for every app. */
+/* No label smaller than 11px. */
+html :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) { font-size: 11px; }
+/* A reader who asks their device for more contrast: quiet text and hairlines at full strength, links underlined. */
+@media (prefers-contrast: more) {
+  :root, [data-theme], .think, .think-head, .pr { --muted: var(--fg) !important; --line: var(--line-strong) !important; }
+  main a:not([class*="btn"]) { text-decoration: underline; }
+  :focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--fg) !important; outline-offset: 2px; }
+}
+/* Windows high-contrast: keep the focus ring and the shape of buttons. */
+@media (forced-colors: active) {
+  :focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid CanvasText !important; }
+  button, [role="button"], [role="switch"] { border: 1px solid ButtonText; }
+}
+/* A reader who asks for less motion gets none that runs on its own. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
