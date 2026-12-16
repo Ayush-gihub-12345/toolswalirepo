@@ -1,26 +1,29 @@
-import { appHref } from "@/lib/app-address";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import ToolGrid from "@/components_qubittools/ToolGrid";
 import ToolSearch from "@/components_qubittools/ToolSearch";
 import { POPULAR } from "@/components_qubittools/popular";
 import { catLook as look } from "@/components_qubittools/look";
 import Workbench from "@/components/qubittools/Workbench";
+import CategoryView from "@/components_qubittools/CategoryView";
+import JsonLd from "@/components_qubittools/JsonLd";
 import { QUBIT_TOOLS, TOOL_CATEGORIES, THEMES, themeById, toolById } from "@/lib/qubit-tools";
+import { homeJsonLd, qtUrl, shareMeta } from "@/lib/qubit-seo";
 import { getLang } from "@/lib/lang";
 
-const META = {
-  title: "QubitTools: PDF, image and text tools online",
-  description: "Online tools: merge, split and compress PDFs, resize images, count words, make QR codes and more. They run in your browser, so your files never leave your device.",
-};
+const TITLE = "QubitTools: PDF, image, text and everyday tools online";
+const DESCRIPTION = `${QUBIT_TOOLS.length} online tools: merge, split and compress PDFs, resize images, count words, convert units, make QR codes and more. They run in your browser, so your files stay on your device.`;
 
-export async function generateMetadata({ params }) {
-  return { ...META, alternates: { canonical: appHref((await params).lang, "/qubittools") } };
+// Every language copy of the hub points to the English home as its main address. A tool set (?for=) is a view of
+// the hub, so it points there too.
+export async function generateMetadata() {
+  return { title: { absolute: TITLE }, description: DESCRIPTION, alternates: { canonical: qtUrl() }, ...shareMeta(TITLE, DESCRIPTION, qtUrl()) };
 }
 
 
 // The QubitTools hub (qubittools.bookqubit.com). Home: a search-first hero, the categories, your workbench, tool sets
-// and every tool grouped by kind. ?cat=pdf shows one kind; ?for=business shows a tool set.
+// and every tool grouped by kind. ?for=business shows a tool set; each kind has its own page (/qubittools/pdf).
 export default async function QubitToolsPage({ searchParams }) {
   const [sp, lang] = await Promise.all([searchParams, getLang()]);
   const cat = TOOL_CATEGORIES.find((c) => c.id === sp.cat) || null;
@@ -30,36 +33,14 @@ export default async function QubitToolsPage({ searchParams }) {
   const base = `/${lang}/qubittools`;
   const workbench = <Workbench lang={lang} tools={QUBIT_TOOLS.map((t) => ({ id: t.id, name: t.name, icon: t.icon, tone: t.tone }))} />;
 
-  if (cat || theme) {
-    const head = cat ? { icon: look(cat.id).icon, tone: look(cat.id).tone, title: cat.label, about: `${cat.about}.`, n: count[cat.id] || 0 }
-      : { icon: theme.icon, tone: theme.tone, title: `Tools for ${theme.label.toLowerCase()}`, about: `${theme.about}.`, n: themeIds.length };
-    return (
-      <div className="container-bq py-6 sm:py-8">
-        <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
-          <Link href={base} prefetch={false} className="qt-link">All tools</Link>
-          <Icon name="chevronRight" size={14} aria-hidden />
-          <span aria-current="page" className="text-[var(--fg)]">{cat ? cat.label : theme.label}</span>
-        </nav>
-        <header className="mt-4 flex items-start gap-4">
-          <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white" style={{ background: head.tone }}><Icon name={head.icon} size={28} /></span>
-          <div className="min-w-0">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{head.title}</h1>
-            <p className="text-muted mt-1 max-w-2xl">{head.about} {head.n} tools, all in your browser.</p>
-          </div>
-        </header>
-        {theme && (
-          <nav className="mt-5 flex flex-wrap gap-2" aria-label="Tool sets">
-            {THEMES.map((th) => <Link key={th.id} href={`${base}?for=${th.id}`} prefetch={false} className="pill" data-active={th.id === theme.id} aria-current={th.id === theme.id ? "page" : undefined}>{th.label}</Link>)}
-          </nav>
-        )}
-        <div className="mt-6"><ToolGrid lang={lang} cat={cat?.id} ids={themeIds} /></div>
-      </div>
-    );
-  }
+  // Kinds of tools have their own address now (/qubittools/pdf); old ?cat= links move there for good.
+  if (cat) permanentRedirect(`${base}/${cat.id}`);
+  if (theme) return <CategoryView lang={lang} theme={theme} />;
 
   const popular = POPULAR.map(toolById).filter(Boolean);
   return (
     <div>
+      <JsonLd data={homeJsonLd()} />
       <section className="qt-hero">
         <div className="container-bq grid gap-6 py-10 sm:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12">
           <div>
@@ -92,7 +73,7 @@ export default async function QubitToolsPage({ searchParams }) {
             const l = look(c.id);
             return (
               <li key={c.id}>
-                <Link href={`${base}?cat=${c.id}`} prefetch={false} className="qt-cat">
+                <Link href={`${base}/${c.id}`} prefetch={false} className="qt-cat">
                   <span aria-hidden className="qt-cat-icon" style={{ "--tone": l.tone }}><Icon name={l.icon} size={18} /></span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">{c.label}</span>

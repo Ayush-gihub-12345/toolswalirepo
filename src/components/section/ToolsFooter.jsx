@@ -36,7 +36,7 @@ export default function ToolsFooter({ section, base, home, mainHref }) {
         <nav aria-labelledby="ft-cats">
           <h2 id="ft-cats" className={heading}>Categories</h2>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-            {TOOL_CATEGORIES.map((c) => <li key={c.id} className="min-w-0 truncate"><Link href={`${base}?cat=${c.id}`} prefetch={false} className={link}>{c.label}</Link></li>)}
+            {TOOL_CATEGORIES.map((c) => <li key={c.id} className="min-w-0 truncate"><Link href={`${base}/${c.id}`} prefetch={false} className={link}>{c.label}</Link></li>)}
           </ul>
         </nav>
 

@@ -1,0 +1,87 @@
+import { describe, expect, it } from "vitest";
+import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
+import { CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
+import sitemap from "@/app/sitemap";
+
+const FREE = /\bfree\b/i; // the site doesn't call its tools free
+
+describe("tool search copy", () => {
+  it("gives every tool its own title, three steps and at least two questions", () => {
+    for (const t of QUBIT_TOOLS) {
+      const s = toolSeo(t);
+      expect(s.title, t.id).toBeTruthy();
+      expect(s.title, t.id).not.toBe(`${t.name} online`); // its own copy, not the fallback
+      expect(s.steps, t.id).toHaveLength(3);
+      expect(s.faq.length, t.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("uses each title once", () => {
+    const titles = QUBIT_TOOLS.map((t) => toolSeo(t).title);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it("never calls the tools free", () => {
+    for (const t of QUBIT_TOOLS) expect(JSON.stringify(toolSeo(t)), t.id).not.toMatch(FREE);
+    for (const [id, c] of Object.entries(CAT_SEO)) expect(JSON.stringify(c), id).not.toMatch(FREE);
+  });
+
+  it("has a title and intro for every kind of tool, and no kind shares an address with a tool", () => {
+    for (const c of TOOL_CATEGORIES) {
+      expect(CAT_SEO[c.id]?.title, c.id).toBeTruthy();
+      expect(CAT_SEO[c.id]?.intro, c.id).toBeTruthy();
+      expect(QUBIT_TOOLS.some((t) => t.id === c.id), c.id).toBe(false);
+      expect(c.id).not.toBe("about");
+    }
+  });
+});
+
+describe("titles and addresses", () => {
+  it("adds the site name only when the title still fits a search result", () => {
+    expect(pageTitle("Merge PDF")).toBe("Merge PDF | QubitTools");
+    const long = "x".repeat(60);
+    expect(pageTitle(long)).toBe(long);
+  });
+
+  it("points every page at its English address on the live host", () => {
+    expect(qtUrl()).toBe("https://qubittools.bookqubit.com/");
+    expect(qtUrl("/merge-pdf")).toBe("https://qubittools.bookqubit.com/en/qubittools/merge-pdf");
+  });
+});
+
+describe("structured data", () => {
+  it("describes a tool with its steps, questions and breadcrumb", () => {
+    const t = QUBIT_TOOLS.find((x) => x.id === "merge-pdf");
+    const faq = [["Q?", "A."]];
+    const types = toolJsonLd(t, faq)["@graph"].map((n) => n["@type"]);
+    expect(types).toEqual(["WebApplication", "HowTo", "FAQPage", "BreadcrumbList"]);
+  });
+
+  it("leaves out the question list when a page shows none", () => {
+    const t = QUBIT_TOOLS[0];
+    expect(toolJsonLd(t, [])["@graph"].map((n) => n["@type"])).not.toContain("FAQPage");
+  });
+
+  it("lists a category's tools in order", () => {
+    const cat = categoryById("pdf");
+    const tools = QUBIT_TOOLS.filter((t) => t.cat === "pdf");
+    const list = categoryJsonLd(cat, tools)["@graph"][0].mainEntity;
+    expect(list.numberOfItems).toBe(tools.length);
+    expect(list.itemListElement[0].url).toBe(qtUrl(`/${tools[0].id}`));
+  });
+
+  it("names the site on the home page", () => {
+    expect(homeJsonLd()["@graph"][0]).toMatchObject({ "@type": "WebSite", name: "QubitTools" });
+  });
+});
+
+describe("sitemap", () => {
+  it("lists the hub, every kind, every tool and the about page once each", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + QUBIT_TOOLS.length + 1);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls).toContain(qtUrl("/pdf"));
+    expect(urls).toContain(qtUrl("/merge-pdf"));
+    expect(urls.every((u) => u.startsWith("https://qubittools.bookqubit.com/"))).toBe(true);
+  });
+});

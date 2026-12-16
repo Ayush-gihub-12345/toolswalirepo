@@ -79,15 +79,18 @@ import PageTranslator from "@/components/PageTranslator";
 import AutoLanguage from "@/components/AutoLanguage";
 import { LIVE, PREFETCH_RULES } from "@/lib/app-address";
 import { ANALYTICS_TAG } from "@/lib/analytics-tag";
-import { SITE_URL } from "@/lib/site";
+import { QT_ICONS, QT_OG_IMAGE, QT_ORIGIN } from "@/lib/qubit-seo";
 
+// This deployment serves QubitTools only, so the defaults every page starts from are QubitTools' own. Pages set
+// their own title, description, main address and sharing details (lib/qubit-seo).
 export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: "BookQubit — Discover, Summarize & Buy Great Books", template: "%s | BookQubit" },
-  description:
-    "Explore curated books, summaries, key insights, authors, publishers and comics — in 21 languages. Find your next great read on BookQubit.",
-  openGraph: { siteName: "BookQubit", type: "website" },
-  twitter: { card: "summary_large_image" },
+  metadataBase: new URL(QT_ORIGIN),
+  title: { default: "QubitTools: PDF, image, text and everyday tools online", template: "%s | QubitTools" },
+  description: "Online tools for PDFs, images, text, maths and more. They run in your browser, so your files stay on your device.",
+  applicationName: "QubitTools",
+  openGraph: { siteName: "QubitTools", type: "website", images: [{ url: QT_OG_IMAGE, width: 1200, height: 630, alt: "QubitTools" }] },
+  twitter: { card: "summary_large_image", images: [QT_OG_IMAGE] },
+  robots: LIVE ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } } : { index: false, follow: false },
 };
 
 // The browser/app chrome (status bar, and the bottom bar of an installed app) takes the page's own background colour,
@@ -107,12 +110,10 @@ export default async function RootLayout({ children }) {
   // The dev deployment must not feed the production Google Analytics property:
   // its traffic is test traffic and would pollute the real numbers.
   const devEnv = isDevEnv();
-  const [lang, theme, hdrs] = await Promise.all([getLang(), getTheme(), headers()]);
+  const [lang, theme] = await Promise.all([getLang(), getTheme(), headers()]); // headers(): render per request, as before
   // Each app shows its own mark in the browser tab: Prasang and Chapters on their own addresses, BookQubit everywhere else.
-  const host = (hdrs.get("host") || "").split(":")[0];
-  const APP_HOSTS = { prasang: "prasang", chapters: "chapters", comic: "comics", apexplay: "play", qubittools: "qubittools", academy: "academy", think: "think", anime: "anime" };
-  const hostApp = APP_HOSTS[host.split(".")[0]];
-  const iconDir = hostApp ? `/icons/${hostApp}` : "/icons";
+  // This deployment is QubitTools only, so its tab icon is always the QubitTools mark (see QT_ICONS for where from).
+  const iconDir = QT_ICONS;
   // Only reads the customTheme cookie when it could possibly matter — every
   // other theme switch is a plain CSS-class-driven [data-theme="X"] block,
   // no extra cookie read needed.
@@ -132,7 +133,7 @@ export default async function RootLayout({ children }) {
       <head>
         {LIVE && <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(PREFETCH_RULES) }} />}
         <script dangerouslySetInnerHTML={{ __html: SYSTEM_THEME_SCRIPT }} />
-        <link rel="icon" href={iconDir === "/icons" ? "/favicon.ico" : `${iconDir}/favicon.ico`} sizes="48x48" />
+        <link rel="icon" href={`${iconDir}/favicon.ico`} sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href={`${iconDir}/icon.svg`} />
         <link rel="icon" type="image/png" sizes="32x32" href={`${iconDir}/favicon-32.png`} />
         <link rel="icon" type="image/png" sizes="16x16" href={`${iconDir}/favicon-16.png`} />
@@ -153,10 +154,7 @@ export default async function RootLayout({ children }) {
             there, so paying that handshake early is a real win. */}
         {/* No crossOrigin: <img> requests are not CORS, and a CORS-mode preconnect opens a connection they cannot use.
             covers.openlibrary.org redirects to archive.org, so that one is warmed too. */}
-        <link rel="preconnect" href="https://covers.openlibrary.org" />
-        <link rel="preconnect" href="https://archive.org" />
-        <link rel="dns-prefetch" href="https://covers.openlibrary.org" />
-        <link rel="alternate" type="application/rss+xml" title="BookQubit — New Releases" href="/feed.xml" />
+
       </head>
       <body className="flex min-h-screen flex-col antialiased">
         {!devEnv && (

@@ -1,4 +1,3 @@
-import { appHref } from "@/lib/app-address";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Icon from "@/components/Icon";
@@ -8,12 +7,27 @@ import FavButtons from "@/components/fav/FavButtons";
 import { RecordRecent } from "@/components/qubittools/Workbench";
 import { QUBIT_TOOLS, THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { ToolCard } from "@/components_qubittools/ToolGrid";
+import CategoryView from "@/components_qubittools/CategoryView";
+import JsonLd from "@/components_qubittools/JsonLd";
+import { getLang } from "@/lib/lang";
+import { CAT_SEO, categoryById, pageTitle, qtUrl, shareMeta, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
 
+// /qubittools/<tool> is one tool; /qubittools/<kind>, such as /qubittools/pdf, is every tool of that kind.
+// Every language copy points to the English page as its main address: they show the same English text.
 export async function generateMetadata({ params }) {
-  const { tool, lang } = await params;
+  const { tool } = await params;
+  const cat = categoryById(tool);
+  if (cat) {
+    const seo = CAT_SEO[cat.id];
+    const title = pageTitle(seo?.title || `${cat.label} tools`);
+    const description = seo?.intro || `${cat.about}.`;
+    return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${cat.id}`) }, ...shareMeta(title, description, qtUrl(`/${cat.id}`)) };
+  }
   const t = toolById(tool);
   if (!t) return {};
-  return { alternates: { canonical: appHref(lang, `/qubittools/${tool}`) }, title: `${t.name}: online tool | QubitTools`, description: `${t.about} No sign-up, and it runs in your browser so your files stay private.` };
+  const title = pageTitle(toolSeo(t).title);
+  const description = `${t.about} ${toolSeo(t).steps.join(" ")} Works in your browser, with no sign-up.`;
+  return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${t.id}`) }, ...shareMeta(title, description, qtUrl(`/${t.id}`)) };
 }
 
 const DEFAULT_PRIVACY = "Private: this tool runs in your browser. Your files and text are not uploaded.";
@@ -24,8 +38,11 @@ const answer = (privacy) => { const s = privacy.replace(/^Private:\s*/, ""); ret
 // tools of the same kind.
 export default async function ToolPage({ params }) {
   const { tool, lang } = await params;
+  const kind = categoryById(tool);
+  if (kind) return <CategoryView lang={lang || (await getLang())} cat={kind} />;
   const t = toolById(tool);
   if (!t) notFound();
+  const seo = toolSeo(t);
   const base = `/${lang}/qubittools`;
   const cat = TOOL_CATEGORIES.find((c) => c.id === t.cat);
   const sameKind = QUBIT_TOOLS.filter((x) => x.cat === t.cat && x.id !== t.id);
@@ -34,6 +51,7 @@ export default async function ToolPage({ params }) {
   const pairedIds = [...new Set(THEMES.filter((th) => th.tools.includes(t.id)).flatMap((th) => th.tools))];
   const paired = pairedIds.map(toolById).filter((x) => x && x.cat !== t.cat).slice(0, 6);
   const faq = [
+    ...seo.faq,
     ["Do I need an account?", "No. Open the page and start. There's nothing to install, and you can use it as often as you like."],
     ["Where do my files and text go?", answer(privacy)],
     ["Does it work on my phone?", "Yes. It runs in any up-to-date browser on a phone, tablet or computer."],
@@ -41,9 +59,10 @@ export default async function ToolPage({ params }) {
   return (
     <div className="container-bq max-w-6xl py-6 sm:py-8">
       <RecordRecent id={t.id} />
+      <JsonLd data={toolJsonLd(t, faq)} />
       <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
         <Link href={base} prefetch={false} className="qt-link">All tools</Link>
-        {cat && <><Icon name="chevronRight" size={14} /><Link href={`${base}?cat=${cat.id}`} prefetch={false} className="qt-link">{cat.label}</Link></>}
+        {cat && <><Icon name="chevronRight" size={14} /><Link href={`${base}/${cat.id}`} prefetch={false} className="qt-link">{cat.label}</Link></>}
       </nav>
 
       <header className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -67,6 +86,17 @@ export default async function ToolPage({ params }) {
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <section aria-labelledby="faq-h" className="max-w-2xl">
+          <section aria-labelledby="how-h" className="mb-12">
+            <h2 id="how-h" className="text-xl font-extrabold tracking-tight">How to use {t.name}</h2>
+            <ol className="mt-4 grid gap-3">
+              {seo.steps.map((step, i) => (
+                <li key={step} className="flex items-start gap-3">
+                  <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold text-white" style={{ background: t.tone }}>{i + 1}</span>
+                  <span className="pt-0.5 leading-relaxed">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
           <h2 id="faq-h" className="text-xl font-extrabold tracking-tight">Common questions</h2>
           <div className="mt-2">
             {faq.map(([q, a]) => (
@@ -87,7 +117,7 @@ export default async function ToolPage({ params }) {
           <aside aria-labelledby="more-h" className="qt-under-nav lg:sticky lg:top-[calc(var(--qt-nav-h)+1rem)] lg:self-start">
             <div className="flex items-baseline justify-between gap-3">
               <h2 id="more-h" className="text-xl font-extrabold tracking-tight">{cat ? `More in ${cat.label}` : "More tools"}</h2>
-              {sameKind.length > 6 && cat && <Link href={`${base}?cat=${cat.id}`} prefetch={false} className="qt-link shrink-0 text-sm">All {sameKind.length + 1}</Link>}
+              {sameKind.length > 6 && cat && <Link href={`${base}/${cat.id}`} prefetch={false} className="qt-link shrink-0 text-sm">All {sameKind.length + 1}</Link>}
             </div>
             <ul className="mt-3 grid gap-1.5">
               {sameKind.slice(0, 6).map((r) => (

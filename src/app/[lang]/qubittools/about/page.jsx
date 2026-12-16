@@ -3,7 +3,9 @@ import { getLang } from "@/lib/lang";
 import { QUBIT_TOOLS } from "@/lib/qubit-tools";
 import "@/components/about/about.css";
 
-export const metadata = { title: { absolute: "About QubitTools | BookQubit" }, description: "What each kind of QubitTools tool does, and exactly where your files and data go." };
+import { qtUrl } from "@/lib/qubit-seo";
+
+export const metadata = { title: { absolute: "About QubitTools: what each tool does with your files" }, description: "What each kind of QubitTools tool does, and exactly where your files and data go.", alternates: { canonical: qtUrl("/about") } };
 
 const ROWS = [
   ["PDF", "pdf", "Your files are worked on in your browser. They are not uploaded."],
@@ -36,7 +38,7 @@ export default async function ToolsAbout() {
           <tbody>
             {ROWS.map(([label, cat, where]) => (
               <tr key={cat}>
-                <th scope="row"><Link href={`/${lang}/qubittools?cat=${cat}`} prefetch={false} className="underline">{label}</Link></th>
+                <th scope="row"><Link href={`/${lang}/qubittools/${cat}`} prefetch={false} className="underline">{label}</Link></th>
                 <td className="n">{QUBIT_TOOLS.filter((t) => t.cat === cat).length}</td>
                 <td>{where}</td>
               </tr>

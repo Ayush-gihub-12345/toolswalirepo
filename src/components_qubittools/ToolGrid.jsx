@@ -20,7 +20,7 @@ export function ToolCard({ t, lang }) {
 
 const grid = "grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 2xl:grid-cols-4";
 
-// The hub's tools. `cat` comes from the URL (?cat=pdf); `ids` is a theme's tool list (?for=business), kept in its order.
+// The hub's tools. `cat` is the kind of tool (/qubittools/pdf); `ids` is a theme's tool list (?for=business), kept in its order.
 // With neither, the tools are grouped by kind, each group linking to its own page.
 export default function ToolGrid({ lang, cat, ids }) {
   const tools = ids ? ids.map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean) : cat ? QUBIT_TOOLS.filter((t) => t.cat === cat) : QUBIT_TOOLS;
@@ -35,7 +35,7 @@ export default function ToolGrid({ lang, cat, ids }) {
             <h3 id={`cat-${c.id}`} className="text-lg font-bold">{c.label}</h3>
             <p className="text-muted hidden truncate text-sm sm:block">{c.about}</p>
           </div>
-          <Link href={`/${lang}/qubittools?cat=${c.id}`} prefetch={false} className="qt-link shrink-0 text-sm">
+          <Link href={`/${lang}/qubittools/${c.id}`} prefetch={false} className="qt-link shrink-0 text-sm">
             All {inCat.length}<span className="sr-only"> {c.label} tools</span>
           </Link>
         </div>

@@ -134,9 +134,9 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
   const active = (path) => {
     if (path.startsWith("?")) return atHome && query === path.slice(1);
     if (!path) return atHome && !query;
-    return pathname.startsWith(base + path);
+    return pathname === base + path || pathname.startsWith(`${base}${path}/`); // /pdf, not /pdf-to-jpg
   };
-  const catOf = (path) => (path.startsWith("?cat=") ? path.slice(5) : "");
+  const catOf = (path) => (path.startsWith("/") ? path.slice(1) : "");
   const chip = (l) => {
     const on = active(l.path);
     const mine = !on && here && catOf(l.path) === here.cat; // the kind of the tool you are on
@@ -266,7 +266,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
                   const l = catLook(c.id);
                   return (
                     <section key={c.id} className="min-w-0">
-                      <Link href={`${base}?cat=${c.id}`} prefetch={false} className="group mb-1 flex items-center gap-2 px-2 text-sm font-bold text-[var(--fg)]">
+                      <Link href={`${base}/${c.id}`} prefetch={false} className="group mb-1 flex items-center gap-2 px-2 text-sm font-bold text-[var(--fg)]">
                         <span aria-hidden className="qt-cat-icon !h-7 !w-7 !rounded-lg" style={{ "--tone": l.tone }}><Icon name={l.icon} size={14} /></span>
                         <span className="truncate group-hover:underline">{c.label}</span><span className="text-xs font-semibold text-[var(--muted)]">{c.tools.length}</span>
                       </Link>
@@ -289,7 +289,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
         return (
           <div data-chip-drop role="menu" aria-label={`${c.label} tools`} style={{ left: drop.left, top: drop.top }}
             className="animate-pop fixed z-[60] flex max-h-[min(75vh,34rem)] w-80 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] shadow-2xl">
-            <Link href={`${base}?cat=${c.id}`} prefetch={false} role="menuitem" onClick={pick} className="flex shrink-0 items-start gap-3 border-b border-[var(--line)] bg-[var(--surface)] p-3 hover:bg-[var(--surface-2)]">
+            <Link href={`${base}/${c.id}`} prefetch={false} role="menuitem" onClick={pick} className="flex shrink-0 items-start gap-3 border-b border-[var(--line)] bg-[var(--surface)] p-3 hover:bg-[var(--surface-2)]">
               <span aria-hidden className="qt-cat-icon" style={{ "--tone": l.tone }}><Icon name={l.icon} size={18} /></span>
               <span className="min-w-0"><b className="block text-sm">{c.label}</b><span className="block text-xs leading-snug text-[var(--muted)]">{c.about}</span></span>
             </Link>
@@ -303,7 +303,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
                 </li>
               ))}
             </ul>
-            <Link href={`${base}?cat=${c.id}`} prefetch={false} role="menuitem" onClick={pick} className="qt-link shrink-0 border-t border-[var(--line)] px-4 py-2.5 text-sm">See all {c.tools.length} {c.tools.length === 1 ? "tool" : "tools"}</Link>
+            <Link href={`${base}/${c.id}`} prefetch={false} role="menuitem" onClick={pick} className="qt-link shrink-0 border-t border-[var(--line)] px-4 py-2.5 text-sm">See all {c.tools.length} {c.tools.length === 1 ? "tool" : "tools"}</Link>
           </div>
         );
       })()}
