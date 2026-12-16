@@ -6,14 +6,25 @@ This app runs on its **own Cloudflare account**, separate from BookQubit.
 
 | Branch            | Worker            | Address                                          |
 |-------------------|-------------------|--------------------------------------------------|
-| `qubittools_prod` | `qubittools-prod` | https://qubittools-prod.toolsqubit.workers.dev   |
-| `qubittools_dev`  | `qubittools-dev`  | https://qubittools-dev.toolsqubit.workers.dev    |
+| `main`            | `qubittools-prod` | https://qubittools-prod.toolsqubit.workers.dev   |
+| `dev`             | `qubittools-dev`  | https://qubittools-dev.toolsqubit.workers.dev    |
 
 ## How qubittools.bookqubit.com reaches it
 
 `bookqubit.com` is a zone on BookQubit's Cloudflare account, so BookQubit's Worker forwards every request for
 `qubittools.bookqubit.com` to `qubittools-prod` (BookQubit repo: `src/lib/qubittools-forward.js`). It passes the visitor's IP and
 network with a shared key, secret `QT_PROXY_KEY`, which must be the same on `bookqubit-prod` and `qubittools-prod`.
+
+## Automatic deploys
+
+Cloudflare Workers Builds is connected to this repo on the QubitTools account. A push to a branch deploys its Worker:
+
+| Worker            | Branch | Build command        | Deploy command                       | Build variable           |
+|-------------------|--------|----------------------|--------------------------------------|--------------------------|
+| `qubittools-prod` | `main` | `npm run build:cf`   | `npx wrangler deploy`                |                          |
+| `qubittools-dev`  | `dev`  | `npm run build:cf`   | `npx wrangler deploy --env dev`      | `NEXT_PUBLIC_APP_ENV=dev` |
+
+Work on `dev`, check it on the dev address, then merge `dev` into `main` to release.
 
 ## Run locally
 
