@@ -2,10 +2,13 @@
 
 import dynamic from "next/dynamic";
 
+// While a tool's code loads: the rough shape of a tool (a work area and a button) instead of a line of text.
 const Loading = () => (
-  <p className="text-muted py-10 text-center text-sm" role="status">
-    Loading the tool…
-  </p>
+  <div role="status" className="grid gap-3" aria-live="polite">
+    <span className="sr-only">Loading the tool…</span>
+    <div className="skeleton h-44 rounded-2xl" />
+    <div className="skeleton h-11 w-40 rounded-full" />
+  </div>
 );
 const pick = (loader, name) =>
   dynamic(() => loader().then((m) => m[name]), {

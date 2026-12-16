@@ -92,6 +92,7 @@ const CUBE_ICON = { orbit: "globe", shelf: "layers", holo: "sparkles", iso: "gri
 // are switches above the tabs.
 // `appPath` is the app's page under /xx ("/prasang"), for an app whose own address shows its home at "/".
 export default function PrefsMenu({ lang, theme, languages, themes, appPath = "" }) {
+  const books = appPath !== "/qubittools"; // QubitTools has no books: no cover settings, no shelf or settings page
   const tr = t(lang);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [prefsTab, setPrefsTab] = useState("general");
@@ -416,11 +417,13 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
     <div className="space-y-3">
       <section className="space-y-2 pb-2" aria-labelledby="prefs-modes">
         <h3 id="prefs-modes" className="text-sm font-semibold">Modes</h3>
-        {switchRow("kid", "Kid Mode", "Larger text and buttons, rounder shapes and a warm colour. Books stay the same.", kid, (v) => setKidMode(v), "sparkles")}
-        {switchRow("3d", "3D Mode", "Covers and cards with depth and lighting. Uses its own colours.", on3d, (v) => { if (!fest.showing) setMode3d(v); }, "layers")}
+        {switchRow("kid", "Kid Mode", books ? "Larger text and buttons, rounder shapes and a warm colour. Books stay the same." : "Larger text and buttons, rounder shapes and a warm colour.", kid, (v) => setKidMode(v), "sparkles")}
+        {switchRow("3d", "3D Mode", books ? "Covers and cards with depth and lighting. Uses its own colours." : "Cards with depth and lighting. Uses its own colours.", on3d, (v) => { if (!fest.showing) setMode3d(v); }, "layers")}
       </section>
       <h3 className="pt-1 text-sm font-semibold">Page helpers</h3>
       {WIDGET_OPTIONS.map((w) => row(w.id, w.name, w.hint, customPrefs.widgets[w.id], (on) => setWidget(w.id, on)))}
+      {/* Book covers exist only on the book sites; QubitTools has none, so their switch and preview would do nothing. */}
+      {books && (<>
       {row("css-cover", "CSS Book Covers", "Draw covers as lightweight CSS art instead of the cover image. Off shows the real cover images.", cssCover, (on) => setCover({ source: on ? "css" : "original" }))}
 
       {cssCover && (
@@ -479,6 +482,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
           </span>
         </div>
       </div>
+      </>)}
     </div>
   );
 
@@ -636,22 +640,23 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
 
             {/* Footer */}
             <div className="border-t border-[var(--line)] px-[18px] pb-[calc(.85rem+env(safe-area-inset-bottom))] pt-2.5">
-              <div className="grid grid-cols-2 gap-2">
+              <div className={`grid gap-2 ${books ? "grid-cols-2" : "grid-cols-1"}`}>
                 <button type="button" onClick={restoreDefaults} className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[var(--line-strong)] px-2 text-center text-sm font-semibold leading-tight text-[var(--fg)] transition hover:bg-[var(--surface-2)]">
                   <Icon name="refresh" size={15} className="shrink-0" />
                   Restore defaults
                 </button>
-                <Link
+                {/* The shelf and settings page is BookQubit's; QubitTools has no such page. */}
+                {books && <Link
                   href={`/${lang}/settings`}
                   onClick={() => setPrefsOpen(false)}
                   className="flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[var(--fg)] px-2 text-center text-sm font-semibold leading-tight text-[var(--bg)] transition hover:opacity-90"
                 >
                   {labelOr(tr("navSettings"), "navSettings", "All settings")}
                   <Icon name="arrowRight" size={16} className="shrink-0" />
-                </Link>
+                </Link>}
               </div>
               <p role="status" aria-live="polite" className="text-muted text-center text-xs [&:not(:empty)]:mt-1.5">
-                {restored ? "Defaults restored: theme, font, country, widgets, style and covers." : ""}
+                {restored ? `Defaults restored: theme, font, country, widgets${books ? ", style and covers" : " and style"}.` : ""}
               </p>
             </div>
           </aside>

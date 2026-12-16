@@ -19,8 +19,8 @@ export const SECTIONS = {
     links: [{ label: "All games", path: "" }, { label: "Chess", path: "/chess" }, { label: "Bookdle", path: "/bookdle" }],
   },
   qubittools: {
-    id: "qubittools", segment: "qubittools", name: "QubitTools", about: "Free PDF, image, text and network tools", icon: "zap", accent: "#0ea5e9",
-    tagline: "Free online tools for PDFs, images, text and more. They run in your browser, so your files stay private.",
+    id: "qubittools", segment: "qubittools", name: "QubitTools", about: "PDF, image, text and network tools", icon: "zap", accent: "#4f1dff",
+    tagline: "Online tools for PDFs, images, text and more. They run in your browser, so your files stay private.",
     links: [{ label: "All tools", path: "" }, { label: "PDF", path: "?cat=pdf" }, { label: "Image", path: "?cat=image" }, { label: "Text", path: "?cat=text" }, { label: "Markdown", path: "?cat=markdown" }, { label: "Excel tools", path: "?cat=excel" }, { label: "Word tools", path: "?cat=word" }, { label: "Calculators", path: "?cat=calculators" }, { label: "Conversion", path: "?cat=conversion" }, { label: "Calendars", path: "?cat=calendars" }, { label: "Islamic tools", path: "?cat=islamic" }, { label: "Tarot", path: "?cat=tarot" }, { label: "Palmistry", path: "?cat=palmistry" }, { label: "CSS tools", path: "?cat=css" }, { label: "Audio tools", path: "?cat=audio" }, { label: "Music instruments", path: "?cat=music" }, { label: "Sleep sounds", path: "?cat=sleep" }, { label: "Biology", path: "?cat=biology" }, { label: "Chemistry", path: "?cat=chemistry" }, { label: "Numerology", path: "?cat=numerology" }, { label: "Astrology", path: "?cat=astrology" }, { label: "Love", path: "?cat=love" }, { label: "Pets", path: "?cat=pets" }, { label: "Automation", path: "?cat=automation" }, { label: "Utilities", path: "?cat=utility" }, { label: "Share", path: "?cat=share" }, { label: "Network", path: "?cat=network" }, { label: "Code", path: "?cat=code" }],
   },
   academy: {

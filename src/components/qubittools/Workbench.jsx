@@ -35,7 +35,7 @@ export default function Workbench({ tools, lang }) {
     <div className="flex flex-wrap items-center gap-2">
       <span className="flex w-20 shrink-0 items-center gap-1.5 text-sm font-bold text-[var(--muted)]"><Icon name={icon} size={14} />{label}</span>
       {items.map((t) => (
-        <Link key={t.id} href={`/${lang}/qubittools/${t.id}`} prefetch={false} className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] ps-1.5 pe-3 text-sm font-semibold text-[var(--fg)] hover:border-[#0ea5e9]">
+        <Link key={t.id} href={`/${lang}/qubittools/${t.id}`} prefetch={false} className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] ps-1.5 pe-3 text-sm font-semibold text-[var(--fg)] hover:border-[var(--qt-accent)]">
           <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg text-white" style={{ background: t.tone }}><Icon name={t.icon} size={15} /></span>{t.name}
         </Link>
       ))}

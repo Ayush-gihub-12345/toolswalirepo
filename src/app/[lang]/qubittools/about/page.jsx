@@ -27,9 +27,9 @@ const ROWS = [
 export default async function ToolsAbout() {
   const lang = await getLang();
   return (
-    <div className="ab" style={{ "--ab": "var(--app-accent, #0ea5e9)" }}>
+    <div className="ab" style={{ "--ab": "var(--app-accent, #4f1dff)" }}>
       <h1>About QubitTools</h1>
-      <p className="mt-3 text-lg">{QUBIT_TOOLS.length} free tools with no account. Here is what each kind does with what you give it.</p>
+      <p className="mt-3 text-lg">{QUBIT_TOOLS.length} tools with no account. Here is what each kind does with what you give it.</p>
       <div className="overflow-x-auto">
         <table className="ab-sheet">
           <thead><tr><th scope="col">Kind</th><th scope="col">Tools</th><th scope="col">Where your data goes</th></tr></thead>

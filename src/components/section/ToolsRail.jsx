@@ -34,7 +34,7 @@ function ToolItem({ tool, base, active, onRemove, removeLabel }) {
 
 function Heading({ icon, children, action }) {
   return (
-    <div className="relative mt-1 flex shrink-0 items-center gap-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+    <div className="relative mt-1 flex shrink-0 items-center gap-3 py-1 text-xs font-bold text-[var(--muted)]">
       <span className="grid w-[43px] shrink-0 place-items-center"><Icon name={icon} size={14} /></span>
       <span className="rail-label whitespace-nowrap">{children}</span>
       {action}

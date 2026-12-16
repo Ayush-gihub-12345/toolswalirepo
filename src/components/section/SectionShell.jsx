@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PlatformHeader, { appAddresses } from "@/components/section/PlatformHeader";
 import ToolsRail from "@/components/section/ToolsRail";
+import ToolsFooter from "@/components/section/ToolsFooter";
 import { BrandMark } from "@/components/Logo";
 import BackToTop from "@/customization/widgets/BackToTop";
 import { SurpriseProvider } from "@/components/surprise/SurpriseMe";
@@ -21,6 +22,7 @@ export default async function SectionShell({ section, children }) {
           {section.id === "qubittools" && <ToolsRail base={base} />}
           <main id="main-content" className="min-w-0 flex-1">{children}</main>
         </div>
+        {section.id === "qubittools" ? <ToolsFooter section={section} base={base} home={home} mainHref={mainHref} /> : (
         <footer className="mt-auto border-t border-[var(--line)] bg-[var(--surface)] py-8">
           <div className="container-bq flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -38,6 +40,7 @@ export default async function SectionShell({ section, children }) {
             </nav>
           </div>
         </footer>
+        )}
         <BackToTop app={section.id} />
       </SurpriseProvider>
     </>

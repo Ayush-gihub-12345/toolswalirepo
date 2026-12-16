@@ -2,93 +2,22 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon";
 import AppMenu from "@/components/AppMenu";
 import AuthButton from "@/components/AuthButton";
 import PrefsMenu from "@/components/layout/PrefsMenu";
 import HeaderSearch from "@/components/section/HeaderSearch";
+import ToolSearch from "@/components_qubittools/ToolSearch";
+import { catLook } from "@/components_qubittools/look";
+import { POPULAR } from "@/components_qubittools/popular";
+import { readRecent } from "@/components/qubittools/Workbench";
 import { BrandMark } from "@/components/Logo";
-import { QUBIT_TOOLS, THEMES, TOOL_CATEGORIES, searchTools } from "@/lib/qubit-tools.js";
+import { QUBIT_TOOLS, THEMES, TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 
 // QubitTools' own header. On a desktop it is two rows: the logo, one wide search box and your account on the first; the
 // Tools menu and a chip for every kind of tool on the second. On a phone it is the shared single row with a chip strip.
 // Its background is solid on purpose: a backdrop filter would trap the fixed preferences drawer.
-
-const POPULAR = ["merge-pdf", "compress-image", "word-counter", "json-formatter", "qr-code", "emi-calculator"];
-
-// Name matches first (starting with the words typed, then containing them), then matches in the description or keywords.
-function rank(q) {
-  const s = q.trim().toLowerCase();
-  if (!s) return POPULAR.map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean);
-  const score = (t) => { const n = t.name.toLowerCase(); return n.startsWith(s) ? 0 : n.split(/\s+/).some((w) => w.startsWith(s)) ? 1 : n.includes(s) ? 2 : 3; };
-  return searchTools(s).map((t) => [score(t), t]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 8);
-}
-
-function ToolSearch({ base }) {
-  const router = useRouter();
-  const box = useRef(null);
-  const input = useRef(null);
-  const [q, setQ] = useState("");
-  const [open, setOpen] = useState(false);
-  const [at, setAt] = useState(0);
-  const list = useMemo(() => rank(q), [q]);
-  useEffect(() => { setAt(0); }, [q]);
-  useEffect(() => {
-    const keys = (e) => {
-      const typing = /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable;
-      if (e.key === "/" && !typing && input.current && input.current.offsetParent) { e.preventDefault(); input.current.focus(); setOpen(true); }
-    };
-    const away = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
-    document.addEventListener("keydown", keys);
-    document.addEventListener("mousedown", away);
-    return () => { document.removeEventListener("keydown", keys); document.removeEventListener("mousedown", away); };
-  }, []);
-  const go = (t) => { setOpen(false); setQ(""); input.current?.blur(); router.push(`${base}/${t.id}`); };
-  const onKey = (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setAt((i) => Math.min(i + 1, list.length - 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setAt((i) => Math.max(i - 1, 0)); }
-    else if (e.key === "Enter") { e.preventDefault(); if (list[at]) go(list[at]); }
-    else if (e.key === "Escape") { setOpen(false); input.current?.blur(); }
-  };
-  const showList = open && (list.length > 0 || q.trim());
-  return (
-    <div ref={box} className="relative w-full">
-      <form role="search" onSubmit={(e) => e.preventDefault()} className="relative">
-        <Icon name="search" size={17} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
-        <input
-          ref={input} value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
-          type="text" role="combobox" aria-expanded={!!showList} aria-controls="tool-search-list" aria-autocomplete="list" aria-activedescendant={showList && list[at] ? `tool-opt-${list[at].id}` : undefined}
-          aria-label={`Search ${QUBIT_TOOLS.length} tools`} placeholder={`Search ${QUBIT_TOOLS.length} tools, like PDF, EMI or DNA`} autoComplete="off" spellCheck={false} enterKeyHint="go"
-          className="h-11 w-full rounded-full border border-[var(--line)] bg-[var(--surface)] ps-11 pe-12 text-sm text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--ring)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--ring)_25%,transparent)]"
-        />
-        {q ? (
-          <button type="button" aria-label="Clear search" onClick={() => { setQ(""); input.current?.focus(); }} className="absolute end-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-[var(--muted)] hover:bg-[var(--surface-2)]"><Icon name="x" size={14} /></button>
-        ) : (
-          <kbd aria-hidden className="pointer-events-none absolute end-4 top-1/2 -translate-y-1/2 rounded border border-[var(--line)] px-1.5 text-xs text-[var(--muted)]">/</kbd>
-        )}
-      </form>
-      {showList && (
-        <div className="absolute inset-x-0 top-[calc(100%+8px)] z-10 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] shadow-2xl">
-          {!q.trim() && <p className="px-4 pt-3 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Popular</p>}
-          <ul id="tool-search-list" role="listbox" aria-label="Tools" className="max-h-[60vh] overflow-y-auto p-2">
-            {list.map((t, i) => (
-              <li key={t.id} id={`tool-opt-${t.id}`} role="option" aria-selected={i === at}>
-                <Link href={`${base}/${t.id}`} prefetch={false} onClick={() => { setOpen(false); setQ(""); }} onMouseEnter={() => setAt(i)}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-2 ${i === at ? "bg-[var(--surface-2)]" : ""}`}>
-                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white" style={{ background: t.tone }}><Icon name={t.icon} size={17} /></span>
-                  <span className="min-w-0 flex-1"><b className="block truncate text-sm">{t.name}</b><span className="block truncate text-xs text-[var(--muted)]">{t.about}</span></span>
-                  <span className="text-xs text-[var(--muted)]">{TOOL_CATEGORIES.find((c) => c.id === t.cat)?.label}</span>
-                </Link>
-              </li>
-            ))}
-            {q.trim() && list.length === 0 && <li className="p-4 text-center text-sm text-[var(--muted)]">No tool matches “{q.trim()}”. Try a shorter word.</li>}
-          </ul>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function ToolsHeader({ section, lang, home, mainHref, labels, canSignIn, prefs, search }) {
   const pathname = usePathname() || "";
@@ -202,7 +131,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
       if (open) { setDrop(null); return; }
       const r = e.currentTarget.parentElement.getBoundingClientRect();
       setMenu(false);
-      setDrop({ id: cat, left: Math.max(8, Math.min(r.left, window.innerWidth - 296)), top: r.bottom + 6 });
+      setDrop({ id: cat, left: Math.max(8, Math.min(r.left, window.innerWidth - 328)), top: r.bottom + 6 });
     };
     return (
       <div key={l.label} data-mine={mine ? "true" : undefined}
@@ -217,6 +146,16 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
     );
   };
   const toolsByCat = useMemo(() => TOOL_CATEGORIES.map((c) => ({ ...c, tools: QUBIT_TOOLS.filter((t) => t.cat === c.id) })), []);
+  // The Tools menu's side column: what you used last (read when it opens), else the popular tools.
+  const [recentIds, setRecentIds] = useState([]);
+  useEffect(() => { if (menu) setRecentIds(readRecent()); }, [menu]);
+  const sideTools = (recentIds.length ? recentIds : POPULAR).map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean).slice(0, 5);
+  const toolRow = (t, onPick) => (
+    <Link href={`${base}/${t.id}`} prefetch={false} onClick={onPick} aria-current={here?.id === t.id ? "page" : undefined} className={`menu-item !py-1.5 ${here?.id === t.id ? "font-bold" : ""}`}>
+      <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-white" style={{ background: t.tone }}><Icon name={t.icon} size={13} /></span>
+      <span className="truncate text-sm">{t.name}</span>
+    </Link>
+  );
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]">
@@ -232,9 +171,10 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
           </button>
           {apps && <AppMenu current={section.id} onClose={() => setApps(false)} className="animate-pop top-[calc(100%+10px)]" hrefs={{ books: mainHref, [section.id]: home }} />}
         </div>
-        <div className="mx-auto hidden w-full max-w-2xl md:block"><ToolSearch base={base} /></div>
+        {/* On the hub's home page the big search in the page replaces this one. */}
+        <div className="mx-auto hidden w-full max-w-2xl md:block">{!(atHome && !query) && <ToolSearch base={base} />}</div>
         <div className="ms-auto flex shrink-0 items-center justify-end gap-2 md:ms-0 lg:w-56">
-          <div className="md:hidden">{search && <HeaderSearch id={section.id} shortcut={false} {...search} />}</div>
+          <div className="md:hidden">{search && !(atHome && !query) && <HeaderSearch id={section.id} shortcut={false} {...search} />}</div>
           {prefs && <PrefsMenu lang={lang} theme={prefs.theme} languages={prefs.languages} themes={prefs.themes} appPath={`/${section.segment}`} />}
           <AuthButton labels={labels} mainHref={mainHref} canSignIn={canSignIn} />
         </div>
@@ -265,32 +205,45 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
         </div>
         {menu && (
           <div id="tools-menu" className="animate-pop absolute inset-x-0 top-full max-h-[calc(100vh-8rem)] overflow-y-auto border-b border-[var(--line)] bg-[var(--bg)] shadow-2xl">
-            <div className="container-bq flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-4 pt-5">
-              <span className="me-1 text-sm font-bold text-[var(--muted)]">Suggested for</span>
+            {/* Below lg the tool sets sit in a row above the kinds; from lg they get the side column. */}
+            <div className="container-bq flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-4 pt-5 lg:hidden">
+              <span className="me-1 text-sm font-bold text-[var(--muted)]">Tool sets</span>
               {THEMES.map((th) => (
                 <Link key={th.id} href={`${base}?for=${th.id}`} prefetch={false} className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] ps-1.5 pe-3 text-sm font-semibold text-[var(--fg)] hover:bg-[var(--surface-2)]">
                   <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full text-white" style={{ background: th.tone }}><Icon name={th.icon} size={13} /></span>{th.label}
                 </Link>
               ))}
             </div>
-            <div className="container-bq grid grid-cols-2 gap-x-6 gap-y-6 py-6 lg:grid-cols-3 xl:grid-cols-4">
-              {toolsByCat.map((c) => (
-                <section key={c.id} className="min-w-0">
-                  <Link href={`${base}?cat=${c.id}`} prefetch={false} className="mb-1 flex items-baseline gap-2 px-2 text-sm font-bold text-[var(--fg)] hover:underline">
-                    {c.label}<span className="text-xs font-semibold text-[var(--muted)]">{c.tools.length}</span>
-                  </Link>
-                  <ul>
-                    {c.tools.map((t) => (
-                      <li key={t.id}>
-                        <Link href={`${base}/${t.id}`} prefetch={false} aria-current={here?.id === t.id ? "page" : undefined} className={`menu-item !py-1.5 ${here?.id === t.id ? "font-bold" : ""}`}>
-                          <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-white" style={{ background: t.tone }}><Icon name={t.icon} size={13} /></span>
-                          <span className="truncate text-sm">{t.name}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+            <div className="container-bq grid gap-8 py-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
+              <aside className="hidden border-e border-[var(--line)] pe-6 lg:block">
+                <h2 className="px-2 text-sm font-bold text-[var(--muted)]">Tool sets</h2>
+                <ul className="mt-1">
+                  {THEMES.map((th) => (
+                    <li key={th.id}>
+                      <Link href={`${base}?for=${th.id}`} prefetch={false} className="menu-item !py-1.5">
+                        <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-white" style={{ background: th.tone }}><Icon name={th.icon} size={14} /></span>
+                        <span className="truncate text-sm font-semibold">{th.label}</span><span className="ms-auto text-xs text-[var(--muted)]">{th.tools.length}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <h2 className="mt-6 px-2 text-sm font-bold text-[var(--muted)]">{recentIds.length ? "Recently used" : "Popular"}</h2>
+                <ul className="mt-1">{sideTools.map((t) => <li key={t.id}>{toolRow(t)}</li>)}</ul>
+              </aside>
+              <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-3 xl:grid-cols-4">
+                {toolsByCat.map((c) => {
+                  const l = catLook(c.id);
+                  return (
+                    <section key={c.id} className="min-w-0">
+                      <Link href={`${base}?cat=${c.id}`} prefetch={false} className="group mb-1 flex items-center gap-2 px-2 text-sm font-bold text-[var(--fg)]">
+                        <span aria-hidden className="qt-cat-icon !h-7 !w-7 !rounded-lg" style={{ "--tone": l.tone }}><Icon name={l.icon} size={14} /></span>
+                        <span className="truncate group-hover:underline">{c.label}</span><span className="text-xs font-semibold text-[var(--muted)]">{c.tools.length}</span>
+                      </Link>
+                      <ul>{c.tools.map((t) => <li key={t.id}>{toolRow(t)}</li>)}</ul>
+                    </section>
+                  );
+                })}
+              </div>
             </div>
           </div>
         )}
@@ -300,22 +253,26 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
       {drop && (() => {
         const c = toolsByCat.find((x) => x.id === drop.id);
         if (!c) return null;
+        const l = catLook(c.id);
+        const pick = () => setDrop(null);
         return (
           <div data-chip-drop role="menu" aria-label={`${c.label} tools`} style={{ left: drop.left, top: drop.top }}
-            className="animate-pop fixed z-[60] max-h-[min(70vh,30rem)] w-72 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-2 shadow-2xl">
-            <Link href={`${base}?cat=${c.id}`} prefetch={false} role="menuitem" onClick={() => setDrop(null)} className="menu-item !py-1.5 font-bold">
-              <span className="truncate text-sm">All {c.label}</span><span className="ms-auto text-xs font-semibold text-[var(--muted)]">{c.tools.length}</span>
+            className="animate-pop fixed z-[60] flex max-h-[min(75vh,34rem)] w-80 max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] shadow-2xl">
+            <Link href={`${base}?cat=${c.id}`} prefetch={false} role="menuitem" onClick={pick} className="flex shrink-0 items-start gap-3 border-b border-[var(--line)] bg-[var(--surface)] p-3 hover:bg-[var(--surface-2)]">
+              <span aria-hidden className="qt-cat-icon" style={{ "--tone": l.tone }}><Icon name={l.icon} size={18} /></span>
+              <span className="min-w-0"><b className="block text-sm">{c.label}</b><span className="block text-xs leading-snug text-[var(--muted)]">{c.about}</span></span>
             </Link>
-            <ul>
+            <ul className="min-h-0 flex-1 overflow-y-auto p-1.5">
               {c.tools.map((t) => (
                 <li key={t.id}>
-                  <Link href={`${base}/${t.id}`} prefetch={false} role="menuitem" onClick={() => setDrop(null)} aria-current={here?.id === t.id ? "page" : undefined} className={`menu-item !py-1.5 ${here?.id === t.id ? "font-bold" : ""}`}>
-                    <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-white" style={{ background: t.tone }}><Icon name={t.icon} size={13} /></span>
-                    <span className="truncate text-sm">{t.name}</span>
+                  <Link href={`${base}/${t.id}`} prefetch={false} role="menuitem" onClick={pick} aria-current={here?.id === t.id ? "page" : undefined} className="menu-item !items-start !py-2">
+                    <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white" style={{ background: t.tone }}><Icon name={t.icon} size={15} /></span>
+                    <span className="min-w-0"><span className={`block truncate text-sm ${here?.id === t.id ? "font-bold" : "font-semibold"}`}>{t.name}</span><span className="block truncate text-xs text-[var(--muted)]">{t.about}</span></span>
                   </Link>
                 </li>
               ))}
             </ul>
+            <Link href={`${base}?cat=${c.id}`} prefetch={false} role="menuitem" onClick={pick} className="qt-link shrink-0 border-t border-[var(--line)] px-4 py-2.5 text-sm">See all {c.tools.length} {c.tools.length === 1 ? "tool" : "tools"}</Link>
           </div>
         );
       })()}

@@ -46,7 +46,7 @@ const APPS = [
   { id: "apexcomic", name: "Apex Comic", about: "Our own web comic universe", icon: "sparkles", iconTone: "text-[#e0348a]", nameTone: "text-[#e0348a]", path: "apex-comic" },
   { id: "anime", name: "AnimeQubit", about: "Anime picks, made for you", icon: "sparkles", iconTone: "text-[#c026d3]", nameTone: "text-[#c026d3]", path: "anime" },
   { id: "play", name: "Apex Play", about: "Book games and chess", icon: "dice", iconTone: "text-[#0e9f6e]", nameTone: "text-[#0e9f6e]", path: "playables" },
-  { id: "qubittools", name: "QubitTools", about: "Free PDF, text and network tools", icon: "zap", iconTone: "text-[#0ea5e9]", nameTone: "text-[#0ea5e9]", path: "qubittools" },
+  { id: "qubittools", name: "QubitTools", about: "PDF, text and network tools", icon: "zap", iconTone: "text-[#4f1dff] dark:text-[#b3a3ff]", nameTone: "text-[#4f1dff] dark:text-[#b3a3ff]", path: "qubittools" },
   { id: "academy", name: "BookQubit Academy", about: "Courses, coming soon", icon: "trophy", iconTone: "text-[#d97706]", nameTone: "text-[#d97706]", path: "academy" },
 ];
 

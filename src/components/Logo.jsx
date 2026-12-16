@@ -3,12 +3,11 @@
 //   books    violet, the "bq" monogram whose q-tail is a speech bubble
 //   chapters a picture, not a drawing (Picture below)
 //   prasang  a picture, not a drawing (Picture below)
-//   comics   a picture, not a drawing      play     green, a play button      qubittools  blue, wrench and screwdriver
+//   comics   a picture, not a drawing      play     green, a play button      qubittools  violet, a Q with a T for its tail
 //   academy  amber, a cap over a book      think    violet, a thought cloud   anime       a picture, not a drawing (Picture below)
 //   apexcomic  pink to blue, a speech bubble with an A
 // The colours are fixed: a logo does not change with the theme. On the dev deployment every tile is red with yellow
 // shapes, so it is never mistaken for the live site.
-import { useId } from "react";
 import { isDevEnv } from "@/lib/env";
 
 export const MARKS = {
@@ -17,7 +16,7 @@ export const MARKS = {
   prasang: { name: "Prasang", from: "#5c9e14", to: "#0b5a2a" },
   comics: { name: "ComicQubit", from: "#ff5a5f", to: "#b4232a" },
   play: { name: "Apex Play", from: "#16c98d", to: "#047857" },
-  qubittools: { name: "QubitTools", from: "#38bdf8", to: "#0369a1" },
+  qubittools: { name: "QubitTools", from: "#4f1dff", to: "#4f1dff" },
   academy: { name: "BookQubit Academy", from: "#fbbf24", to: "#b45309" },
   think: { name: "Kan't Think", from: "#a78bfa", to: "#6d28d9" },
   anime: { name: "AnimeQubit", from: "#ff5fa2", to: "#7c3aed" },
@@ -25,6 +24,8 @@ export const MARKS = {
 };
 
 /** The white shapes of each mark on a 100 x 100 tile. `ink` is the glyph colour, `cut` the colour of cut-outs. */
+const QT_TILE = "#4f1dff";
+
 export function markShapes(app, ink = "#fff", cut = null) {
   if (app === "play") return <path fill={ink} stroke={ink} strokeWidth="10" strokeLinejoin="round" d="M38 27 74 50 38 73Z" />;
   if (app === "apexcomic") return (
@@ -35,19 +36,15 @@ export function markShapes(app, ink = "#fff", cut = null) {
     </>
   );
   if (app === "qubittools") return (
-    <>
-      {/* a screwdriver and a wrench, crossed */}
-      <g transform="rotate(-45 50 50)">
-        <rect x="46.5" y="19" width="7" height="42" fill={ink} />
-        <path fill={ink} d="M45 11h10l-1.5 10h-7Z" />
-        <rect x="42" y="55" width="16" height="33" rx="7" fill={ink} />
-        <path stroke={cut || "#0b78b5"} strokeWidth="2.6" strokeLinecap="round" d="M47 63v18M53 63v18" />
-      </g>
-      <g transform="rotate(45 50 50)">
-        <path fill={ink} stroke={cut || "#0b78b5"} strokeWidth="3" paintOrder="stroke" strokeLinejoin="round" d="M44 46V44.6A18 18 0 0 1 42 12.9V26L50 31 58 26V12.9A18 18 0 0 1 56 44.6V83a6 6 0 0 1-12 0Z" />
-        <circle cx="50" cy="80" r="2.6" fill={cut || "#0b78b5"} />
-      </g>
-    </>
+    // A Q whose tail is the stem of a T, with a cyan dot: drawn on a 1024 grid, cropped tight to the mark.
+    <g transform="scale(0.172414) translate(-227 -220)">
+      <path fill={ink} fillRule="evenodd" d="M297 510a212 212 0 1 0 424 0a212 212 0 1 0-424 0ZM347 510a162 162 0 1 0 324 0a162 162 0 1 0-324 0Z" />
+      {/* the gap in the ring where the tail leaves it, in the tile's colour */}
+      <path fill={cut || QT_TILE} d="M534 608 606 536 776 706 704 778Z" />
+      <path fill={ink} d="M494 534 532 496 739 703H663Z" />
+      <path fill={ink} d="M424 573 570 426 602 458 456 605Z" />
+      <circle cx="450" cy="452" r="32" fill={cut ? ink : "#00d8ff"} />
+    </g>
   );
   if (app === "academy") return (
     <>
@@ -102,13 +99,12 @@ export function BrandMark({ app = "books", size = 40, className = "", title }) {
   if (app in PICTURES) return <Picture app={app} size={size} className={className} title={title} />;
   const m = MARKS[app] || MARKS.books;
   const dev = isDevEnv();
-  // One gradient id per drawing: with a shared id, a copy inside a hidden element leaves the others unpainted.
-  const id = `mark-${app}-${useId().replace(/:/g, "")}`;
+  // The tile is the svg's own CSS background, not an SVG gradient: a gradient needs an id, and useId() came out
+  // different on the server and in the browser, which broke hydration on every page.
+  const tile = { background: dev ? "#b91c1c" : `linear-gradient(to bottom left, ${m.from}, ${m.to})`, borderRadius: "22%" };
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} className={`shrink-0 ${className}`}
+    <svg viewBox="0 0 100 100" width={size} height={size} className={`shrink-0 ${className}`} style={tile}
       role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      {!dev && <defs><linearGradient id={id} x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor={m.from} /><stop offset="1" stopColor={m.to} /></linearGradient></defs>}
-      <rect width="100" height="100" rx="22" fill={dev ? "#b91c1c" : `url(#${id})`} />
       {markShapes(app, dev ? "#ffdd00" : "#fff", dev ? "#b91c1c" : null)}
     </svg>
   );
