@@ -33,6 +33,33 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
   const [drop, setDrop] = useState(null); // the open chip dropdown: { id, left, top }
   const [edge, setEdge] = useState({ l: false, r: false }); // is there more chips hidden to the left or right?
   useEffect(() => { setMenu(false); setDrop(null); }, [pathname, query]);
+
+  // Scrolling down the page slides the header out of the way; any scroll back up brings it back. It stays put near
+  // the top, while a menu or dropdown is open, and while something in it has focus (typing in the search).
+  const headerRef = useRef(null);
+  const [hidden, setHidden] = useState(false);
+  const holdOpen = apps || menu || !!drop;
+  useEffect(() => {
+    let last = window.scrollY, travel = 0, frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY, d = y - last;
+      last = y;
+      if (y < 120 || holdOpen || headerRef.current?.contains(document.activeElement)) { travel = 0; setHidden(false); return; }
+      travel = Math.sign(d) === Math.sign(travel) ? travel + d : d; // distance moved in one direction
+      if (travel > 24) setHidden(true);
+      else if (travel < -12) setHidden(false);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
+  }, [holdOpen]);
+  useEffect(() => { if (holdOpen) setHidden(false); }, [holdOpen]);
+  // The side rail and sticky asides read this to move up into the space the header leaves.
+  useEffect(() => {
+    document.documentElement.classList.toggle("qt-nav-hidden", hidden);
+    return () => document.documentElement.classList.remove("qt-nav-hidden");
+  }, [hidden]);
   useEffect(() => {
     if (!apps && !menu) return;
     const away = (e) => {
@@ -158,7 +185,11 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]">
+    <header
+      ref={headerRef}
+      onFocusCapture={() => setHidden(false)}
+      className={`qt-nav sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)] ${hidden ? "qt-nav-off" : ""}`}
+    >
       <div className="container-bq flex h-14 items-center gap-3 lg:h-16">
         <div ref={appBox} className="relative flex shrink-0 items-center gap-1 lg:w-56">
           <Link href={home} prefetch={false} className="flex items-center gap-2 text-base font-bold tracking-tight text-[var(--fg)]">

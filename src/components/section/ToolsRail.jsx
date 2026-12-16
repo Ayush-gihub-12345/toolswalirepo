@@ -59,7 +59,7 @@ export default function ToolsRail({ base }) {
   const pinned = (list || []).filter((x) => x.kind === "tool" && x.save).map((x) => BY_ID.get(idOf(x.href))).filter(Boolean);
   const used = recent.map((id) => BY_ID.get(id)).filter((t) => t && !pinned.includes(t)).slice(0, 8);
   return (
-    <nav aria-label="Your workbench" className="side-rail sticky top-[114px] z-30 hidden h-[calc(100dvh-114px)] w-16 shrink-0 lg:block">
+    <nav aria-label="Your workbench" className="side-rail qt-under-nav sticky top-[var(--qt-nav-h)] z-30 hidden h-[calc(100dvh-var(--qt-nav-h))] w-16 shrink-0 lg:block">
       <div className="rail-panel absolute inset-y-0 start-0 flex flex-col overflow-hidden border-e border-[var(--line)] px-2.5 pb-3 pt-4">
         <div className="no-scrollbar flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden">
           <Link href={base} prefetch={false} title="All tools" aria-current={atHome ? "page" : undefined} data-active={atHome ? "true" : "false"}

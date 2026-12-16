@@ -84,7 +84,7 @@ export default async function ToolPage({ params }) {
           )}
         </section>
         {sameKind.length > 0 && (
-          <aside aria-labelledby="more-h" className="lg:sticky lg:top-28 lg:self-start">
+          <aside aria-labelledby="more-h" className="qt-under-nav lg:sticky lg:top-[calc(var(--qt-nav-h)+1rem)] lg:self-start">
             <div className="flex items-baseline justify-between gap-3">
               <h2 id="more-h" className="text-xl font-extrabold tracking-tight">{cat ? `More in ${cat.label}` : "More tools"}</h2>
               {sameKind.length > 6 && cat && <Link href={`${base}?cat=${cat.id}`} prefetch={false} className="qt-link shrink-0 text-sm">All {sameKind.length + 1}</Link>}
