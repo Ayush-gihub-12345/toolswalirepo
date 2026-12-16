@@ -1,0 +1,93 @@
+/* Generated book covers ("CSS design"), drawn by components/CoverArt.jsx from customization/designs/cover-engine.js.
+ * Ported from the Cover Studio prototype. Every class is prefixed cv- so nothing collides with the site's .cover,
+ * .badge, .card and friends. Sizes use cqw (1% of the cover's width), so one cover scales from a 60px thumbnail to
+ * the big hero. Unlayered on purpose: these must win over the @layer rules in the theme.
+ *
+ * Structure:  .cv-root (container, effect class cv-fx-*)  >  .cv-face (layout cv-l0..7, theme cv-th-*)  >
+ *             .cv-deco, art (.cv-art shapes | .cv-scene), .cv-label (.cv-t title, .cv-a author)      + .cv-ribbon
+ */
+.cv-root { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: inline-size; background: var(--surface-3); }
+.cv-face { position: absolute; inset: 0; color: var(--ink); background: var(--bg); font-family: var(--font); }
+.cv-deco { position: absolute; inset: 0; opacity: .22; background: var(--pat); background-size: var(--ps) var(--ps); }
+.cv-art { position: absolute; left: var(--ax); top: var(--ay); width: var(--as); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(var(--rot)); filter: drop-shadow(0 3cqw 4cqw #0005); }
+.cv-shape, .cv-shape2 { position: absolute; inset: 0; background: var(--c1); clip-path: var(--clip); border-radius: var(--rad); -webkit-mask: var(--mask); mask: var(--mask); }
+.cv-shape2 { background: var(--c2); transform: translate(var(--dx), var(--dy)) scale(var(--sc)); opacity: .85; }
+.cv-label { position: absolute; display: flex; flex-direction: column; gap: 3cqw; text-align: center; justify-content: center; }
+.cv-t { font-size: var(--fs); font-weight: 800; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: normal; padding-block: .06em; }
+.cv-a { font-size: 6.2cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* layouts: where the title and the art sit */
+.cv-l0 .cv-label { left: 8%; right: 8%; top: 7%; } .cv-l0 { --ax: 50%; --ay: 66%; }
+.cv-l1 .cv-label { left: 8%; right: 8%; bottom: 7%; } .cv-l1 { --ax: 50%; --ay: 34%; }
+.cv-l2 .cv-label { left: 0; right: 0; top: 56%; padding: 6cqw 8cqw; background: var(--panel); } .cv-l2 { --ax: 50%; --ay: 29%; }
+.cv-l3 .cv-label { left: 11%; right: 11%; top: 8%; padding: 5cqw; background: var(--panel); border: 1cqw double currentColor; } .cv-l3 { --ax: 50%; --ay: 70%; }
+.cv-l4 .cv-label { left: 10%; right: 6%; bottom: 8%; text-align: left; } .cv-l4 { --ax: 66%; --ay: 30%; }
+.cv-l5 .cv-label { left: 9%; right: 9%; bottom: 6%; padding: 6cqw; border-radius: 50cqw 50cqw 4cqw 4cqw; padding-top: 11cqw; background: var(--panel); } .cv-l5 { --ax: 50%; --ay: 30%; }
+.cv-l6 .cv-label { left: 8%; right: 24%; top: 8%; text-align: left; } .cv-l6 { --ax: 60%; --ay: 68%; }
+.cv-l7 .cv-label { left: 6%; right: 6%; top: 36%; padding: 5cqw; background: var(--panel); transform: rotate(-6deg); } .cv-l7 { --ax: 50%; --ay: 18%; }
+.cv-l7 .cv-art { width: 28cqw; }
+
+/* category art and icon art fill the cover's lower (or upper) part; the title takes the rest */
+.cv-scene { position: absolute; left: 0; top: 35%; width: 100cqw; height: 96cqw; }
+.cv-scene i { position: absolute; display: block; font-style: normal; }
+.cv-scene i.cv-sym { background: var(--fill); -webkit-mask: var(--icon) center/contain no-repeat; mask: var(--icon) center/contain no-repeat; }
+.cv-low .cv-scene { top: 2%; }
+.cv-face.cv-scened .cv-label { left: 7%; right: 7%; top: 5%; bottom: auto; transform: none; text-align: center; }
+.cv-face.cv-scened.cv-low .cv-label { top: auto; bottom: 5%; }
+.cv-scened .cv-t { font-size: min(var(--fs), 9.6cqw); }
+
+/* effects. cv-fx-3d is a hardcover look (hinge, page edge, stacked shadows): the site's covers sit in rounded,
+   clipped frames and the hero already tilts with the pointer, so the book is not rotated here. */
+.cv-fx-3d .cv-face::after, .cv-fx-flat .cv-face::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, #0007, #fff4, #0000); }
+.cv-fx-3d::after { content: ""; position: absolute; z-index: 2; top: 2.5%; bottom: 2.5%; right: 0; width: 3.2%; background: repeating-linear-gradient(90deg, #fff 0 1px, #cfc8b8 1px 3px); box-shadow: -1cqw 0 2cqw #0004; }
+.cv-fx-3d .cv-face { box-shadow: inset -3cqw 0 4cqw -2cqw #0007, inset 0 -4cqw 5cqw -3cqw #0006; }
+.cv-fx-3d .cv-art, .cv-fx-3d .cv-scene { filter: drop-shadow(1px 1px 0 #0006) drop-shadow(2px 2px 0 #0005) drop-shadow(5px 8px 5px #0006); }
+.cover:has(.cv-fx-clay) { border-radius: 22px !important; box-shadow: 10px 12px 22px #5555774d; }
+.cv-fx-clay { border-radius: 22px; }
+.cv-fx-clay .cv-face::after { content: ""; position: absolute; inset: 0; border-radius: 22px; box-shadow: inset 7px 7px 13px #fffb, inset -8px -9px 15px #0003; pointer-events: none; }
+.cv-fx-clay .cv-label { border-radius: 14px; box-shadow: inset 3px 3px 6px #fffc, inset -3px -3px 6px #0002, 0 5px 9px #0002; background: var(--panel); padding-block: 5cqw; }
+.cv-fx-clay .cv-t, .cv-fx-clay .cv-a { padding: 0 3cqw; }
+.cv-fx-glass .cv-label { background: #ffffff2e; backdrop-filter: blur(7px); border: 1px solid #fff7; border-radius: 10px; padding-block: 5cqw; }
+.cv-fx-glass .cv-t, .cv-fx-glass .cv-a { padding: 0 3cqw; }
+.cv-fx-foil .cv-t { background: linear-gradient(110deg, #a97c25, #fff3b0 35%, #c9992f 55%, #fff8d0 75%, #a97c25); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 1px #000); background-size: 200% 100%; animation: cv-shine 4s linear infinite; margin: 0 3cqw; }
+.cv-fx-foil .cv-a { color: #ffe9a3; margin: 0 3cqw; }
+.cv-fx-foil .cv-label { background: #111c; padding-block: 5cqw; }
+@keyframes cv-shine { to { background-position: 200% 0; } }
+
+/* library themes */
+.cv-th-leather .cv-deco { opacity: .35; background: repeating-radial-gradient(circle at 30% 20%, #0006 0 1px, #0000 1px 4px), repeating-radial-gradient(circle at 70% 80%, #fff3 0 1px, #0000 1px 5px); }
+.cv-th-leather::before { content: ""; position: absolute; inset: 5cqw; border: 1px dashed #e8c98a; border-radius: 4px; box-shadow: 0 0 0 2cqw #0002; z-index: 1; }
+.cv-th-leather .cv-t { text-shadow: 0 -1px 1px #000a, 0 1px 0 #fff5; }
+.cv-th-cloth .cv-deco { opacity: .3; background: repeating-linear-gradient(0deg, #fff5 0 1px, #0000 1px 3px), repeating-linear-gradient(90deg, #0005 0 1px, #0000 1px 3px); }
+.cv-th-cloth::before { content: ""; position: absolute; top: 0; right: 13%; width: 9cqw; height: 38%; background: var(--c1); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%); z-index: 1; }
+.cv-th-cloth .cv-art, .cv-th-cloth .cv-scene { display: none; }
+/* keep the title and author clear of the bookmark ribbon */
+.cv-th-cloth .cv-t, .cv-th-cloth .cv-a { padding-right: 22cqw; }
+.cv-th-watercolor .cv-deco { opacity: 1; filter: blur(5cqw); background: radial-gradient(ellipse 45% 30% at 25% 30%, var(--c1), #0000 80%), radial-gradient(ellipse 55% 35% at 80% 55%, var(--c2), #0000 80%), radial-gradient(ellipse 50% 25% at 35% 85%, var(--c1), #0000 80%); }
+.cv-th-watercolor .cv-art, .cv-th-watercolor .cv-scene { opacity: .55; }
+.cv-th-retro .cv-deco { opacity: 1; background: linear-gradient(#0000 40%, #f2a541 0 47%, #0000 0 50%, #e4572e 0 57%, #0000 0 60%, #76b6a5 0 67%, #0000 0); }
+.cv-th-retro .cv-art, .cv-th-retro .cv-scene { display: none; }
+.cv-th-retro .cv-label { top: 7%; bottom: auto; left: 8%; right: 8%; transform: none; }
+.cv-th-minimal .cv-deco, .cv-th-minimal .cv-shape2 { display: none; }
+.cv-th-minimal .cv-art { left: 66%; top: 71%; width: 42cqw; filter: none; }
+.cv-th-minimal .cv-label { top: 9%; bottom: auto; left: 10%; right: 10%; padding: 0; background: none; border: 0; border-radius: 0; text-align: left; transform: none; box-shadow: none; backdrop-filter: none; }
+.cv-th-blueprint .cv-deco { opacity: .35; background: linear-gradient(#fff 1px, #0000 1px) 0 0/10cqw 10cqw, linear-gradient(90deg, #fff 1px, #0000 1px) 0 0/10cqw 10cqw; }
+.cv-th-blueprint .cv-shape { background: #fff; } .cv-th-blueprint .cv-shape2 { background: #8fd0ff; } .cv-th-blueprint .cv-art { filter: none; }
+.cv-th-galaxy .cv-deco { opacity: .9; background: radial-gradient(1px 1px at 20% 30%, #fff, #0000) 0 0/23cqw 31cqw, radial-gradient(1.5px 1.5px at 70% 60%, #bdf, #0000) 0 0/37cqw 29cqw, radial-gradient(ellipse at var(--ax) var(--ay), var(--c1), #0000 55%); }
+.cv-th-pattern .cv-deco { opacity: .5; background: conic-gradient(from 45deg, var(--c1) 25%, #0000 0 50%, var(--c2) 0 75%, #0000 0) 0 0/16cqw 16cqw, radial-gradient(circle, #0000 35%, #fff 37% 42%, #0000 44%) 8cqw 8cqw/16cqw 16cqw; }
+.cv-th-aurora .cv-deco { opacity: .9; background: radial-gradient(circle at 20% 30%, var(--c1), #0000 55%), radial-gradient(circle at 85% 70%, var(--c2), #0000 55%); }
+.cv-th-classic .cv-deco { opacity: .12; background: repeating-linear-gradient(60deg, #fff 0 1px, #0000 1px 6px); }
+.cv-th-classic::before { content: ""; position: absolute; inset: 4cqw; border: 3px double #d9bd72; z-index: 1; }
+.cv-th-classic .cv-label { color: #f5e3ae; }
+.cv-th-geo .cv-deco { opacity: .45; background: conic-gradient(from 40deg at 30% 40%, var(--c1) 0 25%, #0000 0 50%, var(--c2) 0 75%, #0000 0); }
+.cv-th-vintage .cv-deco { opacity: .18; background: repeating-radial-gradient(circle at 80% 30%, #7a4b20 0 2px, #0000 2px 12px); }
+.cv-th-neon .cv-deco { opacity: .3; background: linear-gradient(#0000 92%, var(--c1) 0) 0 0/100% 9cqw; }
+.cv-th-neon .cv-scene { filter: drop-shadow(0 0 3cqw var(--c1)); }
+.cv-th-neon .cv-t { text-shadow: 0 0 8px var(--c1); }
+
+/* Finished / Reading: a tilted band across the cover */
+.cv-ribbon { position: absolute; z-index: 3; left: 0; right: 0; top: 46%; padding: 2px; background: #16a34a; color: #fff; font: 700 8cqw system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; text-align: center; white-space: nowrap; transform: rotate(-14deg) scale(1.1); opacity: .93; pointer-events: none; }
+.cv-ribbon.cv-reading { background: #ea580c; }
+
+@media (prefers-reduced-motion: reduce) { .cv-fx-foil .cv-t { animation: none; } }
+@media (max-width: 600px) { .cv-fx-glass .cv-label { backdrop-filter: none; } }

@@ -1,0 +1,114 @@
+{
+ "love": [
+  "hearts",
+  "rose",
+  "love-letter",
+  "ring",
+  "self-love"
+ ],
+ "horror": [
+  "skull-crossed-bones",
+  "evil-bat",
+  "ghost",
+  "haunting",
+  "spider-web"
+ ],
+ "science": [
+  "atom",
+  "ringed-planet",
+  "round-bottom-flask",
+  "microscope",
+  "dna1"
+ ],
+ "nature": [
+  "pine-tree",
+  "oak-leaf",
+  "mountains",
+  "butterfly",
+  "flowers"
+ ],
+ "poetry": [
+  "quill-ink",
+  "moon",
+  "feather",
+  "lyre",
+  "hummingbird"
+ ],
+ "philosophy": [
+  "owl",
+  "scroll-unfurled",
+  "greek-temple",
+  "yin-yang",
+  "philosopher-bust"
+ ],
+ "adventure": [
+  "sailboat",
+  "compass",
+  "treasure-map",
+  "anchor",
+  "campfire"
+ ],
+ "mystery": [
+  "magnifying-glass",
+  "key",
+  "finger-print",
+  "footprint",
+  "padlock"
+ ],
+ "children": [
+  "balloons",
+  "bear-face",
+  "rainbow-star",
+  "kite",
+  "unicorn"
+ ],
+ "spiritual": [
+  "lotus",
+  "sun",
+  "meditation",
+  "candle-flame",
+  "prayer"
+ ],
+ "history": [
+  "ancient-columns",
+  "crown",
+  "hourglass",
+  "castle",
+  "crossed-swords"
+ ],
+ "selfhelp": [
+  "stairs-goal",
+  "sunrise",
+  "mountain-climbing",
+  "target-arrows",
+  "sprout"
+ ],
+ "business": [
+  "profit",
+  "coins",
+  "briefcase",
+  "light-bulb",
+  "chess-king"
+ ],
+ "biography": [
+  "person",
+  "quill",
+  "medal",
+  "book-cover",
+  "portrait"
+ ],
+ "coding": [
+  "processor",
+  "laptop",
+  "robot-golem",
+  "circuitry",
+  "gears"
+ ],
+ "general": [
+  "open-book",
+  "bookshelf",
+  "spell-book",
+  "bookmark",
+  "stars-stack"
+ ]
+}

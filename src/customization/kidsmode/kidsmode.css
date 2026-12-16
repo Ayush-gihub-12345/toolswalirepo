@@ -1,0 +1,18 @@
+/* Kid Mode (Preferences > Kid Mode). <html data-kid-mode="true"> is set by customize-prefs.js.
+   A simpler, friendlier reading look: larger text and touch targets, rounder shapes, a warm accent. It only changes
+   how the site looks; no content is hidden or changed. */
+:root[data-kid-mode="true"] { font-size: 106.25%; }
+:root[data-kid-mode="true"][data-theme],
+:root[data-kid-mode="true"] {
+  --radius-sm: 12px; --radius-md: 18px; --radius-lg: 28px; --radius-xl: 36px;
+  --color-brand-400: #fb923c; --color-brand-500: #f97316; --color-brand-600: #ea580c; --color-brand-700: #c2410c;
+  --ring: #f97316;
+}
+:root[data-kid-mode="true"] .btn,
+:root[data-kid-mode="true"] .btn-primary,
+:root[data-kid-mode="true"] .btn-soft,
+:root[data-kid-mode="true"] .btn-ghost,
+:root[data-kid-mode="true"] .btn-secondary { min-height: 50px; font-weight: 700; }
+:root[data-kid-mode="true"] .pill { height: 40px; font-weight: 600; }
+:root[data-kid-mode="true"] .card { border-width: 2px; }
+:root[data-kid-mode="true"] .cover { border-radius: 8px 16px 16px 8px; }
