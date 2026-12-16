@@ -19,10 +19,12 @@ network with a shared key, secret `QT_PROXY_KEY`, which must be the same on `boo
 
 Cloudflare Workers Builds is connected to this repo on the QubitTools account. A push to a branch deploys its Worker:
 
-| Worker            | Branch | Build command        | Deploy command                       | Build variable           |
-|-------------------|--------|----------------------|--------------------------------------|--------------------------|
-| `qubittools-prod` | `main` | `npm run build:cf`   | `npx wrangler deploy`                |                          |
-| `qubittools-dev`  | `dev`  | `npm run build:cf`   | `npx wrangler deploy --env dev`      | `NEXT_PUBLIC_APP_ENV=dev` |
+| Worker            | Branch | Build command                              | Deploy command                  |
+|-------------------|--------|--------------------------------------------|---------------------------------|
+| `qubittools-prod` | `main` | `npm run build:cf`                         | `npx wrangler deploy`           |
+| `qubittools-dev`  | `dev`  | `NEXT_PUBLIC_APP_ENV=dev npm run build:cf` | `npx wrangler deploy --env dev` |
+
+Preview builds are off, so a push to `dev` builds only the dev Worker.
 
 Work on `dev`, check it on the dev address, then merge `dev` into `main` to release.
 
