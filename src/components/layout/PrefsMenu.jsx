@@ -15,6 +15,7 @@ import { t } from "../../lib/i18n";
 import { useFont } from "@/customization/fonts";
 import { fontSample } from "@/customization/fonts/font-samples";
 import { countryOptions } from "@/customization/regions/countries";
+import { countryLabels, languageOptions } from "@/lib/language-labels";
 import { isLangAuto, setLangAuto, detectLanguage } from "@/lib/auto-language-client";
 import SearchSelect from "./SearchSelect";
 import {
@@ -205,6 +206,8 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
 
   // Country follows the browser until one is picked.
   const countries = useMemo(() => countryOptions(lang), [lang]);
+  const countryList = useMemo(() => countryLabels(countries, lang), [countries, lang]);
+  const languageList = useMemo(() => languageOptions(languages, lang), [languages, lang]);
   const selectClass =
     "w-full min-h-12 rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] px-4 py-2.5 text-base font-semibold focus-visible:border-[var(--color-brand-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-500)]/30";
 
@@ -249,7 +252,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
           onChange={changeRegion}
           placeholder="Search countries"
           selectClass={selectClass}
-          options={countries.map((c) => ({ value: c.code, label: c.name, keywords: c.code }))}
+          options={countryList}
         />
 
       <SearchSelect
@@ -259,7 +262,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
           onChange={pickLanguage}
           placeholder="Search languages"
           selectClass={selectClass}
-          options={languages.map((l) => ({ value: l.code, label: l.name, keywords: l.code, lang: l.code }))}
+          options={languageList}
         />
 
       <label className="block space-y-1.5">

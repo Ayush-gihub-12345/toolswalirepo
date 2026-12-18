@@ -604,7 +604,7 @@ export function xmlToJson(src, { attrPrefix = "@", textKey = "#text", convert = 
 }
 
 export function jsonToXml(value, { rootName = "root", attrPrefix = "@", textKey = "#text", indent = 2, declaration = true } = {}) {
-  const name = (n) => { let s = String(n).replace(/[^A-Za-z0-9_.:-]/g, "_"); if (!/^[A-Za-z_]/.test(s)) s = `_${s}`; return s; };
+  const name = (n) => { let s = String(n).replace(/[^\p{L}\p{M}\p{N}_.:-]/gu, "_"); if (!/^[\p{L}_]/u.test(s)) s = `_${s}`; return s; };
   const pad = (d) => (indent ? " ".repeat(indent * d) : "");
   const nl = indent ? "\n" : "";
   const scalar = (v) => escapeXml(v);

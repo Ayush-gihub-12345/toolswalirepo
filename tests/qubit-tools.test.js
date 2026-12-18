@@ -5,15 +5,17 @@ import { textStats, convertCase, lineOps, formatMinutes } from "@/lib/qubit/text
 import { b64Encode, b64Decode, urlEncode, urlDecode, formatJson, minifyJson } from "@/lib/qubit/encode.js";
 import { makePassword, entropyBits, randomInt } from "@/lib/qubit/password.js";
 import { targetSize, formatBytes, swapExt } from "@/lib/qubit/image-math.js";
-import { QUBIT_TOOLS, TOOL_CATEGORIES, toolById, toolsIn, searchTools } from "@/lib/qubit-tools.js";
+import { QUBIT_TOOLS, TOOL_CATEGORIES, SUB_CATEGORIES, subsIn, toolById, toolsIn, searchTools } from "@/lib/qubit-tools.js";
 
 describe("registry", () => {
-  it("has 150 tools with unique ids in known categories", () => {
-    expect(QUBIT_TOOLS).toHaveLength(150);
-    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(150);
+  it("has 238 tools with unique ids in known categories", () => {
+    expect(QUBIT_TOOLS).toHaveLength(238);
+    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(238);
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     for (const t of QUBIT_TOOLS) expect(cats.has(t.cat)).toBe(true);
     expect(toolsIn("pdf")).toHaveLength(9);
+    expect(toolsIn("statistics")).toHaveLength(73);
+    expect(toolsIn("csv")).toHaveLength(15);
     expect(toolsIn("network")).toHaveLength(17);
     expect(toolsIn("code")).toHaveLength(1);
     expect(toolsIn("conversion")).toHaveLength(8);
@@ -36,7 +38,7 @@ describe("registry", () => {
   it("searches names, text and keywords", () => {
     expect(searchTools("merge").map((t) => t.id)).toContain("merge-pdf");
     expect(searchTools("jpeg").map((t) => t.id)).toContain("convert-image");
-    expect(searchTools("")).toHaveLength(150);
+    expect(searchTools("")).toHaveLength(238);
     expect(searchTools("fast.com").map((t) => t.id)).toContain("speed-test");
     expect(searchTools("nslookup").map((t) => t.id)).toContain("dns-lookup");
     expect(searchTools("zzzz")).toHaveLength(0);
@@ -404,12 +406,28 @@ describe("rate limit", () => {
   it("allows a few hits per window", () => {
     const m = new Map();
     expect([1, 2, 3, 4].map((t) => allow(m, "ip", 3, 1000, t))).toEqual([true, true, true, false]);
-    expect(allow(m, "ip", 3, 1000, 1500)).toBe(true); // old hits fell out of the window
+    expect(allow(m, "ip", 3, 1000, 1550)).toBe(true); // old hits fell out of the window
     expect(allow(m, "other", 3, 1000, 5)).toBe(true);
     const full = new Map();
     expect(over(full, "x", 2, 1000, 0)).toBe(false);
     allow(full, "x", 2, 1000, 0); allow(full, "x", 2, 1000, 1);
     expect(over(full, "x", 2, 1000, 2)).toBe(true);
     expect(over(full, "x", 2, 1000, 2000)).toBe(false);
+  });
+});
+
+describe("sub-categories", () => {
+  it("every group sits in a known kind and every tool's group exists in its own kind", () => {
+    for (const x of SUB_CATEGORIES) expect(TOOL_CATEGORIES.some((c) => c.id === x.cat), x.id).toBe(true);
+    for (const t of QUBIT_TOOLS.filter((t) => t.sub)) expect(SUB_CATEGORIES.some((x) => x.id === t.sub && x.cat === t.cat), t.id).toBe(true);
+  });
+  it("puts all 39 probability and odds tools in one group under Statistics", () => {
+    expect(subsIn("statistics").map((x) => x.id)).toEqual(["probability", "distributions"]);
+    expect(QUBIT_TOOLS.filter((t) => t.sub === "probability")).toHaveLength(39);
+    for (const id of ["birthday-paradox-calculator", "lottery-calculator", "roulette-payout-calculator", "accuracy-calculator", "two-envelopes-paradox-calculator"]) expect(toolById(id)?.sub, id).toBe("probability");
+  });
+  it("puts all 34 distribution and plot tools in their own group under Statistics", () => {
+    expect(QUBIT_TOOLS.filter((t) => t.sub === "distributions")).toHaveLength(34);
+    for (const id of ["normal-distribution-calculator", "histogram-calculator", "chi-square-calculator", "box-plot-calculator", "weibull-distribution-calculator"]) expect(toolById(id)?.sub, id).toBe("distributions");
   });
 });

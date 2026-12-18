@@ -6,6 +6,8 @@ import { placeList } from "@/lib/place-list";
 
 // A dropdown with a search box, for long lists (countries, languages). The list floats on the side of the button with
 // room: under it, or over it (and over the drawer's heading), never behind the drawer's bottom buttons. Keyboard: type to filter, arrows move, Enter picks, Escape closes.
+// The names in the list are written exactly as given (a language in its own script, a country with its English name), so the
+// page translator is told to leave them alone (data-no-translate).
 // options: [{ value, label, keywords? }]. keywords are extra text that also matches (for example a country code).
 
 const plain = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -110,7 +112,7 @@ export default function SearchSelect({ label, value, options, onChange, placehol
           onClick={() => setOpen((o) => !o)}
           className={`flex w-full items-center justify-between gap-2 text-start ${selectClass}`}
         >
-          <span className="truncate">{current?.label ?? value}</span>
+          <span className="truncate" data-no-translate="">{current?.label ?? value}</span>
           <Icon name="chevronDown" size={16} className={`shrink-0 text-[var(--muted)] transition ${open ? "rotate-180" : ""}`} />
         </button>
 
@@ -144,6 +146,7 @@ export default function SearchSelect({ label, value, options, onChange, placehol
                   aria-selected={o.value === value}
                   data-active={i === active}
                   lang={o.lang}
+                  data-no-translate=""
                   onMouseEnter={() => setActive(i)}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => pick(o)}
