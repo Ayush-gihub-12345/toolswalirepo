@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 // While a tool's code loads: the rough shape of a tool (a work area and a button) instead of a line of text.
 const Loading = () => (
   <div role="status" className="grid gap-3" aria-live="polite">
-    <span className="sr-only">Loading the tool…</span>
+    <span className="sr-only">Loading the tool...</span>
     <div className="skeleton h-44 rounded-2xl" />
     <div className="skeleton h-11 w-40 rounded-full" />
   </div>
@@ -42,6 +42,11 @@ const csx = () => import("./css_tools/css-tools.jsx");
 const aud = () => import("./audio_tools/audio-tools.jsx");
 const mus = () => import("./music_tools/music-tools.jsx");
 const slp = () => import("./sleep_tools/sleep-tools.jsx");
+const dat = () => import("./data_tools/data-tools.jsx");
+const fav = () => import("./image_tools/favicon-tools.jsx");
+const col = () => import("./image_tools/collage-tools.jsx");
+const vid = () => import("./video_tools/video-tools.jsx");
+const vcl = () => import("./video_tools/video-collage.jsx");
 
 const TOOLS = {
   "number-base-converter": pick(cnv, "NumberBase"),
@@ -132,6 +137,21 @@ const TOOLS = {
   "user-agent": pick(net, "UserAgent"),
   "ip-range-cidr": pick(net, "IpRangeCidr"),
   "code-runner": pick(cod, "CodeRunner"),
+  "json-xml": pick(dat, "JsonXml"),
+  "json-yaml": pick(dat, "JsonYaml"),
+  "json-toml": pick(dat, "JsonToml"),
+  "json-csv": pick(dat, "JsonCsv"),
+  "json-query": pick(dat, "JsonQuery"),
+  "url-encoder": pick(dat, "UrlCoder"),
+  "jwt-decoder": pick(dat, "JwtDecoder"),
+  "hash-generator": pick(dat, "HashGenerator"),
+  "regex-tester": pick(dat, "RegexTester"),
+  "text-diff": pick(dat, "TextDiff"),
+  "favicon-generator": pick(fav, "FaviconGenerator"),
+  "collage-maker": pick(col, "CollageMaker"),
+  "video-to-screenshot": pick(vid, "VideoScreenshot"),
+  "video-crop-resize": pick(vid, "VideoCrop"),
+  "video-collage-maker": pick(vcl, "VideoCollage"),
   "markdown-editor": pick(mdt, "MarkdownEditor"),
   "markdown-to-html": pick(mdt, "MarkdownToHtml"),
   "html-to-markdown": pick(mdt, "HtmlToMarkdown"),

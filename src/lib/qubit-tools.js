@@ -2,7 +2,8 @@
 // files are never uploaded. `icon` is a name from components/Icon, `tone` the card colour.
 export const TOOL_CATEGORIES = [
   { id: "pdf", label: "PDF", about: "Merge, split, compress and edit PDFs" },
-  { id: "image", label: "Image", about: "Compress, resize and convert pictures" },
+  { id: "image", label: "Image", about: "Compress, resize and convert pictures, make collages and favicons" },
+  { id: "video", label: "Video tools", about: "Take screenshots from a video, crop and resize it, and join clips in a collage" },
   { id: "text", label: "Text", about: "Count, clean and convert text" },
   { id: "markdown", label: "Markdown", about: "Write, preview and convert Markdown and HTML" },
   { id: "excel", label: "Excel tools", about: "Open, convert, merge and split spreadsheets" },
@@ -21,6 +22,7 @@ export const TOOL_CATEGORIES = [
   { id: "pets", label: "Pets", about: "Pet age in human years and feeding amounts" },
   { id: "automation", label: "Automation", about: "Cron schedules and template filling" },
   { id: "utility", label: "Utilities", about: "JSON, Base64, QR codes and passwords" },
+  { id: "data", label: "Data tools", about: "Convert JSON, XML, YAML, TOML and CSV, decode tokens, hash text and compare texts" },
   { id: "share", label: "Share", about: "Send files and links without an account" },
   { id: "network", label: "Network", about: "Speed, IP, DNS and subnet tools" },
   { id: "audio", label: "Audio tools", about: "Trim, join and fade audio, tone generator, metronome, tap tempo, tuner and note frequencies" },
@@ -47,6 +49,8 @@ export const QUBIT_TOOLS = [
   { id: "resize-image", cat: "image", name: "Resize image", about: "Set exact pixels, or scale by percent.", icon: "grid", tone: "#e5484d", keywords: "scale dimensions" },
   { id: "convert-image", cat: "image", name: "Convert image", about: "Switch between JPG, PNG and WebP.", icon: "switch", tone: "#7c3aed", keywords: "format jpeg webp png" },
   { id: "rotate-image", cat: "image", name: "Rotate and flip image", about: "Rotate by 90° steps, or mirror a picture.", icon: "refresh", tone: "#ea580c", keywords: "mirror turn" },
+  { id: "favicon-generator", cat: "image", name: "Favicon generator", about: "Make a site icon in every size, plus favicon.ico, from letters, an emoji or a picture.", icon: "sparkles", tone: "#4b45d6", keywords: "favicon icon ico apple touch icon website tab logo png 16x16 32x32 192 512 emoji", privacy: "Private: your picture stays in this browser. Nothing is uploaded or saved." },
+  { id: "collage-maker", cat: "image", name: "Photo collage maker", about: "Put pictures in a grid, bento, masonry, polaroid or endless wall and save the collage.", icon: "grid", tone: "#db2777", keywords: "collage photo grid layout bento masonry polaroid mosaic frame combine pictures png jpg", privacy: "Private: your pictures stays in this browser. Nothing is uploaded or saved." },
 
   // ─── Text ────────────────────────────────────────────────────────────
   { id: "word-counter", cat: "text", name: "Word counter", about: "Words, characters, sentences and reading time.", icon: "feather", tone: "#6366f1", keywords: "count characters length" },
@@ -215,8 +219,27 @@ export const QUBIT_TOOLS = [
   { id: "text-to-word", cat: "word", name: "Text to Word", about: "Make a .docx from plain text or simple Markdown.", icon: "penSquare", tone: "#1d4ed8", keywords: "docx create write convert document markdown txt letter" },
   { id: "word-stats", cat: "word", name: "Word document statistics", about: "Words, pages, reading time and the words you use most.", icon: "gauge", tone: "#059669", keywords: "docx count words characters pages reading time analyse" },
 
+  // ─── Data tools ──────────────────────────────────────────────────────
+  { id: "json-xml", cat: "data", name: "JSON and XML converter", about: "Turn JSON into XML, or XML into JSON, with attributes kept.", icon: "switch", tone: "#f97316", keywords: "json xml convert converter attributes parse transform xml to json json to xml", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "json-yaml", cat: "data", name: "JSON and YAML converter", about: "Turn JSON into YAML, or YAML into JSON, and sort the keys if you like.", icon: "refresh", tone: "#0ea5e9", keywords: "json yaml yml convert converter config kubernetes docker compose yaml to json json to yaml", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "json-toml", cat: "data", name: "JSON and TOML converter", about: "Turn JSON into TOML, or TOML into JSON.", icon: "switch", tone: "#a16207", keywords: "json toml convert converter config cargo pyproject toml to json json to toml", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "json-csv", cat: "data", name: "JSON and CSV converter", about: "Turn a JSON list into CSV, or CSV into JSON.", icon: "list", tone: "#16a34a", keywords: "json csv convert converter table rows spreadsheet comma tab semicolon csv to json json to csv", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "json-query", cat: "data", name: "JSON and query string converter", about: "Turn a JSON object into a URL query string, or read a query string back into JSON.", icon: "external", tone: "#7c3aed", keywords: "json query string url parameters params convert querystring encode decode get request", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "url-encoder", cat: "data", name: "URL encoder and decoder", about: "Percent-encode text for a link, or decode it back, for one value or a whole address.", icon: "globe", tone: "#2563eb", keywords: "url encode decode percent encoding uri component escape unescape link", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "jwt-decoder", cat: "data", name: "JWT decoder", about: "Read a token's header and payload, see when it expires, and check its signature.", icon: "shield", tone: "#db2777", keywords: "jwt json web token decode bearer auth header payload claims expiry hmac hs256 verify", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "hash-generator", cat: "data", name: "Hash generator", about: "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of any text or file, side by side.", icon: "hash", tone: "#0f766e", keywords: "hash md5 sha1 sha256 sha512 checksum digest file verify download integrity", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "regex-tester", cat: "data", name: "Regex tester", about: "Try a regular expression on your text, see every match and groups, and replace.", icon: "search", tone: "#e5484d", keywords: "regex regexp regular expression test match replace groups javascript pattern flags", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+  { id: "text-diff", cat: "data", name: "Text compare", about: "Paste two texts and see which lines were added, removed or left alone.", icon: "gitCompare", tone: "#8250df", keywords: "diff compare text difference changes lines side by side files merge version", privacy: "Private: your text stays in this browser. Nothing is uploaded or saved." },
+
   // ─── Code ────────────────────────────────────────────────────────────
   { id: "code-runner", cat: "code", name: "Code runner", about: "Run JavaScript, Lua, SQL, Scheme, Prolog and WebAssembly text in your browser.", icon: "penSquare", tone: "#111827", keywords: "compiler interpreter run code javascript lua sql scheme prolog wasm wat playground", privacy: "Your code runs in a Web Worker on this device. Nothing you type is sent to a server. The first run of a language downloads its engine from a public CDN." },
+
+
+
+ // ─── Video ───────────────────────────────────────────────────────────
+  { id: "video-to-screenshot", cat: "video", name: "Video screenshot taker", about: "Take one screenshot or one every few seconds from a video, as PNG or JPG, or a ZIP of them all.", icon: "eye", tone: "#7c3aed", keywords: "video screenshot taker frame capture thumbnail png jpg mp4 webm extract still frame extractor video to images zip interval", privacy: "Private: your video is handled in this browser. Nothing is uploaded or saved." },
+  { id: "video-collage-maker", cat: "video", name: "Video collage maker", about: "Play several clips and pictures in one frame and save the result as a new video.", icon: "layers", tone: "#ea580c", keywords: "video collage grid split screen combine clips mosaic side by side record webm mp4", privacy: "Private: your video stays in this browser. Nothing is uploaded or saved." },
+  { id: "video-crop-resize", cat: "video", name: "Video crop and resize", about: "Cut the picture to a shape and size, such as 9:16 for Shorts, and trim the length.", icon: "target", tone: "#0891b2", keywords: "video crop resize aspect ratio trim 9:16 shorts reels instagram 1080 webm mp4 reframe", privacy: "Private: your video stays in this browser. Nothing is uploaded or saved." },
 ];
 
 export const toolById = (id) => QUBIT_TOOLS.find((t) => t.id === id) || null;
@@ -234,9 +257,9 @@ export const THEMES = [
   { id: "students", label: "Students", about: "Calculators, science helpers and study aids for school and college", icon: "bookOpen", tone: "#2563eb",
     tools: ["scientific-calculator", "basic-calculator", "percentage-calculator", "unit-converter", "word-counter", "markdown-editor", "markdown-to-pdf", "merge-pdf", "compress-pdf", "pdf-to-jpg", "molar-mass-calculator", "ph-calculator", "equation-balancer", "punnett-square", "dna-sequence-tool", "number-base-converter", "roman-numerals", "date-calculator", "noise-generator", "rain-sounds", "text-to-word", "word-to-text", "word-stats"] },
   { id: "developers", label: "Developers", about: "Formatters, encoders, network and CSS helpers, and a place to run code", icon: "hash", tone: "#111827",
-    tools: ["json-formatter", "base64", "code-runner", "cron-builder", "http-status", "url-parser", "user-agent", "dns-lookup", "subnet-calculator", "number-base-converter", "color-converter", "css-gradient", "box-shadow", "flexbox-playground", "css-minifier", "markdown-to-html", "html-to-markdown", "password-generator", "excel-to-json", "json-to-excel"] },
+    tools: ["json-formatter", "base64", "code-runner", "cron-builder", "http-status", "url-parser", "user-agent", "dns-lookup", "subnet-calculator", "number-base-converter", "color-converter", "css-gradient", "box-shadow", "flexbox-playground", "css-minifier", "markdown-to-html", "html-to-markdown", "password-generator", "excel-to-json", "json-to-excel", "json-xml", "json-yaml", "json-toml", "json-csv", "json-query", "url-encoder", "jwt-decoder", "hash-generator", "regex-tester", "text-diff"] },
   { id: "creators", label: "Creators", about: "Write, tidy, resize and share your pictures, words and sound", icon: "palette", tone: "#c026d3",
-    tools: ["word-counter", "case-converter", "line-tools", "markdown-editor", "markdown-to-html", "compress-image", "resize-image", "convert-image", "rotate-image", "qr-code", "url-shortener", "color-converter", "css-gradient", "audio-trimmer", "audio-joiner", "tone-generator", "metronome", "virtual-piano", "text-to-word", "word-to-markdown"] },
+    tools: ["word-counter", "case-converter", "line-tools", "markdown-editor", "markdown-to-html", "compress-image", "resize-image", "convert-image", "rotate-image", "qr-code", "url-shortener", "color-converter", "css-gradient", "audio-trimmer", "audio-joiner", "tone-generator", "metronome", "virtual-piano", "text-to-word", "word-to-markdown", "favicon-generator", "collage-maker", "video-to-screenshot", "video-collage-maker", "video-crop-resize"] },
   { id: "everyday", label: "Everyday life", about: "Health, cooking, dates, pets and family, for every day at home", icon: "home", tone: "#ea580c",
     tools: ["age-calculator", "bmi-calculator", "cooking-converter", "unit-converter", "tip-calculator", "date-calculator", "hindu-calendar", "calendar-converter", "pet-age-calculator", "pet-feeding-calculator", "days-together", "love-calculator", "zodiac-sign", "moon-phase", "sleep-mixer", "breathing-478"] },
 ];
