@@ -1,5 +1,5 @@
 // Pieces of the device-to-device file transfer (WebRTC data channel; devices swap password-protected connection codes by QR or copy-paste).
-// Pure helpers live here so they can be tested; the browser wiring is in components_qubittools/share-tools.jsx.
+// Pure helpers live here so they can be tested; the browser wiring is in components_qubittools/share_tools/share-tools.jsx.
 
 export const CHUNK = 16 * 1024; // safe message size across Chrome, Firefox and Safari
 export const STUN_SERVERS = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
