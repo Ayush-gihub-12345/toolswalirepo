@@ -69,6 +69,8 @@ export function cellText(v) {
   if (v === null || v === undefined) return "";
   if (v instanceof Date) {
     if (Number.isNaN(v.getTime())) return "";
+    // Excel files store dates as day counts, and reading them back can land a millisecond short (23:59:59.999 the evening before). Round to the nearest second.
+    v = new Date(Math.round(v.getTime() / 1000) * 1000);
     const p = (n) => String(n).padStart(2, "0");
     const day = `${v.getFullYear()}-${p(v.getMonth() + 1)}-${p(v.getDate())}`;
     return v.getHours() + v.getMinutes() + v.getSeconds() === 0 ? day : `${day} ${p(v.getHours())}:${p(v.getMinutes())}:${p(v.getSeconds())}`;

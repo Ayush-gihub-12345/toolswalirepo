@@ -57,6 +57,9 @@ describe("CSV", () => {
     expect(cellText(NaN)).toBe("");
     expect(cellText(new Date(2024, 5, 1, 13, 30, 5))).toBe("2024-06-01 13:30:05");
     expect(cellText(true)).toBe("true");
+    // A date read from Excel can arrive a millisecond early; it still shows as that day, not the evening before.
+    expect(cellText(new Date(2024, 0, 5, 0, 0, 0, -1))).toBe("2024-01-05");
+    expect(cellText(new Date(2024, 5, 1, 13, 30, 4, 999))).toBe("2024-06-01 13:30:05");
   });
   it("turns clear numbers into numbers and leaves the rest alone", () => {
     expect(guessCell("42")).toBe(42);

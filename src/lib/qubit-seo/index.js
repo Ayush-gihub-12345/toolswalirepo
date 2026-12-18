@@ -6,6 +6,7 @@ import { DOC_SEO } from "./tools-docs";
 import { CALC_SEO } from "./tools-calc";
 import { WEB_SEO } from "./tools-web";
 import { LIFE_SEO } from "./tools-life";
+import { DATA_SEO } from "./tools-data";
 
 export const QT_ORIGIN = "https://qubittools.bookqubit.com";
 export const QT_NAME = "QubitTools";
@@ -17,9 +18,9 @@ export const QT_ASSETS = process.env.NODE_ENV === "production" ? WORKER : "";
 export const QT_ICONS = `${QT_ASSETS}/icons/qubittools`;
 export const QT_OG_IMAGE = `${QT_ASSETS || QT_ORIGIN}/icons/qubittools/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
-export const CONTENT_UPDATED = "2026-12-17";
+export const CONTENT_UPDATED = "2026-12-18";
 
-const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO };
+const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO };
 
 // Every page's main address is the English one: the other language copies show the same English text.
 export const qtUrl = (path = "") => (path ? `${QT_ORIGIN}/en/qubittools${path}` : `${QT_ORIGIN}/`);
@@ -27,9 +28,11 @@ export const qtUrl = (path = "") => (path ? `${QT_ORIGIN}/en/qubittools${path}` 
 // Category pages: a title people search for and a short intro shown under the heading.
 export const CAT_SEO = {
   pdf: { title: "PDF tools: merge, split, compress and convert PDFs online", intro: "Join PDFs, pull out pages, shrink files to email, add page numbers or a watermark, and turn pages into pictures and back. Every PDF tool works inside your browser, so your documents stay on your device." },
-  image: { title: "Image tools: compress, resize and convert JPG, PNG and WebP", intro: "Make pictures smaller without changing how they look, set exact sizes, switch formats and turn or mirror photos, all in your browser." },
+  image: { title: "Image tools: compress, resize and convert JPG, PNG and WebP", intro: "Make pictures smaller without changing how they look, set exact sizes, switch formats, turn or mirror photos, make photo collages and create favicons, all in your browser." },
   text: { title: "Text tools: word counter, case converter and line sorter", intro: "Count words and characters, change text to UPPER, Title or camelCase, and sort or clean up lists." },
   markdown: { title: "Markdown tools: editor, Markdown to HTML and PDF", intro: "Write Markdown with a live preview, turn it into clean HTML or a PDF, or turn a web page back into Markdown." },
+  video: { title: "Video tools: screenshots, crop and resize, and video collage", intro: "Save frames from a video as pictures, crop and resize a clip for Shorts or Reels, and play several clips in one frame, all in your browser." },
+  data: { title: "Data tools: JSON, XML, YAML, TOML and CSV converters", intro: "Convert between JSON and XML, YAML, TOML, CSV and query strings, decode JWT tokens, make hashes, test regular expressions and compare two texts." },
   excel: { title: "Excel tools: view, convert, merge and split spreadsheets", intro: "Open XLSX, ODS and CSV files without Excel, convert to and from CSV and JSON, and merge or split workbooks." },
   word: { title: "Word tools: open, convert and create DOCX files", intro: "Read Word files without Word, turn them into text, HTML or Markdown, make a new .docx and count what's in it." },
   calculators: { title: "Online calculators: percentage, EMI, BMI, age and more", intro: "Everyday maths in one place: percentages, loan EMIs, discounts, tips, interest, age, BMI and a full scientific calculator." },
@@ -76,7 +79,7 @@ const crumb = (items) => ({
   itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
 
-const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication" };
+const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", video: "MultimediaApplication" };
 
 // Structured data for one tool page: what the tool is, the steps, the questions shown on the page and where it sits.
 export function toolJsonLd(t, faq) {

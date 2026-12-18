@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 // While a tool's code loads: the rough shape of a tool (a work area and a button) instead of a line of text.
 const Loading = () => (
   <div role="status" className="grid gap-3" aria-live="polite">
-    <span className="sr-only">Loading the tool…</span>
+    <span className="sr-only">Loading the tool...</span>
     <div className="skeleton h-44 rounded-2xl" />
     <div className="skeleton h-11 w-40 rounded-full" />
   </div>
@@ -15,33 +15,38 @@ const pick = (loader, name) =>
     ssr: false,
     loading: Loading,
   });
-const pdf = () => import("./pdf-tools.jsx");
-const img = () => import("./image-tools.jsx");
-const txt = () => import("./text-tools.jsx");
-const utl = () => import("./util-tools.jsx");
-const shr = () => import("./share-tools.jsx");
-const sht = () => import("./short-tools.jsx");
-const net = () => import("./net-tools.jsx");
-const cod = () => import("./code-tools.jsx");
-const mdt = () => import("./md-tools.jsx");
-const xls = () => import("./excel-tools.jsx");
-const wrd = () => import("./word-tools.jsx");
-const ast = () => import("./astro-tools.jsx");
+const pdf = () => import("./pdf_tools/pdf-tools.jsx");
+const img = () => import("./image_tools/image-tools.jsx");
+const txt = () => import("./text_tools/text-tools.jsx");
+const utl = () => import("./utility_tools/util-tools.jsx");
+const shr = () => import("./share_tools/share-tools.jsx");
+const sht = () => import("./shortlink_tools/short-tools.jsx");
+const net = () => import("./network_tools/net-tools.jsx");
+const cod = () => import("./code_tools/code-tools.jsx");
+const mdt = () => import("./markdown_tools/md-tools.jsx");
+const xls = () => import("./excel_tools/excel-tools.jsx");
+const wrd = () => import("./docs_tools/word-tools.jsx");
+const ast = () => import("./astrology_tools/astro-tools.jsx");
 const cal = () => import("./calc-tools.jsx");
-const bio = () => import("./bio-tools.jsx");
-const chm = () => import("./chem-tools.jsx");
-const ipt = () => import("./ip-tools.jsx");
-const lov = () => import("./love-tools.jsx");
-const pet = () => import("./pet-tools.jsx");
-const aut = () => import("./auto-tools.jsx");
-const clt = () => import("./calendar-tools.jsx");
-const cnv = () => import("./convert-tools.jsx");
-const isl = () => import("./islamic-tools.jsx");
-const mys = () => import("./mystic-tools.jsx");
-const csx = () => import("./css-tools.jsx");
-const aud = () => import("./audio-tools.jsx");
-const mus = () => import("./music-tools.jsx");
-const slp = () => import("./sleep-tools.jsx");
+const bio = () => import("./biology_tools/bio-tools.jsx");
+const chm = () => import("./chemistry_tools/chem-tools.jsx");
+const ipt = () => import("./network_tools/ip-tools.jsx");
+const lov = () => import("./love_tools/love-tools.jsx");
+const pet = () => import("./pet_tools/pet-tools.jsx");
+const aut = () => import("./automation_tools/auto-tools.jsx");
+const clt = () => import("./calendar_tools/calendar-tools.jsx");
+const cnv = () => import("./conversion_tools/convert-tools.jsx");
+const isl = () => import("./islamic_tools/islamic-tools.jsx");
+const mys = () => import("./mystic_tools/mystic-tools.jsx");
+const csx = () => import("./css_tools/css-tools.jsx");
+const aud = () => import("./audio_tools/audio-tools.jsx");
+const mus = () => import("./music_tools/music-tools.jsx");
+const slp = () => import("./sleep_tools/sleep-tools.jsx");
+const dat = () => import("./data_tools/data-tools.jsx");
+const fav = () => import("./image_tools/favicon-tools.jsx");
+const col = () => import("./image_tools/collage-tools.jsx");
+const vid = () => import("./video_tools/video-tools.jsx");
+const vcl = () => import("./video_tools/video-collage.jsx");
 
 const TOOLS = {
   "number-base-converter": pick(cnv, "NumberBase"),
@@ -132,6 +137,21 @@ const TOOLS = {
   "user-agent": pick(net, "UserAgent"),
   "ip-range-cidr": pick(net, "IpRangeCidr"),
   "code-runner": pick(cod, "CodeRunner"),
+  "json-xml": pick(dat, "JsonXml"),
+  "json-yaml": pick(dat, "JsonYaml"),
+  "json-toml": pick(dat, "JsonToml"),
+  "json-csv": pick(dat, "JsonCsv"),
+  "json-query": pick(dat, "JsonQuery"),
+  "url-encoder": pick(dat, "UrlCoder"),
+  "jwt-decoder": pick(dat, "JwtDecoder"),
+  "hash-generator": pick(dat, "HashGenerator"),
+  "regex-tester": pick(dat, "RegexTester"),
+  "text-diff": pick(dat, "TextDiff"),
+  "favicon-generator": pick(fav, "FaviconGenerator"),
+  "collage-maker": pick(col, "CollageMaker"),
+  "video-to-screenshot": pick(vid, "VideoScreenshot"),
+  "video-crop-resize": pick(vid, "VideoCrop"),
+  "video-collage-maker": pick(vcl, "VideoCollage"),
   "markdown-editor": pick(mdt, "MarkdownEditor"),
   "markdown-to-html": pick(mdt, "MarkdownToHtml"),
   "html-to-markdown": pick(mdt, "HtmlToMarkdown"),
