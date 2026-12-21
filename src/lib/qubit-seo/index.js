@@ -14,13 +14,10 @@ import { CSV_SEO } from "./tools-csv";
 
 export const QT_ORIGIN = "https://qubittools.bookqubit.com";
 export const QT_NAME = "QubitTools";
-// qubittools.bookqubit.com reaches this Worker through BookQubit's Worker, whose own files answer /icons/... first.
-// So this app's pictures (favicons, the sharing image) load from this Worker's own address, as next.config.mjs does
-// for the built scripts. Locally they are served from this app as usual.
-const WORKER = process.env.NEXT_PUBLIC_APP_ENV === "dev" ? "https://qubittools-dev.toolsqubit.workers.dev" : "https://qubittools-prod.toolsqubit.workers.dev";
-export const QT_ASSETS = process.env.NODE_ENV === "production" ? WORKER : "";
-export const QT_ICONS = `${QT_ASSETS}/icons/qubittools`;
-export const QT_OG_IMAGE = `${QT_ASSETS || QT_ORIGIN}/icons/qubittools/og.png`;
+// The icons and the sharing image load from the same address as the page. Google picks a site's favicon from its own
+// domain, so a picture served from another address (the Worker's workers.dev name) is not used for the search result.
+export const QT_ICONS = "/icons/qubittools";
+export const QT_OG_IMAGE = `${QT_ORIGIN}/icons/qubittools/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
 export const CONTENT_UPDATED = "2026-12-19";
 
