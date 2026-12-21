@@ -6,6 +6,11 @@ export function middleware(request) {
   const { pathname, search } = request.nextUrl;
   const r = pageRoute(pathname);
   if (r.redirect) return NextResponse.redirect(`${r.redirect}${search}`, 308);
+  if (r.redirectPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = r.redirectPath;
+    return NextResponse.redirect(url, 308);
+  }
   const headers = new Headers(request.headers);
   headers.set("x-bq-lang", r.lang);
   if (r.rewrite) {
