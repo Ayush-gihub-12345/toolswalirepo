@@ -4,7 +4,11 @@ import { appHref } from "../src/lib/app-address.js";
 
 describe("pageRoute", () => {
   it("shows the hub at /", () => expect(pageRoute("/")).toEqual({ lang: "en", rewrite: "/en/qubittools" }));
-  it("serves tool pages where they were", () => expect(pageRoute("/hi/qubittools/merge-pdf")).toEqual({ lang: "hi" }));
+  it("serves English tool pages", () => expect(pageRoute("/en/qubittools/merge-pdf")).toEqual({ lang: "en" }));
+  it("sends other languages to English", () => {
+    expect(pageRoute("/zh/qubittools").redirectPath).toBe("/en/qubittools");
+    expect(pageRoute("/hi/qubittools/merge-pdf").redirectPath).toBe("/en/qubittools/merge-pdf");
+  });
   it("sends BookQubit pages back to www", () => expect(pageRoute("/en/books/dune").redirect).toBe("https://www.bookqubit.com/en/books/dune"));
 });
 describe("appHref", () => {
