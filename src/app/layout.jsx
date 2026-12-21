@@ -135,6 +135,9 @@ export default async function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: SYSTEM_THEME_SCRIPT }} />
         <link rel="icon" href={`${iconDir}/favicon.ico`} sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href={`${iconDir}/icon.svg`} />
+        <link rel="icon" type="image/png" sizes="48x48" href={`${iconDir}/favicon-48.png`} />
+        <link rel="icon" type="image/png" sizes="96x96" href={`${iconDir}/favicon-96.png`} />
+        <link rel="icon" type="image/png" sizes="192x192" href={`${iconDir}/favicon-192.png`} />
         <link rel="icon" type="image/png" sizes="32x32" href={`${iconDir}/favicon-32.png`} />
         <link rel="icon" type="image/png" sizes="16x16" href={`${iconDir}/favicon-16.png`} />
         <link rel="apple-touch-icon" href={`${iconDir}/apple-touch-icon.png`} />
