@@ -58,7 +58,9 @@ export function FontProvider({ children, initialLocale = "en" }) {
         return;
       }
       const parsed = JSON.parse(raw);
-      const locale = getLanguageConfig(parsed.locale || safeStartLocale).code;
+      // The language comes from the address (see middleware.js), never from storage. A saved locale of "zh" from an
+      // earlier automatic switch would otherwise set <html lang> and open the page in Chinese on every visit.
+      const locale = safeStartLocale;
       const fontByLocale = {
         ...buildInitialFontMap(),
         ...(parsed.fontByLocale && typeof parsed.fontByLocale === "object"
