@@ -58,7 +58,7 @@ function useDocx(convert) {
   return { doc, load, reset: () => { setDoc(null); setError(""); }, busy, error };
 }
 
-function DocDrop({ d, title = "Drop your Word file here", hint = "A .docx file. It stays on your device: nothing is uploaded." }) {
+function DocDrop({ d, title = "Drop your Word file here", hint = "A .docx file." }) {
   if (d.doc) return null;
   return (
     <div className="grid gap-3">

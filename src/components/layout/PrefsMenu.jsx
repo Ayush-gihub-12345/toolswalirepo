@@ -11,19 +11,13 @@ import { setFestivalOn, useFestival } from "@/customization/festivals/FestivalSy
 import { FESTIVAL_OPTIONS } from "@/lib/festival-state";
 import CustomThemeModal from "../../components/CustomThemeModal";
 import { applyTheme } from "../../lib/theme-client";
-import { t } from "../../lib/i18n";
-import { useFont } from "@/customization/fonts";
-import { fontSample } from "@/customization/fonts/font-samples";
+import { t } from "../../lib/i18n-en";
 import { countryOptions } from "@/customization/regions/countries";
-import { countryLabels, languageOptions } from "@/lib/language-labels";
-import { isLangAuto, setLangAuto, detectLanguage } from "@/lib/auto-language-client";
+import { countryLabels } from "@/lib/language-labels";
+import { codeLabel, currencyLabel } from "@/customization/regions/currencies";
+import { useSite } from "@/components_qubittools/site-context";
 import SearchSelect from "./SearchSelect";
-import {
-  THEME3D_OPTIONS,
-  VISUAL_OPTIONS,
-  WIDGET_OPTIONS,
-  useCustomize,
-} from "@/customization/customize-prefs";
+import { VISUAL_OPTIONS, WIDGET_OPTIONS, useCustomize } from "@/customization/customize-prefs";
 import { ART_MODES, EFFECTS, SEASONS, THEMES } from "@/customization/designs/cover-engine";
 
 // i18n returns the key itself when a language has no such string.
@@ -79,20 +73,12 @@ const VISUAL_SAMPLE = {
   paper: { label: "Ed.", className: "font-serif text-[#443627]", style: { background: "#f5efe2", border: "1px dashed #b8a68e" } },
   neu: { label: "Soft", className: "bg-[var(--surface-2)]", style: { boxShadow: "-2px -2px 4px rgba(255,255,255,.65), 2px 2px 5px rgba(15,23,42,.15)" } },
 };
-const CUBE_GRADIENT = {
-  orbit: "linear-gradient(135deg,#6366f1,#8b5cf6)",
-  shelf: "linear-gradient(135deg,#d97706,#b45309)",
-  holo: "linear-gradient(135deg,#06b6d4,#3b82f6)",
-  iso: "linear-gradient(135deg,#10b981,#059669)",
-};
-const CUBE_ICON = { orbit: "globe", shelf: "layers", holo: "sparkles", iso: "grid" };
 
 // Header preferences drawer: a full-height panel anchored to the right edge of the viewport. Slides in from the right.
-// Closed via outside-click, Escape, the X button, or any link that navigates. Three tabs: General (country, language,
-// font), Appearance (color theme, visual style, 3D theme) and Widget (page helpers, book covers); Kid Mode and 3D Mode
-// are switches above the tabs.
+// Closed via outside-click, Escape, the X button, or any link that navigates. Three tabs: General (country),
+// Appearance (color theme, visual style, Kid Mode and page helpers, book covers).
 // `appPath` is the app's page under /xx ("/prasang"), for an app whose own address shows its home at "/".
-export default function PrefsMenu({ lang, theme, languages, themes, appPath = "" }) {
+export default function PrefsMenu({ lang, theme, themes, appPath = "" }) {
   const books = appPath !== "/qubittools"; // QubitTools has no books: no cover settings, no shelf or settings page
   const tr = t(lang);
   const [prefsOpen, setPrefsOpen] = useState(false);
@@ -105,34 +91,14 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
   const panel = useRef(null);
 
   const {
-    locale,
-    language: activeFontLang,
-    availableFonts,
-    activeFont,
-    activeFontId,
-    setLocale,
-    setFontForLocale,
-    resetFonts,
-  } = useFont();
-
-  const {
     prefs: customPrefs,
     setWidget,
     setRegion,
     setCover,
     setKidMode,
-    setMode3d,
-    setTheme3d,
     setVisual,
     resetCustomize,
   } = useCustomize();
-
-  // Keep FontProvider's locale aligned with the route's active lang.
-  useEffect(() => {
-    if (lang && lang !== locale) {
-      setLocale(lang);
-    }
-  }, [lang, locale, setLocale]);
 
   // Close on outside click / Escape. The button itself stays "inside", so toggling works.
   useDismiss(prefsOpen, () => setPrefsOpen(false), [panel, prefsBtn], prefsBtn);
@@ -157,57 +123,32 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
     applyTheme(th);
   };
 
-  // Language is a URL segment (see middleware.js): same path with that segment swapped.
-  const switchLang = (code) => {
-    setLocale(code);
-    const domain = /(^|\.)bookqubit\.com$/.test(location.hostname) ? ";domain=.bookqubit.com" : "";
-    document.cookie = `lang=${code};path=/;max-age=31536000;samesite=lax${domain}`;
-    // At "/" on an app's own address there is no language in the path, and "/xx" alone would leave the app.
-    const { pathname, search } = window.location;
-    const path = pathname === "/" ? `/${code}${appPath}` : pathname.replace(/^\/[a-z]{2}(?=\/|$)/, `/${code}`);
-    window.location.href = path + search;
-  };
-
-  // A language picked by hand is kept; until then it follows the browser and the country.
-  const pickLanguage = (code) => {
-    setLangAuto(false);
-    if (code !== lang) switchLang(code);
-  };
-
-  // The home page picks its books for the country, on the server: ask it again after the country changes. While the
-  // language is automatic it follows the country too.
+  // Country: the page's books and tools for that country. Changing it reloads the page's data.
   const changeRegion = (code) => {
     setRegion(code);
-    const want = isLangAuto() ? detectLanguage(code) : lang;
-    if (want !== lang && languages.some((l) => l.code === want)) switchLang(want);
-    else router.refresh();
+    router.refresh();
   };
 
-  // Back to how the site first looks: default theme, the language's default font, country from the browser, default
-  // widgets, visual style, Kid and 3D mode, and covers (including each book's own cover settings). The language stays.
+  // Back to how the site first looks: default theme, country from the browser, default widgets, visual style and Kid Mode.
   const restoreDefaults = () => {
-    setTheme("bq");
-    resetFonts();
+    setTheme(site.theme);
     resetCustomize();
-    setLangAuto(true);
     router.refresh();
     setRestored(true);
     setTimeout(() => setRestored(false), 3000);
   };
 
-  const currentLang = languages.find((l) => l.code === lang) || languages[0];
   const kid = customPrefs.kidMode;
   const fest = useFestival();
-  const on3d = customPrefs.mode3d;
-  const paused = on3d || fest.showing; // Color Theme and Visual Style wait while 3D or a festival has its own look
+  const paused = fest.showing; // Color Theme and Visual Style wait while a festival has its own look
   const themeName = currentTheme === "custom" ? tr("customThemeLabel") : themes.find((th) => th.id === currentTheme)?.name || "";
   const visualName = VISUAL_OPTIONS.find((v) => v.id === customPrefs.visual)?.name || "Default";
-  const theme3dName = THEME3D_OPTIONS.find((o) => o.id === customPrefs.theme3d)?.name || "";
 
-  // Country follows the browser until one is picked.
+  // Country follows the browser until one is picked; the currency follows the country.
+  const site = useSite(), startCurrency = customPrefs.regionAuto && site.currency !== "auto" ? site.currency : "";
+  const currency = useMemo(() => (startCurrency ? codeLabel(startCurrency, lang) : currencyLabel(customPrefs.region, lang)), [startCurrency, customPrefs.region, lang]);
   const countries = useMemo(() => countryOptions(lang), [lang]);
   const countryList = useMemo(() => countryLabels(countries, lang), [countries, lang]);
-  const languageList = useMemo(() => languageOptions(languages, lang), [languages, lang]);
   const selectClass =
     "w-full min-h-12 rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] px-4 py-2.5 text-base font-semibold focus-visible:border-[var(--color-brand-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-500)]/30";
 
@@ -255,32 +196,17 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
           options={countryList}
         />
 
-      <SearchSelect
-          icon="globe"
-          label="Language"
-          value={lang}
-          onChange={pickLanguage}
-          placeholder="Search languages"
-          selectClass={selectClass}
-          options={languageList}
-        />
-
-      <label className="block space-y-1.5">
-        {fieldHead(`Font (${activeFontLang.native})`, "Saved per language", "bookOpen")}
-        <span className="relative block">
-          <select
-            value={activeFontId}
-            onChange={(e) => setFontForLocale(e.target.value, lang)}
-            className={`${selectClass} appearance-none pe-10`}
-            style={{ fontFamily: `${activeFont.cssVar}, sans-serif` }}
-          >
-            {availableFonts.map((font) => (
-              <option key={font.id} value={font.id} style={{ fontFamily: `${font.cssVar}, sans-serif` }}>{font.name}</option>
-            ))}
-          </select>
-          <Icon name="chevronDown" size={18} className="text-muted pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2" />
-        </span>
-      </label>
+      {/* The currency follows the country, so it is shown rather than chosen. */}
+      <div className="space-y-1.5">
+        {fieldHead("Currency", startCurrency ? "Pick a country to change it" : "Follows your country", "trendingUp")}
+        <div className={`${selectClass} flex items-center justify-between gap-3`}>
+          <span className="flex min-w-0 items-center gap-2">
+            <span aria-hidden className="grid h-8 min-w-8 shrink-0 place-items-center rounded-lg bg-[var(--surface)] px-1 text-sm font-bold text-[var(--color-brand-700)]">{currency.symbol}</span>
+            <span className="truncate">{currency.name}</span>
+          </span>
+          <span className="shrink-0 text-xs font-bold text-[var(--muted)]">{currency.code}</span>
+        </div>
+      </div>
 
     </div>
   );
@@ -303,9 +229,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
       )}
       {paused && (
         <p className="rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--muted)]">
-          {fest.showing
-            ? "A festival look is on. It has its own colors, so Color Theme, Visual Style and 3D Mode are paused. Turn the festival look off above to use them."
-            : "3D Mode is on. It has its own colors and look, so Color Theme and Visual Style are paused. Turn 3D off to use them again."}
+          A festival look is on. It has its own colors, so Color Theme and Visual Style are paused. Turn the festival look off above to use them.
         </p>
       )}
       <section className={`space-y-2 transition ${paused ? "pointer-events-none opacity-40" : ""}`} inert={paused} aria-disabled={paused}>
@@ -356,7 +280,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
       <section className={`space-y-2 transition ${paused ? "pointer-events-none opacity-40" : ""}`} inert={paused} aria-disabled={paused}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-semibold">Visual Style</h3>
-          <span className="text-xs font-semibold text-[var(--color-brand-700)]">{on3d ? "Paused" : visualName}</span>
+          <span className="text-xs font-semibold text-[var(--color-brand-700)]">{visualName}</span>
         </div>
         <div className="grid grid-cols-3 gap-1.5">
           {VISUAL_OPTIONS.map((v) => {
@@ -381,35 +305,6 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
         <p className="text-muted text-xs">Default is the site as it looks now. The other styles keep your color theme.</p>
       </section>
 
-      <section className={`space-y-2 transition ${fest.showing ? "pointer-events-none opacity-40" : ""}`} inert={fest.showing} aria-disabled={fest.showing}>
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold">3D Mode Theme</h3>
-          <span className={`text-xs ${on3d ? "font-semibold text-[var(--color-brand-700)]" : "text-muted"}`}>{on3d ? theme3dName : "Off (tap to enable)"}</span>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          {THEME3D_OPTIONS.map((o) => {
-            const on = on3d && o.id === customPrefs.theme3d;
-            return (
-              <button
-                key={o.id}
-                type="button"
-                onClick={() => setTheme3d(o.id)}
-                aria-pressed={on}
-                className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-left ${tile(on)}`}
-              >
-                <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-white" style={{ background: CUBE_GRADIENT[o.id] }}>
-                  <Icon name={CUBE_ICON[o.id]} size={14} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold leading-tight">{o.name}</span>
-                  <span className="text-muted block text-xs">{o.hint}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="text-muted text-xs">Each 3D theme brings its own colors, surfaces and lighting. Color Theme and Visual Style come back when 3D Mode is off.</p>
-      </section>
     </div>
   );
 
@@ -421,7 +316,6 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
       <section className="space-y-2 pb-2" aria-labelledby="prefs-modes">
         <h3 id="prefs-modes" className="text-sm font-semibold">Modes</h3>
         {switchRow("kid", "Kid Mode", books ? "Larger text and buttons, rounder shapes and a warm colour. Books stay the same." : "Larger text and buttons, rounder shapes and a warm colour.", kid, (v) => setKidMode(v), "sparkles")}
-        {switchRow("3d", "3D Mode", books ? "Covers and cards with depth and lighting. Uses its own colours." : "Cards with depth and lighting. Uses its own colours.", on3d, (v) => { if (!fest.showing) setMode3d(v); }, "layers")}
       </section>
       <h3 className="pt-1 text-sm font-semibold">Page helpers</h3>
       {WIDGET_OPTIONS.map((w) => row(w.id, w.name, w.hint, customPrefs.widgets[w.id], (on) => setWidget(w.id, on)))}
@@ -490,9 +384,8 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
   );
 
   const tabs = [
-    ["general", "Language", "globe"],
+    ["general", "General", "globe"],
     ["appearance", "Appearance", "palette"],
-    ["widget", "Extras", "grid"],
   ];
 
   return (
@@ -537,19 +430,11 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
           onClick={() => setPrefsOpen((o) => !o)}
           aria-expanded={prefsOpen}
           aria-haspopup="dialog"
-          aria-label={tr("navPreferences")}
-          title={tr("navPreferences")}
+          aria-label="Preferences"
+          title="Preferences"
           className="btn-icon hdr-round !w-auto gap-1.5 px-3 max-sm:gap-1 max-sm:px-2"
         >
-          <Icon name="globe" size={18} />
-          <span className="text-xs font-bold uppercase">
-            {currentLang.code}
-          </span>
-          <span
-            aria-hidden
-            className="ml-0.5 h-3.5 w-3.5 rounded-full border border-[var(--line-strong)] max-sm:hidden"
-            style={{ background: "var(--color-brand-500)" }}
-          />
+          <Icon name="palette" size={18} />
         </button>
       </div>
 
@@ -562,12 +447,12 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
             aria-hidden="true"
             onClick={() => setPrefsOpen(false)}
           />
-          <aside
+          <div
             ref={panel}
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
-            aria-label={tr("navPreferences")}
+            aria-label="Preferences"
             className="bq-drawer sheet-phone fixed z-[70] flex flex-col bg-[var(--surface)] shadow-2xl outline-none max-sm:inset-x-0 max-sm:bottom-0 max-sm:h-[86dvh] max-sm:rounded-t-[1.6rem] sm:right-0 sm:top-0 sm:h-[100dvh] sm:w-[420px] sm:rounded-l-2xl sm:border-l sm:border-[var(--line)] lg:w-[40vw] lg:min-w-[420px]"
           >
             <span aria-hidden className="sheet-handle sm:hidden" />
@@ -575,7 +460,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
             <div className="px-[18px] pb-3 pt-1 sm:pt-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
-                  <h2 className="font-display text-xl font-bold leading-tight tracking-tight">{tr("navPreferences")}</h2>
+                  <h2 className="font-display text-xl font-bold leading-tight tracking-tight">Preferences</h2>
                   {kid && (
                     <span className="inline-flex items-center rounded-full border border-[var(--color-brand-500)]/40 bg-brand-400/15 px-2 py-0.5 text-xs font-bold text-[var(--color-brand-700)]">
                       Kid Mode
@@ -591,13 +476,12 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
                   <Icon name="x" size={16} strokeWidth={2.4} />
                 </button>
               </div>
-              {/* The page as it looks right now: theme, font and language change it as they are picked. */}
-              <div dir={activeFontLang.dir} lang={lang} className="prefs-page mt-2.5" style={{ fontFamily: `${activeFont.cssVar}, sans-serif` }}>
+              {/* The page as it looks right now: theme and visual style change it as they are picked. */}
+              <div lang={lang} className="prefs-page mt-2.5">
                 <span aria-hidden className="prefs-aa">Aa</span>
                 <div className="min-w-0">
-                  <p className="line-clamp-2 text-sm font-semibold leading-snug">“{fontSample(lang)}”</p>
                   <p className="mt-1.5 flex flex-wrap gap-1">
-                    {[on3d ? theme3dName : themeName, currentLang.name, activeFont.name].filter(Boolean).map((v, i) => <span key={i} className="prefs-chip">{v}</span>)}
+                    {[themeName, visualName].filter(Boolean).map((v, i) => <span key={i} className="prefs-chip">{v}</span>)}
                   </p>
                 </div>
               </div>
@@ -605,7 +489,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
 
             {/* Tab strip */}
             <div className="border-b border-[var(--line)] px-[18px] pb-3">
-              <div role="tablist" aria-label="Preference groups" className="grid grid-cols-3 gap-1 rounded-full bg-[var(--surface-2)] p-1"
+              <div role="tablist" aria-label="Preference groups" className="grid grid-cols-2 gap-1 rounded-full bg-[var(--surface-2)] p-1"
                 onKeyDown={(e) => {
                   const i = tabs.findIndex(([id]) => id === prefsTab);
                   const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -638,7 +522,7 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
 
             {/* Body */}
             <div id="prefs-panel" role="tabpanel" aria-labelledby={`prefs-tab-${prefsTab}`} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-[18px] py-3.5">
-              {prefsTab === "general" ? generalPanel : prefsTab === "appearance" ? appearancePanel : widgetPanel}
+              {prefsTab === "general" ? generalPanel : (<>{appearancePanel}<div className="mt-6 border-t border-[var(--line)] pt-5">{widgetPanel}</div></>)}
             </div>
 
             {/* Footer */}
@@ -659,10 +543,10 @@ export default function PrefsMenu({ lang, theme, languages, themes, appPath = ""
                 </Link>}
               </div>
               <p role="status" aria-live="polite" className="text-muted text-center text-xs [&:not(:empty)]:mt-1.5">
-                {restored ? `Defaults restored: theme, font, country, widgets${books ? ", style and covers" : " and style"}.` : ""}
+                {restored ? `Defaults restored: theme, country, widgets${books ? ", style and covers" : " and style"}.` : ""}
               </p>
             </div>
-          </aside>
+          </div>
         </>,
         document.body
       )}

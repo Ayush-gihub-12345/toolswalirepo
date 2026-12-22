@@ -1,0 +1,511 @@
+@health.children user #db2777
+|Child BMI percentile|Find a child's BMI and how it compares|bmi-percentile-child bmi-kids bmi-teens
+g Sex {Boy|Girl}; y Age, years (2 to 20) 10; m? Age, extra months 0; h Height [cm] 140; w Weight [kg] 35
+: A = (need(y>=2&&y<=20,"This works from age 2 to 20."),y*12+m+0.5)
+: b = w/(h/100)^2
+P Percentile = growthPct("bmi",g==="Girl",A,b)
+r Meaning = band(growthPct("bmi",g==="Girl",A,b),[5,"Underweight"],[85,"Healthy weight"],[95,"Overweight"],["Obesity"])
+B BMI = b
+n Healthy BMI at this age = `${num(growthAt("bmi",g==="Girl",A,5),3)} to ${num(growthAt("bmi",g==="Girl",A,85),3)}`
+! Uses the CDC growth charts for ages 2 to 20.
+|Child height percentile|Find how tall a child is for their age|child-height-percentile
+g Sex {Boy|Girl}; y Age, years (2 to 20) 8; m? Age, extra months 0; h Height [cm] 128
+: A = (need(y>=2&&y<=20,"This works from age 2 to 20."),y*12+m+0.5)
+P Percentile = growthPct("height",g==="Girl",A,h)
+M Middle height at this age [cm] = growthAt("height",g==="Girl",A,50)
+r Usual heights [cm] = `${num(growthAt("height",g==="Girl",A,5),4)} to ${num(growthAt("height",g==="Girl",A,95),4)}`
+! Uses the CDC growth charts for ages 2 to 20.
+|Child weight percentile|Find how a child's weight compares|child-weight-percentile
+g Sex {Boy|Girl}; y Age, years (2 to 20) 8; m? Age, extra months 0; w Weight [kg] 26
+: A = (need(y>=2&&y<=20,"This works from age 2 to 20."),y*12+m+0.5)
+P Percentile = growthPct("weight",g==="Girl",A,w)
+M Middle weight at this age [kg] = growthAt("weight",g==="Girl",A,50)
+! Uses the CDC growth charts for ages 2 to 20.
+|Baby percentile|Find how a baby's weight, length and head compare|baby-percentile
+g Sex {Boy|Girl}; m Age [months] 6; w Weight [kg] 7.9; l Length [cm] 67; h? Head size [cm] 43.5
+: G = (need(m>=0&&m<=36,"This works from birth to 36 months."),g==="Girl")
+P Weight percentile = growthPct("babyWeight",G,m,w)
+L Length percentile = growthPct("length",G,m,l)
+H Head percentile = h ? growthPct("head",G,m,h) : "Enter the head size"
+! Uses the CDC growth charts from birth to 36 months. One measurement says little: the line over time matters.
+|Head percentile|Find how a baby's head size compares|head-percentile
+g Sex {Boy|Girl}; m Age [months] 6; h Head size [cm] 43.5
+: G = (need(m>=0&&m<=36,"This works from birth to 36 months."),g==="Girl")
+P Percentile = growthPct("head",G,m,h)
+M Middle size at this age [cm] = growthAt("head",G,m,50)
+! Uses the CDC growth charts from birth to 36 months.
+|Child's future height|Estimate how tall a child will grow|height
+g Child {Boy|Girl}; f Father's height [cm] 180; m Mother's height [cm] 165
+h Adult height, about [cm] = g==="Boy" ? (f+m+13)/2 : (f+m-13)/2
+r Most children end up between = `${num((g==="Boy" ? (f+m+13)/2 : (f+m-13)/2)-8.5)} and ${num((g==="Boy" ? (f+m+13)/2 : (f+m-13)/2)+8.5)} cm`
+? 179
+|Child blood pressure|See if a child's blood pressure needs a check|pediatric-blood-pressure
+g Sex {Boy|Girl}; a Age, 1 to 17 [years] 8; s Upper number [mmHg] 100; d Lower number [mmHg] 62
+: T = g==="Boy" ? [[98,52],[100,55],[101,58],[102,60],[103,63],[105,66],[106,68],[107,69],[107,70],[108,72],[110,74],[113,75],[120,80]] : [[98,54],[101,58],[102,60],[103,62],[104,64],[105,67],[106,68],[107,69],[108,71],[109,72],[111,74],[114,75],[120,80]]
+: L = T[clamp(floor(a),1,13)-1]
+r Result = s>=L[0]||d>=L[1] ? "Have it measured again by a doctor" : "Normal"
+l Limit for this age = `${L[0]}/${L[1]} mmHg`
+! From the American Academy of Pediatrics' quick check table.
+? Normal
+|Child's blood volume|Find how much blood a child has|pediatric-blood-volume
+w Weight [kg] 20; a Age {Older than 3 months:75|Newborn at full term:85|Early baby:95}
+V Blood volume [mL] = w*a
+? 1500
+|Child's kidney filtration (Schwartz)|Find a child's GFR|pediatric-glomerular-filtration-rate
+h Height [cm] 120; c Creatinine [mg/dL] 0.5
+e eGFR [mL/min] = 0.413*h/c
+? 99.12
+|Breathing tube size for children|Find the tube size for a child|ett-size
+a Age, 1 to 10 [years] 4; k Tube {Without a cuff|With a cuff}
+s Inside diameter [mm] = k==="Without a cuff" ? a/4+4 : a/4+3.5
+d Depth at the lips [cm] = a/2+12
+! For trained staff. Have half a size smaller and larger ready.
+? 5
+|Child fluid needs|Find the fluid a child needs each day|maintenance-fluids-children
+w Weight [kg] 25
+d Fluid a day [mL] = min(10,w)*100+clamp(w-10,0,10)*50+max(0,w-20)*20
+h Fluid an hour [mL/h] = min(10,w)*4+clamp(w-10,0,10)*2+max(0,w-20)
+! The 4-2-1 rule, for children who are not ill.
+? 1600
+@health.babies gift #c026d3
+|Adjusted age|Find an early baby's age from the due date|adjusted-age
+b Birth date @2026-06-01; w Born at week 32; d? Extra days 0; t Date @2026-12-01
+: a = day(t)-day(b)
+: e = (40-w)*7-d
+A Adjusted age = `${floor((a-e)/7)} weeks, ${mod(a-e,7)} days`
+m In months [months] = (a-e)/30.4375
+r Real age = `${floor(a/7)} weeks, ${mod(a,7)} days`
+? 18 weeks, 1 days
+|Baby formula|Find how much formula a baby needs|baby-formula
+w Baby's weight [kg] 5; n Feeds a day 7
+d Formula a day [mL] = min(960,w*150)
+e Each feed [mL] = min(960,w*150)/n
+! Up to about 6 months. Feed when the baby is hungry and ask your health visitor or doctor.
+? 750
+|Baby's milk intake|Find the breast milk a baby needs|babys-milk-intake exclusive-pumping
+w Baby's weight [kg] 5; n Feeds or pumps a day 8
+d Milk a day [mL] = w*150
+e Each time [mL] = w*150/n
+? 750
+|Breastfeeding calories|Find the extra calories for breastfeeding|breastfeeding-calorie
+g Weight [kg] 65; h Height [cm] 165; a Age [years] 30; f Activity {Little:1.2|Light:1.375|Medium:1.55|High:1.725}; m Milk {Only breast milk:500|Some breast milk:250}
+c Calories a day [kcal] = (10*g+6.25*h-5*a-161)*f+m
+b Without breastfeeding [kcal] = (10*g+6.25*h-5*a-161)*f
+? 2145
+|Breast shield size|Find the flange size for a breast pump|flange-size
+d Nipple width [mm] 17
+s Shield size [mm] = `${num(d+2)} to ${num(d+4)}`
+c Common size to try [mm] = [13,15,17,19,21,24,27,30,36].find(x=>x>=d+2)||36
+? 19 to 21
+|Baby eye colour|Find the chances for a baby's eye colour|baby-eye-color
+a First parent {Brown|Green|Blue}; b Second parent {Brown|Green|Blue}
+: k = [a,b].sort().join("+")
+: R = {"Brown+Brown":[75,18.8,6.2],"Brown+Green":[50,37.5,12.5],"Blue+Brown":[50,0,50],"Green+Green":[1,75,24],"Blue+Green":[0,50,50],"Blue+Blue":[0,1,99]}[k]
+B Brown [%] = R[0]
+G Green [%] = R[1]
+L Blue [%] = R[2]
+! A simple model. Real eye colour depends on many genes, so surprises happen.
+? 75
+|Blood type of a child|Find the blood types a child can have|blood-type
+a First parent {O|A|B|AB}; p First parent's Rh {+|-}; b Second parent {O|A|B|AB}; q Second parent's Rh {+|-}
+: G = {O:["OO"],A:["AA","AO"],B:["BB","BO"],AB:["AB"]}
+: S = new Set(G[a].flatMap(x=>G[b].flatMap(y=>[...x].flatMap(i=>[...y].map(j=>i+j)))).map(z=>z.includes("A")&&z.includes("B") ? "AB" : z.includes("A") ? "A" : z.includes("B") ? "B" : "O"))
+r Possible types = ["O","A","B","AB"].filter(x=>S.has(x)).join(", ")
+h Rh factor = p==="-"&&q==="-" ? "Negative" : "Positive or negative"
+? O
+|Chance of twins|Find how often twins and more are born|twinning
+n Babies at once 2; r One twin birth in each 89
+o One in this many births = r^(n-1)
+p Chance [%] = 100/r^(n-1)
+! Hellin's rule, for pregnancies without treatment. Age, family and treatment raise the chance.
+? 89
+|Newborn weight percentile|Find how a birth weight compares for the week of birth|birthweight-percentile fetal-weight-percentile
+w Pregnancy week 39; d? Extra days 0; g Weight [g] 3300
+: x = w+d/7
+: M = exp(0.578+0.332*x-0.00354*x*x)
+P Percentile = 100*ncdf((g/M-1)/0.127)
+m Middle weight [g] = M
+r Meaning = band(100*ncdf((g/M-1)/0.127),[10,"Small for the week"],[90,"Usual size"],["Large for the week"])
+! Uses Hadlock's curve for babies before birth.
+@health.pregnancy calendar #e11d48
+|Gestational age|Find how far along a pregnancy is|gestational-age weight-week-by-week
+l First day of the last period @2026-06-01; t Date @2026-12-01; c? Cycle length [days] 28
+: d = day(t)-day(l)-(c-28)
+w Pregnant for = `${floor(d/7)} weeks, ${mod(d,7)} days`
+b Due date = longDate(day(l)+280+c-28)
+q Third of the pregnancy = band(d/7,[14,"First"],[28,"Second"],["Third"])
+? 26 weeks, 1 days
+|Conception date|Find when a baby was conceived|conception-date reverse-due-date
+d Due date @2027-03-08
+c Conceived about = longDate(day(d)-266)
+s Sex most likely between = `${longDate(day(d)-271)} and ${longDate(day(d)-265)}`
+l Last period began about = longDate(day(d)-280)
+? Monday, 15 June 2026
+|IVF due date|Find the due date after an embryo transfer|ivf-due-date
+t Transfer date @2026-06-20; k Embryo {Day 5:5|Day 3:3|Day 6:6|Egg collection day or insemination:0}
+d Due date = longDate(day(t)+266-k)
+f First test about = longDate(day(t)+14-k+0)
+? Monday, 8 March 2027
+|Implantation|Find when an embryo attaches|implantation
+o Ovulation date @2026-06-15
+r Most likely = `${longDate(day(o)+8)} to ${longDate(day(o)+10)}`
+a Possible from = longDate(day(o)+6)
+b Possible until = longDate(day(o)+12)
+? Tuesday, 23 June 2026 to Thursday, 25 June 2026
+|Luteal phase|Find the length of the second part of your cycle|luteal-phase
+o Ovulation date @2026-06-15; p Next period began @2026-06-29
+d Luteal phase [days] = day(p)-day(o)
+r Meaning = band(day(p)-day(o),[10,"Short"],[18,"Usual"],["Long: check for a pregnancy"])
+? 14
+|Pregnancy test date|Find when to take a pregnancy test|pregnancy-test positive-pregnancy-test pregnancy-test-at-3-weeks urine-pregnancy-test blood-pregnancy-test
+l First day of the last period @2026-06-01; c Cycle length [days] 28
+u Home test is reliable from = longDate(day(l)+c)
+b Blood test from = longDate(day(l)+c-3)
+e Early home test, may miss it = longDate(day(l)+c-4)
+? Monday, 29 June 2026
+|Wrong negative pregnancy test|Find the chance that a negative test is wrong|false-negative-pregnancy-test
+d Days since ovulation 12
+c Chance the test misses a pregnancy [%] = lerp(d,[[8,96],[9,85],[10,65],[11,45],[12,30],[13,18],[14,10],[15,6],[17,3],[21,1]])
+! Rounded from studies of early home tests. Test again after two or three days.
+? 30
+|hCG doubling time|Find how fast hCG rises in early pregnancy|hcg-levels
+a First hCG [mIU/mL] 200; b Second hCG [mIU/mL] 450; h Hours between tests [h] 48
+d Doubling time [h] = h*log(2)/log(b/a)
+r Rise in two days [%] = ((b/a)^(48/h)-1)*100
+m Meaning = (b/a)^(48/h)>=1.49 ? "The usual rise in early pregnancy" : "Slower than usual: talk to your doctor"
+? 41.03
+|Crown-rump length|Find the pregnancy week from an early scan|crown-rump-length
+c Crown-rump length [mm] 45
+: d = 8.052*sqrt(c*1.037)+23.73
+w Pregnancy = `${floor(round(d)/7)} weeks, ${round(d)%7} days`
+D In days [days] = d
+? 11 weeks, 2 days
+|Mean sac diameter|Find the pregnancy week from the sac on a scan|mean-sac-diameter
+a Length [mm] 20; b Width [mm] 18; c Height [mm] 16
+m Mean sac diameter [mm] = (a+b+c)/3
+w Pregnancy = `${floor(((a+b+c)/3+30)/7)} weeks, ${round((a+b+c)/3+30)%7} days`
+? 18
+|Fundal height|Check if the belly size fits the week|fundal-height
+w Pregnancy week 28; f Fundal height [cm] 27
+r Result = w<20 ? "This works from week 20" : abs(f-w)<=2 ? "Fits the week" : f<w ? "Smaller than usual: ask for a scan" : "Larger than usual: ask for a scan"
+n Usual size [cm] = `${w-2} to ${w+2}`
+? Fits the week
+|Nuchal translucency|Compare the neck fold on a 12-week scan|nuchal-translucency
+c Crown-rump length, 45 to 84 [mm] 60; n Nuchal translucency [mm] 1.6
+l 95th percentile [mm] = 2.1+(c-45)*0.6/39
+r Result = n>=3.5 ? "Raised: more tests are offered" : n>2.1+(c-45)*0.6/39 ? "Above most others: ask your doctor" : "Usual range"
+? 2.331
+|Bishop score|Find how ready the cervix is for labour|bishop-score
++ Opening {Closed:0|1 to 2 cm:1|3 to 4 cm:2|5 cm or more:3} | Thinning {0 to 30%:0|40 to 50%:1|60 to 70%:2|80% or more:3} | Baby's height in the pelvis {-3:0|-2:1|-1 or 0:2|+1 or lower:3} | Firmness {Firm:0|Medium:1|Soft:2} | Position {Back:0|Middle:1|Front:2}
+s Score = T
+r Meaning = band(T,[6,"Not ready: softening may be needed first"],[8,"In between"],["Ready: labour is likely to start well"])
+? 0
+|VBAC score|Find the chance of a normal birth after a caesarean|vbac-risk-score
++ Age {Under 40:2|40 or more:0} | Vaginal births {None:0|Before the caesarean:1|After the caesarean:2|Before and after:4} | Caesarean was not for slow labour:1 | Thinning on arrival {Under 25%:0|25 to 75%:1|Over 75%:2} | Open 4 cm or more on arrival:1
+s Score = T
+r Chance of a vaginal birth [%] = band(T,[3,49],[4,60],[5,67],[6,77],[7,89],[8,93],[95])
+? 2
+|Clot risk in pregnancy|Find the risk of a blood clot in pregnancy|vte-risk-pregnancy
++ Past clot {None:0|After a large operation:3|Otherwise:4} | Strong clotting problem:3 | Serious illness (heart, lung, cancer, lupus):3 | Close family with a clot:1 | Weaker clotting problem:1 | Age over 35:1 | BMI {Under 30:0|30 to 39:1|40 or more:2} | Three or more births:1 | Smokes:1 | Large varicose veins:1 | Pre-eclampsia now:1 | IVF pregnancy:1 | Twins or more:1 | Caesarean {None:0|Planned:1|In labour:2} | Operation in this pregnancy:3 | Strong sickness:3 | Infection now:1 | Cannot move about:1
+s Score = T
+r Usual advice = T>=4 ? "Ask about blood thinners from now" : T===3 ? "Ask about blood thinners from week 28" : T===2 ? "Ask about blood thinners for 10 days after birth" : "Move and drink enough"
+! From the UK's RCOG list.
+? 0
+|Fertility by age|Find the chance to get pregnant by age|fertility-by-age
+a Age [years] 32
+m Chance each month [%] = lerp(a,[[20,25],[25,25],[30,20],[35,15],[40,5],[45,1]])
+y Chance in a year [%] = (1-(1-lerp(a,[[20,25],[25,25],[30,20],[35,15],[40,5],[45,1]])/100)^12)*100
+! Rounded averages for couples who try each month.
+? 18
+|Pearl index|Compare how well birth control works|pearl-index
+p Pregnancies 4; w Women 200; m Months each used it 12
+i Pearl index = p*1200/(w*m)
+! Pregnancies for every 100 women using it for a year. Lower is better.
+? 2
+|Birth control cost|Find what birth control costs over the years|birth-control-cost
+c Cost each time [$] 15; k Bought {Every month:12|Every 3 months:4|Once a year:1|Once in 5 years:0.2}; d? Doctor visits a year [$] 60; y Years 5
+T Total [$] = (c*k+d)*y
+m Cost a month [$] = (c*k+d)/12
+? 1200
+|Estrogen ratio (P:E2)|Compare progesterone with estradiol|pg-e2-ratio
+p Progesterone [ng/mL] 15; e Estradiol [pg/mL] 100
+r Ratio = p*1000/e
+? 150
+|Testosterone to estradiol ratio|Compare testosterone with estradiol|t-e2-ratio
+t Testosterone [ng/dL] 500; e Estradiol [pg/mL] 25
+r Ratio = t/(e/10)
+s Simple ratio = t/e
+? 200
+|Semen analysis|Compare a semen test with the usual limits|sperm-analysis
+v Volume [mL] 3; c Cells in each mL [million] 40; m Moving [%] 50; p Moving forward [%] 40; n Normal shape [%] 5
+T Total count [million] = v*c
+M Total moving count [million] = v*c*m/100
+r Result = v>=1.4&&v*c>=39&&c>=16&&m>=42&&p>=30&&n>=4 ? "All values are in the usual range" : "At least one value is below the usual range"
+! Limits from the World Health Organization, 2021.
+? 120
+@health.sleep moon #4338ca
+|Sleep|Find when to go to bed or wake up|sleep bed sleep-time 90-minute-sleep-cycle
+w Wake up at @07:00; f? Minutes to fall asleep 15; l? Length of a sleep cycle [min] 90
+a Go to bed for 5 cycles = clock(mins(w)-5*l-f)
+b For 6 cycles = clock(mins(w)-6*l-f)
+c For 4 cycles = clock(mins(w)-4*l-f)
+? 23:15 (11:15 pm)
+|Wake-up time|Find the best times to wake up|wake-up
+b Go to bed at @23:00; f? Minutes to fall asleep 15; l? Length of a sleep cycle [min] 90
+a After 5 cycles = clock(mins(b)+f+5*l)
+c After 6 cycles = clock(mins(b)+f+6*l)
+d After 4 cycles = clock(mins(b)+f+4*l)
+? 06:45 (6:45 am)
+|REM sleep|Find how much dream sleep you get|rem-sleep
+t Time asleep [h] 8; p Share of REM [%] 22
+r REM sleep [min] = t*60*p/100
+d Deep sleep, about [min] = t*60*0.18
+? 105.6
+|Body clock|Find your best times of the day|circadian-rhythm
+w You wake up without an alarm at @07:00
+a Sharpest = `${clock(mins(w)+180)} to ${clock(mins(w)+300)}`
+s Tired after lunch = `${clock(mins(w)+420)} to ${clock(mins(w)+510)}`
+b Strongest body = `${clock(mins(w)+600)} to ${clock(mins(w)+720)}`
+c Sleepy from = clock(mins(w)+900)
+! An average day. Your own rhythm can differ by an hour or two.
+? 10:00 (10:00 am) to 12:00 (12:00 pm)
+@health.body scale #15803d
+|Adjusted weight|Find the adjusted and ideal weight|adjusted-weight
+g Sex {Male:50|Female:45.5}; h Height [cm] 170; w Weight [kg] 110
+: i = g+0.91*(h-152.4)
+A Adjusted weight [kg] = i+0.4*(w-i)
+I Ideal weight [kg] = i
+? 83.6
+|Body shape index (ABSI)|Find the health risk of your waist for your size|a-body-shape-index
+w Weight [kg] 75; h Height [cm] 175; c Waist [cm] 88
+a ABSI = c/100/((w/(h/100)^2)^(2/3)*sqrt(h/100))
+? 0.0789
+|Body roundness index|Find how round your body is|bri
+h Height [cm] 175; c Waist [cm] 88
+b Body roundness = 364.2-365.5*sqrt(1-(c/(2*PI))^2/(0.5*h)^2)
+r Meaning = band(364.2-365.5*sqrt(1-(c/(2*PI))^2/(0.5*h)^2),[3.41,"Very lean"],[4.45,"Lean"],[5.46,"Average"],[6.91,"Round"],["Very round"])
+|Body adiposity index|Find your body fat from hips and height|bai
+h Height [cm] 170; p Hips [cm] 98; g Sex {Female|Male}
+b Body fat [%] = p/(h/100)^1.5-18
+? 26.21
+|Relative fat mass|Find your body fat from waist and height|relative-fat-mass
+g Sex {Male:64|Female:76}; h Height [cm] 175; w Waist [cm] 88
+f Body fat [%] = g-20*h/w
+? 24.23
+|FFMI|Find how much muscle you have for your height|ffmi
+w Weight [kg] 80; h Height [cm] 180; f Body fat [%] 15
+: l = w*(1-f/100)
+F FFMI = l/(h/100)^2
+n Adjusted to 1.8 m = l/(h/100)^2+6.1*(1.8-h/100)
+L Weight without fat [kg] = l
+? 20.99
+|Skinfold body fat|Find your body fat from three skin folds|skinfold-body-fat
+g Sex {Male|Female}; a Age [years] 30; s Three folds added (men: chest, belly, thigh and women: arm, hip, thigh) [mm] 45
+: d = g==="Male" ? 1.10938-0.0008267*s+0.0000016*s*s-0.0002574*a : 1.0994921-0.0009929*s+0.0000023*s*s-0.0001392*a
+f Body fat [%] = 495/d-450
+D Body density [g/mL] = d
+|BMI for older people|Find a healthy BMI after age 65|geriatric-bmi
+w Weight [kg] 70; h Height [cm] 165
+b BMI = w/(h/100)^2
+r Meaning = band(w/(h/100)^2,[23,"Low for your age: ask about eating enough"],[31,"Healthy for your age"],["High for your age"])
+? 25.71
+|BMI and weight loss|Find the weight to lose to reach a BMI|bmi-weight-loss
+w Weight [kg] 90; h Height [cm] 175; t Wanted BMI 24.9; r? Loss each week [kg] 0.5
+l Weight to lose [kg] = max(0,w-t*(h/100)^2)
+g Goal weight [kg] = t*(h/100)^2
+n Weeks = ceil(max(0,w-t*(h/100)^2)/r)
+? 13.74
+|Weight loss percentage|Find what share of your weight you lost|weight-loss-percentage
+a Weight before [kg] 90; b Weight now [kg] 82; g? Goal weight [kg] 75
+p Lost [%] = (a-b)/a*100
+q Way to the goal [%] = (a-b)/(a-g)*100
+? 8.889
+|Weight after gastric sleeve|Estimate your weight after the operation|gastric-sleeve-weight-loss
+w Weight before [kg] 130; h Height [cm] 170; p Extra weight you may lose in a year [%] 60
+: i = 25*(h/100)^2
+r Weight after a year [kg] = w-(w-i)*p/100
+l Weight lost [kg] = (w-i)*p/100
+? 95.35
+|Muscle and weight gain|Plan the calories to gain weight|weight-gain
+c Calories to stay the same [kcal] 2400; g Gain each week [kg] 0.25; t? Weight to gain [kg] 5
+d Calories a day [kcal] = c+g*7700/7
+w Weeks = t/g
+? 2675
+|Height for people who cannot stand|Estimate height from the knee|estimate-height-in-bedridden-patients
+g Sex {Male|Female}; k Knee height [cm] 50; a Age [years] 75
+h Height [cm] = g==="Male" ? 64.19-0.04*a+2.02*k : 84.88-0.24*a+1.83*k
+? 162.2
+|Face shape|Find your face shape from four measurements|face-shape
+f Forehead width [cm] 13; c Cheek width [cm] 14; j Jaw width [cm] 11.5; l Face length [cm] 20
+r Face shape = l>1.45*c ? "Long" : f>=c&&f>j*1.1 ? "Heart" : c>f*1.08&&c>j*1.15&&l>1.25*c ? "Diamond" : l>=1.25*c ? "Oval" : j>=c*0.92&&f>=c*0.92 ? "Square" : j>f*1.05 ? "Triangle" : "Round"
+? Oval
+@health.nutrition flame #ea580c
+|Daily energy (TDEE)|Find the calories you burn in a day|tdee maintenance-calorie simple-calorie-intake
+g Sex {Male:5|Female:-161}; a Age [years] 30; h Height [cm] 175; w Weight [kg] 75; f Activity {Little:1.2|Light, 1 to 3 days a week:1.375|Medium, 3 to 5 days:1.55|High, 6 to 7 days:1.725|Very high:1.9}
+: b = 10*w+6.25*h-5*a+g
+t Calories a day [kcal] = b*f
+B At full rest [kcal] = b
+l To lose 0.5 kg a week [kcal] = b*f-550
+? 2038.5
+|Resting calories (RMR)|Find the calories you burn at rest|rmr
+g Sex {Male:5|Female:-161}; a Age [years] 30; h Height [cm] 175; w Weight [kg] 75
+r Calories at rest [kcal] = 10*w+6.25*h-5*a+g
+? 1698.75
+|BMR (Harris-Benedict)|Find your resting calories with the classic formula|bmr-harris-benedict-equation
+g Sex {Male|Female}; a Age [years] 30; h Height [cm] 175; w Weight [kg] 75
+b Calories at rest [kcal] = g==="Male" ? 88.362+13.397*w+4.799*h-5.677*a : 447.593+9.247*w+3.098*h-4.33*a
+? 1763
+|BMR (Katch-McArdle)|Find your resting calories from your body fat|bmr-katch-mcardle
+w Weight [kg] 75; f Body fat [%] 18
+b Calories at rest [kcal] = 370+21.6*w*(1-f/100)
+l Weight without fat [kg] = w*(1-f/100)
+? 1698
+|Estimated energy requirement|Find your daily calories with the US formula|eer-estimated-energy-requirement
+g Sex {Male|Female}; a Age, over 18 [years] 30; h Height [cm] 175; w Weight [kg] 75; f Activity {Little|Light|Medium|High}
+: P = {Male:{Little:1,Light:1.11,Medium:1.25,High:1.48},Female:{Little:1,Light:1.12,Medium:1.27,High:1.45}}[g][f]
+e Calories a day [kcal] = g==="Male" ? 662-9.53*a+P*(15.91*w+539.6*h/100) : 354-6.91*a+P*(9.36*w+726*h/100)
+? 2514
+|Meal calories|Share your calories between meals|meal-calorie
+c Calories a day [kcal] 2000; n Meals {3 meals:0.3|3 meals and 1 snack:0.25|3 meals and 2 snacks:0.25}
+b Breakfast [kcal] = c*n
+l Lunch [kcal] = c*0.35
+d Dinner and snacks [kcal] = c*(1-0.35-n)
+? 600
+|Keto|Find your fat, protein and carbs for a keto diet|keto
+c Calories a day [kcal] 2000; b Carbs a day [g] 25; p Protein a day [g] 100
+f Fat a day [g] = (c-4*b-4*p)/9
+F Fat share [%] = (c-4*b-4*p)/c*100
+? 166.7
+|IIFYM macros|Find your protein, fat and carbs|iifym
+c Calories a day [kcal] 2200; w Weight [kg] 75; p Protein for each kg [g] 1.8; f Fat for each kg [g] 0.9
+C Carbs [g] = (c-4*w*p-9*w*f)/4
+P Protein [g] = w*p
+F Fat [g] = w*f
+? 263.1
+|Net carbs|Find the carbs that count|net-carbs
+t Total carbs [g] 25; f Fibre [g] 8; s? Sugar alcohols [g] 6
+n Net carbs [g] = t-f-s/2
+? 14
+|Glycemic load|Find how much a food raises blood sugar|glycemic-load gi
+g Glycemic index 60; c Carbs in the portion, without fibre [g] 25
+l Glycemic load = g*c/100
+r Meaning = band(g*c/100,[10.01,"Low"],[20,"Medium"],["High"])
+i Glycemic index is = band(g,[56,"Low"],[70,"Medium"],["High"])
+? 15
+|Body water|Find how much of you is water|body-water
+g Sex {Male|Female}; a Age [years] 30; h Height [cm] 175; w Weight [kg] 75
+t Body water [L] = g==="Male" ? 2.447-0.09516*a+0.1074*h+0.3362*w : -2.097+0.1069*h+0.2466*w
+p Share of weight [%] = (g==="Male" ? 2.447-0.09516*a+0.1074*h+0.3362*w : -2.097+0.1069*h+0.2466*w)/w*100
+? 43.6
+|Dietary reference intakes|See how much of each nutrient you need|dri vitamin micronutrient
+g Sex {Male:0|Female:1}; a Age {19 to 50:0|51 to 70:1|Over 70:2}
+: R = [["Vitamin A (µg)",900,700],["Vitamin C (mg)",90,75],["Vitamin D (µg)",a===2 ? 20 : 15,a===2 ? 20 : 15],["Vitamin E (mg)",15,15],["Vitamin K (µg)",120,90],["Vitamin B1 (mg)",1.2,1.1],["Vitamin B2 (mg)",1.3,1.1],["Niacin (mg)",16,14],["Vitamin B6 (mg)",a ? 1.7 : 1.3,a ? 1.5 : 1.3],["Folate (µg)",400,400],["Vitamin B12 (µg)",2.4,2.4],["Calcium (mg)",a===2 ? 1200 : 1000,a ? 1200 : 1000],["Iron (mg)",8,a ? 8 : 18],["Magnesium (mg)",a ? 420 : 400,a ? 320 : 310],["Potassium (mg)",3400,2600],["Zinc (mg)",11,8],["Fibre (g)",a ? 30 : 38,a ? 21 : 25],["Iodine (µg)",150,150],["Selenium (µg)",55,55]]
+c Calcium a day [mg] = R[11][1+g]
+i Iron a day [mg] = R[12][1+g]
+table Every day = table(["Nutrient","Amount"],R.map(r=>[r[0],r[1+g]]))
+! For healthy adults who are not pregnant, from the US National Academies.
+? 1000
+|Vitamin A|Turn vitamin A units into each other|vitamin-a
+a Amount 3000; k Unit {IU of retinol:0.3|IU of beta-carotene in food:0.05|IU of beta-carotene in pills:0.3|µg of beta-carotene in food:0.083333}
+r Vitamin A [µg RAE] = a*k
+p Share of a man's daily need (900 µg) [%] = a*k/9
+! Too much retinol harms unborn babies. The limit for adults is 3,000 µg a day.
+? 900
+|Vitamin D|Turn vitamin D units and compare with what you need|vitamin-d
+i Vitamin D [IU] 1000; a Age {1 to 70:600|Over 70:800|Under 1 year:400}
+m In micrograms [µg] = i/40
+p Share of the daily need [%] = i/a*100
+r Result = i>4000 ? "Over the safe limit for adults: ask a doctor" : "Within the safe limit for adults"
+? 25
+|Micrograms to IU converter|Turn vitamin micrograms into international units|mcg-to-iu-converter
+m Amount [µg] 25; k Vitamin {D:40|A (retinol):3.3333|A (beta-carotene in pills):3.3333|E (natural):0.00149254|E (made in a factory):0.0022222}
+i International units [IU] = m*k
+? 1000
+|Fish oil|Find the omega-3 in your fish oil|fish-oil
+e EPA in each capsule [mg] 180; d DHA in each capsule [mg] 120; w EPA and DHA wanted a day [mg] 500
+n Capsules a day = ceil(w/(e+d))
+t Omega-3 in each capsule [mg] = e+d
+! Most healthy adults are told to get 250 to 500 mg a day. Ask a doctor if you take blood thinners.
+? 2
+|Sodium in salt|Turn salt into sodium|sodium-in-salt
+s Salt [g] 5
+n Sodium [mg] = s*393.4
+p Share of the daily limit (2,000 mg) [%] = s*393.4/20
+? 1967
+|Standard drinks|Find the standard drinks in a glass|standard-drink
+v Drink size [mL] 330; a Alcohol [%] 5; c Country's standard drink {United States, 14 g:14|United Kingdom, 8 g:8|Australia, 10 g:10|Canada, 13.45 g:13.45}
+s Standard drinks = v*a/100*0.789/c
+g Pure alcohol [g] = v*a/100*0.789
+k Calories from alcohol [kcal] = v*a/100*0.789*7
+? 0.9299
+|Dog walking|Find the good that walking a dog does|dog-walking-benefits
+m Minutes a day [min] 40; w Your weight [kg] 70; d Days a week 7
+c Calories a week [kcal] = 3*3.5*w/200*m*d
+t Time a week [min] = m*d
+r Weekly goal of 150 minutes = m*d>=150 ? "Reached" : "Not yet"
+? 1029
+|Smoking recovery|See what your body gains after the last cigarette|smoking-recovery cigarette
+q You stopped on @2026-11-22; t Today @today
+: d = day(t)-day(q)
+n Days without smoking = d
+r Reached = band(d,[1,"Heart rate and blood pressure fall"],[2,"Carbon monoxide is out of your blood"],[14,"Taste and smell get better"],[90,"Blood flow gets better"],[365,"Less coughing, easier breathing"],[1825,"Heart attack risk is about half that of a smoker"],[3650,"Stroke risk has dropped"],["Lung cancer risk is about half that of a smoker"])
+|Happiness|Check how happy you feel|happiness
+a In most ways my life is close to ideal (1 to 7) 5; b My life conditions are very good 5; c I am satisfied with my life 5; d I have the important things I want 5; e I would change almost nothing 4
+s Total (5 to 35) = a+b+c+d+e
+r Meaning = band(a+b+c+d+e,[10,"Very unhappy with life"],[15,"Unhappy"],[20,"Slightly unhappy"],[21,"Neutral"],[26,"Slightly happy"],[31,"Happy"],["Very happy with life"])
+! Based on the satisfaction with life scale by Diener and others, 1985.
+? 24
+|IQ percentile|Find how many people have a lower IQ|iq-percentile
+q IQ 115; s Test's standard deviation {15:15|16:16|24:24}
+p Percentile = 100*ncdf((q-100)/s)
+r One person in = 1/(1-ncdf((q-100)/s))
+? 84.13
+|20/20 vision|Turn eye chart results into other forms|2020-vision
+d Test distance {20:20|6:6}; l Line you can read 40
+v Decimal = d/l
+m LogMAR = -log10(d/l)
+s In feet = `20/${num(20*l/d)}`
+e In metres = `6/${num(6*l/d)}`
+? 0.5
+|Body noise dose|Find how much noise you had in a day|noise-pollution
+a Sound level [dB] 90; t Time [h] 4; b? Second sound level [dB] 0; u? Time at the second level [h] 0
+: f = L=>8/2^((L-85)/3)
+D Noise dose [%] = 100*(t/f(a)+(b>0 ? u/f(b) : 0))
+m Safe time at the first level [h] = f(a)
+r Result = t/f(a)+(b>0 ? u/f(b) : 0)>1 ? "Too much: protect your ears" : "Within the limit"
+? 158.7
+|Hand sanitizer|Mix hand rub to the strength that works|hand-sanitizer
+V Amount to make [mL] 1000; a Your alcohol {Ethanol 96%:96|Isopropyl alcohol 99.8%:99.8}
+A Alcohol [mL] = V*(a===96 ? 80 : 75)/a
+H Hydrogen peroxide 3% [mL] = V*0.0417
+G Glycerol 98% [mL] = V*0.0145
+w Boiled, cooled water up to [mL] = V
+! The World Health Organization's recipe. Alcohol burns easily: keep away from flames.
+? 833.3
+& weight-watcher-points-calculator weight-watchers-points
+& body-surface-area-calculator bsa
+& body-type-calculator body-shape
+& fat-intake-calculator fat
+& fiber-intake-calculator fiber
+& protein-intake-calculator protein
+& carbohydrate-calculator carb
+& caffeine-intake-calculator caffeine
+& blood-pressure-category-checker blood-pressure
+& smoking-pack-years-calculator pack-years
+& gfr-calculator glomerular-filtration-rate
+@health.safety shieldCheck #b45309
+|Hot car|Find how hot a parked car gets|car-heat
+t Outside temperature [°C] 27; m Minutes parked [min] 30
+T Inside the car [°C] = t+24.5*(1-exp(-m/28))
+r Result = t+24.5*(1-exp(-m/28))>=40 ? "Deadly for children and pets" : "Never leave a child or pet inside"
+! Opening a window a little hardly helps.
+|Bee stings|Find how many bee stings are dangerous|bee
+w Weight [kg] 70
+n Dangerous from about = round(w*19)
+d Seek help from [stings] = round(w*2.2)
+! With an allergy, one sting can kill. Trouble breathing or a swollen face is an emergency.
+? 1330
+|Blood pressure cuff|Find the cuff size for your arm|blood-pressure-cuff
+a Around the upper arm [cm] 30
+c Cuff = band(a,[22,"Child or extra small"],[27,"Small adult"],[35,"Adult"],[45,"Large adult"],["Thigh cuff"])
+? Adult

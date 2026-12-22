@@ -212,7 +212,7 @@ export function MyIp() {
           ["Network (ISP)", info.org ? `${info.org}${info.asn ? ` (AS${info.asn})` : ""}` : "", false], ["Connected through", info.colo ? `Cloudflare ${info.colo}` : "", false], ["Protocol", [info.protocol, info.tls].filter(Boolean).join(" · "), false],
         ]} />
       )}
-      <p className="text-muted text-sm">Location comes from your IP address and is only approximate, usually your city or your provider&apos;s hub. A VPN or proxy shows the VPN&apos;s address instead. This page shows your IP back to you; it is not saved.</p>
+      <p className="text-muted text-sm">Location comes from your IP address and is only approximate, usually your city or your provider&apos;s hub. A VPN or proxy shows the VPN&apos;s address instead.</p>
     </div>
   );
 }

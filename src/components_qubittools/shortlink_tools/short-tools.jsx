@@ -161,7 +161,7 @@ export function UrlShortener() {
       ) : null}
 
       <p className="text-muted text-xs leading-relaxed">
-        How it works: there is no server and no database. Your short links are kept in this browser, so a short link opens only here. The portable link holds the address inside itself and works anywhere. Clearing your browser data removes the saved list.
+        How it works: a short link opens only in the browser that made it. The portable link holds the address inside itself and works anywhere. Clearing your browser data removes the saved list.
       </p>
     </div>
   );

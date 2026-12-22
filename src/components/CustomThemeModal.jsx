@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Icon from "./Icon";
 import { deriveFullPalette, paletteToCssVars, encodeCustomTheme, decodeCustomTheme } from "@/lib/customTheme";
 import { useLang } from "@/lib/useLang";
-import { t } from "@/lib/i18n";
+import { t } from "@/lib/i18n-en";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 

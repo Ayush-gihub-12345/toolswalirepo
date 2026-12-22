@@ -1,0 +1,511 @@
+@chemistry.amounts scale #7c3aed
+|Grams to moles!|Turn grams into moles from the molar mass|grams-to-moles
+m Mass [g] 36; M Molar mass [g/mol] 18.015
+n Amount [mol] = m/M
+N Molecules = m/M*NA
+? 1.998
+|Moles to grams!|Turn moles into grams from the molar mass|mole moles-to-grams
+n Amount [mol] 2; M Molar mass [g/mol] 18.015
+m Mass [g] = n*M
+N Molecules = n*NA
+? 36.03
+|Moles to atoms!|Find how many atoms or molecules are in an amount|moles-to-atoms avogadro avogadros-number
+n Amount [mol] 1; a? Atoms in each molecule 1
+N Particles = n*NA
+A Atoms = n*NA*a
+? 6.02214e23
+|Molar ratio|Find how much of one substance goes with another in a reaction|molar-ratio
+a Coefficient of the substance you have 2; b Coefficient of the one you want 1; n Amount you have [mol] 4
+m Amount you want [mol] = n*b/a
+r Molar ratio = `${num(a/gcd(a,b))} : ${num(b/gcd(a,b))}`
+? 2
+|Mole fraction|Find the share of each substance by amount
+a Amount of substance A [mol] 2; b Amount of substance B [mol] 6
+x Mole fraction of A = a/(a+b)
+y Mole fraction of B = b/(a+b)
+? 0.25
+|Theoretical yield|Find the most product a reaction can make
+m Mass of the limiting reactant [g] 10; M Its molar mass [g/mol] 32.04; a Its coefficient 1; b Product coefficient 1; P Product molar mass [g/mol] 60.05
+y Theoretical yield [g] = m/M*b/a*P
+n Product [mol] = m/M*b/a
+? 18.74
+|Percent yield|Compare the product you got with the most possible|percent-yield
+a Actual yield [g] 15; t Theoretical yield [g] 18.74
+p Percent yield [%] = a/t*100
+? 80.04
+|Actual yield|Find the product you got from the percent yield|actual-yield
+t Theoretical yield [g] 18.74; p Percent yield [%] 80
+a Actual yield [g] = t*p/100
+? 14.99
+|Atom economy|Find how much of the reactants ends up in the product|atom-economy
+P Molar mass of the wanted product [g/mol] 44.01; R Total molar mass of reactants [g/mol] 80
+e Atom economy [%] = P/R*100
+? 55.01
+|Percent composition|Find the share of each element by mass|percent-composition mass-percent
+a Mass of the element or solute [g] 12; t Total mass [g] 44
+p Mass percent [%] = a/t*100
+? 27.27
+|Empirical formula|Find the simplest formula from the mass or percent of each element|empirical-formula
+e Elements and amounts ""C 40\nH 6.7\nO 53.3""; M? Molar mass [g/mol] 180.16
+: W = {H:1.008,He:4.0026,Li:6.94,Be:9.012,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Na:22.99,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,K:39.098,Ca:40.078,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,As:74.922,Se:78.971,Br:79.904,Sr:87.62,Mo:95.95,Ag:107.87,Cd:112.41,Sn:118.71,Sb:121.76,I:126.9,Ba:137.33,W:183.84,Pt:195.08,Au:196.97,Hg:200.59,Pb:207.2,Bi:208.98,U:238.03}
+: r = e.split(/\n|,/).filter(x=>x.trim()).map(x=>{const [s,v]=x.trim().split(/\s+/); need(W[s]&&+v>0,`Write each line like "C 40". Check: ${x}`); return [s,v/W[s]];})
+: m = min(...r.map(x=>x[1]))
+: k = [1,2,3,4,5,6,7,8].find(k=>r.every(x=>abs(x[1]/m*k-round(x[1]/m*k))<0.1*(k>1 ? 0.8 : 1)))||1
+: q = r.map(x=>[x[0],round(x[1]/m*k)])
+f Empirical formula = q.map(x=>x[0]+(x[1]>1 ? x[1] : "")).join("")
+w Its molar mass [g/mol] = sum(q.map(x=>W[x[0]]*x[1]))
+g Molecular formula = M ? q.map(x=>x[0]+(x[1]*max(1,round(M/w))>1 ? x[1]*max(1,round(M/w)) : "")).join("") : "Enter the molar mass to see it"
+? CH2O
+|Combustion analysis|Find a compound's formula from the CO₂ and water it makes when burned
+s Sample burned [g] 1; c CO₂ made [g] 1.466; h Water made [g] 0.6
+: C = c/44.009*12.011
+: H = h/18.015*2*1.008
+: O = max(0,s-C-H)
+: n = [["C",C/12.011],["H",H/1.008],["O",O/15.999<0.0005 ? 0 : O/15.999]].filter(x=>x[1]>0)
+: m = min(...n.map(x=>x[1]))
+: k = [1,2,3,4,5,6].find(k=>n.every(x=>abs(x[1]/m*k-round(x[1]/m*k))<0.08))||1
+f Empirical formula = n.map(x=>x[0]+(round(x[1]/m*k)>1 ? round(x[1]/m*k) : "")).join("")
+p Carbon [%] = C/s*100
+q Hydrogen [%] = H/s*100
+r Oxygen [%] = O/s*100
+? CH2O
+|Combustion reaction|Balance the burning of any fuel made of C, H and O
+c Carbon atoms 3; h Hydrogen atoms 8; o? Oxygen atoms 0
+: a = c+h/4-o/2
+: k = [1,2,4].find(k=>Number.isInteger(a*k)&&Number.isInteger(h/2*k))
+: s = (n,t)=>`${n===1 ? "" : `${n} `}${t}`
+: f = `${c ? `C${c>1 ? c : ""}` : ""}${h ? `H${h>1 ? h : ""}` : ""}${o ? `O${o>1 ? o : ""}` : ""}`
+e Balanced reaction = `${s(k,f)} + ${s(a*k,"O₂")} → ${[c ? s(c*k,"CO₂") : "",h ? s(h/2*k,"H₂O") : ""].filter(Boolean).join(" + ")}`
+g Oxygen for each gram of fuel [g] = a*31.998/(c*12.011+h*1.008+o*15.999)
+? C3H8 + 5 O₂ → 3 CO₂ + 4 H₂O
+|Degree of unsaturation|Find the rings and double bonds in a molecule|double-bond-equivalent dbe
+c Carbon 6; h Hydrogen 6; n? Nitrogen 0; x? Halogens 0
+d Degree of unsaturation = c+1+n/2-(h+x)/2
+? 4
+|Bond order|Find how strong a bond is from its electrons|bond-order
+b Bonding electrons 8; a Antibonding electrons 4
+o Bond order = (b-a)/2
+t Bond = band((b-a)/2,[0.01,"No bond forms"],[1.4,"Single"],[2.4,"Double"],["Triple or stronger"])
+? 2
+|Atom|Find an atom's protons, neutrons, electrons and charge
+Z Protons 11; N Neutrons 12; e Electrons 10
+A Mass number = Z+N
+q Charge = Z-e
+s Meaning = Z===e ? "Neutral atom" : Z>e ? "Positive ion (cation)" : "Negative ion (anion)"
+? 23
+|Atomic mass|Find an atom's mass from its protons and neutrons
+Z Protons 6; N Neutrons 6
+m Mass of its parts [u] = Z*1.007276+N*1.008665+Z*0.000548580
+A Mass number = Z+N
+k In kilograms [kg] = (Z+N)*1.66053907e-27
+? 12.0989
+|Average atomic mass|Find an element's average mass from its isotopes|average-atomic-mass
+m Isotope masses [u] #34.969, 36.966; p Abundance of each (%) #75.76, 24.24
+: k = pairs(m,p)
+A Average atomic mass [u] = sum(m.map((x,i)=>x*p[i]))/sum(p)
+? 35.453
+|Electron configuration|Write the electron shells of any element
+Z Atomic number 26
+: X = {24:"[Ar] 3d5 4s1",29:"[Ar] 3d10 4s1",41:"[Kr] 4d4 5s1",42:"[Kr] 4d5 5s1",44:"[Kr] 4d7 5s1",45:"[Kr] 4d8 5s1",46:"[Kr] 4d10",47:"[Kr] 4d10 5s1",57:"[Xe] 5d1 6s2",58:"[Xe] 4f1 5d1 6s2",64:"[Xe] 4f7 5d1 6s2",78:"[Xe] 4f14 5d9 6s1",79:"[Xe] 4f14 5d10 6s1",89:"[Rn] 6d1 7s2",90:"[Rn] 6d2 7s2",91:"[Rn] 5f2 6d1 7s2",92:"[Rn] 5f3 6d1 7s2",93:"[Rn] 5f4 6d1 7s2",96:"[Rn] 5f7 6d1 7s2",103:"[Rn] 5f14 7s2 7p1"}
+: L = [["1s",2],["2s",2],["2p",6],["3s",2],["3p",6],["4s",2],["3d",10],["4p",6],["5s",2],["4d",10],["5p",6],["6s",2],["4f",14],["5d",10],["6p",6],["7s",2],["5f",14],["6d",10],["7p",6]]
+: G = [[86,"Rn"],[54,"Xe"],[36,"Kr"],[18,"Ar"],[10,"Ne"],[2,"He"]].find(g=>g[0]<Z)
+: F = (()=>{need(Number.isInteger(Z)&&Z>0&&Z<119,"Enter an atomic number from 1 to 118."); let n=Z,s=[]; for(const [o,c] of L){if(n<=0)break; s.push([o,min(n,c)]); n-=c;} return s;})()
+: T = (()=>{let u=0; const a=[]; for(const [o,c] of F){u+=c; if(!G||u>G[0])a.push(o+c);} return a;})()
+s Short form = X[Z] || `${G ? `[${G[1]}] ` : ""}${T.sort((a,b)=>a[0]-b[0]||"spdf".indexOf(a[1])-"spdf".indexOf(b[1])).join(" ")}`
+f Filling order = F.map(x=>x[0]+x[1]).join(" ")
+! The short form includes the known exceptions such as chromium and copper. The filling order is the simple rule.
+? [Ar] 3d6 4s2
+|Effective nuclear charge|Find the pull an outer electron feels|effective-charge
+Z Atomic number 11; s Screening from other electrons 8.8
+q Effective charge = Z-s
+? 2.2
+|Electronegativity|Find whether a bond is ionic or covalent
+a Electronegativity of atom 1 3.16; b Electronegativity of atom 2 0.93
+d Difference = abs(a-b)
+t Bond = band(abs(a-b),[0.5,"Covalent"],[1.7,"Polar covalent"],["Ionic"])
+p Ionic character [%] = (1-exp(-((a-b)^2)/4))*100
+? 2.23
+|Percent ionic character|Find how ionic a bond is|percent-ionic-character
+a Electronegativity of atom 1 3.98; b Electronegativity of atom 2 2.2
+p Ionic character [%] = (1-exp(-((a-b)^2)/4))*100
+? 54.7
+|Molar mass of a gas!|Find a gas's molar mass from its mass, volume and pressure|molar-mass-of-gas
+m Mass [g] 1.43; V Volume [L] 1; P Pressure [atm] 1; T Temperature [K] 273.15
+M Molar mass [g/mol] = m*0.082057366*T/(P*V)
+? 32.05
+& molar-mass-calculator molecular-weight
+& equation-balancer chemical-equation-balancer
+|Net ionic equation|Find the spectator ions and net ionic equation when two salts mix|net-ionic-equation
+a Cation 1 {Ag⁺|Ba²⁺|Pb²⁺|Ca²⁺|Fe³⁺|Cu²⁺}; b Anion 1 {NO₃⁻|Cl⁻}; c Cation 2 {Na⁺|K⁺|NH₄⁺}; d Anion 2 {Cl⁻|SO₄²⁻|OH⁻|CO₃²⁻|I⁻}
+: q = s=>({"²":2,"³":3})[s.at(-2)]||1
+: bare = s=>s.replace(/[²³]?[⁺⁻]$/,"")
+: g = gcd(q(a),q(d))
+: m = q(d)/g
+: n = q(a)/g
+: sub = k=>k>1 ? "₀₁₂₃"[k] : ""
+: w = (t,k)=>k>1 ? (/[A-Z].*[A-Z]|[₀-₉]/.test(t) ? `(${t})${sub(k)}` : t+sub(k)) : t
+: solid = {"Cl⁻":["Ag⁺","Pb²⁺"],"I⁻":["Ag⁺","Pb²⁺","Cu²⁺"],"SO₄²⁻":["Ba²⁺","Pb²⁺","Ca²⁺"],"OH⁻":["Ag⁺","Pb²⁺","Fe³⁺","Cu²⁺","Ca²⁺"],"CO₃²⁻":["Ag⁺","Ba²⁺","Pb²⁺","Ca²⁺","Cu²⁺","Fe³⁺"]}[d].includes(a)
+e Net ionic equation = solid ? `${m>1 ? `${m} ` : ""}${a} + ${n>1 ? `${n} ` : ""}${d} → ${w(bare(a),m)}${w(bare(d),n)} (solid)` : "Nothing solid forms, so there is no net reaction"
+s Spectator ions = solid ? `${c} and ${b}` : `All of them: ${a}, ${b}, ${c}, ${d}`
+! Uses the usual solubility rules taught in class.
+? Ag⁺ + Cl⁻ → AgCl (solid)
+|Chemical name|Find the name of a simple ionic compound|chemical-name
+a Metal {Sodium|Potassium|Lithium|Magnesium|Calcium|Barium|Aluminium|Zinc|Silver|Iron(II)|Iron(III)|Copper(I)|Copper(II)|Lead(II)|Ammonium}; b Joined with {Chloride|Bromide|Iodide|Fluoride|Oxide|Sulfide|Nitride|Hydroxide|Nitrate|Sulfate|Carbonate|Phosphate}
+: M = {Sodium:["Na",1],Potassium:["K",1],Lithium:["Li",1],Magnesium:["Mg",2],Calcium:["Ca",2],Barium:["Ba",2],Aluminium:["Al",3],Zinc:["Zn",2],Silver:["Ag",1],"Iron(II)":["Fe",2],"Iron(III)":["Fe",3],"Copper(I)":["Cu",1],"Copper(II)":["Cu",2],"Lead(II)":["Pb",2],Ammonium:["NH₄",1]}[a]
+: N = {Chloride:["Cl",1],Bromide:["Br",1],Iodide:["I",1],Fluoride:["F",1],Oxide:["O",2],Sulfide:["S",2],Nitride:["N",3],Hydroxide:["OH",1],Nitrate:["NO₃",1],Sulfate:["SO₄",2],Carbonate:["CO₃",2],Phosphate:["PO₄",3]}[b]
+: g = gcd(M[1],N[1])
+: w = (t,k)=>k===1 ? t : (/[A-Z].*[A-Z]|[₀-₉]/.test(t) ? `(${t})` : t)+"₀₁₂₃"[k]
+n Name = `${a} ${b.toLowerCase()}`
+f Formula = w(M[0],N[1]/g)+w(N[0],M[1]/g)
+? Sodium chloride
+@chemistry.solutions droplet #0891b2
+|Molarity|Find the molarity of a solution
+m Mass dissolved [g] 58.44; M Molar mass [g/mol] 58.44; V Volume of solution [L] 1
+c Molarity [M] = m/M/V
+g Mass concentration [g/L] = m/V
+? 1
+|Molality|Find moles for each kilogram of solvent
+m Mass dissolved [g] 58.44; M Molar mass [g/mol] 58.44; w Mass of solvent [kg] 1
+b Molality [mol/kg] = m/M/w
+? 1
+|Normality|Find the normality of an acid or base
+m Mass dissolved [g] 49.04; M Molar mass [g/mol] 98.08; n H⁺ or OH⁻ from each molecule 2; V Volume [L] 1
+N Normality [N] = m/M*n/V
+? 1
+|Concentration|Turn a mass percent into molarity|percentage-concentration-to-molarity
+p Percent by mass [%] 37; d Density of the solution [g/mL] 1.19; M Molar mass [g/mol] 36.46
+c Molarity [M] = p*10*d/M
+g Mass concentration [g/L] = p*10*d
+? 12.08
+|Mass concentration to molar concentration!|Turn grams per litre into molarity|mass-concentration-to-molar-concentration
+g Mass concentration [g/L] 9; M Molar mass [g/mol] 58.44
+c Molarity [M] = g/M
+? 0.154
+|ppm to molarity!|Turn ppm in water into molarity|ppm-to-molarity
+p Concentration [ppm] 40; M Molar mass [g/mol] 40.08
+c Molarity [mM] = p/M
+? 0.998
+|Percent solution|Find how much to weigh out for a percent solution|percent-solution
+p Percent wanted [%] 5; V Final amount of solution [g] 500
+m Weigh out [g] = p/100*V
+w Add solvent [g] = V-p/100*V
+? 25
+|Solution dilution|Find how much strong solution to use for a weaker one|solution-dilution
+c Strong solution [M] 10; d Wanted strength [M] 1; V Wanted volume [mL] 100
+v Strong solution to use [mL] = d*V/c
+w Solvent to add [mL] = V-d*V/c
+? 10
+|Dilution factor|Find how many times a sample is diluted|dilution-factor
+s Sample volume [mL] 1; f Final volume [mL] 10
+D Dilution factor = f/s
+r Dilution ratio = `1 : ${num(f/s)}`
+? 10
+|Serial dilution|Plan a row of dilutions, each weaker by the same amount|serial-dilution
+c Starting concentration [mM] 100; f Dilution factor 10; n Steps 5; V Volume in each tube [mL] 1
+t Move from tube to tube [mL] = V/(f-1)
+w Final concentration [mM] = c/f^n
+table Concentration in each tube = table(["Tube","Concentration"],Array.from({length:min(50,n)},(_,i)=>[i+1,`${num(c/f^(i+1))} mM`]))
+! Each tube starts with the volume you enter of solvent, before the transfer is added.
+? 0.1111
+|Alligation|Find how to mix two strengths to get one in between
+a Stronger solution [%] 70; b Weaker solution [%] 20; w Wanted strength [%] 40; V Total needed [mL] 500
+x Stronger solution [mL] = V*(w-b)/(a-b)
+y Weaker solution [mL] = V*(a-w)/(a-b)
+? 200
+|Mixing ratio|Find how much of each part to use for a ratio such as 1:10|mixing-ratio
+a Parts of concentrate 1; b Parts of water 10; V Total mix [mL] 1100
+x Concentrate [mL] = V*a/(a+b)
+y Water [mL] = V*b/(a+b)
+? 100
+|Bleach dilution|Find how much bleach and water to mix for cleaning
+p Strength of your bleach [%] 5; w Strength wanted [%] 0.1; V Total mix [mL] 1000
+b Bleach [mL] = w*V/p
+a Water [mL] = V-w*V/p
+! Never mix bleach with ammonia, vinegar or other cleaners: it makes toxic gas. Use fresh mix the same day and air the room.
+? 20
+|Reconstitution|Find the liquid to add to a powder for a set strength
+m Powder in the vial [mg] 500; c Wanted strength [mg/mL] 50; d? Space the powder takes up [mL] 0
+V Liquid to add [mL] = m/c-d
+! For lab work. For medicines, follow the leaflet in the pack.
+? 10
+|Resuspension of oligos!|Find the liquid to add to dried DNA|resuspension
+n Amount of DNA [nmol] 25; c Wanted concentration [µM] 100
+V Liquid to add [µL] = n/c*1000
+? 250
+|TDS|Find total dissolved solids from conductivity
+e Conductivity [µS/cm] 500; k Factor for the water {Fresh water:0.55|Mixed:0.65|Salty:0.75}
+t Total dissolved solids [ppm] = e*k
+q Drinking water = band(e*k,[300,"Excellent"],[600,"Good"],[900,"Fair"],[1200,"Poor"],["Not good for drinking"])
+? 275
+|Water hardness|Find how hard water is from calcium and magnesium
+c Calcium [mg/L] 60; m Magnesium [mg/L] 15
+h Hardness as CaCO₃ [mg/L] = 2.497*c+4.118*m
+d In German degrees [°dH] = (2.497*c+4.118*m)/17.848
+t Water is = band(2.497*c+4.118*m,[60,"Soft"],[120,"Moderately hard"],[180,"Hard"],["Very hard"])
+? 211.6
+|Osmotic pressure|Find the pressure that stops water crossing a membrane
+c Molarity [M] 0.154; T Temperature [°C] 37; i Particles from each formula unit 2
+P Osmotic pressure [atm] = i*c*0.082057366*(T+273.15)
+? 7.84
+|Boiling point elevation|Find how much a dissolved substance raises the boiling point
+m Molality [mol/kg] 1; s Solvent {Water|Ethanol|Benzene|Chloroform}; i Particles from each formula unit 2
+: [k,b] = {Water:[0.512,100],Ethanol:[1.22,78.4],Benzene:[2.53,80.1],Chloroform:[3.63,61.2]}[s]
+d Rise [°C change] = i*k*m
+T New boiling point [°C] = b+i*k*m
+? 1.024
+|Freezing point depression|Find how much a dissolved substance lowers the freezing point
+m Molality [mol/kg] 1; s Solvent {Water|Ethanol|Benzene|Acetic acid}; i Particles from each formula unit 2
+: [k,b] = {Water:[1.86,0],Ethanol:[1.99,-114.1],Benzene:[5.12,5.5],"Acetic acid":[3.9,16.6]}[s]
+d Drop [°C change] = i*k*m
+T New freezing point [°C] = b-i*k*m
+? 3.72
+|Raoult's law|Find the vapour pressure over a solution|raoults-law
+p Vapour pressure of the pure solvent [mmHg] 23.8; n Solvent [mol] 10; m Dissolved substance [mol] 1
+P Vapour pressure of the solution [mmHg] = p*n/(n+m)
+d Drop [mmHg] = p*m/(n+m)
+? 21.64
+|Beer-Lambert law|Find how much light a solution absorbs|beer-lambert-law
+e Molar absorptivity [L/(mol·cm)] 6220; c Concentration [mM] 0.1; l Path length [cm] 1
+A Absorbance = e*c/1000*l
+T Light getting through [%] = 100*10^(-(e*c/1000*l))
+? 0.622
+|Calibration curve|Find a sample's concentration from known standards|calibration-curve
+x Concentrations of the standards #0, 2, 4, 6, 8; y Their readings #0.01, 0.21, 0.39, 0.62, 0.8; s Reading of your sample 0.5
+: [m,b] = (()=>{const r=polyfit(x,y,1); return r[0]!==undefined&&abs(polyval(r,x[1])-y[1])<abs(polyval([...r].reverse(),x[1])-y[1]) ? r : [...r].reverse();})()
+c Concentration of the sample = (s-b)/m
+e Line = `y = ${num(m,4)}x ${b<0 ? "−" : "+"} ${num(abs(b),4)}`
+r R² = r2(y,x.map(v=>m*v+b))
+|Ionic strength|Find the ionic strength of a solution|ionic-strength
+c Ion concentrations (M) #0.1, 0.1; z Charge of each ion #1, -1
+: k = pairs(c,z)
+I Ionic strength [M] = 0.5*sum(c.map((x,i)=>x*z[i]^2))
+? 0.1
+|Activity coefficient|Find how ions act in a real solution
+z Ion charge 1; I Ionic strength [M] 0.01
+g Activity coefficient = 10^(-0.509*z^2*(sqrt(I)/(1+sqrt(I))-0.3*I))
+! Uses the Davies equation at 25 °C, for ionic strength up to about 0.5 M.
+? 0.902
+|Chemical oxygen demand|Find the COD of water from a titration|chemical-oxygen-demand
+b Blank titration [mL] 10; s Sample titration [mL] 6; N Titrant normality [N] 0.1; V Sample volume [mL] 20
+C Chemical oxygen demand [mg/L] = (b-s)*N*8000/V
+? 160
+|Hydraulic retention time|Find how long water stays in a tank|hydraulic-retention-time detention-time residence-time
+V Tank volume [m³] 500; Q Flow in [m³/h] 50
+t Retention time [h] = V/Q
+? 10
+|Protein solubility|Find how much protein stays dissolved
+d Protein still dissolved [mg] 8; t Total protein [mg] 10
+s Protein solubility [%] = d/t*100
+? 80
+|Crude protein|Find protein from a nitrogen test
+n Nitrogen [%] 2.5; f Food {Most foods:6.25|Wheat:5.7|Milk:6.38|Rice:5.95|Nuts:5.3}
+p Crude protein [%] = n*f
+? 15.625
+@chemistry.acids activity #e11d48
+|Buffer pH|Find the pH of a buffer|buffer-ph henderson-hasselbalch
+k pKa of the acid 4.76; b Base concentration [M] 0.1; a Acid concentration [M] 0.1
+p pH = k+log10(b/a)
+r Base to acid ratio = b/a
+? 4.76
+|Buffer capacity|Find how well a buffer holds its pH
+n Strong acid or base added [mol] 0.01; V Volume [L] 1; a pH before 4.76; b pH after 4.85
+B Buffer capacity [M per pH] = n/V/abs(b-a)
+? 0.111
+|pKa|Turn an acid's Ka into pKa|pka
+K Acid constant Ka 1.8e-5
+p pKa = -log10(K)
+s Strength = -log10(K)<0 ? "Strong acid" : "Weak acid"
+? 4.745
+|Hydrogen ion concentration|Turn pH into hydrogen ion concentration|hydrogen-ion-concentration
+p pH 7.4
+H Hydrogen ions [nM] = 10^(9-p)
+O Hydroxide ions [nM] = 10^(p-5)
+? 39.81
+|Neutralization|Find the base needed to neutralise an acid
+a Acid strength [M] 0.1; V Acid volume [mL] 50; n H⁺ from each acid 1; b Base strength [M] 0.2; m OH⁻ from each base 1
+v Base volume [mL] = a*V*n/(b*m)
+? 25
+|Titration|Find an unknown strength from a titration
+b Known strength [M] 0.1; v Volume used [mL] 25; m H⁺ or OH⁻ from each known molecule 1; V Volume of the unknown [mL] 20; n H⁺ or OH⁻ from each unknown molecule 1
+a Unknown strength [M] = b*v*m/(V*n)
+? 0.125
+|Isoelectric point|Find the pH where an amino acid has no charge|isoelectric-point
+a First pKa 2.34; b Second pKa 9.6
+p Isoelectric point = (a+b)/2
+! Use the two pKa values on either side of the neutral form.
+? 5.97
+|Saponification value|Find the lye a fat needs from a titration|saponification-value
+b Blank titration [mL] 25; s Sample titration [mL] 11.5; N Acid strength [M] 0.5; w Fat sample [g] 2
+S Saponification value [mg KOH/g] = (b-s)*N*56.106/w
+n Sodium hydroxide for 1 kg of fat [g] = (b-s)*N*56.106/w*0.71301
+? 189.4
+@chemistry.energy flame #ea580c
+|Gibbs energy|Find whether a reaction runs on its own|gibbs-energy
+H Enthalpy change [kJ/mol] -92.2; T Temperature [K] 298.15; S Entropy change [J/(mol·K)] -198.7
+G Gibbs energy change [kJ/mol] = H-T*S/1000
+r Result = H-T*S/1000<0 ? "It runs on its own" : "It needs energy to run"
+? -32.96
+|Entropy|Find the entropy change when heat moves or a gas expands
+Q Heat added [J] 6010; T Temperature [K] 273.15
+S Entropy change [J/K] = Q/T
+? 22
+|Reaction entropy!|Find a reaction's entropy change from its products and reactants
+p Total entropy of products [J/K] 385.6; r Total entropy of reactants [J/K] 584.3
+S Entropy change [J/K] = p-r
+? -198.7
+|Heat of combustion|Find the heat a fuel gives off when it burns
+f Fuel {Methane|Propane|Butane|Petrol|Ethanol|Wood|Coal|Hydrogen}; m Mass [kg] 1
+: h = {Methane:55.5,Propane:50.35,Butane:49.5,Petrol:47.3,Ethanol:29.7,Wood:16,Coal:27,Hydrogen:141.8}[f]
+Q Heat [MJ] = h*m
+k In kilowatt hours [kWh] = h*m/3.6
+? 55.5
+|Lattice energy|Estimate the energy that holds an ionic crystal together
+n Ions in each formula 2; a Charge of the metal ion 1; b Charge of the other ion 1; r Radius of the metal ion [pm] 102; s Radius of the other ion [pm] 181
+: R = r+s
+U Lattice energy [kJ/mol] = 121400*n*abs(a*b)/R*(1-34.5/R)
+! Uses the Kapustinskii equation, usually within 5% of measured values.
+? 753
+|Arrhenius equation|Find how fast a reaction runs at a temperature|arrhenius-equation
+A Frequency factor [1/s] 1e13; E Activation energy [kJ/mol] 80; T Temperature [°C] 25
+k Rate constant [1/s] = A*exp(-E*1000/(Rgas*(T+273.15)))
+|Activation energy|Find a reaction's activation energy from two rates|activation-energy
+a Rate at the first temperature 1; b Rate at the second temperature 2; T First temperature [°C] 25; U Second temperature [°C] 35
+E Activation energy [kJ/mol] = Rgas*log(b/a)/(1/(T+273.15)-1/(U+273.15))/1000
+? 52.9
+|Q10|Find how much faster a process runs when it is 10 °C warmer|q10
+a Rate at the first temperature 1; b Rate at the second temperature 4; T First temperature [°C] 20; U Second temperature [°C] 40
+Q Q10 = (b/a)^(10/(U-T))
+? 2
+|Rate constant|Find a reaction's rate constant and half-life|rate-constant
+o Order {First|Zero|Second}; c Starting concentration [M] 1; d Concentration later [M] 0.25; t Time [s] 100
+: k = o==="Zero" ? (c-d)/t : o==="First" ? log(c/d)/t : (1/d-1/c)/t
+K Rate constant = k
+h Half-life [s] = o==="Zero" ? c/(2*k) : o==="First" ? log(2)/k : 1/(k*c)
+? 0.013863
+|Equilibrium constant|Find the equilibrium constant of a reaction|equilibrium-constant
+a Reactant A [M] 0.2; p Its coefficient 1; b? Reactant B [M] 0.6; q? Its coefficient 3; c Product C [M] 0.4; r Its coefficient 2; d? Product D [M] 1; s? Its coefficient 0
+K Equilibrium constant Kc = c^r*(d||1)^s/(a^p*(b||1)^q)
+r_ Meaning = c^r*(d||1)^s/(a^p*(b||1)^q)>1 ? "Products are favoured" : "Reactants are favoured"
+? 3.7037
+|Reaction quotient|Find which way a reaction will shift|reaction-quotient
+a Reactant A [M] 0.5; p Its coefficient 1; b? Reactant B [M] 0.5; q? Its coefficient 1; c Product C [M] 0.1; r Its coefficient 1; d? Product D [M] 1; s? Its coefficient 0; K Equilibrium constant 4
+: Q = c^r*(d||1)^s/(a^p*(b||1)^q)
+x Reaction quotient = Q
+w The reaction = abs(Q/K-1)<1e-9 ? "Is at balance" : Q<K ? "Moves toward the products" : "Moves toward the reactants"
+? 0.4
+|Kp|Turn a Kc into Kp for gases|kp
+K Kc 0.5; T Temperature [K] 673; n Gas moles of products minus reactants -2
+P Kp = K*(0.082057366*T)^n
+? 1.639e-4
+|Vapour pressure|Find a liquid's vapour pressure at another temperature|vapor-pressure clausius-clapeyron
+p Known vapour pressure [mmHg] 760; T At temperature [°C] 100; H Heat of vaporisation [kJ/mol] 40.66; U New temperature [°C] 80
+P Vapour pressure there [mmHg] = p*exp(-H*1000/Rgas*(1/(U+273.15)-1/(T+273.15)))
+|Vapour pressure of water|Find the vapour pressure of water at a temperature|vapour-pressure-of-water vapor-pressure-of-water
+T Water temperature [°C] 25
+P Vapour pressure [kPa] = T>=0 ? 0.61121*exp((18.678-T/234.5)*(T/(257.14+T))) : 0.61115*exp((23.036-T/333.7)*(T/(279.82+T)))
+? 3.169
+|Boiling point|Find the boiling point at another pressure|boiling-point
+s Liquid {Water|Ethanol|Acetone|Benzene}; P Pressure [mmHg] 600
+: [b,h] = {Water:[373.15,40660],Ethanol:[351.44,38560],Acetone:[329.2,29100],Benzene:[353.2,30720]}[s]
+T Boiling point [°C] = 1/(1/b-Rgas*log(P/760)/h)-273.15
+? 93.4
+|Boiling point at altitude|Find the temperature water boils at up a mountain|boiling-point-altitude
+h Altitude [m] 3000
+: P = 101325*(1-2.25577e-5*h)^5.25588
+T Boiling point of water [°C] = 1/(1/373.15-Rgas*log(P/101325)/40660)-273.15
+p Air pressure [kPa] = P/1000
+? 90
+|Phase rule|Find how many conditions you can change without losing a phase|phase-rule
+C Components 1; P Phases 2
+F Degrees of freedom = C-P+2
+? 1
+|Partial pressure|Find the pressure of one gas in a mix|partial-pressure
+x Share of the gas [%] 20.95; P Total pressure [kPa] 101.325
+p Partial pressure [kPa] = x/100*P
+? 21.23
+|Graham's law of diffusion|Compare how fast two gases spread|grahams-law-of-diffusion
+a Molar mass of gas 1 [g/mol] 4.003; b Molar mass of gas 2 [g/mol] 28.01
+r Gas 1 is faster by = sqrt(b/a)
+? 2.645
+|Diffusion coefficient|Find how fast small balls spread in a liquid|diffusion-coefficient
+T Temperature [°C] 25; r Particle radius [nm] 5; m Viscosity [mPa·s] 0.89
+D Diffusion coefficient [µm²/s] = kB*(T+273.15)/(6*PI*m/1000*r*1e-9)*1e12
+? 49.1
+|Langmuir isotherm|Find how much gas sticks to a surface|langmuir-isotherm
+K Adsorption constant [1/bar] 2; P Pressure [bar] 1.5
+t Surface covered [%] = K*P/(1+K*P)*100
+? 75
+|Young-Laplace equation|Find the pressure inside a drop or bubble|young-laplace-equation
+s Surface tension [mN/m] 72.8; r Radius [mm] 1; k Shape {Drop:2|Soap bubble:4}
+P Extra pressure inside [Pa] = k*s/r
+? 145.6
+|Two-photon absorption|Find how strongly a molecule absorbs two photons|two-photon-absorption
+s Two-photon cross section [GM] 100; L Laser wavelength [nm] 800; I Laser intensity [GW/cm²] 100
+: F = I*1e9/(hPlanck*cLight/(L*1e-9))
+R Absorptions for each molecule every second = 0.5*s*1e-50*F^2
+|Standard temperature and pressure|Turn a gas volume into its volume at STP|standard-temperature-and-pressure stp
+V Volume [L] 10; T Temperature [°C] 25; P Pressure [kPa] 101.325; s Standard {IUPAC (0 °C, 100 kPa):100|Older (0 °C, 1 atm):101.325}
+W Volume at STP [L] = V*(P/s)*273.15/(T+273.15)
+n Amount of gas [mol] = P*V/(Rgas*(T+273.15))
+? 9.283
+|Liquid ethylene density|Find the density of liquid ethylene at a temperature|liquid-ethylene-density
+T Temperature [°C] -104
+d Density [kg/m³] = 214.24*(1+1.9116*(1-(T+273.15)/282.34)^(1/3)+0.7*(1-(T+273.15)/282.34))
+! An estimate for liquid between −160 °C and 0 °C, within a few percent of measured values.
+|Air fuel ratio|Find the air a fuel needs to burn fully|air-fuel-ratio-afr afr
+a Air [kg] 14.7; f Fuel burned [kg] 1; s Fuel {Petrol:14.7|Diesel:14.5|Ethanol:9|Propane:15.67|Methane:17.19|E85:9.77}
+A Air fuel ratio = a/f
+L Lambda = a/f/s
+m Mix = band(a/f/s,[0.995,"Rich: too much fuel"],[1.005,"Just right"],["Lean: too much air"])
+? 14.7
+@chemistry.reactions zap #2563eb
+|Nernst equation|Find the voltage of a cell that is not at standard strength|nernst-equation
+E Standard voltage [V] 1.1; n Electrons moved 2; Q Reaction quotient 0.1; T Temperature [°C] 25
+V Cell voltage [V] = E-Rgas*(T+273.15)/(n*Fara)*log(Q)
+? 1.1296
+|Electromotive force|Find a battery's voltage from its two halves|electromotive-force
+c Cathode potential [V] 0.34; a Anode potential [V] -0.76
+E Cell voltage [V] = c-a
+r Result = c-a>0 ? "The cell runs on its own" : "The cell needs power"
+? 1.1
+|Electrolysis|Find the metal made by an electric current
+I Current [A] 10; t Time [h] 1; M Metal {Copper|Silver|Zinc|Aluminium|Gold|Nickel}
+: [m,z] = {Copper:[63.546,2],Silver:[107.868,1],Zinc:[65.38,2],Aluminium:[26.982,3],Gold:[196.967,3],Nickel:[58.693,2]}[M]
+W Metal made [g] = I*t*3600*m/(z*Fara)
+? 11.86
+|Radioactive decay|Find how much of a radioactive sample is left|radioactive-decay
+n Starting amount [g] 100; h Half-life [years] 5730; t Time passed [years] 10000
+N Amount left [g] = n*0.5^(t/h)
+p Share left [%] = 100*0.5^(t/h)
+k Decay constant [1/year] = log(2)/h
+? 29.83
+|Carbon dating|Find a sample's age from its carbon-14|carbon-dating
+p Carbon-14 left [%] 35
+t Age [years] = -5730/log(2)*log(p/100)
+! Uses the real half-life of 5,730 years and does not correct for changes in the air over time.
+? 8678
+|Michaelis-Menten equation|Find how fast an enzyme works|michaelis-menten-equation
+V Fastest rate 100; S Amount of substrate [mM] 5; K Km [mM] 5
+v Rate = V*S/(K+S)
+? 50
+|Enzyme activity|Find enzyme units from an absorbance test|enzyme-activity
+d Absorbance change each minute 0.1; e Molar absorptivity [L/(mmol·cm)] 6.22; V Total volume [mL] 3; v Enzyme sample [mL] 0.1; l? Path length [cm] 1
+A Enzyme activity [U/mL] = d*V/(e*l*v)
+? 0.4823
+|Cubic cell|Find the size, packing and density of a cubic crystal|cubic-cell
+s Crystal {Simple cubic|Body-centred cubic|Face-centred cubic}; r Atom radius [pm] 128; M Molar mass [g/mol] 63.546
+: [k,z] = {"Simple cubic":[2,1],"Body-centred cubic":[4/sqrt(3),2],"Face-centred cubic":[2*sqrt(2),4]}[s]
+a Side of the cell [pm] = k*r
+p Space filled [%] = z*4/3*PI*r^3/(k*r)^3*100
+d Density [g/cm³] = z*M/(NA*(k*r*1e-10)^3)
+? 256
+|Miller indices|Find the Miller indices of a crystal plane|miller-indices
+a Crosses the a axis at (0 if it never does) 1; b Crosses the b axis at (0 if it never does) 2; c Crosses the c axis at (0 if it never does) 0; s? Cell size [nm] 0.4
+: q = [a,b,c].map(x=>x ? 1/x : 0)
+: k = [1,2,3,4,5,6,8,9,10,12,15,18,20,24,30,60].find(k=>q.every(x=>abs(x*k-round(x*k))<1e-6))||1
+: h = q.map(x=>round(x*k))
+: g = h.reduce((p,x)=>gcd(p,x),0)||1
+: m = h.map(x=>x/g)
+r Miller indices = `(${m.map(x=>num(x)).join(" ")})`
+d Space between planes [nm] = s/sqrt(m[0]^2+m[1]^2+m[2]^2)
+? (2 1 0)

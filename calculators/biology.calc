@@ -1,0 +1,528 @@
+@biology.dogs heart #b45309
+|Dog age|Turn dog years into human years|dog-age
+a Dog's age [years] 5; s Size {Medium:5|Small:4|Large:6|Giant:7.5}
+h In human years [years] = a<=1 ? 15*a : a<=2 ? 15+9*(a-1) : 24+(a-2)*s
+? 39
+|Dog size|Find how big a puppy will grow|dog-size
+w Weight now [kg] 8; a Age now [weeks] 16; k Size {Medium or large:52|Small:44|Giant:70}
+A Adult weight, about [kg] = w/a*k
+r Size group = band(w/a*k,[10,"Small"],[25,"Medium"],[45,"Large"],["Giant"])
+? 26
+|Dog food|Find how much food a dog needs|dog-food
+w Dog's weight [kg] 15; k Life {Neutered adult:1.6|Adult:1.8|Needs to lose weight:1|Working dog:3|Puppy under 4 months:3|Puppy over 4 months:2}; f Energy in the food [kcal/100 g] 360; m? Meals a day 2
+F Food a day [g] = 70*w^0.75*k/f*100
+e Each meal [g] = 70*w^0.75*k/f*100/m
+c Calories a day [kcal] = 70*w^0.75*k
+? 237.1
+|Dog calories|Find the calories a dog needs|dog-calorie
+w Dog's weight [kg] 15; k Life {Neutered adult:1.6|Adult:1.8|Needs to lose weight:1|Working dog:3|Puppy under 4 months:3|Puppy over 4 months:2}
+c Calories a day [kcal] = 70*w^0.75*k
+r At rest [kcal] = 70*w^0.75
+? 853.7
+|Raw dog food|Find the raw food a dog needs|raw-dog-food
+w Dog's weight [kg] 20; p Share of body weight [%] 2.5
+F Food a day [g] = w*p*10
+m Meat with muscle, 70% [g] = w*p*7
+b Bone, 10% [g] = w*p
+o Liver and other organs, 10% [g] = w*p
+v Vegetables, 10% [g] = w*p
+! Raw meat can carry germs. Ask your vet before you change the food.
+? 500
+|Dog water|Find how much a dog should drink|dog-water-intake
+w Dog's weight [kg] 15; h Weather {Mild:50|Hot or very active:90}
+W Water a day [mL] = w*h
+? 750
+|Dog BMI|Find if a dog is overweight|dog-bmi
+w Weight [kg] 20; h Height at the shoulder [cm] 50; l Length from shoulder to tail [cm] 60
+b Dog BMI [kg/m²] = w/(h/100*l/100)
+! Vets look at the shape: you should feel the ribs easily and see a waist from above.
+? 66.67
+|Dog chocolate toxicity|Find how dangerous the chocolate was for a dog|dog-chocolate-toxicity
+w Dog's weight [kg] 10; g Chocolate eaten [g] 50; k Chocolate {Milk:2.4|Dark:5.5|Baking:16|Cocoa powder:28.5|White:0.04}
+d Dose for each kg [mg/kg] = g*k/w
+r Danger = band(g*k/w,[9,"Low: watch your dog"],[20,"Some risk: call your vet"],[40,"Mild signs are likely: call your vet now"],[60,"Serious: go to a vet now"],["Life in danger: go to a vet now"])
+! Counts theobromine and caffeine together. When in doubt, call your vet or a pet poison line.
+? 12
+|Dog raisin and grape toxicity|Find how dangerous grapes or raisins are for a dog|dog-raisin-toxicity
+w Dog's weight [kg] 10; g Eaten [g] 30; k Food {Raisins:2.8|Grapes:19.6}
+d Eaten for each kg [g/kg] = g/w
+r What to do = g/w>=k ? "Kidney damage has been seen at this amount: go to a vet now" : "Call a vet now: some dogs react to very little"
+! There is no safe amount of grapes or raisins for dogs.
+? 3
+|Dog onion toxicity|Find how dangerous onion or garlic was for a dog|dog-onion-toxicity
+w Dog's weight [kg] 10; g Eaten [g] 80; k Food {Raw or cooked onion:1|Onion powder:8|Garlic:4}
+d As fresh onion for each kg [g/kg] = g*k/w
+r Danger = band(g*k/w,[5,"Low: watch your dog"],[15,"Some risk: call your vet"],["Poisonous: go to a vet now"])
+! Signs can take several days to show. Call your vet when in doubt.
+? 8
+|Dog pregnancy|Find when puppies are due|dog-pregnancy
+d Mating date @2026-12-01
+b Puppies due about = longDate(day(d)+63)
+e From = longDate(day(d)+58)
+l To = longDate(day(d)+68)
+s First scan from = longDate(day(d)+25)
+? Tuesday, 2 February 2027
+|Dog heat cycle|Find when a dog is next in heat|dog-heat-cycle
+d Last heat began on @2026-09-01; c Months between heats 6
+n Next heat about = longDate(addMonths(day(d),c))
+f Most fertile days last time = `${longDate(day(d)+9)} to ${longDate(day(d)+15)}`
+? Monday, 1 March 2027
+|Dog life expectancy|Find how long dogs live by size|dog-life-expectancy
+s Size {Small, under 10 kg:14|Medium, 10 to 25 kg:12.5|Large, 25 to 45 kg:11|Giant, over 45 kg:9}; a Age now [years] 5
+l Usual life [years] = s
+r Years left, about [years] = max(0,s-a)
+? 14
+|Dog crate size|Find the crate for a dog|dog-crate-size
+l Length from nose to tail base [cm] 75; h Height when sitting [cm] 60
+L Crate length [cm] = l+10
+H Crate height [cm] = h+8
+? 85
+|Dog harness size|Find the harness for a dog|dog-harness-size
+c Around the chest [cm] 65
+s Size = band(c,[41,"XS"],[53,"S"],[66,"M"],[81,"L"],[97,"XL"],["XXL"])
+! Makers use different sizes, so check their own chart. Two fingers should fit under the straps.
+? M
+|Cost of a dog|Find what a dog costs|the-cost-of-owning-a-dog
+b Buying and first things [$] 1000; f Food a month [$] 50; v Vet a year [$] 300; o Other each month [$] 40; y Years 12
+T Total [$] = b+(f+o)*12*y+v*y
+m Cost a month [$] = (b+(f+o)*12*y+v*y)/y/12
+? 17560
+|Pet sitter price|Find what a pet sitter should be paid|pet-sitter-rates
+r Price a visit [$] 20; n Visits a day 2; d Days 7; p? Extra pets 1; e? Price for each extra pet a visit [$] 5
+T Total [$] = (r+p*e)*n*d
+? 350
+|Omega-3 for dogs|Find the fish oil for a dog from your vet's advice|omega-3-for-dogs
+w Dog's weight [kg] 15; d EPA and DHA advised by your vet [mg/kg] 50; e EPA and DHA in each mL or capsule [mg] 300
+D EPA and DHA a day [mg] = w*d
+n Amount a day [mL or capsules] = w*d/e
+! Ask your vet for the right amount, above all with other medicines.
+? 750
+pet-medicine-dose-calculator|Pet medicine dose from a prescription|Turn a vet's dose into the amount to give|benadryl-dosage-for-dogs cephalexin-for-dogs-dosage dog-metacam tramadol-for-dogs cat-benadryl-dosage cephalexin-for-cats-dosage metacam-dosage-cat fish-oil-dosage-for-cats
+w Pet's weight [kg] 10; d Dose from your vet [mg/kg] 2; s Strength: mg [mg] 50; v Strength: in this much liquid, or 1 for a tablet 5
+D Each dose [mg] = w*d
+V Amount to give [mL or tablets] = w*d/s*v
+! Use only the dose your vet gives you. This page does not suggest one. Many medicines for people can kill pets.
+? 20
+|Dog and cat quality of life|Check how an old or ill pet feels|dog-quality-of-life cat-quality-of-life
+a Pain is under control, 0 bad to 10 good 7; b Eats well 7; c Drinks enough 7; d Clean and dry 7; e Happy and interested 7; f Moves about 6; g More good days than bad 7
+s Score (of 70) = a+b+c+d+e+f+g
+r Meaning = a+b+c+d+e+f+g>35 ? "Life is still good with care" : "Talk to your vet about what is kindest"
+! From the well-known seven-point scale by Dr Alice Villalobos.
+? 48
+@biology.cats heart #be185d
+|Cat age|Turn cat years into human years|cat-age
+a Cat's age [years] 5
+h In human years [years] = a<=1 ? 15*a : a<=2 ? 15+9*(a-1) : 24+4*(a-2)
+s Life stage = band(a,[1,"Kitten"],[7,"Young adult"],[11,"Mature"],["Senior"])
+? 36
+|Cat BMI|Find if a cat is overweight|cat-bmi
+r Around the ribs [cm] 36; l Lower back leg, knee to ankle [cm] 14
+f Body fat index [%] = (r/0.7062-l)/0.9156-l
+m Meaning = band((r/0.7062-l)/0.9156-l,[15,"Thin"],[30,"Healthy"],["Overweight"])
+? 26.39
+|Cat calories|Find the calories a cat needs|cat-calorie catculator
+w Cat's weight [kg] 4.5; k Life {Neutered adult:1.2|Adult:1.4|Needs to lose weight:0.8|Kitten:2.5}; f? Energy in the food [kcal/100 g] 380
+c Calories a day [kcal] = 70*w^0.75*k
+F Food a day [g] = 70*w^0.75*k/f*100
+? 259.5
+|Cat chocolate toxicity|Find how dangerous the chocolate was for a cat|cat-chocolate-toxicity
+w Cat's weight [kg] 4.5; g Chocolate eaten [g] 10; k Chocolate {Milk:2.4|Dark:5.5|Baking:16|Cocoa powder:28.5|White:0.04}
+d Dose for each kg [mg/kg] = g*k/w
+r Danger = band(g*k/w,[9,"Low: watch your cat"],[20,"Some risk: call your vet"],[40,"Mild signs are likely: call your vet now"],["Go to a vet now"])
+! When in doubt, call your vet or a pet poison line.
+? 5.333
+|Cat pregnancy|Find when kittens are due|cat-pregnancy
+d Mating date @2026-12-01
+b Kittens due about = longDate(day(d)+65)
+e From = longDate(day(d)+61)
+l To = longDate(day(d)+70)
+? Thursday, 4 February 2027
+|Kitten growth|Find how big a kitten will grow|how-big-will-my-cat-get
+w Weight at 16 weeks [kg] 2
+A Adult weight, about [kg] = 2*w
+? 4
+@biology.animals treePine #0f766e
+|Bird age|Turn a bird's age into human years|bird-age
+a Bird's age [years] 5; k Bird {Budgie:8|Cockatiel:18|Lovebird:15|African grey:50|Cockatoo or macaw:60|Canary:10|Chicken:8}
+h In human years [years] = a/k*80
+? 50
+|Guinea pig age|Turn a guinea pig's age into human years|guinea-pig-age
+a Age [years] 3; l? Usual life [years] 6
+h In human years [years] = a<=0.5 ? a*36 : 18+(a-0.5)*(80-18)/(l-0.5)
+? 46.18
+|Hamster age|Turn a hamster's age into human years|hamster-age
+a Age [months] 12
+h In human years [years] = lerp(a,[[0,0],[1,14],[3,20],[6,30],[12,48],[18,63],[24,78],[36,105]])
+? 48
+|Guinea pig pregnancy|Find when guinea pig babies are due|guinea-pig-pregnancy
+d Mating date @2026-12-01
+b Due about = longDate(day(d)+65)
+e From = longDate(day(d)+59)
+l To = longDate(day(d)+72)
+? Thursday, 4 February 2027
+|Rabbit gestation|Find when baby rabbits are due|rabbit-gestation
+d Mating date @2026-12-01
+b Due about = longDate(day(d)+31)
+n Put in the nest box = longDate(day(d)+28)
+? Friday, 1 January 2027
+|Cow gestation|Find when a calf is due|cow-gestation
+d Mating date @2026-12-01; k? Days for the breed 283
+b Calf due about = longDate(day(d)+k)
+? Friday, 10 September 2027
+|Goat gestation|Find when kids are due|goat-gestation
+d Mating date @2026-12-01; k? Days 150
+b Due about = longDate(day(d)+k)
+? Friday, 30 April 2027
+|Horse gestation|Find when a foal is due|horse-gestation
+d Mating date @2026-12-01; k? Days 340
+b Foal due about = longDate(day(d)+k)
+e Can come from = longDate(day(d)+320)
+l Up to = longDate(day(d)+365)
+? Saturday, 6 November 2027
+|Sheep gestation|Find when lambs are due|sheep-gestation
+d Mating date @2026-12-01; k? Days 147
+b Due about = longDate(day(d)+k)
+? Tuesday, 27 April 2027
+|Pig gestation|Find when piglets are due|swine-gestation
+d Mating date @2026-12-01
+b Due about = longDate(day(d)+114)
+? Thursday, 25 March 2027
+|Llama gestation|Find when a baby llama is due|llama
+d Mating date @2026-12-01; k? Days 350
+b Due about = longDate(day(d)+k)
+? Tuesday, 16 November 2027
+|Horse weight|Find a horse's weight with a tape|horse-weight
+g Around the chest [cm] 185; l Shoulder to buttock [cm] 160
+w Weight [kg] = g^2*l/11880
+? 460.9
+|Rabbit cage size|Find the home a rabbit needs|rabbit-cage-size
+w Rabbit's weight [kg] 2.5; n Rabbits 2
+a Smallest floor [m²] = 1.1*n*max(1,w/2.5)
+r Run to play in [m²] = 3*max(1,n/2)*max(1,w/2.5)
+? 2.2
+|Rabbit colours|Find the coat colours of baby rabbits|rabbit-color
+a First parent, brown gene {BB|Bb|bb}; b Second parent, brown gene {BB|Bb|bb}; c First parent, dilute gene {DD|Dd|dd}; d Second parent, dilute gene {DD|Dd|dd}
+: f = (x,y)=>[...x].filter(k=>k===k.toLowerCase()).length/2*[...y].filter(k=>k===k.toLowerCase()).length/2
+B Black [%] = (1-f(a,b))*(1-f(c,d))*100
+C Chocolate [%] = f(a,b)*(1-f(c,d))*100
+U Blue [%] = (1-f(a,b))*f(c,d)*100
+L Lilac [%] = f(a,b)*f(c,d)*100
+? 100
+|Rat cage|Find how many rats fit in a cage|rat-cage
+l Length [cm] 80; w Width [cm] 50; h Height [cm] 80; k? Space for each rat [L] 70
+n Rats = floor(l*w*h/1000/k)
+V Cage volume [L] = l*w*h/1000
+! Rats need company: keep at least two.
+? 4
+|Turtle tank|Find the tank a turtle needs|turtle-tank
+s Shell length [cm] 15; n Turtles 1
+V Water [L] = 15*s*(1+(n-1)*0.5)
+L Tank length [cm] = 5*s
+W Tank width [cm] = 3*s
+? 225
+|Cattle per acre|Find how many cattle your land can feed|cattle-per-acre
+A Land [acre] 40; y Grass grown a year [lb/acre] 5000; w Weight of a cow [lb] 1200; g Grazing days 180; u? Share eaten [%] 50
+n Cattle = floor(A*y*u/100/(w*0.026*g))
+r Cattle on each acre = y*u/100/(w*0.026*g)
+? 17
+|Livestock fence|Find the wire and posts for a field|livestock-fence
+l Field length [m] 200; w Field width [m] 100; s Space between posts [m] 4; n Rows of wire 4
+p Posts = ceil(2*(l+w)/s)
+W Wire [m] = 2*(l+w)*n
+? 150
+|Feed conversion ratio|Find how well animals turn feed into weight|fcr
+f Feed eaten [kg] 180; a Weight at the start [kg] 30; b Weight at the end [kg] 90; p? Feed price per kg [$] 0.35
+r Feed conversion ratio = f/(b-a)
+c Feed cost for each kg gained [$] = f/(b-a)*p
+? 3
+|Animal mortality rate|Find the share of animals lost|animal-mortality-rate
+d Animals lost 12; n Animals at the start 400; t? Days 30
+r Mortality [%] = d/n*100
+y In a year at this pace [%] = min(100,(1-(1-d/n)^(365/t))*100)
+? 3
+|Cricket thermometer|Find the temperature from a cricket's chirps|cricket-chirp-thermometer
+n Chirps in 25 seconds 45; k Cricket {Any field cricket|Snowy tree cricket}
+T Temperature [°C] = k[0]==="A" ? n/3+4 : ((n/25*13+40)-32)*5/9
+? 19
+@biology.garden treePine #15803d
+|Plants for a bed|Find how many plants fill a bed|plants bulb-spacing
+l Bed length [m] 5; w Bed width [m] 2; s Space between plants [cm] 30; k Pattern {Square|Triangle}; p? Price of each [$] 3
+n Plants = k==="Square" ? floor(l*100/s+1e-9)*floor(w*100/s+1e-9) : floor(l*100/s*(w*100/s)*1.1547)
+C Cost [$] = (k==="Square" ? floor(l*100/s+1e-9)*floor(w*100/s+1e-9) : floor(l*100/s*(w*100/s)*1.1547))*p
+? 96
+|Tree spacing|Find how many trees fit in a field|tree-spacing
+l Field length [m] 100; w Field width [m] 50; r Space between rows [m] 5; s Space between trees [m] 4
+n Trees = (floor(l/s)+1)*(floor(w/r)+1)
+h Trees on a hectare = 10000/(r*s)
+? 286
+|Vegetable seeds|Find the seeds and rows for vegetables|vegetable-seed
+v Vegetable {Carrot|Tomato|Lettuce|Bean|Onion|Pea|Cucumber|Beetroot}; l Row length [m] 10; g? Seeds that grow [%] 80
+: S = {Carrot:[5,30],Tomato:[45,75],Lettuce:[25,30],Bean:[10,45],Onion:[10,30],Pea:[5,60],Cucumber:[30,90],Beetroot:[10,30]}[v]
+p Plants in the row = floor(l*100/S[0])
+n Seeds to sow = ceil(l*100/S[0]/(g/100))
+s Space between plants [cm] = S[0]
+r Space between rows [cm] = S[1]
+? 200
+|Vegetable yield|Estimate your harvest|vegetable-yield
+v Vegetable {Tomato:4|Potato:4|Carrot:3|Onion:3.5|Lettuce:2.5|Cucumber:5|Courgette:6|Bean:1.5|Pea:1}; A Bed size [m²] 10
+y Harvest, about [kg] = v*A
+! A good home garden. Weather, soil and care change it a lot.
+? 40
+|Raised bed soil|Find the soil for raised beds|raised-bed-soil
+l Length [cm] 200; w Width [cm] 100; h Depth [cm] 30; n Beds 1; b? Bag size [L] 40
+V Soil [L] = l*w*h*n/1000
+B Bags = ceil(l*w*h*n/1000/b)
+t Topsoil, 60% [L] = l*w*h*n/1000*0.6
+c Compost, 30% [L] = l*w*h*n/1000*0.3
+p Light material, 10% [L] = l*w*h*n/1000*0.1
+? 600
+|Potting soil|Find the soil for pots|potting-soil-calculator
+k Pot {Round|Square or long}; a Width at the top [cm] 30; b Width at the bottom, or length [cm] 22; h Height [cm] 28; n Pots 4
+V Soil [L] = (k==="Round" ? PI*h/12*(a^2+a*b+b^2) : a*b*h)/1000*n
+e Each pot [L] = (k==="Round" ? PI*h/12*(a^2+a*b+b^2) : a*b*h)/1000
+? 59.86
+|Garden soil|Find the soil to cover an area|soil
+A Area [m²] 20; d Depth [cm] 10; r? Weight of a cubic metre [kg] 1300; p? Price of a cubic metre [$] 40
+V Soil [m³] = A*d/100
+W Weight [kg] = A*d/100*r
+C Cost [$] = A*d/100*p
+? 2
+|Compost mix|Mix green and brown waste for good compost|compost
+g Green waste, weight [kg] 10; G Green {Grass cuttings:17|Kitchen waste:20|Coffee grounds:20|Fresh manure:15}; B Brown {Dry leaves:55|Straw:80|Wood chips:400|Cardboard:350}; t? Wanted carbon to nitrogen 30
+b Brown waste to add [kg] = g*(t-G)*(1/G)/((B-t)/B)
+r Green to brown by weight = 1/((t-G)*(1/G)/((B-t)/B))
+! A simple sum with dry weights. The mix should feel like a damp sponge.
+|Fertilizer|Find the fertilizer for a lawn or bed|fertilizer
+A Area [m²] 100; n Nitrogen wanted [g/m²] 5; N Nitrogen in the bag, first number [%] 20; P? Second number, phosphate [%] 5; K? Third number, potash [%] 10
+F Fertilizer [kg] = A*n/(N/100)/1000
+p Phosphate added [g/m²] = n/N*P
+k Potash added [g/m²] = n/N*K
+? 2.5
+|Water soluble fertilizer|Mix fertilizer into water|water-soluble-fertilizer
+p Nitrogen wanted [ppm] 150; N Nitrogen in the bag [%] 20; V Water [L] 10
+g Fertilizer [g] = p*V/(N/100)/1000
+? 7.5
+|Grass seed|Find the seed for a lawn|grass-seed
+A Lawn [m²] 100; r Seed {New lawn:35|Thin lawn:20|Shaded lawn:40}; b? Bag [kg] 1
+S Seed [kg] = A*r/1000
+n Bags = ceil(A*r/1000/b)
+? 3.5
+|Sod|Find the turf rolls for a lawn|sod
+l Lawn length [m] 10; w Lawn width [m] 8; r Roll covers [m²] 1; x? Spare [%] 5; p? Price of a roll [$] 4
+n Rolls = ceil(l*w*(1+x/100)/r)
+C Cost [$] = ceil(l*w*(1+x/100)/r)*p
+? 84
+|Pine straw|Find the pine straw bales for a bed|pine-straw
+A Bed [m²] 40; d Depth [cm] 7.5; c One bale covers at 7.5 cm [m²] 4.5
+n Bales = ceil(A/c*d/7.5)
+? 9
+|Mowing price|Find what mowing a lawn should cost|mowing-cost
+A Lawn [m²] 1000; s Speed [m²/h] 1500; h Price an hour [$] 40; f? Fixed price for coming [$] 15
+C Price [$] = f+A/s*h
+t Time [min] = A/s*60
+? 41.67
+|Tree age|Find a tree's age from its trunk|tree-age
+c Around the trunk at 1.4 m [cm] 150; k Tree {Oak, red:4|Oak, white:5|Maple, silver:3|Maple, sugar:5.5|Birch:5|Pine:5|Spruce:5|Beech:6|Ash:4|Cottonwood or poplar:2|Dogwood:7}
+a Age, about [years] = c/PI/2.54*k
+? 75.2
+|Tree diameter|Find a trunk's width from a tape measure|tree-diameter
+c Around the trunk [cm] 150
+d Diameter [cm] = c/PI
+A Trunk area [cm²] = c^2/(4*PI)
+? 47.75
+|Tree height|Find a tree's height from the ground|tree-height
+k Way {Angle|Shadow}; d Distance to the tree, or its shadow [m] 20; a? Angle to the top [°] 40; e? Your eye height [m] 1.6; h? Your height [m] 1.75; s? Your shadow [m] 2
+H Tree height [m] = k==="Angle" ? d*tand(a)+e : d*h/s
+? 18.38
+|Tree leaves|Estimate the leaves on a tree|tree-leaves
+d Width of the crown [m] 8; i Layers of leaves (leaf area index) 5; l Size of one leaf [cm²] 40
+n Leaves = PI/4*d^2*i*10000/l
+A Area of all leaves [m²] = PI/4*d^2*i
+? 62832
+|Tree value|Estimate the value of a tree|tree-value
+c Around the trunk [cm] 150; p Price for each cm² of a young tree [$] 9; s Kind of tree [%] 80; k Condition [%] 80; l Place [%] 70
+V Value [$] = c^2/(4*PI)*p*s*k*l/1e6
+! The trunk formula. An expert must judge the real value.
+? 7219
+|Basal area|Find the trunk area of a wood|basal-area
+d Mean trunk diameter [cm] 30; n Trees 40; a Area [ha] 0.1
+B Basal area [m²/ha] = PI/4*(d/100)^2*n/a
+o One tree [m²] = PI/4*(d/100)^2
+? 28.27
+|Daily light (DLI)|Find the light plants get in a day|daily-light-integral-dli
+p Light on the plants, PPFD [µmol/m²/s] 300; h Hours of light [h] 16
+D Daily light [mol/m²] = p*h*3600/1e6
+r Enough for = band(p*h*3600/1e6,[6,"Shade plants"],[12,"Leafy house plants"],[18,"Lettuce and herbs"],[30,"Strawberries and flowers"],["Tomatoes and peppers"])
+? 17.28
+|Vapour pressure deficit|Find how dry the air is for plants|vapor-pressure-deficit
+T Air temperature [°C] 25; h Humidity [%] 60; l? Leaf temperature [°C] 23
+: f = t=>0.61078*exp(17.27*t/(t+237.3))
+V Air deficit [kPa] = f(T)*(1-h/100)
+L Leaf deficit [kPa] = f(l)-f(T)*h/100
+r Meaning = band(f(l)-f(T)*h/100,[0.4,"Too humid: risk of mould"],[0.8,"Good for young plants"],[1.2,"Good for growth"],[1.6,"Good for flowers"],["Too dry"])
+? 1.267
+|CO₂ for a grow room|Find the CO₂ to add to a room|co2-grow-room
+l Length [m] 4; w Width [m] 3; h Height [m] 2.5; a CO₂ now [ppm] 400; b CO₂ wanted [ppm] 1200; x? Air changes an hour 0.5
+V CO₂ to add at once [L] = l*w*h*(b-a)/1000
+r To keep the level [L/h] = l*w*h*(b-a)/1000*x
+g Weight [g] = l*w*h*(b-a)/1000*1.84
+! CO₂ is dangerous above 5,000 ppm. Use a monitor and never enter without fresh air.
+? 24
+|Water potential|Find which way water moves in a plant|water-potential
+i Ionisation constant {Sugar:1|Salt:2}; c Concentration [mol/L] 0.2; T Temperature [°C] 25; p Pressure potential [bar] 0
+W Water potential [bar] = p-i*c*0.0831*(T+273.15)
+s Solute potential [bar] = -i*c*0.0831*(T+273.15)
+? -4.955
+@biology.crops compass #a16207
+|Acres per hour|Find how fast a machine covers a field|acres-per-hour
+w Machine width [ft] 20; s Speed [mph] 5; e? Efficiency [%] 82.5
+a Acres an hour = w*s*5280/43560*e/100
+h Hectares an hour = w*s*5280/43560*e/100*0.40468564
+? 10
+|Corn yield|Estimate the corn yield before harvest|corn-yield
+e Ears in 1/1000 of an acre 30; r Rows on each ear 16; k Kernels in each row 30; s Thousands of kernels in a bushel 90
+y Yield [bu/acre] = e*r*k/s
+t Yield [t/ha] = e*r*k/s*0.0627677
+? 160
+|Dry matter|Find the feed without its water|dry-matter
+w Fresh weight [g] 200; d Dry weight [g] 70; f? Fresh feed given [kg] 10
+p Dry matter [%] = d/w*100
+m Moisture [%] = (1-d/w)*100
+F Dry matter given [kg] = f*d/w
+? 35
+|Grain bin|Find how much grain is in a bin|grain-bin
+d Bin width [ft] 30; h Grain depth at the wall [ft] 18; p? Height of the peak [ft] 5
+b Bushels = (PI/4*d^2*h+PI/12*d^2*p)*0.8036
+V Volume [ft³] = PI/4*d^2*h+PI/12*d^2*p
+? 11171
+|Grain conversion|Turn bushels of grain into weight|grain-conversion
+b Bushels 1000; g Grain {Wheat or soybeans:60|Corn, rye or sorghum:56|Barley:48|Oats:32}
+t Tonnes [t] = b*g*0.45359237/1000
+p Pounds [lb] = b*g
+? 27.22
+|Growing degree days|Find the heat plants had to grow|gdu
+a Highest temperature [°C] 28; b Lowest temperature [°C] 14; t Lowest useful temperature [°C] 10; m? Highest useful temperature [°C] 30; d? Days like this 1
+g Growing degree days [°C days] = max(0,(min(a,m)+max(min(b,m),t))/2-t)*d
+? 11
+|Plant population|Find how many plants stand on an acre or hectare|plant-population
+r Space between rows [cm] 75; s Space between plants [cm] 18; g? Plants that come up [%] 95
+h Plants on a hectare = 1e8/(r*s)*g/100
+a Plants on an acre = 1e8/(r*s)*g/100*0.40468564
+? 70370
+|Activated sludge (MLVSS)|Find the living part of sludge in water treatment|mlvss
+s Suspended solids, MLSS [mg/L] 3000; v Volatile share [%] 75; q? Flow [m³/day] 5000; b? BOD coming in [mg/L] 200; V? Tank [m³] 1500
+m MLVSS [mg/L] = s*v/100
+f Food to microorganisms [1/day] = q*b/(V*s*v/100)
+? 2250
+|Wastewater|Find the wastewater and load of a town|wastewater
+n People 5000; w Wastewater each a day [L] 180; b? BOD each a day [g] 60; f? Peak factor 2.5
+Q Flow [m³/day] = n*w/1000
+L BOD load [kg/day] = n*b/1000
+c BOD strength [mg/L] = b/w*1000
+p Peak flow [L/s] = n*w/86400*f
+? 900
+@biology.genetics grid #6d28d9
+|Dihybrid cross|Find the offspring for two genes|dihybrid-cross-punnett-square
+a First parent "AaBb"; b Second parent "AaBb"
+: G = p=>{need(/^[A-Za-z]{4}$/.test(p)&&p[0].toLowerCase()===p[1].toLowerCase()&&p[2].toLowerCase()===p[3].toLowerCase(),"Write four letters like AaBb.");return [p[0]+p[2],p[0]+p[3],p[1]+p[2],p[1]+p[3]];}
+: s = (x,y)=>[x,y].sort().join("")
+: K = G(a).flatMap(x=>G(b).map(y=>s(x[0],y[0])+s(x[1],y[1])))
+: up = x=>x!==x.toLowerCase()
+: P = [0,0,0,0]
+: done = K.forEach(k=>P[(up(k[0]) ? 0 : 2)+(up(k[2]) ? 0 : 1)]++)
+r Traits (both : first : second : none) = P.join(" : ")
+o Different gene sets = new Set(K).size
+table Offspring = table(["Genes","Chance (%)"],[...new Set(K)].map(k=>[k,K.filter(x=>x===k).length/16*100]))
+? 9 : 3 : 3 : 1
+|Trihybrid cross|Find the offspring for three genes|trihybrid-cross-punnett-square
+a First parent "AaBbCc"; b Second parent "AaBbCc"
+: q = [0,2,4].map(i=>{need(a.length===6&&b.length===6,"Write six letters like AaBbCc.");const x=[a[i],a[i+1]],y=[b[i],b[i+1]];return x.flatMap(u=>y.map(v=>u+v)).filter(z=>z!==z.toLowerCase()).length/4;})
+r All three strong traits [%] = q[0]*q[1]*q[2]*100
+n None of them [%] = (1-q[0])*(1-q[1])*(1-q[2])*100
+table Traits = table(["First","Second","Third","Chance (%)"],[0,1,2,3,4,5,6,7].map(k=>[k&4 ? "weak" : "strong",k&2 ? "weak" : "strong",k&1 ? "weak" : "strong",(k&4 ? 1-q[0] : q[0])*(k&2 ? 1-q[1] : q[1])*(k&1 ? 1-q[2] : q[2])*100]))
+? 42.19
+|Hardy-Weinberg equilibrium|Find gene shares in a population|hardy-weinberg-equilibrium
+a People or animals with the weak trait 90; n All 1000
+: q = sqrt(a/n)
+Q Share of the weak gene (q) = q
+p Share of the strong gene (p) = 1-q
+c Carriers [%] = 2*q*(1-q)*100
+d Two strong genes [%] = (1-q)^2*100
+? 0.3
+|Allele frequency|Find how common a gene is from how common an illness is|allele-frequency
+d Illness in one of each 2500
+q Gene share [%] = sqrt(1/d)*100
+c Carriers: one person in = 1/(2*sqrt(1/d)*(1-sqrt(1/d)))
+? 2
+|Mutation frequency|Find the share of mutants|mutation-frequency
+m Mutants 25; n All cells 1e8
+f Mutation frequency = m/n
+? 2.5e-7
+|Mutation rate|Find mutations for each site and generation|mutation-rate
+m Mutations seen 10; s Sites 1000000; g Generations 1000; l? Lines 1
+r Mutation rate = m/(s*g*l)
+? 1e-8
+|DNA to mRNA converter|Turn DNA into mRNA and protein|dna-to-mrna
+d DNA ""TACGGCATTACT""; k Strand {Template strand (read 3' to 5')|Coding strand (5' to 3')}
+: s = d.toUpperCase().replace(/[^A-Z]/g,"")
+: R = (need(/^[ACGT]+$/.test(s),"Use only A, C, G and T."),k[0]==="T" ? [...s].map(c=>({A:"U",T:"A",G:"C",C:"G"})[c]).join("") : s.replace(/T/g,"U"))
+m mRNA = R
+p Protein = (R.match(/.{3}/g)||[]).map(c=>"FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"["UCAG".indexOf(c[0])*16+"UCAG".indexOf(c[1])*4+"UCAG".indexOf(c[2])]).join("")
+! A star in the protein is a stop.
+? AUGCCGUAAUGA
+@biology.lab droplet #0369a1
+|DNA concentration|Find DNA from a light reading|dna-concentration
+a Absorbance at 260 nm 0.5; k Kind {Double strand DNA:50|Single strand DNA:33|RNA:40}; d? Dilution factor 10; b? Absorbance at 280 nm 0.27
+c Concentration [µg/mL] = a*k*d
+p Purity (260/280) = a/b
+? 250
+|DNA copy number|Find the copies in a DNA sample|dna-copy-number
+m Amount [ng] 10; l Length [base pairs] 3000; w? Weight of a base pair [g/mol] 660
+n Copies = m*1e-9*NA/(l*w)
+? 3.041e9
+|Ligation|Find the insert DNA for a ligation|ligation
+v Vector DNA [ng] 100; V Vector length [kb] 5; i Insert length [kb] 1; r Insert to vector ratio 3
+I Insert DNA [ng] = v*i/V*r
+? 60
+|Annealing temperature|Find the PCR temperature for your primers|annealing-temperature
+a Melting point of the weaker primer [°C] 58; b Melting point of the product [°C] 85
+t Best annealing temperature [°C] = 0.3*a+0.7*b-14.9
+s Simple rule [°C] = a-5
+? 62
+|qPCR efficiency|Find PCR efficiency from the slope|qpcr-efficiency
+s Slope of the standard curve -3.32
+e Efficiency [%] = (10^(-1/s)-1)*100
+f Growth each cycle = 10^(-1/s)
+? 100.1
+|Protein concentration|Find protein from a light reading|protein-concentration
+a Absorbance at 280 nm 0.6; e Molar absorption [L/mol/cm] 43824; w Protein weight [kDa] 66.5; d? Dilution factor 1; l? Path [cm] 1
+c Concentration [mg/mL] = a*d/(e*l)*w*1000
+M In µmol/L [µmol/L] = a*d/(e*l)*1e6
+? 0.9105
+|Protein molecular weight|Find a protein's weight from its letters|protein-molecular-weight
+p Protein letters ""MKWVTFISLL""
+: s = p.toUpperCase().replace(/[^A-Z]/g,"")
+: W = {A:71.0788,R:156.1875,N:114.1038,D:115.0886,C:103.1388,E:129.1155,Q:128.1307,G:57.0519,H:137.1411,I:113.1594,L:113.1594,K:128.1741,M:131.1926,F:147.1766,P:97.1167,S:87.0782,T:101.1051,W:186.2132,Y:163.176,V:99.1326}
+w Weight [Da] = sum([...s].map(c=>W[c]||fail(`${c} is not an amino acid letter.`)))+18.0153
+n Length = s.length
+? 1237.6
+|Bacteria growth|Find how fast bacteria grow|bacteria-growth
+a Bacteria at the start 1000; b Bacteria at the end 64000; t Time [min] 120
+d Doubling time [min] = t*log(2)/log(b/a)
+g Generations = log2(b/a)
+r Growth rate [1/h] = log(b/a)/(t/60)
+? 20
+|Cell doubling time|Find how fast cells double|cell-doubling-time
+a Cells at the start 100000; b Cells at the end 800000; t Time [h] 72
+d Doubling time [h] = t*log(2)/log(b/a)
+? 24
+|Cell dilution|Find how to dilute cells|cell-dilution
+c Cells now [cells/mL] 1000000; w Cells wanted [cells/mL] 50000; V Final volume [mL] 10
+v Cell mix to take [mL] = w*V/c
+m Fresh medium to add [mL] = V-w*V/c
+? 0.5
+|Log reduction|Find how many germs a cleaner removes|log-reduction
+a Germs before 1000000; b Germs after 100
+l Log reduction = log10(a/b)
+p Removed [%] = (1-b/a)*100
+? 4

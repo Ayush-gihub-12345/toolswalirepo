@@ -1,0 +1,545 @@
+@physics.heat flame #dc2626
+|Specific heat|Find a material's specific heat from the heat it takes to warm it
+Q Heat added [J] 41840; m Mass [kg] 1; T Temperature change [°C change] 10
+c Specific heat [J/(kg·°C)] = Q/(m*T)
+? 4184
+|Heat capacity|Find the heat needed to warm an object by one degree
+Q Heat added [J] 5000; T Temperature change [°C change] 10
+C Heat capacity [J/°C] = Q/T
+? 500
+|Sensible heat|Find the heat that changes a material's temperature
+m Mass [kg] 2; c Specific heat [J/(kg·°C)] 4186; a Starting temperature [°C] 20; b Final temperature [°C] 80
+Q Heat [kJ] = m*c*(b-a)/1000
+? 502.3
+|Latent heat|Find the heat needed to melt or boil a material without warming it
+m Mass [kg] 1; L Change {Melt ice:334|Boil water:2257|Boil ethanol:846|Melt lead:23|Melt aluminium:397|Melt iron:247}
+Q Heat [kJ] = m*L
+? 334
+|Water heating|Find the energy, time and cost to heat water
+V Water [L] 50; a Starting temperature [°C] 15; b Final temperature [°C] 60; P Heater power [kW] 3; e Efficiency [%] 95; c Price of electricity per kWh [$] 0.15
+E Energy needed [kWh] = V*4.186*(b-a)/3600/(e/100)
+t Time [h] = V*4.186*(b-a)/3600/(e/100)/P
+C Cost [$] = V*4.186*(b-a)/3600/(e/100)*c
+? 2.754
+|Calorimetry|Find the final temperature when two things at different temperatures meet|thermal-equilibrium
+a Mass 1 [kg] 0.2; c Specific heat 1 [J/(kg·°C)] 900; p Temperature 1 [°C] 100; b Mass 2 [kg] 0.5; d Specific heat 2 [J/(kg·°C)] 4186; q Temperature 2 [°C] 20
+T Final temperature [°C] = (a*c*p+b*d*q)/(a*c+b*d)
+Q Heat moved [kJ] = abs(a*c*(p-(a*c*p+b*d*q)/(a*c+b*d)))/1000
+? 26.34
+|Heat transfer|Find how fast heat passes through a wall, off a surface or as radiation
+k Thermal conductivity [W/(m·K)] 0.6; A Area [m²] 10; d Thickness [m] 0.2; a Hot side [°C] 20; b Cold side [°C] 0
+Q Heat flow [W] = k*A*(a-b)/d
+E Heat in a day [kWh] = k*A*(a-b)/d*0.024
+? 600
+|Heat transfer coefficient|Find the U-value of a wall with air on both sides
+h Inside surface [W/(m²·K)] 8; d Wall thickness [m] 0.2; k Wall conductivity [W/(m·K)] 0.6; g Outside surface [W/(m²·K)] 25
+U Overall coefficient [W/(m²·K)] = 1/(1/h+d/k+1/g)
+? 2.008
+|Thermal conductivity|Find a material's thermal conductivity from a heat flow test
+Q Heat flow [W] 600; d Thickness [m] 0.2; A Area [m²] 10; T Temperature difference [°C change] 20
+k Thermal conductivity [W/(m·K)] = Q*d/(A*T)
+? 0.6
+|Thermal diffusivity|Find how fast heat spreads through a material
+k Thermal conductivity [W/(m·K)] 401; r Density [kg/m³] 8960; c Specific heat [J/(kg·K)] 385
+a Thermal diffusivity [mm²/s] = k/(r*c)*1e6
+? 116.2
+|Thermal resistance|Find the thermal resistance of a plate, tube or sphere
+s Shape {Flat plate:1|Cylinder wall:2|Hollow sphere:3}; k Thermal conductivity [W/(m·K)] 0.04; a Area (plate) or length (cylinder) 1; r Inner radius [m] 0.05; R Thickness [m] 0.1
+T Thermal resistance [K/W] = s===1 ? R/(k*a) : s===2 ? log((r+R)/r)/(2*PI*k*a) : R/(4*PI*k*r*(r+R))
+? 2.5
+|Thermal efficiency|Find the efficiency of a heat engine|thermal-efficiency
+Q Heat put in [kJ] 1000; W Useful work out [kJ] 350
+e Thermal efficiency [%] = W/Q*100
+w Heat wasted [kJ] = Q-W
+? 35
+|Carnot efficiency|Find the best possible efficiency of a heat engine
+h Hot side [K] 600; c Cold side [K] 300
+e Carnot efficiency [%] = (1-c/h)*100
+? 50
+|Coefficient of performance|Find the COP of a heat pump, fridge or air conditioner|performance-coefficient cop
+Q Heat moved [kW] 9; W Electrical power used [kW] 3; h? Hot side [°C] 35; c? Cold side [°C] 5
+C COP = Q/W
+m Best possible COP for heating = (h+273.15)/(h-c)
+n Best possible COP for cooling = (c+273.15)/(h-c)
+? 3
+|Thermal energy|Find the thermal energy of a gas from its temperature
+n Amount of gas [mol] 1; T Temperature [K] 298.15; f Gas {Single atoms (helium, argon):3|Pairs of atoms (air, oxygen):5|Larger molecules:6}
+U Thermal energy [J] = f/2*n*Rgas*T
+? 3718
+|Thermal expansion|Find how much a length or volume grows when it warms up
+L Starting length [m] 10; a Material {Steel:12e-6|Aluminium:23.1e-6|Copper:17e-6|Brass:19e-6|Concrete:12e-6|Glass:9e-6|Iron:11.8e-6}; T Temperature change [°C change] 50
+d Change in length [mm] = L*a*T*1000
+f Final length [m] = L*(1+a*T)
+v Change in volume [%] = 3*a*T*100
+? 6
+|Thermal stress|Find the stress in a part that cannot expand
+E Young's modulus [GPa] 200; a Expansion coefficient [10⁻⁶/°C] 12; T Temperature change [°C change] 50
+s Thermal stress [MPa] = E*1000*a*1e-6*T
+? 120
+|Newton's law of cooling|Find how warm something is after cooling for a while|newtons-law-of-cooling
+a Starting temperature [°C] 90; r Surroundings [°C] 20; k Cooling constant [1/min] 0.03; t Time [min] 20
+T Temperature now [°C] = r+(a-r)*exp(-k*t)
+? 58.42
+|Stefan-Boltzmann law|Find the heat radiated by a hot surface|stefan-boltzmann-law
+T Temperature [K] 500; A Area [m²] 1; e Emissivity 0.95
+P Radiated power [W] = e*sigmaSB*A*T^4
+? 3367
+|Blackbody radiation|Find the peak colour and brightness of a glowing hot object|blackbody-radiation
+T Temperature [K] 5772
+w Peak wavelength [nm] = 2.897771955e6/T
+E Power for each square metre [MW/m²] = sigmaSB*T^4/1e6
+? 502
+|Wien's law|Find an object's temperature from its peak wavelength|wiens-law
+w Peak wavelength [nm] 502
+T Temperature [K] = 2.897771955e6/w
+? 5772.5
+|Biot number|Find whether an object heats evenly all the way through|biot-numer
+h Heat transfer coefficient [W/(m²·K)] 50; L Size: volume ÷ surface [m] 0.01; k Thermal conductivity [W/(m·K)] 200
+B Biot number = h*L/k
+r Meaning = h*L/k<0.1 ? "The temperature is nearly the same all through" : "The inside lags behind the surface"
+? 0.0025
+|Nusselt number|Find the Nusselt number for flow in a pipe
+R Reynolds number 20000; P Prandtl number 7; m Fluid is being {Heated:0.4|Cooled:0.3}
+N Nusselt number = 0.023*R^0.8*P^m
+|Prandtl number|Compare how fast momentum and heat spread in a fluid
+m Viscosity [mPa·s] 1.002; c Specific heat [J/(kg·K)] 4182; k Thermal conductivity [W/(m·K)] 0.598
+P Prandtl number = m/1000*c/k
+? 7.007
+|LMTD|Find the log mean temperature difference of a heat exchanger|lmtd
+a Hot fluid in [°C] 90; b Hot fluid out [°C] 60; c Cold fluid in [°C] 20; d Cold fluid out [°C] 40; f Flow {Counter flow|Parallel flow}
+: p = f==="Counter flow" ? a-d : a-c
+: q = f==="Counter flow" ? b-c : b-d
+L Log mean temperature difference [°C change] = abs(p-q)<1e-9 ? p : (p-q)/log(p/q)
+? 44.81
+|Heat exchanger effectiveness|Find the effectiveness and outlet temperatures with the NTU method|effectiveness-ntu
+N Number of transfer units 2; r Capacity ratio (smallest ÷ largest) 0.5; f Flow {Counter flow|Parallel flow}
+e Effectiveness [%] = 100*(f==="Parallel flow" ? (1-exp(-N*(1+r)))/(1+r) : r===1 ? N/(1+N) : (1-exp(-N*(1-r)))/(1-r*exp(-N*(1-r))))
+? 77.46
+|Enthalpy of air|Find the energy in moist air from its temperature and moisture|enthalpy
+T Air temperature [°C] 25; w Moisture [g/kg] 10
+h Enthalpy [kJ/kg] = 1.006*T+w/1000*(2501+1.86*T)
+? 50.6
+|Refrigerant pressure drop!|Estimate the pressure lost in a small refrigerant tube|refrigerant-capillary-tube
+m Mass flow [kg/h] 10; d Inside diameter [mm] 1.2; L Tube length [m] 2; r Liquid density [kg/m³] 1200; u Viscosity [mPa·s] 0.2
+: v = m/3600/r/(PI/4*(d/1000)^2)
+: R = r*v*d/1000/(u/1000)
+: f = R<2300 ? 64/R : 0.3164/R^0.25
+P Pressure drop [bar] = f*L/(d/1000)*r*v^2/2/1e5
+s Speed [m/s] = v
+n Reynolds number = R
+! Treats the refrigerant as a liquid all the way. It really starts to boil part way along, so the true drop is larger.
+|Compressibility factor|Find how far a real gas strays from an ideal gas|compressibility
+P Pressure [bar] 50; V Molar volume [L/mol] 0.45; T Temperature [K] 300
+Z Compressibility factor = P*1e5*V/1000/(Rgas*T)
+? 0.902
+|Ideal gas law|Find the pressure of a gas from its amount, volume and temperature|ideal-gas-law ideal-gas-pressure
+n Amount of gas [mol] 1; T Temperature [K] 273.15; V Volume [L] 22.414
+P Pressure [kPa] = n*Rgas*T/V
+? 101.33
+|Ideal gas volume|Find the space a gas takes up
+n Amount of gas [mol] 1; T Temperature [K] 273.15; P Pressure [kPa] 101.325
+V Volume [L] = n*Rgas*T/P
+? 22.414
+|Ideal gas temperature|Find a gas's temperature from its pressure and volume
+P Pressure [kPa] 101.325; V Volume [L] 22.414; n Amount of gas [mol] 1
+T Temperature [K] = P*V/(n*Rgas)
+? 273.15
+|Ideal gas density|Find the density of a gas from its molar mass|gas-density
+P Pressure [kPa] 101.325; M Molar mass [g/mol] 28.96; T Temperature [K] 288.15
+d Density [kg/m³] = P*M/(Rgas*T)
+? 1.225
+|Boyle's law|Find a gas's new volume or pressure at a steady temperature|boyles-law
+p Starting pressure [kPa] 100; v Starting volume [L] 2; q Final pressure [kPa] 200
+V Final volume [L] = p*v/q
+? 1
+|Charles's law|Find a gas's new volume at a steady pressure|charles-law
+v Starting volume [L] 2; a Starting temperature [K] 300; b Final temperature [K] 450
+V Final volume [L] = v*b/a
+? 3
+|Gay-Lussac's law|Find a gas's new pressure at a steady volume|gay-lussacs-law
+p Starting pressure [kPa] 100; a Starting temperature [K] 300; b Final temperature [K] 450
+P Final pressure [kPa] = p*b/a
+? 150
+|Avogadro's law|Find a gas's new volume when the amount changes|avogadros-law
+v Starting volume [L] 22.4; n Starting amount [mol] 1; m Final amount [mol] 2
+V Final volume [L] = v*m/n
+? 44.8
+|Thermodynamic processes|Find the work, heat and energy change of an ideal gas
+s Process {Steady temperature|Steady pressure|Steady volume|No heat exchange}; n Amount of gas [mol] 1; T Starting temperature [K] 300; r Final volume ÷ starting volume 2; f Gas {Pairs of atoms (air):5|Single atoms:3|Larger molecules:6}; U? Final temperature for steady volume [K] 400
+: g = (f+2)/f
+: E = s==="Steady temperature" ? T : s==="Steady pressure" ? T*r : s==="Steady volume" ? U : T*r^(1-g)
+: d = f/2*n*Rgas*(E-T)
+W Work done by the gas [J] = s==="Steady temperature" ? n*Rgas*T*log(r) : s==="Steady pressure" ? n*Rgas*(E-T) : s==="Steady volume" ? 0 : -d
+Q Heat added [J] = d+(s==="Steady temperature" ? n*Rgas*T*log(r) : s==="Steady pressure" ? n*Rgas*(E-T) : s==="Steady volume" ? 0 : -d)
+D Change in inner energy [J] = d
+F Final temperature [K] = E
+? 1728.9
+|Van der Waals equation|Find the pressure of a real gas|van-der-waals-equation
+g Gas {Carbon dioxide|Nitrogen|Oxygen|Water vapour|Helium|Methane}; n Amount of gas [mol] 1; V Volume [L] 1; T Temperature [K] 300
+: [a,b] = {"Carbon dioxide":[3.640,0.04267],"Nitrogen":[1.370,0.0387],"Oxygen":[1.382,0.03186],"Water vapour":[5.536,0.03049],"Helium":[0.0346,0.0238],"Methane":[2.303,0.04301]}[g]
+P Pressure [bar] = n*0.08314462618*T/(V-n*b)-a*n^2/V^2
+i Ideal gas would give [bar] = n*0.08314462618*T/V
+? 22.41
+|RMS speed of gas|Find how fast gas molecules move|rms-speed root-mean-square-velocity particles-velocity
+T Temperature [K] 300; M Molar mass [g/mol] 28
+v RMS speed [m/s] = sqrt(3*Rgas*T/(M/1000))
+a Average speed [m/s] = sqrt(8*Rgas*T/(PI*M/1000))
+p Most likely speed [m/s] = sqrt(2*Rgas*T/(M/1000))
+? 517
+|Mean free path|Find how far a gas molecule travels between hits
+T Temperature [K] 300; P Pressure [Pa] 101325; d Molecule diameter [nm] 0.37
+l Mean free path [nm] = kB*T/(sqrt(2)*PI*(d*1e-9)^2*P)*1e9
+? 67.2
+|Knudsen number|Find whether a gas acts like a fluid or like single molecules
+l Mean free path [nm] 68; L Size of the space [µm] 1
+K Knudsen number = l/1000/L
+r Flow type = band(l/1000/L,[0.01,"Normal flow"],[0.1,"Slip flow"],[10,"In between"],["Free molecules"])
+? 0.068
+|Specific gas constant|Find a gas's own gas constant from its molar mass
+M Molar mass [g/mol] 28.96
+R Specific gas constant [J/(kg·K)] = Rgas/M*1000
+? 287.1
+|Number density|Find how many atoms there are in a cubic centimetre
+r Density [g/cm³] 8.96; M Molar mass [g/mol] 63.546; z? Free electrons for each atom 1
+n Atoms per cm³ = r*NA/M
+e Free electrons per cm³ = z*r*NA/M
+? 8.49e22
+|Boltzmann factor|Find how likely one energy level is compared with another
+E Energy difference [eV] 0.05; T Temperature [K] 300
+b Boltzmann factor = exp(-E*qe/(kB*T))
+? 0.1446
+@physics.air snowflake #0e7490
+|Relative humidity|Find relative humidity from temperature and dew point
+T Air temperature [°C] 25; D Dew point [°C] 15
+R Relative humidity [%] = 100*exp(17.625*D/(243.04+D)-17.625*T/(243.04+T))
+? 53.8
+|Absolute humidity|Find how many grams of water are in each cubic metre of air
+T Air temperature [°C] 25; R Relative humidity [%] 60
+A Absolute humidity [g/m³] = 6.112*exp(17.67*T/(T+243.5))*R*2.1674/(273.15+T)
+? 13.83
+|Mixing ratio of air|Find the grams of water in each kilogram of dry air
+T Air temperature [°C] 25; R Relative humidity [%] 60; P Air pressure [hPa] 1013.25
+: e = 6.112*exp(17.67*T/(T+243.5))*R/100
+w Mixing ratio [g/kg] = 621.97*e/(P-e)
+? 11.9
+|Virtual temperature|Find the temperature of dry air with the same density as moist air
+T Air temperature [°C] 25; w Mixing ratio [g/kg] 12
+V Virtual temperature [°C] = (T+273.15)*(1+w/1000/0.622)/(1+w/1000)-273.15
+? 27.15
+|Wet bulb temperature|Find the wet bulb temperature from air temperature and humidity|wet-bulb
+T Air temperature [°C] 30; R Relative humidity [%] 50
+W Wet bulb temperature [°C] = T*atan(0.151977*sqrt(R+8.313659))+atan(T+R)-atan(R-1.676331)+0.00391838*R^1.5*atan(0.023101*R)-4.686035
+! Works for normal weather: −20 to 50 °C and 5% to 99% humidity, near sea level.
+? 22.3
+|Psychrometric calculator|Find dew point, moisture and energy of air from temperature and humidity|psychrometric
+T Air temperature [°C] 25; R Relative humidity [%] 50; P Air pressure [kPa] 101.325
+: s = 0.61121*exp(17.502*T/(240.97+T))
+: e = s*R/100
+: w = 621.945*e/(P-e)
+D Dew point [°C] = 240.97*log(e/0.61121)/(17.502-log(e/0.61121))
+W Humidity ratio [g/kg] = w
+H Enthalpy [kJ/kg] = 1.006*T+w/1000*(2501+1.86*T)
+V Specific volume [m³/kg] = 0.287042*(T+273.15)*(1+1.607858*w/1000)/P
+B Wet bulb, about [°C] = T*atan(0.151977*sqrt(R+8.313659))+atan(T+R)-atan(R-1.676331)+0.00391838*R^1.5*atan(0.023101*R)-4.686035
+? 13.9
+|Mixed air temperature|Find the temperature when two streams of air mix|mixed-air-temperature mixed-air
+a Return air flow [m³/h] 800; p Return air temperature [°C] 24; b Outside air flow [m³/h] 200; q Outside air temperature [°C] 5
+T Mixed temperature [°C] = (a*p+b*q)/(a+b)
+o Outside air [%] = b/(a+b)*100
+? 20.2
+|Air density|Find the density of air from temperature, pressure and humidity
+T Air temperature [°C] 20; P Air pressure [hPa] 1013.25; R? Relative humidity [%] 50
+: e = 6.1078*10^(7.5*T/(T+237.3))*R/100
+d Air density [kg/m³] = (P-e)*100/(287.058*(T+273.15))+e*100/(461.495*(T+273.15))
+? 1.199
+|Air pressure at altitude|Find the air pressure at a height above sea level
+h Altitude [m] 3000; P Sea level pressure [hPa] 1013.25; T? Sea level temperature [°C] 15
+p Air pressure [hPa] = P*(1-0.0065*h/(T+273.15))^5.25588
+? 701
+|Altitude temperature|Find the air temperature at a height
+h Altitude [m] 3000; T Temperature at the ground [°C] 15; l? Cooling for each 1,000 m [°C change] 6.5
+t Temperature there [°C] = T-l*h/1000
+? -4.5
+|Cloud base|Estimate how high clouds form from temperature and dew point
+T Air temperature [°C] 25; D Dew point [°C] 15; e? Ground elevation [m] 0
+h Cloud base above sea level [m] = (T-D)*125+e
+? 1250
+|Evaporation rate|Estimate how fast water evaporates from a pool
+A Water surface [m²] 50; T Water temperature [°C] 28; a Air temperature [°C] 28; R Relative humidity [%] 60; v Wind speed [m/s] 1
+: s = x=>{const p=0.61121*exp(17.502*x/(240.97+x)); return 0.62198*p/(101.325-p);}
+W Water lost [kg/h] = max(0,(25+19*v)*A*(s(T)-s(a)*R/100))
+d Water lost in a day [L] = 24*max(0,(25+19*v)*A*(s(T)-s(a)*R/100))
+|SCFM|Turn real air flow into standard cubic feet per minute|scfm
+a Actual flow [ACFM] 100; P Pressure at the tool (gauge) [psi] 90; T Air temperature [°F] 70
+S Standard flow [SCFM] = a*(P+14.7)/14.7*528/(T+459.67)
+? 709.9
+|Kinematic viscosity of air|Find the viscosity of air at any temperature
+T Air temperature [°C] 20; P? Air pressure [hPa] 1013.25
+: m = 1.458e-6*(T+273.15)^1.5/(T+273.15+110.4)
+n Kinematic viscosity [mm²/s] = m/(P*100/(287.05*(T+273.15)))*1e6
+u Dynamic viscosity [µPa·s] = m*1e6
+? 15.06
+@physics.fluids droplet #0284c7
+|Density|Find density from mass and volume|density-mass-volume
+m Mass [kg] 2; V Volume [L] 1.5
+d Density [kg/m³] = m/(V/1000)
+? 1333.3
+|Mass from density!|Find mass from density and volume|density-to-mass volume-to-mass density-to-weight
+d Density [kg/m³] 1000; V Volume [L] 2
+m Mass [kg] = d*V/1000
+W Weight [N] = d*V/1000*g0
+? 2
+|Volume from density!|Find volume from mass and density|mass-to-density volume-to-density
+m Mass [kg] 5; d Density [kg/m³] 7850
+V Volume [L] = m/d*1000
+? 0.6369
+|Density of a cylinder!|Find the density of a cylinder from its mass and size|density-cylinder
+m Mass [kg] 1; r Radius [cm] 3; h Height [cm] 10
+d Density [kg/m³] = m/(PI*(r/100)^2*h/100)
+? 3536.8
+|Density of a sphere!|Find the density of a ball from its mass and size|sphere-density
+m Mass [kg] 1; r Radius [cm] 3
+d Density [kg/m³] = m/(4/3*PI*(r/100)^3)
+? 8841.9
+|Density of a cube!|Find the density of a cube from its mass and size|cube-density
+m Mass [kg] 1; a Side [cm] 5
+d Density [kg/m³] = m/(a/100)^3
+? 8000
+|Gold weight|Find the weight of a gold bar from its size, or its purity from density|gold-weight
+a Length [cm] 5; b Width [cm] 3; c Thickness [cm] 1; k Purity {24K:19.32|22K:17.8|18K:15.6|14K:13.1}
+m Weight [g] = a*b*c*k
+o Weight [troy oz] = a*b*c*k/31.1034768
+? 289.8
+|Specific gravity|Compare a material's density with water
+d Density [kg/m³] 7850; w Density of water [kg/m³] 998.2
+s Specific gravity = d/w
+r In water = d>w ? "It sinks" : "It floats"
+? 7.864
+|API gravity|Find the API gravity of oil|api-gravity
+s Specific gravity at 60 °F 0.85
+A API gravity [°API] = 141.5/s-131.5
+b Barrels in a tonne = 1/(s*0.999016*0.158987295)
+t Type = band(141.5/s-131.5,[10,"Extra heavy: sinks in water"],[22.3,"Heavy"],[31.1,"Medium"],["Light"])
+? 34.97
+|Water density|Find the density of water at any temperature
+T Water temperature [°C] 20; S? Salt [g/kg] 0
+d Density [kg/m³] = 999.842594+6.793952e-2*T-9.09529e-3*T^2+1.001685e-4*T^3-1.120083e-6*T^4+6.536332e-9*T^5+(0.824493-4.0899e-3*T+7.6438e-5*T^2-8.2467e-7*T^3+5.3875e-9*T^4)*S+(-5.72466e-3+1.0227e-4*T-1.6546e-6*T^2)*S^1.5+4.8314e-4*S^2
+? 998.2
+|Water viscosity|Find the viscosity of water at any temperature
+T Water temperature [°C] 20
+m Viscosity [mPa·s] = 0.02414*10^(247.8/(T+133.15))
+n Kinematic viscosity [mm²/s] = 0.02414*10^(247.8/(T+133.15))/0.998
+? 1.002
+|Buoyancy|Find the upward push on an object in a fluid|buoyant-force
+r Fluid density [kg/m³] 1000; V Volume under the surface [L] 10
+F Buoyant force [N] = r*V/1000*g0
+m Weight it can hold up [kg] = r*V/1000
+? 98.07
+|Archimedes' principle|Find whether an object floats and how much is under water|archimedes-principle buoyancy-experiment
+m Object mass [kg] 5; V Object volume [L] 8; r Fluid density [kg/m³] 1000
+: d = m/(V/1000)
+p Part under water [%] = min(100,d/r*100)
+s Result = d<r ? "It floats" : d===r ? "It hovers" : "It sinks"
+F Buoyant force [N] = min(m*g0,r*V/1000*g0)
+? 62.5
+|Immersed weight|Find how much an object weighs under water
+m Weight in air [kg] 100; d Object density [kg/m³] 2400; r Fluid density [kg/m³] 1000
+W Weight under water [kg] = m*(1-r/d)
+? 58.33
+|Hydrostatic pressure|Find the pressure at a depth in a fluid|water-pressure-at-depth
+h Depth [m] 10; r Fluid density [kg/m³] 1000; P? Pressure at the surface [kPa] 101.325
+p Pressure [kPa] = P+r*g0*h/1000
+g Without the air above [kPa] = r*g0*h/1000
+? 199.4
+|Pressure|Find pressure from a force and an area|pounds-per-square-inch
+F Force [N] 100; A Area [cm²] 10
+P Pressure [kPa] = F/(A/1e4)/1000
+? 100
+|Differential pressure|Find the pressure needed to push a flow through a valve
+Q Flow [US gal/min] 50; C Valve flow coefficient (Cv) 20; s? Specific gravity 1
+P Pressure drop [psi] = s*(Q/C)^2
+? 6.25
+|Valve flow coefficient|Find the Cv and Kv a valve needs|valve-flow-coefficient cv-flow
+Q Flow [US gal/min] 50; P Pressure drop [psi] 6.25; s? Specific gravity 1
+C Cv = Q*sqrt(s/P)
+K Kv = Q*sqrt(s/P)*0.865
+? 20
+|Hydraulic pressure|Find the output force of a hydraulic press|hydraulic-pressure
+F Force on the small piston [N] 100; a Small piston area [cm²] 5; b Large piston area [cm²] 100
+G Force on the large piston [N] = F*b/a
+P Pressure [kPa] = F/(a/1e4)/1000
+? 2000
+|Piston force|Find the force of a hydraulic or air cylinder|pneumatic-cylinder-force
+P Pressure [bar] 6; d Piston diameter [mm] 50; r? Rod diameter [mm] 20
+F Pushing force [N] = P*1e5*PI/4*(d/1000)^2
+G Pulling force [N] = P*1e5*PI/4*((d/1000)^2-(r/1000)^2)
+? 1178.1
+|Manometer|Find a pressure from the height of liquid in a U-tube
+h Height difference [cm] 10; m Liquid in the tube {Mercury:13595|Water:998|Oil:850}; r? Density of the fluid measured [kg/m³] 1.2
+P Pressure difference [kPa] = (m-r)*g0*h/100/1000
+? 13.33
+|Reynolds number|Find whether a flow is smooth or turbulent
+v Flow speed [m/s] 1; D Pipe diameter or length [m] 0.05; r Fluid density [kg/m³] 998; m Viscosity [mPa·s] 1.002
+R Reynolds number = r*v*D/(m/1000)
+f Flow = band(r*v*D/(m/1000),[2300,"Smooth (laminar)"],[4000,"In between"],["Turbulent"])
+? 49800
+|Friction factor|Find the Darcy friction factor of a pipe
+R Reynolds number 100000; e Roughness [mm] 0.045; D Pipe diameter [mm] 100
+: f = R<2300 ? 64/R : (()=>{let x=0.02;for(let i=0;i<60;i++)x=(-2*log10(e/D/3.7+2.51/(R*sqrt(x))))^(-2);return x;})()
+F Darcy friction factor = f
+G Fanning friction factor = f/4
+~ 1/√f = −2 × log₁₀(ε ÷ (3.7D) + 2.51 ÷ (Re × √f))
+? 0.0201
+|Friction loss|Find the pressure lost to friction in a water pipe|friction-loss
+Q Flow [L/s] 5; D Pipe diameter [mm] 80; L Pipe length [m] 100; C Pipe {Plastic:150|Copper:140|New steel:130|Concrete:120|Old cast iron:100}
+h Head lost [m] = 10.67*L*(Q/1000)^1.852/(C^1.852*(D/1000)^4.8704)
+P Pressure lost [kPa] = 9.80665*10.67*L*(Q/1000)^1.852/(C^1.852*(D/1000)^4.8704)
+|Darcy-Weisbach|Find the pressure lost in a pipe from the friction factor|darcy-weisbach
+f Friction factor 0.02; L Pipe length [m] 100; D Pipe diameter [m] 0.1; v Flow speed [m/s] 2; r Fluid density [kg/m³] 1000
+P Pressure lost [kPa] = f*L/D*r*v^2/2/1000
+h Head lost [m] = f*L/D*v^2/(2*g0)
+? 40
+|Poiseuille's law|Find slow, smooth flow through a thin tube|poiseuilles-law
+P Pressure difference [Pa] 1000; r Tube radius [mm] 1; L Tube length [m] 0.1; m Viscosity [mPa·s] 1
+Q Flow [mL/s] = PI*P*(r/1000)^4/(8*m/1000*L)*1e6
+R Resistance to flow [Pa·s/m³] = 8*m/1000*L/(PI*(r/1000)^4)
+? 3.927
+|Pipe flow|Find the water flow in a pipe that runs downhill|pipe-flow gravity-flow
+D Pipe diameter [m] 0.3; s Drop over length [%] 1; C Pipe {Plastic:150|Copper:140|New steel:130|Concrete:120|Old cast iron:100}
+: v = 0.849*C*(D/4)^0.63*(s/100)^0.54
+Q Flow [L/s] = v*PI/4*D^2*1000
+V Speed [m/s] = v
+|Flow rate|Find how much fluid passes through a round pipe or duct each second|flow-rate volumetric-flow-rate mass-flow-rate
+D Inside diameter [mm] 50; v Speed of the fluid [m/s] 2; r Density of the fluid [kg/m³] 1000
+Q Volume flow [L/s] = PI/4*(D/1000)^2*v*1000
+H Volume each hour [m³/h] = PI/4*(D/1000)^2*v*3600
+m Mass flow [kg/s] = PI/4*(D/1000)^2*v*r
+~ Q = A × v, and mass flow = Q × ρ
+? 3.927
+|Pipe velocity|Find how fast fluid moves in a pipe
+Q Flow [L/s] 5; D Inside diameter [mm] 80
+v Speed [m/s] = Q/1000/(PI/4*(D/1000)^2)
+? 0.9947
+|Pump horsepower|Find the power a pump needs|pump-horsepower
+Q Flow [m³/h] 50; h Lift height [m] 20; e Pump efficiency [%] 70; r? Fluid density [kg/m³] 1000
+P Power needed [kW] = Q/3600*r*g0*h/(e/100)/1000
+H In horsepower [hp] = Q/3600*r*g0*h/(e/100)/745.699872
+? 3.891
+|NPSH|Find the suction head available to a pump|npsh-net-positive-suction-head
+P Pressure on the water surface [kPa] 101.325; v Vapour pressure [kPa] 2.34; h Water level above the pump (below is negative) [m] -2; f Friction loss in the suction pipe [m] 1; r? Fluid density [kg/m³] 998
+N Suction head available [m] = (P-v)*1000/(r*g0)+h-f
+? 7.114
+|Bernoulli equation|Find the pressure or flow at a second point in a pipe|bernoulli-equation
+p Pressure 1 [kPa] 200; v Speed 1 [m/s] 2; a? Height 1 [m] 0; w Speed 2 [m/s] 6; b? Height 2 [m] 0; r Fluid density [kg/m³] 1000
+P Pressure 2 [kPa] = p+r*((v^2-w^2)/2+g0*(a-b))/1000
+? 184
+|Orifice flow|Find the flow out of a hole in a tank|orifice-flow
+d Hole diameter [mm] 20; h Water height above the hole [m] 2; C Discharge coefficient 0.62
+Q Flow [L/s] = C*PI/4*(d/1000)^2*sqrt(2*g0*h)*1000
+v Speed [m/s] = sqrt(2*g0*h)
+? 1.22
+|Coefficient of discharge|Find how a real flow compares with the ideal
+Q Measured flow [L/s] 1.2; A Opening area [cm²] 3.14; h Water height [m] 2
+C Discharge coefficient = Q/1000/(A/1e4*sqrt(2*g0*h))
+? 0.6102
+|Broad-crested weir|Find the flow over a broad weir
+b Weir width [m] 2; h Water height over the weir [m] 0.3; C Discharge coefficient 0.85
+Q Flow [m³/s] = C*b*(2/3)^1.5*sqrt(g0)*h^1.5
+|Open channel flow|Find the flow in a channel with Manning's equation|open-channel-flow
+b Bottom width [m] 2; y Water depth [m] 1; z Side slope (across for each 1 up) 1.5; n Roughness {Smooth concrete:0.013|Earth:0.025|Gravel:0.03|Weeds:0.035|Rocky stream:0.05}; s Slope [%] 0.1
+: A = (b+z*y)*y
+: P = b+2*y*sqrt(1+z^2)
+Q Flow [m³/s] = A*(A/P)^(2/3)*sqrt(s/100)/n
+v Speed [m/s] = (A/P)^(2/3)*sqrt(s/100)/n
+R Hydraulic radius [m] = A/P
+|Hydraulic radius|Find the hydraulic radius of a pipe or channel
+A Flow area [m²] 2; P Wetted edge [m] 4
+R Hydraulic radius [m] = A/P
+D Hydraulic diameter [m] = 4*A/P
+? 0.5
+|Froude number|Find whether open water flow is calm or rapid
+v Flow speed [m/s] 2; D Water depth [m] 0.5
+F Froude number = v/sqrt(g0*D)
+s Flow = band(v/sqrt(g0*D)-1,[-0.001,"Calm (subcritical)"],[0.001,"Critical"],["Rapid (supercritical)"])
+? 0.9032
+|Hydraulic jump|Find the depth and energy lost when fast water slows suddenly
+v Speed before [m/s] 6; y Depth before [m] 0.3
+: F = v/sqrt(g0*y)
+d Depth after [m] = y/2*(sqrt(1+8*F^2)-1)
+E Energy lost [m] = (y/2*(sqrt(1+8*F^2)-1)-y)^3/(4*y*y/2*(sqrt(1+8*F^2)-1))
+f Froude number before = F
+? 1.342
+|Hydraulic gradient|Find how steeply groundwater slopes
+a Water level at well 1 [m] 52; b Water level at well 2 [m] 50; L Distance [m] 100
+i Hydraulic gradient = (a-b)/L
+? 0.02
+|Hydraulic conductivity|Find how easily water passes through soil in a lab test
+Q Water collected [cm³] 500; L Sample length [cm] 15; A Sample area [cm²] 40; h Water height difference [cm] 50; t Time [s] 300
+k Hydraulic conductivity [cm/s] = Q*L/(A*h*t)
+? 0.0125
+|Darcy's law|Find how fast water seeps through soil|darcys-law
+k Hydraulic conductivity [m/day] 10; i Hydraulic gradient 0.02; A Area [m²] 50; n? Porosity [%] 25
+Q Flow [m³/day] = k*i*A
+v Water speed in the pores [m/day] = k*i/(n/100)
+? 10
+|Porosity and permeability|Find a rock's porosity and permeability
+b Bulk volume [cm³] 100; p Pore volume [cm³] 20; Q? Flow [cm³/s] 1; m? Viscosity [cP] 1; L? Length [cm] 10; A? Area [cm²] 10; P? Pressure drop [atm] 1
+o Porosity [%] = p/b*100
+k Permeability [darcy] = Q*m*L/(A*P)
+? 20
+|Moisture content|Find the water content of soil, wood or grain
+w Wet weight [g] 120; d Dry weight [g] 100
+M Moisture (of dry weight) [%] = (w-d)/d*100
+m Moisture (of wet weight) [%] = (w-d)/w*100
+? 20
+|Stokes' law|Find how fast a small ball sinks in a thick fluid|stokes-law
+d Ball diameter [mm] 0.1; r Ball density [kg/m³] 2650; f Fluid density [kg/m³] 998; m Viscosity [mPa·s] 1.002
+v Sinking speed [mm/s] = g0*(d/1000)^2*(r-f)/(18*m/1000)*1000
+! For small, slow balls. Large or fast ones sink more slowly than this.
+? 8.982
+|Surface tension|Find how high a liquid climbs in a thin tube
+s Surface tension [mN/m] 72.8; r Tube radius [mm] 0.5; a Contact angle [°] 0; d Liquid density [kg/m³] 998
+h Height climbed [mm] = 2*s/1000*cosd(a)/(d*g0*r/1000)*1000
+? 29.75
+|Poise to stokes!|Turn dynamic viscosity into kinematic viscosity|poise-stokes-converter
+m Dynamic viscosity [P] 0.01; d Density [g/cm³] 1
+n Kinematic viscosity [St] = m/d
+c In centistokes [cSt] = m/d*100
+? 0.01
+|y plus|Find the first mesh cell height for a flow simulation|yplus
+v Flow speed [m/s] 20; L Length [m] 1; r Density [kg/m³] 1.225; m Viscosity [mPa·s] 0.0181; y Wanted y+ 1
+: R = r*v*L/(m/1000)
+: t = 0.026/R^(1/7)*r*v^2/2
+h First cell height [mm] = y*m/1000/(r*sqrt(t/r))*1000
+n Reynolds number = R
+|Lake or tank mass flow!|Turn a flow into mass per minute|pounds-per-minute
+Q Flow [US gal/min] 10; d Density [lb/US gal] 8.345
+m Mass flow [lb/min] = Q*d
+k Mass flow [kg/min] = Q*d*0.45359237
+? 83.45
+|Fan|Find a fan's power from its air flow and pressure|fan
+Q Air flow [m³/h] 3000; P Pressure [Pa] 250; e Efficiency [%] 60; n? Speed now [rpm] 1000; N? New speed [rpm] 1200
+W Fan power [W] = Q/3600*P/(e/100)
+q Flow at the new speed [m³/h] = Q*N/n
+p Power at the new speed [W] = Q/3600*P/(e/100)*(N/n)^3
+? 347.2
+|Isentropic flow|Find pressure, temperature and density of fast gas flow|isentropic-flow
+M Mach number 2; g Heat capacity ratio 1.4
+p Pressure ÷ total pressure = (1+(g-1)/2*M^2)^(-g/(g-1))
+t Temperature ÷ total temperature = 1/(1+(g-1)/2*M^2)
+r Density ÷ total density = (1+(g-1)/2*M^2)^(-1/(g-1))
+A Area ÷ throat area = 1/M*((2/(g+1))*(1+(g-1)/2*M^2))^((g+1)/(2*(g-1)))
+? 0.1278
+|Oblique shock|Find the flow after a slanted shock wave
+M Mach number 3; b Shock angle [°] 40; g Heat capacity ratio 1.4
+: n = M*sind(b)
+: t = atan(2/tand(b)*(n^2-1)/(M^2*(g+cosd(2*b))+2))
+d Turning angle [°] = deg(t)
+p Pressure after ÷ before = 1+2*g/(g+1)*(n^2-1)
+m Mach number after = sqrt((1+(g-1)/2*n^2)/(g*n^2-(g-1)/2))/sin(rad(b)-t)
+? 21.85
+|Prandtl-Meyer expansion|Find the turning angle of a widening supersonic flow|prandtl-meyer-expansion
+M Mach number 2; g Heat capacity ratio 1.4
+v Prandtl-Meyer angle [°] = deg(sqrt((g+1)/(g-1))*atan(sqrt((g-1)/(g+1)*(M^2-1)))-atan(sqrt(M^2-1)))
+m Mach angle [°] = deg(asin(1/M))
+? 26.38

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { pageRoute } from "./lib/routing.js";
 
-// "/" is the hub, /xx/qubittools/... are the tools. Anything else belongs to BookQubit and goes back there.
+// "/" is the hub, /pdf and /merge-pdf are the tools (see lib/routing.js). Anything else belongs to BookQubit and goes back there.
 export function middleware(request) {
   const { pathname, search } = request.nextUrl;
   const r = pageRoute(pathname);

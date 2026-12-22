@@ -1,16 +1,18 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import ToolRunner from "@/components_qubittools/ToolRunner";
 import CopyLink from "@/components_qubittools/CopyLink";
 import FavButtons from "@/components/fav/FavButtons";
 import { RecordRecent } from "@/components/qubittools/Workbench";
-import { QUBIT_TOOLS, THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
-import { ToolCard } from "@/components_qubittools/ToolGrid";
+import { THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
+import { aliasOf, allToolsIn, anyTool } from "@/lib/qubit-tools-all";
+import ToolCard from "@/components_qubittools/ToolCard";
 import CategoryView from "@/components_qubittools/CategoryView";
 import JsonLd from "@/components_qubittools/JsonLd";
-import { getLang } from "@/lib/lang";
-import { CAT_SEO, categoryById, pageTitle, qtUrl, shareMeta, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
+import { siteSettings } from "@/lib/admin/site";
+import { categoryById, pageTitle, qtUrl, shareMeta, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
+import { CAT_META, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
 
 // /qubittools/<tool> is one tool; /qubittools/<kind>, such as /qubittools/pdf, is every tool of that kind.
 // Every language copy points to the English page as its main address: they show the same English text.
@@ -18,51 +20,74 @@ export async function generateMetadata({ params }) {
   const { tool } = await params;
   const cat = categoryById(tool);
   if (cat) {
-    const seo = CAT_SEO[cat.id];
-    const title = pageTitle(seo?.title || `${cat.label} tools`);
-    const description = seo?.intro || `${cat.about}.`;
+    const title = pageTitle(CAT_META[cat.id]?.title || `Free ${cat.label} tools`);
+    const description = CAT_META[cat.id]?.description || `${cat.about}. Free to use.`;
     return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${cat.id}`) }, ...shareMeta(title, description, qtUrl(`/${cat.id}`)) };
   }
-  const t = toolById(tool);
+  const t = anyTool(tool);
   if (!t) return {};
-  const title = pageTitle(toolSeo(t).title);
-  const description = `${t.about} ${toolSeo(t).steps.join(" ")} Works in your browser, with no sign-up.`;
+  if ((await siteSettings()).off.includes(t.id)) return { title: { absolute: pageTitle(t.name) }, robots: { index: false, follow: true } };
+  const title = pageTitle(toolTitle(t));
+  const description = toolDescription(t, toolSeo(t).steps);
   return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${t.id}`) }, ...shareMeta(title, description, qtUrl(`/${t.id}`)) };
 }
 
-const DEFAULT_PRIVACY = "Private: this tool runs in your browser. Your files and text are not uploaded.";
-// "Private: x" reads as a label on the page; as an answer it is just "x".
-const answer = (privacy) => { const s = privacy.replace(/^Private:\s*/, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+// While the owner has paused the tools, the page stays as it is and only the tool itself is replaced by this.
+const Paused = ({ text }) => (
+  <div className="py-10 text-center">
+    <Icon name="clock" size={30} className="text-[var(--qt-accent)]" />
+    <p className="mt-3 text-xl font-bold">Back soon</p>
+    <p className="text-muted mx-auto mt-1 max-w-md">{text || "We are doing some maintenance. Please try again in a little while."}</p>
+  </div>
+);
+
+const TurnedOff = ({ t, cat }) => (
+  <div className="container-bq py-20 text-center sm:py-28">
+    <h1 className="text-3xl font-extrabold tracking-tight">{t.name} is switched off for now</h1>
+    <p className="text-muted mt-2">{cat ? `The other ${cat.label} tools are still here.` : "The other tools are still here."}</p>
+    <Link href={cat ? `/${cat.id}` : "/"} prefetch={false} className="qt-chip mt-6">{cat ? `See ${cat.label}` : "See all tools"}</Link>
+  </div>
+);
 
 // One tool: where it sits, its name and what it does, the tool itself in a panel, then common questions and the other
 // tools of the same kind.
 export default async function ToolPage({ params }) {
-  const { tool, lang } = await params;
+  const { tool } = await params;
   const kind = categoryById(tool);
-  if (kind) return <CategoryView lang={lang || (await getLang())} cat={kind} />;
-  const t = toolById(tool);
-  if (!t) notFound();
+  if (kind) return <CategoryView cat={kind} />;
+  const t = anyTool(tool);
+  if (!t) {
+    // Another name for a tool, such as "sin-1-calculator", moves to the page of the tool itself.
+    const to = aliasOf(tool);
+    if (to) permanentRedirect(`/${to}`);
+    notFound();
+  }
   const seo = toolSeo(t);
-  const base = `/${lang}/qubittools`;
   const cat = TOOL_CATEGORIES.find((c) => c.id === t.cat);
-  const sameKind = QUBIT_TOOLS.filter((x) => x.cat === t.cat && x.id !== t.id);
-  const privacy = t.privacy || DEFAULT_PRIVACY;
+  const { off, maintenance } = await siteSettings(), isOn = (x) => !off.includes(x.id);
+  if (!isOn(t)) return <TurnedOff t={t} cat={cat} />;
+  // Pages that share this calculator under another name are no use to someone who is already on it.
+  const base = t.like || t.id;
+  const inKind = allToolsIn(t.cat).filter((x) => isOn(x) && (x === t || (x.like || x.id) !== base));
+  // The tools listed next to this one: the ones that follow it in its own group first, so each page leads to different tools.
+  const at = inKind.indexOf(t);
+  const round = [...inKind.slice(at + 1), ...inKind.slice(0, at)];
+  const sameKind = t.file || t.like ? [...round.filter((x) => x.sub === t.sub), ...round.filter((x) => x.sub !== t.sub)] : inKind.filter((x) => x !== t);
   // Tools of other kinds that share a tool set with this one: the next thing someone doing this job often needs.
   const pairedIds = [...new Set(THEMES.filter((th) => th.tools.includes(t.id)).flatMap((th) => th.tools))];
-  const paired = pairedIds.map(toolById).filter((x) => x && x.cat !== t.cat).slice(0, 6);
+  const paired = pairedIds.map(toolById).filter((x) => x && x.cat !== t.cat && isOn(x)).slice(0, 6);
   const faq = [
     ...seo.faq,
     ["Do I need an account?", "No. Open the page and start. There's nothing to install, and you can use it as often as you like."],
-    ["Where do my files and text go?", answer(privacy)],
     ["Does it work on my phone?", "Yes. It runs in any up-to-date browser on a phone, tablet or computer."],
   ];
   return (
     <div className="container-bq max-w-6xl py-6 sm:py-8">
-      <RecordRecent id={t.id} />
+      {!maintenance.on && <RecordRecent id={t.id} />}
       <JsonLd data={toolJsonLd(t, faq)} />
       <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
-        <Link href={base} prefetch={false} className="qt-link">All tools</Link>
-        {cat && <><Icon name="chevronRight" size={14} /><Link href={`${base}/${cat.id}`} prefetch={false} className="qt-link">{cat.label}</Link></>}
+        <Link href="/" prefetch={false} className="qt-link">All tools</Link>
+        {cat && <><Icon name="chevronRight" size={14} /><Link href={`/${cat.id}`} prefetch={false} className="qt-link">{cat.label}</Link></>}
       </nav>
 
       <header className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -79,10 +104,7 @@ export default async function ToolPage({ params }) {
         </div>
       </header>
 
-      <div className="qt-panel mt-6 sm:p-6"><ToolRunner id={t.id} tone={t.tone} /></div>
-      <p className="text-muted mt-3 flex items-start gap-2 text-sm">
-        <Icon name="shieldCheck" size={16} className="mt-0.5 text-[var(--qt-accent)]" /> {privacy}
-      </p>
+      <div className="qt-panel mt-6 sm:p-6" data-tool-cat={t.cat}>{maintenance.on ? <Paused text={maintenance.text} /> : <ToolRunner id={t.id} tone={t.tone} file={t.file} like={t.like} start={t.start} />}</div>
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <section aria-labelledby="faq-h" className="max-w-2xl">
@@ -97,6 +119,13 @@ export default async function ToolPage({ params }) {
               ))}
             </ol>
           </section>
+          {seo.formula?.length > 0 && (
+            <section aria-labelledby="formula-h" className="mb-12">
+              <h2 id="formula-h" className="text-xl font-extrabold tracking-tight">The formula</h2>
+              <div className="mt-4 grid gap-1 overflow-x-auto rounded-2xl bg-[var(--surface-2)] p-4 font-semibold tabular-nums">{seo.formula.map((f) => <p key={f}>{f}</p>)}</div>
+              {seo.where.length > 0 && <ul className="text-muted mt-4 grid gap-1 text-sm">{seo.where.map(([k, l, u]) => <li key={k}><b className="text-[var(--fg)]">{k}</b> is {l}{u ? ` (${u})` : ""}</li>)}</ul>}
+            </section>
+          )}
           <h2 id="faq-h" className="text-xl font-extrabold tracking-tight">Common questions</h2>
           <div className="mt-2">
             {faq.map(([q, a]) => (
@@ -109,7 +138,7 @@ export default async function ToolPage({ params }) {
           {paired.length > 0 && (
             <section aria-labelledby="paired-h" className="mt-12">
               <h2 id="paired-h" className="text-xl font-extrabold tracking-tight">Often used with</h2>
-              <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">{paired.map((p) => <ToolCard key={p.id} t={p} lang={lang} />)}</ul>
+              <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">{paired.map((p) => <ToolCard key={p.id} t={p} />)}</ul>
             </section>
           )}
         </section>
@@ -117,12 +146,12 @@ export default async function ToolPage({ params }) {
           <aside aria-labelledby="more-h" className="qt-under-nav lg:sticky lg:top-[calc(var(--qt-nav-h)+1rem)] lg:self-start">
             <div className="flex items-baseline justify-between gap-3">
               <h2 id="more-h" className="text-xl font-extrabold tracking-tight">{cat ? `More in ${cat.label}` : "More tools"}</h2>
-              {sameKind.length > 6 && cat && <Link href={`${base}/${cat.id}`} prefetch={false} className="qt-link shrink-0 text-sm">All {sameKind.length + 1}</Link>}
+              {sameKind.length > 6 && cat && <Link href={`/${cat.id}`} prefetch={false} className="qt-link shrink-0 text-sm">All {allToolsIn(t.cat).filter(isOn).length}</Link>}
             </div>
             <ul className="mt-3 grid gap-1.5">
               {sameKind.slice(0, 6).map((r) => (
                 <li key={r.id}>
-                  <Link href={`${base}/${r.id}`} prefetch={false} className="qt-cat !p-2.5">
+                  <Link href={`/${r.id}`} prefetch={false} className="qt-row">
                     <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white" style={{ background: r.tone }}><Icon name={r.icon} size={17} /></span>
                     <span className="min-w-0"><span className="block truncate text-sm font-semibold">{r.name}</span><span className="text-muted block truncate text-xs">{r.about}</span></span>
                   </Link>

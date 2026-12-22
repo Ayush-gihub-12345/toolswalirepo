@@ -1,12 +1,11 @@
 /* QubitTools hub and tool pages. Colours come from the active theme's tokens (bookqubit-theme.css); QubitTools adds the
    two colours of its logo: violet for links, focus and the search box's offset shadow, and cyan, used sparingly. */
 :root { --qt-accent: #4f1dff; --qt-accent-soft: #4f1dff; --qt-cyan: #00d8ff; }
-:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"]) { --qt-accent: #b3a3ff; --qt-accent-soft: #7c5cff; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]) { --qt-accent: #b3a3ff; --qt-accent-soft: #7c5cff; }
 
-.qt-hero { background: var(--surface); border-bottom: 1px solid var(--line); }
 .qt-hero-title {
-  max-width: 15ch;
-  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.5rem);
+  text-wrap: balance;
+  font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.25rem);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.032em;
@@ -30,66 +29,83 @@
 .qt-hero-search:focus { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 0 var(--qt-accent-soft); }
 @media (max-width: 639px) { .qt-hero-search { height: 3.5rem; font-size: 1rem; padding-inline: 3.25rem 1rem; } }
 
-.qt-chip {
-  display: inline-flex; align-items: center; gap: .45rem;
-  height: 2rem; padding-inline: .75rem;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: var(--bg); color: var(--fg);
-  font-size: .875rem; font-weight: 500;
-}
+/* Links to the other kinds of tools, on a kind's own page. */
+.qt-chip { display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: .85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font-size: .875rem; font-weight: 500; }
 .qt-chip:hover { border-color: var(--fg); }
-
-/* Popular tools under the hero search: one scrolling row on a phone, wrapping on wider screens. */
-.qt-popular { display: flex; align-items: center; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding: 2px 1rem; }
-.qt-popular::-webkit-scrollbar { display: none; }
-.qt-popular > a { flex: none; }
-@media (min-width: 640px) { .qt-popular { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; } }
 
 .qt-link { color: var(--qt-accent); font-weight: 600; text-underline-offset: 3px; }
 .qt-link:hover { text-decoration: underline; }
 
-/* Category tiles: a tinted icon, so they read as places to go rather than tools to open. */
-.qt-cat, .qt-set {
+/* A category or tool set as one line: tinted icon, name, how many tools. Used on the home page and in the menu drawer. */
+.qt-row {
   display: flex; align-items: center; gap: .75rem;
-  height: 100%; padding: .75rem;
-  border: 1px solid var(--line); border-radius: 14px;
-  background: var(--surface); color: var(--fg);
-  transition: border-color .15s, background-color .15s;
+  min-height: 3rem; padding: .35rem .5rem;
+  border-radius: 12px; color: var(--fg); font-weight: 500; line-height: 1.25;
 }
-.qt-cat:hover, .qt-set:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.qt-row:hover, .qt-row[aria-current] { background: var(--surface-2); }
+/* The home page's index: the groups flow down the columns, so short and long ones pack together. */
+.qt-index { column-gap: 3rem; }
+.qt-index-group { break-inside: avoid; padding-bottom: 2.25rem; }
+@media (min-width: 640px) { .qt-index { columns: 2; } }
+@media (min-width: 1024px) { .qt-index { columns: 3; } }
+
+/* A category page: headings with the tools under them. */
+.qt-group-title { font-size: 1.5rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; scroll-margin-top: calc(var(--qt-nav-h) + 1.25rem); }
+.qt-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; margin-top: 1rem; }
+@media (min-width: 640px) { .qt-cards { gap: .75rem; } }
+@media (min-width: 1024px) { .qt-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .qt-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Links to the groups on the page: a row to swipe on a phone, wrapped lines on a wide screen. */
+.qt-jump { display: flex; gap: .5rem; margin-top: 1.5rem; overflow-x: auto; padding-block: .25rem; scrollbar-width: none; }
+.qt-jump .qt-chip { flex: none; }
+@media (min-width: 640px) { .qt-jump { flex-wrap: wrap; overflow: visible; } }
+
+/* The header: a group's button. The bar marks the open group, or the one this page belongs to. */
+.qt-tab { position: relative; padding-inline: .55rem; color: var(--muted); font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.qt-tab:hover, .qt-tab[data-here], .qt-tab[aria-expanded="true"] { color: var(--fg); }
+.qt-tab::after { content: ""; position: absolute; inset-inline: .55rem; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--qt-accent); transform: scaleX(0); transition: transform .18s var(--ease-out); }
+.qt-tab[data-here]::after, .qt-tab[aria-expanded="true"]::after { transform: scaleX(1); }
+.qt-tab:focus-visible { outline-offset: -4px; }
+
+/* The menu drawer and the search that open over the page. */
+.qt-drawer, .qt-finder { color: var(--fg); }
+.qt-drawer::backdrop, .qt-finder::backdrop { background: rgb(8 10 20 / .5); }
+.qt-drawer { width: min(22rem, 88vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
+.qt-drawer[open] { animation: qt-slide .22s var(--ease-out); }
+@keyframes qt-slide { from { transform: translateX(-2rem); opacity: 0; } }
+.qt-finder { width: min(42rem, calc(100vw - 2rem)); max-width: none; max-height: none; margin: 12dvh auto 0; padding: 0; overflow: visible; background: transparent; }
+.qt-fold { border-bottom: 1px solid var(--line); }
+.qt-fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; padding-inline: .5rem; font-weight: 700; cursor: pointer; list-style: none; }
+.qt-fold summary::-webkit-details-marker { display: none; }
+.qt-fold summary svg { color: var(--muted); transition: transform .18s var(--ease-out); }
+.qt-fold[open] summary svg { transform: rotate(180deg); }
+
 .qt-cat-icon {
   display: grid; place-items: center; flex: none;
   width: 2.25rem; height: 2.25rem; border-radius: 10px;
   color: var(--tone);
   background: color-mix(in srgb, var(--tone) 14%, transparent);
 }
-:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"]) .qt-cat-icon {
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]) .qt-cat-icon {
   color: color-mix(in srgb, var(--tone) 55%, white);
   background: color-mix(in srgb, var(--tone) 24%, transparent);
 }
 
-/* Tool cards: a solid icon in the tool's own colour, the name, and on wider screens one line on what it does. */
+/* Answers are written in the tool's own colour, which is too dark to read on a dark page: there it is mixed with the text colour. */
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"], [data-theme="custom"]) :is(.text-\[var\(--tool\)\], [style^="color:var(--tool)"], [style^="color: var(--tool)"]) {
+  color: color-mix(in srgb, var(--tool) 45%, var(--fg)) !important;
+}
+
+/* Tool cards: the name in a quiet box. Pointing at one gives it the solid edge of the home page's search box. */
 .qt-tool {
-  display: flex; flex-direction: column; gap: .65rem;
-  height: 100%; padding: .85rem;
-  border: 1px solid var(--line); border-radius: 14px;
+  display: flex; align-items: center; height: 100%; min-height: 3.5rem; padding: .75rem 1rem;
+  border: 1px solid var(--line-strong); border-radius: 12px;
   background: var(--surface); color: var(--fg);
-  transition: border-color .15s, box-shadow .15s;
+  font-size: .95rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere;
+  transition: border-color .12s, box-shadow .12s, transform .12s;
 }
-.qt-tool:hover { border-color: var(--line-strong); box-shadow: var(--shadow-2); }
-.qt-tool-icon {
-  display: grid; place-items: center; flex: none;
-  width: 2.5rem; height: 2.5rem; border-radius: 11px; color: #fff;
-}
-.qt-tool-name { display: block; font-weight: 600; line-height: 1.3; }
-.qt-tool-about { display: none; }
-@media (min-width: 640px) {
-  .qt-tool { flex-direction: row; align-items: flex-start; gap: .85rem; padding: 1rem; }
-  .qt-tool-about {
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-    margin-top: .2rem; color: var(--muted); font-size: .875rem; line-height: 1.45;
-  }
-}
+.qt-tool:hover { border-color: var(--fg); box-shadow: 3px 3px 0 var(--qt-accent-soft); transform: translate(-1px, -1px); }
+.qt-tool:active { box-shadow: none; transform: none; }
 
 /* Tool page */
 /* The tool sits in a quiet panel on wider screens; on a phone the tool's own boxes get the full width instead. */
@@ -101,29 +117,24 @@
 .qt-faq + .qt-faq { border-top: 1px solid var(--line); }
 
 /* One clear focus ring for everything above. */
-:is(.qt-chip, .qt-link, .qt-cat, .qt-set, .qt-tool, .qt-faq summary):focus-visible {
+:is(.qt-chip, .qt-link, .qt-row, .qt-tab, .qt-tool, .qt-faq summary, .qt-fold summary):focus-visible {
   outline: 3px solid color-mix(in srgb, var(--qt-accent-soft) 70%, transparent);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qt-hero-search, .qt-hero-search:focus { transition: none; transform: none; }
-  .qt-faq summary .qt-faq-mark { transition: none; }
+  .qt-hero-search, .qt-hero-search:focus, .qt-tool, .qt-tool:hover { transition: none; transform: none; }
+  .qt-faq summary .qt-faq-mark, .qt-tab::after, .qt-fold summary svg { transition: none; }
+  .qt-drawer[open] { animation: none; }
 }
 
 /* Header that slides away while scrolling down and returns on any scroll up (ToolsHeader). --qt-nav-h is the header's
-   height on desktop (bar + chip row); sticky asides follow it up when it hides. The side rail stays where it is: a
-   strip in its top colour sits behind the header and shows when the header slides away, so no gap opens above it. */
-:root { --qt-nav-h: 114px; }
+   height; sticky asides follow it up when it hides. */
+:root { --qt-nav-h: 65px; }
 html.qt-nav-hidden { --qt-nav-h: 0px; }
 .qt-nav { transition: transform .28s var(--ease-out, cubic-bezier(.2,.8,.2,1)), box-shadow .2s; will-change: transform; }
 .qt-nav.qt-nav-off { transform: translateY(-100%); box-shadow: none; }
 .qt-under-nav { transition: top .28s var(--ease-out, cubic-bezier(.2,.8,.2,1)), height .28s var(--ease-out, cubic-bezier(.2,.8,.2,1)); }
-.qt-rail::before {
-  content: ""; position: absolute; inset-inline-start: 0; bottom: 100%; width: 4rem; height: 114px;
-  background: color-mix(in srgb, var(--color-brand-500) 6%, var(--bg));
-  border-inline-end: 1px solid var(--line);
-}
 @media (prefers-reduced-motion: reduce) {
   .qt-nav, .qt-under-nav { transition: none; }
 }

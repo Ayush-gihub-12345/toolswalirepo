@@ -1,13 +1,12 @@
 import Link from "next/link";
-import Icon from "@/components/Icon";
 import { BrandMark } from "@/components/Logo";
-import { POPULAR } from "@/components_qubittools/popular";
-import { QUBIT_TOOLS, THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
+import { THEMES, TOOL_CATEGORIES } from "@/lib/qubit-tools";
+import { ALL_TOOLS, anyTool } from "@/lib/qubit-tools-all";
 
-// QubitTools' footer: who we are and the privacy promise, then the way into every part of the site: popular tools,
+// QubitTools' footer: who we are, then the way into every part of the site: popular tools,
 // every kind of tool, the tool sets, and the pages about QubitTools.
-export default function ToolsFooter({ section, base, home, mainHref }) {
-  const popular = POPULAR.map(toolById).filter(Boolean);
+export default function ToolsFooter({ section, home, mainHref, site }) {
+  const popular = site.popular.filter((id) => !site.off.includes(id)).map(anyTool).filter(Boolean);
   const heading = "mb-3 text-sm font-bold text-[var(--fg)]";
   const link = "text-sm text-[var(--muted)] hover:text-[var(--fg)]";
   return (
@@ -17,10 +16,7 @@ export default function ToolsFooter({ section, base, home, mainHref }) {
           <Link href={home} prefetch={false} className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--fg)]">
             <BrandMark app={section.id} size={34} />{section.name}
           </Link>
-          <p className="mt-3 text-sm text-[var(--muted)]">{QUBIT_TOOLS.length} tools in {TOOL_CATEGORIES.length} categories, for PDFs, pictures, text, maths and more.</p>
-          <p className="mt-3 flex items-start gap-2 text-sm text-[var(--fg)]">
-            <Icon name="shieldCheck" size={16} className="mt-0.5 text-[var(--qt-accent)]" />Most tools work inside your browser, so your files are never uploaded.
-          </p>
+          <p className="mt-3 text-sm text-[var(--muted)]">{(ALL_TOOLS.length - site.off.length).toLocaleString("en-US")} tools in {TOOL_CATEGORIES.length} categories, for PDFs, pictures, text, maths and more.</p>
           <p className="mt-3 hidden items-center gap-2 text-sm text-[var(--muted)] md:flex">
             Press <kbd className="rounded-md border border-[var(--line-strong)] bg-[var(--bg)] px-1.5 text-xs text-[var(--fg)]">/</kbd> on any page to search.
           </p>
@@ -29,14 +25,14 @@ export default function ToolsFooter({ section, base, home, mainHref }) {
         <nav aria-labelledby="ft-popular">
           <h2 id="ft-popular" className={heading}>Popular tools</h2>
           <ul className="grid gap-2">
-            {popular.map((t) => <li key={t.id}><Link href={`${base}/${t.id}`} prefetch={false} className={link}>{t.name}</Link></li>)}
+            {popular.map((t) => <li key={t.id}><Link href={`/${t.id}`} prefetch={false} className={link}>{t.name}</Link></li>)}
           </ul>
         </nav>
 
         <nav aria-labelledby="ft-cats">
           <h2 id="ft-cats" className={heading}>Categories</h2>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-            {TOOL_CATEGORIES.map((c) => <li key={c.id} className="min-w-0 truncate"><Link href={`${base}/${c.id}`} prefetch={false} className={link}>{c.label}</Link></li>)}
+            {TOOL_CATEGORIES.map((c) => <li key={c.id} className="min-w-0 truncate"><Link href={`/${c.id}`} prefetch={false} className={link}>{c.label}</Link></li>)}
           </ul>
         </nav>
 
@@ -44,13 +40,13 @@ export default function ToolsFooter({ section, base, home, mainHref }) {
           <nav aria-labelledby="ft-sets">
             <h2 id="ft-sets" className={heading}>Tool sets</h2>
             <ul className="grid gap-2">
-              {THEMES.map((th) => <li key={th.id}><Link href={`${base}?for=${th.id}`} prefetch={false} className={link}>For {th.label.toLowerCase()}</Link></li>)}
+              {THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} className={link}>For {th.label.toLowerCase()}</Link></li>)}
             </ul>
           </nav>
           <nav aria-labelledby="ft-about">
             <h2 id="ft-about" className={heading}>QubitTools</h2>
             <ul className="grid gap-2">
-              <li><Link href={`${base}/about`} prefetch={false} className={link}>About</Link></li>
+              <li><Link href="/about" prefetch={false} className={link}>About</Link></li>
               <li><a href={mainHref} className={link}>BookQubit</a></li>
             </ul>
           </nav>

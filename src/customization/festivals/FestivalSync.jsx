@@ -40,11 +40,6 @@ export function useFestival() {
   return festivalState(raw);
 }
 
-// The 3D choice the visitor saved in customize prefs (bq-customize-v1), read directly.
-const savedMode3d = () => {
-  try { return JSON.parse(localStorage.getItem("bq-customize-v1") || "{}")?.mode3d === true; } catch { return false; }
-};
-
 // Mounted once in the layout. Sets <html data-festival> only while a festival look is showing.
 export default function FestivalSync() {
   const { festival, showing } = useFestival();
@@ -52,10 +47,8 @@ export default function FestivalSync() {
     const root = document.documentElement;
     if (showing && festival) {
       root.dataset.festival = festival.id;
-      root.dataset.mode3d = "false"; // a festival is its own theme: 3D is off while it shows
     } else {
       delete root.dataset.festival;
-      root.dataset.mode3d = savedMode3d() ? "true" : "false"; // back to the visitor's own 3D choice
     }
   }, [festival, showing]);
   return (

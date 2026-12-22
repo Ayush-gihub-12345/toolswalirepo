@@ -125,7 +125,7 @@ export function PlacePicker({ place, onChange }) {
       </Field>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className="btn btn-soft btn-sm" onClick={locate}>Use my location</button>
-        <span className="text-muted text-xs">{locErr || "Your browser asks first. The position stays on this device."}</span>
+        <span className="text-muted text-xs">{locErr || "Your browser asks first."}</span>
       </div>
       {custom && (
         <div className="grid gap-3 sm:grid-cols-3">
@@ -317,7 +317,7 @@ export function VedicPanchang() {
               <Row k="Gulika Kalam" v={range(p.gulika, tz, day)} />
             </ul>
           </Panel>
-          <p className="text-muted text-sm">Calculated in your browser from the Sun and Moon with the Lahiri ayanamsa, for the sunrise at the place you chose. It can differ from a printed panchang by a few minutes, and traditions differ on some details. For religious observance, follow your family priest or local panchang.</p>
+          <p className="text-muted text-sm">Calculated from the Sun and Moon with the Lahiri ayanamsa, for the sunrise at the place you chose. It can differ from a printed panchang by a few minutes, and traditions differ on some details. For religious observance, follow your family priest or local panchang.</p>
         </>
       )}
     </div>
@@ -468,7 +468,7 @@ export function CalendarConverter() {
             <summary className="cursor-pointer font-semibold">Place for the Hindu date</summary>
             <div className="mt-3"><PlacePicker place={place} onChange={setPlace} /></div>
           </details>
-          <p className="text-muted mt-3 text-xs">The Hindu date is the one at sunrise in that place. Hijri follows the moon, so the local date can differ by a day. Other calendars come from your browser.</p>
+          <p className="text-muted mt-3 text-xs">The Hindu date is the one at sunrise in that place. Hijri follows the moon, so the local date can differ by a day.</p>
         </Panel>
       )}
       <Panel title="Convert to Gregorian from another calendar">

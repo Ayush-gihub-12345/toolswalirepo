@@ -1,0 +1,196 @@
+@physics.materials layers #57534e
+|Stress|Find the stress in a part, with its strain and stretch|elongation
+F Force [N] 10000; A Area [mm²] 100; L? Length [mm] 1000; E? Young's modulus [GPa] 200
+s Stress [MPa] = F/A
+e Strain = F/A/(E*1000)
+d Stretch [mm] = F/A/(E*1000)*L
+? 100
+|Young's modulus|Find a material's stiffness from a stretch test|young-modulus
+F Force [N] 10000; A Area [mm²] 100; L Starting length [mm] 1000; d Stretch [mm] 0.5
+E Young's modulus [GPa] = F/A/(d/L)/1000
+? 200
+|True strain|Find true stress and strain from test values
+s Engineering stress [MPa] 400; e Engineering strain [%] 10
+S True stress [MPa] = s*(1+e/100)
+t True strain [%] = log(1+e/100)*100
+? 440
+|Poisson's ratio|Find how much a part thins when stretched|poissons-ratio
+a Sideways strain [%] -0.03; b Lengthways strain [%] 0.1
+v Poisson's ratio = -a/b
+? 0.3
+|Elastic constants|Find the shear and bulk modulus from Young's modulus|elastic-constants
+E Young's modulus [GPa] 200; v Poisson's ratio 0.3
+G Shear modulus [GPa] = E/(2*(1+v))
+K Bulk modulus [GPa] = E/(3*(1-2*v))
+L Lamé's first constant [GPa] = E*v/((1+v)*(1-2*v))
+? 76.92
+|Bulk modulus|Find how strongly a material resists being squeezed
+P Pressure change [MPa] 100; V Starting volume [cm³] 1000; d Change in volume [cm³] -0.6
+K Bulk modulus [GPa] = -P*V/d/1000
+? 166.7
+|Shear modulus|Find a material's stiffness in shear
+F Shear force [N] 5000; A Area [mm²] 200; x Sideways shift [mm] 0.01; h Height [mm] 30
+G Shear modulus [GPa] = F/A/(x/h)/1000
+? 75
+|Shear stress|Find the shear stress in a rectangular beam|shear-stress
+V Shear force [N] 10000; b Beam width [mm] 50; h Beam height [mm] 100
+t Highest shear stress [MPa] = 1.5*V/(b*h)
+a Average shear stress [MPa] = V/(b*h)
+? 3
+|Shear strain|Find the shear strain of a twisted bar
+T Torque [N·m] 100; r Radius [mm] 10; G Shear modulus [GPa] 79.3
+: t = 2*T*1000/(PI*r^3)
+g Shear strain [%] = t/(G*1000)*100
+s Shear stress [MPa] = t
+? 0.0803
+|Angle of twist|Find how far a shaft twists under torque|angle-of-twist
+T Torque [N·m] 100; L Length [m] 1; d Diameter [mm] 20; G Shear modulus [GPa] 79.3
+a Angle of twist [°] = deg(T*L/(PI/32*(d/1000)^4*G*1e9))
+s Shear stress [MPa] = 16*T/(PI*(d/1000)^3)/1e6
+? 4.6
+|Shaft size|Find the shaft diameter a torque needs|shaft-size
+T Torque [N·m] 500; s Allowed shear stress [MPa] 40; k? Safety factor 1.5
+d Diameter [mm] = cbrt(16*T*k*1000/(PI*s))
+? 45.7
+|Polar moment of inertia|Find how a round bar or tube resists twisting|polar-moment
+D Outside diameter [mm] 50; d? Inside diameter [mm] 0
+J Polar moment [cm⁴] = PI/32*(D^4-d^4)/1e4
+? 61.36
+|Torsional constant|Find the torsional constant of a rectangular bar
+a Long side [mm] 40; b Short side [mm] 20
+J Torsional constant [cm⁴] = a*b^3*(1/3-0.21*b/a*(1-b^4/(12*a^4)))/1e4
+? 7.316
+|Torsional stiffness|Find the torque needed to twist a shaft by a degree|rotational-stiffness
+D Diameter [mm] 20; L Length [m] 1; G Shear modulus [GPa] 79.3
+k Torsional stiffness [N·m/rad] = PI/32*(D/1000)^4*G*1e9/L
+d For one degree [N·m] = PI/32*(D/1000)^4*G*1e9/L*PI/180
+? 1245.6
+|Section modulus|Find the section modulus of a beam shape|section-modulus
+s Shape {Rectangle|Round bar|Round tube|I-beam}; b Width or outside diameter [mm] 100; h Height [mm] 200; t? Wall or web thickness [mm] 8; f? Flange thickness [mm] 12
+: I = s==="Rectangle" ? b*h^3/12 : s==="Round bar" ? PI*b^4/64 : s==="Round tube" ? PI*(b^4-(b-2*t)^4)/64 : (b*h^3-(b-t)*(h-2*f)^3)/12
+: y = s==="Rectangle"||s==="I-beam" ? h/2 : b/2
+S Section modulus [cm³] = I/y/1000
+M Moment of inertia [cm⁴] = I/1e4
+? 666.7
+|Slenderness ratio|Find how slender a column is|slenderness-ratio
+L Column length [m] 3; k Ends {Pinned at both ends:1|Fixed at both ends:0.65|Fixed and pinned:0.8|Fixed and free:2.1}; I Smallest moment of inertia [cm⁴] 100; A Area [cm²] 20
+r Slenderness ratio = k*L*100/sqrt(I/A)
+g Radius of gyration [cm] = sqrt(I/A)
+? 134.2
+|Buckling|Find the load that makes a column bend out of shape|buckling
+E Young's modulus [GPa] 200; I Smallest moment of inertia [cm⁴] 100; L Column length [m] 3; k Ends {Pinned at both ends:1|Fixed at both ends:0.5|Fixed and pinned:0.7|Fixed and free:2}
+F Critical load [kN] = PI^2*E*1e9*I*1e-8/(k*L)^2/1000
+? 219.3
+|Factor of safety|Find how much stronger a part is than it needs to be|factor-of-safety
+s Strength of the material [MPa] 250; w Stress in use [MPa] 100
+n Factor of safety = s/w
+m Margin of safety = s/w-1
+? 2.5
+|Stress concentration factor|Find the peak stress beside a hole in a plate|stress-concentration-factor
+W Plate width [mm] 100; d Hole diameter [mm] 20; t Thickness [mm] 5; F Pulling force [N] 10000
+: r = d/W
+: K = 3-3.14*r+3.667*r^2-1.527*r^3
+k Stress concentration factor = K
+s Peak stress [MPa] = K*F/((W-d)*t)
+? 2.506
+|Von Mises stress|Combine stresses to see whether a part will yield|von-mises-stress
+x Stress in x [MPa] 100; y Stress in y [MPa] 50; t Shear stress [MPa] 30; z? Stress in z [MPa] 0; Y? Yield strength [MPa] 250
+s Von Mises stress [MPa] = sqrt(((x-y)^2+(y-z)^2+(z-x)^2)/2+3*t^2)
+n Safety factor = Y/sqrt(((x-y)^2+(y-z)^2+(z-x)^2)/2+3*t^2)
+? 101.1
+|Principal stress|Find the main stresses and their direction|principal-stress mohr-circle
+x Stress in x [MPa] 100; y Stress in y [MPa] 50; t Shear stress [MPa] 30
+: c = (x+y)/2
+: r = hypot((x-y)/2,t)
+a Largest principal stress [MPa] = c+r
+b Smallest principal stress [MPa] = c-r
+m Highest shear stress [MPa] = r
+d Direction [°] = deg(atan2(2*t,x-y))/2
+o Centre of Mohr's circle [MPa] = c
+? 114.05
+|Hoop stress|Find the stress in the wall of a pressurised tank or pipe|hoop-stress
+P Pressure inside [MPa] 2; D Inside diameter [mm] 500; t Wall thickness [mm] 10
+h Hoop stress [MPa] = P*D/(2*t)
+l Lengthways stress [MPa] = P*D/(4*t)
+? 50
+|Stiffness matrix|Find the stiffness matrix of a beam element|stiffness-matrix
+E Young's modulus [GPa] 200; I Moment of inertia [cm⁴] 1000; L Length [m] 2
+: k = E*1e6*I*1e-8/L^3
+M Stiffness matrix (kN, m) = mtext([[12*k,6*k*L,-12*k,6*k*L],[6*k*L,4*k*L^2,-6*k*L,2*k*L^2],[-12*k,-6*k*L,12*k,-6*k*L],[6*k*L,2*k*L^2,-6*k*L,4*k*L^2]])
+b Bending stiffness EI [kN·m²] = E*1e6*I*1e-8
+|Impact test|Find the energy a sample absorbs in a Charpy test|impact-test
+m Hammer mass [kg] 20; L Arm length [m] 0.8; a Release angle [°] 140; b Angle after the hit [°] 100
+E Energy absorbed [J] = m*g0*L*(cosd(b)-cosd(a))
+? 92.95
+|Brinell hardness|Find Brinell hardness from the dent a ball leaves|brinell-hardness-number
+F Load [kgf] 3000; D Ball diameter [mm] 10; d Dent diameter [mm] 4
+H Brinell hardness [HB] = 2*F/(PI*D*(D-sqrt(D^2-d^2)))
+T Tensile strength of steel, about [MPa] = 3.45*2*F/(PI*D*(D-sqrt(D^2-d^2)))
+? 228.8
+|Vickers hardness|Find Vickers hardness from the dent a diamond leaves|vickers-hardness-number
+F Load [kgf] 10; d Average diagonal [mm] 0.3
+H Vickers hardness [HV] = 1.8544*F/d^2
+? 206
+|Rockwell hardness conversion|Turn Rockwell C into Brinell, Vickers and strength|rockwell-hardness-conversion
+C Rockwell C hardness 45
+: t = [[20,238,226,771],[25,266,253,834],[30,302,286,951],[35,345,327,1082],[40,392,371,1247],[45,446,421,1450],[50,513,481,1758],[55,595,560,2075],[60,697,654,2400]]
+V Vickers hardness [HV] = lerp(clamp(C,20,60),t.map(r=>[r[0],r[1]]))
+B Brinell hardness [HB] = lerp(clamp(C,20,60),t.map(r=>[r[0],r[2]]))
+S Tensile strength, about [MPa] = lerp(clamp(C,20,60),t.map(r=>[r[0],r[3]]))
+! For ordinary steels between 20 and 60 HRC.
+? 446
+|Angle of repose|Find how steeply a pile of loose material stands
+h Pile height [m] 2; r Pile radius [m] 3
+a Angle of repose [°] = deg(atan(h/r))
+u Friction coefficient = h/r
+? 33.69
+|Speeds and feeds|Find the spindle speed and feed for a cutter|speeds-and-feeds
+v Cutting speed [m/min] 100; D Cutter diameter [mm] 12; f Feed for each tooth [mm] 0.05; z Teeth 4
+n Spindle speed [rpm] = v*1000/(PI*D)
+F Feed rate [mm/min] = v*1000/(PI*D)*f*z
+? 2652.6
+|Diametral pitch|Find the size of a gear from its pitch and teeth|diametral-pitch
+P Diametral pitch [1/in] 10; N Teeth 40
+D Pitch diameter [in] = N/P
+O Outside diameter [in] = (N+2)/P
+m Module [mm] = 25.4/P
+? 4
+|Linear actuator force|Find the force a sloping actuator needs|linear-actuator-force
+m Load [kg] 50; a Slope [°] 30; u Friction coefficient 0.2; c? Acceleration [m/s²] 0.5
+F Force needed [N] = m*(g0*(sind(a)+u*cosd(a))+c)
+? 355.1
+|Spring rate converter|Turn a spring rate from N/mm into other units|spring-rate-converter
+k Spring rate [N/mm] 10
+p In pounds per inch [lb/in] = k*5.71014715
+f In pounds per foot [lb/ft] = k*68.5217659
+g In kilograms per millimetre [kgf/mm] = k/g0
+? 57.1
+|Wind force|Find the push of the wind on a wall, sign or tent|wind-load
+v Wind speed [km/h] 120; A Area facing the wind [m²] 10; C Shape {Flat wall or sign:1.2|Tent:0.5|Round post:0.7}
+F Wind force [N] = 0.6125*(v/3.6)^2*A*C
+P Wind pressure [Pa] = 0.6125*(v/3.6)^2
+? 8166.7
+|Air conditioner tons to kW!|Turn tons of cooling into kilowatts and BTU|ton-to-kw-converter btu-to-tons-converter
+t Cooling [tons] 1
+k In kilowatts [kW] = t*3.51685284
+b In BTU per hour [BTU/h] = t*12000
+? 3.517
+|kg to newtons!|Find the weight in newtons of a mass|kg-to-newtons
+m Mass [kg] 70
+F Weight [N] = m*g0
+? 686.5
+|Bend allowance|Find the flat length of bent sheet metal|bend-allowance
+a Bend angle [°] 90; r Inside radius [mm] 3; t Thickness [mm] 2; k K factor 0.42
+B Bend allowance [mm] = rad(a)*(r+k*t)
+D Bend deduction [mm] = 2*(r+t)*tan(rad(a/2))-rad(a)*(r+k*t)
+? 6.032
+|Cubic centimetres to grams!|Find the grams in a volume of any material|grams-cc
+V Volume [cm³] 100; d Material {Water:1|Milk:1.03|Oil:0.92|Honey:1.42|Aluminium:2.7|Steel:7.85|Gold:19.32}
+m Mass [g] = V*d
+? 100
+|Watt converter|Turn watts into other power units|watt-converter
+P Power [W] 1000
+k In kilowatts [kW] = P/1000
+h In horsepower [hp] = P/745.699872
+b In BTU per hour [BTU/h] = P*3.412142
+? 1

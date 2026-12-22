@@ -1,0 +1,597 @@
+@health.blood droplet #b91c1c
+|Blood volume|Find how much blood you have|blood-volume
+g Sex {Male|Female}; h Height [cm] 175; w Weight [kg] 75
+V Blood volume [L] = g==="Male" ? 0.3669*(h/100)^3+0.03219*w+0.6041 : 0.3561*(h/100)^3+0.03308*w+0.1833
+? 4.985
+|Allowed blood loss|Find how much blood can be lost safely in an operation|blood-loss
+w Weight [kg] 70; k Blood for each kg [mL] {Man:75|Woman:65|Child:80}; a Hematocrit now [%] 42; b Lowest allowed hematocrit [%] 30
+L Allowed blood loss [mL] = w*k*(a-b)/a
+? 1500
+|Blood donation date|Find when you can give blood again|blood-donation-due-date
+d Last donation @2026-10-01; k You gave {Whole blood:56|Platelets:7|Plasma:28|Double red cells:112}
+n Next donation from = longDate(day(d)+k)
+! US rules. Other countries ask for longer breaks, often 12 weeks for men and 16 for women.
+? Thursday, 26 November 2026
+|Blood donor match|Find who can give blood to whom|blood-donor
+t Your blood type {O-|O+|A-|A+|B-|B+|AB-|AB+}
+: all = ["O-","O+","A-","A+","B-","B+","AB-","AB+"]
+: f = (d,r)=>[...d.replace(/[-+O]/g,"")].every(x=>r.includes(x))&&(d.includes("-")||r.includes("+"))
+a You can give to = all.filter(x=>f(t,x)).join(", ")
+b You can get from = all.filter(x=>f(x,t)).join(", ")
+? O-, O+, A-, A+, B-, B+, AB-, AB+
+|Red cell indices|Find MCV, MCH and MCHC|rbc-indices mca
+h Hemoglobin [g/dL] 14; c Hematocrit [%] 42; r Red cells [×10¹²/L] 4.8
+m MCV, size [fL] = c/r*10
+p MCH, hemoglobin in each [pg] = h/r*10
+q MCHC, strength [g/dL] = h/c*100
+t Meaning = band(c/r*10,[80,"Small red cells"],[100.01,"Usual size"],["Large red cells"])
+? 87.5
+|Hemoglobin and hematocrit|Turn hemoglobin into hematocrit|hct-hgb
+h Hemoglobin [g/dL] 14
+c Hematocrit, about [%] = h*3
+? 42
+|Mentzer index|Tell iron shortage from thalassemia|mentzer-index
+m MCV [fL] 70; r Red cells [×10¹²/L] 5.8
+i Mentzer index = m/r
+t Points to = m/r>13 ? "Iron shortage" : "Thalassemia trait"
+? 12.07
+|Reticulocyte count|Find the corrected count of young red cells|reticulocyte-count
+r Reticulocytes [%] 5; h Hematocrit [%] 30; n? Normal hematocrit [%] 45
+: m = band(h,[20,2.5],[30,2],[40,1.5],[1])
+c Corrected count [%] = r*h/n
+i Production index = r*h/n/m
+t Meaning = r*h/n/m>=2 ? "The bone marrow answers well" : "The bone marrow answers too little"
+? 3.333
+|Absolute neutrophil count|Find the cells that fight infection|anc
+w White cells [×10⁹/L] 5; n Neutrophils [%] 50; b Bands [%] 5
+a ANC [cells/µL] = w*1000*(n+b)/100
+r Meaning = band(w*1000*(n+b)/100,[500,"Very low: high infection risk"],[1000,"Low"],[1500,"A little low"],["Usual"])
+? 2750
+|Absolute neutrophil count without bands|Find the ANC from segmented cells only|anc-without-bands
+w White cells [×10⁹/L] 5; n Neutrophils [%] 50
+a ANC [cells/µL] = w*10*n
+? 2500
+|Lymphocyte count|Find the absolute lymphocyte count|lymphocyte-count
+w White cells [×10⁹/L] 7; l Lymphocytes [%] 30
+a Lymphocytes [cells/µL] = w*10*l
+r Meaning = band(w*10*l,[1000,"Low"],[4801,"Usual"],["High"])
+? 2100
+|Eosinophil count|Find the absolute eosinophil count|eosinophil-count
+w White cells [×10⁹/L] 7; l Eosinophils [%] 4
+a Eosinophils [cells/µL] = w*10*l
+r Meaning = band(w*10*l,[500,"Usual"],[1500,"A little high"],[5000,"High"],["Very high"])
+? 280
+|Neutrophil to lymphocyte ratio|Find a simple sign of stress in the body|nlr
+n Neutrophils [×10⁹/L] 4; l Lymphocytes [×10⁹/L] 2
+r Ratio = n/l
+m Meaning = band(n/l,[3.01,"Usual"],[9,"Raised"],["High"])
+? 2
+|Iron shortage|Find the iron missing in the body|iron-deficiency
+w Weight [kg] 65; a Hemoglobin now [g/dL] 9; t Wanted hemoglobin [g/dL] 14; s Iron stores [mg] 500
+D Iron missing [mg] = w*(t-a)*2.4+s
+! Ganzoni's formula. A doctor decides how to replace it.
+? 1280
+|Transferrin saturation|Find how much iron the blood carries|transferrin
+i Iron [µg/dL] 80; t TIBC [µg/dL] 320
+s Saturation [%] = i/t*100
+f Transferrin, about [mg/dL] = t/1.25
+? 25
+|INR|Find the INR from the prothrombin time|inr
+p Prothrombin time [s] 24; c Normal time of the lab [s] 12; i ISI of the test 1
+r INR = (p/c)^i
+? 2
+|D-dimer for your age|Find the D-dimer limit for older people|age-adjusted-d-dimer
+a Age [years] 70; d D-dimer [ng/mL FEU] 600
+l Limit for this age [ng/mL FEU] = a>50 ? a*10 : 500
+r Result = d<=(a>50 ? a*10 : 500) ? "Below the limit" : "Above the limit"
+? 700
+|Plasma volume|Find the liquid part of the blood|plasma-volume
+g Sex {Male:75|Female:65}; w Weight [kg] 70; h Hematocrit [%] 42
+P Plasma [mL] = w*g*(1-h/100)
+? 3045
+|Blood for a child|Find the blood a child needs in a transfusion|pediatric-transfusion
+w Weight [kg] 15; a Hemoglobin now [g/dL] 6; b Wanted hemoglobin [g/dL] 9; k Factor 4
+V Packed red cells [mL] = w*(b-a)*k
+! For trained staff only.
+? 180
+@health.sugar activity #ca8a04
+|Hemoglobin A1c|Turn average blood sugar into A1c|hemoglobin-a1c
+g Average blood sugar [mg/dL] 154
+a HbA1c [%] = (g+46.7)/28.7
+i In mmol/mol [mmol/mol] = ((g+46.7)/28.7-2.15)*10.929
+r Meaning = band((g+46.7)/28.7,[5.7,"Normal"],[6.5,"Prediabetes"],["Diabetes"])
+? 6.993
+|Estimated average glucose|Turn A1c into average blood sugar|estimated-average-glucose
+a HbA1c [%] 7
+g Average blood sugar [mg/dL] = 28.7*a-46.7
+m In mmol/L [mmol/L] = 1.59*a-2.59
+? 154.2
+|Blood sugar converter|Turn mg/dL and mmol/L into each other|blood-sugar mmol-l-to-mg-dl
+m Blood sugar [mmol/L] 5.5
+g In mg/dL [mg/dL] = m*18.016
+r Fasting level is = band(m,[3.9,"Low"],[5.6,"Normal"],[7,"Prediabetes range"],["Diabetes range"])
+? 99.09
+|HOMA-IR|Find how well your body answers to insulin|homa-ir
+g Fasting blood sugar [mg/dL] 90; i Fasting insulin [µIU/mL] 8
+h HOMA-IR = g*i/405
+r Meaning = band(g*i/405,[1,"Very good"],[2,"Usual"],[2.9,"Early insulin resistance"],["Insulin resistance"])
+? 1.778
+|QUICKI|Find insulin sensitivity|quicki
+g Fasting blood sugar [mg/dL] 90; i Fasting insulin [µIU/mL] 8
+q QUICKI = 1/(log10(i)+log10(g))
+r Meaning = band(1/(log10(i)+log10(g)),[0.3,"Diabetes is likely"],[0.339,"Insulin resistance is likely"],["Usual"])
+? 0.35
+|Diabetic ketoacidosis|Find how severe ketoacidosis is|diabetic-ketoacidosis
+g Blood sugar [mg/dL] 400; p Arterial pH 7.2; b Bicarbonate [mmol/L] 12; n Sodium [mmol/L] 132; c Chloride [mmol/L] 95
+r Severity = g<=200||p>7.3&&b>18 ? "Does not fit ketoacidosis" : p<7||b<10 ? "Severe" : p<7.25||b<15 ? "Moderate" : "Mild"
+a Anion gap [mmol/L] = n-c-b
+! This is an emergency: go to a hospital at once.
+? Moderate
+|Glucose infusion rate|Find the sugar given by a drip|gir
+r Drip speed [mL/h] 10; d Glucose in the drip [%] 10; w Weight [kg] 3
+g Glucose rate [mg/kg/min] = r*d*10/60/w
+? 5.556
+@health.salts layers #0369a1
+|Anion gap|Find the gap between the salts in blood|anion-gap
+n Sodium [mmol/L] 140; c Chloride [mmol/L] 104; b Bicarbonate [mmol/L] 24; a? Albumin [g/dL] 4
+g Anion gap [mmol/L] = n-c-b
+d Corrected for albumin [mmol/L] = n-c-b+2.5*(4-a)
+r Meaning = n-c-b>12 ? "Raised" : "Usual"
+? 12
+|Acid-base balance|Read a blood gas test|acid-base
+p Arterial pH 7.3; c CO₂ [mmHg] 30; b Bicarbonate [mmol/L] 14
+r Reading = p<7.35 ? (b<22&&c<=45 ? "Metabolic acidosis" : c>45&&b>=22 ? "Respiratory acidosis" : c>45&&b<22 ? "Mixed acidosis" : "Acidosis") : p>7.45 ? (b>26&&c>=35 ? "Metabolic alkalosis" : c<35&&b<=26 ? "Respiratory alkalosis" : c<35&&b>26 ? "Mixed alkalosis" : "Alkalosis") : c>=35&&c<=45&&b>=22&&b<=26 ? "Normal" : "Balanced, but with two problems that cancel out"
+e Expected CO₂ in metabolic acidosis [mmHg] = `${num(1.5*b+6)} to ${num(1.5*b+10)}`
+? Metabolic acidosis
+|Arterial blood pH|Find blood pH from CO₂ and bicarbonate|arterial-blood-ph
+c CO₂ [mmHg] 40; b Bicarbonate [mmol/L] 24
+p pH = 6.1+log10(b/(0.0307*c))
+? 7.391
+|Venous blood pH|Find arterial values from a vein sample|venous-blood-ph
+v pH from a vein 7.35; c CO₂ from a vein [mmHg] 46
+a Arterial pH, about = v+0.035
+d Arterial CO₂, about [mmHg] = c-6
+? 7.385
+|Winters' formula|Find the CO₂ expected in metabolic acidosis|winters-formula
+b Bicarbonate [mmol/L] 14
+c Expected CO₂ [mmHg] = 1.5*b+8
+r Range [mmHg] = `${num(1.5*b+6)} to ${num(1.5*b+10)}`
+? 29
+|Bicarbonate shortage|Find the bicarbonate missing in the body|bicarbonate-deficit
+w Weight [kg] 70; b Bicarbonate now [mmol/L] 12; t Wanted [mmol/L] 24; k Share of body {Usual:0.4|Severe acidosis:0.5}
+d Bicarbonate missing [mmol] = k*w*(t-b)
+! For trained staff. It is never replaced all at once.
+? 336
+|Corrected calcium|Correct calcium for low albumin|corrected-calcium
+c Calcium [mg/dL] 8; a Albumin [g/dL] 3
+r Corrected calcium [mg/dL] = c+0.8*(4-a)
+m Meaning = band(c+0.8*(4-a),[8.5,"Low"],[10.51,"Usual"],["High"])
+? 8.8
+|Corrected magnesium|Correct magnesium for low albumin|corrected-mg
+m Magnesium [mmol/L] 0.7; a Albumin [g/L] 30
+r Corrected magnesium [mmol/L] = m+0.005*(40-a)
+? 0.75
+|Corrected sodium|Correct sodium for high blood sugar|sodium-correction
+n Sodium [mmol/L] 130; g Blood sugar [mg/dL] 500
+s Corrected sodium [mmol/L] = n+0.016*(g-100)
+h With Hillier's factor [mmol/L] = n+0.024*(g-100)
+? 136.4
+|Sodium change|Find how much a litre of fluid changes sodium|sodium-change
+f Fluid {Salt water 3%:513|Salt water 0.9%:154|Ringer's lactate:130|Salt water 0.45%:77|Glucose 5%:0}; n Sodium now [mmol/L] 120; w Body water [L] 42; k? Potassium in the fluid [mmol/L] 0
+d Change from one litre [mmol/L] = (f+k-n)/(w+1)
+! For trained staff. Raising sodium too fast can harm the brain.
+? 9.14
+|Sodium correction rate|Find the drip speed for a safe sodium change|sodium-correction-rate
+f Fluid {Salt water 3%:513|Salt water 0.9%:154|Salt water 0.45%:77|Glucose 5%:0}; n Sodium now [mmol/L] 120; w Body water [L] 42; d Change wanted in 24 hours [mmol/L] 8
+V Fluid in 24 hours [mL] = d/((f-n)/(w+1))*1000
+r Drip speed [mL/h] = d/((f-n)/(w+1))*1000/24
+! For trained staff. Usual limit: 8 to 10 mmol/L in 24 hours.
+? 875.3
+|Sodium shortage|Find the sodium missing in the body|sodium-deficit
+g Sex {Male:0.6|Female:0.5}; w Weight [kg] 70; n Sodium now [mmol/L] 120; t Wanted [mmol/L] 128
+d Sodium missing [mmol] = g*w*(t-n)
+? 336
+|Water shortage|Find the water missing when sodium is high|water-deficit
+g Body water share {Man:0.6|Woman, or man over 65:0.5|Woman over 65:0.45}; w Weight [kg] 70; n Sodium now [mmol/L] 155; t? Wanted [mmol/L] 140
+d Water missing [L] = g*w*(n/t-1)
+? 4.5
+|Blood osmolality|Find how concentrated the blood is|serum-osmolality plasma-osmolality
+n Sodium [mmol/L] 140; g Blood sugar [mg/dL] 90; b Blood urea nitrogen [mg/dL] 14; m? Measured value [mOsm/kg] 290
+o Osmolality [mOsm/kg] = 2*n+g/18+b/2.8
+a Gap to the measured value [mOsm/kg] = m-(2*n+g/18+b/2.8)
+? 290
+|Albumin to globulin ratio|Compare the two main blood proteins|albumin-globulin-ratio
+t Total protein [g/dL] 7; a Albumin [g/dL] 4.2
+r Ratio = a/(t-a)
+g Globulin [g/dL] = t-a
+? 1.5
+|AST to ALT ratio|Compare the two liver enzymes|ast-alt-ratio
+s AST [U/L] 30; l ALT [U/L] 25
+r Ratio = s/l
+m Meaning = band(s/l,[1,"Often seen with a fatty liver"],[2,"Often seen with liver scarring"],["Often seen with alcohol damage"])
+? 1.2
+@health.kidneys droplet #0f766e
+|Creatinine clearance|Find how well the kidneys clear the blood|crcl
+g Sex {Male:1|Female:0.85}; a Age [years] 60; w Weight [kg] 75; c Creatinine [mg/dL] 1
+C Clearance [mL/min] = (140-a)*w/(72*c)*g
+? 83.33
+|Measured creatinine clearance|Find clearance from a day's urine|crc
+u Urine creatinine [mg/dL] 100; V Urine in 24 hours [mL] 1500; p Blood creatinine [mg/dL] 1
+C Clearance [mL/min] = u*V/(p*1440)
+? 104.2
+|BUN to creatinine ratio|Find the cause of kidney trouble|bun-creatinine-ratio
+b Blood urea nitrogen [mg/dL] 15; c Creatinine [mg/dL] 1
+r Ratio = b/c
+m Meaning = band(b/c,[10,"Low: damage in the kidney or low protein"],[20.01,"Usual"],["High: often too little fluid"])
+? 15
+|FENa|Find why the kidneys fail from sodium|fena
+u Urine sodium [mmol/L] 20; p Blood sodium [mmol/L] 140; c Blood creatinine [mg/dL] 2; k Urine creatinine [mg/dL] 100
+f FENa [%] = u*c/(p*k)*100
+m Meaning = band(u*c/(p*k)*100,[1,"Too little blood flow is likely"],[2.01,"Not clear"],["Damage in the kidney is likely"])
+? 0.2857
+|FEUrea|Find why the kidneys fail, also with water tablets|feurea
+u Urine urea nitrogen [mg/dL] 300; p Blood urea nitrogen [mg/dL] 40; c Blood creatinine [mg/dL] 2; k Urine creatinine [mg/dL] 100
+f FEUrea [%] = u*c/(p*k)*100
+m Meaning = u*c/(p*k)*100<=35 ? "Too little blood flow is likely" : "Damage in the kidney is likely"
+? 15
+|Protein to creatinine ratio|Find the protein lost in urine|protein-cr-ratio
+p Urine protein [mg/dL] 30; c Urine creatinine [mg/dL] 100
+r Ratio [mg/g] = p/c*1000
+m Meaning = band(p/c*1000,[150,"Usual"],[500,"Raised"],["High"])
+? 300
+|Albumin to creatinine ratio|Find early signs of kidney damage in urine|acr
+a Urine albumin [mg/L] 20; c Urine creatinine [mg/dL] 100
+r Ratio [mg/g] = a/c*100
+m Meaning = band(a/c*100,[30,"Usual"],[300,"Raised"],["Very raised"])
+? 20
+|Kt/V|Find how well dialysis works|kt-v
+a Urea before [mg/dL] 70; b Urea after [mg/dL] 21; t Time [h] 4; u Fluid removed [L] 2.5; w Weight after [kg] 70
+: R = b/a
+k Kt/V = -log(R-0.008*t)+(4-3.5*R)*u/w
+m Meaning = -log(R-0.008*t)+(4-3.5*R)*u/w>=1.2 ? "Reaches the usual goal of 1.2" : "Below the usual goal of 1.2"
+? 1.422
+|Urea reduction ratio|Find the share of urea that dialysis removes|urr
+a Urea before [mg/dL] 70; b Urea after [mg/dL] 21
+r Urea removed [%] = (a-b)/a*100
+m Meaning = (a-b)/a>=0.65 ? "Reaches the usual goal of 65%" : "Below the usual goal of 65%"
+? 70
+|TTKG|Find how the kidneys handle potassium|ttkg
+u Urine potassium [mmol/L] 40; p Blood potassium [mmol/L] 4; o Urine osmolality [mOsm/kg] 600; s Blood osmolality [mOsm/kg] 290
+t TTKG = u*s/(p*o)
+? 4.833
+|Urine anion gap|Find the cause of acidosis from urine|urine-anion-gap
+n Urine sodium [mmol/L] 40; k Urine potassium [mmol/L] 30; c Urine chloride [mmol/L] 90
+g Urine anion gap [mmol/L] = n+k-c
+m Points to = n+k-c<0 ? "Loss through the gut" : "A kidney cause"
+? -20
+|Urine output|Find if enough urine is made|urine-output
+V Urine [mL] 1200; h Hours [h] 24; w Weight [kg] 70; i? Fluid taken in [mL] 1800
+u Urine output [mL/kg/h] = V/h/w
+b Fluid balance [mL] = i-V
+m Meaning = V/h/w>=0.5 ? "Enough for an adult" : "Low for an adult"
+? 0.7143
+|Bladder volume|Find the urine in the bladder from a scan|bladder-volume
+a Length [cm] 10; b Width [cm] 8; c Height [cm] 7; k? Shape factor 0.52
+V Volume [mL] = a*b*c*k
+? 291.2
+|Urine left in the bladder|Find the urine left after going to the toilet|pvr
+a Length [cm] 5; b Width [cm] 4; c Height [cm] 4
+V Urine left [mL] = a*b*c*0.52
+m Meaning = band(a*b*c*0.52,[50,"Usual"],[200,"Raised"],["The bladder does not empty well"])
+? 41.6
+|Prostate volume|Find the size of the prostate from a scan|prostate-volume
+a Length [cm] 4; b Width [cm] 4.5; c Height [cm] 3.2
+V Volume [mL] = PI/6*a*b*c
+w Weight, about [g] = PI/6*a*b*c*1.05
+? 30.16
+|PSA density|Compare PSA with the size of the prostate|psa-density
+p PSA [ng/mL] 5; V Prostate volume [mL] 40
+d PSA density = p/V
+m Meaning = p/V>=0.15 ? "Raised: ask about more tests" : "Usual"
+? 0.125
+|PSA doubling time|Find how fast PSA grows|psa-doubling-time
+a First PSA [ng/mL] 4; b Second PSA [ng/mL] 6; m Months between [months] 12
+t Doubling time [months] = log(2)*m/(log(b)-log(a))
+v Growth a year [ng/mL] = (b-a)/m*12
+? 20.51
+|Free testosterone|Find free testosterone from SHBG|free-testosterone
+t Total testosterone [ng/dL] 500; s SHBG [nmol/L] 35; a Albumin [g/dL] 4.3
+: T = t*0.0347
+: N = 1+3.6e4*a/6.9e4*10
+: B = N+1e9*(s-T)*1e-9
+: F = (-B+sqrt(B^2+4*N*T))/(2*N)
+f Free testosterone [ng/dL] = F/0.0347
+p Share that is free [%] = F/T*100
+b Available testosterone [ng/dL] = F*N/0.0347
+! Vermeulen's formula.
+@health.fats heart #c2410c
+|LDL|Find LDL cholesterol from the other values|ldl
+t Total cholesterol [mg/dL] 200; h HDL [mg/dL] 50; g Triglycerides, under 400 [mg/dL] 150
+l LDL [mg/dL] = t-h-g/5
+m Meaning = band(t-h-g/5,[100,"Best"],[130,"Near best"],[160,"A little high"],[190,"High"],["Very high"])
+? 120
+|VLDL|Find VLDL cholesterol from triglycerides|vldl
+g Triglycerides [mg/dL] 150
+v VLDL [mg/dL] = g/5
+? 30
+|Cholesterol ratio|Compare your cholesterol values|cholesterol-ratio
+t Total cholesterol [mg/dL] 200; h HDL [mg/dL] 50; l LDL [mg/dL] 120; g? Triglycerides [mg/dL] 150
+r Total to HDL = t/h
+a LDL to HDL = l/h
+b Triglycerides to HDL = g/h
+m Meaning = band(t/h,[3.5,"Very good"],[5,"Good"],["High"])
+? 4
+|Cholesterol units converter|Turn cholesterol from mg/dL into mmol/L|cholesterol-units
+c Value in mg/dL 200; k Of {Cholesterol:38.67|Triglycerides:88.57}
+m Value in mmol/L = c/k
+? 5.172
+@health.circulation activity #be123c
+|Mean arterial pressure|Find the average pressure in your arteries|mean-arterial-pressure
+s Upper number [mmHg] 120; d Lower number [mmHg] 80
+m Mean pressure [mmHg] = d+(s-d)/3
+p Pulse pressure [mmHg] = s-d
+? 93.33
+|Brain blood pressure (CPP)|Find the pressure that feeds the brain|cerebral-perfusion-pressure
+m Mean arterial pressure [mmHg] 90; i Pressure in the skull [mmHg] 12
+c Perfusion pressure [mmHg] = m-i
+? 78
+|Cardiac output|Find how much blood the heart pumps|cardiac-output
+s Blood each beat [mL] 70; h Heart rate [bpm] 70
+Q Cardiac output [L/min] = s*h/1000
+? 4.9
+|Cardiac index|Compare the heart's output with your body size|cardiac-index
+q Cardiac output [L/min] 5; h Height [cm] 175; w Weight [kg] 75
+i Cardiac index [L/min/m²] = q/sqrt(h*w/3600)
+m Meaning = band(q/sqrt(h*w/3600),[2.5,"Low"],[4.01,"Usual"],["High"])
+? 2.619
+|Stroke volume|Find the blood pumped with each beat|stroke-volume
+q Cardiac output [L/min] 5; h Heart rate [bpm] 70; b? Body surface [m²] 1.9
+s Stroke volume [mL] = q*1000/h
+i For body size [mL/m²] = q*1000/h/b
+? 71.43
+|Ejection fraction|Find the share of blood pumped out|ejection-fraction
+d Volume when full [mL] 120; s Volume after the beat [mL] 50
+e Ejection fraction [%] = (d-s)/d*100
+v Stroke volume [mL] = d-s
+m Meaning = band((d-s)/d*100,[41,"Low"],[50,"A little low"],["Usual"])
+? 58.33
+|Shock index|Compare heart rate with blood pressure|shock-index
+h Heart rate [bpm] 80; s Upper blood pressure [mmHg] 120
+i Shock index = h/s
+m Meaning = band(h/s,[0.71,"Usual"],[1,"Raised"],["High: a sign of shock"])
+? 0.6667
+|Rate pressure product|Find how hard the heart works|rate-pressure-product
+h Heart rate [bpm] 80; s Upper blood pressure [mmHg] 120
+r Rate pressure product = h*s
+? 9600
+|QTc|Correct the QT time for heart rate|qtc
+q QT time [ms] 380; h Heart rate [bpm] 75; g Sex {Male:450|Female:470}
+: r = 60/h
+b Bazett [ms] = q/sqrt(r)
+f Fridericia [ms] = q/cbrt(r)
+a Framingham [ms] = q+154*(1-r)
+m Meaning = q/sqrt(r)>g ? "Longer than usual" : "Usual"
+? 424.9
+|ECG heart rate|Find heart rate from an ECG strip|ecg-heart-rate
+b Large boxes between beats 4; s Paper speed {25 mm/s:25|50 mm/s:50}
+h Heart rate [bpm] = 60/(b*5/s)
+r Time between beats [ms] = b*5/s*1000
+? 75
+|ECG boxes to seconds converter|Turn small ECG boxes into time|ecg-boxes-seconds
+n Small boxes 5; s Paper speed {25 mm/s:25|50 mm/s:50}
+t Time [ms] = n/s*1000
+? 200
+|Ankle brachial index|Check the arteries of the legs|abi
+a Highest ankle pressure [mmHg] 130; b Highest arm pressure [mmHg] 125
+i Index = a/b
+m Meaning = band(a/b,[0.41,"Severe narrowing"],[0.91,"Narrow leg arteries"],[1,"Borderline"],[1.41,"Usual"],["Stiff arteries"])
+? 1.04
+|Aortic valve area|Find the opening of the aortic valve from an ultrasound|aortic-valve-area
+d Outflow tract diameter [cm] 2; a Outflow VTI [cm] 20; b Valve VTI [cm] 60
+A Valve area [cm²] = PI*(d/2)^2*a/b
+m Meaning = band(PI*(d/2)^2*a/b,[1,"Severe narrowing"],[1.5,"Moderate narrowing"],[2,"Mild narrowing"],["Usual"])
+? 1.047
+|Gorlin formula|Find a valve's opening from pressures|gorlin-formula
+q Cardiac output [mL/min] 5000; h Heart rate [bpm] 75; t Time open each beat [s] 0.33; g Mean pressure difference [mmHg] 40; v Valve {Aortic:44.3|Mitral:37.7}
+A Valve area [cm²] = q/(h*t*v*sqrt(g))
+? 0.721
+|Mitral valve area|Find the opening of the mitral valve|mitral-valve-area
+p Pressure half-time [ms] 150
+A Valve area [cm²] = 220/p
+m Meaning = band(220/p,[1.01,"Very severe narrowing"],[1.51,"Severe narrowing"],["Mild or none"])
+? 1.467
+|EROA|Find the size of a leak in a heart valve|eroa pisa
+r PISA radius [cm] 0.8; a Aliasing speed [cm/s] 40; v Highest leak speed [cm/s] 500; t? Leak VTI [cm] 150
+E Leak opening [cm²] = 2*PI*r^2*a/v
+V Leak volume [mL] = 2*PI*r^2*a/v*t
+m Meaning (mitral valve) = band(2*PI*r^2*a/v,[0.2,"Mild"],[0.4,"Moderate"],["Severe"])
+? 0.3217
+|Heart output from ultrasound|Find cardiac output from Doppler|doppler-echo-cardiac-output
+d Outflow tract diameter [cm] 2; v Outflow VTI [cm] 20; h Heart rate [bpm] 70
+s Stroke volume [mL] = PI*(d/2)^2*v
+q Cardiac output [L/min] = PI*(d/2)^2*v*h/1000
+? 62.83
+|Left ventricle mass index|Find if the heart muscle is thick|lv-mass-index
+i Wall between the chambers [mm] 10; d Inside width when full [mm] 48; p Back wall [mm] 10; h Height [cm] 175; w Weight [kg] 75; g Sex {Male:115|Female:95}
+: M = 0.8*1.04*((i+d+p)^3-d^3)/1000+0.6
+I Mass index [g/m²] = M/sqrt(h*w/3600)
+m Mass [g] = M
+r Meaning = M/sqrt(h*w/3600)>g ? "Thick heart muscle" : "Usual"
+|Qp/Qs ratio|Find the size of a heart shunt|qp-qs-ratio
+a Arterial oxygen [%] 98; v Oxygen in the body's veins [%] 70; q Lung vein oxygen [%] 98; p Lung artery oxygen [%] 80
+r Qp/Qs = (a-v)/(q-p)
+m Meaning = band((a-v)/(q-p),[1,"Right to left shunt"],[1.5,"None or small"],[2,"Medium"],["Large"])
+? 1.556
+@health.breathing activity #0284c7
+|A-a gradient|Find how well oxygen passes into the blood|aa-gradient
+a Age [years] 40; f Oxygen breathed (FiO₂) [%] 21; p Air pressure [mmHg] 760; c CO₂ in the blood [mmHg] 40; o Oxygen in the blood [mmHg] 90
+g A-a gradient [mmHg] = f/100*(p-47)-c/0.8-o
+n Usual for this age, up to [mmHg] = a/4+4
+? 9.73
+|PaO₂/FiO₂ ratio|Find how badly the lungs are hurt|pao2-fio2-ratio
+o Oxygen in the blood, PaO₂ [mmHg] 80; f Oxygen breathed (FiO₂) [%] 40
+r Ratio [mmHg] = o/(f/100)
+m Meaning = band(o/(f/100),[101,"Severe"],[201,"Moderate"],[301,"Mild"],["Not ARDS by this value"])
+? 200
+|Oxygenation index|Find how much help the lungs need|oxygenation-index
+m Mean airway pressure [cmH₂O] 15; f Oxygen breathed (FiO₂) [%] 60; o Oxygen in the blood [mmHg] 70
+i Oxygenation index = m*f/o
+r Meaning = band(m*f/o,[4,"Not severe"],[8,"Mild"],[16,"Moderate"],["Severe"])
+? 12.86
+|Mean airway pressure|Find the average pressure from a ventilator|mean-airway-pressure
+p Highest pressure [cmH₂O] 25; e PEEP [cmH₂O] 5; i Time breathing in [s] 1; t Time breathing out [s] 2
+m Mean airway pressure [cmH₂O] = (p*i+e*t)/(i+t)
+? 11.67
+|Tidal volume|Find the breath size for a ventilator|tidal-volume
+g Sex {Male:50|Female:45.5}; h Height [cm] 175; k Volume for each kg [mL] 6
+V Breath size [mL] = (g+0.91*(h-152.4))*k
+w Weight used [kg] = g+0.91*(h-152.4)
+! For trained staff. Uses the height, not the real weight.
+? 423.4
+|Dead space|Find the air that does not take part in breathing|dead-space
+v Breath size [mL] 500; a CO₂ in the blood [mmHg] 40; e CO₂ breathed out, mean [mmHg] 28
+D Dead space [mL] = v*(a-e)/a
+r Share of the breath [%] = (a-e)/a*100
+? 150
+|Lung capacity|Add up the volumes of the lungs|lung-capacity
+t Breath size [mL] 500; i Extra breath in [mL] 3000; e Extra breath out [mL] 1200; r Air that stays [mL] 1200
+T Total lung capacity [mL] = t+i+e+r
+V Vital capacity [mL] = t+i+e
+F Left after a normal breath out [mL] = e+r
+? 5900
+|Vital capacity|Estimate the most air you can breathe out|vital-capacity
+g Sex {Male|Female}; h Height [cm] 175; a Age [years] 30
+V Vital capacity [mL] = g==="Male" ? (27.63-0.112*a)*h : (21.78-0.101*a)*h
+? 4247
+|FEV₁/FVC ratio|Find if the airways are narrow|fev1-fvc-ratio
+a FEV₁ [L] 3; b FVC [L] 4
+r Ratio [%] = a/b*100
+m Meaning = a/b<0.7 ? "Narrow airways are likely" : "Usual"
+? 75
+|Peak flow|Find your expected peak flow|peak-flow
+g Sex {Male|Female}; a Age [years] 40; h Height [cm] 175; m? Your best blow [L/min] 550
+p Expected peak flow [L/min] = g==="Male" ? exp(0.544*log(a)-0.0151*a-74.7/h+5.48) : exp(0.376*log(a)-0.012*a-58.8/h+5.63)
+s Share of expected [%] = m/(g==="Male" ? exp(0.544*log(a)-0.0151*a-74.7/h+5.48) : exp(0.376*log(a)-0.012*a-58.8/h+5.63))*100
+! Nunn and Gregg's formula for a Wright scale meter.
+|Six minute walk|Find the distance expected in six minutes|6-minute-walk-test
+g Sex {Male|Female}; a Age [years] 60; h Height [cm] 175; w Weight [kg] 80; d? Distance you walked [m] 500
+e Expected distance [m] = g==="Male" ? 7.57*h-5.02*a-1.76*w-309 : 2.11*h-2.29*w-5.78*a+667
+p Share of expected [%] = d/(g==="Male" ? 7.57*h-5.02*a-1.76*w-309 : 2.11*h-2.29*w-5.78*a+667)*100
+? 573.8
+|RSBI|See if a patient can breathe without a ventilator|rsbi
+f Breaths a minute 20; v Breath size [mL] 400
+r RSBI = f/(v/1000)
+m Meaning = f/(v/1000)<105 ? "Likely to manage" : "Likely to fail"
+? 50
+@health.medicine gauge #7c3aed
+dosage-calculator|Medicine dose from a prescription|Turn a prescribed dose into the amount to take|dosage pediatric-dose tylenol-dosage paracetamol-dosage infant-tylenol-dosage ibuprofen-dosage amoxicillin-pediatric-dosage cefdinir-dosage benadryl
+d Dose on the prescription or label [mg/kg] 10; w Weight [kg] 15; n Doses a day 3; m? Highest single dose [mg] 500; s? Strength: mg [mg] 120; v? Strength: in this much liquid [mL] 5
+D Each dose [mg] = m>0 ? min(m,d*w) : d*w
+V Liquid each time [mL] = s>0 && v>0 ? (m>0 ? min(m,d*w) : d*w)/s*v : undefined
+t In a day [mg] = (m>0 ? min(m,d*w) : d*w)*n
+! Use only the dose your doctor, pharmacist or the label gives you. This page does not suggest one.
+? 150
+|Drug half-life|Find how much of a medicine is left in the body|drug-half-life
+d Dose [mg] 200; h Half-life [h] 5; t Time since the dose [h] 12
+r Left in the body [mg] = d*0.5^(t/h)
+p Share left [%] = 100*0.5^(t/h)
+g Almost gone after [h] = 5*h
+? 37.89
+|Medicine three times a day|Plan the times for your medicine|medicine-3-times-a-day
+f First dose at @07:00; n Doses a day {3:3|2:2|4:4}; k Space {Over the whole day|While awake (16 hours)}
+: s = k[0]==="O" ? 1440/n : 960/(n-1)
+a Second dose = clock(mins(f)+s)
+b Third dose = n>2 ? clock(mins(f)+2*s) : "No third dose"
+c Fourth dose = n>3 ? clock(mins(f)+3*s) : "No fourth dose"
+? 15:00 (3:00 pm)
+|Prescription refill|Find when your medicine runs out|prescription-refill
+d Filled on @2026-12-01; q Tablets 90; n Tablets a day 3; e? Order this many days before 5
+r Order again on = longDate(day(d)+floor(q/n)-e)
+o Runs out on = longDate(day(d)+floor(q/n))
+? Saturday, 26 December 2026
+|Powder to liquid (peptide)|Find the amount to draw after mixing a powder|peptide-dosage
+m Powder in the vial [mg] 5; v Water added [mL] 2; d Prescribed dose [µg] 250
+V Amount to draw [mL] = d/1000/(m/v)
+u On a U-100 syringe [units] = d/1000/(m/v)*100
+n Doses in the vial = m*1000/d
+! This only does the mixing sum. Take only what a doctor has prescribed for you.
+? 0.1
+|IV flow rate|Find the speed of a drip pump|iv-flow-rate
+V Fluid [mL] 1000; t Time [h] 8
+r Speed [mL/h] = V/t
+? 125
+|Drip rate|Find the drops a minute for a drip|drip-rate drops-per-minute
+V Fluid [mL] 1000; t Time [h] 8; f Drops in each mL {20:20|10:10|15:15|60:60}
+d Drops a minute = V*f/(t*60)
+? 41.67
+|Medicine in a drip|Find the pump speed for a dose by weight|mcg-kg-min
+d Prescribed dose [µg/kg/min] 5; w Weight [kg] 70; m Medicine in the bag [mg] 400; v Bag size [mL] 250
+r Speed [mL/h] = d*w*60/1000/(m/v)
+! For trained staff only.
+? 13.125
+|Radiation dose|Find the effective dose for a part of the body|radiation-dose
+D Absorbed dose [mGy] 10; k Radiation {X-rays, gamma or beta:1|Protons:2|Alpha:20}; o Part of the body {Lung, stomach, colon, breast or bone marrow:0.12|Testes or ovaries:0.08|Thyroid, bladder, liver or gullet:0.04|Skin, brain or bone surface:0.01|Whole body:1}
+E Effective dose [mSv] = D*k*o
+H Equivalent dose [mSv] = D*k
+? 1.2
+|Medical radiation|Add up the radiation from scans|medical-radiation
+a? Chest X-rays 1; b? Dental X-rays 2; c? Mammograms 0; d? Head CT scans 0; e? Chest CT scans 1; f? Belly CT scans 0
+T Radiation [mSv] = a*0.1+b*0.005+c*0.4+d*2+e*7+f*8
+y Same as natural radiation in [days] = (a*0.1+b*0.005+c*0.4+d*2+e*7+f*8)/3*365
+! Typical adult values. A scan your doctor asks for usually helps more than it harms.
+? 7.11
+|Adrenal washout|Tell harmless adrenal lumps apart on a CT|adrenal-washout
+u Before contrast [HU] 20; e Soon after contrast [HU] 90; d After 15 minutes [HU] 45
+a Absolute washout [%] = (e-d)/(e-u)*100
+r Relative washout [%] = (e-d)/e*100
+m Meaning = (e-d)/(e-u)>=0.6||(e-d)/e>=0.4 ? "Fits a harmless adenoma" : "Needs more tests"
+? 64.29
+|Lung nodule growth|Find how fast a lung spot grows|lung-nodule-growth-rate
+a First size [mm] 6; b Second size [mm] 7; d Days between scans [days] 180
+t Volume doubling time [days] = d*log(2)/(3*log(b/a))
+m Meaning = band(d*log(2)/(3*log(b/a)),[400,"Fast growth: more tests are advised"],[600,"In between"],["Slow growth"])
+? 269.8
+|Basal temperature|Find the change that shows ovulation|bbt
+a Mean of the 6 days before [°C] 36.4; b Mean of the last 3 days [°C] 36.7
+d Rise [°C change] = b-a
+m Meaning = b-a>=0.2 ? "Ovulation has probably happened" : "No clear rise yet"
+? 0.3
+@health.studies barChart #475569
+|Number needed to treat|Find how many people a treatment must reach to help one|nnt
+c Events without treatment [%] 20; t Events with treatment [%] 15
+n People to treat = ceil(100/abs(c-t))
+a Risk cut by [percentage points] = c-t
+r Relative risk = t/c
+? 20
+|Incidence rate|Find how fast new cases appear|incidence-rate
+n New cases 50; p People watched 10000; y Years 2; k? For each 100000
+r New cases a year = n/(p*y)*k
+? 250
+|Mortality rate|Find the death rate of a group|mortality-rate
+d Deaths 800; p People 100000; k? For each 1000; c? People ill 4000
+r Death rate = d/p*k
+f Deaths among the ill [%] = d/c*100
+? 8
+|Vaccine efficacy|Find how well a vaccine protects|vaccine-efficacy
+a Cases with the vaccine 8; n People with the vaccine 20000; b Cases without it 160; m People without it 20000
+e Efficacy [%] = (1-(a/n)/(b/m))*100
+r Relative risk = (a/n)/(b/m)
+? 95
+|Herd immunity|Find how many people must be protected|vaccine-immunity
+r People each ill person infects 3; e? How well the vaccine works [%] 90
+h Must be immune [%] = (1-1/r)*100
+v Must get the vaccine [%] = (1-1/r)/(e/100)*100
+? 66.67
+|Virus spread (SIR model)|See how an infection moves through a town|viral-infection-sir
+n People 100000; i Ill at the start 10; r People each one infects 2.5; d Days ill 7; t Days to show 150
+: R = (()=>{let S=n-i,I=i,Q=0;const o=[[0,S,I,Q]];let pk=[0,i];const N=min(1000,round(t));for(let k=1;k<=N;k++){for(let j=0;j<10;j++){const a=r/d*S*I/n*0.1,b=I/d*0.1;S-=a;I+=a-b;Q+=b;}if(I>pk[1])pk=[k,I];if(k%max(1,round(N/12))===0)o.push([k,S,I,Q]);}return {o,pk,Q,I};})()
+p Most people ill at once = round(R.pk[1])
+D On day = R.pk[0]
+s Had it by the end [%] = (R.Q+R.I)/n*100
+table Over time = table(["Day","Not ill yet","Ill","Over it"],R.o.map(x=>[x[0],round(x[1]),round(x[2]),round(x[3])]))
+|Opioid strength (MME)|Add up opioid strength as US doctors do|mme
+m Medicine {Morphine:1|Codeine:0.15|Hydrocodone:1|Hydromorphone:5|Oxycodone:1.5|Oxymorphone:3|Tapentadol:0.4|Tramadol:0.2}; d Each dose [mg] 10; n Doses a day 4
+M Morphine equivalents a day [mg] = m*d*n
+r Risk = band(m*d*n,[50,"Lower"],[90,"Raised: extra care is needed"],["High: needs close care"])
+! CDC factors from 2022, for judging risk only. Never use them to switch from one medicine to another.
+? 40

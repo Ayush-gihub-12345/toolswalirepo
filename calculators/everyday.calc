@@ -1,0 +1,266 @@
+@everyday.dates calendar #2563eb
+30-days-from-date-calculator|30 days from a date|Find the date 30 days after or before any day|30-day
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(day(d)+k*30)
+w Same as [weeks] = 30/7
+b Working days in between = k>0 ? workdays(day(d),day(d)+30) : workdays(day(d)-30,day(d))
+45-days-from-date-calculator|45 days from a date|Find the date 45 days after or before any day|45-day
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(day(d)+k*45)
+w Same as [weeks] = 45/7
+b Working days in between = k>0 ? workdays(day(d),day(d)+45) : workdays(day(d)-45,day(d))
+60-days-from-date-calculator|60 days from a date|Find the date 60 days after or before any day|60-day
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(day(d)+k*60)
+w Same as [weeks] = 60/7
+b Working days in between = k>0 ? workdays(day(d),day(d)+60) : workdays(day(d)-60,day(d))
+90-days-from-date-calculator|90 days from a date|Find the date 90 days after or before any day|90-day
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(day(d)+k*90)
+w Same as [weeks] = 90/7
+b Working days in between = k>0 ? workdays(day(d),day(d)+90) : workdays(day(d)-90,day(d))
+100-days-from-date-calculator|100 days from a date|Find the date 100 days after or before any day|100-day
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(day(d)+k*100)
+w Same as [weeks] = 100/7
+b Working days in between = k>0 ? workdays(day(d),day(d)+100) : workdays(day(d)-100,day(d))
+120-days-from-date-calculator|120 days from a date|Find the date 120 days after or before any day|120-day
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(day(d)+k*120)
+w Same as [weeks] = 120/7
+b Working days in between = k>0 ? workdays(day(d),day(d)+120) : workdays(day(d)-120,day(d))
+180-days-from-date-calculator|180 days from a date|Find the date 180 days after or before any day|180-day
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(day(d)+k*180)
+w Same as [weeks] = 180/7
+b Working days in between = k>0 ? workdays(day(d),day(d)+180) : workdays(day(d)-180,day(d))
+|Days until Christmas!|Count the days left until 25 December|days-until-christmas
+d From @today
+n Days left = nextDate(day(d),12,25)-day(d)
+w Weeks and days = `${plural(floor((nextDate(day(d),12,25)-day(d))/7),"week")}, ${plural(mod(nextDate(day(d),12,25)-day(d),7),"day")}`
+f It falls on = longDate(nextDate(day(d),12,25))
+|Days until Valentine's Day!|Count the days left until 14 February|days-until-valentines-day
+d From @today
+n Days left = nextDate(day(d),2,14)-day(d)
+w Weeks and days = `${plural(floor((nextDate(day(d),2,14)-day(d))/7),"week")}, ${plural(mod(nextDate(day(d),2,14)-day(d),7),"day")}`
+f It falls on = longDate(nextDate(day(d),2,14))
+|Days until New Year!|Count the days left until 1 January|new-years-countdown resolutions-new-year
+d From @today
+n Days left = nextDate(day(d),1,1)-day(d)
+w Weeks and days = `${plural(floor((nextDate(day(d),1,1)-day(d))/7),"week")}, ${plural(mod(nextDate(day(d),1,1)-day(d),7),"day")}`
+f It falls on = longDate(nextDate(day(d),1,1))
+|Days until December!|Count the days left until 1 December|days-until-december
+d From @today
+n Days left = nextDate(day(d),12,1)-day(d)
+w Weeks and days = `${plural(floor((nextDate(day(d),12,1)-day(d))/7),"week")}, ${plural(mod(nextDate(day(d),12,1)-day(d),7),"day")}`
+f It falls on = longDate(nextDate(day(d),12,1))
+|Days until June!|Count the days left until 1 June|days-until-june
+d From @today
+n Days left = nextDate(day(d),6,1)-day(d)
+w Weeks and days = `${plural(floor((nextDate(day(d),6,1)-day(d))/7),"week")}, ${plural(mod(nextDate(day(d),6,1)-day(d),7),"day")}`
+f It falls on = longDate(nextDate(day(d),6,1))
+|Days until autumn!|Count the days left until autumn starts around 22 September|days-until-fall
+d From @today
+n Days left = nextDate(day(d),9,22)-day(d)
+w Weeks and days = `${plural(floor((nextDate(day(d),9,22)-day(d))/7),"week")}, ${plural(mod(nextDate(day(d),9,22)-day(d),7),"day")}`
+f It falls on = longDate(nextDate(day(d),9,22))
+|Easter date|Find the date of Easter in any year|easter
+y? Year 2027; k Church {Western|Orthodox}
+e Easter Sunday = longDate(easterDay(int(y,"The year"),k==="Orthodox"))
+g Good Friday = longDate(easterDay(int(y,"The year"),k==="Orthodox")-2)
+p Pentecost = longDate(easterDay(int(y,"The year"),k==="Orthodox")+49)
+? Sunday, 28 March 2027
+|Add days to a date|Find the date some days before or after another|add-days number-days
+d Date @today; n Days to add (minus to go back) 10
+r The date is = longDate(day(d)+n)
+|6 months from a date|Find the date six months after or before any day|6-month
+d Date @today; k Count {Forward:1|Back:-1}
+r The date is = longDate(addMonths(day(d),6*k))
+n Days in between = abs(addMonths(day(d),6*k)-day(d))
+|Days between dates|Count the days between two dates|days-between-dates date-to-date day-counter time-between-dates
+a From @2026-01-01; b To @2026-12-31; c? Count the last day too {No:0|Yes:1}
+n Days = abs(day(b)-day(a))+c
+t Years, months and days = ymdText(day(a),day(b))
+w Weeks = (abs(day(b)-day(a))+c)/7
+k Working days = workdays(min(day(a),day(b)),max(day(a),day(b))+c)
+? 364
+|Months between dates|Count the months between two dates|months-between-dates month-counter
+a From @2026-01-15; b To @2026-12-31
+m Full months = ymd(day(a),day(b))[0]*12+ymd(day(a),day(b))[1]
+e Days left over = ymd(day(a),day(b))[2]
+x In months exactly = abs(day(b)-day(a))/30.436875
+? 11
+|Years between dates|Count the years between two dates|years-between-dates
+a From @2000-05-20; b To @2026-12-31
+y Full years = ymd(day(a),day(b))[0]
+t In full = ymdText(day(a),day(b))
+x In years exactly = abs(day(b)-day(a))/365.2425
+? 26
+|Weeks between dates|Count the weeks between two dates|week
+a From @2026-01-01; b To @2026-12-31
+w Weeks = floor(abs(day(b)-day(a))/7)
+e Days left over = abs(day(b)-day(a))%7
+? 52
+|Day of the year|Find which day of the year a date is|day-of-the-year
+d Date @2026-12-31
+: y = dateOf(day(d)).getUTCFullYear()
+n Day number = day(d)-day(`${y}-01-01`)+1
+l Days left in the year = day(`${y}-12-31`)-day(d)
+w Week number = (()=>{const t=day(d)+3-mod(day(d)+3,7);const q=dateOf(t).getUTCFullYear();return 1+floor((t-day(`${q}-01-01`))/7);})()
+? 365
+|Day of the week|Find which day of the week a date falls on|weekday
+d Date @2000-01-01
+w Day = dateOf(day(d)).toLocaleDateString("en-GB",{weekday:"long",timeZone:"UTC"})
+? Saturday
+|Business days|Count working days, or find a date some working days away|business-days
+a From @2026-12-01; b To @2026-12-31; h? Public holidays on weekdays 1
+n Working days = workdays(day(a),day(b)+1)-h
+w Weekend days = day(b)+1-day(a)-workdays(day(a),day(b)+1)
+? 22
+|Deadline|Find the date a deadline falls on|deadline
+d Start @today; n Time allowed 30; u Unit {Days|Working days|Weeks|Months}
+r Deadline = longDate(u==="Days" ? day(d)+n : u==="Weeks" ? day(d)+7*n : u==="Months" ? addMonths(day(d),round(n)) : (()=>{let k=day(d),i=0; need(n<=10000,"Use 10,000 days or fewer."); while(i<n){k++; if(![0,6].includes(mod(k+4,7)))i++;} return k;})())
+|Expiration date|Find when food or medicine runs out of date|expiration-date
+d Made or opened on @today; n Keeps for 6; u Unit {Months|Days|Weeks|Years}
+r Use before = longDate(u==="Days" ? day(d)+n : u==="Weeks" ? day(d)+7*n : addMonths(day(d),round(u==="Years" ? n*12 : n)))
+|BC to AD!|Count the years between a BC and an AD year|bc-to-ad
+a Year BC 44; b Year AD 2026
+y Years between = a+b-1
+! There was no year 0: 1 BC was followed by AD 1.
+? 2069
+|Palindrome date|Find the next date that reads the same backwards|palindrome-date
+d From @2026-01-01; f Format {Day, month, year|Month, day, year|Year, month, day}
+: P = (()=>{let k=day(d);for(let i=0;i<400000;i++,k++){const x=dateOf(k).toISOString().slice(0,10).split("-");if(x.length!==3)break;const s=f[0]==="D" ? x[2]+x[1]+x[0] : f[0]==="M" ? x[1]+x[2]+x[0] : x.join("");if(s===[...s].reverse().join(""))return [k,s];}return fail("No such date found.");})()
+r Next one = longDate(P[0])
+s Written as = P[1]
+n Days away = P[0]-day(d)
+|Anniversary|Find how long you have been together and the next anniversary|anniversary
+d Start date @2016-06-18; t Today @today
+y Time together = ymdText(day(d),day(t))
+n Days together = day(t)-day(d)
+k Days to the next anniversary = nextDate(day(t),dateOf(day(d)).getUTCMonth()+1,dateOf(day(d)).getUTCDate())-day(t)
+g Traditional gift = ({1:"Paper",2:"Cotton",3:"Leather",4:"Fruit or flowers",5:"Wood",6:"Iron",7:"Wool or copper",8:"Bronze",9:"Pottery",10:"Tin",11:"Steel",12:"Silk",13:"Lace",14:"Ivory (or elephant themed)",15:"Crystal",20:"China",25:"Silver",30:"Pearl",40:"Ruby",50:"Gold",60:"Diamond"})[ymd(day(d),day(t))[0]+1]||"No set gift for the next one"
+|Wedding countdown|Count down to your wedding day|wedding-countdown
+w Wedding day @2027-06-19; t Today @today
+n Days to go = day(w)-day(t)
+k Weeks = (day(w)-day(t))/7
+i Send the invitations by = longDate(day(w)-56)
+r Ask for replies by = longDate(day(w)-28)
+|Vacation countdown|Count down to your holiday|vacation-countdown
+v Holiday starts @2027-07-10; t Today @today
+n Days to go = day(v)-day(t)
+k Working days left = workdays(day(t),day(v))
+s Nights to sleep = day(v)-day(t)
+|Retirement countdown|Count the days and working days until you retire|retirement-countdown
+b Date of birth @1970-03-15; a Retirement age [years] 67; t Today @today
+: r = addMonths(day(b),round(a*12))
+d Retirement date = longDate(r)
+n Time left = r>day(t) ? ymdText(day(t),r) : "You have reached it"
+k Working days left = r>day(t) ? workdays(day(t),r) : 0
+|Pregnancy countdown|Count down to your due date|pregnancy-countdown
+b Due date @2027-04-15; t Today @today
+n Days to go = day(b)-day(t)
+w You are at = `${floor((280-(day(b)-day(t)))/7)} weeks, ${mod(280-(day(b)-day(t)),7)} days`
+s Trimester = band(280-(day(b)-day(t)),[98,"First"],[196,"Second"],["Third"])
+|Hour countdown|Count the hours to a date and time|hour-countdown time-until
+a From date @today; b From time @09:00; c To date @2027-01-01; e To time @00:00
+: m = (day(c)-day(a))*1440+mins(e)-mins(b)
+h Hours [h] = m/60
+t Days, hours and minutes = `${floor(m/1440)} days, ${floor(mod(m,1440)/60)} hours, ${mod(m,60)} minutes`
+|Mayan calendar|Turn a date into the Maya long count|mayan-calendar
+d Date @2012-12-21
+: n = day(d)+2440588-584283
+l Long count = [144000,7200,360,20,1].map((k,i)=>floor(i ? n%[144000,7200,360,20][i-1]/k : n/k)).join(".")
+z Tzolkin = `${mod(n+3,13)+1} ${["Imix","Ik","Akbal","Kan","Chicchan","Cimi","Manik","Lamat","Muluc","Oc","Chuen","Eb","Ben","Ix","Men","Cib","Caban","Etznab","Cauac","Ahau"][mod(n+19,20)]}`
+h Haab = (()=>{const k=mod(n+348,365);return `${k%20} ${["Pop","Uo","Zip","Zotz","Tzec","Xul","Yaxkin","Mol","Chen","Yax","Zac","Ceh","Mac","Kankin","Muan","Pax","Kayab","Cumku","Uayeb"][floor(k/20)]}`;})()
+? 13.0.0.0.0
+|Sidereal time|Find the star time for a place and moment|sidereal-time
+d Date @2026-06-21; t Time (UTC) @00:00; l Longitude (west is negative) [°] 0
+: D = day(d)+2440587.5+mins(t)/1440-2451545
+: g = mod(18.697374558+24.06570982441908*D,24)
+s Local sidereal time = hms(mod(g+l/15,24)*3600)
+u Greenwich sidereal time = hms(g*3600)
+& event-countdown-calculator calendar-countdown
+& days-until-birthday-calculator birthday
+& leap-year-checker leap-year
+@everyday.age user #7c3aed
+|Age in days|Find how many days old you are|age-in-days days-old how-many-days-have-i-been-alive
+b Date of birth @2000-01-01; t On this date @today
+a Age in days = floor(day(t)-day(b))
+y In years, months and days = ymdText(day(b),day(t))
+|Age in weeks|Find how many weeks old you are|age-in-weeks
+b Date of birth @2000-01-01; t On this date @today
+a Age in weeks = floor((day(t)-day(b))/7)
+y In years, months and days = ymdText(day(b),day(t))
+|Age in hours|Find how many hours old you are|age-in-hours
+b Date of birth @2000-01-01; t On this date @today
+a Age in hours = floor((day(t)-day(b))*24)
+y In years, months and days = ymdText(day(b),day(t))
+|Age in minutes|Find how many minutes old you are|age-in-minutes
+b Date of birth @2000-01-01; t On this date @today
+a Age in minutes = floor((day(t)-day(b))*1440)
+y In years, months and days = ymdText(day(b),day(t))
+|Age in seconds|Find how many seconds old you are|age-in-seconds
+b Date of birth @2000-01-01; t On this date @today
+a Age in seconds = floor((day(t)-day(b))*86400)
+y In years, months and days = ymdText(day(b),day(t))
+|Age in months|Find how many months old you are|age-in-months
+b Date of birth @2000-01-01; t On this date @today
+a Age in months = ymd(day(b),day(t))[0]*12+ymd(day(b),day(t))[1]
+y In years, months and days = ymdText(day(b),day(t))
+|Chronological age|Find the exact age on a test day|chronological-age age-in-years-months-and-days
+b Date of birth @2018-03-15; t Test date @2026-12-01
+a Age = ymdText(day(b),day(t))
+s Short form = ymd(day(b),day(t)).join(";")
+? 8 years, 8 months, 16 days
+|How old was I|Find your age on a day in the past|how-old-was-i
+b Date of birth @1990-07-20; t That day @2001-09-11
+a You were = day(t)<day(b) ? "Not born yet" : ymdText(day(b),day(t))
+? 11 years, 1 month, 22 days
+|Baby age|Find a baby's age in weeks and months|baby-age
+b Date of birth @2026-08-01; t Today @today; d? Born early by [weeks] 0
+w Weeks = floor((day(t)-day(b))/7)
+m Months and days = ymdText(day(b),day(t))
+c Corrected age [weeks] = (day(t)-day(b))/7-d
+|Birth year|Find the year someone was born from their age|birth-year
+a Age 30; t On this date @2026-12-22
+y Born in = `${dateOf(addMonths(day(t),-12*a)).getUTCFullYear()-1} or ${dateOf(addMonths(day(t),-12*a)).getUTCFullYear()}`
+? 1995 or 1996
+|Date of birth|Find a birth date from an exact age|date-of-birth
+y Years 30; m? Months 0; d? Days 0; t On this date @2026-12-22
+r Born on = longDate(addMonths(day(t),-(12*y+m))-d)
+? Sunday, 22 December 1996
+|Birth from death date|Find a birth date from a gravestone|birth-from-death-date
+t Date of death @1890-05-17; y Years 63; m? Months 4; d? Days 12
+r Born on = longDate(addMonths(day(t),-(12*y+m))-d)
+|Age at a birthday|See how old you turn on each birthday|age-to-birthday
+b Date of birth @1990-07-20; t Today @today
+n Next birthday = longDate(nextDate(day(t),dateOf(day(b)).getUTCMonth()+1,dateOf(day(b)).getUTCDate()))
+a You will be = dateOf(nextDate(day(t),dateOf(day(b)).getUTCMonth()+1,dateOf(day(b)).getUTCDate())).getUTCFullYear()-dateOf(day(b)).getUTCFullYear()
+|Half birthday|Find the day half way between your birthdays|half-birthday
+b Date of birth @1990-01-20
+r Half birthday = longDate(addMonths(day(b),6)).replace(/^\S+ /,"").replace(/ \d+$/,"")
+? 20 July
+|Korean age|Find your age the Korean way|korean-age
+b Date of birth @1995-05-20; t Today @2026-12-22
+k Korean age = dateOf(day(t)).getUTCFullYear()-dateOf(day(b)).getUTCFullYear()+1
+i International age = ymd(day(b),day(t))[0]
+! South Korea has used the international age in law since June 2023.
+? 32
+|Lunar age|Find your East Asian age by the lunar calendar|lunar-age
+b Date of birth @1995-01-10; t Today @2026-12-22
+: c = k=>Number(new Intl.DateTimeFormat("en-u-ca-chinese",{year:"numeric",timeZone:"UTC"}).formatToParts(dateOf(k)).find(p=>p.type==="relatedYear").value)
+a Lunar age = c(day(t))-c(day(b))+1
+y Lunar birth year = c(day(b))
+? 33
+|Age on other planets|Find your age on other planets|age-on-other-planets
+b Date of birth @2000-01-01; t Today @today
+: d = day(t)-day(b)
+m Mars = d/686.98
+v Venus = d/224.701
+e Mercury = d/87.969
+j Jupiter = d/4332.59
+s Saturn = d/10759.22
+u Uranus = d/30688.5
+n Neptune = d/60182
+@everyday.time clock #0891b2

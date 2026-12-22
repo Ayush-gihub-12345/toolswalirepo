@@ -1,0 +1,869 @@
+& volume-calculator cuboid-volume
+
+@math.triangles compass #4f46e5
+|Triangle solver!|Find every side and angle from three sides|3-sides-triangle-area sss-triangle triangle-length abc-triangle triangulation
+a Side a [cm] 7; b Side b [cm] 8; c Side c [cm] 9
+: ok = need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle.")
+: g = (x,y,z)=>deg(acos((y*y+z*z-x*x)/(2*y*z)))
+: s = (a+b+c)/2
+S Area [cm²] = sqrt(s*(s-a)*(s-b)*(s-c))
+A Angle A, across from a [°] = g(a,b,c)
+B Angle B [°] = g(b,a,c)
+C Angle C [°] = g(c,a,b)
+P Perimeter [cm] = a+b+c
+? 26.83
+|Heron's formula|Find a triangle's area from its sides|herons-formula
+a Side a [cm] 3; b Side b [cm] 4; c Side c [cm] 5
+s Half the perimeter [cm] = (need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle."),(a+b+c)/2)
+S Area [cm²] = sqrt((a+b+c)/2*((a+b+c)/2-a)*((a+b+c)/2-b)*((a+b+c)/2-c))
+~ Area = √(s(s − a)(s − b)(s − c))
+? 6
+|SAS triangle|Solve a triangle from two sides and the angle between|sas-triangle area-triangle-sas triangle-side-angle
+a Side a [cm] 5; b Side b [cm] 7; C Angle between them [°] 60
+c Third side [cm] = sqrt(a^2+b^2-2*a*b*cosd(C))
+S Area [cm²] = a*b*sind(C)/2
+A Angle A [°] = deg(acos((b^2+a^2+b^2-2*a*b*cosd(C)-a^2)/(2*b*sqrt(a^2+b^2-2*a*b*cosd(C)))))
+B Angle B [°] = 180-C-deg(acos((b^2+a^2+b^2-2*a*b*cosd(C)-a^2)/(2*b*sqrt(a^2+b^2-2*a*b*cosd(C)))))
+? 6.245
+|ASA triangle|Solve a triangle from two angles and the side between|asa-triangle
+A First angle [°] 40; c Side between them [cm] 10; B Second angle [°] 70
+C Third angle [°] = (need(A+B<180,"Two angles must add to less than 180°."),180-A-B)
+a Side across from the first angle [cm] = c*sind(A)/sind(180-A-B)
+b Side across from the second angle [cm] = c*sind(B)/sind(180-A-B)
+S Area [cm²] = c^2*sind(A)*sind(B)/(2*sind(180-A-B))
+? 70
+|AAS triangle|Solve a triangle from two angles and another side|aas-triangle
+A Angle A [°] 40; B Angle B [°] 70; a Side across from A [cm] 10
+b Side across from B [cm] = (need(A+B<180,"Two angles must add to less than 180°."),a*sind(B)/sind(A))
+c Third side [cm] = a*sind(180-A-B)/sind(A)
+C Third angle [°] = 180-A-B
+S Area [cm²] = a^2*sind(B)*sind(180-A-B)/(2*sind(A))
+? 14.62
+|SSA triangle|Solve a triangle from two sides and an angle not between|ssa-triangle
+a Side across from the angle [cm] 8; b Other side [cm] 10; A Angle [°] 40
+: q = b*sind(A)/a
+: B = deg(asin(q))
+: f = x=>`other angles ${num(x,4)}° and ${num(180-A-x,4)}°, third side ${num(a*sind(180-A-x)/sind(A),4)}`
+r First triangle = (need(q<=1,"The side is too short to reach."),f(B))
+s Second triangle = 180-B+A<180 ? f(180-B) : "There is only one"
+|AAA triangle|Find the shape of a triangle from its angles|aaa-triangle
+A Angle A [°] 50; B Angle B [°] 60
+C Angle C [°] = 180-A-B
+b Side b for each 1 of side a = sind(B)/sind(A)
+c Side c for each 1 of side a = sind(180-A-B)/sind(A)
+! Angles give the shape, never the size.
+? 70
+|Law of cosines|Find a side from two sides and an angle|law-of-cosines cosine-triangle
+a Side a [cm] 8; b Side b [cm] 11; C Angle between them [°] 37
+c Side c [cm] = sqrt(a^2+b^2-2*a*b*cosd(C))
+~ c² = a² + b² − 2ab × cos(C)
+? 6.666
+|Law of sines|Find a side from a side and two angles|law-of-sines sin-triangle
+a Side a [cm] 10; A Angle A [°] 30; B Angle B [°] 45
+b Side b [cm] = a*sind(B)/sind(A)
+d Diameter of the circle around it [cm] = a/sind(A)
+~ a ÷ sin(A) = b ÷ sin(B)
+? 14.14
+|Triangle angle|Find the angles from three sides|triangle-angle
+a Side a [cm] 3; b Side b [cm] 4; c Side c [cm] 5
+: g = (need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle."),(x,y,z)=>deg(acos((y*y+z*z-x*x)/(2*y*z))))
+C Angle across from c [°] = g(c,a,b)
+A Angle across from a [°] = g(a,b,c)
+B Angle across from b [°] = g(b,a,c)
+? 90
+|Triangle angle sum|Find the third angle of a triangle|triangle-degree triangle-sum-theorem
+A First angle [°] 50; B Second angle [°] 60
+C Third angle [°] = 180-A-B
+? 70
+|Exterior angles of a triangle|Find the outside angles|exterior-angles-of-a-triangle interior-and-exterior-triangle-angles
+A First inside angle [°] 50; B Second inside angle [°] 60
+x Outside angle at the third corner [°] = A+B
+a Outside angle at the first [°] = 180-A
+b Outside angle at the second [°] = 180-B
+C Third inside angle [°] = 180-A-B
+? 110
+|Triangle height|Find the three heights of a triangle|triangle-height
+a Side a [cm] 7; b Side b [cm] 8; c Side c [cm] 9
+: S = (need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle."),sqrt((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c))/4)
+h Height on a [cm] = 2*S/a
+i Height on b [cm] = 2*S/b
+j Height on c [cm] = 2*S/c
+? 7.667
+|Base of a triangle|Find the base from the area and height|base-of-a-triangle
+S Area [cm²] 30; h Height [cm] 6
+b Base [cm] = 2*S/h
+? 10
+|Triangle side|Find a side from the perimeter|triangle-side
+P Perimeter [cm] 24; a Side a [cm] 7; b Side b [cm] 8
+c Side c [cm] = P-a-b
+r Possible? = P-a-b>0&&a+b>P-a-b&&abs(a-b)<P-a-b ? "Yes" : "No"
+? 9
+|Triangle perimeter|Add the sides of a triangle|triangle-perimeter
+a Side a [cm] 7; b Side b [cm] 8; c Side c [cm] 9
+P Perimeter [cm] = a+b+c
+? 24
+|Triangle perimeter with fractions|Add sides written as fractions|perimeter-of-a-triangle-with-fractions
+a Side a "2 1/2"; b Side b "3 1/4"; c Side c "4 1/8"
+P Perimeter = frac(unfrac(a)+unfrac(b)+unfrac(c),true)
+d Decimal = unfrac(a)+unfrac(b)+unfrac(c)
+? 9 7/8
+|Triangle inequality|Check if three sides make a triangle|triangle-inequality
+a Side a 3; b Side b 4; c Side c 8
+r Answer = a+b>c&&b+c>a&&a+c>b ? "Yes, these make a triangle" : "No, one side is too long"
+m Third side must be more than = abs(a-b)
+n and less than = a+b
+? No, one side is too long
+|Classify a triangle|Name a triangle from its sides|classifying-triangles acute-triangle obtuse-triangle is-it-a-right-triangle
+a Side a 3; b Side b 4; c Side c 5
+: t = (need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle."),sorted([a,b,c]))
+: d = t[0]^2+t[1]^2-t[2]^2
+r Kind = `${abs(d)<1e-9*t[2]^2 ? "Right" : d>0 ? "Acute" : "Obtuse"}, ${a===b&&b===c ? "equilateral" : a===b||b===c||a===c ? "isosceles" : "scalene"}`
+g Largest angle [°] = deg(acos(d/(2*t[0]*t[1])))
+? Right, scalene
+|Scalene triangle|Find the area and angles of an uneven triangle|scalene-triangle scalene-triangle-area
+a Side a [cm] 5; b Side b [cm] 6; c Side c [cm] 8
+: ok = need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle.")
+S Area [cm²] = sqrt((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c))/4
+P Perimeter [cm] = a+b+c
+C Largest angle [°] = {const t=sorted([a,b,c]);return deg(acos((t[0]^2+t[1]^2-t[2]^2)/(2*t[0]*t[1])));}
+? 14.98
+|Oblique triangle area|Find the area of a slanted triangle|area-oblique-triangle area-obtuse-triangle oblique-triangle
+a First side [cm] 9; b Second side [cm] 12; C Angle between them [°] 120
+S Area [cm²] = a*b*sind(C)/2
+? 46.77
+|Equilateral triangle|Find everything from one side|equilateral-triangle equilateral-triangle-area
+a Side [cm] 6
+S Area [cm²] = sqrt(3)/4*a^2
+h Height [cm] = sqrt(3)/2*a
+P Perimeter [cm] = 3*a
+r Radius of the circle inside [cm] = a*sqrt(3)/6
+R Radius of the circle around [cm] = a/sqrt(3)
+? 15.59
+|Isosceles triangle|Find everything from the leg and base|isosceles-triangle isosceles-triangle-a isosceles-triangle-area isosceles-triangle-height
+a Leg [cm] 5; b Base [cm] 6
+: h0 = (need(2*a>b,"The legs are too short for this base."),sqrt(a^2-b^2/4))
+S Area [cm²] = b*h0/2
+h Height [cm] = h0
+P Perimeter [cm] = 2*a+b
+B Base angles [°] = deg(acos(b/(2*a)))
+A Top angle [°] = 180-2*deg(acos(b/(2*a)))
+? 12
+|Isosceles triangle angles|Find the other angles|isosceles-triangle-angles
+B Base angle [°] 50
+A Top angle [°] = 180-2*B
+? 80
+|Isosceles triangle side|Find a side from the height|isosceles-triangle-side
+h Height [cm] 4; b Base [cm] 6
+a Leg [cm] = sqrt(h^2+b^2/4)
+? 5
+45-45-90-triangle-calculator|45-45-90 triangle|Solve a right triangle with equal legs|triangle-45-45-90 isosceles-right-triangle isosceles-right-triangle-hypotenuse
+a Leg [cm] 5
+c Longest side [cm] = a*sqrt(2)
+S Area [cm²] = a^2/2
+P Perimeter [cm] = a*(2+sqrt(2))
+? 7.071
+30-60-90-triangle-calculator|30-60-90 triangle|Solve a half equilateral triangle|triangle-30-60-90
+a Shortest side [cm] 5
+b Middle side [cm] = a*sqrt(3)
+c Longest side [cm] = 2*a
+S Area [cm²] = a^2*sqrt(3)/2
+? 8.66
+|Special right triangles|Solve the two well-known right triangles|special-right-triangles
+k Triangle {30-60-90|45-45-90}; a Shortest side [cm] 4
+b Other short side [cm] = k==="45-45-90" ? a : a*sqrt(3)
+c Longest side [cm] = k==="45-45-90" ? a*sqrt(2) : 2*a
+? 6.928
+|Right triangle area|Find the area from two sides|right-triangle-area
+a First leg [cm] 6; b Second leg [cm] 8
+S Area [cm²] = a*b/2
+c Longest side [cm] = hypot(a,b)
+? 24
+|Right triangle perimeter|Add the sides of a right triangle|perimeter-of-a-right-triangle
+a First leg [cm] 6; b Second leg [cm] 8
+P Perimeter [cm] = a+b+hypot(a,b)
+? 24
+|Pythagorean triples|List whole number right triangles|pythagorean-triples
+m Longest side up to 50
+: L = {const o=[];const N=min(int(m),500);for(let a=1;a<N;a++)for(let b=a+1;b<N;b++){const c=sqrt(a*a+b*b);if(c>N)break;if(Number.isInteger(c))o.push([a,b,c,gcd(a,b)===1 ? "Yes" : "No"]);}return o;}
+n Triples = L.length
+table List = table(["a","b","c","No shared factor"],L.slice(0,200))
+? 20
+|Similar triangles|Find a missing side in a bigger copy|similar-triangles solve-similar-triangles triangle-scale-factor
+a Side of the first [cm] 4; b Same side of the second [cm] 10; c Another side of the first [cm] 6
+d That side of the second [cm] = c*b/a
+k Scale factor = b/a
+r Area is times bigger = (b/a)^2
+? 15
+|Triangle similarity|Check if two triangles have the same shape|triangle-similarity
+a Sides of the first #3,4,5; b Sides of the second #6,8,10
+: r = (need(a.length===3&&b.length===3,"Give three sides for each."),sorted(b).map((x,i)=>x/sorted(a)[i]))
+t Answer = max(...r)-min(...r)<1e-9*max(...r) ? "Similar" : "Not similar"
+k Scale factor = mean(r)
+? Similar
+|Similar right triangles|Check if two right triangles are similar|similar-right-triangles check-similarity-in-right-triangles
+a First triangle, one leg 3; b Its other leg 4; c Second triangle, one leg 9; d Its other leg 12
+r Answer = abs(a*d-b*c)<1e-9*abs(a*d)||abs(a*c-b*d)<1e-9*abs(a*c) ? "Similar" : "Not similar"
+? Similar
+|Triangle congruence|Check if two triangles are the same|triangle-congruence
+a Sides of the first #3,4,5; b Sides of the second #5,3,4
+r Answer = (need(a.length===3&&b.length===3,"Give three sides for each."),sorted(b).every((x,i)=>abs(x-sorted(a)[i])<1e-9*x)) ? "Congruent, by side-side-side" : "Not congruent"
+? Congruent, by side-side-side
+|Triangle proportionality|Use a line parallel to one side|triangle-proportionality-theorem
+a Upper part of the first side [cm] 4; b Lower part of it [cm] 6; c Upper part of the second side [cm] 5
+d Lower part of the second side [cm] = b*c/a
+? 7.5
+|Triangle midsegment|Find the lines joining the middles of the sides|midsegment-of-a-triangle
+a Side a [cm] 8; b Side b [cm] 10; c Side c [cm] 12
+m Midsegment next to a [cm] = a/2
+n Midsegment next to b [cm] = b/2
+o Midsegment next to c [cm] = c/2
+? 4
+|Centroid of a triangle|Find the balance point of a triangle|centroid-of-a-triangle
+a First corner x 0; b First corner y 0; c Second corner x 6; d Second corner y 0; e Third corner x 3; f Third corner y 9
+x Centroid x = (a+c+e)/3
+y Centroid y = (b+d+f)/3
+? 3
+|Circumcenter of a triangle|Find the centre of the circle around a triangle|circumcenter-of-a-triangle triangle-vertices
+a First corner x 0; b First corner y 0; c Second corner x 6; d Second corner y 0; e Third corner x 0; f Third corner y 8
+: D = 2*(a*(d-f)+c*(f-b)+e*(b-d))
+x Centre x = (need(D!==0,"The corners are on one line."),((a^2+b^2)*(d-f)+(c^2+d^2)*(f-b)+(e^2+f^2)*(b-d))/D)
+y Centre y = ((a^2+b^2)*(e-c)+(c^2+d^2)*(a-e)+(e^2+f^2)*(c-a))/D
+R Radius = hypot(a-((a^2+b^2)*(d-f)+(c^2+d^2)*(f-b)+(e^2+f^2)*(b-d))/D,b-((a^2+b^2)*(e-c)+(c^2+d^2)*(a-e)+(e^2+f^2)*(c-a))/D)
+? 3
+|Orthocenter|Find where the heights of a triangle meet|orthocenter
+a First corner x 0; b First corner y 0; c Second corner x 6; d Second corner y 0; e Third corner x 2; f Third corner y 4
+: M = [[e-c,f-d,a*(e-c)+b*(f-d)],[e-a,f-b,c*(e-a)+d*(f-b)]]
+: D = M[0][0]*M[1][1]-M[0][1]*M[1][0]
+x Meeting point x = (need(D!==0,"The corners are on one line."),(M[0][2]*M[1][1]-M[0][1]*M[1][2])/D)
+y Meeting point y = (M[0][0]*M[1][2]-M[0][2]*M[1][0])/D
+? 2
+|Triangle from coordinates|Find the area and perimeter from three corners|area-triangle-coordinates perimeter-of-a-triangle-with-vertices
+a First corner x 0; b First corner y 0; c Second corner x 4; d Second corner y 0; e Third corner x 0; f Third corner y 3
+S Area = abs(a*(d-f)+c*(f-b)+e*(b-d))/2
+P Perimeter = hypot(c-a,d-b)+hypot(e-c,f-d)+hypot(a-e,b-f)
+? 6
+|Triangle slope|Find the slopes of a triangle's sides|triangle-slope
+a First corner x 0; b First corner y 0; c Second corner x 4; d Second corner y 2; e Third corner x 1; f Third corner y 5
+m First to second = c===a ? "Straight up" : (d-b)/(c-a)
+n Second to third = e===c ? "Straight up" : (f-d)/(e-c)
+o Third to first = a===e ? "Straight up" : (b-f)/(a-e)
+? 0.5
+|Circumscribed circle|Find the circle around a triangle|circumscribed-circle
+a Side a [cm] 3; b Side b [cm] 4; c Side c [cm] 5
+R Radius [cm] = (need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle."),a*b*c/sqrt((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c)))
+r Radius of the circle inside [cm] = sqrt((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c))/(2*(a+b+c))
+? 2.5
+
+@math.angles rewind #0891b2
+|Complementary angles|Find the angle that makes 90°|complementary-angles
+A Angle [°] 35
+B Other angle [°] = 90-A
+? 55
+|Supplementary angles|Find the angle that makes 180°|supplementary-angles
+A Angle [°] 35
+B Other angle [°] = 180-A
+? 145
+|Clock angle|Find the angle between clock hands|clock-angle
+t Time @15:30
+: m = mins(t)%720
+A Smaller angle [°] = min(abs(m*0.5-m%60*6),360-abs(m*0.5-m%60*6))
+B Larger angle [°] = 360-min(abs(m*0.5-m%60*6),360-abs(m*0.5-m%60*6))
+? 75
+|Coterminal angle|Find angles that end in the same place|coterminal-angle
+A Angle [°] 420
+B Between 0 and 360 [°] = mod(A,360)
+m More of them = [-2,-1,1,2].map(k=>num(mod(A,360)+360*k)+"°").join(", ")
+? 60
+|Reference angle|Find the small angle to the x axis|reference-angle
+A Angle [°] 210
+R Reference angle [°] = {const x=mod(A,360);return x<=90 ? x : x<=180 ? 180-x : x<=270 ? x-180 : 360-x;}
+q Quarter = {const x=mod(A,360);return x%90===0 ? "On an axis" : ["First","Second","Third","Fourth"][floor(x/90)];}
+? 30
+|Degrees minutes seconds|Turn a decimal angle into minutes and seconds|decimal-to-minutes-degrees
+A Angle [°] 30.2636
+r Written out = {const s=round(abs(A)*3600,2);return `${A<0 ? "−" : ""}${floor(s/3600)}° ${floor(s%3600/60)}′ ${num(round(s%60,2))}″`;}
+? 30° 15′ 48.96″
+minutes-seconds-to-decimal-degrees-calculator|Minutes and seconds to degrees|Turn minutes and seconds into a decimal angle|minutes-to-decimals-degrees
+d Degrees 30; m Minutes 15; s Seconds 50
+A Angle [°] = sign(d||1)*(abs(d)+m/60+s/3600)
+? 30.264
+|Polygon angle|Find the angles of an even polygon|polygon-angle
+n Sides 6
+A Inside angle [°] = (n-2)*180/n
+E Outside angle [°] = 360/n
+S All inside angles together [°] = (n-2)*180
+? 120
+|Inscribed angle|Find an angle inside a circle|inscribed-angle
+A Angle at the centre [°] 80
+B Angle at the edge [°] = A/2
+? 40
+|Central angle|Find the angle of a slice from its arc|central-angle
+L Arc length [cm] 10; r Radius [cm] 8
+A Angle [°] = deg(L/r)
+R In radians = L/r
+? 71.62
+|Tangent angle|Find the angle between two tangents to a circle|tangent-angle
+r Radius [cm] 5; d Distance from the centre [cm] 13
+A Angle between the tangents [°] = 2*deg(asin(r/d))
+L Length of each tangent [cm] = sqrt(d^2-r^2)
+? 45.24
+|Pyramid angle|Find the slopes of a square pyramid|pyramid-angle
+a Side of the base [cm] 230; h Height [cm] 147
+F Slope of a face [°] = deg(atan(h/(a/2)))
+E Slope of an edge [°] = deg(atan(h/(a/sqrt(2))))
+? 51.96
+
+@math.circles globe #0f766e
+|Area of a circle|Find a circle's area|area-of-a-circle square-footage-circle square-inches-of-a-circle
+r Radius [cm] 5
+A Area [cm²] = PI*r^2
+? 78.54
+|Radius of a circle|Find the radius from the area|radius-of-a-circle
+A Area [cm²] 78.54
+r Radius [cm] = sqrt(A/PI)
+C Around [cm] = 2*sqrt(PI*A)
+? 5
+|Circle diameter|Find the diameter from the area|circle-diameter
+A Area [cm²] 78.54
+d Diameter [cm] = 2*sqrt(A/PI)
+? 10
+|Circumference to diameter|Find the width from the distance around|circumference-to-diameter
+C Around [cm] 31.4159
+d Diameter [cm] = C/PI
+? 10
+|Circumference to radius|Find the radius from the distance around|circumference-to-radius
+C Around [cm] 31.4159
+r Radius [cm] = C/(2*PI)
+? 5
+|Diameter to radius|Halve a diameter|diameter-to-radius
+d Diameter [cm] 12
+r Radius [cm] = d/2
+? 6
+|Arc length|Find the length of part of a circle|arc-length
+r Radius [cm] 10; A Angle [°] 60
+L Arc length [cm] = rad(A)*r
+c Straight across [cm] = 2*r*sind(A/2)
+S Slice area [cm²] = rad(A)*r^2/2
+? 10.47
+|Chord length|Find a straight line across a circle|chord-length
+r Radius [cm] 10; A Angle [°] 60
+c Chord [cm] = 2*r*sind(A/2)
+h Depth of the piece [cm] = r*(1-cosd(A/2))
+? 10
+|Sector area|Find the area of a slice|sector-area
+r Radius [cm] 10; A Angle [°] 60
+S Area [cm²] = PI*r^2*A/360
+? 52.36
+|Perimeter of a sector|Find the edge of a slice|perimeter-of-a-sector
+r Radius [cm] 10; A Angle [°] 60
+P Perimeter [cm] = 2*r+rad(A)*r
+? 30.47
+|Segment area|Find the area between a chord and the circle|segment-area
+r Radius [cm] 10; A Angle [°] 60
+S Area [cm²] = r^2/2*(rad(A)-sind(A))
+? 9.059
+|Semicircle|Find the area and edge of half a circle|semicircle-area
+r Radius [cm] 10
+S Area [cm²] = PI*r^2/2
+P Perimeter [cm] = PI*r+2*r
+? 157.1
+|Quarter circle|Find the area and edge of a quarter circle|quarter-circle quarter-circle-area quarter-circle-perimeter
+r Radius [cm] 10
+S Area [cm²] = PI*r^2/4
+P Perimeter [cm] = PI*r/2+2*r
+? 78.54
+|Circle theorems|Find angles in a circle|circle-theorems
+A Angle at the centre [°] 110
+B Angle at the edge on the same arc [°] = A/2
+C Opposite angle in a four-sided shape [°] = 180-A/2
+T Angle between tangent and chord [°] = A/2
+? 55
+|Square in a circle|Find the biggest square in a circle|square-in-a-circle
+r Circle radius [cm] 10
+a Square side [cm] = r*sqrt(2)
+S Square area [cm²] = 2*r^2
+p Share of the circle [%] = 200/PI
+? 14.14
+|Tangent of a circle|Find the line that just touches a circle|tangent-circle
+r Radius [cm] 5; d Distance from the centre [cm] 13
+L Tangent length [cm] = sqrt(d^2-r^2)
+? 12
+|Crescent|Find the area of a moon shape|crescent-area
+a Radius of the big circle [cm] 10; b Radius of the circle cut out [cm] 8; d Distance between centres [cm] 4
+: lens = d>=a+b ? 0 : d<=abs(a-b) ? PI*min(a,b)^2 : a^2*acos((d^2+a^2-b^2)/(2*d*a))+b^2*acos((d^2+b^2-a^2)/(2*d*b))-0.5*sqrt((-d+a+b)*(d+a-b)*(d-a+b)*(d+a+b))
+S Crescent area [cm²] = PI*a^2-lens
+o Overlap [cm²] = lens
+|String girdling Earth|Find the gap from a longer string|string-girdling
+x Extra string [m] 1
+g Gap all the way round [cm] = x/(2*PI)*100
+! The size of the ball does not matter: a football and the Earth get the same gap.
+? 15.92
+|Coin rotation paradox|Find how often a coin turns around another|coin-rotation-paradox
+R Radius of the still coin [mm] 10; r Radius of the rolling coin [mm] 10
+n Turns = R/r+1
+i Turns when rolling inside = abs(R/r-1)
+? 2
+|Pi|Estimate pi by drawing polygons|pi
+n Sides of the polygon 96
+l From inside = n*sin(PI/n)
+u From outside = n*tan(PI/n)
+p Pi = PI
+? 3.141
+|Ellipse|Find the area and edge of an ellipse|ellipse ellipse-area ellipse-circumference ellipse-perimeter
+a Half the long width [cm] 10; b Half the short width [cm] 6
+: h = ((a-b)/(a+b))^2
+S Area [cm²] = PI*a*b
+P Perimeter, about [cm] = PI*(a+b)*(1+3*h/(10+sqrt(4-3*h)))
+e Eccentricity = sqrt(1-(min(a,b)/max(a,b))^2)
+c Focus to centre [cm] = sqrt(abs(a^2-b^2))
+? 188.5
+
+@math.quads grid #b45309
+|Square area|Find a square's area|square-area
+a Side [cm] 6
+S Area [cm²] = a^2
+? 36
+|Square perimeter|Find the distance around a square|square-perimeter
+a Side [cm] 6
+P Perimeter [cm] = 4*a
+? 24
+|Square diagonal|Find the line across a square|square-diagonal
+a Side [cm] 6
+d Diagonal [cm] = a*sqrt(2)
+? 8.485
+|Rectangle|Find the area, edge and diagonal|rectangle length-width-area-rectangle square-feet-of-rectangle surface-area-of-a-rectangle
+a Length [cm] 8; b Width [cm] 5
+S Area [cm²] = a*b
+P Perimeter [cm] = 2*(a+b)
+d Diagonal [cm] = hypot(a,b)
+? 40
+|Rectangle perimeter|Find the distance around a rectangle|perimeter-of-rectangle
+a Length [cm] 8; b Width [cm] 5
+P Perimeter [cm] = 2*(a+b)
+? 26
+|Rectangle diagonal|Find the line across a rectangle|diagonal-of-rectangle
+a Length [cm] 8; b Width [cm] 6
+d Diagonal [cm] = hypot(a,b)
+? 10
+|Rectangle diagonal angle|Find the angles made by the diagonal|rectangle-diagonal-angle
+a Length [cm] 8; b Width [cm] 6
+A Angle with the length [°] = deg(atan(b/a))
+B Angle with the width [°] = deg(atan(a/b))
+C Angle where diagonals cross [°] = 2*deg(atan(min(a,b)/max(a,b)))
+? 36.87
+|Rectangle length|Find the length from the area|length-of-a-rectangle width-of-a-rectangle
+S Area [cm²] 40; b Known side [cm] 5
+a Other side [cm] = S/b
+P Perimeter [cm] = 2*(S/b+b)
+? 8
+|Rectangle sides|Find both sides from the area and perimeter|dimensions-of-a-rectangle length-and-width-of-rectangle-given-perimeter
+S Area [cm²] 40; P Perimeter [cm] 26
+: D = (P/2)^2-4*S
+a Length [cm] = (need(D>=0,"No rectangle fits these numbers."),(P/2+sqrt(D))/2)
+b Width [cm] = (P/2-sqrt(D))/2
+? 8
+|Rectangle perimeter from area|Find the edge from the area and one side|perimeter-of-a-rectangle-with-given-area
+S Area [cm²] 40; b Known side [cm] 5
+P Perimeter [cm] = 2*(S/b+b)
+? 26
+|Rectangle scale factor|Make a rectangle bigger or smaller|rectangle-scale-factor
+a Length [cm] 8; b Width [cm] 5; k Scale factor 1.5
+c New length [cm] = a*k
+d New width [cm] = b*k
+S New area [cm²] = a*b*k^2
+? 12
+|Parallelogram area|Find a parallelogram's area|parallelogram-area
+a Base [cm] 8; h Height [cm] 5
+S Area [cm²] = a*h
+? 40
+|Parallelogram perimeter|Find the edge of a parallelogram|parallelogram-perimeter
+a First side [cm] 8; b Second side [cm] 5
+P Perimeter [cm] = 2*(a+b)
+? 26
+|Rhombus|Find a rhombus's area and side|rhombus-area
+d First diagonal [cm] 6; e Second diagonal [cm] 8
+S Area [cm²] = d*e/2
+a Side [cm] = hypot(d,e)/2
+P Perimeter [cm] = 2*hypot(d,e)
+? 24
+|Kite|Find a kite shape's area|kite-area
+d First diagonal [cm] 6; e Second diagonal [cm] 10
+S Area [cm²] = d*e/2
+? 30
+|Trapezoid|Find a trapezoid's area|trapezoid area-of-a-trapezoid
+a First parallel side [cm] 10; b Second parallel side [cm] 6; h Height [cm] 4
+S Area [cm²] = (a+b)/2*h
+m Middle line [cm] = (a+b)/2
+? 32
+|Trapezoid angles|Find the missing angles|trapezoid-angle
+A Lower left angle [°] 70; B Lower right angle [°] 55
+D Upper left angle [°] = 180-A
+C Upper right angle [°] = 180-B
+? 110
+|Trapezoid height|Find the height from the area|trapezoid-height
+S Area [cm²] 32; a First parallel side [cm] 10; b Second parallel side [cm] 6
+h Height [cm] = 2*S/(a+b)
+? 4
+|Trapezoid midsegment|Find the middle line|trapezoid-midsegment
+a First parallel side [cm] 10; b Second parallel side [cm] 6
+m Middle line [cm] = (a+b)/2
+? 8
+|Trapezoid perimeter|Add the four sides|trapezoid-perimeter
+a First side [cm] 10; b Second side [cm] 5; c Third side [cm] 6; d Fourth side [cm] 5
+P Perimeter [cm] = a+b+c+d
+? 26
+|Trapezoid side|Find a parallel side from the area|trapezoid-side
+S Area [cm²] 32; a Known parallel side [cm] 10; h Height [cm] 4
+b Other parallel side [cm] = 2*S/h-a
+? 6
+|Isosceles trapezoid|Find everything for a trapezoid with equal legs|isosceles-trapezoid isosceles-trapezoid-area
+a Long side [cm] 10; b Short side [cm] 6; c Leg [cm] 5
+: H = (need(c>abs(a-b)/2,"The legs are too short."),sqrt(c^2-(a-b)^2/4))
+S Area [cm²] = (a+b)/2*H
+h Height [cm] = H
+P Perimeter [cm] = a+b+2*c
+d Diagonal [cm] = sqrt(a*b+c^2)
+? 36.66
+|Right trapezoid|Find everything for a trapezoid with a square corner|right-trapezoid right-trapezoid-area
+a Long side [cm] 10; b Short side [cm] 6; h Height [cm] 3
+S Area [cm²] = (a+b)/2*h
+c Slanted side [cm] = hypot(a-b,h)
+P Perimeter [cm] = a+b+h+hypot(a-b,h)
+? 24
+|Irregular trapezoid|Find the area from four sides|irregular-trapezoid-area
+a Long parallel side [cm] 10; b Short parallel side [cm] 6; c First leg [cm] 5; d Second leg [cm] 4
+: k = (need(a!==b,"The parallel sides must differ."),abs(a-b))
+: H = {const x=(k*k+c*c-d*d)/(2*k);need(c>abs(x),"These sides can not close.");return sqrt(c*c-x*x);}
+S Area [cm²] = (a+b)/2*H
+h Height [cm] = H
+? 31.22
+|Quadrilateral|Find the area of any four-sided shape|quadrilateral area-quadrilateral perimeter-quadrilateral
+a First side [cm] 5; b Second side [cm] 6; c Third side [cm] 7; d Fourth side [cm] 8; T Two opposite angles added [°] 180
+: s = (a+b+c+d)/2
+S Area [cm²] = sqrt((s-a)*(s-b)*(s-c)*(s-d)-a*b*c*d*cosd(T/2)^2)
+P Perimeter [cm] = a+b+c+d
+~ Bretschneider's formula. With 180° the corners lie on one circle.
+? 40.99
+
+@math.polygons star #be185d
+|Regular polygon|Find everything for an even polygon|regular-polygon regular-polygon-area regular-polygon-perimeter
+n Sides 6; a Side length [cm] 4
+S Area [cm²] = n*a^2/(4*tan(PI/n))
+P Perimeter [cm] = n*a
+A Inside angle [°] = (n-2)*180/n
+r Radius of the circle inside [cm] = a/(2*tan(PI/n))
+R Radius of the circle around [cm] = a/(2*sin(PI/n))
+d Lines between corners = n*(n-3)/2
+? 41.57
+|Perimeter|Add the sides of any shape|perimeter
+s Sides #5,6,7,8
+P Perimeter = sum(s)
+? 26
+|Pentagon|Find everything for an even pentagon|pentagon
+a Side [cm] 5
+S Area [cm²] = 5*a^2/(4*tan(PI/5))
+P Perimeter [cm] = 5*a
+d Diagonal [cm] = a*(1+sqrt(5))/2
+h Height [cm] = a*sqrt(5+2*sqrt(5))/2
+? 43.01
+|Hexagon|Find everything for an even hexagon|hexagon
+a Side [cm] 5
+S Area [cm²] = 3*sqrt(3)/2*a^2
+P Perimeter [cm] = 6*a
+D Corner to corner [cm] = 2*a
+d Flat to flat [cm] = sqrt(3)*a
+? 64.95
+|Heptagon|Find everything for an even seven-sided shape|heptagon heptagon-area
+a Side [cm] 5
+S Area [cm²] = 7*a^2/(4*tan(PI/7))
+P Perimeter [cm] = 7*a
+h Height [cm] = a/(2*tan(PI/14))
+? 90.85
+|Octagon|Find everything for an even octagon|octagon
+a Side [cm] 5
+S Area [cm²] = 2*(1+sqrt(2))*a^2
+P Perimeter [cm] = 8*a
+d Flat to flat [cm] = a*(1+sqrt(2))
+D Corner to corner [cm] = a/sin(PI/8)
+? 120.7
+|Decagon|Find everything for an even ten-sided shape|decagon decagon-area
+a Side [cm] 5
+S Area [cm²] = 10*a^2/(4*tan(PI/10))
+P Perimeter [cm] = 10*a
+D Corner to corner [cm] = a/sin(PI/10)
+? 192.4
+|Dodecagon|Find everything for an even twelve-sided shape|dodecagon dodecagon-area
+a Side [cm] 5
+S Area [cm²] = 3*(2+sqrt(3))*a^2
+P Perimeter [cm] = 12*a
+D Corner to corner [cm] = a/sin(PI/12)
+? 279.9
+|Irregular polygon area|Find the area from the corners|irregular-polygon-area
+x x of the corners in order #0,4,5,1; y y of the corners in order #0,0,3,4
+S Area = (pairs(x,y),abs(sum(x.map((v,i)=>v*y[(i+1)%y.length]-x[(i+1)%x.length]*y[i])))/2)
+P Perimeter = sum(x.map((v,i)=>hypot(x[(i+1)%x.length]-v,y[(i+1)%y.length]-y[i])))
+? 14.5
+|Centroid of a shape|Find the balance point of points or a polygon|centroid
+x x of the corners in order #0,4,4,0; y y of the corners in order #0,0,2,2
+: c = (pairs(x,y),x.map((v,i)=>v*y[(i+1)%y.length]-x[(i+1)%x.length]*y[i]))
+X Centroid x = sum(x.map((v,i)=>(v+x[(i+1)%x.length])*c[i]))/(3*sum(c))
+Y Centroid y = sum(y.map((v,i)=>(v+y[(i+1)%y.length])*c[i]))/(3*sum(c))
+? 2
+|Star shape|Find the area of an even star|star-shape
+n Points 5; R Centre to a tip [cm] 10; r Centre to an inner corner [cm] 4
+S Area [cm²] = n*R*r*sin(PI/n)
+P Around the edge [cm] = 2*n*sqrt(R^2+r^2-2*R*r*cos(PI/n))
+? 117.6
+|Euler's formula for solids|Check corners, edges and faces|eulers-formula-for-polyhedron
+V Corners 8; F Faces 6
+E Edges = V+F-2
+~ V − E + F = 2
+? 12
+|Moment of inertia of an area|Find how a shape resists bending|moment-of-inertia
+k Shape {Rectangle|Circle|Triangle}; b Width or diameter [cm] 10; h? Height [cm] 20
+: i = k==="Rectangle" ? b*h^3/12 : k==="Circle" ? PI*b^4/64 : b*h^3/36
+I Second moment of area [cm⁴] = i
+? 6666.7
+
+@math.solids building #6d28d9
+|Cube volume|Find a cube's volume|cube-volume cube-v-a-d
+a Side [cm] 5
+V Volume [cm³] = a^3
+A Surface [cm²] = 6*a^2
+d Corner to corner [cm] = a*sqrt(3)
+? 125
+|Cube surface area|Find the outside of a cube|cube-surface-area
+a Side [cm] 5
+A Surface [cm²] = 6*a^2
+? 150
+|Cuboid|Find the volume and outside of a box|cuboid cuboid-surface-area surface-area-rectangular-prism rectangular-prism
+l Length [cm] 6; w Width [cm] 4; h Height [cm] 3
+A Surface [cm²] = 2*(l*w+l*h+w*h)
+V Volume [cm³] = l*w*h
+d Corner to corner [cm] = sqrt(l^2+w^2+h^2)
+? 108
+|Rectangular prism volume|Find how much a box holds|rectangular-prism-volume
+l Length [cm] 6; w Width [cm] 4; h Height [cm] 3
+V Volume [cm³] = l*w*h
+L In litres [L] = l*w*h/1000
+? 72
+|Triangular prism|Find the volume of a tent shape|triangular-prism volume-of-a-triangular-prism
+b Triangle base [cm] 6; h Triangle height [cm] 4; l Length [cm] 10
+V Volume [cm³] = b*h/2*l
+? 120
+|Triangular prism surface area|Find the outside of a tent shape|surface-area-of-a-triangular-prism
+a Triangle side a [cm] 3; b Triangle side b [cm] 4; c Triangle side c [cm] 5; l Length [cm] 10
+: t = (need(a+b>c&&b+c>a&&a+c>b,"These sides can not close into a triangle."),sqrt((a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c))/4)
+A Surface [cm²] = 2*t+(a+b+c)*l
+L Sides only [cm²] = (a+b+c)*l
+? 132
+|Trapezoidal prism volume|Find the volume of a trough shape|trapezoidal-prism-volume
+a Long side [cm] 10; b Short side [cm] 6; h Height [cm] 4; l Length [cm] 20
+V Volume [cm³] = (a+b)/2*h*l
+? 640
+|Trapezoidal prism lateral area|Find the sides of a trough shape|lateral-area-trapezoidal-prism
+a First side [cm] 10; b Second side [cm] 5; c Third side [cm] 6; d Fourth side [cm] 5; l Length [cm] 20
+L Sides [cm²] = (a+b+c+d)*l
+? 520
+|Cylinder volume|Find how much a cylinder holds|cylinder-volume right-cylinder cubic-in-cylinder
+r Radius [cm] 5; h Height [cm] 10
+V Volume [cm³] = PI*r^2*h
+A Surface [cm²] = 2*PI*r*(r+h)
+? 785.4
+|Cylinder volume in gallons|Find the gallons in a tank|cylinder-volume-gallons
+d Diameter [in] 24; h Height [in] 36
+g US gallons = PI*d^2/4*h/231
+u UK gallons = PI*d^2/4*h/277.4194
+? 70.5
+|Cylinder volume in litres|Find the litres in a tank|cylinder-volume-liters
+d Diameter [cm] 60; h Height [cm] 90
+L Volume [L] = PI*d^2/4*h/1000
+? 254.5
+|Cylinder in cubic feet|Find the cubic feet in a cylinder|cubic-feet-cylinder
+d Diameter [ft] 4; h Height [ft] 6
+V Volume [ft³] = PI*d^2/4*h
+? 75.4
+|Cylinder in cubic yards|Find the cubic yards in a cylinder|cubic-yards-cylinder
+d Diameter [ft] 4; h Height [ft] 6
+V Volume [yd³] = PI*d^2/4*h/27
+? 2.793
+|Cylinder surface area|Find the outside of a cylinder|surface-area-of-cylinder lateral-surface-area-cylinder
+r Radius [cm] 5; h Height [cm] 10
+A Surface [cm²] = 2*PI*r*(r+h)
+L Side only [cm²] = 2*PI*r*h
+? 471.2
+|Cylinder height|Find the height from the volume|height-of-cylinder
+V Volume [cm³] 785.4; r Radius [cm] 5
+h Height [cm] = V/(PI*r^2)
+? 10
+|Cylinder radius|Find the width from the volume|radius-of-cylinder cylinder-diameter cylinder-circumference
+V Volume [cm³] 785.4; h Height [cm] 10
+r Radius [cm] = sqrt(V/(PI*h))
+d Diameter [cm] = 2*sqrt(V/(PI*h))
+C Around [cm] = 2*PI*sqrt(V/(PI*h))
+? 5
+|Hollow cylinder|Find the volume of a pipe's wall|hollow-cylinder-volume
+R Outside radius [cm] 6; r Inside radius [cm] 5; h Height [cm] 10
+V Volume [cm³] = PI*(R^2-r^2)*h
+? 345.6
+|Cone volume|Find how much a cone holds|cone-volume right-circular-cone
+r Radius [cm] 3; h Height [cm] 4
+V Volume [cm³] = PI*r^2*h/3
+s Slant height [cm] = hypot(r,h)
+A Surface [cm²] = PI*r*(r+hypot(r,h))
+? 37.7
+|Cone surface area|Find the outside of a cone|cone-surface-area lateral-area-of-cone
+r Radius [cm] 3; h Height [cm] 4
+A Surface [cm²] = PI*r*(r+hypot(r,h))
+L Side only [cm²] = PI*r*hypot(r,h)
+? 75.4
+|Cone height|Find the height from the volume|height-of-cone
+V Volume [cm³] 37.7; r Radius [cm] 3
+h Height [cm] = 3*V/(PI*r^2)
+? 4
+|Cone radius|Find the width from the volume|radius-of-cone diameter-of-cone
+V Volume [cm³] 37.7; h Height [cm] 4
+r Radius [cm] = sqrt(3*V/(PI*h))
+d Diameter [cm] = 2*sqrt(3*V/(PI*h))
+? 3
+|Cone slant height|Find the length down a cone's side|slant-height slant-height-of-cone
+r Radius [cm] 3; h Height [cm] 4
+s Slant height [cm] = hypot(r,h)
+? 5
+|Truncated cone|Find the volume and outside of a cut cone|truncated-cone truncated-cone-volume frustum-cone-area
+R Big radius [cm] 6; r Small radius [cm] 3; h Height [cm] 4
+V Volume [cm³] = PI*h/3*(R^2+R*r+r^2)
+s Slant height [cm] = hypot(R-r,h)
+A Surface [cm²] = PI*(R+r)*hypot(R-r,h)+PI*(R^2+r^2)
+L Side only [cm²] = PI*(R+r)*hypot(R-r,h)
+? 263.9
+|Sphere|Find everything about a ball|sphere
+r Radius [cm] 5
+V Volume [cm³] = 4/3*PI*r^3
+A Surface [cm²] = 4*PI*r^2
+C Around [cm] = 2*PI*r
+? 523.6
+|Sphere volume|Find how much a ball holds|sphere-volume
+d Diameter [cm] 10
+V Volume [cm³] = PI*d^3/6
+? 523.6
+|Sphere surface area|Find the outside of a ball|area-of-sphere
+r Radius [cm] 5
+A Surface [cm²] = 4*PI*r^2
+? 314.2
+|Sphere radius|Find a ball's radius from its volume|radius-of-sphere
+V Volume [cm³] 523.6
+r Radius [cm] = cbrt(3*V/(4*PI))
+? 5
+|Hemisphere volume|Find how much half a ball holds|volume-of-hemisphere
+r Radius [cm] 5
+V Volume [cm³] = 2/3*PI*r^3
+? 261.8
+|Hemisphere area|Find the outside of half a ball|area-of-hemisphere
+r Radius [cm] 5
+A Surface with the flat side [cm²] = 3*PI*r^2
+C Curved part [cm²] = 2*PI*r^2
+? 235.6
+|Ellipsoid volume|Find the volume of an egg shape|ellipsoid-volume
+a First half width [cm] 5; b Second half width [cm] 4; c Third half width [cm] 3
+V Volume [cm³] = 4/3*PI*a*b*c
+A Surface, about [cm²] = 4*PI*(((a*b)^1.6075+(a*c)^1.6075+(b*c)^1.6075)/3)^(1/1.6075)
+? 251.3
+|Torus volume|Find the volume of a ring shape|torus-volume
+R Centre to the middle of the tube [cm] 10; r Tube radius [cm] 3
+V Volume [cm³] = 2*PI^2*R*r^2
+? 1776.5
+|Torus surface area|Find the outside of a ring shape|torus-surface-area
+R Centre to the middle of the tube [cm] 10; r Tube radius [cm] 3
+A Surface [cm²] = 4*PI^2*R*r
+? 1184.4
+|Pyramid volume|Find the volume of any pyramid|pyramid-volume
+B Base area [cm²] 36; h Height [cm] 8
+V Volume [cm³] = B*h/3
+? 96
+|Square pyramid|Find everything about a square pyramid|square-pyramid right-square-pyramid surface-area-of-square-pyramid
+a Side of the base [cm] 6; h Height [cm] 4
+A Surface [cm²] = a^2+2*a*hypot(a/2,h)
+V Volume [cm³] = a^2*h/3
+s Slant height [cm] = hypot(a/2,h)
+? 96
+|Square pyramid volume|Find how much a square pyramid holds|square-pyramid-volume
+a Side of the base [cm] 6; h Height [cm] 4
+V Volume [cm³] = a^2*h/3
+? 48
+|Square pyramid height|Find the height from the volume or slant|height-of-a-square-pyramid
+V Volume [cm³] 48; a Side of the base [cm] 6
+h Height [cm] = 3*V/a^2
+? 4
+|Rectangular pyramid volume|Find how much a pyramid with an oblong base holds|rectangular-pyramid-volume
+l Base length [cm] 6; w Base width [cm] 4; h Height [cm] 5
+V Volume [cm³] = l*w*h/3
+? 40
+|Rectangular pyramid surface area|Find the outside of a pyramid with an oblong base|surface-area-of-a-rectangular-pyramid right-rectangular-pyramid
+l Base length [cm] 6; w Base width [cm] 4; h Height [cm] 5
+A Surface [cm²] = l*w+l*hypot(w/2,h)+w*hypot(l/2,h)
+L Sides only [cm²] = l*hypot(w/2,h)+w*hypot(l/2,h)
+? 79.63
+|Triangular pyramid volume|Find the volume of a pyramid on a triangle|triangular-pyramid-volume
+b Triangle base [cm] 6; t Triangle height [cm] 4; h Pyramid height [cm] 5
+V Volume [cm³] = b*t/2*h/3
+? 20
+|Tetrahedron volume|Find the volume of an even tetrahedron|tetrahedron-volume
+a Edge [cm] 6
+V Volume [cm³] = a^3/(6*sqrt(2))
+A Surface [cm²] = sqrt(3)*a^2
+h Height [cm] = a*sqrt(2/3)
+? 25.46
+|Hexagonal pyramid|Find the volume of a six-sided pyramid|hexagonal-pyramid volume-hexagonal-pyramid
+a Side of the base [cm] 4; h Height [cm] 9
+V Volume [cm³] = sqrt(3)/2*a^2*h
+B Base area [cm²] = 3*sqrt(3)/2*a^2
+? 124.7
+|Hexagonal pyramid surface area|Find the outside of a six-sided pyramid|hexagonal-pyramid-surface-area
+a Side of the base [cm] 4; h Height [cm] 9
+A Surface [cm²] = 3*sqrt(3)/2*a^2+3*a*sqrt(h^2+3*a^2/4)
+L Sides only [cm²] = 3*a*sqrt(h^2+3*a^2/4)
+? 157.3
+|Parallelepiped volume|Find the volume of a slanted box|volume-of-a-parallelepiped
+a First edge "2, 0, 0"; b Second edge "0, 3, 0"; c Third edge "1, 1, 4"
+V Volume = {const m=[a,b,c].map(t=>t.split(/[\s,]+/).filter(Boolean).map(unfrac));need(m.every(r=>r.length===3),"Give three numbers for each edge.");return abs(det(m));}
+? 24
+|Cross-sectional area|Find the cut face of a pipe or beam|cross-sectional-area
+k Shape {Round pipe|Solid round|Solid box|Box tube}; a Width or diameter [cm] 10; b? Height [cm] 10; t? Wall thickness [cm] 1
+A Area [cm²] = k==="Round pipe" ? PI/4*(a^2-(a-2*t)^2) : k==="Solid round" ? PI/4*a^2 : k==="Solid box" ? a*b : a*b-(a-2*t)*(b-2*t)
+? 28.27
+|Surface area to volume ratio|Compare the outside with the inside|surface-area-volume-ratio
+k Shape {Cube|Sphere}; a Side or diameter [cm] 5
+r Ratio [1/cm] = 6/a
+A Surface [cm²] = k==="Cube" ? 6*a^2 : PI*a^2
+V Volume [cm³] = k==="Cube" ? a^3 : PI/6*a^3
+? 1.2
+|Spiral length|Find the length of a roll of tape or hose|spiral-length
+D Outside diameter [cm] 10; d Inside diameter [cm] 4; t Thickness of a layer [mm] 0.5
+L Length [m] = PI*(D^2-d^2)/4/(t/10)/100
+n Turns = (D-d)/2/(t/10)
+? 13.19
+|Mobius strip|Find the paper needed for a Möbius strip|mobius-strip
+L Strip length [cm] 30; w Strip width [cm] 3
+A Area you can paint without lifting the brush [cm²] = 2*L*w
+E Length of its single edge [cm] = 2*L
+r Is it long enough to twist? = L/w>sqrt(3) ? "Yes" : "No, it must be more than 1.73 times as long as wide"
+? 180
+|Cycloid|Find the path of a point on a wheel|cycloid
+r Wheel radius [cm] 10
+L Length of one arch [cm] = 8*r
+S Area under one arch [cm²] = 3*PI*r^2
+w Width of an arch [cm] = 2*PI*r
+? 80
+|Catenary|Find the shape of a hanging chain|catenary-curve
+a Shape number a [m] 10; x Distance from the lowest point [m] 5
+y Height [m] = a*cosh(x/a)
+s Rise above the lowest point [m] = a*cosh(x/a)-a
+L Chain length to here [m] = a*sinh(x/a)
+? 11.28
+|Great circle distance|Find the shortest way between two places|great-circle
+a First latitude [°] 28.61; b First longitude [°] 77.21; c Second latitude [°] 51.51; d Second longitude [°] -0.13
+: h = sind((c-a)/2)^2+cosd(a)*cosd(c)*sind((d-b)/2)^2
+D Distance [km] = 2*6371*asin(sqrt(h))
+B Direction to start in [°] = mod(deg(atan2(sind(d-b)*cosd(c),cosd(a)*sind(c)-sind(a)*cosd(c)*cosd(d-b))),360)
+? 6712

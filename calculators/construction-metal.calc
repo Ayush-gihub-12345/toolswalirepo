@@ -1,0 +1,271 @@
+@construction.wood treePine #854d0e
+|Board foot|Find the board feet in timber and its price|board-foot
+n Pieces 5; t Thickness [in] 2; w Width [in] 6; l Length [ft] 8; p? Price per board foot [$] 4
+B Board feet = n*t*w*l/12
+C Cost [$] = n*t*w*l/12*p
+? 40
+|Lumber|Find the total length, volume and cost of timber|lumber
+n Pieces 20; t Thickness [mm] 45; w Width [mm] 95; l Length [m] 2.4; p? Price per metre [$] 3
+V Volume [m³] = n*t*w*l/1e6
+T Total length [m] = n*l
+C Cost [$] = n*l*p
+? 0.2052
+|Lumber weight|Find how much timber weighs|lumber-weight
+t Thickness [mm] 45; w Width [mm] 95; l Length [m] 2.4; n? Pieces 1; d Wood {Pine:510|Oak:740|Spruce:450|Cedar:370|Maple:700|Walnut:640|Fresh-cut pine:850}
+W Weight [kg] = t*w*l*n/1e6*d
+? 5.233
+|Log weight|Find how much a log weighs|log-weight
+d Diameter in the middle [cm] 40; l Length [m] 3; k Wood {Fresh oak:1010|Fresh pine:850|Fresh maple:800|Fresh birch:950|Dry oak:720|Dry pine:500}
+W Weight [kg] = PI/4*(d/100)^2*l*k
+V Volume [m³] = PI/4*(d/100)^2*l
+? 380.8
+|Wood beam span|Find how far a wooden beam can reach|wood-beam-span
+b Beam width [mm] 45; h Beam depth [mm] 220; s Spacing [cm] 40; q Total load [kN/m²] 2; f Allowed bending stress [MPa] 8; E Stiffness [GPa] 9; d Allowed sag: span divided by 300
+: w = q*s/100
+: I = b*h^3/12
+: x = sqrt(8*f*b*h^2/6/w)/1000
+: y = cbrt(384*E*1000*I/(5*w*d))/1000
+L Longest span [m] = min(x,y)
+r Limited by = x<y ? "Strength" : "Sag"
+! For planning only. Have an engineer or your local span tables confirm the size.
+|Miter angle|Find the saw angle for a frame of any shape|miter-angle
+n Sides 4
+a Saw angle [°] = 180/n
+c Corner angle [°] = (n-2)*180/n
+? 45
+|Bowl segments|Find the pieces for a segmented wooden bowl|bowl-segment
+D Ring outside diameter [mm] 200; n Pieces in the ring 12
+L Outside length of each piece [mm] = D*tan(PI/n)
+a Saw angle [°] = 180/n
+T Board length for the ring [mm] = n*D*tan(PI/n)
+? 53.59
+|Angle cut|Find the length of a cut across a board at an angle|angle-cut
+w Board width [mm] 100; a Angle from square [°] 45
+L Length of the cut [mm] = w/cosd(a)
+o Offset along the edge [mm] = w*tand(a)
+? 141.4
+|Arch|Find the radius of an arch from its width and height|arch
+w Width [cm] 120; h Height [cm] 30
+: R = (w^2/4+h^2)/(2*h)
+r Radius [cm] = R
+L Length of the curve [cm] = (h>R ? 2*PI-2*asin(w/2/R) : 2*asin(min(1,w/2/R)))*R
+? 75
+|Ladder angle|Find how far to set a ladder from the wall|ladder-angle
+h Height to reach [m] 4
+b Distance from the wall [m] = h/4
+L Ladder length [m] = hypot(h,h/4)
+a Angle [°] = deg(atan(4))
+! The 4 to 1 rule: one step out for every four up.
+? 1
+|Angle of depression|Find the angle looking down at something|angle-of-depression
+h Height above it [m] 50; d Distance along the ground [m] 100
+a Angle of depression [°] = deg(atan(h/d))
+s Straight-line distance [m] = hypot(h,d)
+? 26.57
+|Sag|Find the lowest point of a hanging cable|sag
+w Cable weight [N/m] 10; L Distance between supports [m] 50; T Pulling force [N] 5000
+s Sag [m] = w*L^2/(8*T)
+l Cable length [m] = L+8*(w*L^2/(8*T))^2/(3*L)
+? 0.625
+@construction.strength shield #475569
+|Beam deflection|Find how much a beam bends|beam-deflection
+t Beam {Held at both ends, load in the middle|Held at both ends, even load|Fixed at one end, load at the tip|Fixed at one end, even load}; F Total load [N] 5000; L Span [m] 3; E Young's modulus [GPa] 200; I Moment of inertia [cm⁴] 1000
+: k = {"Held at both ends, load in the middle":1/48,"Held at both ends, even load":5/384,"Fixed at one end, load at the tip":1/3,"Fixed at one end, even load":1/8}[t]
+d Deflection [mm] = k*F*L^3/(E*1e9*I*1e-8)*1000
+r Span divided by = L/(k*F*L^3/(E*1e9*I*1e-8))
+? 1.406
+|Beam load|Find the support forces and bending of a beam|beam-load
+L Span [m] 4; F Point load [kN] 10; a Distance from the left support [m] 1; w? Even load [kN/m] 0
+A Left support [kN] = F*(L-a)/L+w*L/2
+B Right support [kN] = F*a/L+w*L/2
+M Bending at the load [kN·m] = F*a*(L-a)/L+w*a*(L-a)/2
+? 7.5
+|Bending stress|Find the stress in a beam that bends|bending-stress
+M Bending moment [kN·m] 10; b Beam width [mm] 50; h Beam height [mm] 200
+s Bending stress [MPa] = 6*M*1e6/(b*h^2)
+S Section modulus [cm³] = b*h^2/6000
+? 30
+|Bolt torque|Find the torque to tighten a bolt|bolt-torque
+F Clamping force [kN] 20; d Bolt diameter [mm] 10; K Surface {Dry steel:0.2|Oiled:0.15|Plated:0.22|Waxed:0.12}
+T Torque [N·m] = K*d*F
+? 40
+|Bolt circle|Find where to drill holes around a circle|bolt-circle
+D Circle diameter [mm] 100; n Holes 6; a? First hole angle [°] 0
+c Distance between neighbours [mm] = D*sin(PI/n)
+table Hole positions = table(["Hole","X (mm)","Y (mm)"],Array.from({length:min(72,n)},(_,i)=>[i+1,(D/2*cosd(a+360*i/n)).toFixed(2),(D/2*sind(a+360*i/n)).toFixed(2)]))
+? 50
+|Thread|Find the depth and diameters of a screw thread|thread
+d Outside diameter [mm] 10; P Pitch [mm] 1.5
+m Inside diameter of the nut [mm] = d-1.082532*P
+p Pitch diameter [mm] = d-0.649519*P
+r Root diameter of the screw [mm] = d-1.226869*P
+t Tapping drill [mm] = d-P
+? 8.376
+|Thread pitch|Turn threads per inch into pitch|thread-pitch
+t Threads per inch 20
+P Pitch [mm] = 25.4/t
+? 1.27
+|Pitch diameter|Find a thread's pitch diameter|pitch-diameter
+d Outside diameter [mm] 10; P Pitch [mm] 1.5
+p Pitch diameter [mm] = d-0.649519*P
+? 9.026
+|Clearance hole|Find the hole size for a bolt to pass through|clearance-hole
+b Bolt {M3|M4|M5|M6|M8|M10|M12|M16|M20|M24}; f Fit {Normal:1|Close:0|Loose:2}
+D Hole diameter [mm] = ({M3:[3.2,3.4,3.6],M4:[4.3,4.5,4.8],M5:[5.3,5.5,5.8],M6:[6.4,6.6,7],M8:[8.4,9,10],M10:[10.5,11,12],M12:[13,13.5,14.5],M16:[17,17.5,18.5],M20:[21,22,24],M24:[25,26,28]}[b])[f]
+? 3.4
+|Countersink depth|Find how deep to drill a countersink|countersink-depth
+D Wanted top diameter [mm] 10; a Tool angle [°] 90; t? Flat tip of the tool [mm] 0
+d Depth [mm] = (D-t)/2/tand(a/2)
+? 5
+|Taper|Find the angle of a tapered part|taper
+D Large diameter [mm] 30; d Small diameter [mm] 20; L Length [mm] 100
+a Angle on each side [°] = deg(atan((D-d)/(2*L)))
+t Taper for each mm = (D-d)/L
+i Taper per foot [in] = (D-d)/L*12
+? 2.862
+|True position|Find how far a hole is from its perfect place|true-position
+x Off sideways [mm] 0.1; y Off lengthways [mm] 0.05; T? Allowed position [mm] 0.25
+p True position [mm] = 2*hypot(x,y)
+r Result = 2*hypot(x,y)<=T ? "Within the limit" : "Outside the limit"
+? 0.2236
+|K-factor|Find the K-factor of bent sheet metal|k-factor
+B Bend allowance [mm] 6.03; a Bend angle [°] 90; r Inside radius [mm] 3; t Thickness [mm] 2
+k K-factor = (B/rad(a)-r)/t
+? 0.419
+|Punch force|Find the force to punch a hole in metal|punch-force
+p Length of the cut edge [mm] 62.8; t Thickness [mm] 3; s Metal {Mild steel:350|Aluminium:180|Stainless steel:500|Copper:170}
+F Force [kN] = p*t*s/1000
+T Force in tonnes [t] = p*t*s/9806.65
+? 65.94
+|Rivet size|Find the rivet for two sheets of metal|rivet-size
+a Sheet 1 [mm] 2; b Sheet 2 [mm] 3
+d Rivet diameter [mm] = 3*max(a,b)
+L Rivet length [mm] = a+b+1.5*3*max(a,b)
+s Space between rivets [mm] = 3*3*max(a,b)
+! A common rule of thumb: three times the thicker sheet.
+? 9
+|Spindle speed|Find the rpm for drilling or milling|spindle-speed
+v Material (cutting speed in m/min) {Steel, 30:30|Aluminium, 150:150|Brass, 90:90|Wood, 300:300|Stainless steel, 15:15}; D Tool diameter [mm] 10
+n Spindle speed [rpm] = v*1000/(PI*D)
+? 954.9
+|Material removal rate|Find how fast a cutter removes metal|material-removal-rate
+w Cut width [mm] 10; d Cut depth [mm] 2; f Feed rate [mm/min] 500
+Q Material removed [cm³/min] = w*d*f/1000
+? 10
+|Welding|Find the weld metal and rods for a fillet weld|welding
+a Leg length [mm] 6; L Weld length [m] 5; e Method {Stick:0.65|MIG:0.95|TIG:1|Flux core:0.85}
+W Weld metal [kg] = a^2/2/1e6*L*7850
+r Rod or wire to buy [kg] = a^2/2/1e6*L*7850/e
+s Strength for each mm at 145 MPa [N] = 0.7071*a*145
+? 0.7065
+|Carbon equivalent|Find how easy a steel is to weld|carbon-equivalent
+C Carbon [%] 0.2; M Manganese [%] 1.2; r? Chromium [%] 0; m? Molybdenum [%] 0; v? Vanadium [%] 0; n? Nickel [%] 0; u? Copper [%] 0
+: e = C+M/6+(r+m+v)/5+(n+u)/15
+E Carbon equivalent [%] = e
+w Welding = band(e,[0.35,"Excellent"],[0.41,"Very good"],[0.46,"Good: warm it first"],[0.51,"Fair: warm it well"],["Poor"])
+? 0.4
+@construction.metal scale #57534e
+|Metal weight|Find the weight of a bar, tube, sheet or pipe|metal-weight
+s Shape {Sheet or flat bar|Round bar|Square bar|Round tube|Square tube}; m Metal {Steel:7850|Aluminium:2700|Stainless steel:7950|Copper:8960|Brass:8500|Titanium:4500|Cast iron:7200|Lead:11340}; a Width or outside diameter [mm] 50; t? Thickness (sheet or tube wall) [mm] 5; L Length [m] 2; n? Pieces 1
+: A = s==="Sheet or flat bar" ? a*t : s==="Round bar" ? PI/4*a^2 : s==="Square bar" ? a^2 : s==="Round tube" ? PI*(a-t)*t : 4*(a-t)*t
+W Weight [kg] = A/1e6*L*m*n
+p Weight for each metre [kg] = A/1e6*m
+? 3.925
+|Steel weight|Find the weight of steel bars, tubes and sheets|steel-weight
+s Shape {Round bar|Square bar|Flat bar or sheet|Round tube}; a Width or diameter [mm] 20; t? Thickness [mm] 3; L Length [m] 6; n? Pieces 1
+: A = s==="Round bar" ? PI/4*a^2 : s==="Square bar" ? a^2 : s==="Flat bar or sheet" ? a*t : PI*(a-t)*t
+W Weight [kg] = A/1e6*L*7850*n
+? 14.8
+|Aluminium weight|Find the weight of aluminium bars, tubes and sheets|aluminum-weight
+s Shape {Flat bar or sheet|Round bar|Square bar|Round tube}; a Width or diameter [mm] 100; t? Thickness [mm] 5; L Length [m] 2; n? Pieces 1
+: A = s==="Round bar" ? PI/4*a^2 : s==="Square bar" ? a^2 : s==="Flat bar or sheet" ? a*t : PI*(a-t)*t
+W Weight [kg] = A/1e6*L*2700*n
+? 2.7
+|Steel plate weight|Find the weight of a steel plate|steel-plate-weight plate-weight
+l Length [mm] 1000; w Width [mm] 1000; t Thickness [mm] 10; s Shape {Rectangle:1|Round or oval:0.785398}; n? Plates 1
+W Weight [kg] = l*w*t/1e9*7850*s*n
+? 78.5
+|Pipe weight|Find the weight of a pipe, empty or full of water|pipe-weight
+D Outside diameter [mm] 60.3; t Wall thickness [mm] 3.9; L Length [m] 6; m Pipe {Steel:7850|Copper:8960|Aluminium:2700|PVC:1400|Cast iron:7200}
+W Empty weight [kg] = PI*(D-t)*t/1e6*L*m
+F Weight full of water [kg] = PI*(D-t)*t/1e6*L*m+PI/4*(D-2*t)^2/1e6*L*998
+? 32.55
+|Weight of a solid block!|Find the weight of a box-shaped block from its size|size-to-weight-rectangular-cuboid
+l Length [cm] 10; w Width [cm] 10; h Height [cm] 10; d Density [kg/m³] 7850
+W Weight [kg] = l*w*h/1e6*d
+? 7.85
+@construction.services droplet #0284c7
+|Pipe volume|Find how much water a pipe holds|pipe-volume
+d Inside diameter [mm] 50; L Length [m] 10
+V Volume [L] = PI/4*(d/1000)^2*L*1000
+W Water weight [kg] = PI/4*(d/1000)^2*L*998
+? 19.63
+|Rolling offset|Find the pipe length for a bend that moves two ways|rolling-offset
+a Offset up [cm] 30; b Offset sideways [cm] 40; f Fitting angle {45°:45|60°:60|30°:30|22.5°:22.5}
+T Pipe between the bends [cm] = hypot(a,b)/sind(f)
+r Run [cm] = hypot(a,b)/tand(f)
+o True offset [cm] = hypot(a,b)
+? 70.71
+|Gallons per minute|Find a tap or shower's flow from a bucket test|gallons-per-minute
+V Bucket size [US gal] 1; t Seconds to fill [s] 24
+Q Flow [US gal/min] = V/t*60
+? 2.5
+|Litres per minute|Find a tap or pipe's flow from a bucket test|liters-per-minute
+V Bucket size [L] 10; t Seconds to fill [s] 50
+Q Flow [L/min] = V/t*60
+? 12
+|Fire flow|Find the water needed to fight a building fire|fire-flow
+l Building length [ft] 60; w Building width [ft] 40; f? Floors burning 1; p Part on fire [%] 100
+Q Water needed [US gal/min] = l*w/3*f*p/100
+! A quick estimate with the National Fire Academy rule.
+? 800
+|CFM|Find the air flow a room fan or hood needs|cfm
+l Room length [ft] 12; w Room width [ft] 10; h Ceiling height [ft] 8; n Room (air changes each hour) {Bathroom, 8:8|Kitchen, 15:15|Living room, 6:6|Garage, 10:10}
+Q Air flow [ft³/min] = l*w*h*n/60
+? 128
+|Air changes per hour|Find how often a room's air is replaced|air-changes-per-hour
+Q Air flow [m³/h] 300; l Room length [m] 5; w Room width [m] 4; h Ceiling height [m] 2.5
+n Air changes per hour = Q/(l*w*h)
+t Time for one change [min] = 60*l*w*h/Q
+? 6
+|Air conditioner size|Find the cooling a room needs|air-conditioner-room-size ac-tonnage
+A Room area [m²] 25; h? Ceiling height [m] 2.5; s Sun {Normal:1|Very sunny:1.1|Shaded:0.9}; p? People 2; k Kitchen {No:0|Yes:4000}
+: B = A*10.7639*20*h/2.5*s+max(0,p-2)*600+k
+C Cooling needed [BTU/h] = B
+t In tons [tons] = B/12000
+w In kilowatts [kW] = B/3412.142
+? 5382
+|Furnace size|Find the heating a home needs|furnace-size
+A Floor area [m²] 150; c Climate {Mild:95|Cool:125|Cold:150|Very cold:170}; e Furnace efficiency [%] 90
+H Heat needed [kW] = A*c/1000
+F Furnace input size [kW] = A*c/1000/(e/100)
+b In BTU per hour [BTU/h] = A*c*3.412142/(e/100)
+? 14.25
+|Boiler size|Find the boiler for heating and hot water|boiler-size
+A Floor area [m²] 100; q Home {Average insulation:80|Well insulated:50|Poorly insulated:120}; b Bathrooms 1
+P Boiler size [kW] = max(A*q/1000,b*24)
+h For heating alone [kW] = A*q/1000
+w For hot water alone [kW] = b*24
+! For a combi boiler that heats water as you use it. A heating engineer should confirm the size.
+? 24
+|Heat loss|Find the heat a room loses in winter|heat-loss
+w Outside wall area [m²] 25; u Wall U-value [W/(m²·K)] 0.3; g Window area [m²] 4; v Window U-value [W/(m²·K)] 1.4; r? Roof or ceiling area [m²] 20; k? Roof U-value [W/(m²·K)] 0.2; V Room volume [m³] 50; n Air changes each hour 0.5; T Temperature difference [°C change] 25
+Q Heat loss [W] = (w*u+g*v+r*k+0.33*n*V)*T
+? 633.75
+|Box fill|Find the electrical box size for your wires|box-fill junction-box-sizing
+n Wires (14 AWG) 4; m? Wires (12 AWG) 0; d? Switches or sockets 1; c Clamps inside {Yes:1|No:0}; g Earth wires {Yes:1|No:0}
+: b = m>0 ? 2.25 : 2
+V Smallest box [in³] = n*2+m*2.25+d*2*b+c*b+g*b
+! Follows the usual US counting rule. An electrician should check the final job.
+? 16
+|Floor area ratio|Find how much building a plot has|floor-area-ratio
+B Total floor area [m²] 300; P Plot area [m²] 500
+F Floor area ratio = B/P
+? 0.6
+|Border wall|Work out the concrete, trucks and cost of a very long wall|trump
+L Length [km] 1000; h Height [m] 9; t Thickness [cm] 30; p Price of concrete per m³ [$] 120
+V Concrete [m³] = L*1000*h*t/100
+C Concrete cost alone [$] = L*1000*h*t/100*p
+W Weight [t] = L*1000*h*t/100*2.4
+d Concrete trucks = ceil(L*1000*h*t/100/8)
+? 2700000

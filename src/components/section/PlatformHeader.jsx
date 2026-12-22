@@ -6,17 +6,16 @@ import SectionHeader from "@/components/section/SectionHeader";
 import ToolsHeader from "@/components/section/ToolsHeader";
 import { LANGUAGES } from "@/lib/lang";
 import { getTheme, THEMES } from "@/lib/theme";
-import { t } from "@/lib/i18n";
+import { t } from "@/lib/i18n-en";
 import { MAIN_HOST, THINK_HOST, sectionOfHost } from "@/lib/section-hosts";
 import { PLAYABLES } from "@/lib/playables";
-import { QUBIT_TOOLS } from "@/lib/qubit-tools";
 import { TOPICS, THINKERS } from "@/lib/think";
 
 /** Where this app's home and BookQubit's home are, from the address the reader is on. */
 export async function appAddresses(section, lang) {
   const host = (await headers()).get("host") || "";
   const ownHost = host === THINK_HOST ? section.segment === "think" : sectionOfHost(host) === section.segment && !/\.localhost/.test(host);
-  return { ownHost, mainHref: ownHost ? `https://${MAIN_HOST}/${lang}` : `/${lang}`, home: ownHost ? "/" : `/${lang}/${section.segment}` };
+  return { ownHost, mainHref: ownHost ? `https://${MAIN_HOST}/${lang}` : `/${lang}`, home: ownHost || section.id === "qubittools" ? "/" : `/${lang}/${section.segment}` };
 }
 
 // What each app's header search looks through: its own results page, or a short list filtered as you type.
@@ -24,7 +23,7 @@ function searchFor(id, base) {
   if (id === "comics") return { placeholder: "Search comics and manga", action: base };
   if (id === "anime") return { placeholder: "Search anime", action: base };
   if (id === "play") return { placeholder: "Find a game", items: PLAYABLES.map((g) => ({ title: g.title, sub: g.desc, href: `${base}/${g.slug}` })) };
-  if (id === "qubittools") return { placeholder: "Find a tool", items: QUBIT_TOOLS.map((x) => ({ title: x.name, sub: x.about, href: `${base}/${x.id}` })) };
+  if (id === "qubittools") return { placeholder: "Find a tool", tools: true }; // ToolsHeader already holds the list, so it is not sent again
   if (id === "think") return { placeholder: "Search ideas and thinkers", items: [...TOPICS.map((x) => ({ title: x.name, sub: x.line, href: `${base}/topics/${x.slug}` })), ...THINKERS.map((x) => ({ title: x.name, sub: x.line, href: `${base}/thinkers/${x.slug}` }))] };
   return null;
 }

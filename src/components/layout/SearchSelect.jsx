@@ -108,11 +108,11 @@ export default function SearchSelect({ label, value, options, onChange, placehol
           type="button"
           aria-haspopup="listbox"
           aria-expanded={open}
-          aria-labelledby={`${id}-label`}
+          aria-labelledby={`${id}-label ${id}-value`}
           onClick={() => setOpen((o) => !o)}
           className={`flex w-full items-center justify-between gap-2 text-start ${selectClass}`}
         >
-          <span className="truncate" data-no-translate="">{current?.label ?? value}</span>
+          <span id={`${id}-value`} className="truncate" data-no-translate="">{current?.label ?? value}</span>
           <Icon name="chevronDown" size={16} className={`shrink-0 text-[var(--muted)] transition ${open ? "rotate-180" : ""}`} />
         </button>
 

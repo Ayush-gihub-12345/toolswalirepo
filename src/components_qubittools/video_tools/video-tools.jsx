@@ -139,7 +139,7 @@ export function VideoScreenshot() {
 
   if (!src) return (
     <div className="grid gap-4">
-      <Dropzone multiple={false} accept="video/*" filter={isVideo} onFiles={(f) => { setEnd(""); setStart("0"); put(f); }} title="Drop a video here" hint="MP4, WebM or MOV. It stays in this browser." icon="play" />
+      <Dropzone multiple={false} accept="video/*" filter={isVideo} onFiles={(f) => { setEnd(""); setStart("0"); put(f); }} title="Drop a video here" hint="MP4, WebM or MOV." icon="play" />
       <ErrorNote>{err}</ErrorNote>
     </div>
   );
@@ -330,7 +330,7 @@ export function VideoCrop() {
 
   if (!src) return (
     <div className="grid gap-4">
-      <Dropzone multiple={false} accept="video/*" filter={isVideo} onFiles={(f) => { setEnd(""); setStart("0"); setCrop({ x: 0, y: 0, w: 1, h: 1 }); setRatio(0); put(f); }} title="Drop a video here" hint="MP4, WebM or MOV. It stays in this browser." icon="play" />
+      <Dropzone multiple={false} accept="video/*" filter={isVideo} onFiles={(f) => { setEnd(""); setStart("0"); setCrop({ x: 0, y: 0, w: 1, h: 1 }); setRatio(0); put(f); }} title="Drop a video here" hint="MP4, WebM or MOV." icon="play" />
       <ErrorNote>{err}</ErrorNote>
     </div>
   );

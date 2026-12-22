@@ -421,7 +421,7 @@ export function SendFiles() {
       {mode === "send" ? <Sender getIce={getIce} /> : <Receiver getIce={getIce} />}
       {relay === false && <p className="text-muted text-xs" role="status">The relay is not available right now, so devices on different networks may fail to connect. Devices on the same Wi-Fi still work.</p>}
       <p className="text-muted text-xs leading-relaxed">
-        How it works: you get a 6-digit code that works once and expires after 10 minutes. Your browser locks its connection details with that code before they reach our server, and our server only holds the locked data for those 10 minutes. The two browsers then connect and the files travel between them, encrypted, never through our server. When two devices on different networks cannot reach each other directly, the files go through a relay that only carries encrypted data it cannot read. If the relay is not set up, strict networks (some mobile data or office firewalls) may fail to connect; the same Wi-Fi always works.
+        How it works: you get a 6-digit code that works once and expires after 10 minutes. Type it on the other device, keep both pages open, and the files go across. Strict networks (some mobile data or office firewalls) may fail to connect; the same Wi-Fi always works.
       </p>
     </div>
   );

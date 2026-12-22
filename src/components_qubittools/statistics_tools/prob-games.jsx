@@ -87,8 +87,8 @@ export function CoinFlipper() {
 }
 
 // ─── Dice roller ───────────────────────────────────────────────────────────────
-export function DiceRoller() {
-  const [text, setText] = useState("2d6");
+export function DiceRoller({ start = "2d6" }) {
+  const [text, setText] = useState(start);
   const [times, setTimes] = useState("1");
   const [rolls, setRolls] = useState([]);
   const [history, setHistory] = useState([]);
@@ -191,7 +191,7 @@ export function RandomNumberGenerator() {
             <div className="flex flex-wrap gap-2"><CopyButton text={text} label="Copy numbers" /><button type="button" className="btn btn-soft btn-sm" onClick={make}>Generate again</button></div>
           </div>
         )}
-        <p className="text-muted mt-3 text-xs">Numbers come from your browser's secure random generator, the same source used for encryption keys.</p>
+        <p className="text-muted mt-3 text-xs">Every number has the same chance.</p>
       </Panel>
     </div>
   );

@@ -148,7 +148,7 @@ const VideoToScreenshot = () => {
               fontSize: "0.9rem",
             }}
           >
-            MP4, WebM, MOV — stays in your browser
+            MP4, WebM, MOV
           </p>
           <input
             ref={fileInputRef}

@@ -1,0 +1,369 @@
+& house-affordability-calculator home-affordability
+& rent-vs-buy-calculator rent-or-buy
+& repayment-calculator loan-repayment
+& auto-lease-calculator car-lease
+& student-loan-calculator student-loan-repayment-us
+& debt-to-income-ratio-calculator dti
+& va-mortgage-calculator va-loan
+& cash-back-or-low-interest-calculator cash-back
+
+@finance.homes home #b45309
+|28/36 rule|Check what home costs you can carry|28-36-rule
+i Income a month before tax [$] 6000; d? Other debt payments a month [$] 500
+m Most for housing a month [$] = min(i*0.28,i*0.36-d)
+a By the 28% rule [$] = i*0.28
+b By the 36% rule [$] = i*0.36-d
+? 1660
+|ARM mortgage|See payments when the rate changes|10-1-arm arm-mortgage
+P Loan [$] 300000; r First rate [%] 6; f Years at the first rate 10; q Rate after that [%] 8; n? Loan years 30
+: a = pmt(P,r/1200,n*12)
+: B = P*(1+r/1200)^(f*12)-a*((1+r/1200)^(f*12)-1)/(r/1200)
+p First payment a month [$] = a
+s Later payment a month [$] = pmt(B,q/1200,(n-f)*12)
+l Left to pay when it changes [$] = B
+? 1798.65
+|Balloon payment|Find the big last payment of a loan|balloon-payment partially-amortized-loan
+P Loan [$] 200000; r Rate a year [%] 6; n Payment worked out over years 30; b Balloon due after years 7
+: a = pmt(P,r/1200,n*12)
+B Balloon payment [$] = P*(1+r/1200)^(b*12)-a*((1+r/1200)^(b*12)-1)/(r/1200)
+p Payment a month [$] = a
+? 179274
+|Biweekly mortgage|See what paying every two weeks saves|biweekly-mortgage bi-weekly-mortgage-payment
+P Loan [$] 300000; r Rate a year [%] 6; n Years 30
+: a = pmt(P,r/1200,n*12)
+: k = -log(1-P*(r/2600)/(a/2))/log(1+r/2600)
+b Pay every two weeks [$] = a/2
+s Interest saved [$] = a*n*12-a/2*k
+y Paid off in years = k/26
+? 899.33
+|Interest-only mortgage|Find payments while you pay only interest|interest-only-mortgage
+P Loan [$] 300000; r Rate a year [%] 6; f Years of interest only 5; n? Loan years 30
+p Interest a month [$] = P*r/1200
+s Payment after that [$] = pmt(P,r/1200,(n-f)*12)
+? 1500
+|Mortgage interest|Add up all interest on a home loan|mortgage-interest
+P Loan [$] 300000; r Rate a year [%] 6; n Years 30
+i Interest in total [$] = pmt(P,r/1200,n*12)*n*12-P
+f Interest in the first month [$] = P*r/1200
+p Payment a month [$] = pmt(P,r/1200,n*12)
+? 347515
+|Mortgage comparison|Compare two home loans|mortgage-comparison
+P Loan [$] 300000; r First rate [%] 6; n First years 30; q Second rate [%] 5.5; m Second years 15
+a First payment a month [$] = pmt(P,r/1200,n*12)
+b Second payment a month [$] = pmt(P,q/1200,m*12)
+d Second costs less in total by [$] = pmt(P,r/1200,n*12)*n*12-pmt(P,q/1200,m*12)*m*12
+? 1798.65
+|Mortgage points|See if paying points is worth it|mortgage-points
+P Loan [$] 300000; r Rate without points [%] 6.5; q Rate with points [%] 6; k Points [%] 2; n Years 30
+: s = pmt(P,r/1200,n*12)-pmt(P,q/1200,n*12)
+m Months to break even = P*k/100/s
+s1 Saved a month [$] = s
+c Cost of the points [$] = P*k/100
+? 61.4
+|Mortgage penalty|Find the fee for leaving a home loan early|mortgage-penalty
+B Left to pay [$] 250000; r Your rate [%] 5; q Rate offered now [%] 3.5; m Months left in the term 24
+p Penalty [$] = max(B*r/100/4,B*max(0,r-q)/100*m/12)
+a Three months of interest [$] = B*r/100/4
+b Rate difference [$] = B*max(0,r-q)/100*m/12
+! Lenders have their own rules. Many charge the higher of the two.
+? 7500
+|PMI|Find mortgage insurance and when it ends|pmi
+H Home price [$] 300000; d Down payment [$] 30000; k Insurance rate a year [%] 0.6; r Loan rate [%] 6; n? Years 30
+: P = H-d
+: a = pmt(P,r/1200,n*12)
+m Insurance a month [$] = P/H>0.8 ? P*k/1200 : 0
+t Months until 80% is left = P/H>0.8 ? ceil(log((a-0.8*H*r/1200)/(a-P*r/1200))/log(1+r/1200)) : 0
+v Loan to value [%] = P/H*100
+? 135
+|LTV|Compare a loan with the home's value|ltv
+L Loan [$] 240000; V Home value [$] 300000
+r Loan to value [%] = L/V*100
+e Your share [$] = V-L
+? 80
+|CLTV|Add up all loans on one home|cltv
+a First loan [$] 200000; b Second loan [$] 40000; c? Credit line used [$] 0; V Home value [$] 300000
+r Combined loan to value [%] = (a+b+c)/V*100
+? 80
+|Cash-out refinance|Find the cash you can take from a home|cash-out-refinance
+V Home value [$] 400000; B Left to pay [$] 200000; k Most you may borrow [%] 80; f? Costs [%] 3; r New rate [%] 6; n? Years 30
+: L = V*k/100
+c Cash you get [$] = L-B-L*f/100
+p New payment a month [$] = pmt(L,r/1200,n*12)
+? 110400
+|Refinance break-even|See when a new loan pays off|refinance-break-even
+o Payment now [$] 1900; p New payment [$] 1700; c Costs [$] 5000
+m Months to break even = c/(o-p)
+y In years = c/(o-p)/12
+? 25
+|Earnest money|Find the deposit to show you are serious|earnest-money
+p Home price [$] 300000; k Deposit [%] 2
+d Deposit [$] = p*k/100
+? 6000
+|Gift of equity|Find the gift when family sells you a home|gift-of-equity
+v Home value [$] 300000; p Price you pay [$] 240000
+g Gift of equity [$] = v-p
+s As a down payment [%] = (v-p)/v*100
+? 60000
+|What to offer on a house|Work out a fair first offer|what-to-offer-on-a-house
+p Asking price [$] 300000; s Price of similar homes for each m² or sq ft [$] 190; a Size of this home 1500; r? Repairs needed [$] 10000; k? Room to talk [%] 3
+o Offer to start with [$] = (s*a-r)*(1-k/100)
+f Fair price [$] = s*a-r
+d Below the asking price [%] = (1-(s*a-r)*(1-k/100)/p)*100
+? 266750
+|Home value|Find a home's value after some years|home-value-us appreciation
+p Price now [$] 300000; g Price rise a year [%] 4; n Years 10
+v Value later [$] = p*(1+g/100)^n
+u Gain [$] = p*(1+g/100)^n-p
+? 444073
+|Price per square foot|Compare homes by size|price-per-sqft
+p Price [$] 300000; a Size [ft²] 1500
+r Price for a square foot [$] = p/a
+m Price for a square metre [$] = p/a*10.7639104
+? 200
+|Price per square metre|Compare homes by size in metres|price-per-square-meter
+p Price [$] 300000; a Size [m²] 120
+r Price for a square metre [$] = p/a
+f Price for a square foot [$] = p/a/10.7639104
+? 2500
+|Real estate commission|Find the agent's fee on a sale|real-estate-commission
+p Sale price [$] 300000; k Commission [%] 5; s? Share of the seller's agent [%] 50
+c Commission [$] = p*k/100
+a Seller's agent [$] = p*k*s/10000
+n Left for the seller [$] = p-p*k/100
+? 15000
+|Real estate commission with VAT|Add VAT to an agent's fee|real-estate-commission-vat
+p Sale price [$] 300000; k Commission [%] 3; v VAT [%] 20
+t Fee with VAT [$] = p*k/100*(1+v/100)
+x VAT [$] = p*k/100*v/100
+? 10800
+|True cost of commission|See what the agent's fee takes from your gain|true-cost-of-real-estate-commission
+p Sale price [$] 300000; b Left on the loan [$] 220000; k Commission [%] 6
+s Share of your money taken [%] = p*k/100/(p-b)*100
+c Commission [$] = p*k/100
+l You keep [$] = p-b-p*k/100
+? 22.5
+|Rental commission|Find the agent's fee on a rental|rental-commission
+r Rent a month [$] 1500; m Months in the contract 12; k Commission [%] 8
+c Commission [$] = r*m*k/100
+? 1440
+|Rent increase|Find the new rent after a rise|rent-increase
+r Rent now [$] 1200; i Rise [%] 5
+n New rent [$] = r*(1+i/100)
+y More a year [$] = r*i/100*12
+? 1260
+|Rent split|Share rent by room size|rent-split
+r Rent a month [$] 1800; a Room sizes #12,15,18; c? Shared space 30
+s Each pays [$] = a.map(x=>num(r*(x+c/a.length)/(sum(a)+c),7)).join(", ")
+? 528, 600, 672
+|Prorated rent|Find rent for part of a month|prorated-rent
+r Rent a month [$] 1200; d Days you stay 10; t Days in the month 30
+p Rent for these days [$] = r/t*d
+? 400
+|3 times the rent|See the income a landlord wants|3x-rent
+r Rent a month [$] 1500; k? Times the rent 3
+m Income needed a month [$] = r*k
+y Income needed a year [$] = r*k*12
+? 4500
+|Net effective rent|Find the real rent with empty months|net-effective-rent
+r Rent a month [$] 2000; m Months in the contract 12; f Months without rent 1; c? Cash gift [$] 0
+n Real rent a month [$] = (r*(m-f)-c)/m
+? 1833.33
+|Gross rent multiplier|Compare a price with its rent|gross-rent-multiplier
+p Price [$] 300000; r Rent a year [$] 30000
+g Multiplier = p/r
+? 10
+|Cap rate|Find the return of a rental home|cap-rate
+p Price [$] 300000; r Rent a year [$] 30000; v? Empty time [%] 5; c Costs a year [$] 8000
+k Cap rate [%] = (r*(1-v/100)-c)/p*100
+n Income after costs [$] = r*(1-v/100)-c
+? 6.833
+|Cash on cash return|Find the return on your own money|cash-on-cash-return
+f Cash left a year [$] 6000; i Your money put in [$] 75000
+r Return [%] = f/i*100
+? 8
+|Net operating income|Find what a property earns before loans|net-operating-income
+r Rent a year [$] 60000; o? Other income [$] 2000; v? Empty time [%] 5; c Costs a year [$] 20000
+n Net operating income [$] = r*(1-v/100)+o-c
+? 39000
+|Occupancy rate|Find the share of rooms in use|occupancy-rate
+u Rooms in use 85; t All rooms 100
+r Occupancy [%] = u/t*100
+? 85
+|Parking ratio|Find parking spaces for a building|parking-ratio
+s Parking spaces 200; a Building size [ft²] 50000
+r Spaces for each 1,000 sq ft = s/a*1000
+? 4
+|Commercial lease|Find rent for an office or shop|commercial-lease
+a Size [ft²] 2000; r Rent for a sq ft a year [$] 24; c? Shared costs for a sq ft a year [$] 6
+m Rent a month [$] = a*(r+c)/12
+y Rent a year [$] = a*(r+c)
+? 5000
+|Pag-IBIG housing loan|Find payments for a housing loan in the Philippines|pag-ibig-housing-loan
+P Loan [₱] 2000000; r Rate a year [%] 6.25; n Years 30
+m Payment a month [₱] = pmt(P,r/1200,n*12)
+i Income needed a month, at 35% [₱] = pmt(P,r/1200,n*12)/0.35
+t Interest in total [₱] = pmt(P,r/1200,n*12)*n*12-P
+! The rate depends on how long it is fixed, so put in the one you are offered.
+? 12314.34
+
+@finance.loans dollar #1d4ed8
+|EMI with a payment break|See what a payment holiday costs|moratorium-emi
+P Left to pay [$] 100000; r Rate a year [%] 9; n Months left 60; m Months without payment 3
+: Q = P*(1+r/1200)^m
+e New payment a month [$] = pmt(Q,r/1200,n)
+o Payment before [$] = pmt(P,r/1200,n)
+x Extra interest [$] = (pmt(Q,r/1200,n)-pmt(P,r/1200,n))*n
+? 2122.86
+|Bike EMI|Find monthly payments for a bike|bike-emi
+p Bike price [$] 2000; d? Down payment [$] 400; r Rate a year [%] 10; n Months 24
+e Payment a month [$] = pmt(p-d,r/1200,n)
+i Interest in total [$] = pmt(p-d,r/1200,n)*n-(p-d)
+? 73.83
+|Car affordability|Find the car price you can pay|car-affordability
+m Payment you can make a month [$] 400; r Rate a year [%] 7; n Months 60; d? Down payment [$] 3000; t? Sales tax [%] 6
+p Car price [$] = (m*(1-(1+r/1200)^-n)/(r/1200)+d)/(1+t/100)
+l Loan [$] = m*(1-(1+r/1200)^-n)/(r/1200)
+? 21888
+|Car refinance|See what a new car loan saves|car-refinance
+B Left to pay [$] 15000; a Payment now [$] 400; k Months left 42; r New rate [%] 5; n New months 42; f? Costs [$] 100
+s Saved in total [$] = a*k-pmt(B,r/1200,n)*n-f
+p New payment [$] = pmt(B,r/1200,n)
+? 318.09
+|Car depreciation|Find what a car is worth later|car-depreciation
+p Price new [$] 30000; f First year loss [%] 20; g Loss each year after [%] 15; n Years 5
+v Value [$] = n<1 ? p*(1-f/100*n) : p*(1-f/100)*(1-g/100)^(n-1)
+l Lost [$] = p-(n<1 ? p*(1-f/100*n) : p*(1-f/100)*(1-g/100)^(n-1))
+? 12528
+|Lease mileage|See if you will pay for extra miles|lease-mileage
+a Allowed a year 12000; n Lease months 36; d Driven so far 20000; m Months so far 18; c Price for each extra mile or km [$] 0.25
+x Extra cost at the end [$] = max(0,d/m*n-a*n/12)*c
+e Distance at the end = d/m*n
+l You can still drive a month = max(0,(a*n/12-d)/(n-m))
+? 1000
+|Money factor|Turn a lease factor into a yearly rate|money-factor
+f Money factor 0.0025
+r Rate a year [%] = f*2400
+? 6
+|RV loan|Find payments for a motorhome|rv-loan
+p Price [$] 60000; d? Down payment [$] 12000; r Rate a year [%] 8; n Years 15
+m Payment a month [$] = pmt(p-d,r/1200,n*12)
+i Interest in total [$] = pmt(p-d,r/1200,n*12)*n*12-(p-d)
+? 458.71
+|Land loan|Find payments for land|land-loan-payment
+p Land price [$] 80000; d Down payment [%] 25; r Rate a year [%] 8; n Years 15
+m Payment a month [$] = pmt(p*(1-d/100),r/1200,n*12)
+i Interest in total [$] = pmt(p*(1-d/100),r/1200,n*12)*n*12-p*(1-d/100)
+? 573.39
+|Home improvement loan|Find payments for work on your home|home-improvement-loan
+c Cost of the work [$] 20000; o? Paid by you [$] 5000; r Rate a year [%] 9; n Months 60; v? Value added [%] 60
+m Payment a month [$] = pmt(c-o,r/1200,n)
+t Real cost of the work [$] = pmt(c-o,r/1200,n)*n+o
+g Value added [$] = c*v/100
+? 311.38
+|Loan balance|Find what is left on a loan|loan-balance
+P Loan [$] 200000; r Rate a year [%] 6; n Months in total 360; k Payments made 60
+: a = pmt(P,r/1200,n)
+B Left to pay [$] = P*(1+r/1200)^k-a*((1+r/1200)^k-1)/(r/1200)
+i Interest paid so far [$] = a*k-(P-(P*(1+r/1200)^k-a*((1+r/1200)^k-1)/(r/1200)))
+? 186109
+|Loan comparison|Compare two loans|loan-comparison
+P Loan [$] 20000; r First rate [%] 7; n First months 60; f? First fee [$] 0; q Second rate [%] 6; m Second months 48; g? Second fee [$] 300
+: a = pmt(P,r/1200,n)
+: b = pmt(P,q/1200,m)
+w Cheaper loan = a*n+f<b*m+g ? "First" : "Second"
+d Difference in total [$] = abs(a*n+f-b*m-g)
+a1 First payment a month [$] = a
+b1 Second payment a month [$] = b
+? Second
+|Loan interest|Find interest on a loan|loan-interest
+P Loan [$] 10000; r Rate a year [%] 8; n Months 36
+i Interest in total [$] = pmt(P,r/1200,n)*n-P
+f Interest in the first month [$] = P*r/1200
+? 1281.09
+|Early loan payoff|See what extra payments save|early-loan-payoff
+P Left to pay [$] 20000; r Rate a year [%] 7; m Payment a month [$] 400; e Extra a month [$] 100
+: N = x=>-log(1-P*r/1200/x)/log(1+r/1200)
+s Interest saved [$] = m*N(m)-(m+e)*N(m+e)
+k Months sooner = N(m)-N(m+e)
+t Months with extra = N(m+e)
+? 870
+|Deferred payment loan|See a loan that starts later|deferred-payment-loan
+P Loan [$] 10000; r Rate a year [%] 6; d Months before you pay 12; n Months of payments 48
+m Payment a month [$] = pmt(P*(1+r/1200)^d,r/1200,n)
+b Owed when payments start [$] = P*(1+r/1200)^d
+? 249.33
+|Payday loan|Find the real rate of a payday loan|payday-loan
+P Loan [$] 500; f Fee [$] 75; d Days 14
+a Rate a year [%] = f/P*365/d*100
+t To pay back [$] = P+f
+? 391.07
+|Balance transfer|See what moving card debt saves|balance-transfer
+B Card debt [$] 5000; r Card rate [%] 22; f Transfer fee [%] 3; q Offer rate [%] 0; m Months of the offer 15
+: s = B*(1+f/100)
+p Payment a month to clear it [$] = pmt(s,q/1200,m)
+v Saved [$] = pmt(B,r/1200,m)*m-pmt(s,q/1200,m)*m
+? 343.33
+|Credit card interest|Find interest on a card for a month|credit-card-interest finance-charge
+B Card debt [$] 2000; r Rate a year [%] 22; d? Days in the month 30
+i Interest [$] = B*r/36500*d
+y If never paid, a year [$] = B*((1+r/36500)^365-1)
+? 36.16
+|Credit card minimum payment|See how long minimum payments take|credit-card-minimum-payment
+B Card debt [$] 3000; r Rate a year [%] 20; k Minimum [%] 3; f? Never less than [$] 25
+: R = {let b=B,n=0,t=0;while(b>0.005&&n<1200){const i=b*r/1200,p=Math.min(b+i,Math.max(f,b*k/100));if(p<=i)return [Infinity,Infinity,0];b+=i-p;t+=i;n++;}return [n,t,b];}
+p First payment [$] = max(f,B*k/100)
+n Months to pay it off = isFinite(R[0]) ? R[0] : "Never, the minimum is too small"
+i Interest in total [$] = isFinite(R[1]) ? R[1] : "No end"
+? 90
+|Credit utilization|Find how much of your credit you use|credit-utilization
+b Card debts #500,1200; l Card limits #3000,5000
+u Credit used [%] = (pairs(b,l),sum(b)/sum(l)*100)
+t Owe this much for 30% [$] = sum(l)*0.3
+? 21.25
+|Debt snowball or avalanche|Pay the smallest or dearest debt first|debt-avalanche debt-snowball
+b Debts #1000,4000,2500; r Rates a year [%] #12,22,18; m Minimum payments #30,100,70; e Extra a month [$] 200
+: run = {const go=(by)=>{const B=[...b],o=b.map((_,i)=>i).sort(by);let n=0,t=0;while(B.some(x=>x>0.005)&&n<1200){let left=sum(m)+e;for(const i of o){const c=B[i]*r[i]/1200;t+=c;B[i]+=c;}for(const i of o){const p=Math.min(B[i],m[i]);B[i]-=p;left-=p;}for(const i of o){const p=Math.min(B[i],left);B[i]-=p;left-=p;}n++;}return [n,t];};return [go((x,y)=>r[y]-r[x]),go((x,y)=>b[x]-b[y])];}
+s Avalanche saves [$] = (pairs(b,r),pairs(b,m),run[1][1]-run[0][1])
+a Interest with the highest rate first (avalanche) [$] = run[0][1]
+c Interest with the smallest debt first (snowball) [$] = run[1][1]
+n Months, avalanche = run[0][0]
+k Months, snowball = run[1][0]
+|Total debt|Add up everything you owe|debt
+h Home loan [$] 150000; c? Car loan [$] 12000; k? Cards [$] 3000; s? Student loans [$] 20000; o? Other [$] 0; i? Income a year [$] 60000
+t Total debt [$] = h+c+k+s+o
+r Compared with a year of income [%] = (h+c+k+s+o)/i*100
+? 185000
+|Student loan forgiveness|See what is left to forgive|student-loan-forgiveness
+P Loan [$] 40000; r Rate a year [%] 6; m Payment a month [$] 250; n Months until forgiven 120
+: B = max(0,P*(1+r/1200)^n-m*((1+r/1200)^n-1)/(r/1200))
+f Forgiven [$] = B
+t Paid by you [$] = m*n
+! Works for any plan where the rest is dropped after a set number of payments. Check that your plan allows it.
+? 31806
+|Effective interest rate|Find the real rate with compounding|effective-interest-rate ear effective-annual-yield apy
+r Rate a year [%] 6; k Added {Monthly:12|Daily:365|Every 3 months:4|Every 6 months:2|Yearly:1}
+e Real rate a year [%] = ((1+r/100/k)^k-1)*100
+? 6.1678
+|Equivalent rate|Turn a rate into another compounding|equivalent-rate
+r Rate a year [%] 6; k Added now {Monthly:12|Daily:365|Every 3 months:4|Every 6 months:2|Yearly:1}; m Added instead {Yearly:1|Every 6 months:2|Every 3 months:4|Monthly:12|Daily:365}
+e Same as [%] = m*((1+r/100/k)^(k/m)-1)*100
+? 6.1678
+|Blended rate|Find one rate for many loans|blended-rate
+b Loans [$] #200000,50000; r Rates [%] #4,9
+w Blended rate [%] = (pairs(b,r),sum(b.map((x,i)=>x*r[i]))/sum(b))
+y Interest a year [$] = sum(b.map((x,i)=>x*r[i]))/100
+? 5
+|Interest per day|Find interest for one day|interest-per-day
+P Amount [$] 10000; r Rate a year [%] 8; d? Days in the year 365
+i Interest a day [$] = P*r/100/d
+? 2.1918
+|Post-judgment interest|Find interest on a court award|post-judgment-interest
+P Award [$] 10000; r Rate a year [%] 4.5; a From @2026-01-01; b To @2026-12-31; p? Paid already [$] 0
+i Interest [$] = (P-p)*r/100*(day(b)-day(a))/365
+t Total to pay [$] = (P-p)*(1+r/100*(day(b)-day(a))/365)
+? 448.77
+|DSCR|See if income covers loan payments|dscr
+n Income after costs a year [$] 120000; d Loan payments a year [$] 96000
+r DSCR = n/d
+k Meaning = band(n/d,[1,"Not enough to pay the loan"],[1.25,"Just enough"],["Safe for most lenders"])
+? 1.25

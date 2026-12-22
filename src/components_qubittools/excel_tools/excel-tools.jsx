@@ -86,7 +86,7 @@ function BookDrop({ b, accept, title = "Drop your Excel file here", hint, childr
   return (
     <div className="grid gap-3">
       <ErrorNote>{b.error}</ErrorNote>
-      <Dropzone multiple={false} accept={accept} filter={accept === BOOK_ACCEPT ? isBook : isSheetFile} onFiles={(f) => b.load(f[0])} title={b.busy ? "Opening your file…" : title} hint={hint || "Excel (.xlsx, .xls, .xlsm, .xlsb) or OpenDocument (.ods). Your file stays on your device."} icon="grid" />
+      <Dropzone multiple={false} accept={accept} filter={accept === BOOK_ACCEPT ? isBook : isSheetFile} onFiles={(f) => b.load(f[0])} title={b.busy ? "Opening your file…" : title} hint={hint || "Excel (.xlsx, .xls, .xlsm, .xlsb) or OpenDocument (.ods)."} icon="grid" />
       {children}
     </div>
   );
@@ -462,7 +462,7 @@ export function SplitExcel() {
   });
   return (
     <div className="grid gap-5">
-      <BookDrop b={b} accept={BOOK_ACCEPT} title="Drop a workbook to split" hint="Every sheet becomes its own Excel file. Your file stays on your device." />
+      <BookDrop b={b} accept={BOOK_ACCEPT} title="Drop a workbook to split" hint="Every sheet becomes its own Excel file." />
       {b.book && (
         <>
           <FileBar b={b} />

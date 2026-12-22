@@ -1,0 +1,504 @@
+@physics.motion gauge #0369a1
+|Acceleration|Work out acceleration from a change in speed over time|magnitude-of-acceleration
+u Starting speed [m/s] 0; v Final speed [m/s] 27; t Time taken [s] 6
+a Acceleration [m/s²] = (v-u)/t
+g Compared with gravity [× g] = a/g0
+? 4.5
+|Magnitude of acceleration from components!|Combine the x, y and z parts of an acceleration into one size and direction
+x X component [m/s²] 3; y Y component [m/s²] 4; z? Z component [m/s²] 0
+a Magnitude [m/s²] = hypot(x,y,z)
+d Direction in the xy plane [°] = deg(atan2(y,x))
+? 5
+|Velocity|Find average velocity from the distance covered and the time taken|speed-distance-time average-velocity
+s Distance [m] 100; t Time [s] 9.58
+v Velocity [m/s] = s/t
+? 10.438
+|Displacement|Find how far something moves from its starting speed, acceleration and time
+u Starting speed [m/s] 5; a Acceleration [m/s²] 2; t Time [s] 10
+s Displacement [m] = u*t+a*t^2/2
+v Final speed [m/s] = u+a*t
+? 150
+|SUVAT|Use the equations of motion for constant acceleration to find displacement and final speed|equations-of-motion
+u Initial velocity u [m/s] 0; a Acceleration a [m/s²] 9.81; t Time t [s] 3
+s Displacement s [m] = u*t+a*t^2/2
+v Final velocity v [m/s] = u+a*t
+w Average velocity [m/s] = u+a*t/2
+? 44.145
+|Free fall|Find the speed and distance of a dropped object after a given time|free-fall-distance free-fall-velocity
+t Time falling [s] 3; g Gravity [m/s²] 9.80665
+h Distance fallen [m] = g*t^2/2
+v Speed [m/s] = g*t
+! Air resistance is left out, so light or fast objects fall more slowly than this.
+? 44.13
+|Free fall time|Find how long an object takes to fall from a height and how fast it lands|free-fall-height
+h Height [m] 20; g Gravity [m/s²] 9.80665
+t Fall time [s] = sqrt(2*h/g)
+v Landing speed [m/s] = sqrt(2*g*h)
+? 2.0196
+|Free fall with air resistance|Work out a fall that includes drag, with terminal speed, fall time and landing speed|free-fall-air-resistance
+m Mass [kg] 75; h Height [m] 1000; k Drag factor k = ½ρCdA [kg/m] 0.24; g Gravity [m/s²] 9.80665
+: vt = sqrt(m*g/k)
+v Landing speed [m/s] = vt*sqrt(1-exp(-2*k*h/m))
+t Fall time [s] = vt/g*acosh(exp(k*h/m))
+w Terminal speed [m/s] = vt
+|Speed|Find speed from a distance and the hours and minutes it took|speed
+d Distance [km] 150; h Hours 1; m Minutes 30
+V Speed [km/h] = d/(h+m/60)
+k Speed in mph [mph] = d/1.609344/(h+m/60)
+s Speed in metres per second [m/s] = d/3.6/(h+m/60)
+p Minutes for each km [min] = (h*60+m)/d
+~ speed = distance ÷ time
+? 100
+|Terminal velocity|Find the steady speed a falling object reaches when drag balances its weight
+m Mass [kg] 75; A Frontal area [m²] 0.7; C Drag coefficient 1; r Air density [kg/m³] 1.225; g Gravity [m/s²] 9.80665
+v Terminal velocity [m/s] = sqrt(2*m*g/(r*C*A))
+? 41.42
+|Projectile motion|Find the range, height and flight time of anything thrown or launched|range-projectile-motion maximum-height-projectile-motion time-of-flight-projectile-motion trajectory-projectile-motion projectile-motion-experiment
+v Launch speed [m/s] 20; a Launch angle [°] 45; h? Launch height [m] 0; g Gravity [m/s²] 9.80665
+: T = (v*sind(a)+sqrt((v*sind(a))^2+2*g*h))/g
+R Range [m] = v*cosd(a)*T
+H Greatest height [m] = h+(v*sind(a))^2/(2*g)
+t Flight time [s] = T
+w Landing speed [m/s] = sqrt(v^2+2*g*h)
+~ R = v·cos(a) × (v·sin(a) + √((v·sin(a))² + 2gh)) ÷ g
+? 40.79
+|Horizontal projectile motion|Find how far something travels when it leaves a height moving sideways
+v Horizontal speed [m/s] 10; h Height [m] 20; g Gravity [m/s²] 9.80665
+R Distance travelled [m] = v*sqrt(2*h/g)
+t Time in the air [s] = sqrt(2*h/g)
+w Landing speed [m/s] = sqrt(v^2+2*g*h)
+? 20.196
+|Car jump distance|Estimate how far a car flies off a ramp at a given speed and angle
+v Speed [km/h] 80; a Ramp angle [°] 15; h? Take-off height above landing [m] 1
+: s = v/3.6
+: t = (s*sind(a)+sqrt((s*sind(a))^2+2*g0*h))/g0
+R Jump distance [m] = s*cosd(a)*t
+q Time in the air [s] = t
+! For learning only. Real jumps also depend on drag, suspension and how the car turns in the air.
+|Stopping distance|Find the distance a car needs to stop, including the driver's reaction time|braking-distance
+v Speed [km/h] 50; r Reaction time [s] 1.5; f Tyre grip {Dry road:0.7|Wet road:0.4|Snow:0.2|Ice:0.1}; g? Road slope (uphill positive) [%] 0
+: s = v/3.6
+d Stopping distance [m] = s*r+s^2/(2*g0*(f+g/100))
+b Braking distance [m] = s^2/(2*g0*(f+g/100))
+x Reaction distance [m] = s*r
+? 34.88
+|Reaction time|Turn how far you caught a dropped ruler into your reaction time
+d Distance the ruler fell [cm] 20
+t Reaction time [s] = sqrt(2*d/100/g0)
+? 0.202
+|Quarter mile time|Estimate a car's quarter mile time and trap speed from its weight and power|quarter-mile
+w Weight with driver [lb] 3500; p Power at the wheels [hp] 300
+t Quarter mile time [s] = 5.825*cbrt(w/p)
+v Trap speed [mph] = 234*cbrt(p/w)
+! Uses Hale's formula, a rule of thumb. Grip, gearing and the driver change the real result.
+? 13.21
+|Resultant velocity|Combine two velocities at an angle into one speed and direction|resultant-velocity
+a Velocity 1 [m/s] 5; b Velocity 2 [m/s] 3; t Angle between them [°] 60
+R Resultant velocity [m/s] = sqrt(a^2+b^2+2*a*b*cosd(t))
+d Angle from velocity 1 [°] = deg(atan2(b*sind(t),a+b*cosd(t)))
+? 7
+|Coriolis effect|Find the sideways push the Earth's spin gives a moving object
+v Speed [m/s] 800; m Mass [kg] 1; L Latitude [°] 45
+a Coriolis acceleration [m/s²] = 2*7.2921e-5*v*sind(L)
+F Coriolis force [N] = 2*m*7.2921e-5*v*sind(L)
+? 0.0825
+@physics.forces gauge #0369a1
+|Newton's second law|Find the force on an object from its mass and acceleration|newtons-second-law acceleration-using-force-and-mass force
+m Mass [kg] 10; a Acceleration [m/s²] 9.81
+F Force [N] = m*a
+? 98.1
+|G-force|Find the g-force felt during a change of speed|g-force
+u Starting speed [m/s] 0; v Final speed [m/s] 27.78; t Time taken [s] 3
+g G-force [× g] = (v-u)/(t*g0)
+a Acceleration [m/s²] = (v-u)/t
+? 0.944
+|Car crash force|Estimate the force on a person in a crash from speed, weight and stopping distance
+m Mass of the person [kg] 70; v Speed [km/h] 50; d Stopping distance [m] 0.5
+F Average force [N] = m*(v/3.6)^2/(2*d)
+g G-force [× g] = (v/3.6)^2/(2*d*g0)
+t Time to stop [s] = 2*d/(v/3.6)
+|Impact force from speed!|Find the average force of an impact from mass, speed and how long it lasts|impact-force
+m Mass [kg] 2000; v Speed [m/s] 15; t Time to stop [s] 0.1
+F Average force [N] = m*v/t
+? 300000
+|Friction|Find the friction force from the normal force and the friction coefficient|friction-force
+u Friction coefficient 0.3; N Normal force [N] 100
+F Friction force [N] = u*N
+? 30
+|Friction coefficient|Find the friction coefficient from the friction force, or from the angle where an object starts to slide
+F Friction force [N] 30; N Normal force [N] 100
+u Friction coefficient = F/N
+a Angle where it starts to slide [°] = deg(atan(F/N))
+? 0.3
+|Normal force|Find the force a surface pushes back with, on the flat or on a slope
+m Mass [kg] 50; a? Slope angle [°] 30; P? Extra force pushing down [N] 0; g Gravity [m/s²] 9.80665
+N Normal force [N] = m*g*cosd(a)+P
+? 424.6
+|Inclined plane|Find the acceleration, time and final speed of an object sliding down a slope
+m Mass [kg] 10; a Slope angle [°] 30; u Friction coefficient 0.2; L Slope length [m] 5
+: k = max(0,g0*(sind(a)-u*cosd(a)))
+c Acceleration down the slope [m/s²] = k
+F Net force [N] = m*k
+t Time to slide down [s] = k>0 ? sqrt(2*L/k) : "It does not slide"
+v Final speed [m/s] = sqrt(2*k*L)
+N Normal force [N] = m*g0*cosd(a)
+~ a = g × (sin θ − μ × cos θ)
+? 3.205
+|Sled ride|Find how fast a sled goes down a snowy hill and how far it slides on the flat|sled
+h Hill height [m] 10; a Hill angle [°] 20; u Friction coefficient on snow 0.05
+v Speed at the bottom [m/s] = sqrt(max(0,2*g0*h*(1-u/tand(a))))
+d Slide on the flat [m] = max(0,h*(1-u/tand(a)))/u
+|Rolling resistance|Find the force and power needed to keep wheels rolling
+c Rolling resistance coefficient 0.01; m Mass [kg] 1500; v? Speed [km/h] 100
+F Rolling resistance [N] = c*m*g0
+P Power to overcome it [W] = c*m*g0*v/3.6
+? 147.1
+|Drag equation|Find the air or water resistance on a moving object|drag-force
+r Fluid density [kg/m³] 1.225; v Speed [m/s] 30; C Drag coefficient 0.3; A Frontal area [m²] 2.2
+F Drag force [N] = r*v^2*C*A/2
+P Power to overcome it [W] = r*v^3*C*A/2
+? 363.8
+|Resultant force|Add up to three forces at different angles into one|resultant-force
+a Force 1 [N] 10; p Angle 1 [°] 0; b Force 2 [N] 10; q Angle 2 [°] 90; c? Force 3 [N] 0; r? Angle 3 [°] 0
+: x = a*cosd(p)+b*cosd(q)+c*cosd(r)
+: y = a*sind(p)+b*sind(q)+c*sind(r)
+R Resultant force [N] = hypot(x,y)
+d Direction [°] = deg(atan2(y,x))
+? 14.142
+|Tension|Find the tension in two ropes holding up a weight at different angles
+m Mass [kg] 10; a Angle of rope 1 from horizontal [°] 45; b Angle of rope 2 from horizontal [°] 30
+T Tension in rope 1 [N] = m*g0*cosd(b)/sind(a+b)
+U Tension in rope 2 [N] = m*g0*cosd(a)/sind(a+b)
+? 87.92
+|Newton's third law|Find how fast two objects move apart when they push on each other
+F Force between them [N] 100; a Mass 1 [kg] 50; b Mass 2 [kg] 80
+p Acceleration of object 1 [m/s²] = F/a
+q Acceleration of object 2 [m/s²] = F/b
+? 2
+|Thrust to weight ratio|Find whether a rocket, plane or drone can climb straight up|thrust-weight
+T Thrust [N] 7600000; m Mass [kg] 549000
+r Thrust to weight ratio = T/(m*g0)
+v Meaning = T/(m*g0)>1 ? "It can climb straight up" : "It cannot climb straight up"
+? 1.4116
+|Hooke's law|Find the force to stretch a spring from its stiffness|hookes-law spring-force
+k Spring constant [N/m] 100; x Stretch [m] 0.2
+F Force [N] = k*x
+? 20
+|Spring rate|Find the stiffness of a coil spring from its wire and coil size|spring spring-rate helical-coil
+d Wire diameter [mm] 2; D Mean coil diameter [mm] 20; n Active coils 8; G Shear modulus [GPa] 79.3
+k Spring rate [N/mm] = G*1000*d^4/(8*D^3*n)
+C Spring index = D/d
+? 2.478
+|Torsion spring|Find the torque and energy of a torsion spring from its angle|torsional-spring
+k Torsion constant [N·m/rad] 0.5; a Twist angle [°] 90
+T Torque [N·m] = k*rad(a)
+E Stored energy [J] = k*rad(a)^2/2
+? 0.7854
+|Reduced mass|Find the reduced mass of two bodies
+a Mass 1 [kg] 2; b Mass 2 [kg] 3
+u Reduced mass [kg] = a*b/(a+b)
+? 1.2
+|Magnus force|Estimate the force that curves a spinning ball
+r Ball radius [m] 0.11; w Spin [rev/s] 8; v Speed [m/s] 25; d Air density [kg/m³] 1.225
+F Magnus force [N] = 16/3*PI^2*r^3*w*d*v
+! An ideal formula for a smooth ball. Real balls curve less, usually a third to a half of this.
+@physics.work gauge #0369a1
+|Impact energy|Find the energy and average force of a falling or moving object when it hits
+m Mass [kg] 2; h Drop height [m] 10; d Stopping distance [m] 0.05
+E Impact energy [J] = m*g0*h
+F Average force [N] = m*g0*h/d
+v Impact speed [m/s] = sqrt(2*g0*h)
+? 196.13
+|Momentum|Find an object's momentum from its mass and velocity
+m Mass [kg] 1200; v Velocity [m/s] 25
+p Momentum [kg·m/s] = m*v
+? 30000
+|Impulse and momentum|Find the impulse and the change in speed when a force acts for a time
+F Force [N] 500; t Time [s] 0.2; m Mass [kg] 0.45
+J Impulse [N·s] = F*t
+v Change in velocity [m/s] = F*t/m
+? 100
+|Conservation of momentum|Find the speeds after two objects collide, whether they bounce or stick|elastic-collision inelastic-collision
+a Mass 1 [kg] 2; u Velocity 1 before [m/s] 5; b Mass 2 [kg] 3; w Velocity 2 before [m/s] -2; e Bounciness (0 sticks, 1 perfect bounce) 1
+p Velocity 1 after [m/s] = (a*u+b*w+b*e*(w-u))/(a+b)
+q Velocity 2 after [m/s] = (a*u+b*w+a*e*(u-w))/(a+b)
+L Kinetic energy lost [J] = (1-e^2)*a*b*(u-w)^2/(2*(a+b))
+? -3.4
+|Flywheel energy storage|Find the energy a flywheel stores from its weight, size and speed
+m Mass [kg] 100; r Radius [m] 0.5; n Speed [rpm] 3000; k Shape {Solid disc:0.5|Ring:1|Solid sphere:0.4}
+E Stored energy [kJ] = k*m*r^2*(n*2*PI/60)^2/2000
+I Moment of inertia [kg·m²] = k*m*r^2
+? 616.85
+|Work|Find the work done by a force over a distance
+F Force [N] 100; d Distance [m] 5; a? Angle between them [°] 0
+W Work [J] = F*d*cosd(a)
+? 500
+|Work and power|Find the power needed to do an amount of work in a time|power
+W Work [J] 5000; t Time [s] 10
+P Power [W] = W/t
+? 500
+|Work to change speed!|Find the work needed to speed up or slow down an object|work-energy
+m Mass [kg] 1000; u Starting speed [m/s] 10; v Final speed [m/s] 30
+W Work [J] = m*(v^2-u^2)/2
+? 400000
+|Kinetic energy|Find the energy of a moving object from its mass and speed
+m Mass [kg] 1000; v Speed [m/s] 20
+E Kinetic energy [J] = m*v^2/2
+? 200000
+|Potential energy|Find the energy an object gains by being lifted|gravitational-potential-energy
+m Mass [kg] 10; h Height [m] 5; g Gravity [m/s²] 9.80665
+E Potential energy [J] = m*g*h
+? 490.33
+|Elastic potential energy|Find the energy stored in a stretched or squashed spring
+k Spring constant [N/m] 200; x Stretch [m] 0.1
+E Stored energy [J] = k*x^2/2
+F Force at that stretch [N] = k*x
+? 1
+|Efficiency|Compare the useful energy out of a machine with the energy put in
+o Useful energy out [J] 300; i Energy in [J] 1000
+e Efficiency [%] = o/i*100
+w Energy wasted [J] = i-o
+? 30
+|Power to weight ratio|Compare vehicles, engines or cyclists by power for each kilogram|power-to-weight-ratio
+P Power [kW] 150; m Mass [kg] 1500
+r Power to weight [W/kg] = P*1000/m
+h Horsepower per tonne [hp/t] = P*1.34102/m*1000
+? 100
+@physics.rotation gauge #0369a1
+|Circular motion|Find speed, acceleration and frequency for something moving in a circle
+r Radius [m] 2; T Time for one turn [s] 4
+v Speed [m/s] = 2*PI*r/T
+a Centripetal acceleration [m/s²] = 4*PI^2*r/T^2
+f Turns per second [Hz] = 1/T
+w Angular velocity [rad/s] = 2*PI/T
+? 3.1416
+|Centripetal force|Find the force that keeps an object moving in a circle
+m Mass [kg] 2; v Speed [m/s] 10; r Radius [m] 5
+F Centripetal force [N] = m*v^2/r
+a Centripetal acceleration [m/s²] = v^2/r
+? 40
+|Centrifugal force|Find the outward force felt by something spinning at a given rpm
+m Mass [kg] 1; r Radius [m] 0.5; n Speed [rpm] 300
+F Centrifugal force [N] = m*(n*2*PI/60)^2*r
+g In units of gravity [× g] = (n*2*PI/60)^2*r/g0
+? 493.5
+|Centrifuge speed|Convert between centrifuge rpm and relative centrifugal force (RCF)|rcf-rpm
+n Speed [rpm] 5000; r Rotor radius [cm] 10
+G Relative centrifugal force [× g] = 1.11786e-5*r*n^2
+? 2794.6
+|Bank angle|Find the banking angle a road or aircraft needs to turn without slipping
+v Speed [m/s] 25; r Turn radius [m] 200
+a Bank angle [°] = deg(atan(v^2/(r*g0)))
+g Load factor [× g] = sqrt(1+(v^2/(r*g0))^2)
+? 17.67
+|Angular displacement|Find the angle turned from the distance along an arc and its radius
+s Arc distance [m] 5; r Radius [m] 2
+a Angle [rad] = s/r
+? 2.5
+|Angular velocity|Find how fast something turns from its speed and radius|angular-frequency
+v Speed at the edge [m/s] 10; r Radius [m] 0.5
+w Angular velocity [rad/s] = v/r
+? 20
+|Angular frequency|Turn a frequency or a period into angular frequency
+f Frequency [Hz] 50
+w Angular frequency [rad/s] = 2*PI*f
+T Period [s] = 1/f
+? 314.16
+|Angular acceleration|Find how quickly a rotation speeds up or slows down
+a Starting speed [rpm] 0; b Final speed [rpm] 3000; t Time [s] 5
+A Angular acceleration [rad/s²] = (b-a)*2*PI/60/t
+n Turns made = (a+b)/2*t/60
+? 62.83
+|Angular momentum|Find angular momentum from the moment of inertia and angular velocity
+I Moment of inertia [kg·m²] 0.5; w Angular velocity [rad/s] 20
+L Angular momentum [kg·m²/s] = I*w
+? 10
+|Rotational kinetic energy|Find the energy stored in a spinning object
+I Moment of inertia [kg·m²] 0.5; w Angular velocity [rad/s] 100
+E Rotational energy [J] = I*w^2/2
+? 2500
+|Mass moment of inertia|Find the moment of inertia of common solid shapes about their centre|moment-of-inertia-of-a-body toilet-paper-race-mass-moment-inertia
+s Shape {Solid cylinder or disc:0.5|Thin ring or hoop:1|Solid sphere:0.4|Hollow sphere:0.6666667|Rod about its centre:0.0833333|Rod about its end:0.3333333|Point mass:1}; m Mass [kg] 5; r Radius (or rod length) [m] 0.2
+I Moment of inertia [kg·m²] = s*m*r^2
+? 0.1
+|Torque|Find the turning force from a push at the end of a lever|torque
+F Force [N] 100; r Lever length [m] 0.3; a Angle between them [°] 90
+T Torque [N·m] = F*r*sind(a)
+? 30
+@physics.swings gauge #0369a1
+|Simple harmonic motion|Find the position, speed and acceleration of a swinging or bouncing object at any moment
+A Amplitude [m] 0.1; f Frequency [Hz] 2; t Time [s] 0.1
+x Position [m] = A*sin(2*PI*f*t)
+v Speed [m/s] = 2*PI*f*A*cos(2*PI*f*t)
+a Acceleration [m/s²] = -((2*PI*f)^2)*A*sin(2*PI*f*t)
+? 0.0951
+|Simple pendulum|Find the time a pendulum takes to swing back and forth|pendulum-period pendulum-frequency
+L Length [m] 1; g Gravity [m/s²] 9.80665
+T Period [s] = 2*PI*sqrt(L/g)
+f Frequency [Hz] = sqrt(g/L)/(2*PI)
+! For small swings, up to about 15°.
+? 2.006
+|Physical pendulum|Find the period of a swinging solid object
+I Moment of inertia about the pivot [kg·m²] 0.33; m Mass [kg] 1; R Distance from pivot to centre of mass [m] 0.5
+T Period [s] = 2*PI*sqrt(I/(m*g0*R))
+? 1.63
+|Pendulum kinetic energy|Find the speed and energy of a pendulum at any point of its swing|pendulum-kinectic-energy
+m Mass [kg] 1; L Length [m] 1; a Release angle [°] 30; b Angle now [°] 0
+E Kinetic energy [J] = m*g0*L*(cosd(b)-cosd(a))
+v Speed [m/s] = sqrt(2*g0*L*(cosd(b)-cosd(a)))
+? 1.3138
+|Natural frequency|Find the natural frequency of a mass on a spring
+k Stiffness [N/m] 1000; m Mass [kg] 10
+f Natural frequency [Hz] = sqrt(k/m)/(2*PI)
+w Angular frequency [rad/s] = sqrt(k/m)
+? 1.5915
+|Damping ratio|Find whether a vibrating system overshoots, from its damping, mass and stiffness|critical-damping
+c Damping [N·s/m] 50; m Mass [kg] 10; k Stiffness [N/m] 1000
+z Damping ratio = c/(2*sqrt(k*m))
+C Critical damping [N·s/m] = 2*sqrt(k*m)
+s Behaviour = band(c/(2*sqrt(k*m))-1,[-1e-9,"Underdamped: it swings before settling"],[1e-9,"Critically damped"],["Overdamped: it returns slowly"])
+? 0.25
+|Beat frequency|Find the pulsing you hear when two close notes sound together
+a Frequency 1 [Hz] 440; b Frequency 2 [Hz] 444
+f Beat frequency [Hz] = abs(a-b)
+T Time between beats [s] = 1/abs(a-b)
+? 4
+@physics.machines gauge #0369a1
+|Lever|Find the effort needed to lift a load with a lever|fulcrum
+L Load [N] 1000; a Distance from load to pivot [m] 0.5; b Distance from effort to pivot [m] 2
+F Effort needed [N] = L*a/b
+M Mechanical advantage = b/a
+? 250
+|Mechanical advantage|Find the mechanical advantage of a lever, pulley, ramp, screw or wheel
+s Machine {Lever: effort arm ÷ load arm|Ramp: slope length ÷ height|Wheel and axle: wheel radius ÷ axle radius}; a First length [m] 2; b Second length [m] 0.5; F Load [N] 400
+M Mechanical advantage = a/b
+E Effort needed [N] = F*b/a
+? 4
+|Pulley system|Find the rope force needed to lift a load with several pulleys|pulley
+m Load [kg] 100; n Rope sections holding the load 4; e Efficiency [%] 90
+F Pulling force [N] = m*g0/(n*e/100)
+r Rope to pull for each metre lifted [m] = n
+? 272.4
+|Pulley and belt speed|Find the speed of a driven pulley and the belt length|belt-length
+a Driver pulley diameter [mm] 100; b Driven pulley diameter [mm] 250; n Driver speed [rpm] 1500; c Distance between centres [mm] 500
+N Driven pulley speed [rpm] = n*a/b
+L Belt length [mm] = 2*c+PI*(a+b)/2+(b-a)^2/(4*c)
+v Belt speed [m/s] = PI*a/1000*n/60
+? 600
+|Centre of mass of a car|Find where a car's weight sits from the load on each axle|car-mass-center
+f Weight on front wheels [kg] 850; r Weight on rear wheels [kg] 650; L Wheelbase [m] 2.7
+d Distance from the front axle [m] = r*L/(f+r)
+p Weight on the front [%] = f/(f+r)*100
+? 1.17
+|Gear ratio|Find the ratio, output speed and torque of a pair of gears|gear-ratio-speed gear-ratio-rpm transmission
+a Teeth on the driving gear 20; b Teeth on the driven gear 60; n Input speed [rpm] 1500; T Input torque [N·m] 10
+r Gear ratio = b/a
+N Output speed [rpm] = n*a/b
+M Output torque [N·m] = T*b/a
+? 3
+|Speed in gear!|Find road speed from engine rpm, gear ratios and tyre size|rpm-to-speed
+n Engine speed [rpm] 3000; g Gear ratio 0.8; f Final drive ratio 3.7; d Tyre diameter [in] 25.5
+v Speed [km/h] = n/(g*f)*PI*d*0.0254*60/1000
+? 123.7
+|Crawl ratio|Find a 4×4's crawl ratio from its first gear, transfer case and axle ratio
+a First gear ratio 4.7; b Low-range transfer ratio 2.72; c Axle ratio 4.1; n? Engine speed [rpm] 1000; d? Tyre diameter [in] 33
+r Crawl ratio = a*b*c
+v Crawl speed [km/h] = n/(a*b*c)*PI*d*0.0254*60/1000
+? 52.41
+|Engine displacement|Find engine size from bore, stroke and number of cylinders
+b Bore [mm] 86; s Stroke [mm] 86; n Cylinders 4
+V Displacement [cm³] = PI/4*b^2*s*n/1000
+? 1998.2
+|Brake mean effective pressure|Compare engines of different sizes by BMEP|brake-mean-effective-pressure-bmep
+T Torque [N·m] 200; V Displacement [L] 2; s Engine type {Four-stroke:4|Two-stroke:2}
+B BMEP [bar] = s*PI*T/(V/1000)/1e5
+? 12.566
+|Piston speed|Find average piston speed from stroke and rpm
+s Stroke [mm] 86; n Engine speed [rpm] 6500
+v Mean piston speed [m/s] = 2*s/1000*n/60
+? 18.63
+|Carburettor CFM|Find the carburettor size an engine needs|carburetor-cfm
+V Engine size [cu in] 350; n Highest rpm 6000; e Volumetric efficiency [%] 85
+q Airflow needed [CFM] = V*n*e/100/3456
+? 516.5
+|Exhaust diameter|Estimate the exhaust pipe size for an engine's size and top rpm
+V Engine size [cu in] 350; n Highest rpm 6000; e Volumetric efficiency [%] 85; p Number of pipes {Single:1|Dual:2}
+: a = V*n*e/100/3456*1.0/(115*p)
+d Pipe inside diameter [in] = sqrt(4*a*1.3/PI)
+! A rule of thumb that allows about 115 CFM of intake air for each square inch of pipe.
+|Compression ratio of an engine!|Find an engine's compression ratio from its cylinder and chamber volumes|compression-ratio
+b Bore [mm] 86; s Stroke [mm] 86; c Chamber volume [cm³] 45; g? Head gasket volume [cm³] 8; k? Piston dish volume (dome is negative) [cm³] 2
+r Compression ratio = (PI/4*b^2*s/1000+c+g+k)/(c+g+k)
+V Swept volume of one cylinder [cm³] = PI/4*b^2*s/1000
+? 10.08
+@physics.flight gauge #0369a1
+|Ballistic coefficient|Find a bullet's ballistic coefficient from its weight, calibre and shape
+m Bullet weight [gr] 168; d Diameter [in] 0.308; i Form factor 0.55
+B Ballistic coefficient [lb/in²] = m/7000/(d^2*i)
+s Sectional density [lb/in²] = m/7000/d^2
+? 0.46
+|Muzzle energy|Find the energy of a bullet or arrow from its weight and speed|bullet-energy foot-pounds-of-energy muzzle-velocity
+m Weight [gr] 150; v Speed [ft/s] 2800
+E Energy [ft·lb] = m*v^2/450240
+J Momentum [lb·ft/s] = m*v/7000
+? 2612
+|Recoil energy|Estimate how hard a rifle kicks from the bullet, powder and gun weight
+b Bullet weight [gr] 150; v Muzzle speed [ft/s] 2800; c Powder charge [gr] 50; w Gun weight [lb] 8
+: V = (b*v+c*4000)/7000/w
+E Recoil energy [ft·lb] = w*V^2/(2*32.174)
+r Recoil speed [ft/s] = V
+? 15.24
+|Arrow speed|Estimate real arrow speed from a bow's IBO rating, draw and arrow weight
+i IBO speed rating [fps] 330; L Draw length [in] 29; W Draw weight [lb] 65; a Arrow weight [gr] 400; s? Weight on the string [gr] 15
+v Arrow speed [fps] = i+(L-30)*10-s/3+min(0,-(a-5*W)/3)
+E Arrow energy [ft·lb] = a*(i+(L-30)*10-s/3+min(0,-(a-5*W)/3))^2/450240
+|Bullet twist rate|Find the barrel twist a bullet needs to fly steadily, using Greenhill's formula|twist-rate
+d Bullet diameter [in] 0.308; L Bullet length [in] 1.2; v Muzzle speed [ft/s] 2700; s Specific gravity of the bullet 10.9
+T Twist: one turn in [in] = (v>2800 ? 180 : 150)*d^2/L*sqrt(s/10.9)
+? 11.86
+|Minute of angle|Find what one MOA covers at a distance and how far to adjust your sight|moa
+d Distance to target [yd] 100; e Miss distance [in] 2; c Click value [MOA] 0.25
+a Correction [MOA] = deg(atan(e/(d*36)))*60
+n Clicks to turn = deg(atan(e/(d*36)))*60/c
+m One MOA at this distance [in] = d*36*tan(rad(1/60))
+? 1.91
+|Propeller pitch|Find the propeller pitch for a boat speed and engine rpm|prop-pitch
+v Boat speed [mph] 40; n Engine speed [rpm] 5500; g Gear ratio 1.85; s Slip [%] 12
+p Propeller pitch [in] = v*1056*g/(n*(1-s/100))
+? 16.15
+|Propeller slip|Find how much a boat's propeller slips|prop-slip
+v Real boat speed [mph] 40; n Engine speed [rpm] 5500; g Gear ratio 1.85; p Propeller pitch [in] 17
+s Slip [%] = (1-v/(n*p/(g*1056)))*100
+t Speed with no slip [mph] = n*p/(g*1056)
+? 16.42
+|True airspeed|Estimate true airspeed from indicated airspeed and altitude
+i Indicated airspeed [kn] 120; h Altitude [ft] 10000; T? Difference from standard temperature [°C] 0
+: r = (1-6.8756e-6*h)^5.2561/((288.15-0.0019812*h+T)/288.15)
+t True airspeed [kn] = i/sqrt(r)
+? 139.6
+|Ground speed|Find an aircraft's ground speed and heading from its airspeed and the wind|wind-correction-angle
+a True airspeed [kn] 120; c Course [°] 90; w Wind speed [kn] 20; d Wind from [°] 45
+: k = asin(w*sind(d-c)/a)
+g Ground speed [kn] = a*cos(k)-w*cosd(d-c)
+h Heading to fly [°] = mod(c+deg(k),360)
+x Wind correction angle [°] = deg(k)
+? 105.03
+|Density altitude|Find the altitude an aircraft feels like it is at, from pressure and temperature
+h Field elevation [ft] 5000; q Altimeter setting [inHg] 29.92; T Air temperature [°C] 30
+: p = h+(29.92-q)*1000
+d Density altitude [ft] = p+118.8*(T-(15-1.98*p/1000))
+P Pressure altitude [ft] = p
+? 7958
+|Lift coefficient|Find the lift coefficient a wing needs at a given speed
+L Lift [N] 10000; r Air density [kg/m³] 1.225; v Speed [m/s] 60; A Wing area [m²] 16
+C Lift coefficient = 2*L/(r*v^2*A)
+? 0.2834
+|Wing loading|Find a wing's loading and stall speed
+m Mass [kg] 1100; A Wing area [m²] 16.2; C Highest lift coefficient 1.6
+w Wing loading [kg/m²] = m/A
+v Stall speed at sea level [m/s] = sqrt(2*m*g0/(1.225*A*C))
+? 67.9
+|Toy rocket or drone hover power!|Estimate the power a rotor needs to hover from weight and disc area|hover-power
+m Mass [kg] 1.5; A Total rotor disc area [m²] 0.2; e Efficiency [%] 60
+P Hover power [W] = (m*g0)^1.5/sqrt(2*1.225*A)/(e/100)
+? 134.3

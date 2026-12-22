@@ -89,7 +89,7 @@ function ImageBatch({ kind }) {
   const verb = kind === "compress" ? "Compress" : kind === "resize" ? "Resize" : "Convert";
   return (
     <div className="grid gap-5">
-      {!items.length ? <Dropzone accept="image/*" filter={isImage} onFiles={add} title={`Drop pictures to ${verb.toLowerCase()}`} hint="JPG, PNG, WebP and more. Your pictures never leave this device." icon="palette" /> : (
+      {!items.length ? <Dropzone accept="image/*" filter={isImage} onFiles={add} title={`Drop pictures to ${verb.toLowerCase()}`} hint="JPG, PNG, WebP and more." icon="palette" /> : (
         <>
           <FileList thumbs items={items} onRemove={(i) => setItems((l) => l.filter((_, k) => k !== i))} />
           <Dropzone compact accept="image/*" filter={isImage} onFiles={add} title="Add more pictures" />
@@ -161,7 +161,7 @@ export function RotateImage() {
   if (out) return <ResultCard files={out} onReset={reset} />;
   return (
     <div className="grid gap-5">
-      {!file ? <Dropzone multiple={false} accept="image/*" filter={isImage} onFiles={(f) => setFile(f[0])} title="Drop a picture to rotate" icon="palette" hint="Your picture never leaves this device." /> : (
+      {!file ? <Dropzone multiple={false} accept="image/*" filter={isImage} onFiles={(f) => setFile(f[0])} title="Drop a picture to rotate" icon="palette" hint="JPG, PNG, WebP and more." /> : (
         <>
           <div className="card grid place-items-center overflow-hidden bg-[var(--surface-2)] p-6" style={{ minHeight: 320 }}>
             {url && <img src={url} alt="Preview" className="max-h-[300px] max-w-full rounded-lg shadow-lg transition-transform duration-300" style={{ transform: `rotate(${deg}deg) scale(${fx ? -1 : 1}, ${fy ? -1 : 1})`, maxWidth: deg % 180 ? 300 : "100%" }} />}

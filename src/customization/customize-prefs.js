@@ -58,9 +58,8 @@ const THEME3D_IDS = THEME3D_OPTIONS.map((o) => o.id);
 export const DEFAULT_CUSTOMIZE = {
   // Simplified, friendlier reading look (bigger text and touch targets, rounder shapes, a warm accent).
   kidMode: false,
-  // Books and cards tilt in 3D; theme3d picks which kind of depth.
+  // 3D Mode is retired: it is always off.
   mode3d: false,
-  theme3d: "orbit",
   visual: "default",
   badges: { finished: true, reading: true },
   widgets: { backToTop: true, readingProgress: false },
@@ -107,8 +106,7 @@ export function sanitize(saved) {
   }
   return {
     kidMode: s.kidMode === true,
-    mode3d: s.mode3d === true,
-    theme3d: THEME3D_IDS.includes(s.theme3d) ? s.theme3d : DEFAULT_CUSTOMIZE.theme3d,
+    mode3d: false,
     visual: VISUAL_IDS.includes(s.visual) ? s.visual : DEFAULT_CUSTOMIZE.visual,
     badges: { ...DEFAULT_CUSTOMIZE.badges, ...s.badges },
     widgets: { ...DEFAULT_CUSTOMIZE.widgets, ...s.widgets },
@@ -135,10 +133,9 @@ function applyToDocument(prefs) {
   root.dataset.coverDesign = prefs.cover.source === "css" ? prefs.cover.theme : "original";
   root.dataset.region = prefs.region;
   // 3D Mode brings its own colors and look (three-d.css), so the chosen visual style is paused while it is on (the choice is kept).
-  root.dataset.visual = prefs.mode3d ? "default" : prefs.visual;
+  root.dataset.visual = prefs.visual;
   root.dataset.kidMode = String(prefs.kidMode);
   root.dataset.mode3d = String(prefs.mode3d);
-  root.dataset.theme3d = prefs.theme3d;
   // The server reads this to pick the home page's books for the reader's country (lib/home-country.js).
   try {
     if (!document.cookie.split("; ").includes(`bq-region=${prefs.region}`)) {
@@ -267,9 +264,6 @@ export function useCustomize() {
     prefs,
     setBadge: (id, on) => update((p) => ({ ...p, badges: { ...p.badges, [id]: on } })),
     setKidMode: (on) => update((p) => ({ ...p, kidMode: !!on })),
-    setMode3d: (on) => update((p) => ({ ...p, mode3d: !!on })),
-    // Picking a 3D theme also turns 3D Mode on, so the choice shows at once.
-    setTheme3d: (id) => update((p) => ({ ...p, theme3d: THEME3D_IDS.includes(id) ? id : p.theme3d, mode3d: true })),
     setVisual: (id) => update((p) => ({ ...p, visual: VISUAL_IDS.includes(id) ? id : p.visual })),
     setWidget: (id, on) => update((p) => ({ ...p, widgets: { ...p.widgets, [id]: on } })),
     // A country code turns auto-detect off; "auto" turns it back on and uses what the browser reports.

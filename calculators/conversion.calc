@@ -1,0 +1,561 @@
+@conversion.length ruler #0ea5e9
+%yard-to-mile|yards [yd]|miles [mi]|x/1760|1000
+%angstrom-to-nm|angstroms [Å]|nanometres [nm]|x/10|1
+%astronomical-unit|astronomical units [AU]|kilometres [km]|x*149597870.7|1
+%cm-to-in cm>in 10
+%cm-to-km cm>km 5000
+%cm-to-m,centimeter cm>m 100
+%cm-to-mm cm>mm 5
+%decimeter-to-meter,dm|decimetres [dm]|metres [m]|x/10|10
+%feet-to-inches,height-in-inches ft>in 6
+%feet-to-miles ft>mi 5280
+%feet-to-yards ft>yd 9
+%foot-to-centimeter ft>cm 5
+%ft-to-m,feet ft>m 10
+%inches-to-yard in>yd 72
+%inch-to-meter in>m 40
+%in-to-cm,inch in>cm 10
+%kilometer-meter km>m 5
+%kilometers-to-miles,kilometer,km-to-miles km>mi 10
+%km-to-feet km>ft 1
+%light-year|light years [ly]|trillion kilometres [trillion km]|x*9.4607304725808|1
+%meters-to-feet,meter-to-feet,m-to-ft m>ft 10
+%miles-to-kilometers,miles-to-km|miles [mi]|kilometres [km]|x*1.609344|10
+%meter-to-mile m>mi 1000
+%metric-to-inches mm>in 25.4
+%micrometer|micrometres [µm]|millimetres [mm]|x/1000|100
+%micron-to-mil|microns [µm]|mils [mil]|x/25.4|100
+%mil-to-inch,mil|mils [mil]|inches [in]|x/1000|100
+%mil-to-mm|mils [mil]|millimetres [mm]|x*0.0254|100
+%mm-to-foot mm>ft 1000
+%mm-to-inches,millimeter,mm-millimeters mm>in 10
+%mm-to-km mm>km 1000000
+%mm-to-m mm>m 1000
+%nm-to-m,nm nm>m 500
+%yards-to-meters,yard-to-meter-conversion yd>m 100
+%mesh-to-micron|mesh size [mesh]|microns [µm]|14900/x|100|An average for common sieves. The real opening depends on the wire, so check the maker's table.
+|cm to feet and inches!|Turn centimetres into feet and inches|cm-to-ft-in-converter cm-height-conversion height-converter
+c Centimetres [cm] 175
+a Height = `${floor(round(c/2.54,1)/12)} ft ${num(round(mod(round(c/2.54,1),12),1))} in`
+i In inches [in] = c/2.54
+f In feet [ft] = c/30.48
+? 5 ft 8.9 in
+|Feet and inches|Add or subtract lengths in feet and inches|feet-and-inches
+a First length: feet [ft] 5; b First length: inches [in] 8; o Do {Add:1|Subtract:-1}; c Second length: feet [ft] 3; d Second length: inches [in] 7
+: t = a*12+b+o*(c*12+d)
+r Result = `${t<0 ? "−" : ""}${floor(abs(t)/12)} ft ${num(round(mod(abs(t),12),4))} in`
+i In inches [in] = t
+m In metres [m] = t*0.0254
+? 9 ft 3 in
+|Inches to fraction!|Turn decimal inches into the nearest ruler mark|inches-to-fraction decimal-inches-to-fraction
+x Inches [in] 2.6875; d Nearest {1/16:16|1/8:8|1/32:32|1/64:64|1/4:4}
+r Fraction = `${frac(round(x*d)/d,true) || 0} in`
+e Rounding error [in] = round(x*d)/d-x
+m In millimetres [mm] = x*25.4
+? 2 11/16 in
+|Metric to SAE!|Find the inch spanner closest to a metric size|metric-to-sae
+m Metric size [mm] 13; d Nearest {1/16:16|1/32:32}
+r Closest inch size = `${frac(round(m/25.4*d)/d,true)} in`
+g Difference [mm] = round(m/25.4*d)/d*25.4-m
+? 1/2 in
+|Pixels to inches!|Find how big an image prints or shows from its pixels|pixels-to-inches
+p Pixels 1920; d Pixels per inch (PPI) 96
+i Inches [in] = p/d
+c Centimetres [cm] = p/d*2.54
+? 20
+|PX to EM!|Turn pixels into em and rem for web pages|px-to-em
+p Pixels 24; b Base font size [px] 16
+e Size [em] = p/b
+t In points [pt] = p*0.75
+? 1.5
+|Scale|Find the real size from a map or model, or the other way round|scale-conversion
+s Scale: 1 to 50; l Length on the drawing [cm] 10
+r Real length [m] = l*s/100
+? 5
+& length-converter length measurement-converter conversion-calculator
+& unit-converter units-converter
+@conversion.area grid #16a34a
+%acres-to-hectares acre>ha 5
+%acres-to-square-feet acre>ft² 1
+%acres-to-square-miles acre>mi² 640
+%acre-to-are|acres [acre]|ares [are]|x*40.468564224|1
+%ares-to-hectares|ares [are]|hectares [ha]|x/100|50
+%ares-to-cents|ares [are]|cents [cent]|x*2.4710538147|1
+%cent-to-square-meter|cents [cent]|square metres [m²]|x*40.468564224|10
+%gaj-to-square-yard|gaj [gaj]|square yards [yd²]|x|100|One gaj is the same as one square yard.
+%katha-to-square-feet|katha [katha]|square feet [ft²]|x*720|1|Uses the West Bengal and Bangladesh katha of 720 square feet. In Bihar it is about 1,361 and in Assam 2,880 square feet.
+%hectares-to-acres ha>acre 1
+%square-centimeters-to-square-millimeters cm²>mm² 10
+%square-feet-to-acres,lot-size-to-acres ft²>acre 43560
+%square-inch-to-square-foot in²>ft² 144
+%square-kilometers-to-acres km²>acre 1
+%square-meters-to-square-feet,square-meter m²>ft² 100
+%square-miles-to-square-km mi²>km² 1
+%square-yard yd²>m² 100
+%square-feet,square-feet-to-square-meters ft²>m² 100
+%yards-to-acres yd²>acre 4840
+|Acreage|Find the acres in a plot from its sides|acreage land-area lot-size-to-square-feet
+a Length [ft] 330; b Width [ft] 132
+A Area [acre] = a*b/43560
+f In square feet [ft²] = a*b
+h In hectares [ha] = a*b/43560*0.40468564224
+? 1
+@conversion.volume droplet #0891b2
+%ccf-to-gallons|CCF (hundred cubic feet) [CCF]|US gallons [US gal]|x*748.0519480519|1
+%ccf-to-therms|CCF of natural gas [CCF]|therms [therm]|x*1.038|10|Uses 1,038 BTU for each cubic foot, close to the US average. Your gas bill shows the exact figure.
+%cc-to-liter|cc [cc]|litres [L]|x/1000|500
+%cc-to-ml|cc [cc]|millilitres [mL]|x|10|One cc and one millilitre are the same amount.
+%cc-to-oz|cc [cc]|US fluid ounces [US fl oz]|x/29.5735295625|100
+%cubic-feet-to-cubic-meters,cubic-meter ft³>m³ 100
+%cubic-feet-to-gallons ft³>US gal 10
+%cubic-inches-to-gallons in³>US gal 231
+%cups-to-gallons cup>US gal 16
+%cups-to-oz cup>US fl oz 1
+%cups-to-pints cup>US pt 2
+%cups-to-quarts cup>US qt 4
+%drops-to-ml|drops|millilitres [mL]|x*0.05|20|A common rule is 20 drops to a millilitre. Real drops differ with the dropper, so use the marked dropper that comes with a medicine.
+%gallons-to-cubic-feet US gal>ft³ 100
+%gallons-to-cups US gal>cup 1
+%gallons-to-pints US gal>US pt 1
+%gallons-to-quarts US gal>US qt 1
+%gallon,gallons-to-liters US gal>L 1
+%liter-cc|litres [L]|cc [cc]|x*1000|1
+%liters-to-cl|litres [L]|centilitres [cL]|x*100|1
+%l-to-gal L>US gal 10
+%ml-to-tbsp,ml-tbsp-converter mL>tbsp 15
+%ml-to-cc|millilitres [mL]|cc [cc]|x|10|One millilitre and one cc are the same amount.
+%ml-to-cups mL>cup 250
+%ml-to-oz mL>US fl oz 100
+%ml-to-ul|millilitres [mL]|microlitres [µL]|x*1000|1
+%ml-to-tsp,ml-tsp-converter mL>tsp 5
+%oz-to-ml,oz-ml-converter US fl oz>mL 8
+%oz-to-cc|US fluid ounces [US fl oz]|cc [cc]|x*29.5735295625|1
+%pints-to-cups US pt>cup 2
+%pints-to-gallons US pt>US gal 8
+%quarts-to-cups US qt>cup 1
+%quarts-to-gallons US qt>US gal 4
+%tbsp-to-ml tbsp>mL 1
+%tsp-to-ml,tsp-ml-converter tsp>mL 1
+%cubic-feet-to-liters ft³>L 1
+|Cubic feet|Find the cubic feet in a box or room|cubic-feet
+a Length [ft] 10; b Width [ft] 8; c Height [ft] 4; n? How many 1
+V Volume [ft³] = a*b*c*n
+m In cubic metres [m³] = a*b*c*n*0.028316846592
+? 320
+& volume-converter volume-conversion
+@conversion.weight scale #b45309
+%decagram-to-gram|decagrams [dag]|grams [g]|x*10|10
+%g-to-lbs g>lb 500
+%g-to-oz g>oz 100
+%kg-to-lbs,kg-to-pounds kg>lb 70
+%kg-to-ounce kg>oz 1
+%kg-to-stones kg>st 70
+%lbs-to-g lb>g 1
+%lbs-to-kg,lb-to-kg lb>kg 150
+%lbs-to-stone lb>st 154
+%mcg-to-mg,micrograms-to-milligrams µg>mg 1000
+%mg-to-lbs mg>lb 500000
+%ounces-to-grams oz>g 1
+%ounces-to-pounds oz>lb 16
+%ounce-to-kg oz>kg 35
+%pounds-to-lbs|pounds [lb]|lbs [lb]|x|10|Pounds and lbs are the same unit. "lb" is short for the Latin word libra.
+%lbs-to-pounds|lbs [lb]|pounds [lb]|x|10|Lbs and pounds are the same unit, so the number does not change.
+%pounds-to-grams|pounds (food) [lb]|grams [g]|x*453.59237|2
+%pounds-to-ounces lb>oz 5
+%pounds-to-stone|pounds (body weight) [lb]|stone [st]|x/14|140
+%stone-to-kg st>kg 11
+%stone-to-lbs st>lb 11
+%lbs-to-newton|pounds [lb]|newtons [N]|x*4.4482216153|10
+|Pounds and ounces|Split a weight into pounds and ounces|pounds-ounces
+w Weight [kg] 3.4
+r Pounds and ounces = `${floor(round(w/0.028349523125,1)/16)} lb ${num(mod(round(w/0.028349523125,1),16),3)} oz`
+p In pounds [lb] = w/0.45359237
+? 7 lb 7.9 oz
+@conversion.substances droplet #be185d
+|Grams to millilitres!|Turn a weight into a volume for water, milk, oil and more|gr-to-ml-converter gram-to-liter-conversion grams-to-ml
+g Weight [g] 250; d Ingredient {Water:1|Milk:1.03|Cooking oil:0.92|Honey:1.42|Flour:0.53|Sugar:0.85|Butter:0.911|Cream:1.01}
+V Volume [mL] = g/d
+c In cups [cup] = g/d/236.5882365
+? 250
+|Millilitres to grams!|Turn a volume into a weight for water, milk, oil and more|grams-in-ml-converter ml-to-grams cc-to-grams-converter
+V Volume [mL] 250; d Ingredient {Water:1|Milk:1.03|Cooking oil:0.92|Honey:1.42|Flour:0.53|Sugar:0.85|Butter:0.911|Cream:1.01}
+g Weight [g] = V*d
+? 250
+|Grams to fluid ounces!|Turn grams of a liquid into US fluid ounces|grams-to-fl-oz
+g Weight [g] 250; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Honey:1.42|Cream:1.01}
+f Volume [US fl oz] = g/d/29.5735295625
+? 8.454
+|Grams to teaspoons!|Turn grams into teaspoons and tablespoons|gr-to-tsp-converter
+g Weight [g] 10; d Ingredient {Sugar:4.2|Salt:6|Flour:2.6|Baking powder:4|Baking soda:4.6|Honey:7|Water:4.93|Butter:4.7|Ground cinnamon:2.6}
+t Teaspoons [tsp] = g/d
+b Tablespoons [tbsp] = g/d/3
+? 2.381
+|Teaspoons to grams!|Turn teaspoons into grams|tsp-to-grams
+t Teaspoons [tsp] 1; d Ingredient {Sugar:4.2|Salt:6|Flour:2.6|Baking powder:4|Baking soda:4.6|Honey:7|Water:4.93|Butter:4.7|Ground cinnamon:2.6}
+g Weight [g] = t*d
+? 4.2
+|Tablespoons to grams!|Turn tablespoons into grams|tbsp-to-grams
+t Tablespoons [tbsp] 1; d Ingredient {Sugar:12.5|Salt:18|Flour:7.8|Butter:14.2|Honey:21|Water:14.8|Cooking oil:13.6|Cocoa powder:5.3|Cornflour:8}
+g Weight [g] = t*d
+? 12.5
+|mg to millilitres!|Turn milligrams into millilitres from a liquid's strength|mg-to-ml mg-to-cc
+m Amount [mg] 250; c Strength of the liquid [mg/mL] 50
+V Volume [mL] = m/c
+! Always follow the label and your pharmacist's or doctor's directions for medicine.
+? 5
+|mcg to millilitres!|Turn micrograms into millilitres from a liquid's strength|mcg-to-ml
+m Amount [µg] 500; c Strength of the liquid [µg/mL] 100
+V Volume [mL] = m/c
+! Always follow the label and your pharmacist's or doctor's directions for medicine.
+? 5
+|mg to teaspoons!|Turn milligrams of a liquid or powder into teaspoons|mg-to-teaspoon-converter
+m Amount [mg] 5000; d Weight of 1 mL [g] 1
+t Teaspoons [tsp] = m/1000/d/4.92892159375
+v Millilitres [mL] = m/1000/d
+? 1.014
+|mg to tablespoons!|Turn milligrams of a liquid or powder into tablespoons|mg-to-tablespoon-converter
+m Amount [mg] 15000; d Weight of 1 mL [g] 1
+t Tablespoons [tbsp] = m/1000/d/14.78676478125
+? 1.0144
+|Gallons to pounds!|Find how much gallons of a liquid weigh|gallons-to-pounds
+g Gallons [US gal] 5; d Liquid {Water:8.345|Petrol:6.17|Diesel:7.1|Milk:8.6|Cooking oil:7.68|Honey:11.85|Paint:11.3}
+p Weight [lb] = g*d
+k In kilograms [kg] = g*d*0.45359237
+? 41.73
+|Gallons to kilograms!|Find the kilograms in gallons of a liquid|gal-to-kg gallons-to-grams
+g Gallons [US gal] 5; d Liquid {Water:3.785|Petrol:2.80|Diesel:3.22|Milk:3.90|Cooking oil:3.48|Honey:5.375}
+k Weight [kg] = g*d
+? 18.93
+|Gallons to tons!|Find the tons in gallons of a liquid|gallon-to-tons
+g Gallons [US gal] 1000; d Liquid {Water:8.345|Petrol:6.17|Diesel:7.1|Milk:8.6}
+t Weight [US ton] = g*d/2000
+m In tonnes [t] = g*d*0.45359237/1000
+? 4.173
+|Kilograms to gallons!|Find the gallons a weight of liquid fills|kg-to-gallons
+k Weight [kg] 10; d Liquid {Water:3.785|Petrol:2.80|Diesel:3.22|Milk:3.90|Cooking oil:3.48}
+g Volume [US gal] = k/d
+? 2.642
+|Kilograms to litres!|Find the litres a weight of liquid fills|kg-to-liter kg-to-ml
+k Weight [kg] 5; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Petrol:0.74|Honey:1.42}
+L Volume [L] = k/d
+? 5
+|Litres to pounds!|Find how much litres of a liquid weigh in pounds|liters-to-pounds
+L Volume [L] 5; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Petrol:0.74|Honey:1.42}
+p Weight [lb] = L*d/0.45359237
+? 11.02
+|Millilitres to kilograms!|Turn millilitres of a liquid into kilograms|ml-to-kg
+V Volume [mL] 1000; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Petrol:0.74|Honey:1.42}
+k Weight [kg] = V*d/1000
+? 1
+|Millilitres to pounds!|Turn millilitres of a liquid into pounds|ml-to-lbs
+V Volume [mL] 1000; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Petrol:0.74|Honey:1.42}
+p Weight [lb] = V*d/453.59237
+? 2.2046
+|Fluid ounces to pounds!|Turn US fluid ounces of a liquid into pounds|fluid-ounces-to-pounds-conversion
+o Volume [US fl oz] 16; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Petrol:0.74|Honey:1.42}
+p Weight [lb] = o*29.5735295625*d/453.59237
+? 1.043
+|Pints to pounds!|Find how much pints of a liquid weigh|pint-to-pound
+n Volume [US pt] 1; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Honey:1.42}
+p Weight [lb] = n*473.176473*d/453.59237
+? 1.043
+|Quarts to pounds!|Find how much quarts of a liquid weigh|quarts-to-pounds
+q Volume [US qt] 1; d Liquid {Water:1|Milk:1.03|Cooking oil:0.92|Honey:1.42}
+p Weight [lb] = q*946.352946*d/453.59237
+? 2.086
+|Ounces to cups!|Turn ounces of an ingredient into cups|ounces-to-cups
+o Weight [oz] 8; d Ingredient {Flour:125|Sugar:200|Butter:227|Rice:185|Oats:90|Chocolate chips:170|Water or milk:240}
+c Cups [cup] = o*28.349523125/d
+? 1.814
+|Cubic feet to pounds!|Find how much cubic feet of a material weigh|cubic-feet-to-pounds
+V Volume [ft³] 10; d Material {Water:62.43|Dry sand:100|Gravel:105|Concrete:150|Topsoil:80|Firewood:35|Steel:490|Snow (packed):20}
+p Weight [lb] = V*d
+? 624.3
+|Cubic metres to tonnes!|Find how much cubic metres of a material weigh|cubic-meter-to-ton
+V Volume [m³] 2; d Material {Water:1|Sand:1.6|Gravel:1.68|Concrete:2.4|Topsoil:1.3|Asphalt:2.32}
+t Weight [t] = V*d
+? 2
+|Cubic yards to tons!|Find how much cubic yards of a material weigh|cubic-yards-to-tons
+V Volume [yd³] 5; d Material {Gravel:1.4|Sand:1.35|Topsoil:1.1|Concrete:2.03|Crushed stone:1.35|Mulch:0.4|Asphalt:1.96}
+t Weight [US ton] = V*d
+? 7
+|Grams to calories!|Find the calories in grams of fat, protein, carbs or alcohol|grams-to-calories
+g Weight [g] 50; e Nutrient {Carbs:4|Protein:4|Fat:9|Alcohol:7|Fibre:2}
+c Calories [kcal] = g*e
+j In kilojoules [kJ] = g*e*4.184
+? 200
+|Paper quantity|Count sheets, quires and reams of paper|paper-quantity
+r Reams 2; q? Quires 0; s? Loose sheets 10
+n Sheets = r*500+q*25+s
+w Weight of A4 at 80 gsm [kg] = (r*500+q*25+s)*0.0049896
+? 1010
+|Natural gas converter|Turn natural gas volume into energy|natural-gas-converter
+V Gas [m³] 100; h Heat in each cubic metre [MJ/m³] 38.7
+k Energy [kWh] = V*h/3.6
+t In therms = V*h/105.505585
+b In million BTU = V*h/1055.05585
+? 1075
+@conversion.time clock #7c3aed
+%days-to-weeks days>weeks 30
+%days-to-months|days|months|x/30.436875|90|Uses an average month of 30.44 days.
+%days-to-years|days|years|x/365.25|1000|Uses an average year of 365.25 days.
+%hours-to-days h>days 48
+%hours-to-minutes h>min 2
+%hours-to-seconds h>s 1
+%hours-to-week h>weeks 168
+%hours-to-years h>years 10000
+%minutes-to-days min>days 1440
+%minutes-to-hours min>h 90
+%minutes-to-seconds min>s 5
+%minutes-to-years min>years 525960
+%months-to-years|months|years|x/12|18
+%ms-to-seconds,milliseconds ms>s 1500
+%seconds-to-days s>days 86400
+%seconds-to-hours s>h 7200
+%seconds-to-minutes s>min 300
+%seconds-to-years s>years 31557600
+%weeks-to-months|weeks|months|x*7/30.436875|12|Uses an average month of 30.44 days.
+%weeks-to-years|weeks|years|x*7/365.25|52
+%years-to-decades|years|decades|x/10|25
+|Minutes to decimal!|Turn hours and minutes into decimal hours for time sheets|minutes-to-decimal-conversion
+h? Hours 7; m Minutes 45
+d Decimal hours [h] = h+m/60
+? 7.75
+|Time breakdown!|Turn seconds, minutes, hours or days into every other time unit|time-unit-converter seconds-converter minute-converter hour-converter day-converter
+x Time [s] 100000
+b In days, hours and minutes = `${floor(x/86400)} d ${floor(mod(x,86400)/3600)} h ${floor(mod(x,3600)/60)} min ${num(mod(x,60))} s`
+m In minutes [min] = x/60
+h In hours [h] = x/3600
+d In days [days] = x/86400
+w In weeks [weeks] = x/604800
+y In years [years] = x/31557600
+? 1 d 3 h 46 min 40 s
+|Military time!|Switch between 24-hour time and am or pm|military-time
+t Time @14:30
+m Military time = `${t.replace(":","")} hours`
+p 12-hour time = `${floor((mins(t)/60+11)%12)+1}:${t.slice(-2)} ${mins(t)<720 ? "am" : "pm"}`
+? 1430 hours
+|Zulu time!|Turn your local time into Zulu (UTC) time|zulu-time-converter
+t Local time @09:30; z Hours ahead of UTC (behind is negative) -5
+u Zulu time = `${clock(mins(t)-z*60).slice(0,5).replace(":","")}Z`
+d Day = mins(t)-z*60>=1440 ? "The next day" : mins(t)-z*60<0 ? "The day before" : "The same day"
+? 1430Z
+|Unix time!|Turn a Unix timestamp into a date and time|unix-time timestamp
+s Unix time (seconds) 1700000000
+d Date and time (UTC) = new Date(s*1000).toUTCString()
+i ISO form = new Date(s*1000).toISOString()
+k Day of the week = longDate(floor(s/86400)).split(",")[0].split(" ")[0]
+? Tue, 14 Nov 2023 22:13:20 GMT
+& time-zone-converter time-zones
+@conversion.temperature flame #dc2626
+%celsius-to-fahrenheit,celsius °C>°F 20
+%fahrenheit-to-celsius,fahrenheit °F>°C 98.6
+%kelvin-to-celsius,kelvin K>°C 300
+%kelvin-to-fahrenheit K>°F 300
+%centigrade-to-celsius|degrees centigrade [°C]|degrees Celsius [°C]|x|37|Centigrade is the old name for Celsius. The two scales are the same.
+@conversion.pressure gauge #0f766e
+%atm-to-pascals atm>Pa 1
+%bar-to-atm bar>atm 1
+%bar-to-psi bar>psi 2
+%bar-to-psig|bar (absolute) [bar]|psi gauge [psig]|x*14.5037738-14.6959488|3|Gauge pressure leaves out the 14.7 psi of the air around us at sea level.
+%kg-cm2-to-psi|kg/cm² [kg/cm²]|psi [psi]|x*14.2233433|2
+%kpa-to-atm kPa>atm 100
+%kpa-to-mmhg kPa>mmHg 16
+%kpa-to-psi kPa>psi 220
+%ksi-to-mpa ksi>MPa 36
+%ksi-to-psi ksi>psi 50
+%mmhg-to-atm,mm-to-atm-conversion mmHg>atm 760
+%mpa-to-psi MPa>psi 10
+%mpa-to-psig|megapascals (absolute) [MPa]|psi gauge [psig]|x*145.037738-14.6959488|1|Gauge pressure leaves out the 14.7 psi of the air around us at sea level.
+%pa-to-psi Pa>psi 100000
+%psig-to-psia|psi gauge [psig]|psi absolute [psia]|x+14.6959488|30|Adds the pressure of the air at sea level.
+%psi-to-atm psi>atm 14.7
+%psi-to-inches-of-water psi>inH₂O 1
+%torr-to-atm|torr [Torr]|atmospheres [atm]|x/760|760
+%lbs-to-psi|pounds of force on one square inch [lbf]|psi|x|50
+|Pounds to psi!|Find the pressure of a weight resting on an area|weight-to-psi
+F Weight [lb] 200; A Area [in²] 20
+P Pressure [psi] = F/A
+? 10
+|PSI to GPM!|Find the water flow through an opening from its pressure|psi-to-gpm
+P Pressure [psi] 60; d Opening diameter [in] 0.5; C? Discharge coefficient 0.97
+Q Flow [US gal/min] = 29.84*C*d^2*sqrt(P)
+? 56.05
+|Hardness conversion|Switch between Rockwell C, Brinell and Vickers hardness|hardness-conversion
+H Brinell hardness [HB] 286
+: t = [[226,20,238],[253,25,266],[286,30,302],[327,35,345],[371,40,392],[421,45,446],[481,50,513],[560,55,595],[654,60,697]]
+C Rockwell C [HRC] = lerp(clamp(H,226,654),t.map(r=>[r[0],r[1]]))
+V Vickers [HV] = lerp(clamp(H,226,654),t.map(r=>[r[0],r[2]]))
+! For ordinary steels between 226 and 654 HB.
+? 30
+@conversion.energy zap #ea580c
+%newton-to-joules|newtons (over one metre) [N]|joules [J]|x|10|One newton pushing over one metre does one joule of work.
+%inch-lbs-to-nm lb·in>N·m 100
+%inch-pounds-to-foot-pounds lb·in>lb·ft 120
+%nm-to-ft-lb N·m>lb·ft 100
+%nm-to-in-lbs N·m>lb·in 10
+|Joules to volts!|Find the voltage from energy and charge|joules-to-volts
+E Energy [J] 100; Q Charge [C] 5
+V Voltage [V] = E/Q
+? 20
+|dBm to watts!|Turn a radio power level in dBm into watts|dbm-to-watts
+d Power [dBm] 30
+W Power [W] = 10^((d-30)/10)
+? 1
+|RMS to watts!|Find an amplifier's RMS power from voltage and speaker impedance|rms-to-watts
+V RMS voltage [V] 20; R Speaker impedance [Ω] 8
+P RMS power [W] = V^2/R
+p Peak power [W] = 2*V^2/R
+? 50
+|Torque to horsepower!|Find horsepower from torque and engine speed|torque-to-horsepower
+T Torque [lb·ft] 300; n Engine speed [rpm] 5252
+P Power [hp] = T*n/5252.113
+? 300
+|Radiation converter|Switch between sievert, rem, gray and rad|radiation-converter
+d Dose [mSv] 1
+r In millirem [mrem] = d*100
+u In microsieverts [µSv] = d*1000
+g In sieverts [Sv] = d/1000
+b Compared with a year of natural background = d/2.4
+? 100
+|Capacitance converter|Turn capacitance into farads, µF, nF and pF|capacitance-conversion
+c Capacitance [µF] 0.1
+n In nanofarads [nF] = c*1000
+p In picofarads [pF] = c*1e6
+F In farads [F] = c/1e6
+? 100
+& energy-converter energy-conversion
+& power-converter power-conversion
+& force-converter force-conversion
+& torque-converter newton-meter
+@conversion.speed gauge #2563eb
+%knots-to-kph kn>km/h 10
+%knots-to-mph kn>mph 10
+%ms-to-kmh m/s>km/h 10
+%mph-to-kmh,mph-to-kph mph>km/h 60
+@conversion.data download #334155
+%kilobytes-to-megabytes KB>MB 1000
+%mb-to-gb MB>GB 1000
+%mbps-to-gbps Mbit/s>Gbit/s 1000
+%mbps,mbps-to-mb-per-second|megabits per second [Mbit/s]|megabytes per second [MB/s]|x/8|100
+& data-storage-converter byte-converter
+@conversion.angle compass #9333ea
+%degrees-to-minutes °>arcmin 1
+%degrees-to-radians °>rad 180
+%degrees-to-seconds °>arcsec 1
+%radians-to-degrees rad>° 1
+|Degrees minutes seconds!|Turn decimal degrees into degrees, minutes and seconds|degrees-minutes-seconds
+d Decimal degrees [°] 48.8584
+: a = abs(d)
+: s = round((a*3600)%60,2)
+r Degrees, minutes, seconds = `${d<0 ? "−" : ""}${floor(a)}° ${floor((a*60)%60)}′ ${s}″`
+? 48° 51′ 30.24″
+|Coordinates converter|Turn decimal latitude and longitude into degrees, minutes and seconds|coordinates-converter
+a Latitude [°] 48.8584; b Longitude [°] 2.2945
+: f = (x,p)=>{const t=round(abs(x)*3600,1);return `${floor(t/3600)}° ${floor(mod(t,3600)/60)}′ ${num(round(mod(t,60),1))}″ ${p[x<0?1:0]}`;}
+r Coordinates = `${f(a,"NS")}, ${f(b,"EW")}`
+? 48° 51′ 30.2″ N, 2° 17′ 40.2″ E
+|Lat long to UTM!|Turn latitude and longitude into UTM coordinates|lat-long-to-utm
+a Latitude [°] 48.8584; b Longitude [°] 2.2945
+: z = floor((b+180)/6)+1
+: e = 0.00669438
+: p = e/(1-e)
+: N = 6378137/sqrt(1-e*sind(a)^2)
+: T = tand(a)^2
+: C = p*cosd(a)^2
+: A = cosd(a)*rad(b-(z*6-183))
+: M = 6378137*((1-e/4-3*e^2/64-5*e^3/256)*rad(a)-(3*e/8+3*e^2/32+45*e^3/1024)*sin(2*rad(a))+(15*e^2/256+45*e^3/1024)*sin(4*rad(a))-35*e^3/3072*sin(6*rad(a)))
+u UTM zone = `${z}${"CDEFGHJKLMNPQRSTUVWXX"[clamp(floor((a+80)/8),0,20)]}`
+x Easting [m] = 0.9996*N*(A+(1-T+C)*A^3/6+(5-18*T+T^2+72*C-58*p)*A^5/120)+500000
+y Northing [m] = 0.9996*(M+N*tand(a)*(A^2/2+(5-T+9*C+4*C^2)*A^4/24+(61-58*T+T^2+600*C-330*p)*A^6/720))+(a<0 ? 1e7 : 0)
+? 31U
+@conversion.numbers hash #475569
+%billion-to-trillion|billions|trillions|x/1000|1500
+%million-to-billion|millions|billions|x/1000|2500
+%million-to-thousand|millions|thousands|x*1000|1
+%million-to-lakh|millions|lakhs|x*10|1
+%crore-to-lakh|crores|lakhs|x*100|1
+%crore-to-million|crores|millions|x*10|1
+%number-to-million|a number|millions|x/1e6|2500000
+%number-to-billion|a number|billions|x/1e9|2500000000
+%ppm,ppm-to-percent|parts per million [ppm]|percent [%]|x/10000|500
+%ppm-to-mgl|parts per million in water [ppm]|milligrams per litre [mg/L]|x|5|In water that is close to pure, one ppm and one mg/L are the same.
+%cps|counts per second [CPS]|counts per minute [CPM]|x*60|10
+|Price per litre to price per gallon!|Turn a fuel price for each litre into a price for each gallon|price-per-liter-to-price-per-gallon
+p Price per litre [$] 1.5
+g Price per US gallon [$] = p*3.785411784
+u Price per UK gallon [$] = p*4.54609
+? 5.678
+%pennies-to-dollars,cents-to-dollars|pennies|dollars|x/100|250
+%nickels-to-dollars|nickels|dollars|x/20|40
+%dimes-to-dollars|dimes|dollars|x/10|35
+%quarters-to-dollars|quarters|dollars|x/4|40
+|Cents to euros!|Turn euro cents into euros|cents-to-euros
+c Cents 250
+e Euros [€] = c/100
+? 2.5
+|Weird units!|Measure a length in bananas, buses and football pitches|weird-units
+m Length [m] 100
+b Bananas = m/0.18
+s London buses = m/11.23
+f Football pitches = m/105
+e Eiffel Towers = m/330
+g Giraffes = m/5.5
+? 555.6
+@conversion.codes key #0f766e
+|Binary to hexadecimal!|Turn a binary number into hexadecimal|binary-to-hexadecimal
+b Binary number "11011110"
+h Hexadecimal = (need(/^[01]+$/.test(b.trim()),"Use only 0 and 1."),BigInt("0b"+b.trim()).toString(16).toUpperCase())
+d Decimal = BigInt("0b"+b.trim()).toString()
+? DE
+|Binary to octal!|Turn a binary number into octal|binary-to-octal
+b Binary number "11011110"
+o Octal = (need(/^[01]+$/.test(b.trim()),"Use only 0 and 1."),BigInt("0b"+b.trim()).toString(8))
+d Decimal = BigInt("0b"+b.trim()).toString()
+? 336
+|Decimal to hexadecimal!|Turn a decimal number into hexadecimal|decimal-to-hexadecimal
+d Decimal number "255"
+h Hexadecimal = (need(/^\d+$/.test(d.trim()),"Enter a whole number."),BigInt(d.trim()).toString(16).toUpperCase())
+b Binary = BigInt(d.trim()).toString(2)
+? FF
+|Decimal to octal!|Turn a decimal number into octal|decimal-to-octal
+d Decimal number "255"
+o Octal = (need(/^\d+$/.test(d.trim()),"Enter a whole number."),BigInt(d.trim()).toString(8))
+b Binary = BigInt(d.trim()).toString(2)
+? 377
+|Hexadecimal converter|Turn a hexadecimal number into decimal, binary and octal|hexadecimal hex-to-decimal
+h Hexadecimal number "FF"
+d Decimal = (need(/^[0-9a-f]+$/i.test(h.trim()),"Use only 0 to 9 and A to F."),BigInt("0x"+h.trim()).toString())
+b Binary = BigInt("0x"+h.trim()).toString(2)
+o Octal = BigInt("0x"+h.trim()).toString(8)
+? 255
+|Hex to RGB!|Turn a hex colour code into red, green and blue|hex-to-rgb
+h Hex colour "#4F46E5"
+: c = h.trim().replace("#","")
+: f = c.length===3 ? [...c].map(x=>x+x).join("") : c
+r RGB = (need(/^[0-9a-f]{6}$/i.test(f),"Enter a hex colour such as #4F46E5."),`rgb(${[0,2,4].map(i=>parseInt(f.slice(i,i+2),16)).join(", ")})`)
+? rgb(79, 70, 229)
+|RGB to hex!|Turn red, green and blue into a hex colour code|rgb-to-hex
+r Red (0 to 255) 79; g Green (0 to 255) 70; b Blue (0 to 255) 229
+h Hex colour = "#"+[r,g,b].map(x=>clamp(round(x),0,255).toString(16).padStart(2,"0")).join("").toUpperCase()
+? #4F46E5
+|Gematria|Find the number value of an English word or name|gematria
+w Word or name "Wisdom"
+: l = [...w.toLowerCase()].filter(c=>c>="a"&&c<="z").map(c=>c.charCodeAt(0)-96)
+s Simple value (A = 1 to Z = 26) = sum(l)
+e English value (simple × 6) = sum(l)*6
+j Letter-row value (A = 1 to I = 9, J = 10, S = 100) = sum(l.map(n=>n<10 ? n : n<19 ? (n-9)*10 : (n-18)*100))
+? 83
+|Greek gematria|Find the number value of a Greek word|greek-gematria isopsephy
+w Greek word "λόγος"
+: v = Object.fromEntries("αβγδεϛζηθικλμνξοπϟρστυφχψωϡ".split("").map((c,i)=>[c,(i%9+1)*10^floor(i/9)]))
+s Value = sum([...w.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ς/g,"σ")].map(c=>v[c]||0))
+? 373
+|Unicode text!|See the Unicode code of every character in a text|unicode-text
+t Text "Hi ☕"
+c Code points = [...t].map(x=>`U+${x.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")}`).join(" ")
+n Characters = [...t].length
+b Bytes in UTF-8 = new TextEncoder().encode(t).length
+? U+0048 U+0069 U+0020 U+2615
+& leetspeak-converter leet-speak
+& case-converter lowercase-to-uppercase-converter uppercase-to-lowercase-converter

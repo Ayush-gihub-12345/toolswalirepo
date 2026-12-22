@@ -32,7 +32,6 @@ export const PROB_SEO = {
     faq: [
       ["Is the flip really random?", "Each flip uses your browser's secure random number generator, which is the same source used for encryption keys."],
       ["Why are the counts rarely equal?", "Chance makes the counts drift apart. The share of heads moves toward 50% over many flips, but the gap in counts keeps growing."],
-      ["Is anything sent anywhere?", "No. Flips are worked out in your browser."],
     ],
   },
   "coin-flip-probability-calculator": {
@@ -176,7 +175,6 @@ export const PROB_SEO = {
     steps: ["Tick the kinds of characters and set the length.", "Pick how fast an attacker can guess.", "Read the number of passwords, the strength in bits and the time to guess."],
     faq: [
       ["Does length or variety matter more?", "Length. Each extra character multiplies the work by the number of characters you can use."],
-      ["Is my password sent anywhere?", "No. You never type a password here, only the rules, and the sums are done in your browser."],
       ["Are the times reliable?", "They assume every character is random. Passwords people pick themselves are guessed much faster."],
     ],
   },

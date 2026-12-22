@@ -1,0 +1,21 @@
+"use client";
+
+// The full tool list in the browser. It starts as the main tools and grows to every tool once `load` is called, which the
+// search box does the first time it is used. One download serves every part of the page.
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { QUBIT_TOOLS } from "@/lib/qubit-tools.js";
+import { useSite } from "./site-context";
+
+let all = null, loading = null;
+export const loadAllTools = () => (loading ??= import("@/lib/qubit-tools-calc.js").then((m) => (all = [...QUBIT_TOOLS, ...m.CALC_TOOLS])).catch((e) => { loading = null; throw e; }));
+
+export function useAllTools(now = false) {
+  // The admin pages sit outside the site's provider, so there nothing is left out.
+  const [tools, setTools] = useState(all || QUBIT_TOOLS);
+  const load = useCallback(() => { loadAllTools().then(setTools).catch(() => {}); }, []);
+  useEffect(() => { if (now) load(); }, [now, load]);
+  // Tools the owner has switched off are left out everywhere.
+  const { off } = useSite();
+  const on = useMemo(() => (off.length ? tools.filter((t) => !off.includes(t.id)) : tools), [tools, off]);
+  return [on, load];
+}

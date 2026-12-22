@@ -15,9 +15,9 @@ const load = () => {
 const marked = load();
 
 describe("markdown tools registry", () => {
-  it("lists the four tools in a Markdown category", () => {
+  it("lists its tools in a Markdown category", () => {
     expect(TOOL_CATEGORIES.some((c) => c.id === "markdown")).toBe(true);
-    expect(toolsIn("markdown").map((t) => t.id)).toEqual(["markdown-editor", "markdown-to-html", "html-to-markdown", "markdown-to-pdf"]);
+    expect(toolsIn("markdown").map((t) => t.id)).toEqual(["markdown-editor", "markdown-to-html", "html-to-markdown", "markdown-to-pdf", "markdown-table-generator"]);
     for (const id of ["markdown-editor", "markdown-to-html", "html-to-markdown", "markdown-to-pdf"]) {
       const t = toolById(id);
       expect(t.name && t.about && t.icon && /^#[0-9a-f]{6}$/i.test(t.tone)).toBeTruthy();

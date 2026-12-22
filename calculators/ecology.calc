@@ -1,0 +1,195 @@
+@ecology.footprint globe #15803d
+|Flight emissions|Find the carbon footprint of a flight|flight-emissions
+d Distance one way [km] 5500; r Trip {Return:2|One way:1}; c Seat {Economy:1|Premium economy:1.6|Business:2.9|First:4}; p? People 1
+: g = d<1500 ? 0.255 : d<3700 ? 0.156 : 0.15
+C Footprint [kg CO₂e] = d*r*c*p*g
+t Trees needed for a year = d*r*c*p*g/22
+k Same as driving [km] = d*r*c*p*g/0.17
+? 1650
+|Meat footprint|Find the footprint of the meat you eat|meat-footprint
+b? Beef each week [g] 300; l? Lamb each week [g] 0; p? Pork each week [g] 300; c? Chicken each week [g] 500; f? Fish each week [g] 200
+: w = 52/1000
+C Footprint in a year [kg CO₂e] = (b*60+l*24+p*7+c*6+f*5)*w
+W Water in a year [m³] = (b*15.4+l*10.4+p*6+c*4.3)*w
+L Land in a year [m²] = (b*326+l*370+p*17+c*12+f*8)*w
+! Averages from published food studies. Farms differ a lot.
+? 1253.2
+|Vegan footprint|See what you save by eating plants instead of meat|vegan-footprint
+n Meat meals a week you swap 7; k Meat {Beef:6|Chicken:0.6|Pork:0.7|Mixed:2}; y? Years 1
+C Carbon saved [kg CO₂e] = n*k*52*y
+W Water saved [m³] = n*52*y*({Beef:1.5}[k]||0.5)
+d Same as driving [km] = n*k*52*y/0.17
+? 2184
+|Plastic footprint|Find the plastic you throw away in a year|plastic-footprint
+b? Plastic bottles a week 5; g? Plastic bags a week 5; w? Food wrappers a week 15; t? Bathroom bottles a month 3; k? Takeaway boxes a week 2; r? You recycle [%] 30
+P Plastic a year [kg] = (b*25+g*8+w*6+k*30)*52/1000+t*45*12/1000
+R Not recycled [kg] = ((b*25+g*8+w*6+k*30)*52/1000+t*45*12/1000)*(1-r/100)
+? 18
+|Reduce your plastic|See the plastic you save with simple swaps|reduce-your-plastic
+b? Bottles a week replaced by a refill bottle 5; g? Bags a week replaced by a cloth bag 4; c? Coffee cups a week replaced by your own 3; s? Straws a week refused 3
+P Plastic saved a year [kg] = (b*25+g*8+c*4+s*0.5)*52/1000
+n Items kept out of the bin = (b+g+c+s)*52
+? 8.866
+|Global plastic policy|See how policy could change plastic waste|global-plastic-policy
+w Waste each year now [million t] 400; g Growth each year [%] 3; y Years 15; r Cut from new rules [%] 30
+W Waste with the new rules [million t] = w*(1+g/100)^y*(1-r/100)
+n Waste with no change [million t] = w*(1+g/100)^y
+s Saved [million t] = w*(1+g/100)^y*r/100
+? 436.2
+|Eco-friendly bags|Find how often to reuse a bag before it beats plastic|eco-friendly-bags
+k Bag {Paper:43|Thick plastic (bag for life):52|Cotton:7100|Recycled plastic:84}; n Shopping trips a week 2
+u Uses needed = k
+y Years to get there [years] = k/n/52
+! Compared with a thin plastic bag reused as a bin liner, counting all kinds of harm. For climate alone, cotton needs about 52 uses.
+? 43
+|Books vs e-books!|Find when an e-reader beats paper books|books-vs-ebooks
+b Books you read a year 20; f Footprint of a paper book [kg CO₂e] 3; r Footprint of an e-reader [kg CO₂e] 60; y Years you keep it 4
+n Books to break even = r/f
+s Saved over its life [kg CO₂e] = b*y*f-r
+? 20
+|Hand dryers vs paper towels!|Compare hand dryers with paper towels|hand-dryers-vs-paper-towels
+n People a day 100; t Towels each 2; g Footprint of a towel [g CO₂e] 10; P Dryer power [W] 1500; s Drying time [s] 20; c Grid footprint [g CO₂e/kWh] 400
+a Paper towels in a year [kg CO₂e] = n*t*g*365/1000
+b Hand dryer in a year [kg CO₂e] = n*P*s/3.6e6*c*365/1000
+r Smaller footprint = n*t*g<n*P*s/3.6e6*c ? "Paper towels" : "Hand dryer"
+? 730
+|Car vs bike!|See what you save by cycling instead of driving|car-vs-bike
+d Distance each day [km] 10; w Days a year 220; g Car footprint [g CO₂/km] 170; f Fuel use [L/100 km] 7; p Fuel price per litre [$] 1.5
+C Carbon saved a year [kg CO₂e] = d*w*g/1000
+M Fuel money saved [$] = d*w*f/100*p
+k Calories burned [kcal] = d*w*25
+? 374
+|CO₂ from breathing!|Find the carbon dioxide people breathe out|co2-breathing-emission
+n People 1; a Activity {Resting:0.9|Normal day:1|Exercise:8}; h Hours [h] 24
+C Carbon dioxide [kg] = n*a*h/24
+! This carbon came from food that plants took out of the air, so breathing does not add to climate change.
+? 0.9
+|Cigarette butts|Find the harm from dropped cigarette butts|cigarette-butts
+c Cigarettes a day 10; p Dropped on the ground [%] 50
+n Butts dropped a year = c*p/100*365
+w Water they could spoil [L] = c*p/100*365*40
+! One butt can harm fish in up to 40 litres of water.
+? 1825
+|Cryptocurrency footprint|Find the power and carbon behind crypto payments|cryptocurrency-footprint
+n Payments 1; e Energy for each payment [kWh] 1000; g Grid footprint [g CO₂e/kWh] 450
+C Footprint [kg CO₂e] = n*e*g/1000
+h Days it could power a home = n*e/10
+! Set the energy to match the coin: Bitcoin needs roughly a thousand kWh for each payment, newer coins less than one.
+? 450
+|AI water footprint|Estimate the water used by questions to a chatbot|ai-water-footprint
+q Questions a day 20; w Water for each question [mL] 10; e Energy for each question [Wh] 0.3
+W Water a year [L] = q*w*365/1000
+E Energy a year [kWh] = q*e*365/1000
+! Published estimates run from under 1 mL to over 30 mL for each question, so change the number to test your own view.
+? 73
+|Games and events footprint|Estimate the footprint of a big sports event|olympic-games-sustainability
+v Visitors 1000000; d Average trip each way [km] 2000; g Travel footprint [g CO₂e/km] 180; b? Building work [t CO₂e] 500000; o? Running the event [t CO₂e] 100000
+T Total footprint [t CO₂e] = v*2*d*g/1e6+b+o
+p For each visitor [kg CO₂e] = (v*2*d*g/1e6+b+o)*1000/v
+? 1320000
+|Kaya identity|Find a country's emissions from people, wealth and energy|kaya-identity
+P People [million] 8000; G Income for each person [$] 12000; e Energy for each dollar [MJ] 6; c Carbon in the energy [g CO₂/MJ] 63
+F Emissions [billion t CO₂] = P*1e6*G*e*c/1e15
+? 36.29
+|Passive house|Check whether a home meets the passive house standard|passive-house
+A Floor area [m²] 120; Q Heating used a year [kWh] 1800; n Air leaks at 50 Pa [changes an hour] 0.6
+q Heating for each m² [kWh/m²] = Q/A
+r Result = Q/A<=15&&n<=0.6 ? "It meets the heating and air tests" : "It does not meet both tests"
+? 15
+|Plug-in hybrid economy|Find the real fuel use of a plug-in hybrid|phev-economy
+d Distance a day [km] 60; r Electric range [km] 40; e Electricity use [kWh/100 km] 18; f Fuel use when empty [L/100 km] 6; p Price of electricity per kWh [$] 0.2; q Fuel price per litre [$] 1.5
+: E = min(d,r)
+F Fuel used [L/100 km] = (d-E)*f/d
+c Cost for each 100 km [$] = (E*e*p+(d-E)*f*q)/d
+s Driven on electricity [%] = E/d*100
+? 2
+|Christmas tree footprint|Compare a real tree with a plastic one|zero-waste-christmas-tree
+y Years you will use a plastic tree 5; a Plastic tree footprint [kg CO₂e] 40; r Real tree footprint [kg CO₂e] 3.5
+p Plastic tree for each year [kg CO₂e] = a/y
+n Years for plastic to break even = a/r
+b Better choice = a/y<r ? "Plastic tree" : "Real tree"
+? 8
+@ecology.energy zap #ca8a04
+|Solar panel|Find the solar panels and roof area a home needs|solar-panel
+E Electricity used a year [kWh] 4500; h Sun hours a day [h] 4; P Panel size [W] 400; e System efficiency [%] 80; c? You want to cover [%] 100
+: k = E*c/100/365/h/(e/100)
+S System size [kW] = k
+n Panels = ceil(k*1000/P)
+A Roof area [m²] = ceil(k*1000/P)*1.9
+? 3.853
+|Solar panel wattage|Find the panel power for a daily energy need|solar-panel-wattage
+E Energy a day [Wh] 5000; h Sun hours a day [h] 5; e Losses [%] 20
+W Panel power [W] = E/h/(1-e/100)
+? 1250
+|Wind turbine|Find the power of a wind turbine|wind-turbine
+D Blade circle diameter [m] 100; v Wind speed [m/s] 10; e Efficiency [%] 40; r? Air density [kg/m³] 1.225
+P Power [kW] = 0.5*r*PI/4*D^2*v^3*e/100/1000
+E Energy a day [MWh] = 0.5*r*PI/4*D^2*v^3*e/100*24/1e6
+m Most any turbine could take [kW] = 0.5*r*PI/4*D^2*v^3*0.5926/1000
+? 1924
+|Wind turbine profit|Find when a wind turbine pays for itself|wind-turbine-profit
+P Turbine size [kW] 2000; c Time at full power [%] 30; p Price of electricity per MWh [$] 50; C Cost to build [$] 2600000; m Running cost a year [$] 80000
+R Income a year [$] = P*8760*c/100/1000*p
+G Profit a year [$] = P*8760*c/100/1000*p-m
+y Years to pay back = C/(P*8760*c/100/1000*p-m)
+? 262800
+|Hydroelectric power|Find the power in falling water|hydroelectric-power
+Q Water flow [m³/s] 10; h Drop height [m] 50; e Efficiency [%] 90
+P Power [MW] = 1000*9.80665*Q*h*e/100/1e6
+E Energy a year [GWh] = 1000*9.80665*Q*h*e/100/1e9*8760
+? 4.413
+@ecology.water droplet #0284c7
+|Dripping tap|Find the water a dripping tap wastes|drip-faucet
+d Drips a minute 30; n? Taps 1; p? Price of water per m³ [$] 3
+W Water wasted a year [L] = d*n*60*24*365*0.25/1000
+C Cost a year [$] = d*n*60*24*365*0.25/1e6*p
+? 3942
+|Tap water|See what you save by drinking tap water|tap-water
+b Bottles of water a day 2; p Price of a bottle [$] 1.2; f? Price of tap water per m³ [$] 3
+M Money saved a year [$] = b*365*(p-f*0.0005)
+P Plastic saved a year [kg] = b*365*0.02
+? 874.9
+|Water demand|Find the water a home or town needs|water-demand
+n People 1000; u Water each a day [L] 150; l Leaks [%] 15; k Peak factor 1.8
+Q Water a day [m³] = n*u/1000/(1-l/100)
+p Peak flow [L/s] = n*u/(1-l/100)*k/86400
+? 176.5
+|Benzopyrene|Compare the benzo(a)pyrene you breathe with cigarettes|benzoapyrene
+c Level in the air [ng/m³] 5; h Hours outside [h] 24; b Air you breathe [m³/h] 0.63
+n Breathed in a day [ng] = c*h*b
+k Same as cigarettes a year = c*h*b*365/11
+! Counts about 11 ng for each cigarette. The EU target is 1 ng/m³ as a yearly average.
+? 75.6
+|Fish and mercury!|Check how much mercury is in the fish you eat|fish-mercury
+f Fish {Salmon:0.022|Tuna (tinned light):0.126|Tuna (fresh):0.386|Cod:0.111|Sardines:0.013|Shrimp:0.009|Swordfish:0.995|Shark:0.979}; g Fish each week [g] 200; w Your weight [kg] 70
+m Mercury a week [µg] = f*g
+p Share of the safe limit [%] = f*g/(w*0.7)*100
+! Compares with the US limit of 0.1 µg for each kg of body weight a day. Pregnant women and children should avoid shark and swordfish.
+? 4.4
+@ecology.nature treePine #166534
+|Tree benefits|Find what a group of trees does for the air|tree-benefits
+n Trees 10; c Carbon each takes in a year [kg CO₂] 22; y Years 20
+C Carbon taken in [kg CO₂] = n*c*y
+O Oxygen made [kg] = n*c*y*0.727
+W Rain water caught [m³] = n*y*3.4
+? 4400
+|Shannon index|Measure the variety of life in a place|shannon-index
+n How many of each species #10, 20, 30, 40
+: N = sum(n)
+: p = n.filter(x=>x>0).map(x=>x/N)
+H Shannon index = -sum(p.map(x=>x*log(x)))
+E Evenness = p.length>1 ? -sum(p.map(x=>x*log(x)))/log(p.length) : 1
+D Simpson index = 1-sum(p.map(x=>x^2))
+S Species = p.length
+? 1.2799
+|Carrying capacity|Find how a population grows until its space runs out|carrying-capacity
+n Animals now 100; K Most the place can feed 1000; r Growth rate [%] 20; t Years 10
+N Animals then = K/(1+(K-n)/n*exp(-r/100*t))
+? 450.9
+|Predators and prey!|See how predators and prey rise and fall|lotka-volterra-equations
+x Prey now 40; y Predators now 9; a Prey growth 0.1; b Hunting rate 0.02; c Predator growth from food 0.01; d Predator deaths 0.3; t Time 50
+: R = (()=>{let p=x,q=y,h=0.01; const o=[[0,p,q]]; const f=(u,v)=>[u*(a-b*v),v*(c*u-d)]; for(let i=1;i<=round(t/h);i++){const k=f(p,q),l=f(p+h/2*k[0],q+h/2*k[1]),m=f(p+h/2*l[0],q+h/2*l[1]),n=f(p+h*m[0],q+h*m[1]); p+=h/6*(k[0]+2*l[0]+2*m[0]+n[0]); q+=h/6*(k[1]+2*l[1]+2*m[1]+n[1]); if(i%max(1,round(t/h/10))===0)o.push([i*h,p,q]);} return o;})()
+P Prey then = R.at(-1)[1]
+Q Predators then = R.at(-1)[2]
+e Balance point = `${num(d/c)} prey and ${num(a/b)} predators`
+table Over time = table(["Time","Prey","Predators"],R.map(r=>[num(r[0],4),num(r[1],4),num(r[2],4)]))

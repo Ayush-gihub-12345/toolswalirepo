@@ -1,0 +1,519 @@
+@sports.running activity #0f766e
+|5K pace|Find the pace and split times for a 5K|5k-pace
+t Goal time "25:00"
+p Pace per km = hms(secs(t)/5)
+m Pace per mile = hms(secs(t)/3.106856)
+v Speed [km/h] = 5/(secs(t)/3600)
+s Splits at each km = [1,2,3,4,5].map(k=>hms(secs(t)/5*k)).join(", ")
+? 5:00
+|Half marathon pace|Find the pace for a half marathon time|half-marathon-pace
+t Goal time "2:00:00"
+p Pace per km = hms(secs(t)/21.0975)
+m Pace per mile = hms(secs(t)/13.109375)
+v Speed [km/h] = 21.0975/(secs(t)/3600)
+? 5:41
+|Marathon pace|Find the pace and splits for a marathon time|marathon-pace
+t Goal time "4:00:00"
+p Pace per km = hms(secs(t)/42.195)
+m Pace per mile = hms(secs(t)/26.21875)
+h Half way = hms(secs(t)/2)
+s Splits every 5 km = [5,10,15,20,25,30,35,40].map(k=>`${k} km ${hms(secs(t)/42.195*k)}`).join(", ")
+? 5:41
+|Race predictor|Predict your time at another distance|race-predictor
+d Distance you ran [km] 5; t Your time "25:00"; D Race distance [km] {10 km:10|Half marathon:21.0975|Marathon:42.195|5 km:5|1 mile:1.609344}
+T Predicted time = hms(secs(t)*(D/d)^1.06)
+p Pace per km = hms(secs(t)*(D/d)^1.06/D)
+! Uses Riegel's formula and assumes you have trained for the longer distance.
+? 52:07
+|Magic mile|Predict race times from one fast mile|magic-mile
+t Your mile time "8:00"
+a 5K pace per mile = hms(secs(t)+33)
+b 10K pace per mile = hms(secs(t)*1.15)
+c Half marathon pace per mile = hms(secs(t)*1.2)
+d Marathon pace per mile = hms(secs(t)*1.3)
+! Uses Jeff Galloway's method.
+? 8:33
+|Running splits|Make a table of split times for any race|splits
+d Race distance [km] 10; t Goal time "50:00"; s Split every [km] 1
+p Pace per km = hms(secs(t)/d)
+table Splits = table(["Distance","Time"],Array.from({length:min(100,ceil(d/s-1e-9))},(_,i)=>{const k=min(d,(i+1)*s);return [`${num(k)} km`,hms(secs(t)*k/d)];}))
+? 5:00
+|Training pace|Find your easy, tempo and interval paces|training-pace
+d Race distance [km] 5; t Your race time "25:00"
+: q = secs(t)*(10/d)^1.06/10
+e Easy run per km = `${hms(q*1.2)} to ${hms(q*1.3)}`
+l Long run per km = `${hms(q*1.2)} to ${hms(q*1.35)}`
+m Tempo per km = hms(q*1.04)
+i Intervals per km = hms(q*0.94)
+|Race time improvement|Find how much faster you ran|race-time-improvement
+a Old time "27:30"; b New time "25:00"
+p Faster by [%] = (secs(a)-secs(b))/secs(a)*100
+d Time saved = hms(abs(secs(a)-secs(b)))
+? 9.09
+|Age-graded running!|Compare your race with others of your age|age-graded-running
+s Sex {Man|Woman}; a Age 50; d Race {5 km|10 km|Half marathon|Marathon}; t Your time "22:00"
+: B = {Man:{"5 km":769,"10 km":1571,"Half marathon":3451,Marathon:7235},Woman:{"5 km":840,"10 km":1726,"Half marathon":3772,Marathon:7796}}[s][d]
+: f = a<20 ? 1 : a<=30 ? 1 : lerp(min(a,85),s==="Man" ? [[30,1],[40,0.955],[50,0.885],[60,0.815],[70,0.735],[80,0.62],[85,0.55]] : [[30,1],[40,0.96],[50,0.875],[60,0.78],[70,0.68],[80,0.56],[85,0.49]])
+G Age grade [%] = B/f/secs(t)*100
+A Your time at your best age = hms(secs(t)*f)
+l Level = band(B/f/secs(t)*100,[60,"Taking part"],[70,"Local class"],[80,"Regional class"],[90,"National class"],["World class"])
+! An estimate from rounded age factors. Official tables change every few years and may differ by a point or two.
+|VO₂ max for runners|Estimate your VO₂ max from a race|vo2-max-runners
+d Race distance [km] 5; t Your time "25:00"
+: m = secs(t)/60
+: v = d*1000/m
+V VO₂ max [mL/kg/min] = (-4.6+0.182258*v+0.000104*v^2)/(0.8+0.1894393*exp(-0.012778*m)+0.2989558*exp(-0.1932605*m))
+? 38.3
+|Stride length|Find your stride length from height or a walk|stride-length
+h Height [cm] 175; s Sex {Man:0.415|Woman:0.413}
+w Step length, walking [cm] = h*s
+r Stride length (two steps) [cm] = 2*h*s
+k Steps in 1 km = 100000/(h*s)
+? 72.63
+|Steps to km!|Turn steps into kilometres|steps-to-km
+s Steps 10000; h Your height [cm] 175
+d Distance [km] = s*h*0.414/100000
+? 7.245
+|Steps to miles!|Turn steps into miles|steps-to-miles
+s Steps 10000; h Your height [cm] 175
+d Distance [mi] = s*h*0.414/160934.4
+? 4.502
+@sports.calories flame #dc2626
+|Steps to calories!|Find the calories burned by your steps|steps-to-calories
+s Steps 10000; w Weight [kg] 70; h Height [cm] 175; p Pace {Normal (4.8 km/h):3.5|Slow (3.2 km/h):2.8|Fast (6.4 km/h):5}
+: v = {3.5:4.8,2.8:3.2,5:6.4}[p]
+c Calories [kcal] = s*h*0.414/100000/v*p*w
+d Distance [km] = s*h*0.414/100000
+|Walking calories|Find the calories burned by walking|walking-calorie
+w Weight [kg] 70; t Time [min] 30; p Pace {Normal (4.8 km/h):3.5|Slow (3.2 km/h):2.8|Brisk (5.6 km/h):4.3|Fast (6.4 km/h):5|Uphill:5.3}
+c Calories [kcal] = p*3.5*w/200*t
+? 128.6
+|Running calories|Find the calories burned by running|running-calorie
+w Weight [kg] 70; d Distance [km] 10; g? Slope [%] 0
+c Calories [kcal] = w*d*(1.036+g*0.045)
+? 725.2
+|Cycling calories|Find the calories burned by cycling|calories-burned-biking
+w Weight [kg] 70; t Time [min] 60; p Speed {Easy (under 16 km/h):4|Light (16 to 19 km/h):6.8|Medium (19 to 22 km/h):8|Fast (22 to 25 km/h):10|Racing (over 25 km/h):12}
+c Calories [kcal] = p*3.5*w/200*t
+? 294
+|Swimming calories|Find the calories burned by swimming|swimming-calorie
+w Weight [kg] 70; t Time [min] 30; p Swimming {Easy lengths:5.8|Fast lengths:9.8|Breaststroke:10.3|Backstroke:9.5|Butterfly:13.8|Treading water:3.5}
+c Calories [kcal] = p*3.5*w/200*t
+? 213.2
+|Jump rope calories|Find the calories burned by skipping|jump-rope-calorie
+w Weight [kg] 70; t Time [min] 15; p Pace {Medium (100 to 120 a minute):11.8|Slow (under 100):8.8|Fast (over 120):12.3}
+c Calories [kcal] = p*3.5*w/200*t
+? 216.8
+|Elliptical calories|Find the calories burned on an elliptical trainer|elliptical-calorie
+w Weight [kg] 70; t Time [min] 30; p Effort {Medium:5|Easy:4|Hard:8}
+c Calories [kcal] = p*3.5*w/200*t
+? 183.8
+|Stair climbing calories|Find the calories burned by climbing stairs|stairs-calorie
+w Weight [kg] 70; t Time [min] 10; p Pace {Slow:4|Medium:6.8|Fast:8.8}
+c Calories [kcal] = p*3.5*w/200*t
+? 49
+|Burpee calories|Find the calories burned by burpees|burpee-calorie
+w Weight [kg] 70; n Burpees 50; r Burpees a minute 10
+c Calories [kcal] = 8*3.5*w/200*n/r
+t Time [min] = n/r
+? 49
+|Weight lifting calories|Find the calories burned by lifting weights|calories-burned-weight-lifting
+w Weight [kg] 70; t Time [min] 45; p Effort {Medium:5|Light:3.5|Hard:6}
+c Calories [kcal] = p*3.5*w/200*t
+? 275.6
+|Standing calories|Compare standing with sitting at work|calories-burned-standing
+w Weight [kg] 70; t Time standing a day [h] 3
+c Extra calories a day [kcal] = (1.8-1.3)*w*t*1.05
+y Extra calories a year (work days) [kcal] = (1.8-1.3)*w*t*1.05*250
+? 110.3
+|Sauna calories|Find the calories burned in a sauna|sauna-calories-burned
+w Weight [kg] 70; t Time [min] 20
+c Calories [kcal] = 1.5*1.05*w*t/60
+! Most of the weight lost in a sauna is water, so drink afterwards.
+? 36.75
+|Snow shovelling calories|Find the calories burned by shovelling snow|snow-shoveling-calories-burned
+w Weight [kg] 70; t Time [min] 30; p Effort {Medium:5.3|Hard:7.5}
+c Calories [kcal] = p*3.5*w/200*t
+! Shovelling snow strains the heart. Take breaks, and avoid it if you have heart trouble.
+? 194.8
+|World Cup calories|Find the calories burned by playing football or cheering|world-cup-calorie
+w Weight [kg] 70; a Activity {Playing a match:10|Playing for fun:7|Cheering while standing:3.3|Watching on the sofa:1.3}; t Time [min] 90
+c Calories [kcal] = a*3.5*w/200*t
+? 1102.5
+|Calories from heart rate!|Find the calories burned from your heart rate|calories-burned-by-heart-rate
+s Sex {Man|Woman}; a Age 30; w Weight [kg] 70; h Average heart rate [bpm] 140; t Time [min] 30
+c Calories [kcal] = t*(s==="Man" ? -55.0969+0.6309*h+0.1988*w+0.2017*a : -20.4022+0.4472*h-0.1263*w+0.074*a)/4.184
+? 380.5
+|Weight loss from exercise!|Find how much weight an exercise plan can burn|weight-loss
+w Weight [kg] 80; m Exercise {Walking fast:4.3|Running:9.8|Cycling:8|Swimming:5.8|Weights:5}; t Minutes each time [min] 45; n Times a week 4; k Weeks 12
+L Fat burned [kg] = m*3.5*w/200*t*n*k/7700
+c Calories each time [kcal] = m*3.5*w/200*t
+? 1.689
+|MET minutes per week|Add up your week of exercise|met-minutes-per-week
+a? Walking a week [min] 150; b? Medium exercise a week [min] 60; c? Hard exercise a week [min] 40
+M MET minutes = 3.3*a+4*b+8*c
+r Result = 3.3*a+4*b+8*c>=3000 ? "High" : 3.3*a+4*b+8*c>=600 ? "Enough" : "Low: aim for 600 or more"
+? 1055
+@sports.heart heart #e11d48
+|Maximum heart rate|Estimate your highest heart rate|max-heart-rate heart-rate
+a Age 35; f Formula {Tanaka (208 − 0.7 × age)|Simple (220 − age)|Women (206 − 0.88 × age)}
+m Maximum heart rate [bpm] = f[0]==="T" ? 208-0.7*a : f[0]==="S" ? 220-a : 206-0.88*a
+z Moderate exercise = `${round((f[0]==="T" ? 208-0.7*a : f[0]==="S" ? 220-a : 206-0.88*a)*0.5)} to ${round((f[0]==="T" ? 208-0.7*a : f[0]==="S" ? 220-a : 206-0.88*a)*0.7)} bpm`
+? 183.5
+|Fat burning zone|Find the heart rate that burns the most fat|fat-burning-zone
+a Age 35; r Resting heart rate [bpm] 65
+: m = 208-0.7*a
+l From [bpm] = r+(m-r)*0.5
+h To [bpm] = r+(m-r)*0.7
+? 124.25
+|Heart rate recovery|Find how fast your heart slows after exercise|heart-rate-recovery
+p Heart rate at the end [bpm] 165; q Heart rate one minute later [bpm] 135
+d Drop in one minute [bpm] = p-q
+r Result = band(p-q,[13,"Slow: ask a doctor if it is always this low"],[25,"Normal"],["Good"])
+? 30
+|Anaerobic threshold|Find your threshold heart rate and pace|anaerobic-threshold
+t 30-minute test: average heart rate in the last 20 minutes [bpm] 168; d Distance in the 30 minutes [km] 6
+T Threshold heart rate [bpm] = t
+p Threshold pace per km = hms(1800/d)
+z Tempo zone = `${round(t*0.95)} to ${round(t*0.99)} bpm`
+? 168
+|Bruce protocol|Find your fitness from a treadmill test|bruce-protocol-mets
+s Test for {Men|Women}; t Time on the treadmill [min] 12
+: v = s==="Men" ? 14.8-1.379*t+0.451*t^2-0.012*t^3 : 4.38*t-3.9
+V VO₂ max [mL/kg/min] = v
+M METs = v/3.5
+! The test should be done with trained staff watching.
+? 42.46
+|Triathlon heart rate|Find your heart rate zones for swim, bike and run|triathlon-target-heart-rate
+a Age 35; r Resting heart rate [bpm] 60; z Effort {Long and steady (70 to 80%):0.7|Race pace (80 to 90%):0.8|Easy (60 to 70%):0.6}
+: m = 208-0.7*a
+R Run [bpm] = r+(m-r)*z
+b Run zone = `${round(r+(m-r)*z)} to ${round(r+(m-r)*(z+0.1))} bpm`
+c Bike zone = `${round(r+(m-r)*z-7)} to ${round(r+(m-r)*(z+0.1)-7)} bpm`
+d Swim zone = `${round(r+(m-r)*z-12)} to ${round(r+(m-r)*(z+0.1)-12)} bpm`
+? 146.45
+@sports.cycling compass #0369a1
+|Bike speed|Find bike speed from gears, cadence and wheel size|bike-speed bike-cadence-and-speed-calculator
+c Pedal turns a minute [rpm] 90; f Front teeth 50; r Rear teeth 17; w Wheel size round the tyre [mm] 2105
+v Speed [km/h] = c*f/r*w*60/1e6
+g Gear ratio = f/r
+? 33.43
+|Bike cadence|Find how fast you must pedal for a speed|bike-cadence
+v Speed [km/h] 30; f Front teeth 50; r Rear teeth 17; w Wheel size round the tyre [mm] 2105
+c Pedal turns a minute [rpm] = v*1e6/60/w*r/f
+? 80.76
+|Bike gears|Find gear ratio, gear inches and metres of development|bike-gear-calculator
+f Front teeth 50; r Rear teeth 17; w Wheel size round the tyre [mm] 2105; l? Crank length [mm] 172.5
+g Gear ratio = f/r
+i Gear inches [in] = f/r*w/PI/25.4
+d Distance for each pedal turn [m] = f/r*w/1000
+n Gain ratio = f/r*w/(2*PI)/l
+? 2.941
+|Bike pace|Turn a ride's distance and time into speed|bike-pace
+d Distance [km] 40; t Time "1:20:00"
+v Speed [km/h] = d/(secs(t)/3600)
+p Time for each km = hms(secs(t)/d)
+? 30
+|Bike size|Find the frame size for your legs|bike-size
+l Inside leg [cm] 82; k Bike {Road:0.665|Mountain:0.574|City:0.685}
+f Frame size [cm] = l*k
+i Frame size [in] = l*k/2.54
+s Saddle height [cm] = l*0.883
+? 54.53
+|Chain length|Find the chain length for your bike|chain-length
+c Chainstay length [mm] 415; f Biggest front teeth 50; r Biggest rear teeth 28
+L Chain length [in] = 2*c/25.4+f/4+r/4+1
+n Links to use = 2*ceil((2*c/25.4+f/4+r/4+1))
+? 53.18
+|Cycling wattage|Find the power you need to ride at a speed|cycling-wattage
+v Speed [km/h] 30; m Rider and bike [kg] 80; g? Slope [%] 0; w? Head wind [km/h] 0; p Riding position {On the hoods:0.324|On the drops:0.307|Upright:0.408|Time trial:0.25}
+: s = v/3.6
+: h = w/3.6
+P Power [W] = ((m*g0*(sin(atan(g/100))+cos(atan(g/100))*0.005))+0.5*p*1.225*(s+h)*abs(s+h))*s/0.975
+k Power to weight [W/kg] = ((m*g0*(sin(atan(g/100))+cos(atan(g/100))*0.005))+0.5*p*1.225*(s+h)*abs(s+h))*s/0.975/m
+|Cycling power zones|Find your training zones from your threshold power|cycling-zones
+f Threshold power (FTP) [W] 250
+e Endurance zone = `${round(f*0.56)} to ${round(f*0.75)} W`
+t Tempo zone = `${round(f*0.76)} to ${round(f*0.9)} W`
+l Threshold zone = `${round(f*0.91)} to ${round(f*1.05)} W`
+v VO₂ max zone = `${round(f*1.06)} to ${round(f*1.2)} W`
+a Short sprints = `${round(f*1.21)} to ${round(f*1.5)} W`
+r Recovery = `Under ${round(f*0.55)} W`
+? 140 to 188 W
+|Cycling heart rate zones|Find your cycling zones from your threshold heart rate|cycling-hr
+t Threshold heart rate [bpm] 165
+b Endurance = `${round(t*0.69)} to ${round(t*0.83)} bpm`
+c Tempo = `${round(t*0.84)} to ${round(t*0.94)} bpm`
+d Threshold = `${round(t*0.95)} to ${round(t*1.05)} bpm`
+a Recovery = `Under ${round(t*0.68)} bpm`
+? 114 to 137 bpm
+|Cycling breakaway|Find whether a breakaway will be caught|cycling-breakaway
+g Gap [s] 120; d Distance left [km] 20; a Breakaway speed [km/h] 42; b Chasing speed [km/h] 46
+: x = a*g/3600
+: t = x/(b-a)
+r Result = b<=a||a*t>d ? "The breakaway wins" : "They get caught"
+k Caught after [km] = b<=a ? "Never" : a*t
+f Gap at the finish [s] = b<=0 ? 0 : max(0,(d/a-(d+x)/b)*3600)
+? They get caught
+|E-bike range|Find how far an electric bike goes on a charge|e-bike-range
+E Battery [Wh] 500; u Energy used for each km {Normal help (12 Wh):12|Low help (7 Wh):7|Full help (18 Wh):18|Hills and full help (25 Wh):25}
+d Range [km] = E/u
+? 41.67
+|Chain lubricant cost!|Find what cycling costs in chain lube and wear|lubricant-cost-to-run
+p Price of a bottle [$] 12; v Bottle size [mL] 100; u Used each time [mL] 5; k Distance between uses [km] 200; c? Price of a new chain [$] 40; l? Chain lasts [km] 4000
+C Cost for each 1,000 km [$] = (p/v*u/k+c/l)*1000
+? 13
+|Life gained by biking!|Estimate the extra life from cycling|biking-life-gain
+h Hours of cycling a week [h] 3; y Years you will ride 20
+d Extra life [days] = h*52*y/24
+! From a Dutch study: one hour on a bike adds about an hour of life.
+? 130
+@sports.strength trophy #7c3aed
+|Bench press|Estimate your one rep max and training weights|bench-press
+w Weight lifted [kg] 80; r Reps 5
+m One rep max [kg] = r===1 ? w : w*(1+r/30)
+t Weights to train with = [95,90,85,80,75,70].map(p=>`${p}%: ${num(round((r===1 ? w : w*(1+r/30))*p/100,1))} kg`).join(", ")
+? 93.33
+|Bench press pyramid|Plan a pyramid of sets|bench-press-pyramid
+m One rep max [kg] 100
+table Sets = table(["Set","Reps","Weight"],[[1,12,0.6],[2,10,0.7],[3,8,0.75],[4,6,0.8],[5,4,0.85],[6,8,0.75],[7,12,0.6]].map(x=>[x[0],x[1],`${num(round(m*x[2]/2.5)*2.5)} kg`]))
+v Total weight moved [kg] = sum([[12,0.6],[10,0.7],[8,0.75],[6,0.8],[4,0.85],[8,0.75],[12,0.6]].map(x=>x[0]*round(m*x[1]/2.5)*2.5))
+|5/3/1 lifting|Plan the four weeks of the 5/3/1 programme|531-lifting
+m One rep max [kg] 100; r? Round to [kg] 2.5
+t Training max [kg] = m*0.9
+table Weights = table(["Week","Set 1","Set 2","Set 3"],[["Week 1 (5, 5, 5+)",0.65,0.75,0.85],["Week 2 (3, 3, 3+)",0.7,0.8,0.9],["Week 3 (5, 3, 1+)",0.75,0.85,0.95],["Week 4 (rest)",0.4,0.5,0.6]].map(x=>[x[0],...x.slice(1).map(p=>`${num(round(m*0.9*p/r)*r)} kg`)]))
+? 90
+|Wilks|Compare lifters of different body weights|wilks
+s Sex {Man|Woman}; b Body weight [kg] 80; t Total lifted [kg] 500
+: c = s==="Man" ? [-216.0475144,16.2606339,-0.002388645,-0.00113732,7.01863e-6,-1.291e-8] : [594.31747775582,-27.23842536447,0.82112226871,-0.00930733913,4.731582e-5,-9.054e-8]
+W Wilks score = t*500/c.reduce((q,k,i)=>q+k*b^i,0)
+? 341.4
+|Human punch force|Estimate the force of a punch|human-punch-force
+m Mass behind the punch [kg] 4; v Fist speed [m/s] 9; t Time of the hit [ms] 14
+F Average force [N] = m*v/(t/1000)
+E Energy [J] = m*v^2/2
+? 2571
+|Dunk|Find how high you must jump to dunk|dunk
+r Standing reach [cm] 235; h Rim height [cm] 305; o Hand above the rim [cm] 15
+j Jump needed [cm] = h+o-r
+v Take-off speed [m/s] = sqrt(2*g0*(h+o-r)/100)
+t Time in the air [s] = 2*sqrt(2*(h+o-r)/100/g0)
+? 85
+|Ape index|Compare your arm span with your height|ape-index
+a Arm span [cm] 183; h Height [cm] 178
+r Ape index = a/h
+d Difference [cm] = a-h
+? 1.028
+|Sports drink|Make your own sports drink|diy-sports-drink-calculator
+v Drink wanted [mL] 1000
+s Sugar [g] = v*0.06
+n Salt [g] = v*0.0013
+j Lemon juice [mL] = v*0.03
+c Calories [kcal] = v*0.24
+? 60
+@sports.stats barChart #1d4ed8
+|Batting average|Find a batting average for baseball or cricket|batting-average
+g Sport {Baseball|Cricket}; h Hits or runs 150; a At bats or times out 500
+A Batting average = g==="Baseball" ? (h/a).toFixed(3).replace(/^0/,"") : num(h/a,4)
+? .300
+|Slugging percentage|Find a baseball player's slugging percentage|slugging-percentage
+s Singles 90; d Doubles 30; t Triples 5; h Home runs 25; a At bats 500
+S Slugging percentage = (s+2*d+3*t+4*h)/a
+? 0.53
+|On-base percentage|Find how often a batter reaches base|on-base-percentage
+h Hits 150; b Walks 60; p Hit by pitch 5; a At bats 500; s Sacrifice flies 5
+O On-base percentage = (h+b+p)/(a+b+p+s)
+? 0.3772
+|On-base plus slugging|Add on-base and slugging percentages|on-base-plus-slugging
+o On-base percentage 0.377; s Slugging percentage 0.53
+P OPS = o+s
+r Result = band(o+s,[0.6,"Low"],[0.7,"Below average"],[0.767,"Average"],[0.9,"Very good"],["Great"])
+? 0.907
+|Earned run average|Find a pitcher's ERA|earned-run-average
+r Earned runs 60; i Innings pitched 180; n? Innings in a game 9
+E Earned run average = r*n/i
+? 3
+|FIP|Judge a pitcher without the fielders|fip
+h Home runs 15; b Walks 45; p Hit by pitch 5; k Strikeouts 180; i Innings pitched 180; c League constant 3.1
+F FIP = (13*h+3*(b+p)-2*k)/i+c
+? 3.017
+|WHIP|Find walks and hits for each inning pitched|whip-baseball
+w Walks 45; h Hits 150; i Innings pitched 180
+W WHIP = (w+h)/i
+? 1.083
+|WAR|Estimate a baseball player's wins above replacement|war
+b Batting runs 25; r Base running runs 2; f Fielding runs 5; p Position adjustment 2; q Replacement runs 20; k Runs for each win 10
+W WAR = (b+r+f+p+q)/k
+? 5.4
+|Magic number|Find how many wins clinch first place|magic-number
+g Games in the season 162; w Wins of the leader 90; l Losses of the second team 65
+m Magic number = g+1-w-l
+? 8
+|Winning percentage|Find a team's winning percentage|winning-percentage
+w Wins 60; l Losses 20; t? Ties 2
+p Winning percentage [%] = (w+t/2)/(w+l+t)*100
+? 74.39
+|Save percentage|Find a goalkeeper's save percentage|save-percentage goalie-save-percentage
+s Shots on goal 30; g Goals let in 2
+p Save percentage [%] = (s-g)/s*100
+v Saves = s-g
+? 93.33
+|Goals against average|Find a goalie's goals against average|gaa
+g Goals let in 120; m Minutes played [min] 3000; l? Minutes in a game [min] 60
+G Goals against average = g*l/m
+? 2.4
+|Passer rating|Find a quarterback's NFL passer rating|passer-rating
+a Attempts 30; c Completions 20; y Yards 250; t Touchdowns 2; i Interceptions 1
+: f = x=>clamp(x,0,2.375)
+R Passer rating = (f((c/a-0.3)*5)+f((y/a-3)*0.25)+f(t/a*20)+f(2.375-i/a*25))/6*100
+? 100.7
+|Effective field goal percentage|Give three-pointers their real worth|efg
+f Field goals made 200; t Three-pointers made 60; a Field goal attempts 450
+E Effective field goal percentage [%] = (f+0.5*t)/a*100
+? 51.11
+|Field goal percentage|Find a basketball player's shooting percentage|fpct
+f Field goals made 200; a Field goal attempts 450
+p Field goal percentage [%] = f/a*100
+? 44.44
+|True shooting percentage|Count twos, threes and free throws together|ts
+p Points 600; f Field goal attempts 450; t Free throw attempts 100
+T True shooting percentage [%] = p/(2*(f+0.44*t))*100
+? 60.73
+|Game score|Rate a basketball player's game|game-score
+p Points 25; f Field goals made 9; a Field goal attempts 18; m Free throws made 5; t Free throw attempts 6; o Offensive rebounds 2; d Defensive rebounds 6; s Steals 2; i Assists 5; b Blocks 1; u Fouls 2; v Turnovers 3
+G Game score = p+0.4*f-0.7*a-0.4*(t-m)+0.7*o+0.3*d+s+0.7*i+0.7*b-0.4*u-v
+? 21.2
+|Batting strike rate|Find runs for each 100 balls in cricket|batting-strike-rate
+r Runs 75; b Balls faced 50
+s Strike rate = r/b*100
+? 150
+|Bowling average|Find a bowler's average, economy and strike rate|bowling-average
+r Runs given 250; w Wickets 10; o? Overs 50
+A Bowling average = r/w
+e Economy rate = r/o
+s Strike rate = o*6/w
+? 25
+|Net run rate|Find a cricket team's net run rate|nrr
+r Runs scored 1500; o Overs faced 250; c Runs given 1400; b Overs bowled 250; n? Overs are written {As 49.3 for 49 overs and 3 balls|As decimals}
+: f = x=>n[3]==="4" ? floor(x)+round((x-floor(x))*10)/6 : x
+N Net run rate = r/f(o)-c/f(b)
+? 0.4
+|Cricket follow-on|Find whether the follow-on can be used|cricket-follow-on
+a First innings of team 1 450; b First innings of team 2 230; d Match {5 days:200|3 or 4 days:150|2 days:100|1 day:75}
+r Result = a-b>=d ? "The follow-on can be used" : "No follow-on"
+n Runs team 2 needed to avoid it = a-d+1
+? The follow-on can be used
+|Rain target|Find a revised cricket target after rain|duckworth-lewis
+s Runs by team 1 250; a Overs team 1 had 50; b Overs team 2 has 40; w? Wickets team 2 has lost 0
+: Z = [280.5,263.9,238.4,203.8,162.6,117.1,78,46.7,22.4,9][clamp(w,0,9)]
+: q = 0.03325*280.5/Z
+: R = Z/280.5*(1-exp(-q*b))/(1-exp(-0.03325*50))
+: Q = (1-exp(-0.03325*a))/(1-exp(-0.03325*50))
+T Target for team 2 = floor(R<=Q ? s*R/Q : s+(R-Q)*245)+1
+r Team 2 resources [%] = R*100
+! An estimate that follows the Duckworth-Lewis idea. Official matches use the ICC's own tables and software, so the real target can differ by a few runs.
+|ICC ranking points|Find a team's rating points after a match|icc
+a Your points 3000; m Your matches 30; o Opponent's rating 110; r Result {Win|Loss|Tie}
+: q = a/m
+: d = abs(q-o)
+: g = d<40 ? (r==="Win" ? o+50 : r==="Loss" ? o-50 : o) : q>o ? (r==="Win" ? q+10 : r==="Loss" ? q-90 : q-40) : (r==="Win" ? q+90 : r==="Loss" ? q-10 : q+40)
+R New rating = (a+g)/(m+1)
+p Points from this match = g
+? 101.94
+|Heptathlon|Add up the points for the seven events|heptathlon
+a 100 m hurdles [s] 13.5; b High jump [cm] 180; c Shot put [m] 14; d 200 m [s] 24.5; e Long jump [cm] 620; f Javelin [m] 45; g 800 m [s] 135
+: P = [9.23076*(26.7-a)^1.835,1.84523*(b-75)^1.348,56.0211*(c-1.5)^1.05,4.99087*(42.5-d)^1.81,0.188807*(e-210)^1.41,15.9803*(f-3.8)^1.04,0.11193*(254-g)^1.88].map(floor)
+T Total points = sum(P)
+s Points by event = ["Hurdles","High jump","Shot put","200 m","Long jump","Javelin","800 m"].map((n,i)=>`${n} ${P[i]}`).join(", ")
+@sports.triathlon trophy #0891b2
+|Triathlon time|Add up your swim, bike and run times|triathlon average-triathlon-finish-times
+r Race {Olympic|Sprint|Half Ironman|Ironman}; s Swim pace for 100 m "2:00"; b Bike speed [km/h] 30; p Run pace per km "5:30"; t? Both changeovers [min] 4
+: d = {Olympic:[1.5,40,10],Sprint:[0.75,20,5],"Half Ironman":[1.9,90,21.1],Ironman:[3.8,180,42.2]}[r]
+T Finish time = hms(d[0]*10*secs(s)+d[1]/b*3600+d[2]*secs(p)+t*60)
+S Swim = hms(d[0]*10*secs(s))
+B Bike = hms(d[1]/b*3600)
+R Run = hms(d[2]*secs(p))
+? 2:49:00
+|Triathlon training|Plan your weekly hours for a race|triathlon-training
+r Race {Olympic:7|Sprint:5|Half Ironman:10|Ironman:14}; w Weeks until the race 16
+h Hours a week at the peak [h] = r
+s Swim [h] = r*0.2
+b Bike [h] = r*0.5
+u Run [h] = r*0.3
+a Hours in the first week [h] = r*0.55
+? 7
+|Swimming time|Find your time or pace for a swim|swimming-time
+d Distance [m] 1500; p Pace for 100 m "2:00"
+T Time = hms(d/100*secs(p))
+n Lengths of a 25 m pool = ceil(d/25)
+? 30:00
+@sports.outdoor compass #166534
+|Hiking time|Find how long a hike takes|hiking-time hiking
+d Distance [km] 12; u Climb [m] 600; v Walking speed [km/h] 5; w? Weight [kg] 70; b? Breaks [min] 30
+: t = d/v*60+u/10
+T Time with breaks = hm(t+b)
+W Walking time [min] = t
+c Calories, about [kcal] = 6*1.05*w*t/60
+! Uses Naismith's rule: 5 km an hour, plus an hour for every 600 m of climbing.
+? 3 h 54 min
+|Ski size|Find the ski length for your height|ski-size
+h Height [cm] 175; l Level {Beginner:-15|Medium:-8|Expert:0}; k Skiing {On piste:0|Off piste:8|Cross-country classic:28}
+s Ski length [cm] = h+l+k
+? 160
+|DIN ski setting|See the usual binding setting for a skier|din-ski
+w Weight [kg] 70; l Skier {Medium:1|Careful:0.8|Fast:1.2}
+D Starting point = round(w/10*l*2)/2
+! Only a rough idea. A trained technician must set your bindings using your height, age and boot: a wrong setting can break a leg.
+? 7
+|Kite size for kiteboarding!|Find the kite for the wind and your weight|kiteboarding
+w Weight [kg] 75; v Wind [kn] 18
+s Kite size [m²] = w/v*2.4
+? 10
+|Windsurfing sail|Find the sail and board for the wind|windsurfing
+w Weight [kg] 75; v Wind [kn] 18
+s Sail size [m²] = w/v*1.34
+b Board volume [L] = w+max(0,(25-v)*4)
+? 5.583
+|Hull speed|Find the top speed of a boat that does not plane|hull-speed
+L Waterline length [m] 9
+v Hull speed [kn] = 1.34*sqrt(L/0.3048)
+? 7.28
+|Scuba weight|Find a starting weight for diving|scuba-weight
+w Body weight [kg] 75; s Suit {5 mm wetsuit:0.08|3 mm wetsuit:0.05|7 mm wetsuit:0.1|Dry suit:0.12|Swimsuit:0.02}; k Water {Salt:0|Fresh:-2.5}
+L Lead to start with [kg] = max(0,w*s+k)
+! A starting point only. Do a buoyancy check in the water with your instructor.
+? 6
+|Fishing reel line capacity|Find how much line of another size fits a reel|fishing-reel-line-capacity
+a Known length [m] 200; d Known line diameter [mm] 0.3; e New line diameter [mm] 0.25
+L New length [m] = a*d^2/e^2
+? 288
+|Fish weight|Find a fish's weight from its length and girth|fish-weight
+l Length [cm] 60; g Girth [cm] 35; k Fish {Trout, bass and most:800|Pike:900|Tuna:720}
+w Weight [kg] = (l/2.54)*(g/2.54)^2/k*0.45359237
+? 2.543
+|Pool table room size|Find the room a pool table needs|pool-table-room-size
+t Table {7 ft (bar)|8 ft (home)|9 ft (match)|12 ft (snooker)}; c Cue length [cm] 145
+: s = {"7 ft (bar)":[198,99],"8 ft (home)":[224,112],"9 ft (match)":[254,127],"12 ft (snooker)":[357,178]}[t]
+r Room size [m] = `${num(round((s[0]+2*c+30)/100,2))} × ${num(round((s[1]+2*c+30)/100,2))} m`
+? 5.18 × 4.19 m
+|Tennis balls in a space|Guess how many tennis balls fit in a room, car or jar|tennis-balls
+l Length [m] 5; w Width [m] 4; h Height [m] 2.5; b Ball {Tennis ball:6.7|Golf ball:4.27|Ping pong ball:4|Football:22}; p? How tightly they pack [%] 64
+n Balls = floor(l*w*h*1e6*p/100/(PI/6*b^3))
+? 203208
+|Rowing split|Find your time, split and power on a rowing machine|erg
+d Distance [m] 2000; t Your time "8:00"
+p Split for 500 m = hms(secs(t)*500/d)
+W Power [W] = 2.8/(secs(t)/d)^3
+c Calories an hour [kcal] = 2.8/(secs(t)/d)^3*3.4416+300
+? 2:00
+|Arrow balance (FOC)|Find how far forward an arrow balances|foc
+L Arrow length [in] 28; b Balance point from the nock [in] 16
+F Front of centre [%] = (b-L/2)/L*100
+r Good for = band((b-L/2)/L*100,[7,"Too light at the front for most uses"],[10,"Target shooting"],[16,"Target shooting and hunting"],["Hunting with heavy points"])
+? 7.143
+& elo-rating-calculator elo
+|Draw length|Find your bow's draw length from your arm span|draw-length
+a Arm span [in] 70
+d Draw length [in] = a/2.5
+r Arrow length to start with [in] = a/2.5+1
+? 28

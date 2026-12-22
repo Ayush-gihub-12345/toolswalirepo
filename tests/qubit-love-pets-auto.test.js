@@ -124,6 +124,6 @@ describe("template filler", () => {
 describe("registry", () => {
   it("lists the two tools in each new category", () => {
     for (const c of ["love", "pets", "automation"]) expect(toolsIn(c)).toHaveLength(2);
-    expect(QUBIT_TOOLS.filter((t) => ["love", "pets", "automation"].includes(t.cat)).every((t) => t.privacy && t.keywords)).toBe(true);
+    expect(QUBIT_TOOLS.filter((t) => ["love", "pets", "automation"].includes(t.cat)).every((t) => t.keywords)).toBe(true);
   });
 });

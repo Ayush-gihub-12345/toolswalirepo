@@ -741,8 +741,7 @@ P(E)    = Σ P(E | Hᵢ) × P(Hᵢ)
       )}
 
       <Note>
-        All inputs are treated as probabilities between 0 and 100 percent. No
-        data leaves your browser.
+        All inputs are treated as probabilities between 0 and 100 percent.
       </Note>
     </div>
   );

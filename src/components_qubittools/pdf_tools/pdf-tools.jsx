@@ -26,7 +26,7 @@ function usePdf(job) {
 }
 
 function PdfPicker({ onFiles, multiple = false, title }) {
-  return <Dropzone accept="application/pdf,.pdf" multiple={multiple} filter={isPdf} onFiles={onFiles} title={title} hint="PDF files stay on your device. Nothing is uploaded." icon="book" />;
+  return <Dropzone accept="application/pdf,.pdf" multiple={multiple} filter={isPdf} onFiles={onFiles} title={title} icon="book" />;
 }
 
 const PagesInput = ({ value, onChange, pages, placeholder = "1-3, 5, 8-" }) => (

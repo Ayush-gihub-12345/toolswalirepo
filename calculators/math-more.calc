@@ -1,0 +1,476 @@
+@math.coordinates ruler #0d9488
+|2D distance|Find the straight distance between two points on a plane|2d-distance
+a x₁ 1; b y₁ 2; c x₂ 4; d y₂ 6
+D Distance = hypot(c-a,d-b)
+x Difference in x = c-a
+y Difference in y = d-b
+~ d = √((x₂ − x₁)² + (y₂ − y₁)²)
+? 5
+|3D distance|Find the straight distance between two points in space|3d-distance
+a x₁ 1; b y₁ 2; c z₁ 3; d x₂ 3; e y₂ 5; f z₂ 9
+D Distance = hypot(d-a,e-b,f-c)
+s Distance squared = (d-a)^2+(e-b)^2+(f-c)^2
+? 7
+|Coordinate distance|Find how far apart two points are, straight and along the axes|coordinate-distance
+a x₁ -2; b y₁ 3; c x₂ 4; d y₂ 11
+D Straight distance = hypot(c-a,d-b)
+M Distance along the axes = abs(c-a)+abs(d-b)
+m Middle point = `(${num((a+c)/2)}, ${num((b+d)/2)})`
+? 10
+|Distance between two points|Find the distance, middle and slope of two points|distance-between-two-points
+a x₁ 2; b y₁ 1; c x₂ 7; d y₂ 13
+D Distance = hypot(c-a,d-b)
+m Middle point = `(${num((a+c)/2)}, ${num((b+d)/2)})`
+s Slope = c===a ? "Straight up" : num((d-b)/(c-a))
+? 13
+|Euclidean distance|Find the distance between two points with any number of coordinates|euclidean-distance
+a First point #1,2,3,4; b Second point #5,6,7,8
+: n = pairs(a,b)
+D Euclidean distance = sqrt(sum(a.map((x,i)=>(x-b[i])^2)))
+s Squared distance = sum(a.map((x,i)=>(x-b[i])^2))
+? 8
+|Length of a line segment|Find how long the line between two points is|length-of-a-line-segment
+a x at the start 0; b y at the start 0; c x at the end 6; d y at the end 8
+L Length = hypot(c-a,d-b)
+e Exact length = [a,b,c,d].every(Number.isInteger) ? surd((c-a)^2+(d-b)^2) : num(hypot(c-a,d-b),10)
+? 10
+|Line equation from two points|Find the equation of the line through two points|line-equation-from-two-points
+a x₁ 1; b y₁ 3; c x₂ 4; d y₂ 9
+: ok = need(a!==c||b!==d,"The two points must be different.")
+E Equation = c===a ? `x = ${num(a)}` : `y = ${num((d-b)/(c-a))}x ${b-(d-b)/(c-a)*a<0?"−":"+"} ${num(abs(b-(d-b)/(c-a)*a))}`
+m Slope = c===a ? "Straight up" : num((d-b)/(c-a))
+k Crosses the y axis at = c===a ? "Never" : num(b-(d-b)/(c-a)*a)
+? y = 2x + 1
+|Rise over run|Find a slope from how far it goes up and along|rise-over-run
+r Rise 3; n Run 12
+s Slope = r/n
+p Slope as a percent [%] = r/n*100
+A Angle [°] = deg(atan2(r,n))
+f As a fraction = frac(r/n)
+? 0.25
+
+@math.fractions layers #7c3aed
+|Adding fractions|Add two fractions and simplify the answer|adding-fractions
+a First fraction "1/2"; b Second fraction "1/3"
+S Sum = frac(unfrac(a)+unfrac(b))
+m As a mixed number = frac(unfrac(a)+unfrac(b),true)
+d As a decimal = unfrac(a)+unfrac(b)
+? 5/6
+|Subtracting fractions|Take one fraction from another|subtracting-fractions
+a From "3/4"; b Take away "1/6"
+S Difference = frac(unfrac(a)-unfrac(b))
+m As a mixed number = frac(unfrac(a)-unfrac(b),true)
+d As a decimal = unfrac(a)-unfrac(b)
+? 7/12
+|Adding and subtracting fractions|Add and take away several fractions in one go|adding-and-subtracting-fractions
+t Fractions, such as 1/2 + 3/4 − 1/8 "1/2 + 3/4 - 1/8"
+: p = (String(t).replace(/−/g,"-").match(/[+-]?\s*(?:\d+\s+)?\d+(?:\s*\/\s*\d+|\.\d+)?/g)||fail("Write fractions with + or − between them.")).map(x=>{const g=x.trim(),s=g[0]==="-"?-1:1;return s*unfrac(g.replace(/^[+-]\s*/,""))})
+S Answer = frac(sum(p))
+m As a mixed number = frac(sum(p),true)
+d As a decimal = sum(p)
+? 9/8
+|Multiplying fractions|Multiply two fractions and simplify the answer|multiplying-fractions
+a First fraction "2/3"; b Second fraction "3/5"
+P Product = frac(unfrac(a)*unfrac(b))
+m As a mixed number = frac(unfrac(a)*unfrac(b),true)
+d As a decimal = unfrac(a)*unfrac(b)
+~ a/b × c/d = (a × c) / (b × d)
+? 2/5
+|Dividing fractions|Divide one fraction by another|divide-fractions
+a Divide "3/4"; b By "2/5"
+: ok = need(unfrac(b)!==0,"You cannot divide by zero.")
+Q Answer = frac(unfrac(a)/unfrac(b))
+m As a mixed number = frac(unfrac(a)/unfrac(b),true)
+f Fraction to multiply by = frac(1/unfrac(b))
+~ a/b ÷ c/d = a/b × d/c
+? 15/8
+
+@math.triangles compass #2563eb
+|Angle of a right triangle|Find both angles of a right triangle from its two legs|angle-of-right-triangle
+a Leg a 3; b Leg b 4
+A Angle opposite a [°] = deg(atan2(a,b))
+B Angle opposite b [°] = deg(atan2(b,a))
+c Longest side = hypot(a,b)
+? 36.87
+|Right triangle side and angle|Solve a right triangle from one side and one angle|right-triangle-side-angle
+k Side you know {Longest side|Next to the angle|Opposite the angle}; s Its length 10; A Angle [°] 30
+: ok = need(A>0&&A<90,"The angle must be between 0° and 90°.")
+: h = k==="Longest side" ? s : k==="Next to the angle" ? s/cosd(A) : s/sind(A)
+o Side opposite the angle = h*sind(A)
+n Side next to the angle = h*cosd(A)
+c Longest side = h
+B Other angle [°] = 90-A
+S Area = h^2*sind(A)*cosd(A)/2
+? 5
+|Right triangle trigonometry|Find sine, cosine and tangent from the sides of a right triangle|right-triangle-trigonometry
+a Side opposite the angle 5; b Side next to the angle 12
+s Sine = a/hypot(a,b)
+c Cosine = b/hypot(a,b)
+t Tangent = a/b
+A Angle [°] = deg(atan2(a,b))
+h Longest side = hypot(a,b)
+? 0.384615
+|Triangle ratio|Find the sides of a triangle from their ratio and its perimeter|triangle-ratio
+a First part 3; b Second part 4; c Third part 5; P Perimeter 60
+: ok = need(a+b>c&&a+c>b&&b+c>a,"These parts cannot make a triangle: the two shorter ones must add up to more than the longest.")
+x First side = P*a/(a+b+c)
+y Second side = P*b/(a+b+c)
+z Third side = P*c/(a+b+c)
+g Largest angle [°] = [a,b,c].sort((p,q)=>p-q).reduce((r,v,i,s)=>deg(acos(clamp((s[0]^2+s[1]^2-s[2]^2)/(2*s[0]*s[1]),-1,1))),0)
+? 15
+|Trig triangle|Find a triangle's sides from one side and two angles|trig-triangle
+a Side a 10; A Angle opposite a [°] 40; B Another angle [°] 60
+: ok = need(A>0&&B>0&&A+B<180,"Two angles must add up to less than 180°.")
+b Side opposite the second angle = a*sind(B)/sind(A)
+c Third side = a*sind(A+B)/sind(A)
+C Third angle [°] = 180-A-B
+S Area = a^2*sind(B)*sind(A+B)/(2*sind(A))
+? 13.4730
+|Trigonometry|Find the missing sides of a right triangle with sin, cos or tan|trigonometry
+f Use {Sine: opposite and longest side|Cosine: next side and longest side|Tangent: opposite and next side}; A Angle [°] 35; h Longest side (for sine and cosine), or next side (for tangent) 8
+: ok = need(A>0&&A<90,"The angle must be between 0° and 90°.")
+x Missing side = f[0]==="S" ? h*sind(A) : f[0]==="C" ? h*cosd(A) : h*tand(A)
+w Working = f[0]==="S" ? `${num(h)} × sin ${num(A)}°` : f[0]==="C" ? `${num(h)} × cos ${num(A)}°` : `${num(h)} × tan ${num(A)}°`
+B Other angle [°] = 90-A
+? 4.58861
+|Missing side of a right triangle|Find the leg you do not know from the longest side and the other leg|missing-side-of-a-right-triangle
+c Longest side 13; a Leg you know 5
+: ok = need(c>a,"The longest side must be longer than the leg.")
+b Missing leg = sqrt(c^2-a^2)
+e Exact length = [a,c].every(Number.isInteger) ? surd(c^2-a^2) : num(sqrt(c^2-a^2),10)
+S Area = a*sqrt(c^2-a^2)/2
+? 12
+|Pythagoras triangle|Find the longest side, angles and area from two legs|pythagoras-triangle
+a Leg a 9; b Leg b 12
+c Longest side = hypot(a,b)
+S Area = a*b/2
+P Perimeter = a+b+hypot(a,b)
+A Angle opposite a [°] = deg(atan2(a,b))
+? 15
+|Pythagorean theorem|Use a² + b² = c² to find the longest side and see the working|pythagorean-theorem
+a Side a 6; b Side b 8
+c Side c = hypot(a,b)
+w Working = `${num(a)}² + ${num(b)}² = ${num(a*a)} + ${num(b*b)} = ${num(a*a+b*b)}`
+e Exact length = [a,b].every(Number.isInteger) ? surd(a*a+b*b) : num(hypot(a,b),10)
+~ a² + b² = c²
+? 10
+|Square feet of a triangle|Find the square feet of a triangular floor, wall or garden|square-feet-triangle
+b Base [ft] 12; h Height [ft] 9
+A Area [ft²] = b*h/2
+y Square yards = b*h/18
+? 54
+
+@math.circles globe #0891b2
+|Circle formula|See every circle formula worked out for your radius|circle-formula
+r Radius 5
+A Area = PI*r^2
+C Circumference = 2*PI*r
+d Diameter = 2*r
+table Formulas = table(["What","Formula","Answer"],[["Diameter","2 × r",2*r],["Circumference","2 × π × r",2*PI*r],["Area","π × r²",PI*r^2],["Area from the circumference","C² ÷ (4 × π)",PI*r^2]])
+? 78.5398
+|Circle length|Find the length of a circle's edge, or of part of it|circle-length
+r Radius [cm] 10; A? Part of the circle [°] 360
+L Length [cm] = 2*PI*r*A/360
+f Whole circle [cm] = 2*PI*r
+? 62.8319
+|Circle measurements|Find radius, diameter and area from the distance round a circle|circle-measurements
+C Distance round the edge [cm] 100
+r Radius [cm] = C/(2*PI)
+d Diameter [cm] = C/PI
+A Area [cm²] = C^2/(4*PI)
+? 15.9155
+|Circle perimeter|Find the distance round a circle from its diameter|circle-perimeter
+d Diameter [cm] 30
+P Perimeter [cm] = PI*d
+r Radius [cm] = d/2
+? 94.2478
+|Circumference|Find the circumference of a circle from its radius|circumference
+r Radius [cm] 7
+C Circumference [cm] = 2*PI*r
+d Diameter [cm] = 2*r
+e Exact circumference = `${num(2*r)}π`
+? 43.9823
+|Circumference and area of a circle|Find the edge and the area of a circle together|circumference-area-circle
+d Diameter [m] 4
+C Circumference [m] = PI*d
+A Area [m²] = PI*d^2/4
+? 12.5664
+
+@math.arithmetic calculator #4f46e5
+|Common multiple|List the numbers that two or more numbers all divide|common-multiple
+a Numbers #4,6; n How many to list 8
+: L = (a.forEach(x=>need(Number.isInteger(x)&&x>0,"Use whole numbers above 0.")),a.reduce((x,y)=>lcm(x,y)))
+c Common multiples = Array.from({length:clamp(int(n,"How many"),1,100)},(_,i)=>num(L*(i+1),15)).join(", ")
+s Smallest one = L
+? 12, 24, 36, 48, 60, 72, 84, 96
+|Least common multiple|Find the smallest number that all your numbers divide|least-common-multiple
+a Numbers #12,15,20
+: ok = a.forEach(x=>need(Number.isInteger(x)&&x>0,"Use whole numbers above 0."))
+L Least common multiple = a.reduce((x,y)=>lcm(x,y))
+table Prime factors = table(["Number","Made of"],a.map(x=>[String(x),factors(x).join(" × ")||"1"]))
+? 60
+|Least common factor|Find the smallest factor above 1 that numbers share|least-common-factor
+a Numbers #15,45,75
+: g = (a.forEach(x=>need(Number.isInteger(x)&&x>0,"Use whole numbers above 0.")),a.reduce((x,y)=>gcd(x,y)))
+f Least common factor above 1 = g===1 ? "They share only 1" : String(factors(g)[0])
+h Greatest common factor = g
+l Least common multiple = a.reduce((x,y)=>lcm(x,y))
+! Every whole number has 1 as a factor, so the smallest shared factor above 1 is the useful one.
+? 3
+|GCD|Find the GCD of two numbers with Euclid's steps|gcd
+a First number 1071; b Second number 462
+: ok = need(Number.isInteger(a)&&Number.isInteger(b)&&a>0&&b>0,"Use whole numbers above 0.")
+g GCD = gcd(a,b)
+table Euclid's steps = table(["Divide","By","Left over"],(()=>{const o=[];let [x,y]=[a,b];while(y&&o.length<60){o.push([x,y,x%y]);[x,y]=[y,x%y]}return o})())
+? 21
+|Greatest common factor|Find the largest number that divides all of yours, with their factors|greatest-common-factor
+a Numbers #24,36,60
+: ok = a.forEach(x=>need(Number.isInteger(x)&&x>0&&x<=1e12,"Use whole numbers above 0."))
+g Greatest common factor = a.reduce((x,y)=>gcd(x,y))
+c All common factors = divisors(a.reduce((x,y)=>gcd(x,y))).join(", ")
+? 12
+|Greatest common divisor|Find the largest divisor of a list from its prime factors|greatest-common-divisor
+a Numbers #84,126,210
+: ok = a.forEach(x=>need(Number.isInteger(x)&&x>0&&x<=1e12,"Use whole numbers above 0."))
+g Greatest common divisor = a.reduce((x,y)=>gcd(x,y))
+p Shared primes = factors(a.reduce((x,y)=>gcd(x,y))).join(" × ")||"None"
+table Prime factors = table(["Number","Made of"],a.map(x=>[String(x),factors(x).join(" × ")||"1"]))
+? 42
+|Greatest common denominator|Find what two fractions' denominators share, and simplify them|greatest-common-denominator
+a First fraction "6/18"; b Second fraction "5/24"
+: q = [a,b].map(t=>{const m=String(t).match(/^\s*-?\d+\s*\/\s*(\d+)\s*$/);return m?+m[1]:fail("Write fractions like 5/24.")})
+g Greatest number that divides both denominators = gcd(q[0],q[1])
+l Lowest denominator they can share = lcm(q[0],q[1])
+s Fractions in lowest terms = `${frac(unfrac(a))} and ${frac(unfrac(b))}`
+? 6
+|Divisor|List every divisor of a number|divisor
+n Number 60
+: ok = need(Number.isInteger(n)&&n>0&&n<=1e12,"Use a whole number above 0.")
+d Divisors = divisors(n).join(", ")
+c How many = divisors(n).length
+s Sum of the divisors = sum(divisors(n))
+? 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60
+|Quotient|Divide and see the whole part, the remainder and the decimal|quotient
+a Divide 157; b By 12
+: ok = need(b!==0,"You cannot divide by zero.")
+q Quotient = trunc(a/b)
+r Remainder = a-b*trunc(a/b)
+d As a decimal = a/b
+? 13
+|Math power|Raise a number to a power|math-power
+a Number 3; n Power 5
+p Answer = a^n
+w Working = Number.isInteger(n)&&n>0&&n<=12 ? Array(n).fill(num(a)).join(" × ") : `${num(a)}^${num(n)}`
+? 243
+|To the power of|See a number to the power of 1, 2, 3 and up|to-the-power-of
+a Number 2; n Up to the power of 10
+: k = clamp(int(n,"The power"),1,60)
+p Answer = a^k
+table Powers = table(["Power","Answer"],Array.from({length:k},(_,i)=>[`${num(a)} to the power of ${i+1}`,num(a^(i+1),12)]))
+? 1024
+|Radical|Simplify a root and see its decimal|radical
+n Number under the root 72; k Root 2
+: ok = need(Number.isInteger(k)&&k>=2&&k<=20,"The root must be a whole number from 2 to 20.")
+s Simplest form = Number.isInteger(n)&&n>=0 ? surd(n,k) : "Use a whole number from 0 up"
+d As a decimal = need(n>=0||k%2,"An even root needs a number from 0 up.")&&root(n,k)
+? 6√2
+
+@math.notation hash #9333ea
+|Exponential notation|Write a number as a value times a power of ten|exponential-notation
+x Number 0.00042; n? Digits to keep 6
+: e = x===0 ? 0 : Number(Number(x).toExponential().split("e")[1])
+t Exponential notation = x===0 ? "0" : `${num(x/10^e,clamp(n,1,15))} × 10^${String(e).replace("-","−")}`
+c As typed on a computer = Number(x).toExponential(clamp(n,1,15)-1).replace(/\.?0+e/,"e").replace("e+","e")
+? 4.2 × 10^−4
+|Scientific notation|Multiply, divide, add or subtract in scientific notation|scientific-notation
+a First number 3; m Its power of 10 5; o Do {×|÷|+|−}; b Second number 2; n Its power of 10 3
+: v = o==="×" ? [a*b,m+n] : o==="÷" ? [a/b,m-n] : o==="+" ? [a+b*10^(n-m),m] : [a-b*10^(n-m),m]
+: e = v[0]===0 ? 0 : floor(log10(abs(v[0]))+1e-12)
+t Answer = v[0]===0 ? "0" : `${num(v[0]/10^e,10)} × 10^${String(v[1]+e).replace("-","−")}`
+p Written out = num(v[0]*10^v[1],12)
+? 6 × 10^8
+|Standard form|Write a large or small number in standard form|standard-form
+x Number 93000000
+: e = x===0 ? 0 : Number(Number(x).toExponential().split("e")[1])
+t Standard form = x===0 ? "0" : `${num(x/10^e,12)} × 10^${String(e).replace("-","−")}`
+g Engineering form = x===0 ? "0" : `${num(x/10^(3*floor(e/3)),12)} × 10^${String(3*floor(e/3)).replace("-","−")}`
+? 9.3 × 10^7
+|Standard notation|Turn a value and a power of ten back into an ordinary number|standard-notation
+a Value 6.02; n Power of 10 5
+: ok = need(Number.isInteger(n)&&abs(n)<=60,"The power must be a whole number from −60 to 60.")
+t Written out = n<0 ? (a*10^n).toFixed(min(80,-n+(String(a).split(".")[1]||"").length)).replace(/0+$/,"") : BigInt(round(a*10^min(n,6)*1e6)).toString().replace(/$/,"0".repeat(max(0,n-6))).replace(/0{6}$/,"").replace(/\B(?=(\d{3})+$)/g,",")
+? 602,000
+|Round to the nearest integer|Round a number to a whole number|round-to-the-nearest-integer
+x Number 47.62
+r Nearest integer = sign(x)*floor(abs(x)+0.5)
+d Rounded down = floor(x)
+u Rounded up = ceil(x)
+? 48
+|Round to the nearest ten|Round a number to the nearest 10|round-to-the-nearest-ten
+x Number 347
+r Nearest ten = sign(x)*floor(abs(x)/10+0.5)*10
+d Ten below = floor(x/10)*10
+u Ten above = ceil(x/10)*10
+? 350
+|Round to the nearest hundred|Round a number to the nearest 100|round-to-the-nearest-hundred
+x Number 2468
+r Nearest hundred = sign(x)*floor(abs(x)/100+0.5)*100
+d Hundred below = floor(x/100)*100
+u Hundred above = ceil(x/100)*100
+? 2500
+|Round to the nearest thousand|Round a number to the nearest 1,000|round-to-the-nearest-thousand
+x Number 48512
+r Nearest thousand = sign(x)*floor(abs(x)/1000+0.5)*1000
+d Thousand below = floor(x/1000)*1000
+u Thousand above = ceil(x/1000)*1000
+? 49000
+|Round to the nearest tenth|Round a decimal to one place|round-to-the-nearest-tenth
+x Number 6.283
+r Nearest tenth = round(x,1)
+t With one decimal place = round(x,1).toFixed(1)
+? 6.3
+|Round to the nearest hundredth|Round a decimal to two places|round-to-the-nearest-hundredth
+x Number 3.14159
+r Nearest hundredth = round(x,2)
+t With two decimal places = round(x,2).toFixed(2)
+? 3.14
+|Round to the nearest thousandth|Round a decimal to three places|round-to-the-nearest-thousandth
+x Number 2.71828
+r Nearest thousandth = round(x,3)
+t With three decimal places = round(x,3).toFixed(3)
+? 2.718
+
+@math.percent percent #db2777
+|Percentage increase|Find how much a number went up, in percent|percentage-increase
+a From 80; b To 100
+p Increase [%] = (b-a)/abs(a)*100
+d Difference = b-a
+? 25
+|Percentage decrease|Find how much a number went down, in percent|percentage-decrease
+a From 120; b To 90
+p Decrease [%] = (a-b)/abs(a)*100
+d Difference = a-b
+? 25
+|Percentage difference|Compare two numbers when neither came first|percentage-difference
+a First number 40; b Second number 60
+p Difference [%] = abs(a-b)/((abs(a)+abs(b))/2)*100
+d Difference as a number = abs(a-b)
+m Average of the two = (a+b)/2
+~ difference = |a − b| ÷ ((a + b) ÷ 2) × 100
+? 40
+|Relative change|Compare a new value with a starting value|relative-change
+a Starting value 50; b New value 65
+r Relative change = (b-a)/abs(a)
+p As a percent [%] = (b-a)/abs(a)*100
+t Times the starting value = b/a
+? 0.3
+|Cross multiplication|Solve a/b = c/x for the missing number|cross-multiplication
+a a 3; b b 4; c c 9
+x x = b*c/a
+w Working = `${num(a)} × x = ${num(b)} × ${num(c)}`
+~ a/b = c/x, so x = b × c ÷ a
+? 12
+|Equivalent ratio|Find ratios equal to yours, or scale one side|equivalent-ratio
+a First part 3; b Second part 5; n New first part 12
+m New second part = b*n/a
+table Equal ratios = table(["Times","Ratio"],[1,2,3,4,5,10,20,100].map(k=>[k,`${num(a*k)} : ${num(b*k)}`]))
+? 20
+|Simplify ratio|Bring a ratio of two or more parts to its smallest whole numbers|simplify-ratio
+a Parts of the ratio #18,24,30
+: ok = need(a.length>1&&a.every(x=>x>0),"Enter two or more numbers above 0.")
+: k = 10^max(...a.map(x=>(String(x).split(".")[1]||"").length))
+s Simplest ratio = a.map(x=>num(round(x*k)/a.map(y=>round(y*k)).reduce((p,q)=>gcd(p,q)),12)).join(" : ")
+o Compared with the first part = a.map(x=>num(x/a[0],4)).join(" : ")
+? 3 : 4 : 5
+|Image ratio|Find an image's shape, and a new height for any width|image-ratio
+w Width in pixels 1920; h Height in pixels 1080; n New width 1280
+: ok = need(w>0&&h>0,"Use sizes above 0.")
+r Ratio = `${num(w/gcd(round(w),round(h)))} : ${num(h/gcd(round(w),round(h)))}`
+H New height = n*h/w
+d As a decimal = w/h
+p Megapixels = w*h/1e6
+? 16 : 9
+
+@math.matrices grid #475569
+|Matrix addition|Add or subtract two matrices of the same size|matrix-addition
+a First matrix ""1 2\n3 4""; o Do {Add|Subtract}; b Second matrix ""5 6\n7 8""
+: A = matrix(a)
+: B = matrix(b)
+: ok = need(A.length===B.length&&A[0].length===B[0].length,"Both matrices need the same number of rows and columns.")
+R Answer = mtext(A.map((r,i)=>r.map((x,j)=>o==="Add" ? x+B[i][j] : x-B[i][j])))
+s Size = `${A.length} × ${A[0].length}`
+|Matrix multiplication|Multiply two matrices, row by column|matrix-multiplication
+a First matrix ""1 2\n3 4""; b Second matrix ""5 6\n7 8""
+: A = matrix(a)
+: B = matrix(b)
+R Answer = mtext(mmul(A,B))
+s Size = `${A.length} × ${B[0].length}`
+
+@statistics.describe barChart #0369a1
+|Mean|Find the mean of a list, with its total and count|mean
+a Numbers #4,8,15,16,23,42
+m Mean = mean(a)
+s Sum = sum(a)
+n Count = a.length
+d Median = median(a)
+? 18
+
+@statistics.odds dice #be185d
+|AND probability|Find the chance that two or more independent things all happen|and-probability
+a Chances in percent #50,40,25
+: ok = a.forEach(x=>need(x>=0&&x<=100,"Each chance must be from 0 to 100%."))
+p All of them happen [%] = a.reduce((x,y)=>x*y/100,100)
+n None of them happen [%] = a.reduce((x,y)=>x*(1-y/100),100)
+o At least one happens [%] = 100-a.reduce((x,y)=>x*(1-y/100),100)
+! This holds when one event does not change the chance of another.
+? 5
+|Two dice probability|Find the chance of any total with two dice|two-dice-probability
+t Total 7; s Sides on each die 6
+: ok = need(Number.isInteger(s)&&s>=2&&s<=1000&&Number.isInteger(t),"Use whole numbers, with at least 2 sides.")
+: w = max(0,min(t-1,2*s+1-t,s))
+p Exactly that total [%] = w/s^2*100
+f As a fraction = w ? frac(w/s^2) : "0"
+g That total or more [%] = Array.from({length:max(0,2*s-max(t,2)+1)},(_,i)=>{const k=max(t,2)+i;return min(k-1,2*s+1-k)}).reduce((x,y)=>x+y,0)/s^2*100
+n Ways to roll it = w
+? 16.6667
+|Combinations without repetition|Count the ways to choose items when order does not matter|combinations-without-repetition
+n Items to choose from 10; r Items you choose 3
+: ok = need(Number.isInteger(n)&&Number.isInteger(r)&&r>=0&&r<=n,"Choose a whole number no larger than the number of items.")
+C Combinations = comb(n,r)
+p Chance of one certain choice [%] = 100/comb(n,r)
+~ n! ÷ (r! × (n − r)!)
+? 120
+|Possible combinations|Count codes, PINs and outfits: how many combinations there are|possible-combinations
+a Choices for each place #10,10,10,10
+: ok = a.forEach(x=>need(Number.isInteger(x)&&x>0,"Use whole numbers above 0."))
+C Possible combinations = a.reduce((x,y)=>x*y,1)
+p Chance of guessing one at the first try [%] = 100/a.reduce((x,y)=>x*y,1)
+? 10000
+|Permutation without repetition|Count the ways to put chosen items in order|permutation-without-repetition
+n Items to choose from 8; r Places to fill 3
+: ok = need(Number.isInteger(n)&&Number.isInteger(r)&&r>=0&&r<=n,"The places must be a whole number no larger than the number of items.")
+P Permutations = perm(n,r)
+~ n! ÷ (n − r)!
+? 336
+
+@statistics.tests shieldCheck #047857
+|Cohen's d|Find how large the difference between two groups is|cohens-d
+a First average 105; b Second average 100; s First standard deviation 15; t Second standard deviation 15; n First group size 30; m Second group size 30
+: p = sqrt(((n-1)*s^2+(m-1)*t^2)/(n+m-2))
+d Cohen's d = (a-b)/p
+g Size of the effect = band(abs((a-b)/p),[0.2,"Very small"],[0.5,"Small"],[0.8,"Medium"],["Large"])
+h Hedges' g = (a-b)/p*(1-3/(4*(n+m)-9))
+P Pooled standard deviation = p
+? 0.333333
+|Sensitivity|Find how often a test spots people who have a condition|sensitivity
+a Have it, test positive 90; b Have it, test negative 10
+s Sensitivity [%] = a/(a+b)*100
+m Missed cases [%] = b/(a+b)*100
+~ sensitivity = true positives ÷ (true positives + false negatives)
+? 90
+|Specificity|Find how often a test clears people who do not have a condition|specificity
+a Do not have it, test negative 950; b Do not have it, test positive 50
+s Specificity [%] = a/(a+b)*100
+f False alarms [%] = b/(a+b)*100
+~ specificity = true negatives ÷ (true negatives + false positives)
+? 95

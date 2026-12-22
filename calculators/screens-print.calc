@@ -1,0 +1,437 @@
+@photography.camera eye #9333ea
+|Depth of field|Find which part of a photo is sharp|depth-of-field
+f Focal length [mm] 50; N Aperture (f-number) 2.8; s Distance to the subject [m] 3; c Sensor {Full frame:0.03|APS-C (Nikon, Sony):0.02|APS-C (Canon):0.019|Micro four thirds:0.015}
+: H = f^2/(N*c)+f
+: S = s*1000
+: a = S*(H-f)/(H+S-2*f)
+: b = S>=H ? Infinity : S*(H-f)/(H-S)
+D Depth of field [m] = b===Infinity ? "Everything to the horizon" : (b-a)/1000
+n Sharp from [m] = a/1000
+t Sharp to [m] = b===Infinity ? "The horizon" : b/1000
+h Hyperfocal distance [m] = H/1000
+? 0.598
+|Hyperfocal distance|Find where to focus to keep everything sharp|hyperfocal-distance
+f Focal length [mm] 24; N Aperture (f-number) 8; c Sensor {Full frame:0.03|APS-C (Nikon, Sony):0.02|APS-C (Canon):0.019|Micro four thirds:0.015}
+H Hyperfocal distance [m] = (f^2/(N*c)+f)/1000
+n Sharp from [m] = (f^2/(N*c)+f)/2000
+? 2.424
+|Exposure|Find the exposure value and matching settings|exposure
+N Aperture (f-number) 8; t Shutter speed "1/125"; i ISO 100
+: T = unfrac(t)
+: E = log2(N^2/T)-log2(i/100)
+E_ Exposure value at ISO 100 = E
+s Same light as = band(E,[4,"A room at night"],[8,"A bright room indoors"],[11,"Shade or sunset"],[13.5,"A cloudy day"],[15.5,"Full sun"],["Snow or sand in the sun"])
+d Shutter speed if you open one stop [s] = T/2
+? 12.97
+|Shutter speed|Find the shutter speed with a filter or to avoid blur|shutter-speed
+t Shutter speed without a filter "1/60"; n Filter strength [stops] 10; f? Focal length [mm] 50; c? Crop factor 1
+T New shutter speed [s] = unfrac(t)*2^n
+h Slowest speed by hand = `1/${round(f*c)} s`
+? 17.07
+|Focal length|Find the lens for a subject and distance|focal-length
+d Distance to the subject [m] 5; w Width to show in the photo [m] 2; s Sensor {Full frame:36|APS-C (Nikon, Sony):23.6|APS-C (Canon):22.3|Micro four thirds:17.3}
+f Focal length [mm] = s*d/w
+? 90
+|Camera field of view|Find how much a lens sees|camera-field-of-view
+f Focal length [mm] 50; s Sensor {Full frame|APS-C (Nikon, Sony)|APS-C (Canon)|Micro four thirds}; d? Distance [m] 10
+: S = {"Full frame":[36,24],"APS-C (Nikon, Sony)":[23.6,15.6],"APS-C (Canon)":[22.3,14.9],"Micro four thirds":[17.3,13]}[s]
+a Angle across [°] = 2*deg(atan(S[0]/(2*f)))
+b Angle up and down [°] = 2*deg(atan(S[1]/(2*f)))
+w Width seen at that distance [m] = S[0]/f*d
+h Height seen at that distance [m] = S[1]/f*d
+? 39.6
+|Crop factor|Find the full frame match of a lens|crop-factor
+f Focal length [mm] 35; N? Aperture (f-number) 1.8; w Sensor width [mm] 23.6; h Sensor height [mm] 15.6
+: c = hypot(36,24)/hypot(w,h)
+C Crop factor = c
+F Full frame focal length [mm] = f*c
+A Full frame aperture = N*c
+? 1.529
+|Lens magnification|Find how large a lens shows something|lens-magnification
+f Focal length [mm] 100; d Distance to the lens [mm] 300
+m Magnification = abs(f/(d-f))
+i Image distance [mm] = f*d/(d-f)
+? 0.5
+|Ground sample distance|Find the ground covered by each drone photo pixel|ground-sample-distance
+h Flying height [m] 100; s Sensor width [mm] 13.2; f Focal length [mm] 8.8; w Photo width [px] 5472; H? Photo height [px] 3648
+g Ground sample distance [cm/px] = h*s/(f*w)*100
+W Photo covers across [m] = h*s/f
+V Photo covers along [m] = h*s/(f*w)*H
+? 2.741
+|Time lapse|Plan the photos for a time lapse|time-lapse
+e Event length [min] 60; c Video length [s] 20; r Frames a second 25; m? Size of each photo [MB] 10
+i Take a photo every [s] = e*60/(c*r)
+n Photos = c*r
+S Storage [GB] = c*r*m/1000
+? 7.2
+|Blink-free photos|Find how many photos to take so nobody blinks|blink-free-photos
+n People 12; l Light {Good:3|Poor:2}
+p Photos to take = n<20 ? ceil(n/l) : ceil(log(0.01)/log(1-(1-0.25*(l===2 ? 0.1 : 0.032)*4)^n))
+! For fewer than 20 people: divide by three in good light and by two in poor light.
+? 4
+|Film running time|Find the running time of a roll of film|film
+t Film {35 mm:16|16 mm:40|Super 8:72}; l Length [ft] 1000; r Frames a second 24
+T Running time = hms(l*t/r)
+n Frames = l*t
+? 11:07
+|Drone flight time|Find how long a drone can fly|drone-flight-time
+C Battery size [mAh] 5000; V Battery voltage [V] 14.8; m Total weight [g] 1500; p Power to lift each kilogram [W] 170; d? Battery you use [%] 80
+t Flight time [min] = C/1000*V*d/100/(m/1000*p)*60
+I Average current [A] = m/1000*p/V
+? 13.93
+|Drone motor|Find the thrust each drone motor needs|drone-motor
+m Total weight [g] 1500; n Motors 4; r Thrust to weight {Normal (2 to 1):2|Racing (4 to 1):4|Photos (3 to 1):3}
+T Thrust from each motor [g] = m*r/n
+? 750
+@photography.screens monitor #2563eb
+|Screen size|Find a screen's width, height and area|screen-size
+d Diagonal [in] 27; a Ratio across 16; b Ratio up 9
+w Width [in] = d*a/hypot(a,b)
+h Height [in] = d*b/hypot(a,b)
+A Area [in²] = d^2*a*b/(a^2+b^2)
+? 23.53
+|Screen ratio|Find the shape of a screen from its pixels|screen-ratio
+w Width [px] 1920; h Height [px] 1080
+r Ratio = `${w/gcd(w,h)}:${h/gcd(w,h)}`
+x Width for each 1 of height = w/h
+m Megapixels = w*h/1e6
+? 16:9
+|16:9 aspect ratio|Find the matching width or height at 16:9|16-9-aspect-ratio
+w Width [px] 1920
+h Height [px] = w*9/16
+? 1080
+|16:10 aspect ratio|Find the matching width or height at 16:10|16-10-aspect-ratio
+w Width [px] 1920
+h Height [px] = w*10/16
+? 1200
+|4:3 aspect ratio|Find the matching width or height at 4:3|4-3-aspect-ratio
+w Width [px] 1024
+h Height [px] = w*3/4
+? 768
+|Portrait aspect ratio|Find sizes for upright photos and videos|portrait-aspect-ratio
+w Width [px] 1080; r Shape {9:16 stories|4:5 posts|2:3 photos|3:4 photos}
+h Height [px] = w*({"9":16/9,"4":5/4,"2":3/2,"3":4/3}[r[0]])
+|CSS aspect ratio|Write the CSS that keeps a box's shape|css-aspect-ratio
+w Width 16; h Height 9
+c Modern CSS = `aspect-ratio: ${num(w)} / ${num(h)};`
+p Older way = `padding-top: ${num(h/w*100,6)}%;`
+? aspect-ratio: 16 / 9;
+|Pixel aspect ratio|Find the shape of each pixel in a video|pixel-aspect-ratio
+w Width [px] 720; h Height [px] 576; a Shown at: across 16; b Shown at: up 9
+p Pixel aspect ratio = a/b/(w/h)
+s Square pixel width [px] = h*a/b
+? 1.422
+|Pixels to print size|Find the print size of a photo|pixels-to-print-size
+w Width [px] 3000; h Height [px] 2000; d Print quality [dpi] 300
+W Print width [cm] = w/d*2.54
+H Print height [cm] = h/d*2.54
+? 25.4
+|Image file size|Find the size of a picture before it is compressed|image-file-size
+w Width [px] 4000; h Height [px] 3000; b Colour depth {24 bit:24|32 bit:32|48 bit:48|8 bit:8|1 bit:1}; c? Compressed to [%] 10
+S Uncompressed size [MB] = w*h*b/8/1e6
+j Compressed, about [MB] = w*h*b/8/1e6*c/100
+? 36
+|Projector|Find where to put a projector and how bright it must be|projector
+w Screen width [m] 2; t Throw ratio 1.5; h? Screen height [m] 1.125; l Room {Dark:160|Some light:320|Bright:540}
+d Distance to the screen [m] = w*t
+L Brightness needed [lm] = w*h*l
+? 3
+|TV mounting height|Find how high to hang a TV|tv-mounting-height
+d TV size [in] 55; e Eye height when seated [cm] 107
+m Middle of the TV at [cm] = e
+b Bottom edge at [cm] = e-d*0.4903*2.54/2
+t Top edge at [cm] = e+d*0.4903*2.54/2
+? 107
+@photography.video play #dc2626
+|Video file size|Find the size of a video from its length and quality|video-size
+t Length [min] 10; b Video bitrate [Mbps] 8; a? Sound bitrate [kbps] 128
+S File size [MB] = t*60*(b+a/1000)/8
+? 609.6
+|Video frame size|Find the size of raw video|video-frame-size
+w Width [px] 1920; h Height [px] 1080; b Bits for each pixel 24; r Frames a second 30
+F Each frame [MB] = w*h*b/8/1e6
+R Each second [MB] = w*h*b/8/1e6*r
+H Each hour [GB] = w*h*b/8/1e9*r*3600
+? 6.221
+|Frames to timecode!|Turn a frame number into a timecode|frames-to-timecode
+n Frame 5000; r Frames a second {24:24|25:25|30:30|50:50|60:60}
+t Timecode = [n/r/3600,n/r/60%60,n/r%60,n%r].map(x=>String(floor(x+1e-9)).padStart(2,"0")).join(":")
+s Seconds [s] = n/r
+? 00:03:28:08
+|Timecode to frames!|Turn a timecode into a frame number|timecode-to-frame
+t Timecode "00:03:28:08"; r Frames a second {24:24|25:25|30:30|50:50|60:60}
+n Frame = (()=>{const p=t.split(/[:;]/).map(Number);need(p.length===4&&p.every(Number.isFinite),"Write it like 00:03:28:08.");return (p[0]*3600+p[1]*60+p[2])*r+p[3];})()
+? 5000
+|Playback speed|Find how long a video or audio takes at another speed|playback-speed
+t Length "1:30:00"; s Speed 1.5
+n New length = hms(secs(t)/s)
+v Time saved = hms(secs(t)-secs(t)/s)
+? 1:00:00
+|3D render time|Find how long an animation takes to render|3d-render-time
+t Time for each frame "2:30"; l Animation length [s] 30; r Frames a second 24; m? Computers 1
+T Render time = hm(secs(t)*l*r/m/60)
+n Frames = l*r
+? 30 h 0 min
+|3D printing|Find the cost of a 3D print|3d-printing
+w Print weight [g] 50; p Price of a 1 kg spool [$] 25; h Print time [h] 4; P? Printer power [W] 120; e? Electricity price per kWh [$] 0.2; f? Failed prints [%] 5; m? Wear for each hour [$] 0.1
+C Cost [$] = (w/1000*p+h*P/1000*e+h*m)*(1+f/100)
+L Filament length for 1.75 mm PLA [m] = w/1.24/(PI/4*0.175^2)/100
+? 1.834
+|Cartography: vertical exaggeration|Find how much a map profile stretches height|vertical-exaggeration
+h Horizontal scale: 1 cm shows [m] 500; v Vertical scale: 1 cm shows [m] 50
+e Vertical exaggeration = h/v
+? 10
+@electronics.boards hash #334155
+|PCB trace width|Find the track width for a current|pcb-trace-width
+I Current [A] 2; t Copper thickness [oz/ft²] 1; d Allowed heating [°C change] 10; k Layer {Outside:0.048|Inside:0.024}; L? Track length [mm] 50
+: A = (I/(k*d^0.44))^(1/0.725)
+: w = A/(t*1.378)
+W Track width [mm] = w*0.0254
+R Resistance [mΩ] = 1.724e-8*(L/1000)/(A*6.4516e-10)*1000
+V Voltage drop [mV] = I*1.724e-8*(L/1000)/(A*6.4516e-10)*1000
+? 0.7813
+|PCB trace current|Find the current a track can carry|pcb-trace-current
+w Track width [mm] 1; t Copper thickness [oz/ft²] 1; d Allowed heating [°C change] 10; k Layer {Outside:0.048|Inside:0.024}
+I Highest current [A] = k*d^0.44*(w/0.0254*t*1.378)^0.725
+? 2.392
+|PCB trace resistance|Find the resistance of a track|pcb-trace-resistance
+L Length [mm] 100; w Width [mm] 0.5; t Copper thickness [µm] 35; T? Temperature [°C] 25
+R Resistance [mΩ] = 1.724e-8*(L/1000)/(w*t*1e-9)*(1+0.00393*(T-20))*1000
+? 100.45
+|PCB impedance|Find the impedance of a track over a ground plane|pcb-impedance
+k Track {Outside (microstrip)|Inside (stripline)}; w Width [mm] 0.3; h Height above ground, or space between planes [mm] 0.2; t Copper thickness [mm] 0.035; e Board constant 4.3
+Z Impedance [Ω] = k[0]==="O" ? 87/sqrt(e+1.41)*log(5.98*h/(0.8*w+t)) : 60/sqrt(e)*log(4*h/(0.67*PI*(0.8*w+t)))
+? 53.4
+|Cable impedance|Find the impedance of a coaxial cable|cable-impedance
+D Inside diameter of the shield [mm] 3; d Core diameter [mm] 0.9; e Insulation constant 2.25
+Z Impedance [Ω] = 59.96/sqrt(e)*log(D/d)
+C Capacitance [pF/m] = 2*PI*eps0*e/log(D/d)*1e12
+? 48.13
+|Crosstalk|Estimate how much two tracks disturb each other|crosstalk
+s Space between the tracks [mm] 0.5; h Height above ground [mm] 0.2
+c Crosstalk [dB] = 20*log10(1/(1+(s/h)^2))
+p As a share [%] = 100/(1+(s/h)^2)
+? -17.2
+|Propagation delay|Find how long a signal takes|propagation-delay
+L Length [m] 100; k Path {Copper cable:0.66|Fibre:0.667|Circuit board:0.5|Air or space:1}
+t Delay [ns] = L/(cLight*k)*1e9
+? 505.4
+|Duty cycle|Find the duty cycle of a pulse|duty-cycle
+p On time [ms] 2; T Whole cycle [ms] 8; V? On voltage [V] 5
+D Duty cycle [%] = p/T*100
+f Frequency [Hz] = 1000/T
+A Average voltage [V] = V*p/T
+? 25
+|Op-amp gain|Find the gain of an op-amp circuit|op-amp-gain
+k Circuit {Inverting|Non-inverting}; f Feedback resistor [kΩ] 100; r Input resistor [kΩ] 10; V? Input voltage [V] 0.1
+G Gain = k[0]==="I" ? -f/r : 1+f/r
+O Output [V] = V*(k[0]==="I" ? -f/r : 1+f/r)
+d Gain in decibels [dB] = 20*log10(k[0]==="I" ? f/r : 1+f/r)
+? -10
+|LM317|Find the resistors for an LM317 voltage regulator|lm317
+r First resistor [Ω] 240; R Second resistor [Ω] 720
+V Output voltage [V] = 1.25*(1+R/r)+50e-6*R
+? 5.036
+|Pi attenuator|Find the resistors for a pi attenuator|pi-attenuator
+a Attenuation [dB] 10; Z Impedance [Ω] 50
+: K = 10^(a/20)
+s Two side resistors [Ω] = Z*(K+1)/(K-1)
+m Middle resistor [Ω] = Z*(K^2-1)/(2*K)
+? 96.25
+|Impedance matching|Find the coil and capacitor that match two impedances|impedance-matching
+a Source [Ω] 50; b Load [Ω] 200; f Frequency [MHz] 100
+: q = sqrt(max(a,b)/min(a,b)-1)
+Q Q factor = q
+L Coil [nH] = q*min(a,b)/(2*PI*f*1e6)*1e9
+C Capacitor [pF] = q/max(a,b)/(2*PI*f*1e6)*1e12
+? 1.732
+|Total harmonic distortion|Find the distortion of a signal|total-harmonic-distortion
+a Main level [V] 1; h Harmonics [V] #0.05, 0.03, 0.01
+T Distortion [%] = sqrt(sum(h.map(x=>x^2)))/a*100
+d In decibels [dB] = 20*log10(sqrt(sum(h.map(x=>x^2)))/a)
+? 5.916
+|RF unit converter|Turn dBm, milliwatts and volts into each other|rf-unit-converter
+p Power [dBm] 10; Z Impedance [Ω] 50
+m Milliwatts [mW] = 10^(p/10)
+v Volts (RMS) [V] = sqrt(10^(p/10)/1000*Z)
+u dBµV [dBµV] = 20*log10(sqrt(10^(p/10)/1000*Z)*1e6)
+? 10
+|Battery capacity|Turn watt hours and amp hours into each other|battery-capacity
+C Capacity [Ah] 5; V Voltage [V] 12
+E Energy [Wh] = C*V
+m In milliamp hours [mAh] = C*1000
+j In joules [kJ] = C*V*3.6
+? 60
+|Battery life|Find how long a battery lasts|battery-life
+C Battery size [mAh] 3000; I Current used [mA] 100; e? Usable share [%] 85
+t Lasts [h] = C/I*e/100
+d In days [days] = C/I*e/100/24
+? 25.5
+|Battery size|Find the battery for a device|battery-size
+I Current used [A] 2; t Hours to run [h] 10; d Use only this much of the battery [%] 50; e? Losses [%] 10
+C Battery needed [Ah] = I*t/(d/100)/(1-e/100)
+? 44.44
+|Speaker box|Find the size of a speaker box|speaker-box
+V Air volume needed inside [L] 40; t Wood thickness [mm] 18; s? Space taken by the speaker [L] 2; r Shape: depth 0.8; q Shape: height 1.6
+: w = cbrt((V+s)*1e6/(r*q))
+W Inside width [mm] = w
+H Inside height [mm] = w*q
+D Inside depth [mm] = w*r
+o Outside size = `${round(w+2*t)} × ${round(w*q+2*t)} × ${round(w*r+2*t)} mm`
+? 320.1
+|Port length|Find the port for a speaker box|port-length
+V Box size [L] 40; f Tuning frequency [Hz] 35; d Port diameter [cm] 10; n Ports 1
+L Port length [cm] = 23562.5*d^2*n/(f^2*V)-0.732*d
+? 40.77
+@electronics.networks globe #0369a1
+|Bandwidth|Find how long a download takes at a speed|bandwidth
+S File size [GB] 5; b Speed [Mbps] 100; e? Real share of the speed [%] 90
+t Time = hms(S*8000/(b*e/100))
+r Real speed [MB/s] = b*e/100/8
+? 7:24
+|Upload time|Find how long an upload takes|upload-time
+S File size [MB] 500; b Upload speed [Mbps] 20
+t Time = hms(S*8/b)
+? 3:20
+|Data transfer|Find the speed you need to move data in time|data-transfer
+S Data [GB] 100; h Time allowed [h] 2
+b Speed needed [Mbps] = S*8000/(h*3600)
+m In megabytes a second [MB/s] = S*1000/(h*3600)
+? 111.1
+|Bandwidth delay product|Find the data on its way through a line|bandwidth-delay-product
+b Speed [Mbps] 100; r Round trip time [ms] 50
+D Data in flight [KB] = b*1e6*r/1000/8/1000
+? 625
+|Baud rate|Find the settings for a serial port|baud-rate
+f Clock speed [MHz] 16; b Baud rate {9600:9600|19200:19200|38400:38400|57600:57600|115200:115200}
+: u = round(f*1e6/(16*b))-1
+U Register value (UBRR) = u
+r Real baud rate = f*1e6/(16*(u+1))
+e Error [%] = (f*1e6/(16*(u+1))/b-1)*100
+t Characters a second = b/10
+? 103
+|Uptime|Find the downtime an uptime promise allows|uptime
+u Uptime [%] 99.9
+y Downtime a year = hms((100-u)/100*365.25*86400)
+m Downtime a month = hms((100-u)/100*365.25*7200)
+d Downtime a day = hms((100-u)/100*86400)
+? 8:45:58
+|RAID|Find the space and safety of a set of disks|raid
+n Disks 4; s Size of each [TB] 4; l RAID level {RAID 5|RAID 0|RAID 1|RAID 6|RAID 10}
+: k = {"RAID 0":n,"RAID 1":1,"RAID 5":n-1,"RAID 6":n-2,"RAID 10":n/2}[l]
+C Usable space [TB] = (need(n>={"RAID 0":2,"RAID 1":2,"RAID 5":3,"RAID 6":4,"RAID 10":4}[l],"This level needs more disks."),k*s)
+f Disks that may fail = ({"RAID 0":"None","RAID 1":String(n-1),"RAID 5":"1","RAID 6":"2","RAID 10":"1 in each pair"})[l]
+e Space used well [%] = k/n*100
+? 12
+|RAM latency|Find the real delay of memory|ram-latency
+c CAS latency 16; s Speed [MT/s] 3200
+t Delay [ns] = 2000*c/s
+? 10
+|Amdahl's law|Find the speed-up from more processors|amdahls-law
+p Part that can run in parallel [%] 90; n Processors 8
+S Speed-up = 1/(1-p/100+p/100/n)
+m Best possible speed-up = p>=100 ? "No limit" : 1/(1-p/100)
+? 4.706
+|Chmod|Turn file permissions into numbers and letters|chmod
+o Owner {Read, write and run:7|Read and write:6|Read and run:5|Read:4|None:0}; g Group {Read and run:5|Read, write and run:7|Read and write:6|Read:4|None:0}; a Everyone {Read and run:5|Read, write and run:7|Read and write:6|Read:4|None:0}
+n Number = `${o}${g}${a}`
+s Letters = [o,g,a].map(k=>(k&4 ? "r" : "-")+(k&2 ? "w" : "-")+(k&1 ? "x" : "-")).join("")
+c Command = `chmod ${o}${g}${a} file`
+? 755
+|Password entropy|Find how hard a kind of password is to guess|password-entropy
+l Length 12; a Small letters {Yes:26|No:0}; b Capital letters {Yes:26|No:0}; d Numbers {Yes:10|No:0}; s Symbols {Yes:33|No:0}; g? Guesses a second 10000000000
+: R = a+b+d+s
+E Entropy [bits] = (need(R>0,"Pick at least one kind of character."),l*log2(R))
+t Time to try them all [years] = R^l/g/31557600
+r Strength = band(l*log2(R),[40,"Weak"],[60,"Fair"],[80,"Strong"],["Very strong"])
+? 78.84
+& transfer-time file-transfer-time
+& contrast-checker contrast-ratio
+& ip-range-cidr cidr
+& subnet-calculator ip-subnet
+& base64 base64-encoder-decoder
+& screen-ppi-calculator pixels-per-inch
+& tv-viewing-distance-calculator tv-size-distance
+& game-resolution-scale-calculator resolution-scale
+@electronics.codes list #4f46e5
+|Text to binary converter|Turn text into binary code|text-to-binary
+t Text ""Hi""
+b Binary = bytes(t).map(x=>x.toString(2).padStart(8,"0")).join(" ")
+? 01001000 01101001
+|Binary to text converter|Turn binary code into text|binary-to-text
+b Binary ""01001000 01101001""
+t Text = (()=>{const s=bits(b);need(s.length%8===0,"Binary text comes in groups of 8.");return fromBytes(s.match(/.{8}/g).map(x=>parseInt(x,2)));})()
+? Hi
+|Text to hex converter|Turn text into hexadecimal|text-to-hex
+t Text ""Hi""
+h Hex = bytes(t).map(x=>x.toString(16).padStart(2,"0")).join(" ")
+? 48 69
+|Hex to text converter|Turn hexadecimal into text|hex-to-text
+h Hex ""48 69""
+t Text = (()=>{const s=h.replace(/0x|[\s,]/gi,"");need(/^([0-9a-f]{2})+$/i.test(s),"Enter pairs of hex digits, like 48 69.");return fromBytes(s.match(/../g).map(x=>parseInt(x,16)));})()
+? Hi
+|ASCII converter|Turn text into character codes|ascii-converter
+t Text ""Hello""
+d Decimal codes = bytes(t).join(" ")
+h Hex codes = bytes(t).map(x=>x.toString(16).padStart(2,"0")).join(" ")
+b Binary codes = bytes(t).map(x=>x.toString(2).padStart(8,"0")).join(" ")
+? 72 101 108 108 111
+|Caesar cipher|Shift letters to hide or read a message|caesar-cipher-shifter
+t Message ""Hello world""; s Shift 3; k Do {Encode:1|Decode:-1}
+: f = n=>t.replace(/[a-z]/gi,c=>{const a=c<="Z" ? 65 : 97;return String.fromCharCode(a+mod(c.charCodeAt(0)-a+n,26));})
+r Result = f(s*k)
+a Every shift = Array.from({length:25},(_,i)=>`${i+1}: ${f(-(i+1))}`).join("\n")
+? Khoor zruog
+|Vigenère cipher|Hide or read a message with a key word|vigenere-cipher
+t Message ""attack at dawn""; w Key word "lemon"; k Do {Encode:1|Decode:-1}
+r Result = (()=>{const q=w.toLowerCase().replace(/[^a-z]/g,"");need(q,"Enter a key word with letters.");let i=0;return t.replace(/[a-z]/gi,c=>{const a=c<="Z" ? 65 : 97;return String.fromCharCode(a+mod(c.charCodeAt(0)-a+k*(q.charCodeAt(i++%q.length)-97),26));});})()
+? lxfopv ef rnhr
+|Parity bit|Find the parity bit for binary data|parity-bit
+b Bits "1011001"; k Parity {Even|Odd}
+: n = [...bits(b)].filter(x=>x==="1").length
+p Parity bit = String(k==="Even" ? n%2 : 1-n%2)
+s Bits to send = bits(b)+(k==="Even" ? n%2 : 1-n%2)
+o Ones = n
+? 0
+|Even parity|Add an even parity bit, or check received bits|even-parity parity
+b Bits "1011001"
+: n = [...bits(b)].filter(x=>x==="1").length
+s Bits to send = bits(b)+n%2
+c If these bits were received = n%2 ? "There is an error" : "No error found"
+? 10110010
+|Odd parity|Add an odd parity bit, or check received bits|odd-parity
+b Bits "1011001"
+: n = [...bits(b)].filter(x=>x==="1").length
+s Bits to send = bits(b)+(1-n%2)
+c If these bits were received = n%2 ? "No error found" : "There is an error"
+? 10110011
+|Hamming code|Add check bits that can repair an error|hamming-code
+b Data bits "1011"; k Do {Encode|Check and repair}
+: z = [...bits(b)].map(Number)
+r Result = (()=>{const p=n=>(n&(n-1))===0; if(k[0]==="E"){const o=[0];let i=0;while(i<z.length){o.push(p(o.length) ? 0 : z[i++]);} for(let q=1;q<o.length;q*=2){let x=0;for(let j=1;j<o.length;j++)if(j&q&&j!==q)x=xor(x,o[j]);o[q]=x;} return o.slice(1).join("");} let e=0;z.forEach((v,i)=>{if(v)e=xor(e,i+1);});const c=[...z];if(e&&e<=c.length)c[e-1]=1-c[e-1];return c.filter((_,i)=>!p(i+1)).join("");})()
+e Error at bit = k[0]==="E" ? "Nothing to check" : (()=>{let e=0;z.forEach((v,i)=>{if(v)e=xor(e,i+1);});return e ? String(e) : "No error";})()
+? 0110011
+|Hamming distance|Count where two codes differ|hamming-distance
+a First ""1011101""; b Second ""1001001""
+d Hamming distance = (need(a.length===b.length,"Both need the same length."),[...a].filter((c,i)=>c!==b[i]).length)
+? 2
+|Floating point|Show how a computer stores a decimal number|floating-point
+x Number 0.1; k Size {32 bit|64 bit}
+: v = (()=>{const d=new DataView(new ArrayBuffer(8));if(k==="32 bit"){d.setFloat32(0,x);return d.getUint32(0).toString(2).padStart(32,"0");}d.setFloat64(0,x);return d.getUint32(0).toString(2).padStart(32,"0")+d.getUint32(4).toString(2).padStart(32,"0");})()
+: e = k==="32 bit" ? 8 : 11
+b Bits = `${v[0]} ${v.slice(1,1+e)} ${v.slice(1+e)}`
+h Hex = `0x${v.match(/.{4}/g).map(q=>parseInt(q,2).toString(16)).join("")}`
+s Stored value = k==="32 bit" ? String(Math.fround(x)) : x.toPrecision(20)
+? 0 01111011 10011001100110011001101
+|Logic gate|Find the output of a logic gate|logic-gate
+g Gate {AND|OR|NOT A|NAND|NOR|XOR|XNOR}; a Input A {1:1|0:0}; b Input B {1:1|0:0}
+: f = (a,b)=>({AND:a&b,OR:a|b,"NOT A":1-a,NAND:1-(a&b),NOR:1-(a|b),XOR:xor(a,b),XNOR:1-xor(a,b)})[g]
+o Output = String(f(a,b))
+table All inputs = table(["A","B","Output"],[[0,0],[0,1],[1,0],[1,1]].map(([p,q])=>[p,q,f(p,q)]))
+? 1
+|Hash identifier|Find which kind of hash a code is likely to be|hash-identifier
+h Hash "5d41402abc4b2a76b9719d911017c592"
+: s = h.trim()
+r Likely = /^\$2[aby]\$/.test(s) ? "bcrypt" : /^\$argon2/.test(s) ? "Argon2" : /^\$6\$/.test(s) ? "SHA-512 crypt" : /^\$5\$/.test(s) ? "SHA-256 crypt" : /^\$1\$/.test(s) ? "MD5 crypt" : /^[0-9a-f]+$/i.test(s) ? ({8:"CRC-32",32:"MD5 (or NTLM)",40:"SHA-1",56:"SHA-224",64:"SHA-256",96:"SHA-384",128:"SHA-512"})[s.length]||"Not a common length" : "Not a common hash"
+l Length = s.length
+? MD5 (or NTLM)

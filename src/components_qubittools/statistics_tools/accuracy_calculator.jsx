@@ -210,7 +210,7 @@ export function AccuracyCalculator() {
             ? "Drop another CSV or text file"
             : "Drop a CSV or text file here"
         }
-        hint="Two columns: the real value and the predicted value. It stays on this device."
+        hint="Two columns: the real value and the predicted value."
         compact={!!text}
       />
 

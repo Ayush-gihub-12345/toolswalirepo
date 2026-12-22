@@ -57,14 +57,14 @@ export function TarotReading() {
   return (
     <div className="grid gap-5">
       <Panel title="Your question and spread">
-        <Field label="Your question (optional)" hint="Think of one open question, such as 'What should I focus on this month?'. It stays on this page."><input className="input w-full" value={question} maxLength={160} onChange={(e) => setQuestion(e.target.value)} /></Field>
+        <Field label="Your question (optional)" hint="Think of one open question, such as 'What should I focus on this month?'."><input className="input w-full" value={question} maxLength={160} onChange={(e) => setQuestion(e.target.value)} /></Field>
         <div className="mt-4"><Field label="Spread" hint={spread.about}><Segmented value={spreadId} onChange={(v) => { setSpreadId(v); setDrawn(null); }} label="Spread" options={SPREADS.map((s) => ({ value: s.id, label: `${s.name} (${s.positions.length})` }))} /></Field></div>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <Toggle checked={reversals} onChange={setReversals}>Allow reversed cards</Toggle>
           <button type="button" className="btn btn-primary" onClick={draw}>{drawn ? "Shuffle and draw again" : "Shuffle and draw"}</button>
         </div>
       </Panel>
-      {!drawn ? <Empty>Take a breath, hold your question in mind and press the button. The cards are shuffled fairly at random in your browser.</Empty> : (
+      {!drawn ? <Empty>Take a breath, hold your question in mind and press the button. The cards are shuffled fairly at random.</Empty> : (
         <>
           <Panel title={question.trim() ? question.trim() : spread.name}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -118,7 +118,7 @@ export function DailyTarot() {
       <Panel title="Day">
         <div className="grid items-end gap-4 sm:grid-cols-[minmax(0,12rem)_1fr]">
           <Field label="Date"><input type="date" className="input w-full" value={dateKey} min="1900-01-01" max="2100-12-31" onChange={(e) => setDateKey(e.target.value)} /></Field>
-          <Field label="Your name (optional)" hint="With a name you get a card of your own for the day. It is not saved or sent anywhere."><input className="input w-full" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></Field>
+          <Field label="Your name (optional)" hint="With a name you get a card of your own for the day."><input className="input w-full" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} /></Field>
         </div>
         <div className="mt-3"><button type="button" className="btn btn-soft btn-sm" onClick={() => setDateKey(todayKey())}>Today</button></div>
       </Panel>
@@ -197,7 +197,7 @@ export function PalmReader() {
   return (
     <div className="grid gap-5">
       <Panel title="How this works">
-        <p className="text-sm">Hold out your <b>dominant hand</b> (the one you write with) in good light, palm up. Answer each question by looking at your own palm. Nothing is uploaded: the tool never sees your hand. See the Palmistry guide tool for a picture of the lines.</p>
+        <p className="text-sm">Hold out your <b>dominant hand</b> (the one you write with) in good light, palm up. Answer each question by looking at your own palm. See the Palmistry guide tool for a picture of the lines.</p>
       </Panel>
       {QUESTIONS.map((q) => (
         <fieldset key={q.id} className="card p-5">

@@ -2,6 +2,7 @@
 @import "./bookqubit-theme.css";
 @import "../customization/fonts/font-styles.css";
 @import "./qubittools.css";
+@import "./admin.css";
 
 /* dark: utilities respond to the theme attribute, not OS preference */
 @custom-variant dark (&:where([data-theme="dark"] *, [data-theme="dark"], [data-theme="midnight"] *, [data-theme="midnight"], [data-theme="imperial"] *, [data-theme="imperial"]));

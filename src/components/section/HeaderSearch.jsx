@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon";
 
-export default function HeaderSearch({ id, placeholder, action, items, shortcut = true }) {
+export default function HeaderSearch({ id, placeholder, action, items, shortcut = true, onOpen }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [recent, setRecent] = useState([]);
@@ -28,9 +28,10 @@ export default function HeaderSearch({ id, placeholder, action, items, shortcut 
   }, [close]);
   useEffect(() => {
     if (!open) return;
+    onOpen?.();
     try { setRecent(JSON.parse(localStorage.getItem(key) || "[]").filter((x) => typeof x === "string")); } catch { setRecent([]); }
     input.current?.focus();
-  }, [open, key]);
+  }, [open, key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (words) => {
     const w = words.trim();
@@ -41,7 +42,7 @@ export default function HeaderSearch({ id, placeholder, action, items, shortcut 
     window.dispatchEvent(new CustomEvent("bq:navigating", { detail: { href } }));
     router.push(href);
   };
-  const found = items ? items.filter((x) => `${x.title} ${x.sub || ""}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 8) : [];
+  const found = items ? items.filter((x) => { const all = `${x.title} ${x.sub || ""}`.toLowerCase(); return q.trim().toLowerCase().split(/\s+/).every((w) => all.includes(w)); }).slice(0, 8) : [];
   const submit = (e) => {
     e.preventDefault();
     if (action) return go(q);

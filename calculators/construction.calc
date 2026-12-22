@@ -1,0 +1,492 @@
+@construction.concrete building #78716c
+|Concrete slab|Find the concrete, bags and cost for a slab or driveway|concrete-slab cement
+l Length [m] 6; w Width [m] 4; t Thickness [cm] 10; e? Extra for waste [%] 5; b Bag size {25 kg|20 kg|40 kg|80 lb}; p? Price of concrete per m³ [$] 120
+: V = l*w*t/100*(1+e/100)
+V_ Concrete needed [m³] = V
+n Bags of ready mix = ceil(V*2200/({"25 kg":25,"20 kg":20,"40 kg":40,"80 lb":36.287}[b]))
+W Weight when wet [t] = V*2.4
+C Cost of ready-mixed concrete [$] = V*p
+? 2.52
+|Concrete driveway cost|Estimate what a concrete driveway costs|concrete-driveway-cost
+l Length [m] 10; w Width [m] 3; t Thickness [cm] 12; p Price of concrete per m³ [$] 120; a Labour per m² [$] 40; o? Other costs [$] 300
+C Total cost [$] = l*w*t/100*p+l*w*a+o
+V Concrete [m³] = l*w*t/100
+s Cost for each m² [$] = (l*w*t/100*p+l*w*a+o)/(l*w)
+? 1932
+|Concrete block|Find how many blocks a wall needs|concrete-block
+l Wall length [m] 10; h Wall height [m] 2.4; o? Doors and windows [m²] 2; s Block size {390 × 190 mm (standard):12.5|440 × 215 mm (UK):9.88}; e? Extra for waste [%] 5
+n Blocks = ceil((l*h-o)*s*(1+e/100))
+m Mortar, about [m³] = (l*h-o)*0.012
+A Wall area [m²] = l*h-o
+? 289
+|Concrete block fill|Find the grout to fill the holes in a block wall|concrete-block-fill
+n Number of blocks 200; v Hole space in each block [L] 7.5; e? Extra for waste [%] 5
+V Grout needed [m³] = n*v*(1+e/100)/1000
+? 1.575
+|Concrete column|Find the concrete for round or square columns|concrete-column concrete-cylinder sonotube
+s Shape {Round|Square}; d Width or diameter [cm] 30; h Height [m] 3; n Number of columns 4; e? Extra for waste [%] 5
+V Concrete needed [m³] = (s==="Round" ? PI/4 : 1)*(d/100)^2*h*n*(1+e/100)
+b Bags of 25 kg mix = ceil((s==="Round" ? PI/4 : 1)*(d/100)^2*h*n*(1+e/100)*88)
+? 0.8906
+|Concrete tube|Find the concrete for a pipe or ring shape|concrete-tube
+D Outside diameter [cm] 100; d Inside diameter [cm] 80; h Length [m] 1; n Number 1
+V Concrete needed [m³] = PI/4*((D/100)^2-(d/100)^2)*h*n
+W Weight [kg] = PI/4*((D/100)^2-(d/100)^2)*h*n*2400
+? 0.2827
+|Concrete stairs|Find the concrete for a flight of steps|concrete-stairs
+n Steps 5; r Rise of each step [cm] 17; g Depth of each step [cm] 28; w Width [m] 1.2; t Slab thickness under the steps [cm] 12
+: s = n*r*g/2/1e4
+: q = hypot(n*r,n*g)*t/1e4
+V Concrete needed [m³] = (s+q)*w
+|Concrete weight|Find how much concrete weighs|concrete-weight
+V Volume [m³] 1; d Type {Normal:2400|With steel bars:2500|Light:1750|Aerated:600}
+W Weight [kg] = V*d
+? 2400
+|Post hole concrete|Find the concrete for fence or deck posts|post-hole-concrete
+n Posts 10; D Hole diameter [cm] 30; h Hole depth [cm] 60; p Post width [cm] 10; s Post {Square|Round}
+: V = n*(PI/4*D^2-(s==="Square" ? p^2 : PI/4*p^2))*h/1e6
+V_ Concrete needed [m³] = V
+b Bags of 25 kg mix = ceil(V*88)
+? 0.3641
+|Rebar|Find the steel bars for a slab|rebar
+l Slab length [m] 6; w Slab width [m] 4; s Space between bars [cm] 30; c Gap to the edge [cm] 7.5; d Bar size {10 mm|8 mm|12 mm|16 mm}; b? Length of each bar bought [m] 6
+: a = floor((l*100-2*c)/s+1e-9)+1
+: q = floor((w*100-2*c)/s+1e-9)+1
+: T = a*(w-2*c/100)+q*(l-2*c/100)
+L Total bar length [m] = T
+n Bars across and along = `${a} and ${q}`
+B Bars to buy = ceil(T/b)
+W Weight [kg] = T*parseFloat(d)^2/162.2
+|Mortar|Find the mortar for a brick or block wall|mortar
+A Wall area [m²] 20; t Wall {Half-brick (10 cm):0.03|Full brick (20 cm):0.06|Concrete block:0.012}; r Mix (parts of sand to 1 of cement) 4
+: V = A*t
+V_ Mortar needed [m³] = V
+c Cement [kg] = V*1.33/(1+r)*1440
+s Sand [kg] = V*1.33*r/(1+r)*1600
+? 0.6
+|Grout|Find the grout for a tiled area|grout
+A Area [m²] 10; l Tile length [mm] 300; w Tile width [mm] 300; t Tile thickness [mm] 8; g Gap [mm] 3; e? Extra for waste [%] 10
+W Grout needed [kg] = A*(l+w)/(l*w)*t*g*1.6*(1+e/100)
+? 2.816
+|Thinset|Find the tile adhesive for a floor or wall|thinset
+A Area [m²] 10; t Notch of the trowel {6 mm:2.7|8 mm:3.6|10 mm:4.5|12 mm:5.4}; b Bag size [kg] 20; e? Extra for waste [%] 10
+W Adhesive needed [kg] = A*t*(1+e/100)
+n Bags = ceil(A*t*(1+e/100)/b)
+? 29.7
+|Brick|Find the bricks for a wall|brick
+l Wall length [m] 5; h Wall height [m] 2; o? Doors and windows [m²] 0; a Brick length [mm] 215; b Brick height [mm] 65; g Mortar gap [mm] 10; k Wall {One layer:1|Two layers:2}; e? Extra for waste [%] 5
+n Bricks = ceil((l*h-o)/((a+g)*(b+g)/1e6)*k*(1+e/100))
+A Wall area [m²] = l*h-o
+? 623
+|Retaining wall|Find the blocks, caps and gravel for a retaining wall|retaining-wall
+l Wall length [m] 6; h Wall height [cm] 90; a Block length [cm] 40; b Block height [cm] 15; c? Cap length [cm] 40; g? Gravel depth behind [cm] 30
+: r = ceil(h/b)
+n Blocks = r*ceil(l*100/a)
+k Cap blocks = ceil(l*100/c)
+G Gravel behind [m³] = l*h/100*g/100
+w Rows = r
+? 90
+@construction.ground layers #a16207
+|Gravel|Find the gravel for a path, drive or bed|gravel pea-gravel crushed-stone
+l Length [m] 10; w Width [m] 3; d Depth [cm] 5; r Material {Gravel:1680|Pea gravel:1500|Crushed stone:1600|River rock:1520}; p? Price per tonne [$] 45
+W Weight [t] = l*w*d/100*r/1000
+V Volume [m³] = l*w*d/100
+C Cost [$] = l*w*d/100*r/1000*p
+? 2.52
+|Gravel driveway|Find the stone for a gravel driveway in layers|gravel-driveway road-base
+l Length [m] 20; w Width [m] 3; a Base layer [cm] 10; b Middle layer [cm] 8; c Top layer [cm] 5
+T Total stone [t] = l*w*(a+b+c)/100*1.6
+x Base stone [t] = l*w*a/100*1.6
+y Middle stone [t] = l*w*b/100*1.6
+z Top gravel [t] = l*w*c/100*1.6
+? 22.08
+|Sand|Find the sand for a job by volume and weight|sand paver-sand
+l Length [m] 5; w Width [m] 4; d Depth [cm] 3; r Sand {Dry:1600|Wet:1920|Packed:1750}
+W Weight [t] = l*w*d/100*r/1000
+V Volume [m³] = l*w*d/100
+b Bags of 25 kg = ceil(l*w*d/100*r/25)
+? 0.96
+|Landscape rock|Find the rocks for a garden bed or slope|landscape-rock river-rock rock stone rip-rap
+l Length [m] 5; w Width [m] 2; d Depth [cm] 8; r Rock {River rock:1520|Lava rock:800|Limestone:1550|Granite:1650|Large rip-rap:1700}
+W Weight [t] = l*w*d/100*r/1000
+V Volume [m³] = l*w*d/100
+? 1.216
+|Limestone|Find the crushed limestone for a base or path|limestone
+l Length [m] 10; w Width [m] 3; d Depth [cm] 10
+W Weight [t] = l*w*d/100*1.55
+V Volume [m³] = l*w*d/100
+? 4.65
+|Asphalt|Find the asphalt for a drive or car park|asphalt
+l Length [m] 20; w Width [m] 4; d Thickness [cm] 5; p? Price per tonne [$] 100
+W Asphalt needed [t] = l*w*d/100*2.322
+C Cost [$] = l*w*d/100*2.322*p
+? 9.288
+|Tonnage|Find the tonnes of any material from its size and density|tonnage
+l Length [m] 10; w Width [m] 5; d Depth [cm] 10; r Density [kg/m³] 1600
+W Weight [t] = l*w*d/100*r/1000
+? 8
+|Paver|Find the paving stones for a patio|paver
+l Patio length [m] 5; w Patio width [m] 4; a Paver length [cm] 20; b Paver width [cm] 10; g? Gap [mm] 3; e? Extra for cuts [%] 5; p? Price of each paver [$] 1
+: n = ceil(l*w/((a/100+g/1000)*(b/100+g/1000))*(1+e/100))
+N Pavers = n
+S Sand bed, 3 cm deep [t] = l*w*0.03*1.6
+C Cost of pavers [$] = n*p
+|French drain|Find the gravel and pipe for a French drain|french-drain
+l Length [m] 10; w Trench width [cm] 30; d Trench depth [cm] 50; p Pipe diameter [cm] 10; s? Fall for each metre [cm] 1
+V Gravel [m³] = l*(w*d-PI/4*p^2)/1e4
+W Gravel weight [t] = l*(w*d-PI/4*p^2)/1e4*1.68
+f Total fall [cm] = l*s
+? 1.4215
+|Cubic yards|Find the cubic yards of soil, gravel or concrete|cubic-yard
+l Length [ft] 20; w Width [ft] 10; d Depth [in] 4
+V Volume [yd³] = l*w*d/12/27
+f In cubic feet [ft³] = l*w*d/12
+? 2.469
+|Square feet to cubic yards!|Turn an area and a depth into cubic yards|ft2-yd3
+A Area [ft²] 200; d Depth [in] 3
+V Volume [yd³] = A*d/324
+? 1.852
+|Square footage|Find the square feet of a room, circle or triangle|square-footage
+s Shape {Rectangle|Circle|Triangle}; a Length, diameter or base [ft] 12; b? Width or height [ft] 10; n? How many 1; p? Price per square foot [$] 3
+A Area [ft²] = n*(s==="Circle" ? PI/4*a^2 : s==="Triangle" ? a*b/2 : a*b)
+C Cost [$] = p*n*(s==="Circle" ? PI/4*a^2 : s==="Triangle" ? a*b/2 : a*b)
+? 120
+|Square metres|Find the square metres of a floor or wall|square-meter
+a Length [m] 5; b Width [m] 4; n? How many 1; p? Price per square metre [$] 25
+A Area [m²] = a*b*n
+C Cost [$] = a*b*n*p
+? 20
+|Square yards|Find the square yards for carpet or paving|square-yard square-yards
+a Length [ft] 15; b Width [ft] 12; p? Price per square yard [$] 20
+A Area [yd²] = a*b/9
+C Cost [$] = a*b/9*p
+? 20
+|Wall square footage|Find the wall area to paint or cover|wall-square-footage
+p Total length of the walls [ft] 48; h Wall height [ft] 8; d? Doors (21 ft² each) 1; w? Windows (12 ft² each) 2
+A Wall area [ft²] = p*h-d*21-w*12
+? 339
+|Hole volume|Find the soil that comes out of a hole|hole-volume
+s Shape {Round|Rectangular}; a Diameter or length [m] 1; b? Width [m] 1; d Depth [m] 1; n? Holes 1; k? How much loose soil swells [%] 25
+V Hole volume [m³] = n*d*(s==="Round" ? PI/4*a^2 : a*b)
+L Loose soil to move [m³] = n*d*(s==="Round" ? PI/4*a^2 : a*b)*(1+k/100)
+? 0.7854
+|Elevation grade|Find a slope as a percent, angle and ratio|elevation-grade
+r Rise [m] 5; h Horizontal distance [m] 100
+g Grade [%] = r/h*100
+a Angle [°] = deg(atan(r/h))
+q Ratio = `1 : ${num(h/r,4)}`
+L Length along the slope [m] = hypot(r,h)
+? 5
+|Ramp slope|Find the length of ramp you need for a rise|ramp-slope
+h Height to climb [cm] 40; s Slope {1 in 12 (wheelchair):12|1 in 20 (gentle):20|1 in 8 (short portable):8}
+L Ramp length [m] = hypot(h,h*s)/100
+f Floor space needed [m] = h*s/100
+a Angle [°] = deg(atan(1/s))
+! Local access rules may ask for landings and handrails.
+? 4.817
+|Vertical curve|Find the height along a road's curve|vertical-curve
+a Slope in [%] 3; b Slope out [%] -2; L Curve length [m] 200; e Height at the start [m] 100; x Distance along the curve [m] 100
+y Height there [m] = e+a/100*x+(b-a)/100/(2*L)*x^2
+h Highest or lowest point at [m] = a*b<0 ? -a*L/(b-a) : "No high or low point on the curve"
+K K value [m] = L/abs(b-a)
+? 101.75
+|Pool volume|Find the water in a pool of any shape|pool round-pool-volume
+s Shape {Rectangle:1|Round or oval:0.785398}; l Length or diameter [m] 8; w Width [m] 4; a Shallow end depth [m] 1; b Deep end depth [m] 2
+V Pool volume [m³] = s*l*w*(a+b)/2
+L Litres [L] = s*l*w*(a+b)/2*1000
+? 48
+|Pond|Find a pond's water and liner size|pond
+l Length [m] 4; w Width [m] 3; d Depth [m] 1; k Shape {Rectangle:1|Oval:0.785398}; o? Liner over the edge [cm] 30
+V Water [L] = l*w*d*k*1000
+L Liner size = `${num(l+2*d+2*o/100)} × ${num(w+2*d+2*o/100)} m`
+? 12000
+|Tank volume|Find what a tank holds, full or partly filled|tank-volume
+s Shape {Upright cylinder|Cylinder on its side|Rectangular|Sphere}; d Diameter or width [m] 1; l Length or height [m] 2; h? Depth (rectangular) [m] 1; f? Fill height [m] 0.5
+: c = (r,x)=>r^2*acos(clamp((r-x)/r,-1,1))-(r-x)*sqrt(max(0,2*r*x-x^2))
+V Tank volume [L] = 1000*(s==="Sphere" ? PI/6*d^3 : s==="Rectangular" ? d*l*h : PI/4*d^2*l)
+F Filled volume [L] = 1000*(s==="Upright cylinder" ? PI/4*d^2*min(f,l) : s==="Cylinder on its side" ? c(d/2,min(f,d))*l : s==="Rectangular" ? d*l*min(f,h) : PI*min(f,d)^2*(3*d/2-min(f,d))/3)
+? 1570.8
+|Gallons per square foot|Find how much water a depth of rain or flooding makes|gallons-per-square-foot
+A Area [ft²] 1000; d Depth [in] 1
+V Water [US gal] = A*d/12*7.48051948
+g For each square foot [US gal] = d/12*7.48051948
+? 623.4
+|Round pen|Find the panels for a horse pen|round-pen
+D Pen diameter [m] 18; p Panel length [m] 3.6; g? Gate width [m] 1.2
+n Panels = ceil((PI*D-g)/p)
+A Space inside [m²] = PI/4*D^2
+? 16
+@construction.roof home #b45309
+|Roof pitch|Find a roof's pitch, angle and rafter length|roof-pitch
+r Rise [m] 1.5; h Run (half the width) [m] 3
+a Roof angle [°] = deg(atan(r/h))
+p Pitch = `${num(r/h*12,4)} : 12`
+g Slope [%] = r/h*100
+L Rafter length [m] = hypot(r,h)
+? 26.57
+|Roofing|Find the roof area, squares and bundles of shingles|roofing roof-shingle
+l House length [m] 12; w House width [m] 8; p Pitch (rise for each 12) 6; o? Overhang [cm] 40; e? Extra for waste [%] 10
+: A = (l+o/50)*(w+o/50)*sqrt(1+(p/12)^2)
+R Roof area [m²] = A
+s Roofing squares = A/9.290304*(1+e/100)
+b Bundles of shingles = ceil(A/9.290304*(1+e/100)*3)
+? 125.9
+|Metal roof cost|Estimate the price of a metal roof|metal-roof-cost
+A Roof area [m²] 120; p Panel price per m² [$] 30; a Labour per m² [$] 40; o? Trim and extras [$] 500; e? Extra for waste [%] 10
+C Total cost [$] = A*p*(1+e/100)+A*a+o
+s Cost for each m² [$] = (A*p*(1+e/100)+A*a+o)/A
+? 9260
+|Rafter length|Find the rafters for a roof|rafter-length
+w Building width [m] 8; p Pitch (rise for each 12) 6; o? Overhang [cm] 40; r? Ridge board thickness [cm] 4
+: h = w/2-r/200
+L Rafter length [m] = (h+o/100)*sqrt(1+(p/12)^2)
+H Roof height [m] = w/2*p/12
+a Angle [°] = deg(atan(p/12))
+? 4.897
+|Roof truss|Find the parts and count of simple roof trusses|roof-truss
+s Span [m] 8; p Pitch (rise for each 12) 6; l Building length [m] 12; g Space between trusses [cm] 60
+r Rafter length [m] = s/2*sqrt(1+(p/12)^2)
+h Height [m] = s/2*p/12
+n Trusses needed = ceil(l*100/g)+1
+? 4.472
+|Gambrel roof|Find the angles and rafters of a barn roof|gambrel-roof
+w Building width [m] 6
+r Length of all four rafters [m] = w/2*sqrt(2-sqrt(2))
+h Roof height [m] = w/2
+a Angles = "Lower 67.5°, upper 22.5°"
+! For the classic shape that fits inside a half circle.
+? 2.296
+|Birdsmouth cut|Find the notch that seats a rafter on the wall|birdsmouth-cut
+w Wall plate width [cm] 9; p Pitch (rise for each 12) 6; d Rafter depth [cm] 18
+h Heel cut height [cm] = w*p/12
+m Wood left above the notch [cm] = d-w*p/12*cos(atan(p/12))
+r Check = w*p/12*cos(atan(p/12))>d/3 ? "Too deep: keep the notch under a third of the rafter" : "Fine: under a third of the rafter"
+? 4.5
+|Snow load|Find the weight of snow on a roof|snow-load
+d Snow depth [cm] 30; s Snow {Fresh:100|Settled:250|Wet:400|Ice:900}; A Roof area [m²] 100; a? Roof angle [°] 25
+W Weight on the roof [kg] = d/100*s*A*cosd(a)
+p Load [kg/m²] = d/100*s*cosd(a)
+? 2718.9
+|Hoop house|Find the size and plastic for a hoop greenhouse|hoop-house
+w Width [m] 4; l Length [m] 8; h? Side wall height [m] 0
+b Bent pipe length [m] = PI*w/2+2*h
+H Height in the middle [m] = w/2+h
+F Floor area [m²] = w*l
+P Plastic for the roof [m²] = (PI*w/2+2*h)*l
+? 6.283
+@construction.walls grid #0369a1
+|Drywall|Find the plasterboard sheets, screws and filler for a room|drywall
+p Total length of the walls [m] 16; h Wall height [m] 2.4; c? Ceiling area [m²] 15; o? Doors and windows [m²] 4; s Sheet {1.2 × 2.4 m:2.88|1.2 × 3 m:3.6|4 × 8 ft:2.973}; e? Extra for waste [%] 10
+: A = p*h+c-o
+n Sheets = ceil(A*(1+e/100)/s)
+B Area [m²] = A
+k Screws, about = ceil(A*11)
+t Joint filler, about [kg] = A*0.5
+? 19
+|Paint|Find the paint for a room|paint
+p Total length of the walls [m] 16; h Wall height [m] 2.4; o? Doors and windows [m²] 4; c Coats 2; v Paint covers for each litre [m²] 11
+L Paint needed [L] = (p*h-o)*c/v
+A Area to paint [m²] = p*h-o
+? 6.255
+|Wallpaper|Find the rolls of wallpaper for a room|wallpaper
+p Total length of the walls [m] 16; h Wall height [m] 2.4; w Roll width [cm] 53; l Roll length [m] 10.05; r? Pattern repeat [cm] 0
+: d = r>0 ? ceil(h*100/r)*r/100 : h
+: s = floor(l/d)
+n Rolls = ceil(ceil(p*100/w)/s)
+t Strips = ceil(p*100/w)
+k Strips from each roll = s
+? 8
+|Insulation|Find the insulation for walls or a loft|insulation r-value
+A Area [m²] 50; k Material {Mineral wool:0.037|Polystyrene (EPS):0.036|Polyurethane foam:0.024|Cellulose:0.040}; R R-value wanted [m²·K/W] 4; c? One pack covers [m²] 5
+t Thickness [cm] = R*k*100
+n Packs = ceil(A/c)
+r In US R-value = R*5.678263
+? 14.8
+|Siding|Find the siding for a house|siding vinyl-siding
+p Total length of the walls [m] 40; h Wall height [m] 3; g? Gable width [m] 8; q? Gable height [m] 2; k? Number of gables 2; o? Doors and windows [m²] 15; e? Extra for waste [%] 10
+: A = p*h+k*g*q/2-o
+C Area to cover [m²] = A
+B Siding to buy [m²] = A*(1+e/100)
+s Siding squares = A*(1+e/100)/9.290304
+? 121
+|Shiplap|Find the shiplap boards for a wall|shiplap
+w Wall width [m] 4; h Wall height [m] 2.4; b Visible width of a board [cm] 13; l Board length [m] 2.4; e? Extra for waste [%] 10
+n Boards = ceil(ceil(h*100/b)*w/l*(1+e/100))
+r Rows = ceil(h*100/b)
+? 35
+|Board and batten|Plan the spacing of battens on a wall|board-and-batten
+w Wall width [cm] 400; b Batten width [cm] 6; n Number of battens 9
+s Gap between battens [cm] = (w-n*b)/(n-1)
+c Middle to middle [cm] = (w-n*b)/(n-1)+b
+? 43.25
+|Wainscoting|Plan equal panels along a wall|wainscoting
+w Wall width [cm] 400; n Panels 5; s Upright width [cm] 9
+p Panel width [cm] = (w-(n+1)*s)/n
+? 69.2
+|Framing|Find the studs and timber for a wall|framing
+l Wall length [m] 5; s Stud spacing [cm] 40; h Wall height [m] 2.4; c? Corners 2; o? Doors and windows 1
+n Studs = ceil(l*100/s)+1+c*2+o*4
+p Plates (two on top, one below) [m] = 3*l
+T Total timber [m] = (ceil(l*100/s)+1+c*2+o*4)*h+3*l
+? 22
+|Door header size|Find a starting size for the beam over a door|door-header-size
+o Opening width [ft] 3; f Floors above {Roof only|One floor|Two floors}
+: t = {"Roof only":[[4,"2 × 2×4"],[6,"2 × 2×6"],[8,"2 × 2×8"],[10,"2 × 2×10"],[12,"2 × 2×12"]],"One floor":[[3,"2 × 2×4"],[5,"2 × 2×6"],[7,"2 × 2×8"],[8,"2 × 2×10"],[9,"2 × 2×12"]],"Two floors":[[2.5,"2 × 2×4"],[4,"2 × 2×6"],[6,"2 × 2×8"],[7,"2 × 2×10"],[8,"2 × 2×12"]]}[f]
+h Header = (t.find(x=>o<=x[0])||[0,"Ask an engineer"])[1]
+L Header length [in] = o*12+3
+! A rule of thumb for bearing walls. Local building rules and the real load decide the size.
+? 2 × 2×4
+|Sealant|Find the tubes of sealant or caulk for a job|sealant
+l Joint length [m] 20; w Joint width [mm] 6; d Joint depth [mm] 6; t Tube size [mL] 300; e? Extra for waste [%] 10
+n Tubes = ceil(l*w*d*(1+e/100)/t)
+V Sealant [mL] = l*w*d
+? 3
+|Epoxy|Find the resin and hardener for a table or floor|epoxy
+l Length [cm] 100; w Width [cm] 60; d Depth [mm] 3; r Resin to hardener {2 to 1:2|1 to 1:1|3 to 1:3|4 to 1:4}; e? Extra for waste [%] 10
+: V = l*w*d/10*(1+e/100)/1000
+T Total mix [L] = V
+a Resin [L] = V*r/(1+r)
+b Hardener [L] = V/(1+r)
+? 1.98
+|Fire glass|Find the fire glass for a fire pit|fire-glass
+s Shape {Round|Rectangular}; a Diameter or length [cm] 60; b? Width [cm] 40; d Depth [cm] 8
+W Fire glass [kg] = (s==="Round" ? PI/4*a^2 : a*b)*d*1.5/1000
+? 33.93
+|Glass weight|Find the weight of a sheet of glass|glass-weight
+l Length [cm] 100; w Width [cm] 100; t Thickness [mm] 6; n? Panes 1
+W Weight [kg] = l*w/1e4*t*2.5*n
+? 15
+@construction.floors layers #92400e
+|Flooring|Find the boxes of flooring for a room|flooring
+l Room length [m] 5; w Room width [m] 4; b One box covers [m²] 2.2; e? Extra for cuts [%] 10; p? Price per box [$] 45
+n Boxes = ceil(l*w*(1+e/100)/b-1e-9)
+A Floor area [m²] = l*w
+C Cost [$] = ceil(l*w*(1+e/100)/b-1e-9)*p
+? 10
+|Tile|Find the tiles for a floor or wall|tile
+A Area [m²] 12; l Tile length [cm] 30; w Tile width [cm] 30; g? Gap [mm] 3; e? Extra for cuts [%] 10; b? Tiles in a box 11
+: n = ceil(A/((l/100+g/1000)*(w/100+g/1000))*(1+e/100))
+N Tiles = n
+B Boxes = ceil(n/b)
+? 144
+|Carpet|Find the carpet for a room and its cost|carpet
+l Room length [m] 5; w Room width [m] 3.6; r Roll width [m] 4; p? Price per m² [$] 20
+: k = ceil(min(l,w)/r)
+A Carpet to buy [m²] = k*r*max(l,w)
+f Floor area [m²] = l*w
+C Cost [$] = k*r*max(l,w)*p
+? 20
+|Stair carpet|Find the carpet runner for stairs|stair-carpet
+n Steps 13; r Rise [cm] 18; g Tread depth [cm] 28; w Runner width [cm] 70; e? Extra for tucking [cm] 3
+L Runner length [m] = n*(r+g+e)/100
+A Carpet area [m²] = n*(r+g+e)/100*w/100
+? 6.37
+|Decking|Find the boards, joists and screws for a deck|decking
+l Deck length [m] 5; w Deck width [m] 4; b Board width [mm] 140; g Gap between boards [mm] 5; s Joist spacing [cm] 40; L? Board length bought [m] 5; e? Extra for cuts [%] 10
+: r = ceil(w*1000/(b+g))
+n Boards = ceil(r*l/L*(1+e/100))
+j Joists = ceil(l*100/s)+1
+k Screws, about = r*(ceil(l*100/s)+1)*2
+? 31
+|Deck stain|Find the stain for a deck|deck-stain
+l Deck length [m] 5; w Deck width [m] 4; r? Railing length [m] 10; h? Railing height [m] 1; c Coats 2; v One litre covers [m²] 7
+L Stain needed [L] = (l*w+r*h*2)*c/v
+A Area to stain [m²] = l*w+r*h*2
+? 11.43
+|Plywood|Find the sheets of plywood for a floor or roof|plywood
+l Length [m] 6; w Width [m] 5; s Sheet {1.22 × 2.44 m:2.9768|1.25 × 2.5 m:3.125|1.5 × 3 m:4.5}; e? Extra for cuts [%] 10; p? Price per sheet [$] 40
+n Sheets = ceil(l*w*(1+e/100)/s)
+C Cost [$] = ceil(l*w*(1+e/100)/s)*p
+? 12
+|Floor joists|Find how many joists a floor needs|floor-joist
+l Floor length [m] 6; w Joist length (span) [m] 4; s Spacing [cm] 40
+n Joists = ceil(l*100/s)+1
+r Rim boards [m] = 2*l
+T Total timber [m] = (ceil(l*100/s)+1)*w+2*l
+? 16
+|Stairs|Find the number, height and depth of steps|stairs
+h Floor to floor height [cm] 280; r Wanted rise [cm] 18; g Tread depth [cm] 28
+: n = max(1,round(h/r))
+N Steps = n
+R Real rise of each step [cm] = h/n
+L Total run [m] = (n-1)*g/100
+s Stringer length [m] = hypot(h,(n-1)*g)/100
+a Stair angle [°] = deg(atan(h/n/g))
+c Comfort check (2 × rise + tread) [cm] = 2*h/n+g
+! A sum of 60 to 65 cm feels comfortable to most people.
+? 16
+|Spiral staircase|Find the steps and rail of a spiral staircase|spiral-staircase
+h Floor to floor height [cm] 280; D Staircase diameter [cm] 160; n Steps 14; a Total turn [°] 360
+r Rise of each step [cm] = h/n
+t Turn of each step [°] = a/n
+w Tread at the outer edge [cm] = PI*D*a/360/n
+L Handrail length [m] = hypot(PI*D*a/360,h)/100
+? 20
+|Baluster|Find the number and spacing of railing spindles|baluster spindle-spacing
+l Space between posts [cm] 180; b Spindle width [cm] 4; g Largest gap allowed [cm] 10
+: n = ceil((l-g)/(b+g))
+N Spindles = n
+s Gap between them [cm] = (l-n*b)/(n+1)
+! Most building rules keep the gap under 10 cm so a child cannot fit through.
+? 13
+@construction.fence list #166534
+|Fence|Find the posts, rails and pickets for a fence|fence fence-material wood-fence fence-estimate
+l Fence length [m] 30; s Post spacing [m] 2.4; r Rails in each section 2; w Picket width [cm] 9; g? Gap between pickets [cm] 5
+p Posts = ceil(l/s)+1
+R Rails = ceil(l/s)*r
+k Pickets = ceil(l*100/(w+g))
+? 14
+|Privacy fence|Find the boards for a fence with no gaps|privacy-fence
+l Fence length [m] 30; w Board width [cm] 14; s Post spacing [m] 2.4; r Rails in each section 3; e? Extra for waste [%] 5
+b Boards = ceil(l*100/w*(1+e/100)-1e-9)
+p Posts = ceil(l/s)+1
+R Rails = ceil(l/s)*r
+? 225
+|Board on board fence|Find the boards for an overlapping fence|board-on-board-fence
+l Fence length [m] 30; w Board width [cm] 14; o Overlap on each side [cm] 2.5
+b Boards = ceil((l*100-o)/(w-o))
+g Gap between back boards [cm] = w-2*o
+? 261
+|Fence pickets|Find the pickets and gaps for a picket fence|fence-picket
+l Fence length [m] 20; w Picket width [cm] 9; g Gap [cm] 5
+n Pickets = ceil(l*100/(w+g))
+G Real gap [cm] = (l*100-ceil(l*100/(w+g))*w)/(ceil(l*100/(w+g))-1)
+? 143
+|Fence cost|Estimate the price of a fence|fence-cost vinyl-fence-cost
+l Fence length [m] 30; m Material per metre [$] 40; a Labour per metre [$] 30; g? Gates 1; p? Price of each gate [$] 200
+C Total cost [$] = l*(m+a)+g*p
+s Cost per metre [$] = (l*(m+a)+g*p)/l
+? 2300
+|Vinyl fence|Find the panels and posts for a vinyl fence|vinyl-fence
+l Fence length [m] 30; w Panel width [m] 1.8; g? Gates 1; q? Gate width [m] 1.2
+n Panels = ceil((l-g*q)/w)
+p Posts and caps = ceil((l-g*q)/w)+1+g
+? 16
+|Fence post depth|Find how deep to set fence posts|fence-post-depth
+h Fence height above ground [m] 1.8; f? Frost depth [cm] 60; w? Post width [cm] 10
+d Hole depth [cm] = max(h*100/3,f+15)
+L Post length to buy [m] = h+max(h*100/3,f+15)/100
+D Hole diameter [cm] = 3*w
+? 75
+|Fence perimeter|Find the length of fence around a yard|fence-perimeter
+l Yard length [m] 20; w Yard width [m] 15; g? Gate width [m] 1.2; h? Side against the house [m] 0
+P Fence length [m] = 2*(l+w)-g-h
+A Area inside [m²] = l*w
+? 68.8
+|Fence stain|Find the stain for a fence|fence-stain
+l Fence length [m] 30; h Fence height [m] 1.8; s Sides {Both:2|One:1}; c Coats 2; v One litre covers [m²] 6
+L Stain needed [L] = l*h*s*c/v
+A Area to stain [m²] = l*h*s
+? 36
+|DIY shed cost|Estimate the timber, roof and floor cost of a shed|diy-shed-cost
+l Shed length [m] 3; w Shed width [m] 2.4; h Wall height [m] 2.1; f Floor price per m² [$] 25; s Wall price per m² [$] 30; r Roof price per m² [$] 35; o? Door, paint and screws [$] 200
+C Total cost [$] = l*w*f+2*(l+w)*h*s+l*w*1.15*r+o
+A Floor area [m²] = l*w
+? 1350.2
+|Chicken coop size|Find the coop, run and nest boxes for your hens|chicken-coop-size
+n Hens 6; b Breed {Medium:0.37|Large:0.46|Small (bantam):0.2}; r Outside space for each hen [m²] 0.9
+C Coop floor [m²] = n*b
+R Run [m²] = n*r
+N Nest boxes = ceil(n/4)
+P Perch length [cm] = n*25
+? 2.22

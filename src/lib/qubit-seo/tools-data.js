@@ -7,7 +7,6 @@ export const DATA_SEO = {
     faq: [
       ["How are XML attributes handled?", "Attributes become keys that start with @, and text inside an element with attributes goes under #text. Going back, the same keys turn into attributes again."],
       ["Why does a list become repeated elements?", "XML has no list type, so each item in a JSON list is written as its own element with the same name."],
-      ["Is my data sent anywhere?", "No. The conversion runs in your browser."],
     ],
   },
   "json-yaml": {
@@ -59,7 +58,7 @@ export const DATA_SEO = {
     title: "JWT decoder: read a token's header, payload and expiry",
     steps: ["Paste your JSON Web Token.", "Read the header, payload and times.", "Add a secret to check an HMAC signature."],
     faq: [
-      ["Is it safe to paste a token here?", "The token is decoded in your browser and not sent anywhere. Still, treat live tokens like passwords and prefer test tokens."],
+      ["Is it safe to paste a token here?", "Treat live tokens like passwords and prefer test tokens."],
       ["Does decoding prove a token is genuine?", "No. Anyone can read a token. Only a matching signature shows it was issued by someone who holds the key."],
       ["Which signatures can it check?", "HS256, HS384 and HS512, which use a shared secret. Tokens signed with a private key (RS256, ES256) are decoded but not verified."],
     ],
@@ -70,7 +69,6 @@ export const DATA_SEO = {
     faq: [
       ["Can I check a download with it?", "Yes. Choose the file, then paste the hash the publisher lists. The matching row is marked."],
       ["Which hash should I use?", "SHA-256 or SHA-512 for anything that matters. MD5 and SHA-1 are fine for spotting accidental changes, but they can be forged on purpose."],
-      ["Does it hash the file on my device?", "Yes. The file is read in your browser and never uploaded."],
     ],
   },
   "regex-tester": {
@@ -88,7 +86,7 @@ export const DATA_SEO = {
     faq: [
       ["How does it compare?", "Line by line. A line that is not the same counts as removed from the original and added in the changed text."],
       ["Can it ignore small differences?", "Yes. You can ignore capital letters and extra spaces, which helps when only the formatting changed."],
-      ["Can I compare files?", "Yes. Use Open original and Open changed to load text files. They are read in your browser, not uploaded."],
+      ["Can I compare files?", "Yes. Use Open original and Open changed to load text files."],
     ],
   },
   // ─── Image ───
@@ -98,7 +96,6 @@ export const DATA_SEO = {
     faq: [
       ["Which sizes do I get?", "16, 32 and 48 pixels for browser tabs, 180 for iPhone home screens, and 192 and 512 for Android, plus a favicon.ico holding 16, 32 and 48."],
       ["What picture works best?", "A simple, square design with few details. Tiny sizes lose fine lines, so check the 16 pixel preview."],
-      ["Do my pictures leave my device?", "No. The icons are drawn in your browser."],
     ],
   },
   "collage-maker": {
@@ -117,7 +114,6 @@ export const DATA_SEO = {
     faq: [
       ["Can I take many screenshots at once?", "Yes. Choose a start, an end and how many seconds apart, and the tool takes each one in turn."],
       ["Which video files work?", "Whatever your browser can play, usually MP4 (H.264), WebM and MOV."],
-      ["Is my video uploaded?", "No. The frames are taken in your browser from a copy that never leaves your device."],
     ],
   },
   "video-crop-resize": {

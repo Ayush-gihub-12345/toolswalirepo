@@ -1,0 +1,240 @@
+@physics.waves activity #7c3aed
+|Wavelength|Find a wave's length from its speed and frequency|frequency-to-wavelength
+v Wave speed [m/s] 343; f Frequency [Hz] 440
+L Wavelength [m] = v/f
+T Period [s] = 1/f
+? 0.7795
+|Frequency|Find a wave's frequency from its speed and wavelength|frequency
+v Wave speed [m/s] 343; L Wavelength [m] 0.78
+f Frequency [Hz] = v/L
+T Time for one wave [ms] = L/v*1000
+~ f = v ÷ λ
+? 439.7
+|Wavelength to frequency|Find the frequency of light from its wavelength|wavelength-to-frequency frequency-of-light
+L Wavelength [nm] 550
+f Frequency [THz] = cLight/(L*1e-9)/1e12
+c Colour = band(L,[10,"X-ray"],[380,"Ultraviolet"],[450,"Violet"],[495,"Blue"],[570,"Green"],[590,"Yellow"],[620,"Orange"],[750,"Red"],["Infrared"])
+? 545.1
+|Wave speed|Find how fast a wave travels|wave-velocity
+f Frequency [Hz] 440; L Wavelength [m] 0.78
+v Wave speed [m/s] = f*L
+? 343.2
+|Wavenumber|Find a wave's wavenumber from its length
+L Wavelength [m] 0.5
+k Wavenumber [rad/m] = 2*PI/L
+s Waves in each metre = 1/L
+? 12.566
+|Harmonic wave equation|Find the height of a moving wave at any place and time|harmonic-wave-equation
+A Amplitude [m] 1; L Wavelength [m] 2; v Wave speed [m/s] 3; x Position [m] 0.5; t Time [s] 0.1
+y Height [m] = A*sin(2*PI/L*(x-v*t))
+f Frequency [Hz] = v/L
+? 0.5878
+|Speed of sound|Find the speed of sound in air at a temperature
+T Air temperature [°C] 20
+v Speed of sound [m/s] = 331.3*sqrt(1+T/273.15)
+k In km/h [km/h] = 331.3*sqrt(1+T/273.15)*3.6
+? 343.2
+|Speed of sound in solids|Find the speed of sound in metals and other solids|speed-sound-solids
+E Young's modulus [GPa] 200; r Density [kg/m³] 7850; p? Poisson's ratio 0.29
+v Speed along a thin rod [m/s] = sqrt(E*1e9/r)
+w Speed through a thick block [m/s] = sqrt(E*1e9*(1-p)/(r*(1+p)*(1-2*p)))
+? 5047.5
+|Mach number|Find how a speed compares with the speed of sound
+v Speed [m/s] 680; T Air temperature [°C] 20
+M Mach number = v/(331.3*sqrt(1+T/273.15))
+r Range = band(v/(331.3*sqrt(1+T/273.15)),[0.8,"Slower than sound"],[1.2,"Around the speed of sound"],[5,"Supersonic"],["Hypersonic"])
+? 1.981
+|Sound wavelength|Find the length of a sound wave|sound-wavelength
+f Frequency [Hz] 440; T Air temperature [°C] 20
+L Wavelength [m] = 331.3*sqrt(1+T/273.15)/f
+? 0.78
+|Lightning distance|Find how far away lightning struck by counting to the thunder
+t Seconds between flash and thunder [s] 9; T Air temperature [°C] 20
+d Distance [km] = t*331.3*sqrt(1+T/273.15)/1000
+! If the time is under 30 seconds the storm is close enough to be dangerous. Go indoors.
+? 3.089
+|Doppler effect|Find the pitch you hear when a sound source or you are moving|doppler-effect
+f Frequency sent out [Hz] 1000; s Source speed toward you [m/s] 30; o? Your speed toward the source [m/s] 0; v? Speed of sound [m/s] 343
+F Frequency heard [Hz] = f*(v+o)/(v-s)
+c Change [Hz] = f*(v+o)/(v-s)-f
+? 1095.8
+|Decibels|Add up sound levels, or turn sound pressure into decibels|db
+l Sound levels in dB #80, 83, 75
+T Total level [dB] = 10*log10(sum(l.map(x=>10^(x/10))))
+? 85.21
+|Distance attenuation|Find how loud a sound is further away|distance-attenuation
+L Level measured [dB] 90; a Distance measured at [m] 1; b New distance [m] 10
+N Level there [dB] = L-20*log10(b/a)
+? 70
+|Acoustic impedance|Find how a material resists sound
+r Density [kg/m³] 1000; v Speed of sound [m/s] 1480; s? Density of the second material [kg/m³] 1.2; w? Speed of sound there [m/s] 343
+Z Acoustic impedance [MRayl] = r*v/1e6
+R Sound reflected at the join [%] = ((s*w-r*v)/(s*w+r*v))^2*100
+? 1.48
+|Reverberation time|Find how long sound echoes in a room|reverberation-time
+V Room volume [m³] 200; A Total absorption [m² Sabine] 32
+T Reverberation time (RT60) [s] = 0.161*V/A
+? 1.006
+|Sound absorption|Find a room's total absorption and average coefficient|sound-absorption-coefficient
+a Floor area [m²] 40; p Floor absorption (0 to 1) 0.3; b Ceiling area [m²] 40; q Ceiling absorption (0 to 1) 0.6; c Wall area [m²] 80; r Wall absorption (0 to 1) 0.05
+A Total absorption [m² Sabine] = a*p+b*q+c*r
+m Average coefficient = (a*p+b*q+c*r)/(a+b+c)
+? 40
+|Helmholtz resonator|Find the note of a bottle or bass port
+A Neck area [cm²] 3; V Bottle volume [mL] 750; L Neck length [cm] 5; c? Speed of sound [m/s] 343
+f Resonant frequency [Hz] = c/(2*PI)*sqrt(A/1e4/(V/1e6*(L/100+1.7*sqrt(A/1e4/PI))))
+|Shear wave velocity|Find the speed of shear waves in soil or rock|shear-wave-velocity
+G Shear modulus [GPa] 26; r Density [kg/m³] 2700
+v Shear wave velocity [m/s] = sqrt(G*1e9/r)
+? 3103
+|Frequency bandwidth|Turn a light source's spread of wavelength into bandwidth|frequency-bandwidth laser-linewidth
+l Centre wavelength [nm] 1550; d Wavelength spread [nm] 0.1
+B Bandwidth [GHz] = cLight*d*1e-9/(l*1e-9)^2/1e9
+L Coherence length [mm] = l^2/d*1e-6
+? 12.48
+@physics.light eye #9333ea
+|Snell's law|Find how light bends when it enters another material|snells-law angle-of-refraction
+n First refractive index 1; a Angle of incidence [°] 45; m Second refractive index 1.5
+r Angle of refraction [°] = n*sind(a)/m>1 ? "All the light is reflected" : deg(asin(n*sind(a)/m))
+c Critical angle = n>m ? `${num(deg(asin(m/n)),4)}°` : "None in this direction"
+? 28.13
+|Angle of incidence|Find the angle light came in at from the angle it bends to
+m Second refractive index 1.5; r Angle of refraction [°] 28.13; n First refractive index 1
+a Angle of incidence [°] = deg(asin(m*sind(r)/n))
+? 45
+|Index of refraction|Find a material's refractive index from the speed of light in it
+v Speed of light in the material [km/s] 200000
+n Refractive index = 299792.458/v
+? 1.499
+|Speed of light|Find how long light takes to cover a distance
+d Distance [km] 149597870.7
+t Time [s] = d/299792.458
+m In minutes [min] = d/299792.458/60
+? 499
+|Brewster's angle|Find the angle where reflected light is fully polarised|brewster-angle
+n First refractive index 1; m Second refractive index 1.5
+b Brewster's angle [°] = deg(atan(m/n))
+? 56.31
+|Malus's law|Find the light that gets through a polarising filter|malus-law
+I Light coming in [W/m²] 100; a Angle between filters [°] 30
+T Light getting through [W/m²] = I*cosd(a)^2
+? 75
+|Thin lens equation|Find where a lens makes its image and how big it is|thin-lens-equation
+f Focal length [cm] 10; d Object distance [cm] 30
+i Image distance [cm] = 1/(1/f-1/d)
+m Magnification = -(1/(1/f-1/d))/d
+t Image = 1/(1/f-1/d)>0 ? "Real and upside down" : "Virtual and upright"
+? 15
+|Lens maker's equation|Find a lens's focal length from its curves|lensmakers-equation
+n Refractive index 1.5; a Radius of side 1 [cm] 20; b Radius of side 2 (negative if it bulges out) [cm] -20; d? Thickness [cm] 0
+f Focal length [cm] = 1/((n-1)*(1/a-1/b+(n-1)*d/(n*a*b)))
+P Power [dioptres] = 100*(n-1)*(1/a-1/b+(n-1)*d/(n*a*b))
+? 20
+|Dioptre|Turn a focal length into lens power|diopter
+f Focal length [m] 0.5
+D Power [dioptres] = 1/f
+? 2
+|Contact lens vertex|Turn a glasses prescription into contact lens power|contact-lens-vertex
+F Glasses power [D] -6; d? Distance from eye to glasses [mm] 12
+C Contact lens power [D] = F/(1-d/1000*F)
+r Rounded to the nearest 0.25 [D] = round(F/(1-d/1000*F)*4)/4
+! For learning. Your eye doctor sets the real prescription.
+? -5.597
+|Mirror equation|Find where a curved mirror makes its image|mirror-equation
+f Focal length (negative for a bulging mirror) [cm] 10; d Object distance [cm] 30
+i Image distance [cm] = 1/(1/f-1/d)
+m Magnification = -(1/(1/f-1/d))/d
+? 15
+|Diffraction grating|Find the angles where a grating sends light|diffraction
+n Lines per millimetre 600; L Wavelength [nm] 550; m Order 1
+a Angle [°] = m*L*1e-6*n>1 ? "This order does not exist" : deg(asin(m*L*1e-6*n))
+? 19.27
+|Hair diffraction|Find the width of a hair with a laser pointer|hair-diffraction
+L Laser wavelength [nm] 650; D Distance to the wall [m] 2; x Middle spot to first dark band [mm] 18
+w Hair width [µm] = L*1e-9*D/(x/1000)*1e6
+? 72.2
+|Bragg's law|Find the spacing of atoms or the angle X-rays bounce at|braggs-law
+L Wavelength [nm] 0.154; d Spacing of layers [nm] 0.2; n Order 1
+a Bragg angle [°] = deg(asin(n*L/(2*d)))
+? 22.64
+|Angular resolution|Find the smallest detail a telescope or eye can see|angular-resolution
+L Wavelength [nm] 550; D Opening diameter [mm] 100
+a Resolution [arcsec] = 1.21967*L*1e-9/(D/1000)*206264.806
+? 1.384
+|Thin film optics|Find the light reflected at the join of two materials|thin-film-optics
+n First refractive index 1; m Second refractive index 1.5; a Angle [°] 0
+: t = asin(n*sind(a)/m)
+: s = ((n*cosd(a)-m*cos(t))/(n*cosd(a)+m*cos(t)))^2
+: p = ((n*cos(t)-m*cosd(a))/(n*cos(t)+m*cosd(a)))^2
+R Reflected (ordinary light) [%] = (s+p)/2*100
+S Reflected, s-polarised [%] = s*100
+P Reflected, p-polarised [%] = p*100
+? 4
+|Optical density|Find optical density from the light that gets through
+I Light in 100; T Light out 1
+D Optical density = log10(I/T)
+p Light getting through [%] = T/I*100
+? 2
+|Inverse square law|Find how light or radiation weakens with distance|inverse-square-law
+I Intensity measured 100; a Distance measured at [m] 1; b New distance [m] 2
+J Intensity there = I*(a/b)^2
+? 25
+|Lux to foot-candles!|Turn lux into foot-candles|lux-to-footcandle
+l Illuminance [lux] 500
+f Foot-candles [fc] = l/10.7639104
+? 46.45
+|Lumens needed for a room!|Find how many lumens and bulbs a room needs|lumen
+A Room area [m²] 20; r Room {Living room (150 lux):150|Kitchen (300 lux):300|Office (500 lux):500|Bedroom (100 lux):100|Hallway (100 lux):100|Workshop (750 lux):750}; b Lumens from each bulb [lm] 800
+L Lumens needed [lm] = A*r
+n Bulbs needed = ceil(A*r/b)
+? 3000
+|Watts to lux|Find how brightly a lamp lights a surface|watts-to-lux
+P Lamp power [W] 10; e Lumens per watt {LED:90|Fluorescent:60|Halogen:20|Old bulb:14}; A Lit area [m²] 10
+E Illuminance [lux] = P*e/A
+F Light output [lm] = P*e
+? 90
+|Laser beam divergence|Find how much a laser beam spreads
+a Beam diameter near [mm] 1; b Beam diameter far [mm] 11; L Distance between [m] 10
+D Divergence [mrad] = 2*atan((b-a)/(2*L*1000))*1000
+? 1
+|Laser spot size|Find the size of a focused laser spot
+L Wavelength [nm] 1064; f Lens focal length [mm] 100; D Beam diameter at the lens [mm] 5; M? Beam quality M² 1
+s Spot diameter [µm] = 4*M*L*1e-9*f/(PI*D)*1e6
+R Depth of focus [mm] = 2*PI*(2*M*L*1e-9*f/(PI*D))^2/(M*L*1e-9)*1000
+? 27.1
+|Laser beam expander|Find a beam expander's size change
+f First lens [mm] 25; g Second lens [mm] 100; d Beam diameter in [mm] 2; t? Divergence in [mrad] 1
+D Beam diameter out [mm] = d*g/f
+M Expansion = g/f
+u Divergence out [mrad] = t*f/g
+? 8
+|Laser brightness|Find a laser's brightness from its power and beam quality
+P Power [W] 1; L Wavelength [nm] 1064; M Beam quality M² 1.2
+B Brightness [W/(m²·sr)] = P/(M^2*(L*1e-9)^2)
+|Smartphone projector|Find the lens distance and picture size of a home-made phone projector|smartphone-projector
+f Lens focal length [cm] 16; d Lens to wall [m] 2; w Phone screen width [cm] 7
+p Phone to lens [cm] = 1/(1/f-1/(d*100))
+W Picture width [cm] = w*d*100/(1/(1/f-1/(d*100)))
+? 17.39
+|Binoculars|Find the light, twilight factor and view of binoculars|binoculars-range
+M Magnification 10; D Front lens [mm] 42; r? Resolution of your eye [arcmin] 1; s? Smallest detail to see [cm] 10
+e Exit pupil [mm] = D/M
+t Twilight factor = sqrt(D*M)
+R Range to see that detail [m] = s/100/tan(rad(r/60/M))
+? 4.2
+|Telescope magnification|Find a telescope's magnification
+F Telescope focal length [mm] 1000; e Eyepiece focal length [mm] 10; D Opening [mm] 150
+M Magnification = F/e
+m Highest useful magnification = 2*D
+x Exit pupil [mm] = D*e/F
+? 100
+|Telescope field of view|Find how much sky a telescope shows
+F Telescope focal length [mm] 1000; e Eyepiece focal length [mm] 25; a Eyepiece view [°] 52
+v Field of view [°] = a*e/F
+m Full moons across = a*e/F/0.52
+? 1.3
+|Aperture area|Find a lens's opening area from its focal length and f-number|aperture-area
+f Focal length [mm] 50; N f-number 1.8
+A Aperture area [mm²] = PI/4*(f/N)^2
+d Opening diameter [mm] = f/N
+? 606
