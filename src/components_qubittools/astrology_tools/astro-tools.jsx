@@ -277,7 +277,7 @@ export function MoonPhase() {
             <Stat label="Next new moon" value={fmt(info.newMoon)} />
             <Stat label="Next full moon" value={fmt(info.fullMoon)} />
           </div>
-          <p className="text-muted text-sm">Calculated in your browser from the positions of the Sun and Moon, accurate to well within an hour. The tithi is the Hindu lunar day, taken at this moment.</p>
+          <p className="text-muted text-sm">Calculated from the positions of the Sun and Moon, accurate to well within an hour. The tithi is the Hindu lunar day, taken at this moment.</p>
         </>
       )}
     </div>

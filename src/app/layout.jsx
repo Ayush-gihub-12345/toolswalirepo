@@ -11,7 +11,6 @@ import "./globals.css";
 import "@/customization/designs/cover-designs.css";
 import "@/customization/visulals/visual-styles.css";
 import "@/customization/kidsmode/kidsmode.css";
-import "@/customization/three_d_theme/three-d.css";
 import "@/customization/festivals/festival.css";
 
 // One type family across every script the site ships a UI in.
@@ -68,15 +67,10 @@ import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import ThemeColorSync from "@/components/ThemeColorSync";
 import FestivalSync from "@/customization/festivals/FestivalSync";
 import ReadingProgress from "@/customization/widgets/ReadingProgress";
-import Tilt3D from "@/customization/three_d_theme/Tilt3D";
-import Book3D from "@/customization/three_d_theme/Book3D";
-import World3D from "@/customization/three_d_theme/World3D";
 import { isDevEnv } from "@/lib/env";
 import SsoSync from "@/components/SsoSync";
 import SavedSync from "@/components/SavedSync";
 import NavPending from "@/components/NavPending";
-import PageTranslator from "@/components/PageTranslator";
-import AutoLanguage from "@/components/AutoLanguage";
 import { LIVE, PREFETCH_RULES } from "@/lib/app-address";
 import { ANALYTICS_TAG } from "@/lib/analytics-tag";
 import { QT_ICONS, QT_OG_IMAGE, QT_ORIGIN } from "@/lib/qubit-seo";
@@ -85,8 +79,8 @@ import { QT_ICONS, QT_OG_IMAGE, QT_ORIGIN } from "@/lib/qubit-seo";
 // their own title, description, main address and sharing details (lib/qubit-seo).
 export const metadata = {
   metadataBase: new URL(QT_ORIGIN),
-  title: { default: "QubitTools: PDF, image, text and everyday tools online", template: "%s | QubitTools" },
-  description: "Online tools for PDFs, images, text, maths and more. They run in your browser, so your files stay on your device.",
+  title: { default: "QubitTools: free tools that do the boring bit for you", template: "%s | QubitTools" },
+  description: "Free tools and calculators for PDFs, pictures, words, money, maths and more. No sign-up, just answers.",
   applicationName: "QubitTools",
   openGraph: { siteName: "QubitTools", type: "website", images: [{ url: QT_OG_IMAGE, width: 1200, height: 630, alt: "QubitTools" }] },
   twitter: { card: "summary_large_image", images: [QT_OG_IMAGE] },
@@ -169,14 +163,10 @@ export default async function RootLayout({ children }) {
           </>
         )}
         <ReadingProgress />
-        <Tilt3D />
-        <Book3D />
-        <World3D />
         {/* The reader's chosen font, on every app (BookQubit, Chapters, Prasang, Kan't Think, comics, tools). */}
         <FontProvider initialLocale={lang}>
           <ToastProvider>{children}<SsoSync /><SavedSync /><NavPending />
-          <PageTranslator />
-          <AutoLanguage /></ToastProvider>
+          </ToastProvider>
         </FontProvider>
       </body>
     </html>

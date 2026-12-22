@@ -181,7 +181,7 @@ export function PasswordGenerator() {
         </div>
       </Panel>
       <ErrorNote>{err}</ErrorNote>
-      <p className="text-muted text-sm">Made with your browser&rsquo;s secure random generator. Passwords are never sent anywhere or stored.</p>
+      <p className="text-muted text-sm">Made with your browser&rsquo;s secure random generator.</p>
     </div>
   );
 }

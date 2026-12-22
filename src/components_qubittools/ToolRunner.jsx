@@ -295,12 +295,18 @@ const TOOLS = {
 
 export const TOOL_IDS = Object.keys(TOOLS);
 
-export default function ToolRunner({ id, tone }) {
-  const Tool = TOOLS[id];
-  if (!Tool) return null;
+// The tools in lib/qubit-tools-more.js share one loader, which picks the right code by id.
+const More = dynamic(() => import("./more_tools/MoreTool.jsx"), { ssr: false, loading: Loading });
+
+// The calculators in calculators/*.calc: `file` says which part of them this one is in.
+const Calc = dynamic(() => import("./calc/CalcTool.jsx"), { ssr: false, loading: Loading });
+
+// `like` is the tool this page shares its code with, when it is a second name for one; `start` is what it opens with.
+export default function ToolRunner({ id, tone, file, like, start }) {
+  const code = file ? id : like || id, Tool = file ? Calc : TOOLS[code] || More;
   return (
     <div style={{ "--tool": tone }}>
-      <Tool />
+      <Tool id={code} file={file} start={start} />
     </div>
   );
 }

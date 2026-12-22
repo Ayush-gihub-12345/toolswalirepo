@@ -1,0 +1,709 @@
+@math.coordinates ruler #0369a1
+|Midpoint|Find the middle of a line|midpoint
+a First x 2; b First y 3; c Second x 8; d Second y 7
+x Middle x = (a+c)/2
+y Middle y = (b+d)/2
+? 5
+|Endpoint|Find the other end of a line from its middle|endpoint
+a First x 2; b First y 3; c Middle x 5; d Middle y 5
+x Other end x = 2*c-a
+y Other end y = 2*d-b
+? 8
+|Coordinate grid|Find distance, slope and middle of two points|coordinate-grid
+a First x 1; b First y 2; c Second x 4; d Second y 6
+D Distance = hypot(c-a,d-b)
+m Slope = c===a ? "Straight up" : (d-b)/(c-a)
+M Middle = `(${num((a+c)/2)}, ${num((b+d)/2)})`
+? 5
+|Gradient|Find how steep a line is|gradient
+a First x 1; b First y 2; c Second x 4; d Second y 8
+m Gradient = (d-b)/(c-a)
+A Angle [°] = deg(atan((d-b)/(c-a)))
+? 2
+|Y intercept|Find where a line crosses the y axis|y-intercept
+a First x 1; b First y 5; c Second x 3; d Second y 9
+k Crosses the y axis at = b-(d-b)/(c-a)*a
+x Crosses the x axis at = a-b*(c-a)/(d-b)
+? 3
+|Slope-intercept form|Find y = mx + b from two points|slope-intercept-form
+a First x 1; b First y 5; c Second x 3; d Second y 9
+r Line = (need(a!==c,"This line goes straight up."),`y = ${poly([(d-b)/(c-a),b-(d-b)/(c-a)*a])}`)
+m Slope = (d-b)/(c-a)
+k Crosses the y axis at = b-(d-b)/(c-a)*a
+? y = 2x + 3
+|Point-slope form|Write a line from a point and a slope|point-slope-form
+a Point x 2; b Point y 5; m Slope 3
+r Point-slope form = `y ${b<0 ? "+" : "−"} ${num(abs(b))} = ${num(m)}(x ${a<0 ? "+" : "−"} ${num(abs(a))})`
+s Slope-intercept form = `y = ${poly([m,b-m*a])}`
+? y − 5 = 3(x − 2)
+|Standard form to slope-intercept form|Turn Ax + By + C = 0 into y = mx + b|standard-form-to-slope-intercept-form
+A A 2; B B 3; C C -6
+r Line = (need(B!==0,"This line goes straight up."),`y = ${poly([-A/B,-C/B])}`)
+m Slope = -A/B
+k Crosses the y axis at = -C/B
+? y = −0.666667x + 2
+|Parallel line|Find a line that never meets another|parallel-line
+m Slope of the line 2; k It crosses the y axis at 1; a Point x 3; b Point y 4
+r Parallel line = `y = ${poly([m,b-m*a])}`
+d Distance between the lines = abs(b-m*a-k)/sqrt(m^2+1)
+? y = 2x − 2
+|Perpendicular line|Find a line at a right angle to another|perp-line
+m Slope of the line 2; k It crosses the y axis at 1; a Point x 4; b Point y 4
+r Perpendicular line = m===0 ? `x = ${num(a)}` : `y = ${poly([-1/m,b+a/m])}`
+x Lines meet at x = (b*m+a-m*k)/(m^2+1)
+y Lines meet at y = m*(b*m+a-m*k)/(m^2+1)+k
+? y = −0.5x + 6
+|Intersection of two lines|Find where two lines cross|intersection-of-two-lines
+a First slope 2; b First crosses y at 1; c Second slope -1; d Second crosses y at 7
+x Cross at x = (need(a!==c,"These lines are parallel."),(d-b)/(a-c))
+y Cross at y = a*(d-b)/(a-c)+b
+A Angle between them [°] = a*c===-1 ? 90 : deg(atan(abs((a-c)/(1+a*c))))
+? 2
+|Directed line segment|Split a line by a ratio|ratios-of-directed-line-segments
+a Start x 1; b Start y 2; c End x 7; d End y 11; m First part 1; n Second part 2
+x Point x = a+(c-a)*m/(m+n)
+y Point y = b+(d-b)*m/(m+n)
+? 3
+|Segment addition|Find part of a line|segment-addition-postulate
+a First part AB 5; c Whole line AC 12
+b Second part BC = c-a
+~ AB + BC = AC
+? 7
+|Manhattan distance|Find the distance along city blocks|manhattan-distance
+a First point #1,2,3; b Second point #4,0,8
+D Distance = (need(a.length===b.length,"Both points need the same number of values."),sum(a.map((x,i)=>abs(x-b[i]))))
+s Straight distance = sqrt(sum(a.map((x,i)=>(x-b[i])^2)))
+? 10
+|Rotation|Turn a point around another|rotation
+x Point x 3; y Point y 4; A Turn to the left [°] 90; a? Around x 0; b? Around y 0
+u New x = a+(x-a)*cosd(A)-(y-b)*sind(A)
+v New y = b+(x-a)*sind(A)+(y-b)*cosd(A)
+? -4
+|Centre of mass|Find the balance point of weights|center-of-mass
+m Masses #2,3,5; x x of each #0,4,2; y? y of each #0,0,6
+X Centre x = (pairs(m,x),sum(m.map((v,i)=>v*x[i]))/sum(m))
+Y Centre y = y&&y.length===m.length ? sum(m.map((v,i)=>v*y[i]))/sum(m) : 0
+? 2.2
+|Corner points|Find the corners of a feasible region|corner-point
+a First line, x number 1; b First line, y number 1; c First line, at most 10; d Second line, x number 2; e Second line, y number 1; f Second line, at most 16; p? Worth of each x 3; q? Worth of each y 2
+: P = {const L=[[a,b,c],[d,e,f],[1,0,0],[0,1,0]],o=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const D=L[i][0]*L[j][1]-L[i][1]*L[j][0];if(!D)continue;const x=(L[i][2]*L[j][1]-L[i][1]*L[j][2])/D,y=(L[i][0]*L[j][2]-L[i][2]*L[j][0])/D;if(x>=-1e-9&&y>=-1e-9&&a*x+b*y<=c+1e-9&&d*x+e*y<=f+1e-9)o.push([abs(x)<1e-12 ? 0 : x,abs(y)<1e-12 ? 0 : y]);}return o;}
+r Corners = P.map(k=>`(${num(k[0])}, ${num(k[1])})`).join(", ")
+m Best worth = max(...P.map(k=>p*k[0]+q*k[1]))
+w Best corner = {const k=P.reduce((s,t)=>p*t[0]+q*t[1]>p*s[0]+q*s[1] ? t : s);return `(${num(k[0])}, ${num(k[1])})`;}
+|Polar form of a point|Turn x and y into distance and angle|cartesian-to-polar rectangular-to-polar
+x x 3; y y 4
+r Distance r = hypot(x,y)
+A Angle [°] = deg(atan2(y,x))
+? 5
+|Polar to Cartesian|Turn a distance and angle into x and y|polar-to-cartesian polar-to-rectangular
+r Distance r 5; A Angle [°] 53.13
+x x = r*cosd(A)
+y y = r*sind(A)
+? 3
+|Cylindrical coordinates|Turn x, y and z into cylinder values|cylindrical-coordinates
+x x 3; y y 4; z z 5
+r Distance r = hypot(x,y)
+A Angle [°] = deg(atan2(y,x))
+h Height z = z
+? 5
+|Spherical coordinates|Turn x, y and z into ball values|spherical-coordinates
+x x 1; y y 2; z z 2
+r Distance r = hypot(x,y,z)
+A Angle around [°] = deg(atan2(y,x))
+B Angle from the top [°] = deg(acos(z/hypot(x,y,z)))
+? 3
+|Plane through three points|Find the equation of a plane|equation-of-a-plane
+a First point #1,0,0; b Second point #0,1,0; c Third point #0,0,1
+: n = cross(b.map((x,i)=>x-a[i]),c.map((x,i)=>x-a[i]))
+r Plane = (need(norm(n)>0,"The points are on one line."),`${linear(n,["x","y","z"])} = ${num(dot(n,a))}`)
+N Straight out of the plane = vtext(n)
+? x + y + z = 1
+|Line where two planes meet|Find the line of two planes|line-of-intersection-of-two-planes
+a First plane, x y z numbers #1,1,1; c First plane equals 6; b Second plane, x y z numbers #1,-1,2; d Second plane equals 5
+: n = cross(a,b)
+: S = (need(norm(n)>0,"These planes are parallel."),mmul(minv([a,b,n]),[[c],[d],[0]]).map(r=>r[0]))
+r Direction = vtext(n)
+p A point on the line = vtext(S)
+A Angle between the planes [°] = deg(acos(abs(dot(a,b))/(norm(a)*norm(b))))
+? (3, −1, −2)
+|Distance from a point to a plane|Find the shortest way to a plane|distance-from-point-to-plane
+A Plane A 2; B Plane B -2; C Plane C 1; D Plane D 5; x Point x 1; y Point y 4; z Point z 3
+d Distance = abs(A*x+B*y+C*z+D)/hypot(A,B,C)
+~ Plane: Ax + By + Cz + D = 0
+? 0.6667
+
+@math.trigonometry globe #0891b2
+|Sine|Find the sin of an angle|sin sin-degrees sin-theta sine-function
+A Angle [°] 30
+y sin = sind(A)
+r Angle in radians = rad(A)
+? 0.5
+|Cosine|Find the cos of an angle|cos
+A Angle [°] 30
+y cos = cosd(A)
+r Angle in radians = rad(A)
+? 0.866
+|Tangent|Find the tan of an angle|tan
+A Angle [°] 30
+y tan = tand(A)
+r Angle in radians = rad(A)
+? 0.57735
+|Cosecant|Find the csc of an angle|csc
+A Angle [°] 30
+y csc = 1/sind(A)
+? 2
+|Secant|Find the sec of an angle|sec
+A Angle [°] 30
+y sec = 1/cosd(A)
+? 1.1547
+|Cotangent|Find the cot of an angle|cot
+A Angle [°] 30
+y cot = 1/tand(A)
+? 1.73205
+|Arcsin|Find the angle from its sin|arcsin sin-1 inverse-sine
+x Value 0.5
+A Angle [°] = deg(asin(x))
+r In radians = asin(x)
+? 30
+|Arccos|Find the angle from its cos|arccos cos-1 inverse-cosine cos-inverse
+x Value 0.5
+A Angle [°] = deg(acos(x))
+r In radians = acos(x)
+? 60
+|Arctan|Find the angle from its tan|arctan arcus-tangent tan-1 inverse-tangent tan-inverse
+x Value 1
+A Angle [°] = deg(atan(x))
+r In radians = atan(x)
+? 45
+|Hyperbolic sine|Find sinh of a number|sinh
+x Number 1
+y sinh = sinh(x)
+? 1.1752
+|Hyperbolic cosine|Find cosh of a number|cosh
+x Number 1
+y cosh = cosh(x)
+? 1.5431
+|Hyperbolic tangent|Find tanh of a number|tanh
+x Number 1
+y tanh = tanh(x)
+? 0.76159
+|Hyperbolic functions|Find all six hyperbolic functions|hyperbolic-functions
+x Number 1
+a sinh = sinh(x)
+b cosh = cosh(x)
+c tanh = tanh(x)
+d csch = 1/sinh(x)
+e sech = 1/cosh(x)
+f coth = 1/tanh(x)
+? 1.1752
+|Trigonometric functions|Find all six functions of an angle|trigonometric-functions trig trig-degree trig-function sin-cosine-tangent
+A Angle [°] 40
+a sin = sind(A)
+b cos = cosd(A)
+c tan = tand(A)
+d csc = 1/sind(A)
+e sec = 1/cosd(A)
+f cot = cosd(A)/sind(A)
+? 0.6428
+|Inverse trigonometric functions|Find angles from any trig value|inverse-trigonometric
+k Function {sin|cos|tan|cot|sec|csc}; x Value 0.5
+A Angle [°] = deg(k==="sin" ? asin(x) : k==="cos" ? acos(x) : k==="tan" ? atan(x) : k==="cot" ? PI/2-atan(x) : k==="sec" ? acos(1/x) : asin(1/x))
+? 30
+|Exact trig values|See sin, cos and tan as roots and fractions|exact-value-of-trig-functions
+A Angle, a multiple of 15 or 18 [°] 60
+: E = {"0":"0","0.5":"1/2","0.70711":"√2/2","0.86603":"√3/2","1":"1","0.25882":"(√6 − √2)/4","0.96593":"(√6 + √2)/4","0.57735":"√3/3","1.73205":"√3","0.26795":"2 − √3","3.73205":"2 + √3","0.30902":"(√5 − 1)/4","0.80902":"(√5 + 1)/4"}
+: e = v=>{if(!Number.isFinite(v))return "Not defined";const t=E[String(round(abs(v),5))];return t ? (v<-1e-9 ? (/[+−]/.test(t)&&!t.startsWith("(") ? `−(${t})` : "−"+t) : t) : num(v);}
+s sin = e(sind(A))
+c cos = e(cosd(A))
+t tan = e(tand(A))
+? √3/2
+|Unit circle|Find a point on the unit circle|unit-circle
+A Angle [°] 60
+x x, the cosine = cosd(A)
+y y, the sine = sind(A)
+t Tangent = tand(A)
+? 0.5
+|Double angle|Find sin, cos and tan of twice an angle|double-angle double-angle-formula double-angle-identities sin-2-theta cos-2-theta
+A Angle θ [°] 30
+a sin 2θ = 2*sind(A)*cosd(A)
+b cos 2θ = cosd(A)^2-sind(A)^2
+c tan 2θ = tand(2*A)
+~ sin 2θ = 2 sin θ cos θ, cos 2θ = cos²θ − sin²θ
+? 0.866
+|Half angle|Find sin, cos and tan of half an angle|half-angle
+A Angle θ [°] 60
+a sin of half = sind(A/2)
+b cos of half = cosd(A/2)
+c tan of half = tand(A/2)
+~ sin(θ/2) = ±√((1 − cos θ)/2), cos(θ/2) = ±√((1 + cos θ)/2)
+? 0.5
+|Sum and difference identities|Find trig values of two angles together|sum-difference-identities
+A First angle [°] 45; B Second angle [°] 30
+a sin(A + B) = sind(A)*cosd(B)+cosd(A)*sind(B)
+b sin(A − B) = sind(A)*cosd(B)-cosd(A)*sind(B)
+c cos(A + B) = cosd(A)*cosd(B)-sind(A)*sind(B)
+d cos(A − B) = cosd(A)*cosd(B)+sind(A)*sind(B)
+e tan(A + B) = tand(A+B)
+? 0.9659
+|Power reducing|Write squares of trig functions without squares|power-reducing
+A Angle θ [°] 30
+a sin²θ = (1-cosd(2*A))/2
+b cos²θ = (1+cosd(2*A))/2
+c tan²θ = (1-cosd(2*A))/(1+cosd(2*A))
+~ sin²θ = (1 − cos 2θ) ÷ 2
+? 0.25
+|Cofunctions|Find the partner of a trig function|cofunction
+A Angle [°] 35
+r sin equals the cosine of [°] = 90-A
+s Both are = sind(A)
+t tan equals the cotangent of that angle, both are = tand(A)
+? 55
+|Trig identities|Check the main identities for an angle|trig-identities
+A Angle θ [°] 40
+a sin²θ + cos²θ = sind(A)^2+cosd(A)^2
+b 1 + tan²θ = 1+tand(A)^2
+c sec²θ = 1/cosd(A)^2
+d 1 + cot²θ = 1+1/tand(A)^2
+e csc²θ = 1/sind(A)^2
+? 1
+|Phase shift|Read a wave's height, period and shift|phase-shift
+A Number in front 2; B Number before x 3; C Shift inside the bracket 1.5; D? Number added at the end 1; k? Function {sin or cos|tan}
+s Phase shift = C/B
+p Period = (k==="tan" ? PI : 2*PI)/abs(B)
+a Height from the middle = abs(A)
+v Moved up = D
+~ y = A × sin(Bx − C) + D
+? 0.5
+|Theta|Find an angle from the sides of a right triangle|theta
+k You know {Across and longest|Next to and longest|Across and next to}; a First side 3; b Second side 5
+A Angle θ [°] = deg(k[0]==="N" ? acos(a/b) : k.endsWith("longest") ? asin(a/b) : atan(a/b))
+? 36.87
+|Tangent ratio|Find tan from two sides|tangent-ratio
+a Side across from the angle 3; b Side next to it 4
+t Tangent = a/b
+A Angle [°] = deg(atan(a/b))
+? 0.75
+
+@math.equations hash #be185d
+|Linear equation|Solve ax + b = c|linear-equation
+a a 3; b b 5; c c 20
+x x = (c-b)/a
+? 5
+|Systems of equations|Solve two or three equations together|systems-of-equations cramers-rule elimination-method substitution-method
+m One equation on each line: the numbers, then the answer ""2 1 5\n1 -3 -1""
+: M = matrix(m)
+: n = (need(M[0].length===M.length+1,"Each line needs one number for each unknown, then the answer."),M.length)
+: A = M.map(r=>r.slice(0,n))
+: D = det(A)
+r Answer = abs(D)<1e-12 ? "No single answer: the lines are parallel or the same" : A.map((_,j)=>`${n<4 ? "xyz"[j] : "x"+(j+1)} = ${num(det(A.map((q,i)=>q.map((v,k)=>k===j ? M[i][n] : v)))/D)}`).join(", ")
+d Determinant = D
+? x = 2, y = 1
+|Gauss-Jordan elimination|Reduce a matrix step by step|gauss-jordan-elimination row-echelon-form
+m Matrix ""2 1 5\n1 -3 -1""
+r Reduced form = mtext(rref(matrix(m)).m)
+s Echelon form = mtext(rref(matrix(m),false).m)
+k Rank = rref(matrix(m)).m.filter(q=>q.some(x=>abs(x)>1e-9)).length
+|Discriminant|See how many roots an equation has|discriminant
+a a 1; b b -3; c c 2
+D Discriminant = b^2-4*a*c
+r Roots = b^2-4*a*c>0 ? "Two real roots" : b^2-4*a*c===0 ? "One real root" : "Two complex roots"
+? 1
+|Completing the square|Write a quadratic as a square|completing-the-square completing-the-square-practice solving-by-completing-the-square completing-the-square-works
+a a 1; b b 6; c c 5
+: h = b/(2*a)
+: k = c-b^2/(4*a)
+r Square form = `${a===1 ? "" : a===-1 ? "−" : num(a)}(x ${h<0 ? "−" : "+"} ${num(abs(h))})² ${k<0 ? "−" : "+"} ${num(abs(k))} = 0`
+s Roots = roots([a,b,c]).map(z=>cx(...z)).join(" and ")
+? (x + 3)² − 4 = 0
+|Integrate by completing the square|Find the integral of 1 over a quadratic|integration-by-completing-the-square
+a a 1; b b 4; c c 13
+: D = 4*a*c-b^2
+r Integral = D>0 ? `${num(2/sqrt(D))} × arctan((${poly([2*a,b])}) ÷ ${num(sqrt(D))}) + C` : D===0 ? `−2 ÷ (${poly([2*a,b])}) + C` : `${num(1/sqrt(-D))} × ln|(${poly([2*a,b-sqrt(-D)])}) ÷ (${poly([2*a,b+sqrt(-D)])})| + C`
+~ ∫ 1 ÷ (ax² + bx + c) dx
+? 0.333333 × arctan((2x + 4) ÷ 6) + C
+|Vertex form|Turn a quadratic into vertex form|vertex-form
+a a 2; b b -8; c c 3
+: h = -b/(2*a)
+: k = c-b^2/(4*a)
+r Vertex form = `y = ${a===1 ? "" : a===-1 ? "−" : num(a)}(x ${h>=0 ? "−" : "+"} ${num(abs(h))})² ${k<0 ? "−" : "+"} ${num(abs(k))}`
+v Turning point = `(${num(h)}, ${num(k)})`
+? y = 2(x − 2)² − 5
+|Parabola|Find the vertex, focus and directrix|parabola
+a a 1; b b -4; c c 3
+: h = -b/(2*a)
+: k = c-b^2/(4*a)
+v Vertex = `(${num(h)}, ${num(k)})`
+f Focus = `(${num(h)}, ${num(k+1/(4*a))})`
+d Directrix = `y = ${num(k-1/(4*a))}`
+s Line down the middle = `x = ${num(h)}`
+? (2, −1)
+|Quadratic inequalities|Find where a parabola is above or below zero|graphing-quadratic-inequalities
+a a 1; b b -1; c c -6; s Sign {> 0|≥ 0|< 0|≤ 0}
+: D = b^2-4*a*c
+: q = D>=0 ? sorted([(-b-sqrt(D))/(2*a),(-b+sqrt(D))/(2*a)]) : []
+: out = (a>0)===(s[0]===">"||s[0]==="≥")
+: e = s[0]==="≥"||s[0]==="≤"
+r Answer = D<0 ? (out ? "Every number" : "No number") : out ? `x ${e ? "≤" : "<"} ${num(q[0])} or x ${e ? "≥" : ">"} ${num(q[1])}` : `${num(q[0])} ${e ? "≤" : "<"} x ${e ? "≤" : "<"} ${num(q[1])}`
+? x < −2 or x > 3
+|Cubic equation|Solve ax³ + bx² + cx + d = 0|cubic-equation
+a a 1; b b -6; c c 11; d d -6
+: z = (need(a!==0,"a can not be 0."),roots([a,b,c,d]).map(w=>[round(w[0],9),round(w[1],9)]).sort((p,q)=>p[0]-q[0]))
+r Roots = z.map(w=>cx(...w)).join(", ")
+D Discriminant = 18*a*b*c*d-4*b^3*d+b^2*c^2-4*a*c^3-27*a^2*d^2
+? 1, 2, 3
+|Absolute value equation|Solve the absolute value of ax + b equal to c|absolute-value-equation
+a a 2; b b -3; c c 7
+r Answer = c<0 ? "No answer" : c===0 ? `x = ${num(-b/a)}` : `x = ${num(max((c-b)/a,(-c-b)/a))} or x = ${num(min((c-b)/a,(-c-b)/a))}`
+? x = 5 or x = −2
+|Absolute value inequality|Solve an inequality with absolute value|absolute-value-inequalities
+a a 2; b b -3; s Sign {<|≤|>|≥}; c c 7
+: q = sorted([(c-b)/a,(-c-b)/a])
+r Answer = s==="<"||s==="≤" ? (c<0 ? "No number" : `${num(q[0])} ${s} x ${s} ${num(q[1])}`) : c<0 ? "Every number" : `x ${s===">" ? "<" : "≤"} ${num(q[0])} or x ${s} ${num(q[1])}`
+~ The absolute value of ax + b, compared with c
+? −2 < x < 5
+|Power function|Find y = k × xⁿ|power-function
+k k 2; x x 3; n n 2.5
+y y = k*x^n
+? 31.18
+|Polynomial roots and graph|Find where a polynomial crosses zero|polynomial-graphing
+c Numbers, highest power first #1,-2,-5,6; x? Find y at x 2
+: z = roots(c).map(w=>[round(w[0],8),round(w[1],8)]).sort((p,q)=>p[0]-q[0])
+r Roots = z.map(w=>cx(...w)).join(", ")
+p Polynomial = poly(c)
+y Value there = polyval(c,x)
+k Crosses the y axis at = c.at(-1)
+t Turning points at x = roots(c.slice(0,-1).map((v,i)=>v*(c.length-1-i))).filter(w=>abs(w[1])<1e-7).map(w=>w[0]).sort((p,q)=>p-q).map(w=>num(w,5)).join(", ")||"None"
+? −2, 1, 3
+|Add and subtract polynomials|Add or take away polynomials|add-subtract-polynomials
+a First, highest power first #1,2,3; o Sign {+|−}; b Second, highest power first #4,-5
+r Answer = {const n=max(a.length,b.length),p=x=>[...Array(n-x.length).fill(0),...x],q=p(b);return poly(p(a).map((x,i)=>o==="+" ? x+q[i] : x-q[i]));}
+? x^2 + 6x − 2
+|Multiply polynomials|Multiply two polynomials|multiplying-polynomials multiplying-binomials box-method generic-rectangle
+a First, highest power first #1,2,3; b Second, highest power first #4,-5
+r Answer = {const o=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>{o[i+j]+=x*y;}));return poly(o);}
+table Box = table(["",...b.map((y,j)=>poly([y,...Array(b.length-1-j).fill(0)]))],a.map((x,i)=>[poly([x,...Array(a.length-1-i).fill(0)]),...b.map((y,j)=>poly([x*y,...Array(a.length+b.length-2-i-j).fill(0)]))]))
+? 4x^3 + 3x^2 + 2x − 15
+|FOIL|Multiply two brackets|foil
+a First bracket, x number 2; b First bracket, plain number 3; c Second bracket, x number 1; d Second bracket, plain number -4
+r Answer = poly([a*c,a*d+b*c,b*d])
+f First, outer, inner, last = `${poly([a*c,0,0])}, ${poly([a*d,0])}, ${poly([b*c,0])}, ${num(b*d)}`
+? 2x^2 − 5x − 12
+|Divide polynomials|Divide one polynomial by another|polynomial-division
+a Divide, highest power first #1,-6,11,-6; b By #1,-1
+: R = {const p=[...a],q=[];need(b[0]!==0,"The first number can not be 0.");while(p.length>=b.length){const k=p[0]/b[0];q.push(k);b.forEach((v,i)=>{p[i]-=k*v;});p.shift();}return [q,p];}
+r Answer = poly(R[0])
+s Remainder = poly(R[1].map(x=>round(x,10)))
+? x^2 − 5x + 6
+|Synthetic division|Divide a polynomial by x − r|synthetic-division
+a Numbers, highest power first #2,-3,0,5; r r 2
+: b = a.reduce((o,x)=>[...o,x+(o.length ? o.at(-1)*r : 0)],[])
+q Answer = poly(b.slice(0,-1))
+s Remainder = b.at(-1)
+w Bottom row = b.map(x=>num(x)).join("  ")
+? 2x^2 + x + 2
+|Factor trinomials|Split a quadratic into two brackets|factoring-trinomials reverse-foil
+a a 2; b b -5; c c -12
+: g = gcd(gcd(int(a),int(b)),int(c))*(a<0 ? -1 : 1)
+: s = sqrt((b/g)^2-4*(a/g)*(c/g))
+: br = (n,d)=>{const h=gcd(n,d)||1;return `(${poly([d/h,-n/h])})`;}
+r Factors = Number.isInteger(s) ? `${g===1 ? "" : g===-1 ? "−" : g}${br(-b/g+s,2*a/g)}${br(-b/g-s,2*a/g)}` : "It does not split with whole numbers"
+? (x − 4)(2x + 3)
+|Square of a binomial|Square a bracket|square-of-a-binomial
+a x number 3; b Plain number -5
+r Answer = poly([a^2,2*a*b,b^2])
+? 9x^2 − 30x + 25
+|Perfect square trinomial|Check if a quadratic is a perfect square|perfect-square-trinomial
+a a 4; b b 12; c c 9
+r Answer = a>0&&c>=0&&abs(b^2-4*a*c)<1e-9 ? `Yes: (${poly([sqrt(a),sign(b)*sqrt(c)])})²` : "No"
+n Middle number that would make it one = 2*sqrt(a*c)
+? Yes: (2x + 3)²
+|Rational zeros|List and test possible fraction roots|rational-zeros
+c Whole numbers, highest power first #2,-3,-11,6
+: P = {const p=divisors(int(c.at(-1))),q=divisors(int(c[0]));need(c.at(-1)!==0&&c[0]!==0,"The first and last numbers can not be 0.");return sorted([...new Set(p.flatMap(x=>q.flatMap(y=>[x/y,-x/y])))]);}
+z Real zeros among them = P.filter(x=>abs(polyval(c,x))<1e-9).map(x=>frac(x)).join(", ")||"None"
+p All candidates = P.map(x=>frac(x)).join(", ")
+? -2, 1/2, 3
+|Descartes' rule of signs|Count possible positive and negative roots|descartes-rule-of-signs
+c Numbers, highest power first #1,-3,-4,12
+: k = a=>a.filter(x=>x).reduce((n,x,i,A)=>n+(i&&x*A[i-1]<0 ? 1 : 0),0)
+: w = n=>[...Array(floor(n/2)+1).keys()].map(i=>n-2*i).join(" or ")
+p Positive roots = w(k(c))
+n Negative roots = w(k(c.map((x,i)=>(c.length-1-i)%2 ? -x : x)))
+? 2 or 0
+|Partial fractions|Split a fraction with two factors below|partial-fraction-decomposition
+p Top, x number 5; q Top, plain number 1; a First root below 1; b Second root below -2
+: A = (need(a!==b,"The two roots must differ."),(p*a+q)/(a-b))
+: B = (p*b+q)/(b-a)
+r Answer = `${frac(A)} ÷ (${poly([1,-a])}) ${B<0 ? "−" : "+"} ${frac(abs(B))} ÷ (${poly([1,-b])})`
+~ (px + q) ÷ ((x − a)(x − b))
+? 2 ÷ (x − 1) + 3 ÷ (x + 2)
+
+@math.conics globe #6d28d9
+|Circle equation|Write a circle from its centre and radius|circle-equation standard-equation-circle standard-to-general-form-circle
+a Centre x 2; b Centre y -3; r Radius 5
+: t = (v,x)=>v===0 ? `${x}²` : `(${x} ${v<0 ? "+" : "−"} ${num(abs(v))})²`
+s Standard form = `${t(a,"x")} + ${t(b,"y")} = ${num(r^2)}`
+g General form = `${linear([1,1,-2*a,-2*b,a^2+b^2-r^2],["x²","y²","x","y",""])} = 0`
+A Area = PI*r^2
+? (x − 2)² + (y + 3)² = 25
+|Centre of a circle|Find the centre and radius from the general form|circle-center general-form-equation-circle general-to-standard-form-circle
+D Number before x -4; E Number before y 6; F Plain number -12
+: q = D^2/4+E^2/4-F
+c Centre = `(${num(-D/2)}, ${num(-E/2)})`
+r Radius = (need(q>0,"These numbers do not make a circle."),sqrt(q))
+~ x² + y² + Dx + Ey + F = 0
+? (2, −3)
+|Circle from a diameter|Find a circle from two ends of its diameter|equation-circle-diameter-endpoints
+a First end x 1; b First end y 2; c Second end x 7; d Second end y 10
+: t = (v,x)=>v===0 ? `${x}²` : `(${x} ${v<0 ? "+" : "−"} ${num(abs(v))})²`
+s Equation = `${t((a+c)/2,"x")} + ${t((b+d)/2,"y")} = ${num(((c-a)^2+(d-b)^2)/4)}`
+r Radius = hypot(c-a,d-b)/2
+? (x − 4)² + (y − 6)² = 25
+|Sphere equation|Write a ball from its centre and radius|sphere-equation
+a Centre x 1; b Centre y 0; c Centre z -2; r Radius 3
+: t = (v,x)=>v===0 ? `${x}²` : `(${x} ${v<0 ? "+" : "−"} ${num(abs(v))})²`
+s Equation = `${t(a,"x")} + ${t(b,"y")} + ${t(c,"z")} = ${num(r^2)}`
+? (x − 1)² + y² + (z + 2)² = 9
+|Ellipse standard form|Find centre, corners and foci of an ellipse|ellipse-standard-form center-of-ellipse foci-of-ellipse
+h Centre x 1; k Centre y 2; a Half width along x 5; b Half width along y 3
+: c = sqrt(abs(a^2-b^2))
+f Foci = a>=b ? `(${num(h-c)}, ${num(k)}) and (${num(h+c)}, ${num(k)})` : `(${num(h)}, ${num(k-c)}) and (${num(h)}, ${num(k+c)})`
+v Far corners = a>=b ? `(${num(h-a)}, ${num(k)}) and (${num(h+a)}, ${num(k)})` : `(${num(h)}, ${num(k-b)}) and (${num(h)}, ${num(k+b)})`
+e Eccentricity = c/max(a,b)
+C Centre = `(${num(h)}, ${num(k)})`
+~ (x − h)² ÷ a² + (y − k)² ÷ b² = 1
+? (−3, 2) and (5, 2)
+|Conic sections|Name a curve from its equation|conic-sections
+A Number before x² 1; B Number before xy 0; C Number before y² 4; D Number before x -2; E Number before y 0; F Plain number -3
+: q = B^2-4*A*C
+: Q = det([[A,B/2,D/2],[B/2,C,E/2],[D/2,E/2,F]])
+r Curve = abs(Q)<1e-12 ? "Not a full curve: lines or a point" : q<0 ? (A===C&&B===0 ? "Circle" : "Ellipse") : q===0 ? "Parabola" : "Hyperbola"
+d B² − 4AC = q
+? Ellipse
+|Latus rectum|Find the width of a curve through its focus|latus-rectum
+k Curve {Parabola|Ellipse or hyperbola}; a a, or distance from vertex to focus 2; b? b 3
+L Latus rectum = k==="Parabola" ? 4*a : 2*b^2/a
+? 8
+
+@math.complex star #7c3aed
+|Complex numbers|Do sums with complex numbers|complex-number a-bi-form imaginary-number
+a First, real part 3; b First, imaginary part 2; o Sign {+|−|×|÷}; c Second, real part 1; d Second, imaginary part -4
+: z = o==="+" ? [a+c,b+d] : o==="−" ? [a-c,b-d] : o==="×" ? [a*c-b*d,a*d+b*c] : [(a*c+b*d)/(c^2+d^2),(b*c-a*d)/(c^2+d^2)]
+r Answer = cx(...z)
+m Size = hypot(...z)
+A Angle [°] = deg(atan2(z[1],z[0]))
+? 4 − 2i
+|Multiply complex numbers|Multiply two complex numbers|multiply-complex-numbers
+a First, real part 3; b First, imaginary part 2; c Second, real part 1; d Second, imaginary part -4
+r Answer = cx(a*c-b*d,a*d+b*c)
+? 11 − 10i
+|Divide complex numbers|Divide two complex numbers|divide-complex-numbers
+a First, real part 3; b First, imaginary part 2; c Second, real part 1; d Second, imaginary part -1
+r Answer = cx((a*c+b*d)/(c^2+d^2),(b*c-a*d)/(c^2+d^2))
+? 0.5 + 2.5i
+|Complex conjugate|Flip the imaginary part|conjugate
+a Real part 3; b Imaginary part 2
+r Conjugate = cx(a,-b)
+p Number times its conjugate = a^2+b^2
+? 3 − 2i
+|Powers of i|Find i to any power|powers-of-i i-number
+n Power 27
+r Answer = ["1","i","−1","−i"][mod(int(n),4)]
+? −i
+|Roots of a complex number|Find every nth root|complex-root
+a Real part 8; b Imaginary part 0; n Which root 3
+: R = hypot(a,b)^(1/n)
+: t = atan2(b,a)
+r Roots = [...Array(int(n)).keys()].map(k=>cx(round(R*cos((t+2*PI*k)/n),12),round(R*sin((t+2*PI*k)/n),12))).join(", ")
+? 2, −1 + 1.73205i, −1 − 1.73205i
+|Complex number to polar form|Find the size and angle|complex-number-to-polar-form polar-form complex-number-to-trigonometric-form
+a Real part 3; b Imaginary part 4
+r Size = hypot(a,b)
+A Angle [°] = deg(atan2(b,a))
+t Trigonometric form = `${num(hypot(a,b))} (cos ${num(deg(atan2(b,a)))}° + i sin ${num(deg(atan2(b,a)))}°)`
+e Exponential form = `${num(hypot(a,b))} e^(${num(atan2(b,a))}i)`
+? 5
+|Polar form to complex number|Turn a size and angle into a + bi|complex-number-to-rectangular-form
+r Size 2; A Angle [°] 60
+z Number = cx(round(r*cosd(A),12),round(r*sind(A),12))
+? 1 + 1.73205i
+|Quaternions|Multiply two quaternions|quaternion
+a First #1,2,3,4; b Second #2,0,1,0
+: q = (need(a.length===4&&b.length===4,"Give four numbers for each."),[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]])
+r Product = vtext(q)
+m Size of the first = norm(a)
+i First turned over = vtext(a.map((x,k)=>(k ? -x : x)/dot(a,a)),4)
+? (−1, 0, 7, 10)
+
+@math.vectors trendingUp #15803d
+|Vector|Do sums with two vectors|vector vector-addition
+a First #2,3,1; b Second #1,-1,4
+s Added = (need(a.length===b.length,"Both vectors need the same number of values."),vtext(a.map((x,i)=>x+b[i])))
+t Subtracted = vtext(a.map((x,i)=>x-b[i]))
+d Dot product = dot(a,b)
+A Angle between them [°] = deg(acos(clamp(dot(a,b)/(norm(a)*norm(b)),-1,1)))
+? (3, 2, 5)
+|Dot product|Multiply two vectors into a number|dot-product
+a First #2,3,1; b Second #1,-1,4
+d Dot product = dot(a,b)
+r Right angle? = abs(dot(a,b))<1e-12 ? "Yes" : "No"
+? 3
+|Cross product|Multiply two vectors into a third|cross-product
+a First #2,3,1; b Second #1,-1,4
+c Cross product = vtext(cross(a,b))
+S Area they span = norm(cross(a,b))
+? (13, −7, −5)
+|Vector magnitude|Find a vector's length|vector-magnitude
+a Vector #2,3,6
+m Length = norm(a)
+? 7
+|Vector direction|Find a vector's angle|vector-direction
+x x 3; y y 4
+A Angle [°] = mod(deg(atan2(y,x)),360)
+m Length = hypot(x,y)
+? 53.13
+|Unit vector|Shrink a vector to length 1|unit-vector
+a Vector #3,4
+u Unit vector = (need(norm(a)>0,"This vector has no direction."),vtext(a.map(x=>x/norm(a))))
+? (0.6, 0.8)
+|Vector projection|Find the shadow of one vector on another|vector-projection
+a Vector #2,3,1; b Onto #1,0,1
+p Projection = vtext(b.map(x=>x*dot(a,b)/dot(b,b)))
+l Length of it, with sign = dot(a,b)/norm(b)
+? (1.5, 0, 1.5)
+|Angle between two vectors|Find the angle between vectors|angle-between-two-vectors
+a First #1,0,0; b Second #1,1,0
+A Angle [°] = deg(acos(clamp(dot(a,b)/(norm(a)*norm(b)),-1,1)))
+? 45
+|Cosine similarity|Compare the direction of two lists|cosine-similarity
+a First #1,2,3; b Second #2,4,5
+s Similarity = dot(a,b)/(norm(a)*norm(b))
+d Distance = 1-dot(a,b)/(norm(a)*norm(b))
+? 0.996
+|Linear combination|Write one vector with two others|linear-combination
+a First #1,2; b Second #3,1; c Wanted #9,8
+: D = (need(a.length===2&&b.length===2&&c.length===2,"Give two numbers for each."),a[0]*b[1]-a[1]*b[0])
+r Answer = (need(D!==0,"The first two point the same way."),`${num((c[0]*b[1]-c[1]*b[0])/D)} × first + ${num((a[0]*c[1]-a[1]*c[0])/D)} × second`)
+? 3 × first + 2 × second
+|Linear independence|Check if vectors are independent|linear-independence
+m One vector on each line ""1 2 3\n4 5 6\n7 8 9""
+: k = rref(matrix(m)).m.filter(q=>q.some(x=>abs(x)>1e-9)).length
+r Answer = k===matrix(m).length ? "Independent" : "Dependent"
+n Independent ones = k
+? Dependent
+|Gram-Schmidt|Make vectors stand at right angles|gram-schmidt
+m One vector on each line ""1 1 0\n1 0 1\n0 1 1""
+r Right-angled, length 1 = mtext(transpose(qr(transpose(matrix(m))).Q).map(q=>q.map(x=>round(x,6))))
+
+@math.matrices grid #a16207
+|Determinant|Find a matrix's determinant|determinant cofactor-expansion-old
+m Matrix ""2 1 3\n0 4 1\n5 2 1""
+d Determinant = det(matrix(m))
+? -51
+|Matrix inverse|Find the matrix that undoes another|matrix-inverse
+m Matrix ""2 1\n5 3""
+r Inverse = mtext(minv(square(matrix(m))).map(q=>q.map(x=>round(x,10))))
+f As fractions = minv(square(matrix(m))).map(q=>q.map(x=>frac(round(x,10))).join("  ")).join("\n")
+|Matrix transpose|Swap rows and columns|matrix-transpose
+m Matrix ""1 2 3\n4 5 6""
+r Transpose = mtext(transpose(matrix(m)))
+|Matrix rank|Find how many rows are independent|matrix-rank
+m Matrix ""1 2 3\n4 5 6\n7 8 9""
+k Rank = rref(matrix(m)).m.filter(q=>q.some(x=>abs(x)>1e-9)).length
+? 2
+|Matrix trace|Add the diagonal of a matrix|matrix-trace
+m Matrix ""1 2 3\n4 5 6\n7 8 9""
+t Trace = sum(square(matrix(m)).map((q,i)=>q[i]))
+? 15
+|Matrix power|Multiply a matrix by itself many times|matrix-power
+m Matrix ""1 1\n1 0""; n Power 10
+r Answer = {let A=square(matrix(m)),R=A.map((q,i)=>q.map((_,j)=>i===j ? 1 : 0)),k=int(n);need(abs(k)<=1000,"Use a smaller power.");if(k<0){A=minv(A);k=-k;}while(k){if(k%2)R=mmul(R,A);A=mmul(A,A);k=floor(k/2);}return mtext(R);}
+|Matrix times a number|Multiply every value by a number|matrix-by-scalar
+m Matrix ""1 2\n3 4""; k Number 3
+r Answer = mtext(matrix(m).map(q=>q.map(x=>x*k)))
+|Matrix norm|Find the size of a matrix|matrix-norm
+m Matrix ""1 2\n3 4""
+: M = matrix(m)
+F Frobenius norm = sqrt(sum(M.flat().map(x=>x*x)))
+a Biggest column sum = max(...transpose(M).map(q=>sum(q.map(abs))))
+b Biggest row sum = max(...M.map(q=>sum(q.map(abs))))
+s Spectral norm = svd(M).S[0]
+? 5.477
+|Condition number|See how touchy a matrix is|condition-number
+m Matrix ""1 2\n3 4""
+: S = svd(square(matrix(m))).S
+k Condition number = (need(S.length===matrix(m).length,"This matrix has no inverse."),S[0]/S.at(-1))
+? 14.93
+|Adjoint matrix|Find the adjugate of a matrix|adjoint-matrix
+m Matrix ""1 2\n3 4""
+r Adjugate = mtext(transpose(cofactors(square(matrix(m)))))
+|Cofactor matrix|Find every cofactor|cofactor-matrix
+m Matrix ""1 2 3\n0 4 5\n1 0 6""
+r Cofactors = mtext(cofactors(square(matrix(m))))
+|Characteristic polynomial|Find the polynomial behind the eigenvalues|characteristic-polynomial
+m Matrix ""2 1\n1 2""
+r Polynomial = poly(charpoly(matrix(m)),"λ")
+? λ^2 − 4λ + 3
+|Eigenvalues and eigenvectors|Find a matrix's own directions|eigenvalue-eigenvector
+m Matrix ""2 1\n1 2""
+: E = eigenpairs(matrix(m))
+r Eigenvalues = E.map(e=>cx(...e.v)).join(", ")
+v Eigenvectors = E.filter(e=>e.x.length).map(e=>`${cx(...e.v)}: ${e.x.map(q=>vtext(q,5)).join(" and ")}`).join("\n")||"Only complex ones"
+? 3, 1
+|Diagonalize a matrix|Write a matrix as P D P⁻¹|diagonalize-matrix
+m Matrix ""4 1\n2 3""
+: E = eigenpairs(matrix(m))
+: X = E.flatMap(e=>e.x.map(q=>[e.v[0],q]))
+d D, the eigenvalues = X.length===matrix(m).length ? mtext(X.map((e,i)=>X.map((_,j)=>i===j ? e[0] : 0))) : "This matrix can not be diagonalized with real numbers"
+p P, the eigenvectors = X.length===matrix(m).length ? mtext(transpose(X.map(e=>e[1]))) : "None"
+|Null space|Find what a matrix turns into zero|null-space
+m Matrix ""1 2 3\n4 5 6\n7 8 9""
+: N = nullspace(matrix(m))
+r Null space, one vector a line = N.length ? N.map(q=>vtext(q)).join("\n") : "Only the zero vector"
+n Dimension = N.length
+? (1, −2, 1)
+|Column space|Find the columns that matter|column-space
+m Matrix ""1 2 3\n4 5 6\n7 8 9""
+: M = matrix(m)
+: P = rref(M).m.map(q=>q.findIndex(x=>abs(x)>1e-9)).filter(k=>k>=0)
+r Basis, one vector a line = P.map(k=>vtext(M.map(q=>q[k]))).join("\n")
+n Dimension = P.length
+|Hadamard product|Multiply matrices value by value|hadamard-product
+a First matrix ""1 2\n3 4""; b Second matrix ""5 6\n7 8""
+r Answer = {const A=matrix(a),B=matrix(b);need(A.length===B.length&&A[0].length===B[0].length,"Both matrices must have the same size.");return mtext(A.map((q,i)=>q.map((x,j)=>x*B[i][j])));}
+|Tensor product|Find the Kronecker product|tensor-product
+a First matrix ""1 2\n3 4""; b Second matrix ""0 5\n6 7""
+r Answer = mtext(matrix(a).flatMap(q=>matrix(b).map(s=>q.flatMap(x=>s.map(y=>x*y)))))
+|LU decomposition|Split a matrix into lower and upper|lu-decomposition
+m Matrix ""2 1 1\n4 3 3\n8 7 9""
+: F = lu(matrix(m))
+L L = mtext(F.L)
+U U = mtext(F.U)
+p Row order = F.P.map(x=>x+1).join(", ")
+|QR decomposition|Split a matrix into Q and R|qr-decomposition
+m Matrix ""1 1\n0 1\n1 0""
+: F = qr(matrix(m))
+Q Q = mtext(F.Q.map(q=>q.map(x=>round(x,6))))
+R R = mtext(F.R.map(q=>q.map(x=>round(x,6))))
+|Cholesky decomposition|Split a symmetric matrix into L Lᵀ|cholesky-decomposition
+m Matrix ""4 12 -16\n12 37 -43\n-16 -43 98""
+r L = {const A=square(matrix(m)),n=A.length,L=A.map(q=>q.map(()=>0));need(A.every((q,i)=>q.every((x,j)=>abs(x-A[j][i])<1e-9)),"The matrix must be symmetric.");for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=A[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];if(i===j){need(s>0,"The matrix must be positive definite.");L[i][i]=sqrt(s);}else L[i][j]=s/L[j][j];}return mtext(L);}
+|Singular values|Find a matrix's singular values|singular-values
+m Matrix ""3 0\n4 5""
+r Singular values = svd(matrix(m)).S.map(x=>num(x)).join(", ")
+? 6.7082, 2.23607
+|SVD|Split a matrix into U S Vᵀ|svd
+m Matrix ""3 0\n4 5""
+: F = svd(matrix(m))
+s Singular values = F.S.map(x=>num(x)).join(", ")
+U U = mtext(F.U.map(q=>q.map(x=>round(x,6))))
+V V = mtext(F.V.map(q=>q.map(x=>round(x,6))))
+? 6.7082, 2.23607
+|Pseudoinverse|Find the best stand-in for an inverse|pseudoinverse
+m Matrix ""1 2\n3 4\n5 6""
+r Pseudoinverse = {const F=svd(matrix(m));return mtext(mmul(F.V.map(q=>q.map((x,j)=>x/F.S[j])),transpose(F.U)).map(q=>q.map(x=>round(x,6))));}
+|Polar decomposition|Split a matrix into a turn and a stretch|polar-decomposition
+m Matrix ""1 2\n3 4""
+: F = svd(square(matrix(m)))
+u U, the turn = (need(F.S.length===matrix(m).length,"The matrix must have an inverse."),mtext(mmul(F.U,transpose(F.V)).map(q=>q.map(x=>round(x,6)))))
+p P, the stretch = mtext(mmul(F.V.map(q=>q.map((x,j)=>x*F.S[j])),transpose(F.V)).map(q=>q.map(x=>round(x,6))))

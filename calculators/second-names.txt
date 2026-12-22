@@ -1,0 +1,721 @@
+// Pages that share a calculator with another page. How a line is written: see the top of scripts/build-calculators.mjs.
+
+# pet-medicine-dose-calculator
+benadryl-dosage-for-dogs|Benadryl dosage for dogs|Turn the Benadryl dose your vet gave for your dog into tablets or mL|d=; s=; v=
+cat-benadryl-dosage|Benadryl dosage for cats|Turn the Benadryl dose your vet gave for your cat into tablets or mL|w=4.5; d=; s=; v=
+cephalexin-for-cats-dosage|Cephalexin dosage for cats|Work out how much cephalexin to give a cat from the vet's mg per kg|w=4.5; d=; s=; v=
+cephalexin-for-dogs-dosage|Cephalexin dosage for dogs|Work out how many cephalexin capsules match your vet's dose for a dog|w=20; d=; s=; v=
+dog-metacam|Metacam dosage for dogs|Turn the Metacam dose your vet prescribed for a dog into mL|w=15; d=; s=; v=
+metacam-dosage-cat|Metacam dosage for cats|Turn the Metacam dose your vet prescribed for a cat into mL|w=4; d=; s=; v=
+fish-oil-dosage-for-cats|Fish oil dosage for cats|Find how much fish oil gives the amount your vet advised for a cat|w=5; d=; s=; v=
+tramadol-for-dogs|Tramadol dosage for dogs|Find how many tramadol tablets match the dose your vet prescribed|w=25; d=; s=; v=
+# plants-for-a-bed-calculator
+plants|Plant spacing|See how many plants fill a bed at the spacing on the label|l=3; w=1; s=25
+# cat-calories-calculator
+catculator|Catculator!|Find how much to feed your cat each day by weight and stage of life|w=5|F
+# dog-and-cat-quality-of-life-calculator
+dog-quality-of-life|Dog quality of life|Score how your old or ill dog is coping, to talk over with your vet|a=6; f=5
+# moles-to-atoms
+avogadro|Avogadro's number|Use Avogadro's number to count the particles in any amount in moles|n=2
+# buffer-ph-calculator
+henderson-hasselbalch|Henderson-Hasselbalch equation|Find a buffer's pH from its pKa and the base to acid ratio|b=0.2
+# concentration-calculator
+percentage-concentration-to-molarity|Percentage concentration to molarity|Turn a percent by mass, such as 98% acid, into moles per litre|p=98; d=1.84; M=98.08
+# degree-of-unsaturation-calculator
+double-bond-equivalent|Double bond equivalent|Count the rings and double bonds a molecular formula must hold|c=8; h=10; n=4
+# hydraulic-retention-time-calculator
+detention-time|Detention time|Find how long water stays in a tank or basin before it leaves|V=1200; Q=80
+residence-time|Residence time|Find the average time a fluid spends inside a reactor or tank|V=20; Q=4
+# percent-composition-calculator
+mass-percent|Mass percent|Find what share of a mixture's mass one part makes up|a=15; t=250
+# air-conditioner-size-calculator
+air-conditioner-room-size|Air conditioner room size|Find the BTU an air conditioner needs for the size of your room|A=20 [m²]
+# baluster-calculator
+spindle-spacing|Spindle spacing|Space stair or railing spindles evenly between two posts|l=240; b=3.2|s
+# box-fill-calculator
+junction-box-sizing|Junction box sizing|Find the smallest junction box for the wires and devices inside|n=6; m=2; d=0
+# concrete-slab-calculator
+cement|Cement|Find how many bags of ready mix a slab or path takes|l=4; w=3; b=20 kg|n
+# concrete-column-calculator
+concrete-cylinder|Concrete cylinder|Find the concrete needed to fill a round pillar or pier|d=40; n=1
+sonotube|Sonotube|Find the concrete and bags needed to fill round cardboard forms|d=25; h=1.2; n=6|b V
+# gravel-calculator
+crushed-stone|Crushed stone|Find the tonnes and cost of crushed stone for an area|r=Crushed stone; l=12; w=4; d=8
+pea-gravel|Pea gravel|Find how much pea gravel covers a path, patio or play area|r=Pea gravel; l=5; w=4
+# fence-calculator
+fence-estimate|Fence estimate|Get a quick count of posts, rails and pickets for a fence|l=50
+fence-material|Fence material|List the wood to buy for a picket fence of any length|l=20; s=2; r=3|k R p
+wood-fence|Wood fence|Plan a wooden fence with your own post spacing and picket width|l=40; w=14; g=1
+# fence-cost-calculator
+vinyl-fence-cost|Vinyl fence cost|Estimate the price of a vinyl fence with labour and gates|m=75; a=40
+# gravel-driveway-calculator
+road-base|Road base|Find the tonnes of base stone and top gravel for a road or drive|l=50; w=4; a=15|x T
+# landscape-rock-calculator
+rip-rap|Rip rap|Find the tonnes of large stone to protect a bank or shore|r=Large rip-rap; l=20; w=3; d=45
+river-rock|River rock|Find how much river rock fills a bed or dry stream|r=River rock; l=6; w=1.5
+rock|Rock|Find the weight and volume of landscaping rock for an area|r=Granite
+stone|Stone|Find the weight of limestone needed for a border or wall base|r=Limestone; l=8; w=1; d=15
+# sand-calculator
+paver-sand|Paver sand|Find the bedding sand to put under paving stones|r=Packed; l=6; w=3; d=2.5
+# steel-plate-weight-calculator
+plate-weight|Plate weight|Find the weight of one or more steel plates by size and thickness|l=2000; t=6; n=4
+# pool-volume-calculator
+round-pool-volume|Round pool volume|Find the water in a round or oval swimming pool|s=Round or oval; l=5; w=5; a=1.2; b=1.2|L V
+# roofing-calculator
+roof-shingle|Roof shingle|Find how many bundles of shingles cover your roof|l=15; w=10|b s R
+# siding-calculator
+vinyl-siding|Vinyl siding|Find how many squares of vinyl siding to order for a house|p=48; h=2.7|s B C
+# square-yards-calculator
+square-yard|Square yard|Turn a room's length and width in feet into square yards|a=20; b=14
+# acreage-calculator
+land-area|Land area|Find the size of a plot in acres, square feet and hectares|a=100 [m]; b=80 [m]|h A f
+lot-size-to-square-feet|Lot size to square feet|Turn a lot's length and width into square feet|a=120; b=60|f A
+# millilitres-to-grams
+grams-in-ml-converter|Grams in mL converter|See how many grams a number of millilitres weighs|V=100; d=Milk
+ml-to-grams|mL to grams for cooking|Weigh out flour, honey, oil and more from a volume in mL|V=250; d=Flour
+# cm-to-feet-and-inches
+cm-to-ft-in-converter|cm to ft and in converter|Turn centimetres into feet and inches together|c=160
+height-converter|Height converter|Turn your height in centimetres into feet and inches|c=182|a f i
+# gallons-to-kilograms
+gal-to-kg|Gallons to kg|Find the weight in kilograms of a number of gallons|g=1
+# grams-to-millilitres
+gr-to-ml-converter|Grams to mL converter|Find the volume in millilitres of a weight in grams|g=100; d=Honey
+# kilograms-to-litres
+kg-to-ml|Kilograms to mL|Find how many millilitres a number of kilograms fills|k=1; L=[mL]
+# square-feet-to-acres-converter
+lot-size-to-acres|Lot size to acres|Turn a lot size in square feet into acres|x=10890
+# mg-to-millilitres
+mg-to-ml|mg to mL|Turn milligrams into millilitres for a liquid of known strength|m=100; c=20
+# mmhg-to-atm-converter
+mm-to-atm-conversion|mm Hg to atm converter|Turn millimetres of mercury into atmospheres|x=380
+# yards-to-meters-converter
+yard-to-meter-conversion|Yard to metre converter|Turn a length in yards into metres, with a table|x=1
+# add-minutes-to-a-time-calculator
+add-minutes|Add minutes|Add any number of minutes to a clock time|t=14:20; m=45
+# add-days-to-a-date-calculator
+number-days|Number of days from a date|Find the date a number of days from today|n=90
+# add-hours-to-a-time-calculator
+hours|Hours from now|Find what time it will be a number of hours later|t=10:00; h=12
+# add-time-calculator
+adding-hours-and-minutes|Adding hours and minutes|Add up lengths of time in hours and minutes|a=2:45:00\n1:50:00
+time|Time|Add up several times and see the total in hours and minutes|a=0:25:00\n0:40:00\n1:15:00|t m h
+time-adder|Time adder|Total a list of times, such as songs, laps or work sessions|a=0:03:45\n0:04:12\n0:02:58
+# age-in-days-calculator
+days-old|How many days old am I|Count the days since you were born|b=1995-06-15
+how-many-days-have-i-been-alive|How many days have I been alive|See every day of your life counted up to today|b=1990-03-21
+# chronological-age-calculator
+age-in-years-months-and-days|Age in years, months and days|Give an exact age in years, months and days on any date|b=2001-09-08
+# audiobook-speed-calculator
+audiobooks|Audiobook|Find how long an audiobook takes at your listening speed|h=14; s=1.5 times|t n v
+# book-challenge-calculator
+quarantine-books|Books at home|Plan how many pages a day finish a stack of books at home|b=5; d=30
+# hours-between-two-times-calculator
+clock-duration|Clock duration|Measure how long passes between two clock times|a=22:15; b=06:45
+count-hours|Count hours|Count the hours worked or spent between two times|a=08:30; b=17:00; c=30|h r n
+elapsed-time|Elapsed time|Find the time that has passed from a start to an end|a=13:05; b=15:50
+time-difference|Time difference|Find the gap between two times of the day|a=07:20; b=11:05
+time-in-between|Time in between|See the hours and minutes in between two times|a=16:40; b=21:10|n r h
+# ring-size-calculator
+cm-to-mm-ring-size-converter|cm to mm ring size converter|Turn a finger measurement in cm into mm and a ring size|m=5.4 [cm]; w=[mm]|w u
+cm-to-ring-size-converter|cm to ring size converter|Turn centimetres round your finger into US, UK and EU sizes|m=5.7 [cm]
+inches-to-ring-size-converter|Inches to ring size converter|Turn inches round your finger into a ring size|m=2.2 [in]
+mm-to-ring-size-converter|mm to ring size converter|Turn millimetres across a ring into US, UK and EU sizes|k=Across a ring; m=17.3
+# curtain-size-calculator
+curtain-panel|Curtain panel|Find how many curtain panels cover your window|w=150; p=117
+# days-between-dates-calculator
+date-to-date|Date to date|Measure the time from one date to another|a=2026-03-01; b=2026-09-15|t n
+day-counter|Day counter|Count the days from one date to the next, last day included|c=Yes; a=2026-06-01; b=2026-08-31
+time-between-dates|Time between dates|See the days, weeks and working days between two dates|a=2025-05-10; b=2026-12-22|w n k
+# hours-to-decimal-calculator
+decimal-time-conversion|Decimal time converter|Turn hours and minutes into decimal hours|t=8:20
+time-to-decimal|Time to decimal|Turn a timesheet time such as 6:36 into a decimal|t=6:36
+# fuel-consumption-calculator
+fuel-mileage|Fuel mileage|Find how far your car goes on each litre or gallon|d=620; f=45|k u c
+gas|Gas|Find what the fuel for your driving costs|d=300; f=24|m c
+mpg|MPG|Find your miles per gallon from distance and fuel|d=350 [mi]; f=10 [US gal]|u c
+# hour-countdown-calculator
+time-until|Time until|See the days, hours and minutes left until a moment|c=2027-06-01; e=12:00|t h
+# decimal-hours-to-hours-and-minutes
+time-to-hours-conversion|Decimal time to hours converter|Turn decimal hours, such as 3.4, back into hours and minutes|d=3.4
+# read-an-authors-books-calculator
+olga-tokarczuk-books|Olga Tokarczuk books|Plan the time it takes to read this author's novels|b=8; p=350
+# minutes-between-two-times-calculator
+minute|Minute|Count the minutes from one time to another|a=11:35; b=12:20
+# months-between-dates-calculator
+month-counter|Month counter|Count the full months from one date to another|a=2025-09-01; b=2026-12-01|x m
+# screen-time-swap-calculator
+social-media-time-alternatives|Social media time alternatives|See what else your hours on social media could become|m=145
+tiktok-time-alternatives|TikTok time alternatives|See the books, walks and calories your TikTok time could be|m=95|b h
+tv-alternatives|TV alternatives|See what a year of your TV time could be spent on|m=180|k c h
+
+# arm-mortgage-calculator
+10-1-arm|10/1 ARM|See the payment for ten fixed years and after the rate changes|P=400000
+# hourly-to-salary-calculator
+annual-income|Annual income|Work out your income for a year from pay by the hour|h=25
+annual-pay|Annual pay|Find a year's pay from an hourly rate and your weekly hours|h=18; w=35
+annual-salary|Annual salary|Find the yearly salary an hourly rate adds up to|h=30|y k m
+hourly-to-annual-salary|Hourly to annual salary|Turn pay by the hour into a yearly salary|h=22
+wage-to-salary|Wage to salary|See what an hourly wage is worth as a salary|h=16; w=38|m y
+yearly-wage|Yearly wage|Find a year's wages, with the weeks you do not work left out|h=20; n=48
+# salary-to-hourly-calculator
+annual-salary-per-hour|Annual salary per hour|Find what a yearly salary pays for each hour|y=75000
+hourly-wage|Hourly wage|Find your real hourly wage from a salary and your hours|y=48000; w=45
+money-per-hour|Money per hour|See how much each hour of your work earns|y=36000|h d
+rate-of-pay|Rate of pay|Find the hourly and daily rate behind a yearly salary|y=60000|d h
+# annual-to-monthly-salary-calculator
+monthly-income|Monthly income|Find what a yearly income comes to each month|y=48000
+# home-value-calculator
+home-value-us|Home value (US)|Estimate what a US home may be worth in some years|p=420000; g=3.5; n=5
+# effective-interest-rate-calculator
+apy|APY|Find the yearly yield of a savings rate with interest added daily|r=4.5; k=Daily
+ear|EAR|Find the effective annual rate behind a stated rate|r=12; k=Monthly
+effective-annual-yield|Effective annual yield|Find the real yearly yield of a bond or deposit|r=5; k=Every 6 months
+# days-sales-outstanding-calculator
+ar-days|AR days|Find how many days your invoices wait to be paid|r=45000; s=500000
+average-collection|Average collection period|Find the average days it takes customers to pay|r=120000; s=1460000
+# attrition-rate-calculator
+turnover-rate|Turnover rate|Find the share of staff who left during a period|l=18; a=150; b=146
+# balloon-payment-calculator
+partially-amortized-loan|Partially amortized loan|Find the payments and the sum left at the end of the loan|P=500000; b=10|p B
+# biweekly-mortgage-calculator
+bi-weekly-mortgage-payment|Bi-weekly mortgage payment|Find the payment every two weeks and the years it saves|P=250000|b y
+# bond-yield-calculator
+bond-ytm|Bond YTM|Find a bond's yield to maturity from its price today|P=980; c=4; n=7
+yield-to-maturity|Yield to maturity|Find the return of a bond held until it is paid back|P=1050; c=6
+# savings-interest-rate-calculator
+compound-interest-rate|Compound interest rate|Find the yearly rate that turned one amount into another|a=5000; b=8000; n=8
+# wacc-calculator
+cost-of-capital|Cost of capital|Find the average rate a company pays for its money|e=700000; d=300000
+# credit-card-interest-calculator
+finance-charge|Finance charge|Find the interest charged on a card balance this month|B=3500; r=24
+# currency-forward-calculator
+interest-rate-parity|Interest rate parity|Find the forward rate that two countries' interest rates imply|s=1.25; h=4; f=2
+# debt-snowball-or-avalanche-calculator
+debt-snowball|Debt snowball|See the time and interest when you clear the smallest debt first||c k
+# financial-independence-calculator
+fire|FIRE|Find the savings you need to retire early and when you get there|s=30000; b=50000
+# expense-ratio-calculator
+investment-fees|Investment fees|See how much of your growth yearly fund fees take|P=50000; f=0.75; n=20
+# fisher-equation-calculator
+fisher-effect|Fisher effect|See how inflation links the stated and the real interest rate|n=8; i=5
+real-interest-rate|Real interest rate|Find what interest is worth once inflation is taken off|n=5; i=3.5
+real-rate-of-return|Real rate of return|Find what an investment earned after inflation|n=10; i=4
+# fixed-deposit-calculator
+maturity-value|Maturity value|Find what a deposit pays out on its last day|P=50000; n=3
+# overtime-calculator
+florida-overtime|Florida overtime|Work out pay in Florida for hours over 40 in a week|h=17; n=46
+georgia-overtime|Georgia overtime|Work out pay in Georgia for hours over 40 in a week|h=16; n=45
+illinois-overtime|Illinois overtime|Work out pay in Illinois for hours over 40 in a week|h=19; n=50
+new-york-overtime|New York overtime|Work out pay in New York for hours over 40 in a week|h=22; n=48
+texas-overtime|Texas overtime|Work out pay in Texas for hours over 40 in a week|h=18; n=52
+hourly-to-salary-with-overtime|Hourly pay with overtime|See a week's pay with the extra hours included|h=24; n=50
+overtime-paycheck|Overtime paycheck|Find how much overtime adds to your next pay|h=21; n=44|o p r
+# free-cash-flow-to-equity-calculator
+levered-free-cash-flow|Levered free cash flow|Find the cash left for owners once debts are paid|o=350000; c=120000
+# free-cash-flow-to-firm-calculator
+unlevered-free-cash-flow|Unlevered free cash flow|Find the cash a business makes before debt is counted|e=500000; d=60000
+# salary-and-inflation-calculator
+salary-inflation|Salary inflation|See the pay you need now to match an older salary|a=42000; b=46000; n=5|k r
+# gold-melt-value-calculator
+scrap-gold|Scrap gold|Find what your scrap gold is worth to a buyer|w=15; k=14K; f=80
+# website-ad-income-calculator
+website-ad-revenue|Website ad revenue|Estimate what ads on your website could pay|v=50000|y m r
+# return-on-a-holding-calculator
+percentage-return|Percentage return|Find the percent you gained or lost on an investment|a=250; b=310; i=0; n=1
+rate-of-return|Rate of return|Find the yearly return of something you bought and held|a=1000; b=1500; i=60; n=4|y r
+# hours-pay-calculator
+wage|Wage|Work out your wage from hours and hourly pay|h=17.5; n=40; t=12
+# interest-coverage-calculator
+times-interest-earned-ratio|Times interest earned ratio|See how many times profit covers the interest due|e=250000; i=40000
+# national-pension-system-calculator
+nps|NPS|Estimate the pension and savings from India's NPS|m=10000; a=35|p f l
+# price-and-quantity-calculator
+price-quantity|Price quantity|See how many sell at the best price, and the profit|a=60; b=0.2|q p m
+# savings-withdrawal-calculator
+retirement-withdrawal|Retirement withdrawal|See how many years your retirement money lasts|b=600000; w=3500
+# revenue-calculator
+sales|Sales|Find the money that sales bring in after discounts and returns|p=40; q=250; d=500
+# silver-melt-value-calculator
+silver-melt|Silver melt|Find the melt value of silver coins, cutlery or jewellery|k=Coin 900; w=250
+
+# coffee-ratio-calculator
+coffee|Coffee|Find how much coffee to use for the cups you want|w=500|s c
+coffee-to-water-ratio|Coffee to water ratio|Match your coffee to the water for any way of brewing|w=250; r=Pour over (1 to 17)
+# caffeine-in-your-day-calculator
+healthy-coffee|Healthy coffee|See how your coffee compares with the daily caffeine limit|c=3|s d l
+# cups-to-grams
+grams-to-cups|Grams and cups|Match cups of flour, sugar and more with their weight in grams|c=2; g=White sugar
+# molecular-so-calculator
+sulfur|Wine sulphur|Find the free sulphur dioxide a wine needs for its pH|p=3.6|t m
+# pancake-recipe-calculator
+perfect-pancake|Perfect pancake|Get a recipe for thick pancakes, for any number of them|n=8; t=Thick (American)
+# party-drinks-calculator
+wedding-alcohol|Wedding alcohol|Plan the beer, wine and spirits for a wedding|n=100; h=6; b=35; w=50
+# pizza-comparison-calculator
+pizza|Pizza size|See whether two small pizzas or one large one is the better buy|a=25; b=40; p=18; q=19
+# turkey-thawing-calculator
+turkey-defrost|Turkey defrost|Find when to take a frozen turkey out of the freezer|w=7
+
+# sleep-calculator
+90-minute-sleep-cycle|90-minute sleep cycle|Plan bedtime around whole 90-minute sleep cycles|w=06:30
+bed|Bedtime|Find when to go to bed for the time you must get up|w=06:00; f=20|b a c
+sleep-time|Sleep time|Find the best times to fall asleep before your alarm|w=08:00
+# alcohol-check-audit-c-calculator
+audit-c|AUDIT-C|Score the three AUDIT-C questions about drinking|g=Female
+# dosage-calculator
+amoxicillin-pediatric-dosage|Amoxicillin dosage for children|Turn the amoxicillin dose a doctor prescribed for a child into mL|d=; m=; s=; v=; n=2
+benadryl|Benadryl dosage|Turn the Benadryl dose on the label or prescription into an amount|d=; m=; s=; v=
+cefdinir-dosage|Cefdinir dosage|Turn a prescribed cefdinir dose into mL of liquid|d=; m=; s=; v=; n=2
+ibuprofen-dosage|Ibuprofen dosage|Turn the ibuprofen dose on the label into mL or mg|d=; m=; s=; v=
+infant-tylenol-dosage|Infant Tylenol dosage|Turn the Tylenol dose a doctor gave for a baby into mL|w=7; d=; m=; s=; v=; n=4
+paracetamol-dosage|Paracetamol dosage|Turn the paracetamol dose on the label into mL or mg|d=; m=; s=; v=; n=4
+pediatric-dose|Pediatric dose|Turn a child's prescribed mg per kg into each dose|w=20; d=; m=; s=; v=
+tylenol-dosage|Tylenol dosage|Turn the Tylenol dose on the label or prescription into an amount|w=25; d=; m=; s=; v=; n=4
+# babys-milk-intake-calculator
+exclusive-pumping|Exclusive pumping|Find how much milk to pump in a day and each time|w=4.5; n=7|e d
+# newborn-weight-percentile-calculator
+fetal-weight-percentile|Fetal weight percentile|Compare a baby's weight with others born in the same week|w=36; g=2700
+# pregnancy-test-date-calculator
+positive-pregnancy-test|Positive pregnancy test|Find the first day a positive test is likely to show|c=30
+pregnancy-test|Pregnancy test|Find the best day to take a pregnancy test|c=28
+pregnancy-test-at-3-weeks|Pregnancy test at 3 weeks|See whether three weeks after your period is too early to test|c=26|e b u
+urine-pregnancy-test|Urine pregnancy test|Find when a home urine test becomes reliable|c=29|u e b
+# blood-sugar-converter
+mmol-l-to-mg-dl|mmol/L to mg/dL|Turn blood sugar from mmol/L into mg/dL|m=7
+# child-bmi-percentile-calculator
+bmi-percentile-child|BMI percentile for children|See how a child's BMI compares with others of the same age|g=Girl; y=8; h=128; w=26
+bmi-teens|BMI for teens|Find a teenager's BMI and what it means for their age|y=15; h=168; w=58|B P r n
+# smoking-recovery-calculator
+cigarette|Cigarette|See what your body has recovered since your last cigarette|q=2026-06-01|r n
+# conception-date-calculator
+reverse-due-date|Reverse due date|Work back from a due date to when the pregnancy began|d=2027-05-20|l c s
+# heart-disease-risk-calculator
+framingham-risk|Framingham risk score|Find the ten-year heart risk with the Framingham method|a=50; b=130; s=Yes
+# dietary-reference-intakes-calculator
+micronutrient|Micronutrient|See the minerals and vitamins to aim for each day|g=Female
+vitamin|Vitamin|See how much of each vitamin an adult needs a day|a=51 to 70
+# drip-rate-calculator
+drops-per-minute|Drops per minute|Find the drops a minute for an infusion|V=500; t=4
+# duke-treadmill-score
+etg|Exercise ECG|Score an exercise ECG with the Duke method|t=7; d=1
+# epworth-sleepiness-score-meaning
+pediatric-epworth-sleepiness-scale|Epworth sleepiness scale for children|See what a child's sleepiness total means|s=11
+# eroa-calculator
+pisa|PISA|Measure a leaking heart valve with the PISA method|r=0.9|V E m
+# gestational-age-calculator
+weight-week-by-week|Pregnancy week by week|See the week and third of pregnancy you are in|l=2026-05-10|w q b
+# glycemic-load-calculator
+gi|GI|See whether a food is low, medium or high GI and its load|g=50; c=30|i l r
+# daily-energy-tdee-calculator
+simple-calorie-intake|Simple calorie intake|Find the calories to eat a day to stay as you are|g=Female; h=165; w=62
+tdee|TDEE|Find the total calories your body uses in a day|a=35; h=178; w=80; f=Medium, 3 to 5 days
+# red-cell-indices-calculator
+rbc-indices|RBC indices|Find MCV, MCH and MCHC from a blood count|h=12; c=37; r=4.4
+# blood-osmolality-calculator
+serum-osmolality|Serum osmolality|Find serum osmolality and the osmolal gap|n=138; g=110; b=18
+
+# triangle-solver
+abc-triangle|ABC triangle|Find every angle of a triangle from its three sides|a=5; b=6; c=7|A B C S
+sss-triangle|SSS triangle|Solve a triangle when you know its three sides|a=9; b=10; c=11
+triangle-length|Triangle length|Check three side lengths and find what triangle they make|a=6; b=6; c=8|P S
+triangulation|Triangulation|Find the angles at three points from the distances between them|a=120; b=150; c=100|A B C
+# complex-numbers-calculator
+complex-number|Complex number|Add, subtract, multiply or divide two complex numbers|a=4; b=-1; o=×; c=2; d=3
+imaginary-number|Imaginary number|Work with numbers that hold i, the square root of −1|a=0; b=2; o=×; c=0; d=3
+# classify-a-triangle-calculator
+classifying-triangles|Classifying triangles|Name a triangle by its sides and angles|a=5; b=5; c=8
+is-it-a-right-triangle|Is it a right triangle|Check whether three sides make a right angle|a=8; b=15; c=17|g r
+obtuse-triangle|Obtuse triangle|Check whether a triangle has an angle over 90°|a=4; b=6; c=9|g r
+# addition-calculator
+long-addition|Long addition|Add large numbers and see the working|a=48291,7705,96314|work S
+# arccos-calculator
+cos-1|cos⁻¹|Find the angle whose cosine you know|x=0.7071
+cos-inverse|Cos inverse|Turn a cosine back into its angle in degrees or radians|x=-0.5
+inverse-cosine|Inverse cosine|Find the inverse cosine of any value from −1 to 1|x=0.25|r A
+# arcsin-calculator
+inverse-sine|Inverse sine|Turn a sine back into its angle|x=0.7071
+sin-1|sin⁻¹|Find the angle whose sine you know|x=0.866|r A
+# arctan-calculator
+arcus-tangent|Arcus tangent|Find the arcus tangent of a number in degrees and radians|x=0.5
+inverse-tangent|Inverse tangent|Turn a tangent back into its angle|x=1.7321
+tan-1|tan⁻¹|Find the angle whose tangent you know|x=2
+tan-inverse|Tan inverse|Find the angle of a slope from its tangent|x=0.25|r A
+# oblique-triangle-area-calculator
+area-obtuse-triangle|Area of an obtuse triangle|Find the area of a triangle with one angle over 90°|a=6; b=8; C=130
+oblique-triangle|Oblique triangle|Find the area of a triangle with no right angle|a=10; b=7; C=50
+# area-of-a-circle-calculator
+square-footage-circle|Square footage of a circle|Find the square feet inside a circle|r=6 [ft]; A=[ft²]
+square-inches-of-a-circle|Square inches of a circle|Find the square inches inside a circle, such as a pan or pizza|r=7 [in]; A=[in²]
+# trapezoid-calculator
+area-of-a-trapezoid|Area of a trapezoid|Find the area between two parallel sides|a=12; b=7; h=5
+# quadrilateral-calculator
+area-quadrilateral|Area of a quadrilateral|Find the area of any four-sided shape|a=8; b=5; c=9; d=6
+perimeter-quadrilateral|Perimeter of a quadrilateral|Add up the four sides of any shape|a=4; b=7; c=6; d=9|P S
+# triangle-from-coordinates-calculator
+perimeter-of-a-triangle-with-vertices|Perimeter of a triangle with vertices|Find the distance round a triangle from its three corners|c=5; e=2; f=6|P S
+# sas-triangle-calculator
+area-triangle-sas|Area of a triangle with SAS|Find a triangle's area from two sides and their angle|a=6; b=9; C=40|S c A B
+triangle-side-angle|Triangle side angle|Find the missing side and angles from two sides and an angle|a=10; b=12; C=75|c A B S
+# multiply-polynomials-calculator
+generic-rectangle|Generic rectangle|Multiply two polynomials with an area box|a=1,5; b=1,3|table r
+multiplying-binomials|Multiplying binomials|Multiply two binomials, such as (x + 4)(x − 2)|a=1,4; b=1,-2
+multiplying-polynomials|Multiplying polynomials|Multiply two polynomials of any length|a=2,0,-3; b=1,1,4
+# polar-form-of-a-point-calculator
+rectangular-to-polar|Rectangular to polar|Turn x and y into a distance and an angle|x=-1; y=1
+# ellipse-standard-form-calculator
+center-of-ellipse|Center of an ellipse|Read the centre of an ellipse from its equation|h=-2; k=4|C f v e
+foci-of-ellipse|Foci of an ellipse|Find the two foci of an ellipse|h=0; k=0; a=5; b=4
+# similar-right-triangles-calculator
+check-similarity-in-right-triangles|Check similarity in right triangles|See whether two right triangles have the same shape|a=5; b=12; c=10; d=24
+# centre-of-a-circle-calculator
+general-form-equation-circle|General form of a circle|Read the centre and radius from the general form|D=2; E=-8; F=8
+general-to-standard-form-circle|General to standard form of a circle|Turn x² + y² + Dx + Ey + F = 0 into centre and radius|D=6; E=-2; F=-6|r c
+# circle-equation-calculator
+standard-equation-circle|Standard equation of a circle|Write a circle's equation from its centre and radius|a=1; b=4; r=3
+standard-to-general-form-circle|Standard to general form of a circle|Open up a circle's equation into its general form|a=-1; b=2; r=4|g s A
+# circumcenter-of-a-triangle-calculator
+triangle-vertices|Triangle vertices|Find the point the same distance from all three corners|c=4; e=1; f=5
+# determinant-calculator
+cofactor-expansion-old|Cofactor expansion|Find a determinant by expanding along a row|m=1 2 3\n0 4 5\n1 0 6
+# least-common-denominator-calculator
+common-denominator|Common denominator|Rewrite fractions so they share a denominator|f=2/3, 1/5|r d
+lcd|LCD|Find the lowest number that all the denominators divide|f=1/6, 3/4, 2/9
+lowest-common-denominator|Lowest common denominator|Find the lowest denominator a set of fractions can share|f=5/12, 7/18
+# completing-the-square-calculator
+completing-the-square-practice|Completing the square practice|Try a quadratic yourself, then check your square form|b=-8; c=7
+completing-the-square-works|How completing the square works|See a quadratic turned into a perfect square|a=2; b=12; c=10
+solving-by-completing-the-square|Solving by completing the square|Find the roots of a quadratic through its square form|b=4; c=-12|s r
+# complex-number-to-polar-form-calculator
+complex-number-to-trigonometric-form|Complex number to trigonometric form|Write a + bi with a cosine and a sine|a=1; b=1|t r A e
+polar-form|Polar form|Write a complex number as a size and an angle|a=-2; b=2|e t r A
+# cone-surface-area-calculator
+lateral-area-of-cone|Lateral area of a cone|Find the sloping side of a cone without its base|r=5; h=12|L A
+# cone-volume-calculator
+right-circular-cone|Right circular cone|Find the volume, slant height and surface of a cone|r=5; h=12
+# double-angle-calculator
+cos-2-theta|Cos 2θ|Find the cosine of twice an angle|A=25|b a c
+double-angle-formula|Double angle formula|Use the double angle formulas for any angle|A=22.5
+double-angle-identities|Double angle identities|Check the double angle identities with your own angle|A=40|c a b
+sin-2-theta|Sin 2θ|Find the sine of twice an angle|A=15
+# law-of-cosines-calculator
+cosine-triangle|Cosine rule|Find a triangle's third side with the cosine rule|a=5; b=6; C=60
+# systems-of-equations-calculator
+cramers-rule|Cramer's rule|Solve linear equations with determinants|m=3 -2 4\n1 5 7|d r
+elimination-method|Elimination method|Solve equations by cancelling one unknown at a time|m=4 3 10\n2 -3 2
+substitution-method|Substitution method|Solve two equations by putting one into the other|m=1 1 7\n2 -1 5
+# cube-volume-calculator
+cube-v-a-d|Cube volume, area and diagonal|Find a cube's volume, surface and diagonal from its side|a=4|V A d
+# cylinder-volume-calculator
+cubic-in-cylinder|Cubic inches of a cylinder|Find how many cubic inches a cylinder holds|r=3 [in]; h=8 [in]; V=[in³]
+right-cylinder|Right cylinder|Find the volume and surface of an upright cylinder|r=4; h=7
+# cuboid-calculator
+cuboid-surface-area|Surface area of a cuboid|Find the outside area of a box|l=10; w=5; h=2
+cuboid-volume|Volume of a cuboid|Find how much space a box takes up|l=30; w=20; h=15|V A d
+rectangular-prism|Rectangular prism|Find the volume, surface and diagonal of a rectangular prism|l=7; w=5; h=4|V A d
+surface-area-rectangular-prism|Surface area of a rectangular prism|Add up the six faces of a rectangular prism|l=9; w=6; h=5
+# cylinder-radius-calculator
+cylinder-diameter|Cylinder diameter|Find a cylinder's width from its volume and height|V=1000; h=12|d r C
+radius-of-cylinder|Radius of a cylinder|Find a cylinder's radius from its volume and height|V=500; h=8
+# decagon-calculator
+decagon-area|Decagon area|Find the area of a regular ten-sided shape|a=8
+# cone-radius-calculator
+radius-of-cone|Radius of a cone|Find the radius of a cone from its volume and height|V=100; h=6
+# rectangle-sides-calculator
+length-and-width-of-rectangle-given-perimeter|Length and width of a rectangle from its perimeter|Find both sides from the perimeter and the area|S=60; P=32
+# dodecagon-calculator
+dodecagon-area|Dodecagon area|Find the area of a regular twelve-sided shape|a=4
+# ellipse-calculator
+ellipse-area|Ellipse area|Find the area of an ellipse from its two half widths|a=8; b=5
+ellipse-circumference|Ellipse circumference|Find the distance round an ellipse|a=7; b=4|P S e c
+ellipse-perimeter|Ellipse perimeter|Find the length of an oval's edge|a=12; b=9|P S e c
+# equilateral-triangle-calculator
+equilateral-triangle-area|Equilateral triangle area|Find the area of a triangle with three equal sides|a=10
+# exterior-angles-of-a-triangle-calculator
+interior-and-exterior-triangle-angles|Interior and exterior triangle angles|Find the inside and outside angles of a triangle|A=45; B=75|C a b x
+# factor-trinomials-calculator
+reverse-foil|Reverse FOIL|Split a trinomial back into two brackets|a=1; b=7; c=12
+# fractional-exponent-calculator
+rational-exponents|Rational exponents|Work out a power that is a fraction, and see it as a root|x=16; p=3; q=4
+# truncated-cone-calculator
+frustum-cone-area|Frustum of a cone area|Find the outside area of a cone with its tip cut off|R=8; r=5; h=6|A L V s
+truncated-cone-volume|Truncated cone volume|Find how much a bucket-shaped cone holds|R=15; r=10; h=30
+# gauss-jordan-elimination-calculator
+row-echelon-form|Row echelon form|Bring a matrix to row echelon form|m=1 2 -1 4\n2 4 1 5\n-1 1 3 2|s r k
+# inequality-to-interval-calculator
+inequality-to-interval-notation|Inequality to interval notation|Write an inequality with brackets|s=less than or equal to; a=5
+# heptagon-calculator
+heptagon-area|Heptagon area|Find the area of a regular seven-sided shape|a=6
+# hexagonal-pyramid-calculator
+volume-hexagonal-pyramid|Volume of a hexagonal pyramid|Find the space inside a pyramid with a six-sided base|a=5; h=12
+# powers-of-i-calculator
+i-number|i number|Find i to any whole power|n=50
+# inverse-modulo-calculator
+multiplicative-inverse-modulo|Multiplicative inverse modulo|Find the number that gives 1 when multiplied, modulo n|a=7; n=26
+# 45-45-90-triangle-calculator
+isosceles-right-triangle-hypotenuse|Isosceles right triangle hypotenuse|Find the longest side from one of the two equal legs|a=7
+triangle-45-45-90|45 45 90 triangle|Find the area, edge and longest side from one leg|a=10|S P c
+# isosceles-trapezoid-calculator
+isosceles-trapezoid-area|Area of an isosceles trapezoid|Find the area of a trapezoid with equal legs|a=14; b=8; c=5
+# isosceles-triangle-calculator
+isosceles-triangle-a|Isosceles triangle angles|Find the three angles of an isosceles triangle|a=7; b=4|A B S h P
+isosceles-triangle-area|Isosceles triangle area|Find the area from the leg and the base|a=10; b=12
+isosceles-triangle-height|Isosceles triangle height|Find how tall an isosceles triangle stands|a=13; b=10|h S P B A
+# cylinder-surface-area-calculator
+surface-area-of-cylinder|Surface area of a cylinder|Find the outside of a tin, with its top and bottom|r=4; h=11
+# law-of-sines-calculator
+sin-triangle|Sine rule|Find a triangle's side with the sine rule|a=8; A=40; B=65
+# rectangle-length-calculator
+width-of-a-rectangle|Width of a rectangle|Find the width from the area and the length|S=96; b=12
+# rectangle-calculator
+length-width-area-rectangle|Length, width and area of a rectangle|Find a rectangle's area from its length and width|a=12; b=9
+square-feet-of-rectangle|Square feet of a rectangle|Find the square feet of a room or a rectangle|a=14 [ft]; b=11 [ft]; S=[ft²]
+surface-area-of-a-rectangle|Surface area of a rectangle|Find the flat area a rectangle covers|a=25; b=16
+# subtraction-calculator
+long-subtraction|Long subtraction|Take one large number from another|a=70032; b=4876
+# simplify-fractions-calculator
+lowest-term|Lowest terms|Bring a fraction down to its lowest terms|a=45; b=60
+# modulo-calculator
+modulo-of-negative-numbers|Modulo of negative numbers|See what a negative number gives, both common ways|a=-17; n=5
+# reciprocal-calculator
+multiplicative-inverse|Multiplicative inverse|Find the number that multiplies to 1|t=2/7
+# polar-to-cartesian-calculator
+polar-to-rectangular|Polar to rectangular|Turn a distance and an angle into x and y|r=10; A=30
+# quarter-circle-calculator
+quarter-circle-area|Quarter circle area|Find the area of a quarter of a circle|r=6
+quarter-circle-perimeter|Quarter circle perimeter|Find the edge of a quarter circle, both straight sides included|r=8|P S
+# regular-polygon-calculator
+regular-polygon-area|Area of a regular polygon|Find the area of a shape with equal sides|n=8; a=5
+regular-polygon-perimeter|Perimeter of a regular polygon|Find the distance round a shape with equal sides|n=5; a=7|P S A r R d
+# rectangular-pyramid-surface-area-calculator
+surface-area-of-a-rectangular-pyramid|Surface area of a rectangular pyramid|Find the outside of a pyramid with a rectangular base|l=8; w=5; h=6
+# square-pyramid-calculator
+right-square-pyramid|Right square pyramid|Find the volume, surface and slope of a square pyramid|a=10; h=12|V A s
+surface-area-of-square-pyramid|Surface area of a square pyramid|Find the base and four sides of a square pyramid|a=8; h=3
+# right-trapezoid-calculator
+right-trapezoid-area|Area of a right trapezoid|Find the area of a trapezoid with two right angles|a=12; b=8; h=5
+# exact-cents-calculator
+round-to-the-nearest-penny|Round to the nearest penny|Round an amount of money to two decimals|x=7.8951
+# scalene-triangle-calculator
+scalene-triangle-area|Area of a scalene triangle|Find the area of a triangle with three different sides|a=7; b=9; c=12
+# similar-triangles-calculator
+solve-similar-triangles|Solve similar triangles|Find a missing side of two triangles of the same shape|a=3; b=7.5; c=5
+triangle-scale-factor|Triangle scale factor|Find how many times larger one triangle is than another|a=5; b=8; c=7|k d r
+# sine-calculator
+sin-degrees|Sin in degrees|Find the sine of an angle in degrees|A=45
+sine-function|Sine function|Read the sine function at any angle|A=60
+sin-theta|Sin θ|Find sin θ for any angle θ|A=75
+# trigonometric-functions-calculator
+sin-cosine-tangent|Sine, cosine and tangent|Find sin, cos and tan of one angle together|A=30
+trig|Trig|Find all six trig values of an angle|A=55
+trig-degree|Trig in degrees|Work out trig values with angles in degrees|A=20|c a b
+trig-function|Trig function|Find sine, cosine, tangent and their reciprocals|A=65|d e f a b c
+# cone-slant-height-calculator
+slant-height-of-cone|Slant height of a cone|Find the length down the side of a cone|r=6; h=8
+# triangle-angle-sum-calculator
+triangle-sum-theorem|Triangle sum theorem|Find the third angle, as the three make 180°|A=35; B=85
+# triangular-prism-calculator
+volume-of-a-triangular-prism|Volume of a triangular prism|Find how much a tent-shaped prism holds|b=8; h=5; l=12
+# vector-calculator
+vector-addition|Vector addition|Add two vectors, value by value|a=3,-2,5; b=4,6,-1
+
+# gpa-calculator
+college-gpa|College GPA|Find your college GPA from grades and credit hours|g=A-, B, B+, A, C+; c=3, 4, 3, 3, 2
+# diamond-weight-calculator
+diamond-carat|Diamond carat|Estimate a diamond's carats from its size in mm|l=7.4; w=7.4; h=4.5
+# even-parity-calculator
+parity|Parity|Find the parity bit for a string of bits|b=1101001
+# pay-gap-calculator
+pay-gap-us|US pay gap|See the difference in pay between men and women in dollars|a=68000; b=56400|c g d
+# graduation-year-calculator
+graduation-by-birthday|Graduation year by birthday|Find your graduation year from when you began school|y=2014
+# days-until-new-year
+resolutions-new-year|New Year's resolutions|Count the days left to get ready for your resolutions||w n f
+
+# wire-size-calculator
+100-amp-wire-size|100 amp wire size|Find the wire for a 100 amp supply|V=240; I=100; L=15|g A v
+12v-wire-size|12V wire size|Find the wire for a 12 volt light, pump or fridge|I=10; L=4|g A v
+220v-wire-size|220V wire size|Find the wire for a 220 volt appliance|V=220; I=30; L=20|g A v
+24v-wire-size|24V wire size|Find the wire for a 24 volt system|V=24; I=15; L=8|g A v
+amp-to-wire-size|Amp to wire size|Find the wire gauge for a current in amps|V=120; I=20; L=15|g A v
+dc-wire-size|DC wire size|Find the wire for a DC circuit from its voltage drop|V=48; I=40; L=6
+# acceleration-calculator
+magnitude-of-acceleration|Magnitude of acceleration|Find how strong an acceleration is, and compare it with gravity|u=5; v=35; t=4
+# newtons-second-law-calculator
+acceleration-using-force-and-mass|Acceleration from force and mass|Link force, mass and acceleration. Choose Acceleration under Solve for|m=5; a=4
+force|Force|Find the force that gives a mass an acceleration|m=80; a=2.5
+# electrical-power-calculator
+ac-wattage|AC wattage|Find the watts of an AC appliance from volts and amps|V=120; I=8; f=0.9
+watt|Watt|Find watts from volts and amps|V=12; I=5
+# drake-equation-calculator
+alien-civilization|Alien civilization|Estimate how many civilisations could be sending signals|L=5000; i=0.2
+# snells-law-calculator
+angle-of-refraction|Angle of refraction|Find how light bends as it enters water or glass|a=30; m=1.33
+# archimedes-principle-calculator
+buoyancy-experiment|Buoyancy experiment|See whether an object floats, and how deep it sits|m=0.5; V=0.8
+# attenuation-calculator
+insertion-loss|Insertion loss|Find the loss a part or cable adds, in decibels|a=20; b=15; L=10
+# length-contraction-calculator
+barn-pole-paradox|Barn and pole paradox|See how short a fast pole looks to someone in the barn|L=20; v=80
+bug-rivet-paradox|Bug and rivet paradox|See how a fast rivet shortens before it meets the bug|L=0.01; v=95
+# black-hole-size-calculator
+schwarzschild-radius|Schwarzschild radius|Find the size a mass must shrink to for a black hole|M=1
+# air-conditioner-tons-to-kw
+ton-to-kw-converter|Ton to kW converter|Turn tons of cooling into kilowatts|t=2
+# muzzle-energy-calculator
+foot-pounds-of-energy|Foot-pounds of energy|Find a projectile's energy in foot-pounds|m=180; v=2700
+muzzle-velocity|Muzzle velocity|Link muzzle speed and energy. Choose Speed under Solve for|m=124; v=1150
+# buoyancy-calculator
+buoyant-force|Buoyant force|Find the upward push of a liquid or gas|r=1025; V=50
+# calorimetry-calculator
+thermal-equilibrium|Thermal equilibrium|Find the temperature two things settle at together|a=1; p=80; b=2; q=15
+# capacitor-charge-time-calculator
+rc-circuit|RC circuit|Find the time constant and charge time of an RC circuit|R=10000; C=100|T t f
+# damping-ratio-calculator
+critical-damping|Critical damping|Find the damping that stops a swing without bouncing|m=300; k=20000; c=3000|C z s
+# rc-filter-calculator
+cutoff-frequency|Cutoff frequency|Find where an RC filter starts to cut a signal|R=4700; C=10
+# valve-flow-coefficient-calculator
+cv-flow|Cv flow|Find a valve's Cv and Kv from flow and pressure drop|Q=30; P=4
+# sunrise-and-sunset-calculator
+sunrise|Sunrise|Find the time the sun rises on any date and place|a=28.61; b=77.21; z=5.5; d=2026-12-22
+sunrise-sunset|Sunrise sunset|Find when the sun rises and sets, and the length of the day|a=40.71; b=-74.01; z=-5; d=2026-12-22|l r t m
+sunset|Sunset|Find the time the sun sets on any date and place|a=34.05; b=-118.24; z=-8; d=2026-12-22|t r l m
+# delta-v-calculator
+ideal-rocket-equation|Ideal rocket equation|Find a rocket's change in speed from its fuel|v=4400; a=50000; b=12000
+# density-calculator
+density-mass-volume|Density, mass and volume|Find any one of density, mass and volume from the others|m=3.9; V=0.5
+# mass-from-density
+density-to-weight|Density to weight|Find what a volume weighs from its density|d=2400; V=100|W m
+volume-to-mass|Volume to mass|Turn litres into kilograms with the density|d=789; V=5
+# earth-curvature-calculator
+flat-vs-round-earth|Flat or round Earth|See how much of a far object the Earth's curve hides|d=50; h=1.7
+# orbital-velocity-calculator
+earth-orbit|Earth orbit|Find the speed and time of one orbit round the Earth|h=550|T v
+# stress-calculator
+elongation|Elongation|Find how far a rod stretches under a load|F=20000; A=200; L=2000|d e s
+# free-fall-calculator
+free-fall-distance|Free fall distance|Find how far something falls in a number of seconds|t=2
+free-fall-velocity|Free fall velocity|Find the speed after falling for a number of seconds|t=4|v h
+# free-fall-time-calculator
+free-fall-height|Free fall height|Link drop height with fall time. Choose Height under Solve for|h=50
+# frequency-bandwidth-calculator
+laser-linewidth|Laser linewidth|Turn a laser's linewidth from nm into Hz, with its coherence|l=1064; d=0.05
+# wavelength-to-frequency-calculator
+frequency-of-light|Frequency of light|Find the frequency and colour of light of a wavelength|L=650
+# wavelength-calculator
+frequency-to-wavelength|Frequency to wavelength|Turn a frequency into a wavelength for sound or radio|f=1000
+# friction-calculator
+friction-force|Friction force|Find the force needed to slide one thing over another|u=0.5; N=250
+# lever-calculator
+fulcrum|Fulcrum|Find the effort a lever needs for where its fulcrum sits|L=500; a=0.3; b=1.5
+# ideal-gas-density-calculator
+gas-density|Gas density|Find the density of a gas from pressure and temperature|M=44.01; T=298.15
+# gear-ratio-calculator
+gear-ratio-rpm|Gear ratio RPM|Find the output RPM of a pair of gears|n=3000; a=15; b=45|N r M
+gear-ratio-speed|Gear ratio speed|See how gears change speed and turning force|a=30; b=12|N M r
+transmission|Transmission|Find the ratio, speed and torque through a transmission|n=2500; T=200; a=13; b=40|M N r
+# ground-speed-calculator
+wind-correction-angle|Wind correction angle|Find how far to turn into the wind to stay on course|w=30; d=150|x h g
+# spring-rate-calculator
+helical-coil|Helical coil|Find the stiffness and index of a coil spring|d=3; D=25; n=10|C k
+spring|Spring|Find how stiff a coil spring is from its wire and coils|d=1.5; D=12; n=12
+# hydrostatic-pressure-calculator
+water-pressure-at-depth|Water pressure at depth|Find the pressure on a diver at any depth|h=30; r=1025
+# ideal-gas-law-calculator
+ideal-gas-pressure|Ideal gas pressure|Find the pressure a gas puts on its container|n=2; T=300; V=10
+# magnetic-moment-calculator
+magnetic-dipole-moment|Magnetic dipole moment|Find the dipole moment of a loop or coil of wire|I=1.5; r=0.05; N=200
+# mass-moment-of-inertia-calculator
+toilet-paper-race-mass-moment-inertia|Toilet paper race|Compare a full roll and a hollow tube rolling downhill|s=Thin ring or hoop; m=0.15; r=0.055
+# volume-from-density
+volume-to-density|Volume from mass and density|Find the space a mass takes up at a known density|m=2; d=2700
+# projectile-motion-calculator
+maximum-height-projectile-motion|Maximum height of a projectile|Find the highest point a thrown object reaches|v=25; a=60|H R t w
+projectile-motion-experiment|Projectile motion experiment|Predict where a launched ball lands, then test it|v=5; a=40; h=1
+range-projectile-motion|Range of a projectile|Find how far a thrown object travels|v=30; a=35
+time-of-flight-projectile-motion|Time of flight of a projectile|Find how long a thrown object stays in the air|v=18; a=50|t R H w
+trajectory-projectile-motion|Projectile trajectory|Follow a launch from its start to its landing|v=40; a=30; h=2|R H t w
+# mixed-air-temperature-calculator
+mixed-air|Mixed air|Find the share of outside air and the mixed temperature|a=1200; b=400; q=32|o T
+# principal-stress-calculator
+mohr-circle|Mohr's circle|Find the centre and stresses of Mohr's circle|x=80; y=-40; t=25|o m a b d
+# rms-speed-of-gas-calculator
+rms-speed|RMS speed|Find the RMS speed of gas molecules|M=32
+root-mean-square-velocity|Root mean square velocity|Find the root mean square velocity from temperature|T=273.15; M=4
+# simple-pendulum-calculator
+pendulum-frequency|Pendulum frequency|Find how many swings a pendulum makes each second|L=0.25|f T
+pendulum-period|Pendulum period|Find how long one full swing takes|L=2
+# photon-energy-calculator
+wavelength-to-energy|Wavelength to energy|Turn a wavelength of light into energy in eV and joules|L=400
+# piston-force-calculator
+pneumatic-cylinder-force|Pneumatic cylinder force|Find the push and pull of an air cylinder|P=7; d=80; r=25
+# pressure-calculator
+pounds-per-square-inch|Pounds per square inch|Find the pressure in psi from a force and an area|F=50 [lbf]; A=2 [in²]; P=[psi]
+# torsional-stiffness-calculator
+rotational-stiffness|Rotational stiffness|Find how strongly a shaft resists twisting|D=30; L=0.5
+# space-travel-calculator
+ufo-travel|UFO travel|See how long a visit from another star would take|d=39; a=2
+# watts-to-amps-calculator
+wattage-to-amperage|Wattage to amperage|Find the amps an appliance draws from its wattage|P=2200; V=230
+# wave-speed-calculator
+wave-velocity|Wave velocity|Find a wave's velocity from frequency and wavelength|f=50; L=6.8
+
+# triathlon-time-calculator
+triathlon|Triathlon|Plan your triathlon finish time from your paces|r=Sprint; b=27; p=5:50
+# bike-speed-calculator
+bike-cadence-and-speed-calculator|Bike cadence and speed calculator|Find your speed from cadence and gears|c=80; f=34; r=19
+# save-percentage-calculator
+goalie-save-percentage|Goalie save percentage|Find the share of shots a goalie stopped|s=42; g=3
+# maximum-heart-rate-calculator
+max-heart-rate|Max heart rate|Find your highest heart rate from your age|a=45; f=Simple (220 − age)
+# hiking-time-calculator
+hiking|Hiking|Plan the time and calories of a hike|d=16; u=900|T c W
+# absolute-uncertainty-calculator
+uncertainty|Uncertainty|Find the range a measurement could lie in|v=9.81; r=1.5|i u
+# order-numbers-calculator
+least-to-greatest|Least to greatest|Put numbers in order from least to greatest|a=14,3,27,9,-2
+least-to-greatest-decimals|Least to greatest decimals|Put decimals in order, smallest first|a=0.7,0.07,0.77,0.707
+order-from-least-to-greatest|Order from least to greatest|Sort a list of whole numbers and fractions of them|a=5.5,2,11,-4,8
+ordering-decimals|Ordering decimals|Sort decimals of different lengths|a=3.14,3.4,3.041,3.104
+ordering-numbers|Ordering numbers|Sort any list of numbers|a=101,11,110,1001,10
+# coefficient-of-variation-calculator
+dispersion|Dispersion|See how widely a set of values is spread|a=12,15,9,20,14|s c m
+relative-standard-deviation|Relative standard deviation|Find the spread as a percent of the average|a=10.1,9.8,10.3,10
+# correlation-calculator
+pearson-correlation|Pearson correlation|Find Pearson's r for two lists of numbers|x=10,20,30,40,50; y=12,25,31,38,52
+# quartiles-calculator
+quartile|Quartile|Split a list of numbers into quarters|a=2,4,4,5,7,9,11,12|M Q T I
+third-quartile|Third quartile|Find the value three quarters of the way up|a=6,7,15,36,39,40,41,42,43,47,49|T Q M I
+# z-test-calculator
+hypothesis-testing|Hypothesis testing|Test whether a sample's average differs from a claim|x=104; m=100; s=15; n=50|r p z
+# outliers-calculator
+outlier|Outlier|Find values that sit far from the rest|a=10,12,11,13,12,35
+upper-fence|Upper fence|Find the limit above which values are outliers|a=5,7,8,9,10,12,30|u l o
+upper-lower-fence|Upper and lower fence|Find both limits for spotting outliers|a=1,14,15,16,17,18,34|l u o
+# margin-of-error-calculator
+sampling-error|Sampling error|Find how far a survey result may be from the truth|n=400; p=60
+# range-calculator
+min-max|Min max|Find the smallest and largest of a list|a=23,8,42,15,4,16|s l r
+# pie-chart-percentage-calculator
+pie-chart-angle|Pie chart angle|Find the angle of each slice of a pie chart|a=12,18,30|g p
+# standard-error-calculator
+standard-deviation-sample-mean|Standard deviation of the sample mean|Find how much a sample's average varies|s=12; n=36
+# mann-whitney-u-test-calculator
+wilcoxon-rank-sum-test|Wilcoxon rank-sum test|Compare two groups by the ranks of their values|a=8,9,12,14,17; b=5,6,7,10,11|w z p u
+
+# molar-mass-calculator
+molecular-weight|Molecular weight|Find the molecular weight of any chemical formula
+# unit-converter
+conversion-calculator|Conversion calculator|Convert length, weight, temperature, area, volume and more
+measurement-converter|Measurement converter|Turn one measurement into another unit
+# dice-roller
+10-sided-dice-roller|10-sided dice roller|Roll one or more ten-sided dice|start=1d10
+2-dice-roller|2 dice roller|Roll two dice and see both and their total|start=2d6
+4-sided-dice-roller|4-sided dice roller|Roll a four-sided die|start=1d4
+6-sided-dice-roller|6-sided dice roller|Roll an ordinary six-sided die|start=1d6
+custom-dice-roller|Custom dice roller|Roll any mix of dice with a bonus|start=3d8+2
+d100-dice-roller|D100 dice roller|Roll a hundred-sided die for a percentage|start=1d100
+d20-dice-roller|D20 dice roller|Roll a twenty-sided die|start=1d20
+dice|Dice|Roll dice and see the average, lowest and highest total|start=5d6
+dnd-dice-roller|DnD dice roller|Roll checks, damage and advantage for Dungeons & Dragons|start=1d20+5
+random-dice-roller|Random dice roller|Roll fair random dice with one press|start=4d6

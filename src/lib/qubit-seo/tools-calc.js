@@ -209,8 +209,8 @@ export const CALC_SEO = {
     title: "Password generator: strong random passwords",
     steps: ["Choose the length.", "Pick letters, numbers and symbols.", "Copy the password into your password manager."],
     faq: [
+      ["Should I use one password everywhere?", "No. Use a new one for each account, so one leak does not open the others."],
       ["How long should a password be?", "At least 16 characters for important accounts. Longer is stronger."],
-      ["Is the password sent anywhere?", "No. It's made on your device from the browser's secure random generator."],
     ],
   },
   // ─── Share ───
@@ -226,7 +226,7 @@ export const CALC_SEO = {
     title: "URL shortener: short links without an account",
     steps: ["Paste the long link.", "Make the short link.", "Copy it, or share its QR code."],
     faq: [
-      ["Where are my short links kept?", "In this browser. There's no account and no server list of your links."],
+      ["What is the portable link?", "A longer link that holds the whole address inside it, so it opens on any device."],
       ["Will the link work on other devices?", "Make a portable link: the address travels inside the link, so it opens on any device. Whoever opens it sees where it goes before continuing."],
     ],
   },

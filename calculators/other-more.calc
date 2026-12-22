@@ -1,0 +1,274 @@
+@conversion.pressure gauge #0369a1
+*atm-conversion|atm converter|Turn atmospheres into pascals, bar, psi and mmHg|atm 1|kPa, bar, psi, mmHg, Pa
+*barometric-pressure-conversion|Barometric pressure converter|Turn air pressure from hPa into inches and millimetres of mercury|hPa 1013.25|inHg, mmHg, kPa, atm, psi
+*kpa-conversion|kPa converter|Turn kilopascals into psi, bar, atmospheres and more|kPa 100|psi, bar, atm, mmHg, Pa
+*mpa-conversion|MPa converter|Turn megapascals into psi, bar and kilopascals|MPa 1|psi, bar, kPa, ksi, atm
+*pascal-conversion|Pascal converter|Turn pascals into larger units of pressure|Pa 1000|kPa, hPa, bar, psi, atm
+*pressure-unit-conversion|Pressure unit converter|See one pressure in bar in every common unit|bar 1|psi, kPa, MPa, atm, mmHg, inHg, Pa
+*psi-conversion|psi converter|Turn psi into bar, kilopascals and more|psi 32|bar, kPa, atm, MPa, mmHg
+
+@conversion.length ruler #7c3aed
+*distance-converter|Distance converter|Turn kilometres into miles, metres, yards and feet|km 5|mi, m, yd, ft
+*meter-conversion|Metre converter|Turn metres into feet, inches, yards and more|m 1|ft, in, yd, cm, mm, km
+*mile-conversion|Mile converter|Turn miles into kilometres, metres, yards and feet|mi 1|km, m, yd, ft
+*yard-conversion|Yard converter|Turn yards into metres, feet and inches|yd 1|m, ft, in, cm, mi
+*imperial-to-metric-conversion|Imperial to metric converter|Turn feet into metres, centimetres and millimetres|ft 6|m, cm, mm, km
+*metric-to-imperial-conversion|Metric to imperial converter|Turn centimetres into inches, feet and yards|cm 180|in, ft, yd, mi
+*metric-to-standard-converter|Metric to standard converter|Turn millimetres into US standard inches and feet|mm 25|in, ft, yd
+*metric-converter|Metric converter|Move a length between millimetres, metres and kilometres|m 1|mm, cm, km
+|Imperial|Turn feet, inches, pounds and ounces into metric|imperial imperial-converter
+f Feet 5; i Inches 9; p Pounds 150; o? Ounces 0
+m Length in metres = (f*12+i)*0.0254
+c Length in centimetres = (f*12+i)*2.54
+k Weight in kilograms = (p+o/16)*0.45359237
+? 1.7526
+|Quantity converter|Turn pieces into pairs, dozens, gross, reams and scores|quantity-converter
+n Pieces 144; u Counted in {Pieces:1|Pairs:2|Dozens:12|Scores:20|Baker's dozens:13|Gross:144|Reams of paper:500|Great gross:1728}
+: N = n*u
+a Pieces = N
+b Pairs = N/2
+c Dozens = N/12
+d Scores = N/20
+e Gross = N/144
+f Reams = N/500
+|CGS system of units|Turn CGS units such as dynes, ergs and gauss into SI units|cgs-system-of-units
+v Amount 1; u CGS unit {Dyne (force)|Erg (energy)|Gauss (magnetic field)|Barye (pressure)|Poise (viscosity)|Stokes (flow)|Gal (acceleration)|Maxwell (magnetic flux)|Kayser (waves per cm)}
+: k = {D:[1e-5,"newtons"],E:[1e-7,"joules"],G:[1e-4,"teslas"],B:[0.1,"pascals"],P:[0.1,"pascal seconds"],S:[1e-4,"square metres a second"],M:[1e-8,"webers"],K:[100,"per metre"]}
+: q = u.startsWith("Gal") ? [0.01,"metres a second squared"] : k[u[0]]
+r In SI units = `${num(v*q[0],8)} ${q[1]}`
+o One CGS unit = `${num(q[0],8)} ${q[1]}`
+? 0.00001 newtons
+|Dimensional analysis|Change units step by step with conversion factors|dimensional-analysis
+v Starting value 60; a Unit you have "miles"; b Unit you want "feet"; m Units you want 5280; n In this many units you have 1; c? Second unit on the bottom "hour"; d? New bottom unit "second"; e? New bottom units in one old one 3600
+: two = String(c).trim()&&String(d).trim()&&e>0
+r Answer = `${num(v*m/n/(two?e:1),8)} ${b}${two?` per ${d}`:""}`
+w Working = `${num(v)} ${a}${two?`/${c}`:""} × (${num(m)} ${b} ÷ ${num(n)} ${a})${two?` × (1 ${c} ÷ ${num(e)} ${d})`:""}`
+? 88 feet per second
+
+@text.fonts penSquare #9333ea
+|Uppercase to lowercase converter|Turn capital letters into small ones, or keep the first of each sentence|uppercase-to-lowercase
+t Your text ""PLEASE STOP SHOUTING. THANK YOU.""
+l Lowercase = t.toLowerCase()
+s With capitals at the start of sentences = t.toLowerCase().replace(/(^|[.!?]\s+)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())
+n Letters changed = [...t].filter(c=>c!==c.toLowerCase()).length
+? please stop shouting. thank you.
+
+@everyday.age user #db2777
+|Age in years|Find your age in full years and as a decimal|age-in-years
+b Date of birth @1998-04-12; d On this date @today
+: ok = need(day(d)>=day(b),"The birth date must come first.")
+y Age in years = ymd(day(b),day(d))[0]
+e As a decimal = num((day(d)-day(b))/365.2425,5)
+m In months = ymd(day(b),day(d))[0]*12+ymd(day(b),day(d))[1]
+|How old am I|See your age today, and when your next birthday comes|how-old-am-i
+b Date of birth @2000-07-20; d Today @today
+: ok = need(day(d)>=day(b),"The birth date must come first.")
+a You are = ymdText(day(b),day(d))
+n Days until your next birthday = nextDate(day(d),+b.slice(5,7),+b.slice(8,10))-day(d)
+w You were born on a = longDate(day(b)).split(/[ ,]/)[0]
+t Days lived = day(d)-day(b)
+|Birthday countdown|Count the days until a birthday and see the age it brings|birthday-countdown
+b Date of birth @2015-09-14; d From @today
+: n = nextDate(day(d),+b.slice(5,7),+b.slice(8,10))
+k Days to go = n-day(d)
+w Birthday falls on = longDate(n)
+a Age on that day = dateOf(n).getUTCFullYear()-Number(b.slice(0,4))
+s Weeks to go = (n-day(d))/7
+
+@everyday.dates calendar #0d9488
+|Countdown|Count down the days, weeks and months to a date|countdown
+e Date you wait for @2027-12-31; d From @today
+k Days left = day(e)-day(d)
+w Weeks left = (day(e)-day(d))/7
+t In years, months and days = day(e)>=day(d) ? ymdText(day(d),day(e)) : "That date has passed"
+|Date countdown|Count the days and the working days to a date|date-countdown
+e Date @2027-06-30; d From @today
+: ok = need(day(e)>=day(d),"That date has passed.")
+k Days left = day(e)-day(d)
+b Working days left, Monday to Friday = workdays(day(d),day(e))
+w It is a = longDate(day(e)).split(/[ ,]/)[0]
+|Day countdown|See how many sleeps are left until a day|day-countdown
+e Day @2027-12-25; d From @today
+: ok = need(day(e)>=day(d),"That day has passed.")
+k Sleeps left = day(e)-day(d)
+h Hours left = (day(e)-day(d))*24
+n Weekends in between = Array.from({length:min(40000,day(e)-day(d))},(_,i)=>dateOf(day(d)+i).getUTCDay()===6).filter(Boolean).length
+|Days until|Find the days until a holiday or any other date|days-until
+h Day {New Year's Day|Valentine's Day|Easter Sunday|Halloween|Christmas Day|Another date}; o Another date @2027-08-01; d From @today
+: t = day(d)
+: y = dateOf(t).getUTCFullYear()
+: g = {N:[1,1],V:[2,14],H:[10,31],C:[12,25]}[h[0]]
+: n = h[0]==="A" ? day(o) : h[0]==="E" ? (easterDay(y)>=t ? easterDay(y) : easterDay(y+1)) : nextDate(t,g[0],g[1])
+k Days until then = n-t
+w Date = longDate(n)
+s Weeks until then = (n-t)/7
+|Calendar|See the weekday, week number and day of the year for any date|calendar
+d Date @today
+: n = day(d)
+: y = dateOf(n).getUTCFullYear()
+: th = n+4-(dateOf(n).getUTCDay()||7)
+w Date in full = longDate(n)
+k Week number = floor((th-day(`${dateOf(th).getUTCFullYear()}-01-01`))/7)+1
+o Day of the year = n-day(`${y}-01-01`)+1
+l Days left in the year = day(`${y}-12-31`)-n
+p Leap year = y%4===0&&(y%100!==0||y%400===0) ? "Yes" : "No"
+
+@everyday.fun gift #be185d
+|The Lord of the Rings marathon|Plan a Lord of the Rings marathon with breaks|lord-of-the-rings
+a Film lengths in minutes #228,235,263; b Break after each film in minutes 20; s Start @09:00
+t Time in all = hm(sum(a)+b*(a.length-1))
+e You finish at = clock(mins(s)+sum(a)+b*(a.length-1))
+f Watching time = hm(sum(a))
+! The lengths are the extended editions. For the cinema versions use 178, 179, 201.
+? 12 h 46 min
+|Oscar marathon|Plan how to see every nominated film before the ceremony|oscar-marathon
+n Films to watch 10; m Average length in minutes 130; d Days until the ceremony 21
+t Watching time = hm(n*m)
+p Films a week = n/d*7
+q Minutes a day = n*m/d
+? 21 h 40 min
+|Star Wars marathon|Plan a Star Wars marathon with breaks and sleep|star-wars-marathon
+a Film lengths in minutes #136,142,140,121,124,131,138,152,142; b Break after each film in minutes 15; h Hours you watch each day 12; s Start @10:00
+t Time in all = hm(sum(a)+b*(a.length-1))
+d Days it takes = ceil((sum(a)+b*(a.length-1))/60/h)
+f Watching time = hm(sum(a))
+e Finish if you never stop = clock(mins(s)+sum(a)+b*(a.length-1))
+! The list holds episodes 1 to 9. Add 133 and 135 for Rogue One and Solo.
+? 22 h 26 min
+
+@health.conditions shieldCheck #15803d
+|Sobriety|Count your days sober and the money you have kept|sobriety
+s Sober since @2026-06-01; d Today @today; m? Spent on it each week before [$] 40
+: n = need(day(d)>=day(s),"The start date must come first.")&&day(d)-day(s)
+k Days sober = n
+t That is = ymdText(day(s),day(d))
+v Money kept [$] = m*n/7
+x Next milestone = (q=>q ? `${q} days, in ${plural(q-n,"day")}` : `${floor(n/365)+1} years`)([1,7,14,30,60,90,180,270,365,500,730,1000].find(q=>q>n))
+! If stopping makes you shake, sweat or feel confused, get medical help at once: alcohol withdrawal can be dangerous.
+
+@everyday.sizes ruler #0891b2
+|US to UK shoe size|Turn a US shoe size into UK and EU sizes|us-uk-shoe-size
+k Sizes for {Men:0|Women:1}; s US size 9
+: T = [[5,6.5,4.5,37.5],[5.5,7,5,38],[6,7.5,5.5,38.5],[6.5,8,6,39],[7,8.5,6.5,40],[7.5,9,7,40.5],[8,9.5,7.5,41],[8.5,10,8,42],[9,10.5,8.5,42.5],[9.5,11,9,43],[10,11.5,9.5,44],[10.5,12,10,44.5],[11,12.5,10.5,45],[11.5,13,11,45.5],[12,13.5,11.5,46],[13,14.5,12.5,47]]
+: r = T.find(q=>q[k]===s)||fail(`US sizes here run from ${T[0][k]} to ${T.at(-1)[k]}, in halves.`)
+u UK size = r[2]
+e EU size = r[3]
+o US size for the other cut = r[1-k]
+! Makers differ, so check the brand's own chart too.
+? 8.5
+|UK to US shoe size|Turn a UK shoe size into US and EU sizes|uk-us-shoe-size
+s UK size 8
+: T = [[5,6.5,4.5,37.5],[5.5,7,5,38],[6,7.5,5.5,38.5],[6.5,8,6,39],[7,8.5,6.5,40],[7.5,9,7,40.5],[8,9.5,7.5,41],[8.5,10,8,42],[9,10.5,8.5,42.5],[9.5,11,9,43],[10,11.5,9.5,44],[10.5,12,10,44.5],[11,12.5,10.5,45],[11.5,13,11,45.5],[12,13.5,11.5,46],[13,14.5,12.5,47]]
+: r = T.find(q=>q[2]===s)||fail("UK sizes here run from 4.5 to 12.5, in halves.")
+m US men's size = r[0]
+w US women's size = r[1]
+e EU size = r[3]
+! Makers differ, so check the brand's own chart too.
+? 8.5
+|US to EU shoe size|Turn a US shoe size into an EU size|us-eu-shoe-size
+k Sizes for {Women:1|Men:0}; s US size 8
+: T = [[5,6.5,4.5,37.5],[5.5,7,5,38],[6,7.5,5.5,38.5],[6.5,8,6,39],[7,8.5,6.5,40],[7.5,9,7,40.5],[8,9.5,7.5,41],[8.5,10,8,42],[9,10.5,8.5,42.5],[9.5,11,9,43],[10,11.5,9.5,44],[10.5,12,10,44.5],[11,12.5,10.5,45],[11.5,13,11,45.5],[12,13.5,11.5,46],[13,14.5,12.5,47]]
+: r = T.find(q=>q[k]===s)||fail(`US sizes here run from ${T[0][k]} to ${T.at(-1)[k]}, in halves.`)
+e EU size = r[3]
+u UK size = r[2]
+! Makers differ, so check the brand's own chart too.
+? 39
+|EU to US shoe size|Turn an EU shoe size into US and UK sizes|eu-us-shoe-size
+s EU size 42
+: T = [[5,6.5,4.5,37.5],[5.5,7,5,38],[6,7.5,5.5,38.5],[6.5,8,6,39],[7,8.5,6.5,40],[7.5,9,7,40.5],[8,9.5,7.5,41],[8.5,10,8,42],[9,10.5,8.5,42.5],[9.5,11,9,43],[10,11.5,9.5,44],[10.5,12,10,44.5],[11,12.5,10.5,45],[11.5,13,11,45.5],[12,13.5,11.5,46],[13,14.5,12.5,47]]
+: r = need(s>=37&&s<=47.5,"EU sizes here run from 37 to 47.")&&T.reduce((a,b)=>abs(b[3]-s)<abs(a[3]-s)?b:a)
+m US men's size = r[0]
+w US women's size = r[1]
+u UK size = r[2]
+! Makers differ, so check the brand's own chart too.
+? 8.5
+
+@health.body scale #0f766e
+|BMI for men|Find a man's BMI, and the weight that would be healthy for his height|bmi-men
+h Height [cm] 178; w Weight [kg] 82; a? Waist [cm] 92
+b BMI = w/(h/100)^2
+g What it means = band(w/(h/100)^2,[18.5,"Underweight"],[25,"Healthy weight"],[30,"Overweight"],["Obese"])
+r Healthy weight = `${num(18.5*(h/100)^2,3)} to ${num(24.9*(h/100)^2,3)} kg`
+t Waist = a ? band(a,[94,"Below the level where risk rises for men"],[102,"Raised risk for men (94 cm or more)"],["High risk for men (102 cm or more)"]) : ""
+! BMI cannot tell muscle from fat, so very muscular men can score high while healthy.
+? 25.8806
+|BMI for women|Find a woman's BMI, and the weight that would be healthy for her height|bmi-women
+h Height [cm] 164; w Weight [kg] 62; a? Waist [cm] 76
+b BMI = w/(h/100)^2
+g What it means = band(w/(h/100)^2,[18.5,"Underweight"],[25,"Healthy weight"],[30,"Overweight"],["Obese"])
+r Healthy weight = `${num(18.5*(h/100)^2,3)} to ${num(24.9*(h/100)^2,3)} kg`
+t Waist = a ? band(a,[80,"Below the level where risk rises for women"],[88,"Raised risk for women (80 cm or more)"],["High risk for women (88 cm or more)"]) : ""
+! Do not use this in pregnancy: there is a separate page for that.
+? 23.0518
+|Navy body fat|Find body fat from tape measurements, the US Navy way|navy-body-fat
+g Sex {Man:1|Woman:0}; h Height [cm] 178; n Neck [cm] 38; w Waist [cm] 88; p? Hips, for women [cm] 100
+: q = g ? w-n : w+p-n
+: ok = need(q>0,"The waist must be larger than the neck.")
+F Body fat [%] = g ? 495/(1.0324-0.19077*log10(q)+0.15456*log10(h))-450 : 495/(1.29579-0.35004*log10(q)+0.22100*log10(h))-450
+! Measure without pulling the tape tight: men at the navel, women at the narrowest part of the waist.
+
+@health.pregnancy calendar #db2777
+|BMI in pregnancy|Find your BMI from before pregnancy and the weight gain advised for it|bmi-in-pregnancy
+h Height [cm] 165; w Weight before pregnancy [kg] 60
+: b = w/(h/100)^2
+B BMI before pregnancy = b
+g Advised gain in all = band(b,[18.5,"12.5 to 18 kg (28 to 40 lb)"],[25,"11.5 to 16 kg (25 to 35 lb)"],[30,"7 to 11.5 kg (15 to 25 lb)"],["5 to 9 kg (11 to 20 lb)"])
+k What the BMI means = band(b,[18.5,"Underweight"],[25,"Healthy weight"],[30,"Overweight"],["Obese"])
+! These are the US Institute of Medicine ranges for one baby. Your midwife or doctor may set another goal.
+? 22.0386
+|Excessive weight gain in pregnancy|See whether your weight gain so far is above the advised range|excessive-weight-gain-pregnancy
+h Height [cm] 165; w Weight before pregnancy [kg] 60; n Weight now [kg] 72; k Weeks pregnant 28
+: b = w/(h/100)^2
+: ok = need(k>=1&&k<=42,"Weeks run from 1 to 42.")
+: R = band(b,[18.5,[0.44,0.58]],[25,[0.35,0.5]],[30,[0.23,0.33]],[[0.17,0.27]])
+: lo = min(k,13)/13*0.5+max(0,k-13)*R[0]
+: hi = min(k,13)/13*2+max(0,k-13)*R[1]
+s Your gain is = n-w>hi ? "Above the advised range" : n-w<lo ? "Below the advised range" : "Within the advised range"
+g Gain so far [kg] = n-w
+r Advised by now = `${num(lo,2)} to ${num(hi,3)} kg`
+! Do not diet in pregnancy without advice. A sudden gain with swelling, headache or trouble seeing needs a doctor the same day.
+? Above the advised range
+|How to maintain weight in pregnancy|See the weekly gain advised from now until the birth|how-to-maintain-weight-in-pregnancy
+h Height [cm] 165; w Weight before pregnancy [kg] 60; n Weight now [kg] 66; k Weeks pregnant 22
+: b = w/(h/100)^2
+: ok = need(k>=1&&k<40,"Weeks run from 1 to 39.")
+: R = band(b,[18.5,[12.5,18]],[25,[11.5,16]],[30,[7,11.5]],[[5,9]])
+t Weight at the birth to aim for = `${num(w+R[0],4)} to ${num(w+R[1],4)} kg`
+p Gain each week from now = n>w+R[1] ? "You are past the range: ask your midwife" : `${num(max(0,w+R[0]-n)/(40-k),2)} to ${num((w+R[1]-n)/(40-k),2)} kg`
+g Gain so far [kg] = n-w
+! For one baby, from the US Institute of Medicine ranges. Ask your midwife or doctor before you change what you eat.
+? 71.5 to 76 kg
+|Twin pregnancy weight gain|Find the weight gain advised when you expect twins|twin-pregnancy-weight-gain
+h Height [cm] 165; w Weight before pregnancy [kg] 62
+: b = w/(h/100)^2
+g Advised gain in all = band(b,[18.5,"No agreed range: ask your doctor"],[25,"17 to 25 kg (37 to 54 lb)"],[30,"14 to 23 kg (31 to 50 lb)"],["11 to 19 kg (25 to 42 lb)"])
+B BMI before pregnancy = b
+t Weight at the birth = b<18.5 ? "Ask your doctor" : band(b,[25,`${num(w+17,4)} to ${num(w+25,4)} kg`],[30,`${num(w+14,4)} to ${num(w+23,4)} kg`],[`${num(w+11,4)} to ${num(w+19,4)} kg`])
+! These are provisional US Institute of Medicine ranges for twins at 37 to 42 weeks.
+? 17 to 25 kg (37 to 54 lb)
+|EDD|Find the expected date of delivery from a period, conception or IVF|edd
+k Count from {First day of the last period:280|Conception:266|IVF, day 3 transfer:263|IVF, day 5 transfer:261}; d That date @2026-09-10; c? Cycle length, if counting from a period 28
+E Expected date of delivery = longDate(day(d)+k+(k===280 ? c-28 : 0))
+a Baby is at full term from = longDate(day(d)+k+(k===280 ? c-28 : 0)-21)
+! Only about 1 baby in 20 comes on the day itself.
+? Thursday, 17 June 2027
+
+@sports.heart heart #dc2626
+|Karvonen formula|Find training heart rates from your age and resting pulse|karvonen-formula
+a Age 35; r Resting pulse 60; i Effort [%] 70; m? Highest pulse, if you know it
+: M = m || 220-a
+: ok = need(M>r,"The resting pulse must be below the highest pulse.")
+T Target pulse = r+(M-r)*i/100
+v Heart rate reserve = M-r
+table Zones = table(["Effort","Pulse"],[50,60,70,80,90].map(p=>[`${p} to ${p+10}%`,`${round(r+(M-r)*p/100)} to ${round(r+(M-r)*(p+10)/100)}`]))
+~ target = resting + (highest − resting) × effort
+? 147.5
+
+@sports.running activity #ea580c
+|Running pace|Find your pace and speed from distance and time|running-pace
+d Distance [km] 10; t Time "50:00"
+p Pace per kilometre = hms(secs(t)/d)
+m Pace per mile = hms(secs(t)/d*1.609344)
+s Speed [km/h] = d*3600/secs(t)
+table Finish times at this pace = table(["Race","Time"],[["5 km",5],["10 km",10],["Half marathon",21.0975],["Marathon",42.195]].map(([n,k])=>[n,hms(secs(t)/d*k)]))
+? 5:00

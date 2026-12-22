@@ -1,0 +1,687 @@
+& present-value-calculator pv
+
+@finance.profit barChart #047857
+|Profit|Find profit from sales and costs|profit
+r Sales [$] 50000; c Costs [$] 35000
+p Profit [$] = r-c
+m Profit margin [%] = (r-c)/r*100
+? 15000
+|Revenue|Find money from sales|revenue sales
+p Price of one [$] 25; q Sold 400; d? Discounts and returns [$] 0
+r Revenue [$] = p*q-d
+? 10000
+|Price and quantity|Find the price that brings most profit|price-quantity optimal-price
+a Highest price anyone pays [$] 100; b Price drop for each one sold [$] 0.5; c Cost of one [$] 20; f? Fixed costs [$] 1000
+p Best price [$] = (a+c)/2
+q Sold at that price = (a-c)/(2*b)
+m Profit [$] = (a-c)^2/(4*b)-f
+? 60
+|Gross margin|Find the share of sales left after goods|gross-margin
+r Sales [$] 200; c Cost of the goods [$] 120
+m Gross margin [%] = (r-c)/r*100
+p Gross profit [$] = r-c
+? 40
+|Markup|Find a price from cost and markup|markup
+c Cost [$] 50; k Markup [%] 60
+p Price [$] = c*(1+k/100)
+m Margin [%] = k/(100+k)*100
+g Profit [$] = c*k/100
+? 80
+|Markdown|Find the price after a markdown|markdown
+p Price [$] 80; k Markdown [%] 25
+n New price [$] = p*(1-k/100)
+s Saved [$] = p*k/100
+? 60
+|Margin from two prices|Find margin and markup from cost and price|margin-2-sets
+c Cost [$] 60; p Price [$] 100; d? Second cost [$] 45; q? Second price [$] 80
+a First margin [%] = (p-c)/p*100
+b Second margin [%] = (q-d)/q*100
+t Both together [%] = (p-c+q-d)/(p+q)*100
+? 40
+|Margin and discount|See what a discount does to profit|margin-discount
+c Cost [$] 60; p Price [$] 100; d Discount [%] 10
+m New margin [%] = (p*(1-d/100)-c)/(p*(1-d/100))*100
+o Old margin [%] = (p-c)/p*100
+x Extra sales needed to earn the same [%] = ((p-c)/(p*(1-d/100)-c)-1)*100
+? 33.33
+|Margin and VAT|Find a price with margin and VAT|margin-and-vat
+c Cost [$] 60; m Margin [%] 40; v VAT [%] 20
+g Price with VAT [$] = c/(1-m/100)*(1+v/100)
+n Price without VAT [$] = c/(1-m/100)
+? 120
+|Margin and sales tax|Find a price with margin and sales tax|margin-sales-tax
+c Cost [$] 60; m Margin [%] 40; t Sales tax [%] 8
+g Price with tax [$] = c/(1-m/100)*(1+t/100)
+n Price without tax [$] = c/(1-m/100)
+? 108
+|Contribution margin|Find what each sale adds|contribution-margin
+p Price [$] 50; v Cost of each one [$] 30; q? Sold 1000
+c Contribution margin [$] = p-v
+r As a share [%] = (p-v)/p*100
+t In total [$] = (p-v)*q
+? 20
+|Break-even|Find how many to sell to cover costs|break-even
+f Fixed costs [$] 10000; p Price [$] 50; v Cost of each one [$] 30; g? Profit wanted [$] 0
+q Sell at least = ceil((f+g)/(p-v)-1e-9)
+s Sales needed [$] = (f+g)/(p-v)*p
+? 500
+|Marginal cost|Find the cost of one more|marginal-cost
+a Cost before [$] 10000; b Cost after [$] 10800; p Made before 1000; q Made after 1100
+m Marginal cost [$] = (b-a)/(q-p)
+? 8
+|Marginal revenue|Find the money from one more sale|marginal-revenue
+a Sales money before [$] 10000; b Sales money after [$] 10900; p Sold before 1000; q Sold after 1100
+m Marginal revenue [$] = (b-a)/(q-p)
+? 9
+|Average fixed cost|Share fixed costs over what you make|average-fixed-cost
+f Fixed costs [$] 10000; q Made 2000
+a Average fixed cost [$] = f/q
+? 5
+|Average variable cost|Share changing costs over what you make|avc
+v Costs that change [$] 12000; q Made 2000
+a Average variable cost [$] = v/q
+? 6
+|Cost function|Find total cost for any amount|cost-function
+f Fixed costs [$] 5000; v Cost of each one [$] 12; q Made 1000
+c Total cost [$] = f+v*q
+a Average cost [$] = (f+v*q)/q
+? 17000
+|High-low method|Split costs into fixed and changing|high-low-method
+a Most made 1000; b Cost then [$] 15000; c Least made 400; d Cost then [$] 9000
+v Cost of each one [$] = (b-d)/(a-c)
+f Fixed costs [$] = b-(b-d)/(a-c)*a
+? 10
+|Cost of goods sold|Find what the goods you sold cost|cogs
+b Stock at the start [$] 20000; p Bought [$] 50000; e Stock at the end [$] 15000
+c Cost of goods sold [$] = b+p-e
+? 55000
+|EBIT|Find profit before interest and tax|ebit
+r Sales [$] 500000; c Cost of goods [$] 300000; o Running costs [$] 120000
+e EBIT [$] = r-c-o
+? 80000
+|EBITDA|Find profit before interest, tax and wear|ebitda
+n Net profit [$] 60000; i Interest [$] 10000; t Taxes [$] 20000; d Depreciation [$] 15000; a? Amortization [$] 5000
+e EBITDA [$] = n+i+t+d+a
+? 110000
+|EBITDA margin|Compare EBITDA with sales|ebitda-margin
+e EBITDA [$] 110000; r Sales [$] 500000
+m EBITDA margin [%] = e/r*100
+? 22
+|EBITDA multiple|Compare a company's price with EBITDA|ebitda-multiple
+v Enterprise value [$] 880000; e EBITDA [$] 110000
+m Multiple = v/e
+? 8
+|EBT|Find profit before tax|ebt
+e EBIT [$] 80000; i Interest [$] 10000
+b EBT [$] = e-i
+? 70000
+|Net income|Find profit after all costs|net-income
+r Sales [$] 500000; c Cost of goods [$] 300000; o Running costs [$] 120000; i? Interest [$] 10000; t Tax rate [%] 25
+n Net income [$] = (r-c-o-i)*(1-t/100)
+? 52500
+|Operating margin|Find the share of sales left after running costs|operating-margin
+e Operating profit [$] 80000; r Sales [$] 500000
+m Operating margin [%] = e/r*100
+? 16
+|Net profit margin|Find the share of sales you keep|net-profit-margin
+n Net profit [$] 52500; r Sales [$] 500000
+m Net profit margin [%] = n/r*100
+? 10.5
+|NOPAT|Find operating profit after tax|nopat
+e Operating profit [$] 80000; t Tax rate [%] 25
+n NOPAT [$] = e*(1-t/100)
+? 60000
+|Accounting profit|Find profit with the costs you paid|accounting-profit
+r Sales [$] 100000; c Costs paid [$] 70000
+p Accounting profit [$] = r-c
+? 30000
+|Economic profit|Count the chances you gave up too|economic-profit
+r Sales [$] 100000; c Costs paid [$] 70000; o What you could earn elsewhere [$] 25000
+p Economic profit [$] = r-c-o
+? 5000
+|Opportunity cost|Compare two choices|opportunity-cost
+P Money [$] 10000; a Return of your choice [%] 4; b Return of the other [%] 7; n Years 10
+o Opportunity cost [$] = P*(1+b/100)^n-P*(1+a/100)^n
+? 4869
+|Lemonade stand|Plan a lemonade stand|lemonade-stand
+p Price of a cup [$] 1; c Cost of a cup [$] 0.3; q Cups sold 80; f? Stand and signs [$] 15
+r Profit [$] = q*(p-c)-f
+b Cups to break even = ceil(f/(p-c)-1e-9)
+? 41
+|Cost of doing business|Find what each working hour must earn|cost-of-doing-business
+c Costs a year [$] 40000; y Pay you want [$] 60000; h Hours to bill a year 1200
+r Needed for an hour [$] = (c+y)/h
+? 83.33
+|Business budget|Plan money in and out|business-budget
+r Sales a month [$] 20000; f Fixed costs [$] 6000; v Costs that follow sales [%] 45; o? One-off costs [$] 1000
+p Left each month [$] = r*(1-v/100)-f-o
+? 4000
+|Wedding budget|Split a wedding budget|wedding-budget
+t Budget [$] 20000; g Guests 80
+v Place, food and drinks, 50% [$] = t*0.5
+p Photos and video, 12% [$] = t*0.12
+c Clothes and beauty, 10% [$] = t*0.1
+d Flowers and decor, 10% [$] = t*0.1
+m Music, 8% [$] = t*0.08
+o Everything else, 10% [$] = t*0.1
+e For each guest [$] = t/g
+? 10000
+|Subscription waste|Find money lost on things you do not use|subscription-waste
+c Prices a month [$] #10,15,8; u Times used a month #0,8,1; n? Used enough from 2
+w Wasted a year [$] = (pairs(c,u),sum(c.filter((_,i)=>u[i]<n))*12)
+t Paid a year [$] = sum(c)*12
+? 216
+|Phone plan|Compare two phone plans|cell-phone-plan
+a First plan a month [$] 40; b Second plan a month [$] 25; p? Phone price with the second [$] 300; n Months 24
+d Second costs less by [$] = a*n-(b*n+p)
+m Months until it pays off = p/(a-b)
+? 60
+|3D printer or outsource|See if buying a 3D printer pays off|3d-printer-buy-vs-outsource
+p Printer price [$] 600; m Material for a part [$] 2; h? Time and power for a part [$] 1; o Price of a part from a shop [$] 12
+n Parts to break even = ceil(p/(o-m-h)-1e-9)
+? 67
+|Build or buy|Compare building a tool with buying it|build-or-buy
+b Cost to build [$] 50000; k Upkeep a year [$] 8000; s Price to buy a year [$] 24000; n Years 5
+d Building saves [$] = s*n-(b+k*n)
+y Years until it pays off = b/(s-k)
+? 30000
+|Software contract value|Find the value of a software contract|software-contract-value
+m Payment a month [$] 500; n Months 24; o? One-off fees [$] 1000
+t Total value [$] = m*n+o
+a Value a year [$] = m*12
+? 13000
+|Net to pay with PayPal fee|Find the fee taken from a payment|paypal-fee
+a Amount [$] 100; r Fee [%] 3.49; f? Fixed fee [$] 0.49
+n You get [$] = a-a*r/100-f
+x Fee [$] = a*r/100+f
+q Ask for this to get the full amount [$] = (a+f)/(1-r/100)
+! Fees depend on your country and kind of payment. Change them to match your account.
+? 96.02
+|Double discount|Find the price after two discounts|double-discount
+p Price [$] 100; a First discount [%] 20; b Second discount [%] 10
+n Final price [$] = p*(1-a/100)*(1-b/100)
+t Total discount [%] = (1-(1-a/100)*(1-b/100))*100
+? 72
+|Triple discount|Find the price after three discounts|triple-discount
+p Price [$] 100; a First discount [%] 20; b Second discount [%] 10; c Third discount [%] 5
+n Final price [$] = p*(1-a/100)*(1-b/100)*(1-c/100)
+t Total discount [%] = (1-(1-a/100)*(1-b/100)*(1-c/100))*100
+? 68.4
+|Barcode check digit|Find the last digit of a barcode|gtin-check-digit
+c Code without the last digit "400638133393"
+d Check digit = {const a=c.replace(/\D/g,"").split("").reverse();need([7,11,12,13].includes(a.length),"Enter 7, 11, 12 or 13 digits.");return (10-sum(a.map((x,i)=>x*(i%2 ? 1 : 3)))%10)%10;}
+f Full code = c.replace(/\D/g,"")+(10-sum(c.replace(/\D/g,"").split("").reverse().map((x,i)=>x*(i%2 ? 1 : 3)))%10)%10
+? 1
+
+@finance.growth trendingUp #c2410c
+|Revenue growth|Find how fast sales grow|revenue-growth
+a Sales before [$] 100000; b Sales now [$] 125000
+g Growth [%] = (b/a-1)*100
+? 25
+|Year over year growth|Compare with the same time last year|year-over-year-growth
+a Last year 100; b This year 112
+g Growth [%] = (b/a-1)*100
+? 12
+|Month over month|Compare with last month|month-over-month
+a Last month 100; b This month 104
+g Growth [%] = (b/a-1)*100
+y Same pace for a year [%] = ((b/a)^12-1)*100
+? 4
+|Week over week|Compare with last week|week-over-week
+a Last week 200; b This week 210
+g Growth [%] = (b/a-1)*100
+? 5
+|Trailing twelve months|Add up the last four quarters|ttm-trailing-twelve-months
+y Last full year [$] 400000; n This year so far [$] 210000; p Same months last year [$] 180000
+t Last twelve months [$] = y+n-p
+? 430000
+|Sustainable growth|Find how fast a firm can grow on its own|sustainable-growth-rate
+r Return on equity [%] 15; d Profit paid out [%] 40
+g Sustainable growth [%] = r*(1-d/100)
+? 9
+|Burn rate|Find how long your cash lasts|burn-rate
+c Cash [$] 300000; o Spent a month [$] 50000; i? Earned a month [$] 20000
+b Cash lost a month [$] = o-i
+m Months left = o>i ? c/(o-i) : "No end, you earn more"
+? 30000
+|Customer churn|Find the share of customers who leave|churn-rate
+a Customers at the start 1000; l Left 50
+c Churn [%] = l/a*100
+y Stay on average, months = a/l
+? 5
+|Customer retention|Find the share of customers who stay|customer-retention-rate
+a Customers at the start 1000; b Customers at the end 1050; n New customers 150
+r Retention [%] = (b-n)/a*100
+? 90
+|Customer effort score|Find how easy you are to deal with|customer-effort-score
+a Answers, one for each score #5,6,7,4,6
+c Average score = mean(a)
+e Scores of 5 or more [%] = a.filter(x=>x>=5).length/a.length*100
+? 5.6
+|Cost to win a customer|Find what each new customer costs|cac
+m Marketing cost [$] 20000; s? Sales cost [$] 10000; n New customers 200
+c Cost for each customer [$] = (m+s)/n
+? 150
+|SaaS lifetime value|Find what a subscriber is worth|saas-ltv
+a Paid a month by each [$] 50; g Gross margin [%] 80; c Churn a month [%] 4; k? Cost to win one [$] 250
+l Lifetime value [$] = a*g/100/(c/100)
+r Value for each 1 spent = a*g/100/(c/100)/k
+? 1000
+|SaaS metrics|Find the key numbers of a subscription firm|saas-metrics
+n Subscribers 500; p Price a month [$] 40; c Lost a month 15; w New a month 40; s Sales and marketing a month [$] 12000
+m Monthly income [$] = n*p
+a Yearly income [$] = n*p*12
+h Churn [%] = c/n*100
+k Cost to win a customer [$] = s/w
+b Months to earn it back = s/w/p
+? 20000
+|Business value|Value a company from its profit|business-valuation
+e Profit a year [$] 200000; m Times profit 3.5; a? Cash [$] 50000; d? Debts [$] 100000
+v Business value [$] = e*m+a-d
+? 650000
+|Employee productivity|Find what is made in each hour|productivity
+o Made or sold [$] 100000; h Hours worked 2000
+p For each hour [$] = o/h
+? 50
+|Revenue per employee|Share sales over your team|revenue-per-employee
+r Sales [$] 5000000; n Workers 40
+e For each worker [$] = r/n
+? 125000
+|Click-through rate|Find how often people click|ctr
+c Clicks 250; i Times shown 10000
+r CTR [%] = c/i*100
+? 2.5
+|CPM|Find the price of 1,000 views|cpm
+c Cost [$] 500; i Times shown 200000
+m CPM [$] = c/i*1000
+? 2.5
+|CPC and CPM|Turn cost per click into cost per 1,000 views|cpc-cpm
+c Cost of a click [$] 0.5; r Click rate [%] 2
+m CPM [$] = c*r/100*1000
+? 10
+|CPA|Find the cost of each sale from ads|cpa
+c Ad cost [$] 1000; n Sales 40
+a CPA [$] = c/n
+? 25
+|ROAS|Find sales for each unit of ad money|roas
+r Sales from ads [$] 5000; c Ad cost [$] 1000; m? Margin [%] 40
+a ROAS = r/c
+b Needed to break even = 100/m
+? 5
+|GRP|Find how much an ad reached people|grp
+r People reached [%] 40; f Times each saw it 3
+g GRP = r*f
+? 120
+|EMV|Find the ad value of social posts|emv
+i Times seen 100000; c Price of 1,000 views [$] 5; e? Likes and comments 2000; v? Value of each [$] 0.1
+m Earned media value [$] = i/1000*c+e*v
+? 700
+|Marketing conversion|Follow visitors to sales|marketing-conversion
+v Visitors 10000; l Leads 500; s Sales 50; c? Marketing cost [$] 2500
+r Visitors who buy [%] = s/v*100
+a Visitors who become leads [%] = l/v*100
+b Leads who buy [%] = s/l*100
+k Cost of a sale [$] = c/s
+? 0.5
+|Online marketing return|Find the return on online ads|online-marketing-roi
+c Ad cost [$] 1000; p Cost of a click [$] 0.5; r Clicks that buy [%] 2; v Profit of a sale [$] 40
+o Return [%] = (c/p*r/100*v-c)/c*100
+s Sales = c/p*r/100
+? 60
+|Bounce rate|Find visits that end on one page|bounce-rate
+b Visits with one page 450; v All visits 1000
+r Bounce rate [%] = b/v*100
+? 45
+|Exit rate|Find how often people leave from a page|exit-rate
+e Left from this page 300; v Views of the page 1200
+r Exit rate [%] = e/v*100
+? 25
+|Website ad income|Estimate what ads on a site earn|website-ad-revenue google-adsense
+v Page views a month 100000; c Click rate [%] 1.5; p Paid for a click [$] 0.3
+m Income a month [$] = v*c/100*p
+y Income a year [$] = v*c/100*p*12
+r For 1,000 views [$] = c/100*p*1000
+? 450
+|Sell-through rate|Find the share of stock sold|sell-through-rate
+s Sold 80; r Received 100
+t Sell-through [%] = s/r*100
+? 80
+
+@finance.ratios scale #4338ca
+|Current ratio|See if a firm can pay soon|current-ratio
+a Current assets [$] 200000; l Current debts [$] 100000
+r Current ratio = a/l
+k Meaning = band(a/l,[1,"May not cover its bills"],[1.5,"Just covers its bills"],["Covers its bills well"])
+? 2
+|Quick ratio|Check if bills can be paid without stock|quick-ratio
+c Cash [$] 50000; i? Investments easy to sell [$] 20000; r Owed by customers [$] 50000; l Current debts [$] 100000
+q Quick ratio = (c+i+r)/l
+? 1.2
+|Cash ratio|Check if cash alone covers bills|cash-ratio
+c Cash and the like [$] 50000; l Current debts [$] 100000
+r Cash ratio = c/l
+? 0.5
+|Working capital|Find money for daily business|working-capital
+a Current assets [$] 200000; l Current debts [$] 120000
+w Working capital [$] = a-l
+? 80000
+|Working capital turnover|Compare sales with working capital|working-capital-turnover-ratio
+s Sales [$] 800000; w Working capital [$] 80000
+t Turnover = s/w
+? 10
+|Defensive interval|Find days a firm can run on its cash|defensive-interval-ratio
+a Cash and easy assets [$] 150000; e Spent a day [$] 2500
+d Days = a/e
+? 60
+|Net operating assets|Find assets used to run the firm|net-operating-assets
+a Assets used in the business [$] 900000; l Debts from the business [$] 300000
+n Net operating assets [$] = a-l
+? 600000
+|Net operating working capital|Find working capital without debt|net-operating-working-capital
+c Cash [$] 50000; r Owed by customers [$] 80000; i Stock [$] 70000; p Owed to suppliers [$] 60000; e? Other bills due [$] 20000
+n Net operating working capital [$] = c+r+i-p-e
+? 120000
+|Debt to asset|See how much of a firm is debt|debt-to-asset
+d Debt [$] 400000; a Assets [$] 1000000
+r Debt to asset [%] = d/a*100
+? 40
+|Debt to equity|Compare debt with owners' money|debt-to-equity
+d Debt [$] 400000; e Equity [$] 600000
+r Debt to equity = d/e
+? 0.6667
+|Debt to capital|Find debt in all money used|debt-to-capital
+d Debt [$] 400000; e Equity [$] 600000
+r Debt to capital [%] = d/(d+e)*100
+? 40
+|Net debt|Take cash from debt|net-debt
+s Short debt [$] 100000; l Long debt [$] 400000; c Cash [$] 150000
+n Net debt [$] = s+l-c
+? 350000
+|Financial leverage|Compare assets with owners' money|financial-leverage-ratio
+a Assets [$] 1000000; e Equity [$] 400000
+r Leverage = a/e
+? 2.5
+|Operating leverage|See how sales changes move profit|degree-of-operating-leverage
+s Sales [$] 500000; v Costs that change [$] 300000; f Fixed costs [$] 100000
+d Operating leverage = (s-v)/(s-v-f)
+? 2
+|Interest coverage|See if profit covers interest|interest-coverage-ratio times-interest-earned-ratio
+e EBIT [$] 80000; i Interest [$] 20000
+r Interest coverage = e/i
+? 4
+|Cash flow to debt|Compare cash flow with debt|cash-flow-to-debt
+c Cash from the business [$] 120000; d Debt [$] 400000
+r Cash flow to debt [%] = c/d*100
+? 30
+|Return on assets|Find profit from all assets|roa
+n Net profit [$] 100000; a Assets [$] 1000000
+r ROA [%] = n/a*100
+? 10
+|Return on equity|Find profit on owners' money|roe
+n Net profit [$] 100000; e Equity [$] 500000
+r ROE [%] = n/e*100
+? 20
+|Return on sales|Find profit from each sale|ros
+p Operating profit [$] 80000; s Sales [$] 500000
+r ROS [%] = p/s*100
+? 16
+|Return on invested capital|Find return on all money put in|roic
+n Operating profit after tax [$] 60000; d Debt [$] 200000; e Equity [$] 300000; c? Spare cash [$] 0
+r ROIC [%] = n/(d+e-c)*100
+? 12
+|Return on capital employed|Find profit on long-term money|return-on-capital-employed
+e EBIT [$] 80000; a Assets [$] 600000; l Current debts [$] 100000
+r ROCE [%] = e/(a-l)*100
+? 16
+|DuPont analysis|Split return on equity into parts|dupont-analysis
+n Net profit [$] 100000; s Sales [$] 1000000; a Assets [$] 800000; e Equity [$] 400000
+r Return on equity [%] = n/e*100
+m Profit margin [%] = n/s*100
+t Asset turnover = s/a
+l Leverage = a/e
+? 25
+|Altman Z-score|Check the risk that a firm fails|altman-z-score
+w Working capital [$] 200000; k Retained earnings [$] 300000; e EBIT [$] 150000; m Market value of shares [$] 800000; l All debts [$] 500000; s Sales [$] 1200000; a Assets [$] 1000000
+: z0 = 1.2*w/a+1.4*k/a+3.3*e/a+0.6*m/l+s/a
+z Z-score = z0
+r Risk = band(z0,[1.81,"High"],[2.99,"Unclear"],["Low"])
+? 3.315
+|Asset turnover|Find sales for each unit of assets|total-asset-turnover
+s Sales [$] 1000000; a Average assets [$] 800000
+t Asset turnover = s/a
+? 1.25
+|Fixed asset turnover|Compare sales with buildings and machines|fixed-asset-turnover
+s Sales [$] 1000000; a Average fixed assets [$] 400000
+t Turnover = s/a
+? 2.5
+|Operating asset turnover|Compare sales with assets in use|operating-asset-turnover
+s Sales [$] 1000000; a Operating assets [$] 500000
+t Turnover = s/a
+? 2
+|Inventory turnover|Find how often stock is sold|inventory-turnover
+c Cost of goods sold [$] 300000; i Average stock [$] 50000
+t Turnover = c/i
+d Days to sell it = 365/(c/i)
+? 6
+|Days inventory outstanding|Find days that stock waits|days-inventory-outstanding
+i Average stock [$] 50000; c Cost of goods sold [$] 300000; d? Days 365
+o Days = i/c*d
+? 60.83
+|Days sales outstanding|Find days until customers pay|days-sales-outstanding ar-days average-collection
+r Owed by customers [$] 80000; s Sales on credit [$] 730000; d? Days 365
+o Days = r/s*d
+? 40
+|Days payable outstanding|Find days until you pay suppliers|days-payable-outstanding
+p Owed to suppliers [$] 60000; c Cost of goods sold [$] 547500; d? Days 365
+o Days = p/c*d
+? 40
+|Cash conversion cycle|Find days until money comes back|cash-conversion-cycle
+i Days of stock 60; r Days until customers pay 40; p Days until you pay 35
+c Cash conversion cycle, days = i+r-p
+? 65
+|Receivables turnover|Find how often customers pay|receivables-turnover
+s Sales on credit [$] 730000; r Average owed by customers [$] 80000
+t Turnover = s/r
+d Days to pay = 365/(s/r)
+? 9.125
+|GMROI|Find profit from money in stock|gmroi
+g Gross profit [$] 120000; i Average stock at cost [$] 40000
+r GMROI = g/i
+? 3
+|Accrual ratio|See how much profit is not cash|accrual-ratio
+n Net profit [$] 100000; c Cash from the business [$] 80000; i Cash from investing [$] -30000; a Average assets [$] 1000000
+r Accrual ratio [%] = (n-c-i)/a*100
+? 5
+|Loss ratio|Compare insurance claims with premiums|loss-ratio
+c Claims paid [$] 600000; e? Claim costs [$] 50000; p Premiums earned [$] 1000000
+r Loss ratio [%] = (c+e)/p*100
+? 65
+|Combined ratio|Check if an insurer makes money|combined-ratio
+c Claims and claim costs [$] 650000; e Other costs [$] 280000; p Premiums earned [$] 1000000
+r Combined ratio [%] = (c+e)/p*100
+? 93
+|Liquidity coverage ratio|Check a bank's cash for 30 days|lcr
+a Easy-to-sell assets [$] 1200000; o Net cash out in 30 days [$] 1000000
+r LCR [%] = a/o*100
+? 120
+|Net stable funding ratio|Check a bank's stable money|nsfr
+a Stable funding it has [$] 1100000; b Stable funding it needs [$] 1000000
+r NSFR [%] = a/b*100
+? 110
+|Loss given default|Find what a bank loses on a bad loan|lgd
+e Owed when it fails [$] 100000; r Money got back [$] 60000; p? Chance of failing [%] 2
+l Loss given default [%] = (1-r/e)*100
+x Expected loss [$] = p/100*(e-r)
+? 40
+
+@finance.value target #0e7490
+|Net present value|Value future money today|net-present-value
+c Money at the start (minus if paid) [$] -10000; f Money each year [$] #3000,4000,5000,3000; r Discount rate [%] 10
+n Net present value [$] = c+sum(f.map((x,i)=>x/(1+r/100)^(i+1)))
+? 1838.67
+|Modified IRR|Find a safer version of IRR|modified-irr
+c Paid at the start [$] 10000; f Money each year [$] #3000,4000,5000,3000; b? Rate you borrow at [%] 8; r? Rate you reinvest at [%] 6
+: n = f.length
+m MIRR [%] = ((sum(f.map((x,i)=>x>0 ? x*(1+r/100)^(n-i-1) : 0))/(c+sum(f.map((x,i)=>x<0 ? -x/(1+b/100)^(i+1) : 0))))^(1/n)-1)*100
+? 13.108
+|Profitability index|Compare value with cost|profitability-index
+c Paid at the start [$] 10000; f Money each year [$] #3000,4000,5000,3000; r Discount rate [%] 10
+p Profitability index = sum(f.map((x,i)=>x/(1+r/100)^(i+1)))/c
+? 1.1839
+|Discounted cash flow|Value a firm from its cash|dcf
+f Free cash next year [$] 100000; g Growth in the first years [%] 8; n Years of that growth 5; k Growth after that [%] 2.5; r Discount rate [%] 10
+: A = sum([...Array(int(n)).keys()].map(i=>f*(1+g/100)^i/(1+r/100)^(i+1)))
+: T = f*(1+g/100)^(int(n)-1)*(1+k/100)/((r-k)/100)/(1+r/100)^int(n)
+v Value [$] = (need(r>k,"The discount rate must be above the later growth."),A+T)
+s From the first years [$] = A
+l From later years [$] = T
+? 1594711
+|WACC|Find the average cost of a firm's money|wacc cost-of-capital
+e Equity [$] 600000; d Debt [$] 400000; k Cost of equity [%] 10; r Cost of debt [%] 6; t Tax rate [%] 25
+w WACC [%] = e/(e+d)*k+d/(e+d)*r*(1-t/100)
+? 7.8
+|Enterprise value|Find the price of a whole firm|enterprise-value
+m Market cap [$] 1000000; d Debt [$] 300000; c Cash [$] 100000; o? Preferred and minority shares [$] 0
+v Enterprise value [$] = m+d+o-c
+? 1200000
+|EV to sales|Compare a firm's price with sales|ev-to-sales
+v Enterprise value [$] 1200000; s Sales [$] 600000
+r EV to sales = v/s
+? 2
+|Economic value added|Find profit above the cost of money|economic-value-added
+n Operating profit after tax [$] 100000; c Money invested [$] 800000; w WACC [%] 8
+e EVA [$] = n-c*w/100
+? 36000
+|Market value added|Find value made for owners|mva
+m Market value of the firm [$] 1500000; c Money invested [$] 1000000
+v MVA [$] = m-c
+? 500000
+|Residual income|Find profit above the return wanted|residual-income
+n Net profit [$] 100000; e Equity [$] 700000; r Return wanted [%] 10
+i Residual income [$] = n-e*r/100
+? 30000
+|Free cash flow|Find cash left after investing|free-cash-flow
+o Cash from the business [$] 200000; c Spent on buildings and machines [$] 80000
+f Free cash flow [$] = o-c
+? 120000
+|Free cash flow to equity|Find cash left for owners|free-cash-flow-to-equity levered-free-cash-flow
+o Cash from the business [$] 200000; c Spent on buildings and machines [$] 80000; b? New loans less loans paid back [$] -20000
+f Free cash flow to equity [$] = o-c+b
+? 100000
+|Free cash flow to firm|Find cash left for owners and lenders|free-cash-flow-to-firm unlevered-free-cash-flow
+e EBIT [$] 200000; t Tax rate [%] 25; d Depreciation [$] 40000; c Spent on buildings and machines [$] 80000; w? Rise in working capital [$] 10000
+f Free cash flow to firm [$] = e*(1-t/100)+d-c-w
+? 100000
+|Operating cash flow|Find cash from daily business|operating-cash-flow
+e EBIT [$] 200000; d Depreciation [$] 40000; t Taxes [$] 50000; w? Rise in working capital [$] 10000
+o Operating cash flow [$] = e+d-t-w
+? 180000
+|Operating cash flow ratio|See if cash covers bills due|operating-cash-flow-ratio
+o Operating cash flow [$] 180000; l Current debts [$] 120000
+r Ratio = o/l
+? 1.5
+|FFO|Find a property fund's income|ffo
+n Net income [$] 1000000; d Depreciation [$] 400000; g? Gains from sales [$] 100000; s? Shares 500000
+f Funds from operations [$] = n+d-g
+p For each share [$] = (n+d-g)/s
+? 1300000
+|Additional funds needed|Find the money that growth needs|afn additional-funds-needed
+s Sales now [$] 1000000; g Sales growth [%] 20; a Assets that grow with sales [$] 600000; l Debts that grow with sales [$] 100000; m Profit margin [%] 5; d Profit paid out [%] 40
+f Money needed [$] = (a-l)*g/100-s*(1+g/100)*m/100*(1-d/100)
+? 64000
+|Retained earnings|Find profit kept in the firm|retained-earnings
+b Kept before [$] 100000; n Net profit [$] 50000; d Dividends [$] 20000
+r Retained earnings [$] = b+n-d
+? 130000
+|Goodwill|Find the extra paid for a company|goodwill
+p Price paid [$] 1000000; a Fair value of its assets [$] 900000; l Its debts [$] 200000
+g Goodwill [$] = p-(a-l)
+? 300000
+|AFFO|Find a property fund's real cash income|affo
+f Funds from operations [$] 1300000; c Money spent to keep buildings up [$] 200000; r? Rent counted but not paid yet [$] 50000; s? Shares 500000
+a AFFO [$] = f-c-r
+p For each share [$] = (f-c-r)/s
+? 1050000
+|After repair value|Find what a home is worth when fixed|arv
+v Value now [$] 150000; r Value added by repairs [$] 60000; c? Repair costs [$] 35000
+a After repair value [$] = v+r
+m Most to pay by the 70% rule [$] = (v+r)*0.7-c
+? 210000
+|Accumulated depreciation|Find wear so far on an asset|accumulated-depreciation
+c Cost [$] 50000; s? Worth at the end [$] 5000; l Life, years 10; n Years used 4
+a Accumulated depreciation [$] = (c-s)/l*min(n,l)
+b Book value [$] = c-(c-s)/l*min(n,l)
+? 18000
+|Actual cash value|Find what insurance pays for old things|actual-cash-value
+c Price of a new one [$] 1000; l Life, years 10; a Age, years 4
+v Actual cash value [$] = c*max(0,1-a/l)
+? 600
+|Average daily rate|Find average daily rate of a hotel|adr
+r Room income [$] 20000; n Rooms sold 160; t? All rooms 200
+a Average daily rate [$] = r/n
+v Income for each room there is [$] = r/t
+? 125
+
+@finance.stock cart #be185d
+|EOQ|Find the best amount to order|eoq
+d Needed a year 10000; s Cost of an order [$] 50; h Cost to keep one a year [$] 4
+q Best order size = sqrt(2*d*s/h)
+n Orders a year = d/sqrt(2*d*s/h)
+c Cost a year [$] = sqrt(2*d*s*h)
+? 500
+|Safety stock|Find spare stock to keep|safety-stock
+a Average sold a day 50; b Most sold a day 80; l Average days to arrive 7; m Most days to arrive 10
+s Safety stock = b*m-a*l
+r Order again at = b*m
+? 450
+|Ending inventory|Find the value of stock left|ending-inventory
+b Stock at the start [$] 20000; p Bought [$] 50000; c Cost of goods sold [$] 55000
+e Stock at the end [$] = b+p-c
+? 15000
+|FIFO|Value stock when the oldest is sold first|fifo-for-inventories
+q Bought each time #100,100,100; p Price each time [$] #10,12,15; s Sold 150
+: C = {let l=s,t=0;for(let i=0;i<q.length;i++){const k=min(l,q[i]);t+=k*p[i];l-=k;}return t;}
+c Cost of goods sold [$] = (pairs(q,p),need(s<=sum(q),"You sold more than you bought."),C)
+e Stock left [$] = sum(q.map((x,i)=>x*p[i]))-C
+? 1600
+|LIFO|Value stock when the newest is sold first|lifo-for-inventories
+q Bought each time #100,100,100; p Price each time [$] #10,12,15; s Sold 150
+: C = {let l=s,t=0;for(let i=q.length-1;i>=0;i--){const k=min(l,q[i]);t+=k*p[i];l-=k;}return t;}
+c Cost of goods sold [$] = (pairs(q,p),need(s<=sum(q),"You sold more than you bought."),C)
+e Stock left [$] = sum(q.map((x,i)=>x*p[i]))-C
+? 2100
+|Material price variance|Compare planned and real material cost|direct-material-price-variance
+a Real price [$] 5.2; b Planned price [$] 5; q Amount bought 1000
+v Variance [$] = (a-b)*q
+r That is = a>b ? "Worse than planned" : a<b ? "Better than planned" : "As planned"
+? 200
+|Bank reconciliation|Match your books with the bank|bank-reconciliation
+b Bank balance [$] 10000; d? Deposits not there yet [$] 1500; o? Checks not cashed [$] 800; k Balance in your books [$] 10750; i? Interest earned [$] 20; f? Bank fees [$] 70
+x Difference [$] = (b+d-o)-(k+i-f)
+a Real bank balance [$] = b+d-o
+c Real book balance [$] = k+i-f
+? 0
+|Earned value|Check cost and time of a project|earned-value-management
+b Whole budget [$] 100000; d Work done [%] 40; p Work planned by now [%] 50; a Spent so far [$] 45000
+c Cost performance = b*d/100/a
+s Schedule performance = d/p
+v Cost variance [$] = b*d/100-a
+t Time variance [$] = b*(d-p)/100
+e Likely final cost [$] = b/(b*d/100/a)
+? 0.8889
+|Burndown chart|See if a team will finish in time|burndown-chart
+w Work at the start 100; n Days planned 10; l Work left each day so far #92,85,80,70
+: d = l.length
+: v = (w-l[d-1])/d
+f Likely days needed = w/v
+g Work left should be = w-w/n*d
+table Burndown = table(["Day","Plan","Left"],[...Array(int(n)+1).keys()].map(i=>[i,round(w-w/n*i,2),i===0 ? w : l[i-1]??"–"]))
+? 13.33
+|TRIR|Find how often workers get hurt|trir
+i Injuries on record 5; h Hours worked by all 500000
+r TRIR = i*200000/h
+? 2
+|DART rate|Find injuries that stop normal work|dart-rate
+i Injuries with days off or lighter work 3; h Hours worked by all 500000
+r DART rate = i*200000/h
+? 1.2

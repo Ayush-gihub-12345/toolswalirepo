@@ -131,7 +131,7 @@ export function AudioTrimmer() {
   if (!clip) {
     return (
       <div className="grid gap-4">
-        <Dropzone accept="audio/*" multiple={false} filter={isAudio} onFiles={load} icon="headphones" title="Drop an audio file here" hint="MP3, WAV, M4A, OGG, FLAC and more. It stays on this device." />
+        <Dropzone accept="audio/*" multiple={false} filter={isAudio} onFiles={load} icon="headphones" title="Drop an audio file here" hint="MP3, WAV, M4A, OGG, FLAC and more." />
         {busy && <p className="text-muted text-center text-sm" role="status">Reading the file…</p>}
         <ErrorNote>{error}</ErrorNote>
       </div>
@@ -524,7 +524,7 @@ export function InstrumentTuner() {
           </div>
           <div className="flex justify-center"><button type="button" className="btn btn-primary btn-lg min-w-[10rem]" onClick={running ? stop : start}><Icon name={running ? "pause" : "play"} size={18} /> {running ? "Stop" : "Start"}</button></div>
           <ErrorNote>{error}</ErrorNote>
-          <Note>Your microphone is only used to hear the pitch. Nothing is recorded or sent anywhere. Tune in a quiet room, one string at a time.</Note>
+          <Note>Tune in a quiet room, one string at a time.</Note>
         </div>
       </Panel>
       <Panel title="Instrument">

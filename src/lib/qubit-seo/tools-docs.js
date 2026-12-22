@@ -277,8 +277,8 @@ export const DOC_SEO = {
     title: "Run code online: JavaScript, Lua, SQL and more in your browser",
     steps: ["Pick a language.", "Write or paste your code.", "Run it and read the output."],
     faq: [
+      ["Can I load extra packages?", "No. Each language runs with its standard library only."],
       ["Which languages can I run?", "JavaScript, Lua, SQL, Scheme, Prolog and WebAssembly text."],
-      ["Is my code sent to a server?", "No. It runs in your browser, so nothing is installed or sent anywhere."],
     ],
   },
 };

@@ -1,0 +1,40 @@
+import Icon from "@/components/Icon";
+
+// The site's own icons, as components, for the buttons in these tools.
+const make = (name) => function ToolIcon({ className = "h-4 w-4" }) { return <Icon name={name} className={className} />; };
+export const Copy = make("copy");
+export const Check = make("check");
+export const CheckCircle2 = make("check");
+export const X = make("x");
+export const XCircle = make("x");
+export const Trash2 = make("x");
+export const Plus = make("plus");
+export const Minus = make("minus");
+export const Download = make("download");
+export const ChevronDown = make("chevronDown");
+export const ChevronUp = make("chevronUp");
+export const ChevronRight = make("chevronRight");
+export const ArrowUp = make("chevronUp");
+export const ArrowDown = make("chevronDown");
+export const ArrowLeft = make("chevronLeft");
+export const ArrowRight = make("arrowRight");
+export const ArrowLeftRight = make("switch");
+export const ArrowRightLeft = make("switch");
+export const Play = make("play");
+export const Pause = make("pause");
+export const SkipForward = make("skipNext");
+export const Loader2 = make("refresh");
+export const ExternalLink = make("external");
+export const Eye = make("eye");
+export const EyeOff = make("eyeOff");
+export const Search = make("search");
+export const AlertCircle = make("alertTriangle");
+export const AlertTriangle = make("alertTriangle");
+export const Info = make("info");
+export const Pin = make("bookmark");
+export const PinOff = make("bookmark");
+export const ImagePlus = make("image");
+export const ImageOff = make("image");
+export const Lock = make("key");
+/** For a slot that takes an icon but needs none. */
+export const Blank = () => null;

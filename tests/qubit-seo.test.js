@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
+import { ALL_TOOLS } from "@/lib/qubit-tools-all";
 import { CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
+import { ABOUT_META, CAT_META, homeMeta, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
 import sitemap from "@/app/sitemap";
 
-const FREE = /\bfree\b/i; // the site doesn't call its tools free
+const FREE = /\bfree\b/i; // said in every search title and line, not repeated in the steps and answers on the page
 
 describe("tool search copy", () => {
   it("gives every tool its own title, three steps and at least two questions", () => {
@@ -21,7 +23,7 @@ describe("tool search copy", () => {
     expect(new Set(titles).size).toBe(titles.length);
   });
 
-  it("never calls the tools free", () => {
+  it("keeps the steps and answers on the page plain", () => {
     for (const t of QUBIT_TOOLS) expect(JSON.stringify(toolSeo(t)), t.id).not.toMatch(FREE);
     for (const [id, c] of Object.entries(CAT_SEO)) expect(JSON.stringify(c), id).not.toMatch(FREE);
   });
@@ -36,6 +38,19 @@ describe("tool search copy", () => {
   });
 });
 
+describe("search results", () => {
+  const meta = [homeMeta(ALL_TOOLS.length), ABOUT_META, ...TOOL_CATEGORIES.map((c) => CAT_META[c.id]), ...ALL_TOOLS.map((t) => ({ title: toolTitle(t), description: toolDescription(t, toolSeo(t).steps) }))];
+  it("say free in every title and line, and fit the space Google gives them", () => {
+    for (const m of meta) {
+      expect(m.title).toMatch(FREE); expect(m.description, m.title).toMatch(FREE);
+      expect(m.title.length, m.title).toBeLessThanOrEqual(68); expect(m.description.length, m.description).toBeLessThanOrEqual(170); expect(m.description.length, m.title).toBeGreaterThan(50);
+      expect(`${m.title} ${m.description}`).not.toMatch(/undefined|\s{2}|our server|movie/);
+    }
+  });
+  it("never use one title twice", () => expect(new Set(meta.map((m) => m.title)).size).toBe(meta.length));
+  it("stay serious on serious subjects", () => { for (const t of ALL_TOOLS.filter((x) => x.cat === "health")) expect(toolDescription(t, toolSeo(t).steps), t.id).not.toMatch(/your brain|fuss|get on with/i); });
+});
+
 describe("titles and addresses", () => {
   it("adds the site name only when the title still fits a search result", () => {
     expect(pageTitle("Merge PDF")).toBe("Merge PDF | QubitTools");
@@ -45,7 +60,7 @@ describe("titles and addresses", () => {
 
   it("points every page at its English address on the live host", () => {
     expect(qtUrl()).toBe("https://www.qubittools.bookqubit.com/");
-    expect(qtUrl("/merge-pdf")).toBe("https://www.qubittools.bookqubit.com/en/qubittools/merge-pdf");
+    expect(qtUrl("/merge-pdf")).toBe("https://www.qubittools.bookqubit.com/merge-pdf");
   });
 });
 
@@ -76,9 +91,9 @@ describe("structured data", () => {
 });
 
 describe("sitemap", () => {
-  it("lists the hub, every kind, every tool and the about page once each", () => {
-    const urls = sitemap().map((e) => e.url);
-    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + QUBIT_TOOLS.length + 1);
+  it("lists the hub, every kind, every tool and the about page once each", async () => {
+    const urls = (await sitemap()).map((e) => e.url);
+    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + ALL_TOOLS.length + 1);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain(qtUrl("/pdf"));
     expect(urls).toContain(qtUrl("/merge-pdf"));

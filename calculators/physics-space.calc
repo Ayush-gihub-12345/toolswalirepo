@@ -1,0 +1,294 @@
+@physics.space globe #4338ca
+|Gravitational force|Find the pull between two objects|gravitational-force
+a Mass 1 [kg] 5.972e24; b Mass 2 [kg] 70; r Distance between centres [km] 6371
+F Force [N] = Grav*a*b/(r*1000)^2
+? 687.4
+|Acceleration due to gravity|Find the gravity on any planet or star|acceleration-due-to-gravity
+M Mass [kg] 5.972e24; r Distance from the centre [km] 6371
+g Gravity [m/s²] = Grav*M/(r*1000)^2
+? 9.82
+|Weight on other planets|Find what you would weigh on another planet|weight-other-planets
+m Weight on Earth [kg] 70; p Planet {Mars:0.379|Moon:0.1654|Mercury:0.378|Venus:0.907|Jupiter:2.528|Saturn:1.065|Uranus:0.886|Neptune:1.137|Pluto:0.063|Sun:27.9}
+W Weight there [kg] = m*p
+g Gravity there [m/s²] = p*g0
+? 26.53
+|Escape velocity|Find the speed needed to leave a planet
+M Planet mass (Earth = 1) 1; R Planet radius (Earth = 1) 1
+v Escape velocity [km/s] = sqrt(2*Grav*M*Mearth/(R*6.371e6))/1000
+o First cosmic velocity [km/s] = sqrt(Grav*M*Mearth/(R*6.371e6))/1000
+? 11.19
+|Orbital velocity|Find the speed and time of an orbit|earth-orbit
+h Height above the ground [km] 400; M Planet mass (Earth = 1) 1; R Planet radius [km] 6371
+: a = (R+h)*1000
+: u = Grav*M*Mearth
+v Orbital speed [km/s] = sqrt(u/a)/1000
+T Time for one orbit [min] = 2*PI*sqrt(a^3/u)/60
+? 7.67
+|Orbital period|Find how long an orbit takes|orbital-period
+a Average distance [km] 384400; M Mass of the central body (Earth = 1) 1
+T Orbital period [days] = 2*PI*sqrt((a*1000)^3/(Grav*M*Mearth))/86400
+? 27.45
+|Kepler's third law|Find a planet's year from its distance to the star|kepler-third-law
+a Average distance [AU] 1.524; M Star mass (Sun = 1) 1
+T Year length [years] = sqrt(a^3/M)
+? 1.881
+|Synodic period|Find how often two planets line up
+a Year of planet 1 [days] 365.256; b Year of planet 2 [days] 686.98
+S Synodic period [days] = 1/abs(1/a-1/b)
+? 779.9
+|Delta-v|Find the speed change a rocket can make|delta-v ideal-rocket-equation
+v Exhaust velocity [m/s] 3000; a Mass with fuel [kg] 10000; b Mass without fuel [kg] 2000
+d Delta-v [m/s] = v*log(a/b)
+r Mass ratio = a/b
+? 4828
+|Specific impulse|Find a rocket engine's specific impulse
+F Thrust [N] 845000; m Fuel used each second [kg/s] 305
+I Specific impulse [s] = F/(m*g0)
+v Exhaust velocity [m/s] = F/m
+? 282.5
+|Rocket thrust|Find the thrust of a rocket engine
+m Fuel used each second [kg/s] 300; v Exhaust velocity [m/s] 2800; p? Pressure at the nozzle [kPa] 70; a? Outside pressure [kPa] 101; A? Nozzle area [m²] 0.7
+F Thrust [kN] = (m*v+(p-a)*1000*A)/1000
+? 818.3
+|Hohmann transfer|Find the speed changes to move between two orbits|hohmann-transfer
+a Starting orbit height [km] 400; b Final orbit height [km] 35786
+: u = Grav*Mearth
+: p = (6371+a)*1000
+: q = (6371+b)*1000
+: x = sqrt(u/p)*(sqrt(2*q/(p+q))-1)
+: y = sqrt(u/q)*(1-sqrt(2*p/(p+q)))
+D Total delta-v [km/s] = (abs(x)+abs(y))/1000
+c First burn [km/s] = x/1000
+d Second burn [km/s] = y/1000
+t Travel time [h] = PI*sqrt(((p+q)/2)^3/u)/3600
+? 3.85
+|Black hole size|Find the size of a black hole from its mass|schwarzschild-radius black-hole
+M Mass (Sun = 1) 10
+r Schwarzschild radius [km] = 2*Grav*M*Msun/cLight^2/1000
+g Gravity at the edge [m/s²] = cLight^4/(4*Grav*M*Msun)
+? 29.54
+|Black hole temperature|Find the temperature and lifetime of a black hole
+M Mass (Sun = 1) 1
+T Temperature [K] = 1.054571817e-34*cLight^3/(8*PI*Grav*M*Msun*kB)
+t Lifetime [years] = 5120*PI*Grav^2*(M*Msun)^3/(1.054571817e-34*cLight^4)/31557600
+? 6.17e-8
+|Gravitational time dilation|Find how much gravity slows a clock|gravitational-time-dilation
+M Mass (Earth = 1) 1; r Distance from the centre [km] 6371; t Time far away [years] 1
+d Time lost [ms] = t*31557600*(1-sqrt(1-2*Grav*M*Mearth/(r*1000*cLight^2)))*1000
+? 21.96
+|Time dilation|Find how much slower a fast clock runs
+v Speed (share of light speed) [%] 90; t Time on the moving ship [years] 1
+T Time on Earth [years] = t/sqrt(1-(v/100)^2)
+g Lorentz factor = 1/sqrt(1-(v/100)^2)
+? 2.294
+|Length contraction|Find how much a fast object shrinks along its path|barn-pole-paradox bug-rivet-paradox
+L Length at rest [m] 100; v Speed (share of light speed) [%] 90
+l Length seen [m] = L*sqrt(1-(v/100)^2)
+? 43.59
+|Velocity addition|Add two speeds close to the speed of light|velocity-addition
+u Speed 1 (share of light speed) [%] 50; v Speed 2 (share of light speed) [%] 50
+w Combined speed (share of light speed) [%] = (u+v)/(1+u*v/10000)
+? 80
+|E = mc²|Find the energy held in mass|emc2
+m Mass [g] 1
+E Energy [TJ] = m/1000*cLight^2/1e12
+t As TNT [kilotons] = m/1000*cLight^2/4.184e12
+? 89.88
+|Relativistic kinetic energy|Find the kinetic energy of something very fast|relativistic-ke
+m Mass at rest [kg] 1; v Speed (share of light speed) [%] 90
+E Kinetic energy [J] = m*cLight^2*(1/sqrt(1-(v/100)^2)-1)
+c Everyday formula gives [J] = m*(v/100*cLight)^2/2
+? 1.163e17
+|Redshift|Find an object's redshift and speed from its light
+a Wavelength seen [nm] 700; b Wavelength sent [nm] 656.28
+z Redshift = (a-b)/b
+v Speed away (share of light speed) [%] = ((a/b)^2-1)/((a/b)^2+1)*100
+? 0.0666
+|Hubble's law|Find how far away a galaxy is from its speed|hubbles-law
+v Speed away [km/s] 7000; H Hubble constant [km/s/Mpc] 70
+d Distance [Mpc] = v/H
+l In light years [million ly] = v/H*3.26156
+? 100
+|Universe expansion|Find the age and expansion of the universe from the Hubble constant|universe-expansion
+H Hubble constant [km/s/Mpc] 67.7; m Matter share 0.31
+: L = 1-m
+t Age of the universe [billion years] = 977.79/H*2/(3*sqrt(L))*asinh(sqrt(L/m))
+h Hubble time [billion years] = 977.79/H
+? 13.79
+|Luminosity|Find a star's brightness from its size and temperature
+R Radius (Sun = 1) 1.711; T Surface temperature [K] 9940
+L Luminosity (Sun = 1) = R^2*(T/5772)^4
+M Absolute magnitude = 4.74-2.5*log10(R^2*(T/5772)^4)
+? 25.75
+|Star distance from parallax!|Find a star's distance from how much it shifts|parallax
+p Parallax [arcsec] 0.768
+d Distance [pc] = 1/p
+? 1.302
+|Light year|Find how far light goes in a time
+t Time travelling [years] 1
+d Distance [trillion km] = t*9.4607304725808
+m In miles [trillion mi] = t*9.4607304725808/1.609344
+? 9.461
+|Drake equation|Estimate how many civilisations we could hear from|alien-civilization drake-equation
+R New stars each year 1.5; p Share with planets 1; n Livable planets for each 0.4; l Share where life starts 0.5; i Share with intelligent life 0.1; c Share sending signals 0.1; L Years they send signals 10000
+N Civilisations = R*p*n*l*i*c*L
+! Most of these numbers are guesses, so treat the answer as a thought experiment.
+? 30
+|Olbers' paradox|See how much light a sky full of stars would send|olbers-paradox
+n Stars per cubic light year 1e-9; L Average brightness (Sun = 1) 1; r Distance you can see [billion ly] 13.8
+B Light reaching us [W/m²] = n*L*3.828e26/(9.4607304725808e15)^3*r*1e9*9.4607304725808e15
+s Share of full sunlight [%] = n*L*3.828e26/(9.4607304725808e15)^3*r*1e9*9.4607304725808e15/1361*100
+|Space travel|Find how long a trip takes at a steady push|space-travel ufo-travel
+d Distance [ly] 4.25; a Acceleration (Earth gravity = 1) 1; s At the end {Stop there:2|Fly past:1}
+: A = a*g0
+: D = d*9.4607304725808e15/s
+: p = cLight/A*acosh(A*D/cLight^2+1)*s
+: e = sqrt((D/cLight)^2+2*D/A)*s
+t Time on the ship [years] = p/31557600
+T Time on Earth [years] = e/31557600
+v Highest speed (share of light speed) [%] = A*e/s/sqrt(cLight^2+(A*e/s)^2)*100
+? 3.55
+|Exoplanet|Find a planet's size, distance and temperature from its transit|exoplanet
+f Dip in starlight [%] 1; R Star radius (Sun = 1) 1; P Orbital period [days] 10; M Star mass (Sun = 1) 1; T Star temperature [K] 5772
+r Planet radius (Earth = 1) = sqrt(f/100)*R*109.2
+a Distance from the star [AU] = cbrt(M*(P/365.256)^2)
+t Temperature with no air [K] = T*sqrt(R*0.00465047/(2*cbrt(M*(P/365.256)^2)))
+? 10.92
+|Exoplanet travel|Find how long it takes to reach a planet around another star|exoplanet-travel-planner
+d Distance [ly] 40.7; v Speed {Voyager 1 (17 km/s):17|Parker Solar Probe (192 km/s):192|1% of light speed:2997.92458|10% of light speed:29979.2458}
+t Travel time [years] = d*299792.458/v
+? 717732
+|Warp speed|Turn a warp factor into speed and travel time|warp-speed
+w Warp factor 5; s Scale {Original series:3|Next Generation (up to warp 9):3.33333333}; d? Distance [ly] 4.25
+v Speed (× light speed) = w^s
+t Travel time [days] = d/w^s*365.25
+? 125
+|Earth curvature|Find how much of a distant object the Earth hides|earth-curvature flat-vs-round-earth
+d Distance [km] 30; h Your eye height [m] 2
+: a = sqrt(2*6371000*h+h^2)/1000
+H Hidden height [m] = d<=a ? 0 : (sqrt((d-a)^2+6371^2)-6371)*1000
+z Distance to your horizon [km] = a
+! Light bends a little in air, so you can usually see slightly further than this.
+? 48.86
+|Distance to the horizon|Find how far you can see from a height|distance-to-horizon
+h Eye height [m] 1.7
+d Distance to the horizon [km] = sqrt(2*6371000*h+h^2)/1000
+? 4.654
+|Radar horizon|Find how far a radar or radio mast can reach|radar-horizon
+h Antenna height [m] 30; t? Target height [m] 0
+d Radar horizon [km] = 4.12*(sqrt(h)+sqrt(t))
+? 22.57
+|Sunrise and sunset|Find sunrise, sunset and day length for any place and date|sunrise-sunset sunrise sunset daylight
+a Latitude (south is negative) [°] 51.5; b Longitude (west is negative) [°] -0.13; d Date @2026-06-21; z Hours ahead of UTC 1
+: N = day(d)-day(`${d.slice(0,4)}-01-01`)+1
+: g = 2*PI/365*(N-1)
+: q = 229.18*(0.000075+0.001868*cos(g)-0.032077*sin(g)-0.014615*cos(2*g)-0.040849*sin(2*g))
+: s = 0.006918-0.399912*cos(g)+0.070257*sin(g)-0.006758*cos(2*g)+0.000907*sin(2*g)-0.002697*cos(3*g)+0.00148*sin(3*g)
+: c = cosd(90.833)/(cosd(a)*cos(s))-tand(a)*tan(s)
+: h = c<-1 ? 180 : c>1 ? 0 : deg(acos(c))
+: n = 720-4*b-q+z*60
+r Sunrise = c<-1 ? "The sun does not set" : c>1 ? "The sun does not rise" : clock(n-4*h)
+t Sunset = c<-1 ? "The sun does not set" : c>1 ? "The sun does not rise" : clock(n+4*h)
+l Day length = hm(8*h)
+m Solar noon = clock(n)
+|Sun angle|Find how high the sun is and where it stands|sun-angle
+a Latitude (south is negative) [°] 40; d Date @2026-06-21; t Solar time (12 is noon) [h] 12
+: N = day(d)-day(`${d.slice(0,4)}-01-01`)+1
+: s = 23.45*sind(360/365*(284+N))
+: h = (t-12)*15
+: e = asin(sind(a)*sind(s)+cosd(a)*cosd(s)*cosd(h))
+H Sun height [°] = deg(e)
+A Direction from north [°] = mod(deg(atan2(-cosd(s)*sind(h),cosd(a)*sind(s)-sind(a)*cosd(s)*cosd(h))),360)
+L Shadow of a 1 m stick [m] = e>0 ? 1/tan(e) : "The sun is down"
+? 73.45
+|Magnetic declination|Turn a compass bearing into a true bearing|magnetic-declination
+b Compass bearing [°] 90; d Declination (east is positive) [°] -5
+t True bearing [°] = mod(b+d,360)
+? 85
+|Radiation pressure|Find the push of light on a surface|radiation-pressure
+L Star brightness (Sun = 1) 1; r Distance [AU] 1; s Surface {Mirror:2|Black:1}; A? Sail area [m²] 100
+P Pressure [µPa] = s*L*3.828e26/(4*PI*(r*1.495978707e11)^2*cLight)*1e6
+F Force on the sail [mN] = s*L*3.828e26/(4*PI*(r*1.495978707e11)^2*cLight)*A*1000
+? 9.08
+|Alfvén velocity|Find the speed of magnetic waves in plasma|alfven-velocity
+B Magnetic field [T] 1e-8; n Ions per cubic metre 5e6; m Ion mass (hydrogen = 1) 1
+v Alfvén velocity [km/s] = B/sqrt(mu0*n*m*mp)/1000
+|Debye length|Find how far charge reaches in a plasma
+n Electrons per cubic metre 1e19; T Electron temperature [eV] 1000
+d Debye length [µm] = sqrt(eps0*T*qe/(n*qe^2))*1e6
+? 74.3
+@physics.atoms compass #6d28d9
+|Photon energy|Find a photon's energy from its wavelength|wavelength-to-energy
+L Wavelength [nm] 550
+E Energy [eV] = hPlanck*cLight/(L*1e-9)/qe
+J In joules [J] = hPlanck*cLight/(L*1e-9)
+f Frequency [THz] = cLight/(L*1e-9)/1e12
+? 2.254
+|Energy to wavelength|Find the wavelength of a photon from its energy
+E Photon energy [eV] 2.5
+L Wavelength [nm] = hPlanck*cLight/(E*qe)*1e9
+? 495.9
+|Photoelectric effect|Find the energy of electrons knocked out by light|photoelectric-effect
+L Light wavelength [nm] 400; W Work function [eV] 2.28
+K Electron energy [eV] = max(0,hPlanck*cLight/(L*1e-9)/qe-W)
+v Electron speed [km/s] = sqrt(2*max(0,hPlanck*cLight/(L*1e-9)/qe-W)*qe/me)/1000
+t Longest wavelength that works [nm] = hPlanck*cLight/(W*qe)*1e9
+? 0.8196
+|De Broglie wavelength|Find the wavelength of a moving particle|de-broglie-wavelength
+m Mass [kg] 9.1093837e-31; v Speed [m/s] 1000000
+L Wavelength [nm] = hPlanck/(m*v)*1e9
+p Momentum [kg·m/s] = m*v
+? 0.7274
+|Compton scattering|Find how much an X-ray's wavelength changes when it bounces|compton-scattering
+L Wavelength before [pm] 71; a Scattering angle [°] 90
+D Change in wavelength [pm] = 2.42631023867*(1-cosd(a))
+l Wavelength after [pm] = L+2.42631023867*(1-cosd(a))
+? 2.4263
+|Compton wavelength|Find a particle's Compton wavelength|compton-wavelength
+m Mass [kg] 9.1093837e-31
+L Compton wavelength [pm] = hPlanck/(m*cLight)*1e12
+? 2.4263
+|Heisenberg uncertainty|Find the least uncertainty in speed or position|heisenberg-uncertainty
+x Uncertainty in position [nm] 0.1; m Mass [kg] 9.1093837e-31
+v Least uncertainty in speed [km/s] = 1.054571817e-34/(2*m*x*1e-9)/1000
+p Least uncertainty in momentum [kg·m/s] = 1.054571817e-34/(2*x*1e-9)
+? 578.8
+|Bohr model|Find the light sent out when an electron drops a level|bohr-model
+a Higher level 3; b Lower level 2
+E Photon energy [eV] = 13.605693123*(1/b^2-1/a^2)
+L Wavelength [nm] = hPlanck*cLight/(13.605693123*(1/b^2-1/a^2)*qe)*1e9
+? 1.8897
+|Rydberg equation|Find the spectral lines of hydrogen-like atoms|rydberg-equation
+Z Atomic number 1; a Lower level 2; b Higher level 3
+L Wavelength [nm] = 1/(10973731.568*Z^2*(1/a^2-1/b^2))*1e9
+E Energy [eV] = 13.605693123*Z^2*(1/a^2-1/b^2)
+? 656.1
+|Hydrogen-like atom|Find the energy and size of a one-electron atom|hydrogen-like-atom
+Z Atomic number 1; n Level 1
+E Energy [eV] = -13.605693123*Z^2/n^2
+r Average radius [pm] = 52.917721*n^2/Z
+? -13.606
+|Quantum numbers|List the quantum numbers allowed for a shell|quantum-number
+n Principal quantum number 3
+e Electrons it can hold = 2*int(n)^2
+o Orbitals = n^2
+t Subshells = Array.from({length:min(n,7)},(_,l)=>`${n}${"spdfghi"[l]} (l = ${l}, m = ${l ? `−${l} to ${l}` : 0})`).join("\n")
+? 18
+|Electron speed|Find an electron's speed after crossing a voltage|electron-speed
+V Voltage [V] 1000
+v Speed [km/s] = cLight*sqrt(1-1/(1+V*qe/(me*cLight^2))^2)/1000
+s Share of light speed [%] = 100*sqrt(1-1/(1+V*qe/(me*cLight^2))^2)
+? 18728
+|Quantum dot|Find the band gap and glow colour of a quantum dot
+r Dot radius [nm] 2.5; g Band gap of the bulk material [eV] 1.74; e Electron mass share 0.13; h Hole mass share 0.45; k Relative permittivity 10.6
+E Energy [eV] = g+hPlanck^2/(8*(r*1e-9)^2)*(1/e+1/h)/me/qe-1.786*qe/(4*PI*eps0*k*r*1e-9)
+L Glow wavelength [nm] = 1239.84198/(g+hPlanck^2/(8*(r*1e-9)^2)*(1/e+1/h)/me/qe-1.786*qe/(4*PI*eps0*k*r*1e-9))
+|TNT equivalent|Turn an explosion's energy into TNT|tnt-equivalent
+E Energy [MJ] 100
+t As TNT [kg] = E/4.184
+? 23.9
+|Blast radius|See how far apart safety rules keep people from explosives|blast-radius
+m Explosive mass, TNT equivalent [kg] 100
+d Distance for 1 psi overpressure [m] = 17.85*cbrt(m)
+! A general safety distance for planning, close to the K45 rule. Follow the official distances that apply to you.
+? 82.85

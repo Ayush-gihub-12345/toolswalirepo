@@ -249,7 +249,7 @@ export function JwtDecoder() {
   const time = (label, iso) => iso && <div className="flex items-baseline justify-between gap-3 border-b border-[var(--line)] py-1.5 text-sm last:border-0"><span className="font-semibold">{label}</span><span className="text-muted text-right tabular-nums">{iso.replace("T", " ").replace(".000Z", " UTC")} · {rel(iso, now)}</span></div>;
   return (
     <div className="grid gap-5">
-      <Field label="Your token" hint="It is decoded here in your browser and never sent anywhere."><textarea className={textareaCls} style={{ minHeight: 130, wordBreak: "break-all" }} value={token} onChange={(e) => setToken(e.target.value)} spellCheck={false} placeholder="eyJhbGciOi…" /></Field>
+      <Field label="Your token"><textarea className={textareaCls} style={{ minHeight: 130, wordBreak: "break-all" }} value={token} onChange={(e) => setToken(e.target.value)} spellCheck={false} placeholder="eyJhbGciOi…" /></Field>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setToken(sample)}>Try an example</button>
         <button type="button" className="btn btn-ghost btn-sm" disabled={!token} onClick={() => { setToken(""); setSecret(""); }}>Clear</button>
@@ -267,7 +267,7 @@ export function JwtDecoder() {
           )}
           <Panel title="Signature">
             <p className="text-muted mb-3 break-all font-mono text-xs">{r.signature || "(none)"}</p>
-            <Field label="Check it with a secret (HS256, HS384 and HS512 tokens)" hint="The secret stays in this tab.">
+            <Field label="Check it with a secret (HS256, HS384 and HS512 tokens)">
               <input className="input w-full" type="password" autoComplete="off" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder="your-256-bit-secret" />
             </Field>
             {sig && (sig.checked
@@ -349,7 +349,7 @@ export function HashGenerator() {
 // ─── Regex tester ───
 const REGEX_EXAMPLES = [
   { label: "Email addresses", pattern: "[\\w.+-]+@[\\w-]+\\.[\\w.-]+", text: "Write to hello@qubit.com or ayush.s@bookqubit.com today." },
-  { label: "Web links", pattern: "https?:\\/\\/[^\\s)]+", text: "See https://qubittools.bookqubit.com/en/qubittools and http://example.com/a?b=1 for more." },
+  { label: "Web links", pattern: "https?:\\/\\/[^\\s)]+", text: "See https://www.qubittools.bookqubit.com/pdf and http://example.com/a?b=1 for more." },
   { label: "Dates (YYYY-MM-DD)", pattern: "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})", text: "Shipped on 2026-12-17, due 2027-01-05." },
   { label: "Indian mobile numbers", pattern: "(?:\\+91[\\s-]?)?[6-9]\\d{9}", text: "Call +91 98765 43210 or 9123456780." },
   { label: "Hex colours", pattern: "#(?:[0-9a-fA-F]{3}){1,2}\\b", text: "Use #fff, #4b45d6 and #1e2230 for the theme." },

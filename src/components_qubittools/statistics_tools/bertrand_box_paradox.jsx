@@ -21,7 +21,7 @@ import {
 
 // Bertrand's Box Paradox: pick a box at random, draw a coin, see its type.
 // Given the type, what is the probability the other coin(s) in that box match?
-// Classic answer for GG / GS / SS is 2/3, not 1/2. Everything runs in this browser.
+// Classic answer for GG / GS / SS is 2/3, not 1/2.
 
 const Note = ({ children }) => <p className="text-muted text-xs">{children}</p>;
 
@@ -488,7 +488,7 @@ P(all remaining ${drawnLabel} | drew ${drawnLabel}) = ${fmtNum(d.posteriorQualif
       <Note>
         This is Bertrand's Box Paradox. Seeing a coin of one type makes the box
         with two of that type twice as likely as the mixed box, not equally
-        likely. Everything runs in this browser.
+        likely.
       </Note>
     </div>
   );

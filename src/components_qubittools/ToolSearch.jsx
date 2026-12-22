@@ -6,29 +6,44 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon";
-import { QUBIT_TOOLS, TOOL_CATEGORIES, searchTools } from "@/lib/qubit-tools.js";
+import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
+import { CALC_TOTAL } from "@/lib/qubit-tools-count.js";
+import { useAllTools } from "./use-all-tools";
+import { useSite } from "./site-context";
+import { count } from "./count";
 import { POPULAR } from "./popular";
 
 // Name matches first (starting with the words typed, then containing them), then matches in the description or keywords.
-function rankTools(q) {
+export function rankTools(q, tools, popular = null, max = 8) {
   const s = q.trim().toLowerCase();
-  if (!s) return POPULAR.map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean);
-  const score = (t) => { const n = t.name.toLowerCase(); return n.startsWith(s) ? 0 : n.split(/\s+/).some((w) => w.startsWith(s)) ? 1 : n.includes(s) ? 2 : 3; };
-  return searchTools(s).map((t) => [score(t), t]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 8);
+  if (!s) return popular || POPULAR.map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean);
+  const words = s.split(/\s+/);
+  const score = (t) => { const n = t.name.toLowerCase(); return n.startsWith(s) ? 0 : n.split(/\s+/).some((w) => w.startsWith(s)) ? 1 : n.includes(s) ? 2 : words.every((w) => n.includes(w)) ? 3 : 4; };
+  // Every word has to be somewhere in the tool, in any order: "volume cone" finds the cone volume calculator.
+  return tools.filter((t) => { const all = `${t.name} ${t.about} ${t.keywords} ${t.cat}`.toLowerCase(); return words.every((w) => all.includes(w)); })
+    .map((t) => [score(t), t]).sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length).map((x) => x[1]).slice(0, max);
 }
 
 const catLabel = (id) => TOOL_CATEGORIES.find((c) => c.id === id)?.label;
 
-export default function ToolSearch({ base, size = "header" }) {
+// `focus` puts the cursor in it when it appears (the header's search dialog); `onPick` runs when a tool is chosen.
+export default function ToolSearch({ size = "header", focus = false, onPick }) {
   const hero = size === "hero";
-  const ids = `tool-search-${size}`;
+  const ids = `tool-search-${size}${focus ? "-dialog" : ""}`;
   const router = useRouter();
   const box = useRef(null);
   const input = useRef(null);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
-  const list = useMemo(() => rankTools(q), [q]);
+  const [tools, loadTools] = useAllTools();
+  useEffect(() => { if (open) loadTools(); }, [open, loadTools]);
+  useEffect(() => { if (focus) input.current?.focus(); }, [focus]);
+  const { popular, off } = useSite();
+  const list = useMemo(() => rankTools(q, tools, popular), [q, tools, popular]);
+  // A search that still finds nothing two seconds after the last letter is counted, so the owner knows what is missing.
+  const nothing = list.length === 0 && tools.length > QUBIT_TOOLS.length ? q.trim() : "";
+  useEffect(() => { if (nothing.length < 3) return undefined; const t = setTimeout(() => count({ miss: nothing }), 2000); return () => clearTimeout(t); }, [nothing]);
   useEffect(() => { setAt(0); }, [q]);
   useEffect(() => {
     const keys = (e) => {
@@ -40,19 +55,19 @@ export default function ToolSearch({ base, size = "header" }) {
     document.addEventListener("mousedown", away);
     return () => { document.removeEventListener("keydown", keys); document.removeEventListener("mousedown", away); };
   }, []);
-  const go = (t) => { setOpen(false); setQ(""); input.current?.blur(); router.push(`${base}/${t.id}`); };
+  const go = (t) => { setOpen(false); setQ(""); input.current?.blur(); onPick?.(); router.push(`/${t.id}`); };
   const onKey = (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setAt((i) => Math.min(i + 1, list.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAt((i) => Math.max(i - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); if (list[at]) go(list[at]); }
-    else if (e.key === "Escape") { setOpen(false); input.current?.blur(); }
+    else if (e.key === "Escape" && !focus) { setOpen(false); input.current?.blur(); }
   };
   const showList = open && (list.length > 0 || q.trim());
-  const label = `Search ${QUBIT_TOOLS.length} tools`;
+  const label = `Search ${(QUBIT_TOOLS.length + CALC_TOTAL - off.length).toLocaleString("en-US")} tools`;
   return (
     <div ref={box} className="relative w-full">
       <form role="search" onSubmit={(e) => e.preventDefault()} className="relative">
-        <Icon name="search" size={hero ? 22 : 17} className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-[var(--muted)] ${hero ? "start-5" : "start-4"}`} />
+        <Icon name="search" size={hero ? 22 : 17} className={`pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 text-[var(--muted)] ${hero ? "start-5" : "start-4"}`} />
         <input
           ref={input} value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
           type="text" role="combobox" aria-expanded={!!showList} aria-controls={`${ids}-list`} aria-autocomplete="list" aria-activedescendant={showList && list[at] ? `${ids}-${list[at].id}` : undefined}
@@ -70,8 +85,8 @@ export default function ToolSearch({ base, size = "header" }) {
           {!q.trim() && <p className="px-4 pt-3 text-xs font-semibold text-[var(--muted)]">Popular tools</p>}
           <ul id={`${ids}-list`} role="listbox" aria-label="Tools" className="max-h-[60vh] overflow-y-auto p-2">
             {list.map((t, i) => (
-              <li key={t.id} id={`${ids}-${t.id}`} role="option" aria-selected={i === at}>
-                <Link href={`${base}/${t.id}`} prefetch={false} onClick={() => { setOpen(false); setQ(""); }} onMouseEnter={() => setAt(i)}
+              <li key={t.id} role="presentation">
+                <Link id={`${ids}-${t.id}`} role="option" aria-selected={i === at} tabIndex={-1} href={`/${t.id}`} prefetch={false} onClick={() => { setOpen(false); setQ(""); onPick?.(); }} onMouseEnter={() => setAt(i)}
                   className={`flex items-center gap-3 rounded-xl px-3 py-2 ${i === at ? "bg-[var(--surface-2)]" : ""}`}>
                   <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white" style={{ background: t.tone }}><Icon name={t.icon} size={17} /></span>
                   <span className="min-w-0 flex-1"><b className="block truncate text-sm">{t.name}</b><span className="block truncate text-xs text-[var(--muted)]">{t.about}</span></span>
@@ -80,7 +95,7 @@ export default function ToolSearch({ base, size = "header" }) {
                 </Link>
               </li>
             ))}
-            {q.trim() && list.length === 0 && <li className="p-4 text-center text-sm text-[var(--muted)]">No tool matches “{q.trim()}”. Try a shorter word, like “pdf” or “image”.</li>}
+            {q.trim() && list.length === 0 && <li role="presentation" className="p-4 text-center text-sm text-[var(--muted)]">No tool matches “{q.trim()}”. Try a shorter word, like “pdf” or “image”.</li>}
           </ul>
         </div>
       )}

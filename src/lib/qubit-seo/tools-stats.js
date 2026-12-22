@@ -6,7 +6,6 @@ export const STATS_SEO = {
     faq: [
       ["What is the difference between accuracy and F1?", "Accuracy is the share of predictions that were right. F1 balances precision and recall, so it is more honest when one class is much rarer than another."],
       ["Does it work for numbers as well as labels?", "Yes. Labels give a classification report. Numbers give MAE, RMSE, R² and the average error."],
-      ["Is my data uploaded?", "No. Everything is worked out in your browser."],
     ],
   },
   "anova-calculator": {

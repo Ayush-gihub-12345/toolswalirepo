@@ -1,0 +1,378 @@
+@food.baking cart #c2410c
+|Cups to grams!|Turn cups of an ingredient into grams|grams-to-cups cooking-measurement
+c Cups [cup] 1; g Ingredient {Plain flour:125|White sugar:200|Brown sugar:220|Icing sugar:120|Butter:227|Rice:185|Oats:90|Honey:340|Cocoa powder:85|Water or milk:240}
+W Weight [g] = c*g
+o In ounces [oz] = c*g/28.349523125
+? 125
+|Cups to pounds!|Turn cups of an ingredient into pounds|cups-to-pounds
+c Cups [cup] 4; g Ingredient {Plain flour:125|White sugar:200|Brown sugar:220|Icing sugar:120|Butter:227|Rice:185|Oats:90|Honey:340|Water or milk:240}
+p Weight [lb] = c*g/453.59237
+? 1.102
+|Pounds to cups!|Turn pounds of an ingredient into cups|pounds-to-cups
+p Weight [lb] 1; g Ingredient {Plain flour:125|White sugar:200|Brown sugar:220|Icing sugar:120|Butter:227|Rice:185|Oats:90|Honey:340|Water or milk:240}
+c Cups [cup] = p*453.59237/g
+? 3.629
+|Grams to tablespoons!|Turn grams of an ingredient into tablespoons|grams-to-tbsp
+g Weight [g] 50; d Ingredient {Sugar:12.5|Salt:18|Flour:7.8|Butter:14.2|Honey:21|Water:14.8|Cooking oil:13.6|Cocoa powder:5.3|Cornflour:8}
+t Tablespoons [tbsp] = g/d
+? 4
+|Teaspoons of an ingredient!|Turn grams of a baking ingredient into teaspoons|grams-to-tsp
+g Weight [g] 7; d Ingredient {Dry yeast:3.1|Sugar:4.2|Salt:6|Baking powder:4|Baking soda:4.6|Cinnamon:2.6|Vanilla extract:4.2}
+t Teaspoons [tsp] = g/d
+? 2.258
+|Butter|Turn butter sticks, cups, spoons and grams into each other|butter
+g Butter [g] 200
+s US sticks = g/113.4
+c Cups [cup] = g/226.8
+t Tablespoons [tbsp] = g/14.175
+o Ounces [oz] = g/28.349523125
+? 1.764
+|Oil to butter!|Swap butter for oil, or oil for butter, in a recipe|oil-to-butter butter-to-oil
+b Butter in the recipe [g] 100
+o Oil to use instead [g] = b*0.8
+m Oil in millilitres [mL] = b*0.8/0.92
+? 80
+|Baker's percentage|Find each bread ingredient from the flour weight|bakers-percentage
+f Flour [g] 500; w Water [%] 65; s Salt [%] 2; y Yeast [%] 1; o? Other (oil, sugar) [%] 0
+D Dough weight [g] = f*(100+w+s+y+o)/100
+W Water [g] = f*w/100
+S Salt [g] = f*s/100
+Y Yeast [g] = f*y/100
+O Other [g] = f*o/100
+? 840
+|Sourdough|Find the flour, water, starter and salt for a sourdough loaf|sourdough
+D Dough weight [g] 900; h Hydration [%] 70; s Starter [%] 20; a Salt [%] 2
+: F = D/(1+(h+s+a)/100)
+f Flour [g] = F
+w Water [g] = F*h/100
+k Starter [g] = F*s/100
+n Salt [g] = F*a/100
+r Real hydration with the starter [%] = (F*h/100+F*s/200)/(F+F*s/200)*100
+? 468.8
+|Yeast converter|Swap fresh, active dry and instant yeast|yeast-converter
+a Amount [g] 10; f You have {Fresh yeast:1|Active dry yeast:0.4|Instant yeast:0.33}
+n Fresh yeast [g] = a/f
+d Active dry yeast [g] = a/f*0.4
+i Instant yeast [g] = a/f*0.33
+? 10
+|Self-rising flour|Make self-rising flour from plain flour|self-rising-flour
+f Plain flour [g] 250
+b Baking powder [g] = f*0.048
+t Baking powder in teaspoons [tsp] = f*0.012
+s Salt [g] = f*0.012
+? 12
+|Pancake recipe|Find the ingredients for any number of pancakes|pancake-recipe perfect-pancake
+n Pancakes 12; t Style {Thin (crêpe)|Thick (American)}
+f Flour [g] = n*(t==="Thin (crêpe)" ? 20 : 25)
+m Milk [mL] = n*(t==="Thin (crêpe)" ? 40 : 25)
+e Eggs = round(n*(t==="Thin (crêpe)" ? 0.17 : 0.1),1)
+b Butter [g] = n*(t==="Thin (crêpe)" ? 3 : 4)
+p Baking powder [tsp] = t==="Thin (crêpe)" ? 0 : n*0.2
+? 240
+|Cake pans|Swap one cake tin for another|cake-pans
+s Recipe tin {Round:0.785398|Square:1}; a Its width [cm] 20; h? Its height [cm] 5; t Your tin {Round:0.785398|Square:1}; b Its width [cm] 25; k? Its height [cm] 5
+m Multiply the recipe by = t*b^2*k/(s*a^2*h)
+v Your tin holds [mL] = t*b^2*k
+? 1.5625
+|Cake serving|Find how many people a cake feeds|cake-serving
+s Shape {Round:0.785398|Square:1}; d Width [cm] 25; p Slice size {Party (4 × 5 cm):20|Wedding (2.5 × 5 cm):12.5}; t? Tiers this size 1
+n Servings = floor(s*d^2/p)*t
+? 24
+|Cake pricing|Find a fair price for a home-made cake|cake-pricing
+i Ingredients [$] 15; b? Boxes and boards [$] 3; h Hours of work [h] 4; w Your hourly pay [$] 15; o? Running costs [%] 10; p Profit [%] 20
+P Price [$] = (i+b+h*w)*(1+o/100)*(1+p/100)
+c Your cost [$] = (i+b+h*w)*(1+o/100)
+? 102.96
+|Donuts|Find the ingredients for a batch of doughnuts|donut
+n Doughnuts 12
+f Flour [g] = n*42
+m Milk [mL] = n*21
+s Sugar [g] = n*5
+b Butter [g] = n*5
+e Eggs = round(n/6,1)
+y Dry yeast [g] = n*0.6
+? 504
+|Chocolate|Find the cocoa, sugar and caffeine in chocolate|chocolate
+w Chocolate [g] 100; c Cocoa [%] 70
+s Sugar, about [g] = w*(100-c)/100*0.95
+k Calories, about [kcal] = w*(5.3+c*0.008)
+f Caffeine, about [mg] = w*c/100*1.1
+? 28.5
+|Salt dough|Find the flour, salt and water for craft dough|salt-dough
+c Pieces to make 10; w Weight of each piece [g] 50
+f Flour [g] = c*w/2
+s Salt [g] = c*w/4
+a Water [mL] = c*w/4
+! For crafts only: it is far too salty to eat, and harmful to pets.
+? 250
+@food.pizza star #dc2626
+|Pizza dough|Find the flour, water, salt and yeast for pizza|perfect-pizza
+n Pizzas 4; b Ball weight [g] 250; h Water [%] 63; s Salt [%] 2.5; y Dry yeast [%] 0.3
+: F = n*b/(1+(h+s+y)/100)
+f Flour [g] = F
+w Water [g] = F*h/100
+a Salt [g] = F*s/100
+e Dry yeast [g] = F*y/100
+? 603.1
+|Pizza comparison|Find which pizza is the better deal|pizza-comparison pizza
+a Pizza 1 width [cm] 30; n Number of pizza 1 2; p Price of all of pizza 1 [$] 20; b Pizza 2 width [cm] 45; m Number of pizza 2 1; q Price of all of pizza 2 [$] 22
+: A = n*PI/4*a^2
+: B = m*PI/4*b^2
+r Better deal = p/A<q/B ? "Pizza 1" : p/A>q/B ? "Pizza 2" : "The same"
+x Pizza 1: area [cm²] = A
+y Pizza 2: area [cm²] = B
+c Pizza 1: price per 100 cm² [$] = p/A*100
+d Pizza 2: price per 100 cm² [$] = q/B*100
+? Pizza 2
+|Pizza party|Find how many pizzas to order|pizza-party
+n People 10; s Slices each 3; k Slices in a pizza 8; p? Price of a pizza [$] 12
+P Pizzas = ceil(n*s/k)
+C Cost [$] = ceil(n*s/k)*p
+l Slices left over = ceil(n*s/k)*k-n*s
+? 4
+|Pizza tip|Find the tip for a pizza delivery|pizza-tip
+b Bill [$] 30; t Tip [%] 15; m? Smallest tip [$] 3
+T Tip [$] = max(m,b*t/100)
+a Total [$] = b+max(m,b*t/100)
+? 4.5
+@food.coffee droplet #78350f
+|Coffee ratio|Find the coffee and water for your brew|coffee-ratio coffee-to-water-ratio coffee
+w Water [mL] 300; r Brew {Filter (1 to 16):16|French press (1 to 15):15|Pour over (1 to 17):17|Moka pot (1 to 10):10|Espresso (1 to 2):2}
+c Coffee [g] = w/r
+s In tablespoons [tbsp] = w/r/5.3
+? 18.75
+|Cold brew ratio|Find the coffee and water for cold brew|cold-brew-ratio
+w Water [mL] 1000; r Strength {Concentrate (1 to 5):5|Ready to drink (1 to 8):8|Light (1 to 12):12}
+c Coffee [g] = w/r
+? 200
+|Caffeine in your day|See how much caffeine is still in your body|coffee-kick healthy-coffee
+c Cups of coffee 2; m Caffeine in each cup [mg] 95; h Hours since you drank it [h] 5; t? Half-life [h] 5
+l Caffeine left [mg] = c*m*0.5^(h/t)
+d Caffeine drunk [mg] = c*m
+s Compared with the 400 mg daily limit [%] = c*m/4
+! The 400 mg limit is for healthy adults. In pregnancy the usual advice is no more than 200 mg.
+? 95
+|Coffee footprint|Find the carbon footprint of your coffee|coffee-footprint
+c Cups a day 2; t Coffee {Black:0.05|Flat white:0.34|Latte:0.55|Oat latte:0.15}
+y Footprint in a year [kg CO₂e] = c*t*365
+k Same as driving [km] = c*t*365/0.17
+? 36.5
+|Tea brewing|Find the tea, heat and time for a good cup|tea-brewing
+t Tea {Black|Green|White|Oolong|Herbal}; w Water [mL] 250
+g Tea leaves [g] = w/100*({Black:1,Green:0.8,White:1,Oolong:1.2,Herbal:0.8}[t])
+h Water temperature = ({Black:"95 to 100 °C",Green:"75 to 80 °C",White:"75 to 85 °C",Oolong:"85 to 95 °C",Herbal:"100 °C"})[t]
+m Time = ({Black:"3 to 5 minutes",Green:"1 to 3 minutes",White:"2 to 5 minutes",Oolong:"2 to 4 minutes",Herbal:"5 to 7 minutes"})[t]
+? 2.5
+@food.cooking flame #ea580c
+|Egg boiling|Find how long to boil an egg|egg-boiling
+m Egg weight [g] 60; a Egg starts at {Fridge (4 °C):4|Room (20 °C):20}; y Yolk {Soft:63|Medium:70|Hard:77}
+: M = 0.451*m^(2/3)*60
+t Boiling time [min] = M*log(0.76*(a-100)/(y-100))/60
+c Clock time = hms(M*log(0.76*(a-100)/(y-100)))
+! Uses the well-known egg formula for water at a full boil near sea level.
+|Air fryer|Turn an oven recipe into air fryer time and heat|air-fryer
+T Oven temperature [°C] 200; t Oven time [min] 30
+A Air fryer temperature [°C] = T-15
+a Air fryer time [min] = t*0.8
+? 185
+|Rice to water ratio!|Find the water for cooking rice|rice-water-ratio
+r Rice [cup] 1.5; k Rice {White long grain:2|Basmati:1.5|Jasmine:1.25|Brown:2.25|Sushi:1.2}
+w Water [cup] = r*k
+c Cooked rice [cup] = r*3
+? 3
+|Uncooked to cooked rice!|Find how much rice you get when it is cooked|uncooked-to-cooked-rice
+r Dry rice [g] 100; k Rice {White:2.8|Brown:2.5|Basmati:3|Wild:3.5}
+c Cooked rice [g] = r*k
+? 280
+|Dry to cooked pasta!|Find how much pasta you get when it is cooked|dry-to-cooked-pasta
+p Dry pasta [g] 100
+c Cooked pasta [g] = p*2.25
+s Servings = p/85
+? 225
+|Fresh to dry herbs!|Swap fresh herbs for dried|fresh-to-dry-herb-conversion
+f Fresh herbs [tbsp] 1
+d Dried herbs [tsp] = f
+p Ground herbs [tsp] = f*0.75
+! One tablespoon of fresh herbs is about one teaspoon of dried.
+? 1
+|Garlic converter|Swap garlic cloves, minced garlic and garlic powder|garlic-converter
+c Cloves 3
+p Garlic powder [tsp] = c/8
+m Minced garlic [tsp] = c
+g Weight [g] = c*4
+? 0.375
+|Mashed potatoes|Find the potatoes, butter and milk for a crowd|mashed-potatoes
+n People 6
+p Potatoes [kg] = n*0.225
+b Butter [g] = n*20
+m Milk or cream [mL] = n*40
+? 1.35
+|Steak cooking time|Find how long to fry or grill a steak|steak-cook-time
+t Thickness [cm] 2.5; d Done {Rare|Medium rare|Medium|Medium well|Well done}
+m Time on each side [min] = t/2.5*({Rare:2.5,"Medium rare":3.5,Medium:4.5,"Medium well":5.5,"Well done":7}[d])
+k Middle temperature = ({Rare:"52 °C",["Medium rare"]:"57 °C",Medium:"63 °C",["Medium well"]:"68 °C",["Well done"]:"74 °C"})[d]
+! Food safety advice is 63 °C with a three minute rest. Check with a thermometer: pans and grills differ.
+? 2.5
+|Ham cooking time|Find how long to cook or warm a ham|ham-cooking
+w Ham weight [kg] 4; k Ham {Fully cooked, bone in (warm to 60 °C):31|Fully cooked, boneless (warm to 60 °C):27|Smoked, uncooked (cook to 63 °C):44}
+t Time at 160 °C [min] = w*k
+c In hours = hm(w*k)
+! Use a thermometer in the thickest part to be sure.
+? 124
+|Ham per person!|Find how much ham to buy|how-much-ham-per-person
+n People 10; k Ham {Bone in:0.34|Boneless:0.225}; l? Extra for leftovers [%] 20
+w Ham to buy [kg] = n*k*(1+l/100)
+? 4.08
+|Turkey size|Find the turkey for your guests|turkey-size
+n Adults 8; c? Children 2; l Leftovers {Some:0.68|None:0.45|Plenty:0.9}
+w Turkey weight [kg] = (n+c/2)*l
+? 6.12
+|Turkey cooking time|Find how long to roast a turkey|turkey-cooking-time
+w Turkey weight [kg] 5.5; s Stuffed {No:0|Yes:30}
+: t = lerp(w,[[3.6,165],[5.4,180],[6.4,225],[8.2,255],[9.1,270],[10.9,300]])+s
+m Time at 165 °C [min] = t
+h In hours = hm(t)
+! A guide only. The turkey is safe when the thickest part of the thigh and the middle of the stuffing reach 74 °C.
+|Turkey thawing|Find how long to thaw a turkey|turkey-thawing turkey-defrost
+w Turkey weight [kg] 5.5
+f In the fridge [days] = ceil(w/2.0)
+c In cold water [h] = w/0.45359237*0.5
+! Change the cold water every 30 minutes. Never thaw a turkey on the kitchen counter.
+? 3
+|Brine|Find the salt for a brine|brine
+w Water [L] 2; s Salt strength [%] 6
+g Salt [g] = w*1000*s/100
+t In tablespoons [tbsp] = w*1000*s/100/18
+? 120
+|Bacon curing|Find the salt, sugar and curing salt for bacon|bacon-curing
+w Meat [g] 2000; s Salt [%] 2.5; u Sugar [%] 1.25; p Nitrite wanted [ppm] 120; k Curing salt strength [%] 6.25
+c Curing salt [g] = w*p/1e6/(k/100)
+a Plain salt [g] = w*s/100-w*p/1e6/(k/100)*(1-k/100)
+g Sugar [g] = w*u/100
+! Weigh curing salt with care: too much nitrite is poisonous. 120 ppm is the usual limit for bacon. Follow a tested recipe.
+? 3.84
+|Water cooling|Find how long hot water takes to cool for tea or yeast|water-cooling
+a Water now [°C] 100; r Room [°C] 20; b Wanted temperature [°C] 80; V Water [mL] 300
+t Time to wait [min] = -log((b-r)/(a-r))/(0.03*cbrt(300/V))
+! An estimate for an open mug.
+|Chilled drink|Find how long a drink takes to get cold|chilled-drink
+a Drink now [°C] 25; b Wanted temperature [°C] 6; p Where {Freezer (−18 °C)|Fridge (4 °C)|Ice water (0 °C)}; k Drink {Can|Glass bottle|Plastic bottle}
+: s = {"Freezer (−18 °C)":-18,"Fridge (4 °C)":4,"Ice water (0 °C)":0}[p]
+: c = {"Freezer (−18 °C)":0.012,"Fridge (4 °C)":0.012,"Ice water (0 °C)":0.09}[p]*({Can:1.3,"Glass bottle":0.8,"Plastic bottle":0.6}[k])
+t Time [min] = b<=s ? "It never gets that cold there" : log((a-s)/(b-s))/c
+! An estimate. Do not forget drinks in the freezer: they can burst.
+|Popcorn|Find the kernels for a bowl of popcorn|popcorn
+c Popcorn wanted [cup] 8
+k Kernels [tbsp] = c*0.6
+g Kernels by weight [g] = c*8
+? 4.8
+|Ice cream|Find the milk, cream and sugar for ice cream|ice-cream
+s Scoops 8
+m Milk [mL] = s*25
+c Cream [mL] = s*50
+g Sugar [g] = s*15
+y Egg yolks = round(s/2,1)
+? 200
+@food.party gift #be185d
+|BBQ party|Find the meat, bread and drinks for a barbecue|bbq-party
+a Adults 10; c? Children 4; h? Hours [h] 4
+m Meat [kg] = a*0.35+c*0.18
+b Buns or bread rolls = ceil(a*1.5+c)
+s Salads and sides [kg] = (a+c/2)*0.25
+d Drinks [L] = (a+c)*0.35*h
+k Charcoal [kg] = (a*0.35+c*0.18)*1
+? 4.22
+|BBQ grill size|Find the grill size for your guests|bbq-grill-size
+n People 8
+A Cooking area [cm²] = n*470
+r Round grill width [cm] = sqrt(n*470*4/PI)
+? 3760
+|Party drinks|Find the beer, wine and soft drinks for a party|party-drink wedding-alcohol
+n Drinking guests 50; h Hours [h] 5; b Beer drinkers [%] 40; w Wine drinkers [%] 40
+: D = n*(h+1)
+t Drinks in all = D
+B Beers = ceil(D*b/100)
+W Bottles of wine = ceil(D*w/100/5)
+S Bottles of spirits = ceil(D*max(0,100-b-w)/100/17)
+! Counts two drinks in the first hour and one an hour after that. Have plenty of water and a safe way home.
+? 300
+|Taco bar|Find the food for a taco party|taco-bar
+n People 12
+t Tacos = n*3
+m Meat [kg] = n*0.15
+c Cheese [g] = n*30
+s Salsa [mL] = n*60
+l Lettuce [g] = n*25
+? 36
+|Thanksgiving dinner|Find the food for a Thanksgiving table|thanksgiving
+n People 10
+t Turkey [kg] = n*0.68
+p Potatoes [kg] = n*0.225
+g Gravy [mL] = n*80
+s Stuffing [g] = n*150
+v Vegetables [kg] = n*0.15
+i Pies = ceil(n/7)
+? 6.8
+|Thanksgiving calories|Add up the calories on your plate|thanksgiving-calories
+t Turkey [g] 170; m? Mashed potatoes [g] 150; s? Stuffing [g] 100; g? Gravy [mL] 60; p? Slices of pie 1; w? Glasses of wine 1
+c Calories [kcal] = t*1.7+m*1.13+s*1.77+g*0.5+p*320+w*125
+k Walking to burn it off [km] = (t*1.7+m*1.13+s*1.77+g*0.5+p*320+w*125)/55
+|Beer pong|Find the cups and beer for a beer pong game|beer-pong
+c Cups on each side 10; f Beer in each cup [mL] 60; g Games 3
+b Beer [L] = 2*c*f*g/1000
+n Cans (330 mL) = ceil(2*c*f*g/330)
+s Pints for each side if all is drunk = c*f*g/473.176
+! Water in the cups works just as well. Drink within your limits.
+? 3.6
+|Food stockpile|Find the food and water to keep at home for an emergency|quarantine-food
+n People 4; d Days 14
+w Drinking water [L] = n*d*3
+r Rice, pasta and flour [kg] = n*d*0.2
+b Beans, tins and other protein [kg] = n*d*0.15
+v Fruit and vegetables [kg] = n*d*0.4
+c Calories to plan for [kcal] = n*d*2100
+? 168
+|Bread spreads|Compare the calories and sugar in what you spread on bread|bread-spreads
+s Spread {Butter|Peanut butter|Jam|Honey|Chocolate spread|Cream cheese|Hummus}; g Amount [g] 20; n? Slices a day 2
+: v = {Butter:[7.17,0],"Peanut butter":[5.88,0.09],Jam:[2.78,0.49],Honey:[3.04,0.82],"Chocolate spread":[5.39,0.56],"Cream cheese":[3.42,0.03],Hummus:[1.66,0]}[s]
+c Calories a day [kcal] = v[0]*g*n
+u Sugar a day [g] = v[1]*g*n
+y Calories a year [kcal] = v[0]*g*n*365
+? 286.8
+|Salad calories|Add up the calories in a salad|salad-calories
+l Leaves [g] 80; t? Tomato and cucumber [g] 100; c? Cheese [g] 30; p? Chicken [g] 80; a? Avocado [g] 50; n? Nuts or croutons [g] 15; o? Oil or dressing [mL] 15
+k Calories [kcal] = l*0.15+t*0.17+c*4+p*1.65+a*1.6+n*5+o*8
+|Teaspoons and millilitres of sugar syrup!|Find the sugar and water for syrup|sugar-syrup
+v Syrup wanted [mL] 500; r Sugar to water {1 to 1:1|2 to 1:2}
+w Water [mL] = v/(1+r*0.62)
+s Sugar [g] = r*v/(1+r*0.62)
+@food.drinks droplet #9f1239
+|Alcohol by volume|Find the strength of home-made beer or wine|alcohol-by-volume abv
+o Starting gravity 1.05; f Final gravity 1.01
+A Alcohol by volume [%] = (o-f)*131.25
+B Alcohol by weight [%] = (o-f)*131.25*0.79336/f
+c Sugar turned to alcohol [%] = (o-f)/(o-1)*100
+? 5.25
+|Alcohol dilution|Find the water to add to weaken a spirit|alcohol-dilution
+V Spirit [mL] 700; a Strength now [%] 60; b Wanted strength [%] 40
+w Water to add [mL] = V*(a/b-1)
+T Total [mL] = V*a/b
+! Spirit and water shrink slightly when mixed, so the real strength ends up a touch higher.
+? 350
+|Priming sugar|Find the sugar for bottling home-made beer|priming-sugar
+V Beer [L] 20; T Warmest beer temperature [°C] 20; c Wanted bubbles [volumes of CO₂] 2.4; s Sugar {Corn sugar:4.0|Table sugar:3.82|Dry malt extract:5.33}
+: F = T*9/5+32
+: r = 3.0378-0.050062*F+0.00026555*F^2
+S Sugar [g] = V*(c-r)*s
+r_ Bubbles already in the beer [volumes of CO₂] = r
+|Molecular SO₂|Find the active sulphite in wine|molecular-so2 sulfur
+p Wine pH 3.4; f Free SO₂ [ppm] 30
+m Molecular SO₂ [ppm] = f/(1+10^(p-1.81))
+t Free SO₂ needed for 0.8 ppm [ppm] = 0.8*(1+10^(p-1.81))
+? 0.752
+|Sulphite to add!|Find the potassium metabisulphite for a batch of wine|potassium-metabisulfite
+V Wine [L] 20; n Free SO₂ now [ppm] 10; w Free SO₂ wanted [ppm] 32
+g Potassium metabisulphite [g] = V*(w-n)/1000/0.576
+c Campden tablets (0.55 g) = V*(w-n)/1000/0.576/0.55
+? 0.764
+& cooking-converter ml-to-grams-cooking

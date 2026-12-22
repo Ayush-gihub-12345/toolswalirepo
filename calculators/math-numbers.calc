@@ -1,0 +1,912 @@
+& quadratic-equation-solver quadratic-formula
+& pythagorean-calculator hypotenuse
+& prime-checker prime-number
+& big-number-calculator long-multiplication
+& number-sequence-calculator sequence
+
+@math.arithmetic calculator #4f46e5
+|Addition|Add a list of numbers and see the working|addition long-addition
+a Numbers #345,78,1209
+S Sum = sum(a)
+work Working = a.map((x)=>num(x,15)).join("\n+ ")+"\n= "+num(sum(a),15)
+? 1632
+|Subtraction|Take one number from another|subtraction long-subtraction
+a From 1000; b Take away 387
+d Difference = a-b
+? 613
+|Multiplication|Multiply a list of numbers|multiplication
+a Numbers #12,7,3
+P Product = a.reduce((x,y)=>x*y,1)
+? 252
+|Partial products|Multiply by splitting the numbers by place|partial-products-old
+a First number 47; b Second number 36
+: s = n=>[...String(int(abs(n)))].map((d,i,A)=>d*10**(A.length-1-i)).filter(x=>x)
+P Product = a*b
+table Parts = table(["Part of the first","Part of the second","Product"],s(a).flatMap(x=>s(b).map(y=>[x,y,x*y])))
+? 1692
+|Remainder|Divide and find what is left over|remainder
+a Divide 100; b By 7
+r Remainder = a-b*trunc(a/b)
+q Whole part = trunc(a/b)
+! The remainder has the sign of the first number. For clock-style maths use the modulo page.
+? 2
+|Modulo|Find a mod n, with negative numbers too|modulo modulo-of-negative-numbers
+a Number -7; n Modulus 3
+r Result = mod(a,n)
+s Same as in most programming languages = a%n
+? 2
+|Uses of modulo|Try modulo on clocks, weekdays and even numbers|uses-of-modulo
+n Number 100
+c Hour on a 12 hour clock after that many hours, from 12 = mod(n,12)||12
+d Day of the week after that many days, from Monday = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][mod(int(n),7)]
+e Even or odd = mod(n,2) ? "Odd" : "Even"
+l Last digit = mod(n,10)
+? 4
+|Order of operations with modulo|See what a + b mod n means|modulo-order-of-operations
+a First number 7; b Second number 8; n Modulus 5
+r a + b mod n = a+mod(b,n)
+s (a + b) mod n = mod(a+b,n)
+! Most languages do modulo together with multiplying and dividing, before adding.
+? 10
+|Is modulo associative|Check if brackets change a mod result|is-modulo-associative
+a First number 17; b Second number 10; c Third number 4
+r (a mod b) mod c = mod(mod(a,b),c)
+s a mod (b mod c) = mod(b,c) ? mod(a,mod(b,c)) : "Not possible: division by 0"
+t Same? = mod(b,c)&&mod(mod(a,b),c)===mod(a,mod(b,c)) ? "Yes, here" : "No"
+? 3
+|Power modulo|Find a big power mod n|power-modulo
+a Base 7; b Power 222; n Modulus 13
+r Result = powmod(int(a),int(b),int(n))
+? 12
+|Inverse modulo|Find the number that gives 1 when multiplied|inverse-modulo multiplicative-inverse-modulo
+a Number 3; n Modulus 11
+r Inverse = (need(gcd(a,n)===1,"These share a factor, so there is no inverse."),inverse(int(a),int(n)))
+? 4
+|Chinese remainder|Solve several remainders at once|chinese-remainder
+r Remainders #2,3,2; m Moduli #3,5,7
+: go = (need(r.length===m.length,"Give one remainder for each modulus."),r.reduce(([x,M],v,i)=>{const g=gcd(M,m[i]);need(mod(v-x,g)===0,"These have no answer together.");const L=M/g*m[i];const k=mod((v-x)/g*inverse(mod(M/g,m[i]/g)||0,m[i]/g)||0,m[i]/g);return [mod(x+M*k,L),L];},[0,1]))
+x Smallest answer = go[0]
+M Repeats every = go[1]
+? 23
+|Fermat's little theorem|Test a number with Fermat's theorem|fermats-little-theorem
+a Base 2; p Number 13
+r a to the power p − 1, mod p = powmod(int(a),int(p)-1,int(p))
+m Meaning = powmod(a,p-1,p)===1 ? (isPrime(p) ? "Passes, and it is prime" : "Passes, but it is not prime") : "It is not prime"
+? 1
+|Euclidean algorithm|Find the greatest common divisor step by step|euclidean-algorithm
+a First number 252; b Second number 105
+g Greatest common divisor = gcd(int(a),int(b))
+steps Steps = {const o=[];let x=max(a,b),y=min(a,b);while(y){o.push(`${x} = ${floor(x/y)} × ${y} + ${x%y}`);[x,y]=[y,x%y];}return o.join("\n");}
+? 21
+|Relatively prime|Check if two numbers share a factor|relatively-prime
+a First number 14; b Second number 15
+r Answer = gcd(int(a),int(b))===1 ? "Yes, they are relatively prime" : "No, they share a factor"
+g Greatest common factor = gcd(a,b)
+? Yes, they are relatively prime
+|Prime factorization|Break a number into primes|prime-factorization
+n Number 360
+f Prime factors = powers(factors(int(n)))
+c Number of factors = divisors(n).length
+? 2^3 × 3^2 × 5
+|Divisibility test|See which small numbers divide a number|divisibility-test
+n Number 2520
+r Can be divided by = [2,3,4,5,6,7,8,9,10,11,12,13].filter(k=>int(n)%k===0).join(", ")||"None of 2 to 13"
+table Test = table(["By","Remainder"],[2,3,4,5,6,7,8,9,10,11,12,13].map(k=>[k,mod(n,k)]))
+? 2, 3, 4, 5, 6, 7, 8, 9, 10, 12
+|Perfect square|Check if a number is a square|perfect-square
+n Number 144
+r Answer = Number.isInteger(sqrt(int(n))) ? `Yes: ${sqrt(n)} × ${sqrt(n)}` : "No"
+b Square just below = floor(sqrt(n))^2
+c Square just above = (floor(sqrt(n))+1)^2
+? Yes: 12 × 12
+|Perfect cube|Check if a number is a cube|perfect-cube
+n Number 343
+r Answer = round(cbrt(int(n)))^3===n ? `Yes: ${round(cbrt(n))} × ${round(cbrt(n))} × ${round(cbrt(n))}` : "No"
+b Cube just below = floor(cbrt(n)+1e-12)^3
+? Yes: 7 × 7 × 7
+|Reciprocal|Find one divided by a number|reciprocal multiplicative-inverse
+t Number "3/4"
+r Reciprocal = 1/unfrac(t)
+f As a fraction = frac(1/unfrac(t))
+? 1.3333
+|Absolute value|Find a number's distance from zero|absolute-value
+x Number -7.5
+a Absolute value = abs(x)
+? 7.5
+|Absolute change|Find the plain difference between two values|absolute-change
+a Old value 250; b New value 310
+c Change = b-a
+p In percent [%] = (b-a)/a*100
+? 60
+|Ceiling function|Round up to a whole number|ceiling-function
+x Number 4.2
+r Rounded up = ceil(x)
+? 5
+|Floor function|Round down to a whole number|floor-function
+x Number -4.2
+r Rounded down = floor(x)
+? -5
+|Floor division|Divide and round down|floor-division
+a Divide -17; b By 5
+r Answer = floor(a/b)
+m Left over = mod(a,b)
+? -4
+|Integers|Do sums with whole numbers and signs|integer
+a First number -8; o Sign {+|−|×|÷}; b Second number 5
+r Answer = o==="+" ? a+b : o==="−" ? a-b : o==="×" ? a*b : a/b
+? -3
+|Consecutive integers|Find numbers in a row from their sum|consecutive-integers
+S Sum 72; n How many 3; k Kind {Any whole numbers:1|Even or odd numbers:2}
+: f = (S-k*n*(n-1)/2)/n
+r Numbers = Number.isInteger(f) ? [...Array(int(n)).keys()].map(i=>f+k*i).join(", ") : "No whole numbers do this"
+? 23, 24, 25
+|Greater or less|Compare two numbers or fractions|greater-less
+a First "3/4"; b Second "0.7"
+r Answer = `${a.trim()} ${unfrac(a)>unfrac(b) ? ">" : unfrac(a)<unfrac(b) ? "<" : "="} ${b.trim()}`
+? 3/4 > 0.7
+|Compatible numbers|Round numbers to easy ones for quick sums|compatible-numbers
+a First number 397; b Second number 21
+: e = x=>round(x,1-floor(log10(abs(x)||1))-1)
+s Easy sum = e(a)+e(b)
+p Easy product = e(a)*e(b)
+q Easy division = e(a)/e(b)
+t Real sum = a+b
+? 420
+|Sum of digits|Add the digits of a number|sum-of-digits
+n Number "98765"
+s Sum = sum([...n].filter(c=>/\d/.test(c)).map(Number))
+? 35
+|Digital root|Add digits until one is left|digital-root
+n Number "98765"
+: s = sum([...n].filter(c=>/\d/.test(c)).map(Number))
+r Digital root = s ? 1+mod(s-1,9) : 0
+? 8
+|Collatz conjecture|Follow the 3n + 1 rule down to 1|collatz-conjecture
+n Start 27
+: P = {need(int(n)>0,"Start from 1 or more.");const o=[n];let x=n;while(x!==1&&o.length<5000){x=x%2 ? 3*x+1 : x/2;o.push(x);}return o;}
+s Steps = P.length-1
+m Highest number = max(...P)
+path Path = P.slice(0,200).join(" → ")
+? 111
+|Sum and product|Find two numbers from their sum and product|sum-product
+s Sum 10; p Product 21
+: D = s^2-4*p
+r Numbers = D<0 ? "No real numbers do this" : `${num((s+sqrt(D))/2)} and ${num((s-sqrt(D))/2)}`
+? 7 and 3
+|Diamond problem|Fill in a maths diamond|diamond-problem
+p Product, on top 24; s Sum, at the bottom 10
+: D = s^2-4*p
+r Sides = D<0 ? "No real numbers do this" : `${num((s+sqrt(D))/2)} and ${num((s-sqrt(D))/2)}`
+? 6 and 4
+|Associative property|See that brackets do not change a sum or product|associative-property
+a First number 4; b Second number 6; c Third number 5
+s Sum either way = (a+b)+c
+p Product either way = (a*b)*c
+t Working = `(${a} + ${b}) + ${c} = ${a} + (${b} + ${c})`
+? 15
+|Distributive property|Multiply out a bracket|distributive-property-old
+a Outside 3; b First inside 4; c Second inside 7
+r Answer = a*b+a*c
+t Working = `${a} × (${b} + ${c}) = ${a*b} + ${a*c}`
+? 33
+|Luhn|Check a number with the Luhn test|luhn
+n Number "79927398713"
+: s = [...n.replace(/\D/g,"")].reverse().map(Number).reduce((t,d,i)=>t+(i%2 ? (d>4 ? d*2-9 : d*2) : d),0)
+r Answer = s%10 ? "Not valid" : "Valid"
+c Digit to add to make a valid number = mod(10-[...n.replace(/\D/g,"")].reverse().map(Number).reduce((t,d,i)=>t+(i%2 ? d : (d>4 ? d*2-9 : d*2)),0)%10,10)
+! Do not type a real card number here or on any site you do not need to pay.
+? Valid
+|RSA|See how RSA locks a small number|rsa
+p First prime 61; q Second prime 53; e Public power 17; m Message, a number 65
+: L = (need(isPrime(p)&&isPrime(q),"Both must be prime."),need(gcd(e,(p-1)*(q-1))===1,"Pick another public power."),(p-1)*(q-1))
+c Locked message = powmod(int(m),int(e),p*q)
+n Public modulus = p*q
+d Private power = inverse(e,L)
+u Unlocked again = powmod(powmod(m,e,p*q),inverse(e,L),p*q)
+! For learning only. Real keys are hundreds of digits long.
+? 2790
+|Magic square|Make a square where every line adds to the same|magic-square
+n Size, an odd number 5; s? First number 1
+S Each line adds to = int(n)*(n*n+1)/2+n*(s-1)
+grid Square = {need(n%2===1&&n>2&&n<20,"Use an odd size from 3 to 19.");const g=[...Array(n)].map(()=>Array(n).fill(0));let r=0,c=(n-1)/2;for(let i=0;i<n*n;i++){g[r][c]=s+i;const a=mod(r-1,n),b=mod(c+1,n);if(g[a][b])r=mod(r+1,n);else{r=a;c=b;}}const w=String(s+n*n).length;return g.map(x=>x.map(v=>String(v).padStart(w," ")).join(" ")).join("\n");}
+? 65
+|Babylonian numbers|Write a number in base 60|babylonian-numbers
+n Number 4000
+r Base 60 places = {let x=int(n);const o=[];do{o.unshift(x%60);x=floor(x/60);}while(x);return o.join(" ; ");}
+s In wedge marks = {let x=int(n);const o=[];do{const d=x%60;o.unshift(d ? "𒌋".repeat(floor(d/10))+"𒁹".repeat(d%10) : "·");x=floor(x/60);}while(x);return o.join("  ");}
+? 1 ; 6 ; 40
+|Mayan numerals|Write a number in base 20 dots and bars|mayan-numeral
+n Number 429
+r Base 20 places = {let x=int(n);const o=[];do{o.unshift(x%20);x=floor(x/20);}while(x);return o.join(" ; ");}
+s Dots and bars, top to bottom = {let x=int(n);const o=[];do{const d=x%20;o.unshift(d ? "●".repeat(d%5)+(d%5&&d>4 ? " " : "")+"▬".repeat(floor(d/5)) : "◯ (zero)");x=floor(x/20);}while(x);return o.join("\n");}
+? 1 ; 1 ; 9
+|Polish notation|Work out sums with the sign first or last|polish-notation
+t Sum "+ 3 * 4 5"
+: k = t.trim().split(/\s+/)
+: run = (T,back)=>{const s=[];for(const x of T){if(/^[+\-*\/^×÷]$/.test(x)){const a=s.pop(),b=s.pop();need(a!==undefined&&b!==undefined,"This sum is not complete.");const [p,q]=back ? [b,a] : [a,b];s.push(x==="+" ? p+q : x==="-" ? p-q : x==="*"||x==="×" ? p*q : x==="/"||x==="÷" ? p/q : p^q);}else s.push(unfrac(x));}need(s.length===1,"This sum is not complete.");return s[0];}
+r Answer = /^\d/.test(k[0]) ? run(k,true) : run([...k].reverse(),false)
+! Signs first (+ 3 4) or signs last (3 4 +) both work.
+? 23
+|Miracle odds|Find how often a one in a million event happens to you|miracle
+p One in 1000000; s Events a second you notice 1; h Hours awake a day 8
+d Days between, about = p/(s*h*3600)
+m In a month = 30*s*h*3600/p
+! Littlewood's law: a one in a million event should happen about once a month.
+? 34.72
+
+@math.percent percent #0891b2
+|Percentage of a percentage|Take a percent of a percent|percentage-of-percentage
+a First [%] 40; b Second [%] 25
+r Together [%] = a*b/100
+? 10
+|Percentage point|Tell percent and percentage points apart|percentage-point
+a Old [%] 20; b New [%] 25
+d Change in percentage points = b-a
+p Change in percent [%] = (b-a)/a*100
+? 5
+|Average percentage|Average percents from groups of different sizes|average-percentage
+p Percents #60,80; n Group sizes #100,300
+r Average [%] = (pairs(p,n),sum(p.map((x,i)=>x*n[i]))/sum(n))
+s Plain average [%] = mean(p)
+? 75
+|Percentage of time|Find what share of the time was used|percent-time
+a Time spent [h] 6; b All the time [h] 24
+p Share [%] = a/b*100
+? 25
+|Percent to goal|Find how close you are to a goal|percent-to-goal
+a So far 750; g Goal 1000
+p Done [%] = a/g*100
+l Left = g-a
+? 75
+|Decimal|Add, subtract, multiply or divide decimals|decimal
+a First number 0.1; k Do {Add|Subtract|Multiply|Divide}; b Second number 0.2
+r Answer = round({Add:a+b,Subtract:a-b,Multiply:a*b,Divide:a/b}[k],12)
+? 0.3
+|Decimal to percent|Turn a decimal into a percent|decimal-to-percent
+x Decimal 0.375
+p Percent [%] = x*100
+? 37.5
+|Fraction to percent|Turn a fraction into a percent|convert-fraction-to-percentage
+f Fraction "3/8"
+p Percent [%] = unfrac(f)*100
+d Decimal = unfrac(f)
+? 37.5
+|Slope percentage|Turn a rise and run into a percent|slope-percentage
+r Rise 5; d Run 100
+p Slope [%] = r/d*100
+a Angle [°] = deg(atan(r/d))
+? 5
+|Potato paradox|See how drying changes weight in a surprising way|potato
+w Weight at the start [kg] 100; a Water at the start [%] 99; b Water after drying [%] 98
+W Weight after [kg] = w*(100-a)/(100-b)
+! Losing one percent of water halves the weight, because the dry part stays the same.
+? 50
+
+@math.fractions layers #be185d
+|Simplify fractions|Bring a fraction to its lowest terms|simplify-fractions lowest-term
+a Top 24; b Bottom 36
+r Simplest form = frac(int(a)/int(b))
+d Decimal = a/b
+g Divided by = gcd(a,b)
+? 2/3
+|Fraction to decimal|Turn a fraction into a decimal|fraction-to-decimal
+f Fraction "5/8"
+d Decimal = unfrac(f)
+? 0.625
+|Decimal to fraction|Turn a decimal into a fraction|decimal-to-fraction
+x Decimal 0.375
+f Fraction = frac(x)
+m Mixed number = frac(x,true)
+? 3/8
+|Mixed number|Do sums with mixed numbers|mixed-number
+a First "2 1/2"; o Sign {+|−|×|÷}; b Second "1 3/4"
+: v = {const p=unfrac(a),q=unfrac(b);return o==="+" ? p+q : o==="−" ? p-q : o==="×" ? p*q : p/q;}
+r Answer = frac(v,true)
+d Decimal = v
+? 4 1/4
+|Mixed number to improper fraction|Turn 2 1/3 into 7/3|mixed-number-to-improper-fraction
+m Mixed number "2 1/3"
+r Improper fraction = frac(unfrac(m))
+? 7/3
+|Improper fraction to mixed number|Turn 7/3 into 2 1/3|improper-fraction-to-mixed-number
+a Top 17; b Bottom 5
+r Mixed number = frac(a/b,true)
+? 3 2/5
+|Equivalent fractions|Find fractions of the same size|equivalent-fractions
+a Top 2; b Bottom 3; n? How many 8
+: g = gcd(int(a),int(b))
+r Same fractions = [...Array(int(n)).keys()].map(i=>`${a/g*(i+1)}/${b/g*(i+1)}`).join(", ")
+? 2/3, 4/6, 6/9, 8/12, 10/15, 12/18, 14/21, 16/24
+|Comparing fractions|Find which fraction is bigger|comparing-fractions
+a First "3/7"; b Second "4/9"
+r Answer = unfrac(a)>unfrac(b) ? `${a} is bigger` : unfrac(a)<unfrac(b) ? `${b} is bigger` : "They are the same"
+x First as a decimal = unfrac(a)
+y Second as a decimal = unfrac(b)
+? 4/9 is bigger
+|Order fractions|Put fractions from least to greatest|least-to-greatest-fractions
+f Fractions "3/4, 2/3, 5/8, 1/2"
+r In order = f.split(",").map(x=>x.trim()).filter(Boolean).sort((x,y)=>unfrac(x)-unfrac(y)).join(", ")
+? 1/2, 5/8, 2/3, 3/4
+|Least common denominator|Find one bottom number for several fractions|lcd least-common-denominator lowest-common-denominator common-denominator
+f Fractions "1/4, 5/6, 3/8"
+: p = f.split(",").map(x=>x.trim()).filter(Boolean)
+: L = p.map(x=>int(Number(x.split("/")[1]||1))).reduce(lcm,1)
+d Common denominator = L
+r Fractions with it = p.map(x=>`${round(unfrac(x)*L,6)}/${L}`).join(", ")
+? 24
+|Egyptian fractions|Write a fraction as a sum of unit fractions|egyptian-fraction
+a Top 5; b Bottom 7
+r Answer = {let p=int(a),q=int(b);need(p>0&&q>0&&p<q,"Use a fraction between 0 and 1.");const o=[];while(p>0&&o.length<9){const n=ceil(q/p);o.push("1/"+n);p=p*n-q;q=q*n;need(q<9e15,"The numbers get too big for this fraction.");const g=gcd(p,q)||1;p/=g;q/=g;}return o.join(" + ");}
+? 1/2 + 1/5 + 1/70
+|Terminating decimals|Check if a fraction ends as a decimal|terminating-decimals
+a Top 7; b Bottom 40
+: q = {let x=int(b)/gcd(int(a),int(b));while(x%2===0)x/=2;while(x%5===0)x/=5;return x;}
+r Answer = q===1 ? "It ends" : "It goes on forever and repeats"
+d Decimal = {const n=b/gcd(a,b);let R=mod(a/gcd(a,b),n),s="";const seen={};while(R&&!(R in seen)&&s.length<60){seen[R]=s.length;R*=10;s+=floor(R/n);R%=n;}return `${trunc(a/b)}${s ? "." : ""}${R in seen ? s.slice(0,seen[R])+"("+s.slice(seen[R])+")" : s}`;}
+? It ends
+|Rational or irrational|Check if a root is a fraction or not|rational-or-irrational
+n Number under the root 50; k Root {Square root:2|Cube root:3}
+: s = surd(int(n),k)
+r Answer = /^\d+$/.test(s) ? "Rational: it is a whole number" : "Irrational: it can not be written as a fraction"
+f Simplest form = s
+d Decimal = root(n,k)
+? Irrational: it can not be written as a fraction
+|Ratio of two numbers|Compare two numbers as a ratio|ratio-of-2-numbers
+a First number 12; b Second number 18
+r Ratio = `${a/gcd(int(a),int(b))} : ${b/gcd(a,b)}`
+p First as a percent of both [%] = a/(a+b)*100
+? 2 : 3
+|Ratio of three numbers|Simplify or share by three parts|ratio-of-3-numbers
+a First 10; b Second 20; c Third 30; t? Share this total 120
+: g = gcd(gcd(int(a),int(b)),int(c))
+r Ratio = `${a/g} : ${b/g} : ${c/g}`
+s Shares of the total = [a,b,c].map(x=>num(t*x/(a+b+c))).join(", ")
+? 1 : 2 : 3
+|Proportion|Find the missing number in a proportion|proportion
+a a 3; b b 4; c c 9
+d d = b*c/a
+t Written out = `${a} / ${b} = ${c} / ${num(b*c/a)}`
+? 12
+|Unit rate|Find the amount for one|unit-rate
+a Amount 240; b For how many 6
+r For one = a/b
+? 40
+|Direct variation|Find y when it grows with x|direct-variation
+a Known x 4; b Known y 10; x New x 14
+y New y = b/a*x
+k Constant = b/a
+~ y = k × x
+? 35
+|Inverse variation|Find y when it falls as x grows|inverse-variation
+a Known x 4; b Known y 10; x New x 8
+y New y = a*b/x
+k Constant = a*b
+~ y = k ÷ x
+? 5
+|Golden ratio|Split a length by the golden ratio|golden-ratio
+a Longer part 10
+b Shorter part = a*2/(1+sqrt(5))
+s Both together = a*(1+sqrt(5))/2
+? 6.18
+|Golden rectangle|Find the sides of a golden rectangle|golden-rectangle
+a Shorter side [cm] 10
+b Longer side [cm] = a*(1+sqrt(5))/2
+A Area [cm²] = a^2*(1+sqrt(5))/2
+? 16.18
+
+@math.roots penSquare #7c3aed
+|Square root|Find a square root and its simple form|square-root
+n Number 72
+r Square root = n<0 ? NaN : sqrt(n)
+s Simplest form = surd(n)
+? 8.485
+|Cube root|Find a cube root|cube-root
+n Number 64
+r Cube root = cbrt(n)
+s Simplest form = surd(n,3)
+? 4
+|Fourth root|Find a fourth root|fourth-root
+n Number 81
+r Fourth root = n^0.25
+s Simplest form = surd(n,4)
+? 3
+|Fifth root|Find a fifth root|fifth-root
+n Number 243
+r Fifth root = root(n,5)
+? 3
+|Cube|Multiply a number by itself three times|cube
+n Number 7
+r Cube = n^3
+? 343
+|Square|Multiply a number by itself|square
+n Number 13
+r Square = n^2
+? 169
+|Simplify radicals|Take squares out of a root|simplify-radicals
+k In front of the root 1; n Under the root 72; d Root {Square:2|Cube:3|Fourth:4}
+: s = surd(int(n),d)
+: m = s.match(/^(\d*)(.*)$/)
+r Simplest form = m[2] ? `${k*(m[1]||1)===1 ? "" : k*(m[1]||1)}${m[2]}` : String(k*m[1])
+v Decimal = k*root(n,d)
+? 6√2
+|Simplify a cube root|Take cubes out of a cube root|simplify-cube-root
+n Under the root 54
+r Simplest form = surd(int(n),3)
+v Decimal = cbrt(n)
+? 3∛2
+|Multiply radicals|Multiply two square roots|multiplying-radicals
+a In front of the first 2; b Under the first root 6; c In front of the second 3; d Under the second root 10
+: o = {const s=surd(int(b)*int(d)),m=s.match(/^(\d*)(.*)$/);return [a*c*(m[1]||1),m[2]];}
+r Answer = o[1] ? `${o[0]===1 ? "" : o[0]}${o[1]}` : String(o[0])
+v Decimal = a*c*sqrt(b*d)
+? 12√15
+|Divide radicals|Divide two square roots|dividing-radicals
+a In front of the first 6; b Under the first root 20; c In front of the second 3; d Under the second root 5
+: m = surd(int(b)*int(d)).match(/^(\d*)(.*)$/)
+: k = a*(m[1]||1)/(c*d)
+r Answer = !m[2] ? frac(k) : k===1 ? m[2] : Number.isInteger(k) ? `${k}${m[2]}` : `(${frac(k)})${m[2]}`
+v Decimal = a*sqrt(b)/(c*sqrt(d))
+? 4
+|Rationalize the denominator|Move a root out of the bottom|rationalize-denominator
+a Top 6; b In front of the bottom root 1; n Under the bottom root 3
+: m = surd(int(n)).match(/^(\d*)(.*)$/)
+: k = a*(m[1]||1)/(b*n)
+r Answer = !m[2] ? frac(k) : k===1 ? m[2] : Number.isInteger(k) ? `${k}${m[2]}` : `(${frac(k)})${m[2]}`
+v Decimal = a/(b*sqrt(n))
+? 2√3
+|Fractional exponent|Raise a number to a fraction power|fractional-exponent rational-exponents
+x Base 27; p Power, top 2; q Power, bottom 3
+r Answer = root(x,q)^p
+t As a root = `${q===2 ? "√" : q===3 ? "∛" : q+"√"}(${x}${p===1 ? "" : "^"+p})`
+? 9
+|Negative exponent|Raise a number to a negative power|negative-exponents
+x Base 2; n Power -3
+r Answer = x^n
+f As a fraction = Number.isInteger(x)&&Number.isInteger(n)&&n<0 ? `1/${x^(-n)}` : frac(x^n)
+? 0.125
+|Multiply exponents|Multiply powers of the same base|multiplying-exponents
+x Base 2; m First power 3; n Second power 5
+r Answer = x^(m+n)
+t As one power = `${x}^${num(m+n)}`
+~ xᵐ × xⁿ = xᵐ⁺ⁿ
+? 256
+|Divide exponents|Divide powers of the same base|dividing-exponents
+x Base 2; m First power 8; n Second power 3
+r Answer = x^(m-n)
+t As one power = `${x}^${num(m-n)}`
+~ xᵐ ÷ xⁿ = xᵐ⁻ⁿ
+? 32
+|Power of a power|Raise a power to a power|power-of-a-power
+x Base 2; m Inside power 3; n Outside power 4
+r Answer = x^(m*n)
+t As one power = `${x}^${num(m*n)}`
+? 4096
+|Power of 10|Find a power of ten|power-of-10
+n Power 6
+r Answer = 10^n
+? 1000000
+|Power of 2|Find a power of two|power-of-2
+n Power 16
+r Answer = 2^n
+e Exact = n>=0&&Number.isInteger(n) ? String(2n**BigInt(n)) : frac(2^n)
+? 65536
+|e to the power x|Find e raised to a number|e-power-x
+x Power 2
+r Answer = exp(x)
+? 7.389
+|Exponential form|Write repeated multiplying as a power|exponential-form
+n Number 1024
+r Powers of primes = powers(factors(int(n)))
+? 2^10
+|Exponential function|Find a curve through two points|exponential-function
+a First x 0; b First y 3; c Second x 2; d Second y 12; x Find y at x 5
+: k = (d/b)^(1/(c-a))
+y y = b*k^(x-a)
+g Growth factor = k
+f Function = `y = ${num(b/k^a)} × ${num(k)}^x`
+? 96
+|Exponential growth|Find how something grows by a percent|exponential-growth
+a Start 100; r Growth each period [%] 5; t Periods 10
+y End = a*(1+r/100)^t
+d Doubles in = log(2)/log(1+r/100)
+? 162.9
+|Doubling time|Find how long doubling takes|doubling-time
+r Growth each period [%] 7
+t Doubling time in periods = log(2)/log(1+r/100)
+q Rule of 72 = 72/r
+? 10.24
+|Natural log|Find the ln of a number|natural-log
+x Number 10
+r ln x = x>0 ? log(x) : NaN
+? 2.3026
+|Log base 2|Find the log of a number to base 2|log-2
+x Number 1024
+r Answer = x>0 ? log2(x) : NaN
+? 10
+|Negative log|Find −log of a number|negative-log
+x Number 0.001; b? Base 10
+r Answer = -log(x)/log(b)
+? 3
+|Antilog|Undo a logarithm|antilog
+y Log value 3; b Base 10
+x Number = b^y
+? 1000
+|Change of base|Work out a log in any base|change-of-base
+x Number 81; b Base 3
+r Answer = log(x)/log(b)
+t Working = `log ${x} ÷ log ${b} = ${num(log10(x))} ÷ ${num(log10(b))}`
+? 4
+|Condense logarithms|Join two logs into one|condense-logarithms
+a First factor 2; x First number 3; o Sign {+|−}; b Second factor 1; y Second number 4; k? Base 10
+: v = o==="+" ? x^a*y^b : x^a/y^b
+r One log = `log(${Number.isInteger(v) ? v : frac(v)})`
+w Value = log(v)/log(k)
+? log(36)
+|Expand logarithms|Split a log into prime parts|expanding-logarithms
+n Number 72; b? Base 10
+r Expanded = {const c=new Map();factors(int(n)).forEach(p=>c.set(p,(c.get(p)||0)+1));return [...c].map(([p,e])=>`${e>1 ? e+" " : ""}log(${p})`).join(" + ");}
+v Value = log(n)/log(b)
+? 3 log(2) + 2 log(3)
+|Sigmoid|Find the sigmoid of a number|sigmoid
+x Number 0.5
+s Sigmoid = 1/(1+exp(-x))
+d Slope there = 1/(1+exp(-x))*(1-1/(1+exp(-x)))
+? 0.6225
+
+@math.notation hash #0f766e
+|Expanded form|Write a number place by place|expanded-form
+n Number "4703.25"
+r Expanded = {const [w,f=""]=n.replace(/[,\s]/g,"").split(".");need(/^-?\d+$/.test(w)&&/^\d*$/.test(f),"Enter a number.");const a=[...w.replace("-","")].map((d,i,A)=>+d ? d+"0".repeat(A.length-1-i) : "").concat([...f].map((d,i)=>+d ? "0."+"0".repeat(i)+d : ""));return a.filter(Boolean).join(" + ")||"0";}
+? 4000 + 700 + 3 + 0.2 + 0.05
+|Place value|Name the place of every digit|place-value
+n Number "4703.25"
+: q = n.replace(/[,\s]/g,"").split(".")
+: names = ["ones","tens","hundreds","thousands","ten thousands","hundred thousands","millions","ten millions","hundred millions","billions","ten billions","hundred billions","trillions"]
+: parts = [...q[0]].map((d,i,A)=>[d,names[A.length-1-i]||"10^"+(A.length-1-i),d*10**(A.length-1-i)]).concat([...(q[1]||"")].map((d,i)=>[d,["tenths","hundredths","thousandths","ten thousandths","hundred thousandths","millionths"][i]||"10^-"+(i+1),round(d/10**(i+1),i+1)]))
+r In words = parts.map(p=>`${p[0]} ${p[1]}`).join(", ")
+table Places = table(["Digit","Place","Worth"],parts)
+? 4 thousands, 7 hundreds, 0 tens, 3 ones, 2 tenths, 5 hundredths
+sig-fig-calculator|Significant figures counter|Count and round to significant figures|sig-fig
+n Number "0.004560"; k Round to 2
+: s = n.trim().replace(/^[-+]/,"").toLowerCase().split("e")[0]
+c Significant figures = {need(/^\d*\.?\d+$|^\d+\.$/.test(s),"Enter a number.");const d=s.replace(".","").replace(/^0+/,"");return s.includes(".") ? d.length : d.replace(/0+$/,"").length;}
+r Rounded = Number(Number(n).toPrecision(int(k)))
+e In scientific notation = Number(n).toExponential(k-1).replace("e"," × 10^").replace("^+","^")
+? 4
+|Engineering notation|Write a number with powers in threes|engineering-notation
+x Number 45600
+: e = x ? floor(log10(abs(x))/3+1e-12)*3 : 0
+r Engineering notation = `${num(x/10**e,12)} × 10^${e}`
+p Prefix = {"-12":"pico","-9":"nano","-6":"micro","-3":"milli","0":"none","3":"kilo","6":"mega","9":"giga","12":"tera"}[e]||""
+? 45.6 × 10^3
+|Order of magnitude|Find the power of ten nearest a number|order-of-magnitude
+x Number 4200; y? Compare with 35
+r Order of magnitude = floor(log10(abs(x)))
+c Times bigger, in powers of ten = log10(abs(x/y))
+? 3
+|Scientific notation sums|Do sums in scientific notation|scientific-notation-equation
+a First number 3.2; m Its power of ten 5; o Sign {+|−|×|÷}; b Second number 4; n Its power of ten 4
+: v = {const p=a*10**m,q=b*10**n;return o==="+" ? p+q : o==="−" ? p-q : o==="×" ? p*q : p/q;}
+r Answer = {const [x,y]=Number(v.toPrecision(12)).toExponential().split("e");return `${x} × 10^${Number(y)}`;}
+d Plain number = v
+? 3.6 × 10^5
+|Multiply in scientific notation|Multiply two numbers with powers of ten|multiplying-scientific-notation
+a First number 3; m Its power of ten 5; b Second number 4; n Its power of ten -2
+r Answer = {const [x,y]=Number((a*b*10**(m+n)).toPrecision(12)).toExponential().split("e");return `${x} × 10^${Number(y)}`;}
+d Plain number = a*b*10**(m+n)
+? 1.2 × 10^4
+|Exact cents|Round money to the cent|round-to-the-nearest-cent round-to-the-nearest-penny
+x Amount [$] 12.3456
+r Rounded [$] = round(x,2)
+? 12.35
+|Round to the dollar|Round money to a whole amount|round-to-the-nearest-dollar
+x Amount [$] 12.5
+r Rounded [$] = round(x)
+? 13
+
+@math.binary code #334155
+|Binary addition|Add two binary numbers|binary-addition
+a First "1011"; b Second "1101"
+r Answer = {need(/^[01]+$/.test(a)&&/^[01]+$/.test(b),"Use only 0 and 1.");return (BigInt("0b"+a)+BigInt("0b"+b)).toString(2);}
+d In decimal = parseInt(a,2)+parseInt(b,2)
+? 11000
+|Binary subtraction|Subtract two binary numbers|binary-subtraction
+a From "11000"; b Take away "1101"
+r Answer = {need(/^[01]+$/.test(a)&&/^[01]+$/.test(b),"Use only 0 and 1.");return (BigInt("0b"+a)-BigInt("0b"+b)).toString(2);}
+d In decimal = parseInt(a,2)-parseInt(b,2)
+? 1011
+|Binary multiplication|Multiply two binary numbers|binary-multiplication
+a First "1011"; b Second "101"
+r Answer = {need(/^[01]+$/.test(a)&&/^[01]+$/.test(b),"Use only 0 and 1.");return (BigInt("0b"+a)*BigInt("0b"+b)).toString(2);}
+d In decimal = parseInt(a,2)*parseInt(b,2)
+? 110111
+|Binary division|Divide two binary numbers|binary-division
+a Divide "110111"; b By "101"
+: ok = need(/^[01]+$/.test(a)&&/^0*1[01]*$/.test(b),"Use only 0 and 1, and do not divide by 0.")
+q Answer = floor(parseInt(a,2)/parseInt(b,2)).toString(2)
+r Remainder = (parseInt(a,2)%parseInt(b,2)).toString(2)
+? 1011
+|Binary operations|Do every sum on two binary numbers|binary-operations
+a First "1100"; b Second "1010"
+: ok = need(/^[01]{1,30}$/.test(a)&&/^[01]{1,30}$/.test(b),"Use up to 30 digits of 0 and 1.")
+: x = parseInt(a,2)
+: y = parseInt(b,2)
+s Added = (x+y).toString(2)
+t Subtracted = (x-y).toString(2)
+m Multiplied = (x*y).toString(2)
+n AND = (x&y).toString(2)
+o OR = (x|y).toString(2)
+z XOR = xor(x,y).toString(2)
+? 10110
+|Binary fraction|Turn a decimal with a point into binary|binary-fraction
+x Decimal 5.625; n? Most places 16
+r Binary = {let s=abs(x),w=floor(s),f=s-w,o="";while(f&&o.length<n){f*=2;const k=floor(f);o+=k;f-=k;}return (x<0 ? "-" : "")+w.toString(2)+(o ? "."+o : "");}
+? 101.101
+|Ones' complement|Flip every bit of a binary number|ones-complement
+a Binary "00101101"
+r Ones' complement = (need(/^[01]+$/.test(a),"Use only 0 and 1."),[...a].map(c=>1-c).join(""))
+? 11010010
+|Two's complement|Write a negative number in binary|twos-complement
+x Whole number -45; b Bits {8|4|16|32}
+r Two's complement = {const N=+b;need(int(x)>=-(2^(N-1))&&x<2^(N-1),"This number does not fit.");return mod(x,2^N).toString(2).padStart(N,"0");}
+h In hex = mod(x,2^+b).toString(16).toUpperCase()
+? 11010011
+|Bit shift|Shift the bits of a number|bit-shift
+x Whole number 5; n Places 3; d Way {Left|Right}
+r Answer = d==="Left" ? int(x)*2^n : floor(int(x)/2^n)
+b In binary = (d==="Left" ? x*2^n : floor(x/2^n)).toString(2)
+? 40
+|Bitwise|Do AND, OR and XOR on whole numbers|bitwise
+a First 12; o Kind {AND|OR|XOR|NOT of the first}; b Second 10
+r Answer = o==="AND" ? int(a)&int(b) : o==="OR" ? int(a)|int(b) : o==="XOR" ? xor(int(a),int(b)) : -a-1
+c First in binary = (a>>>0).toString(2)
+d Second in binary = (b>>>0).toString(2)
+? 8
+|AND|Do AND on whole numbers|and
+a Numbers #12,10
+r Answer = a.reduce((x,y)=>int(x)&int(y))
+b In binary = (a.reduce((x,y)=>x&y)>>>0).toString(2)
+? 8
+|OR|Do OR on whole numbers|or
+a Numbers #12,10
+r Answer = a.reduce((x,y)=>int(x)|int(y))
+b In binary = (a.reduce((x,y)=>x|y)>>>0).toString(2)
+? 14
+|XOR|Do XOR on whole numbers|xor
+a Numbers #12,10
+r Answer = a.reduce((x,y)=>xor(int(x),int(y)))
+b In binary = (a.reduce((x,y)=>xor(x,y))>>>0).toString(2)
+? 6
+|NOR|Do NOR on whole numbers|nor
+a First 12; b Second 10; n Bits 8
+r Answer = (2^n-1)-(int(a)|int(b))
+s In binary = ((2^n-1)-(a|b)).toString(2).padStart(n,"0")
+? 241
+|Truth table|Make the truth table of a logic sentence|truth-table
+t Sentence with A, B, C and D "A AND (B OR NOT C)"
+: v = [...new Set(t.toUpperCase().replace(/\b(AND|OR|NOT|XOR|NAND|NOR|IMPLIES|IFF)\b/g," ").match(/[A-Z]/g)||[])].sort()
+: T = t.toUpperCase().match(/\b(?:AND|OR|NOT|XOR|NAND|NOR|IMPLIES|IFF)\b|[A-Z]|[()]/g)||[]
+: rank = {IFF:1,IMPLIES:2,OR:3,NOR:3,XOR:4,AND:5,NAND:5}
+: run = s=>{let i=0;const one=()=>{const k=T[i++];if(k==="NOT")return !one();if(k==="("){const r=all(1);need(T[i++]===")","A bracket is not closed.");return r;}need(k&&k.length===1&&k in s,"This sentence is not complete.");return s[k];};const all=p=>{let l=one();while(i<T.length&&rank[T[i]]>=p){const o=T[i++],r=all(rank[o]+1);l=o==="AND" ? l&&r : o==="OR" ? l||r : o==="XOR" ? l!==r : o==="NAND" ? !(l&&r) : o==="NOR" ? !(l||r) : o==="IMPLIES" ? !l||r : l===r;}return l;};const r=all(1);need(i===T.length,"This sentence is not complete.");return r;}
+: rows = (need(v.length>0&&v.length<6,"Use one to five letters."),[...Array(2^v.length).keys()].map(n=>{const s={};v.forEach((x,i)=>{s[x]=!((n>>(v.length-1-i))&1);});return [...v.map(x=>s[x] ? "T" : "F"),run(s) ? "T" : "F"];}))
+r Kind = rows.every(x=>x.at(-1)==="T") ? "Always true" : rows.every(x=>x.at(-1)==="F") ? "Never true" : "True in some cases"
+n True rows = rows.filter(x=>x.at(-1)==="T").length
+table Table = table([...v,"Result"],rows)
+! Use AND, OR, NOT, XOR, NAND, NOR, IMPLIES and IFF.
+? True in some cases
+|Shift register|Follow the bits of a feedback shift register|linear-feedback-shift-register
+s Starting bits "1001"; t Taps, counted from the left #1,4; n Steps 15
+: R = {need(/^[01]+$/.test(s)&&t.every(x=>x>0&&x<=s.length),"Use bits, and taps inside them.");const o=[s];let x=s;for(let i=0;i<min(int(n),200);i++){const b=t.reduce((p,k)=>p+ +x[k-1],0)%2;x=b+x.slice(0,-1);o.push(x);}return o;}
+out Bits that come out = R.slice(0,-1).map(x=>x.at(-1)).join("")
+p Repeats after = {const i=R.indexOf(s,1);return i>0 ? i : "More steps than shown";}
+steps States = R.join("\n")
+
+@math.sequences barChart #a16207
+|Arithmetic sequence|Find terms and sums with a steady step|arithmetic-sequence
+a First term 3; d Step 4; n Which term 10
+t That term = a+(n-1)*d
+S Sum up to it = n/2*(2*a+(n-1)*d)
+L First terms = [...Array(min(12,int(n))).keys()].map(i=>num(a+i*d)).join(", ")
+? 39
+|Geometric sequence|Find terms and sums with a steady ratio|geometric-sequence
+a First term 2; r Ratio 3; n Which term 6
+t That term = a*r^(n-1)
+S Sum up to it = r===1 ? a*n : a*(1-r^n)/(1-r)
+I Sum of all, forever = abs(r)<1 ? a/(1-r) : "Has no end"
+? 486
+|Fibonacci|Find Fibonacci numbers|fibonacci
+n Which one 20; a? First 0; b? Second 1
+: F = {let x=BigInt(int(a)),y=BigInt(int(b));const o=[x];for(let i=0;i<min(int(n),1000);i++){[x,y]=[y,x+y];o.push(x);}return o;}
+r That number = String(F.at(-1))
+L The row = F.slice(0,30).join(", ")
+? 6765
+|Triangular numbers|Find triangular numbers|triangular-numbers
+n Which one 10
+T Triangular number = n*(n+1)/2
+L First ones = [...Array(min(20,int(n))).keys()].map(i=>(i+1)*(i+2)/2).join(", ")
+? 55
+|Sum of numbers in a row|Add all numbers from one to another|sum-of-linear-number-sequence
+a From 1; b To 100; s? Step 1
+S Sum = (floor((b-a)/s)+1)*(2*a+floor((b-a)/s)*s)/2
+n How many = floor((b-a)/s)+1
+? 5050
+|Sum of a series|Add up a formula for many values|sum-of-series
+t Formula {n|n²|n³|1/n|1/n²|2ⁿ|1/2ⁿ|1/n!}; a From n = 1; b To n = 10
+: f = {"n":n=>n,"n²":n=>n^2,"n³":n=>n^3,"1/n":n=>1/n,"1/n²":n=>1/n^2,"2ⁿ":n=>2^n,"1/2ⁿ":n=>2^(-n),"1/n!":n=>1/gamma(n+1)}[t]
+S Sum = {need(int(b)-int(a)<1e6,"Use fewer terms.");let s=0;for(let i=a;i<=b;i++)s+=f(i);return s;}
+? 55
+|Harmonic number|Add 1 + 1/2 + 1/3 and so on|harmonic-number
+n Up to 10
+H Harmonic number = {let s=0;for(let i=1;i<=min(int(n),1e6);i++)s+=1/i;return s;}
+? 2.929
+|Pascal's triangle|Draw Pascal's triangle|pascals-triangle
+n Rows 6
+s Sum of the last row = 2^(int(n)-1)
+tri Triangle = [...Array(min(int(n),25)).keys()].map(r=>[...Array(r+1).keys()].map(k=>comb(r,k)).join(" ")).map((x,i,A)=>" ".repeat(floor((A.at(-1).length-x.length)/2))+x).join("\n")
+? 32
+|Binomial coefficient|Find n choose k|binomial-coefficient
+n n 10; k k 3
+C n choose k = comb(int(n),int(k))
+? 120
+|Permutation and combination|Count the ways to pick things|permutation-combination
+n Things 10; k Picked 3
+C Order does not matter = comb(int(n),int(k))
+P Order matters = perm(n,k)
+r Can be picked again, order matters = n^k
+q Can be picked again, order does not matter = comb(n+k-1,k)
+? 120
+|Counting principle|Multiply choices to count all options|fundamental-counting-principle
+a Choices at each step #3,4,2
+N All options = a.reduce((x,y)=>x*y,1)
+? 24
+|Gamma function|Find the gamma function|gamma-function
+x Number 4.5
+g Gamma = gamma(x)
+? 11.632
+|Error function|Find erf and erfc|error-function
+x Number 0.5
+r erf = erf(x)
+c erfc = 1-erf(x)
+? 0.5205
+|Bessel function|Find Bessel functions of the first kind|bessel-function
+n Order 0; x x 2.4
+J Jₙ(x) = {let s=0,N=4000;for(let i=0;i<N;i++){const t=PI*(i+0.5)/N;s+=cos(int(n)*t-x*sin(t));}return s/N;}
+? 0.002508
+|Hilbert's hotel|Find rooms in a hotel that is always full|hilberts-hotel-paradox
+n Guest's room now 5; k New guests who arrive 3
+r Room after they move = n+k
+e Room if endless guests arrive = 2*n
+! In a hotel with endless rooms, everyone moves up and there is always space.
+? 8
+|Galileo's paradox|Match every number with its square|galileos-paradox-of-infinity
+n Count up to 1000000
+s Squares up to it = floor(sqrt(n))
+p Share that are squares [%] = floor(sqrt(n))/n*100
+m Partner of this number = String(BigInt(int(n))**2n)
+! Squares get rare, yet every number has its own square, so both lists are equally endless.
+? 1000
+
+@math.sets grid #9333ea
+|Subsets|Count and list the subsets of a set|subset
+s Set "a, b, c"
+: e = [...new Set(s.split(",").map(x=>x.trim()).filter(Boolean))]
+n Subsets = 2^e.length
+p Proper subsets = 2^e.length-1
+list All = e.length>8 ? "Too many to list" : [...Array(2^e.length).keys()].map(m=>`{${e.filter((_,i)=>(m>>i)&1).join(", ")}}`).sort((a,b)=>a.split(",").length-b.split(",").length||a.length-b.length).join("\n")
+? 8
+|Power set|List every subset of a set|power-set
+s Set "1, 2, 3"
+: e = [...new Set(s.split(",").map(x=>x.trim()).filter(Boolean))]
+r Power set = e.length>8 ? "Too many to list" : "{"+[...Array(2^e.length).keys()].map(m=>`{${e.filter((_,i)=>(m>>i)&1).join(", ")}}`).join(", ")+"}"
+n Size = 2^e.length
+? {{}, {1}, {2}, {1, 2}, {3}, {1, 3}, {2, 3}, {1, 2, 3}}
+|Union and intersection|Join and compare two sets|union-intersection
+a First set "1, 2, 3, 4"; b Second set "3, 4, 5"
+: s = t=>[...new Set(t.split(",").map(x=>x.trim()).filter(Boolean))]
+: A = s(a)
+: B = s(b)
+: w = x=>`{${x.join(", ")}}`
+U In either = w([...new Set([...A,...B])])
+I In both = w(A.filter(x=>B.includes(x)))
+D Only in the first = w(A.filter(x=>!B.includes(x)))
+E Only in the second = w(B.filter(x=>!A.includes(x)))
+? {1, 2, 3, 4, 5}
+|Set builder|List the numbers a rule describes|set-builder
+a Bigger than or equal to 1; b Less than or equal to 20; k Kind {Even numbers|Odd numbers|Whole numbers|Primes|Squares|Multiples of m}; m? m 3
+: f = {"Even numbers":x=>x%2===0,"Odd numbers":x=>abs(x%2)===1,"Whole numbers":()=>true,"Primes":isPrime,"Squares":x=>Number.isInteger(sqrt(x)),"Multiples of m":x=>x%m===0}[k]
+: L = (need(b-a<=5000,"Use a smaller range."),[...Array(max(0,floor(b)-ceil(a)+1)).keys()].map(i=>i+ceil(a)).filter(f))
+r Set = `{${L.join(", ")}}`
+n Size = L.length
+w Written with a rule = `{x | ${num(a)} ≤ x ≤ ${num(b)}, x is in ${k.toLowerCase().replace("multiples of m","multiples of "+m)}}`
+? {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}
+|Interval notation|Write a range with brackets|interval-notation
+a From 2; p Is it included? {Yes|No}; b To 7; q Is that included? {No|Yes}
+r Interval = `${p==="Yes" ? "[" : "("}${num(a)}, ${num(b)}${q==="Yes" ? "]" : ")"}`
+i As an inequality = `${num(a)} ${p==="Yes" ? "≤" : "<"} x ${q==="Yes" ? "≤" : "<"} ${num(b)}`
+l Length = b-a
+? [2, 7)
+|Inequality to interval|Turn an inequality into an interval|inequality-to-interval-notation graphing-inequalities-1d
+s x is {greater than|greater than or equal to|less than|less than or equal to}; a Number 3
+r Interval = s==="greater than" ? `(${num(a)}, ∞)` : s==="less than" ? `(−∞, ${num(a)})` : s[0]==="g" ? `[${num(a)}, ∞)` : `(−∞, ${num(a)}]`
+g On the number line = `${s.includes("equal") ? "Filled" : "Open"} circle at ${num(a)}, shaded to the ${s[0]==="g" ? "right" : "left"}`
+? (3, ∞)
+|Prisoner's dilemma|Find the best choice in a two player game|prisoners-dilemma
+R Both stay silent, years in prison 1; P Both talk 3; T You talk and the other does not 0; S You stay silent and the other talks 10
+b Best for you alone = T<=R&&P<=S ? "Talk, whatever the other does" : T>=R&&P>=S ? "Stay silent, whatever the other does" : "It depends on the other player"
+t Best for both together = 2*R<=min(2*P,T+S) ? "Both stay silent" : 2*P<=T+S ? "Both talk" : "One talks"
+? Talk, whatever the other does
+|Ugly duckling theorem|See why any two things share as many traits|ugly-duckling-theorem
+n Things 3
+k Groups that hold any chosen two = 2^(int(n)-2)
+g All groups = 2^n
+! Every pair shares the same number of groups, so "similar" needs a view on which traits matter.
+? 2
+|Cyclomatic complexity|Find how many paths a program has|cyclomatic-complexity
+e Edges 9; n Nodes 8; p? Separate parts 1
+M Complexity = e-n+2*p
+r Risk = band(e-n+2*p,[11,"Simple, little risk"],[21,"More complex"],[51,"High risk"],["Very hard to test"])
+? 3
+|Queue|Find the waiting time in a queue|queueing-theory
+a People who arrive each hour 10; m People served each hour by one server 12; s Servers 1
+: r = (need(a<m*s,"More people arrive than can be served, so the queue never ends."),a/m)
+: P = 1/(sum([...Array(int(s)).keys()].map(k=>r^k/fact(k)))+r^s/fact(s)*s/(s-r))
+: Q = P*r^s*(r/s)/(fact(s)*(1-r/s)^2)
+W Waiting in the queue [min] = Q/a*60
+L People in the queue = Q
+T Time in all [min] = Q/a*60+60/m
+u Servers are busy [%] = r/s*100
+? 25
+|Convolution|Join two lists by convolution|convolution
+a First list #1,2,3; b Second list #0,1,0.5
+r Answer = {const o=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>{o[i+j]+=x*y;}));return o.map(x=>num(x)).join(", ");}
+? 0, 1, 2.5, 4, 1.5
+|Involute function|Find inv of a gear angle|involute-function
+a Pressure angle [°] 20
+i Involute = tand(a)-rad(a)
+? 0.014904
+|Root mean square|Find the RMS of numbers|root-mean-square
+a Numbers #1,2,3,4,5
+r Root mean square = sqrt(mean(a.map(x=>x*x)))
+? 3.3166
+|Geometric mean|Find the mean by multiplying|geometric-mean
+a Numbers #2,8,4
+g Geometric mean = (need(a.every(x=>x>0),"Use numbers above 0."),exp(mean(a.map(x=>log(x)))))
+? 4
+|Harmonic mean|Find the mean for speeds and rates|harmonic-mean
+a Numbers #40,60
+h Harmonic mean = a.length/sum(a.map(x=>1/x))
+? 48
+|Weighted average|Find an average where some numbers count more|weighted-average
+a Values #80,90,70; w Weights #2,3,1
+r Weighted average = (pairs(a,w),sum(a.map((x,i)=>x*w[i]))/sum(w))
+? 83.33
+|Least squares line|Fit a straight line to points|least-squares-regression
+x x values #1,2,3,4,5; y y values #2,4,5,4,5
+: p = polyfit(x,y,1)
+r Line = `y = ${poly(p)}`
+m Slope = p[0]
+b Crosses the y axis at = p[1]
+q R² = r2(y,x.map(v=>polyval(p,v)))
+? y = 0.6x + 2.2
+|Scatter plot|List and describe points for a plot|scatter-plot
+x x values #1,2,3,4,5; y y values #2,4,5,4,5
+r Correlation = corr(x,y)
+w In words = {const c=corr(x,y),a=abs(c);return `${a<0.3 ? "Weak" : a<0.7 ? "Medium" : "Strong"} ${c<0 ? "falling" : "rising"} pattern`;}
+pts Points = (pairs(x,y),x.map((v,i)=>`(${num(v)}, ${num(y[i])})`).join(", "))
+? 0.7746
+|Linear interpolation|Find a value between two points|linear-interpolation
+a First x 10; b First y 100; c Second x 20; d Second y 180; x Find y at x 14
+y y = b+(x-a)*(d-b)/(c-a)
+? 132
+|Bilinear interpolation|Find a value inside four corners|bilinear-interpolation
+a First x 0; b Second x 10; c First y 0; d Second y 10; e Value at first x, first y 1; f Value at second x, first y 3; g Value at first x, second y 5; h Value at second x, second y 9; x x 5; y y 5
+z Value = {const u=(x-a)/(b-a),v=(y-c)/(d-c);return e*(1-u)*(1-v)+f*u*(1-v)+g*(1-u)*v+h*u*v;}
+? 4.5
+|Average rate of change|Find the mean slope between two points|average-rate-of-change
+a First x 1; b First y 2; c Second x 4; d Second y 14
+r Rate of change = (d-b)/(c-a)
+? 4
+|Lagrange error bound|Find the largest error of a Taylor sum|lagrange-error-bound
+M Largest next derivative 1; n Degree 3; x x 0.5; c? Centre 0
+E Largest error = M*abs(x-c)^(int(n)+1)/fact(n+1)
+? 0.002604

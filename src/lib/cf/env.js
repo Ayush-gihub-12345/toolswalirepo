@@ -1,18 +1,27 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { localDb } from "./local-db";
+
+const LOCAL = process.env.NODE_ENV === "development";
+let noRuntime = false; // local only: the Cloudflare runtime did not start, so it is not asked again on every request
 
 /**
  * Resolve the Cloudflare env/ctx/cf for the current request.
  * Never throws: outside a Workers runtime (plain `next build`, tests) it returns
  * { env: {}, ctx: null, cf: null } so callers can degrade gracefully.
+ * On a developer's own computer without that runtime, env holds process.env and a local database.
  * @returns {Promise<{ env: Record<string, any>, ctx: any, cf: any }>}
  */
 export async function getCf() {
-  try {
-    const { env, ctx, cf } = await getCloudflareContext({ async: true });
-    return { env: env || {}, ctx: ctx || null, cf: cf || null };
-  } catch {
-    return { env: {}, ctx: null, cf: null };
+  if (!noRuntime) {
+    try {
+      const { env, ctx, cf } = await getCloudflareContext({ async: true });
+      return { env: env || {}, ctx: ctx || null, cf: cf || null };
+    } catch {
+      if (!LOCAL) return { env: {}, ctx: null, cf: null };
+      noRuntime = true;
+    }
   }
+  return { env: { ...process.env, DB: localDb() }, ctx: null, cf: null };
 }
 
 /** Optional binding accessor — returns null when the binding is absent. */

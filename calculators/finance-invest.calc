@@ -1,0 +1,613 @@
+& irr-calculator internal-rate-of-return
+& sip-calculator sip-india
+
+@finance.saving award #15803d
+|50/30/20 rule|Split pay into needs, wants and savings|50-30-20-rule
+i Pay a month after tax [$] 4000
+n Needs, 50% [$] = i*0.5
+w Wants, 30% [$] = i*0.3
+s Savings, 20% [$] = i*0.2
+? 2000
+|70/20/10 rule|Split pay into living, saving and giving|70-20-10-rule-money
+i Pay a month after tax [$] 4000
+n Living, 70% [$] = i*0.7
+s Saving, 20% [$] = i*0.2
+g Debt or giving, 10% [$] = i*0.1
+? 2800
+|403(b)|See how a 403(b) plan can grow|403b
+b Saved so far [$] 10000; y Pay a year [$] 60000; k You save [%] 8; m? Employer adds, share of pay [%] 3; r Growth a year [%] 6; n Years 25
+: a = y*(k+m)/1200
+F Balance at the end [$] = b*(1+r/1200)^(n*12)+a*((1+r/1200)^(n*12)-1)/(r/1200)
+c Put in by you [$] = b+y*k/100*n
+? 425794
+|529 plan|Save for a child's college|529
+b Saved so far [$] 5000; m Added a month [$] 200; r Growth a year [%] 6; n Years until college 15
+F Balance at the start of college [$] = b*(1+r/1200)^(n*12)+m*((1+r/1200)^(n*12)-1)/(r/1200)
+p Put in [$] = b+m*n*12
+? 70434
+|Child savings account|See what a child's account can grow to|trumps-account
+b First gift [$] 1000; m Added a year [$] 1000; r Growth a year [%] 7; n Years 18
+F Balance at the end [$] = b*(1+r/100)^n+m*((1+r/100)^n-1)/(r/100)
+p Put in [$] = b+m*n
+! The US gives US$1,000 to children born from 2025 to 2028. Set the first gift to 0 for others.
+? 37379
+|Emergency fund|Find how much to keep for bad times|emergency-fund
+e Needs a month [$] 2500; m Months to cover 6; s? Saved so far [$] 5000; p? Saved a month [$] 500
+f Fund needed [$] = e*m
+l Still to save [$] = max(0,e*m-s)
+t Months to get there = ceil(max(0,e*m-s)/p)
+? 15000
+|Financial independence|Find when you can stop working|fire early-retirement
+s Spending a year [$] 40000; b Saved so far [$] 100000; a Saved a year [$] 25000; r Growth a year after inflation [%] 5; w? Taken out a year later [%] 4
+: G = s/(w/100)
+g Money needed [$] = G
+y Years to get there = log((G*r/100+a)/(b*r/100+a))/log(1+r/100)
+? 1000000
+|Millionaire|Find when you will have a million|millionaire
+b Saved so far [$] 20000; m Added a month [$] 800; r Growth a year [%] 7; g? Goal [$] 1000000
+y Years = log((g*r/1200+m)/(b*r/1200+m))/log(1+r/1200)/12
+? 28.38
+|Rule of 72|Find how fast money doubles|rule-of-72
+r Growth a year [%] 6
+y Years to double, quick way = 72/r
+e Years to double, exact = log(2)/log(1+r/100)
+? 12
+|Net worth|Add up what you own and owe|net-worth
+h Home [$] 300000; c? Cars and things [$] 20000; s? Savings and cash [$] 30000; i? Investments [$] 50000; d Debts [$] 220000
+n Net worth [$] = h+c+s+i-d
+? 180000
+|Liquid net worth|Find the money you could use soon|liquid-net-worth
+c Cash and savings [$] 30000; i? Investments you can sell fast [$] 50000; d? Debts to pay soon [$] 15000
+n Liquid net worth [$] = c+i-d
+? 65000
+|Disposable income|Find money left after tax|disposable-income
+i Income a month [$] 5000; t Taxes a month [$] 1000
+d Disposable income [$] = i-t
+? 4000
+|Discretionary income|Find money left after needs|discretionary-income
+i Income a month after tax [$] 4000; n Needs a month [$] 2800
+d Discretionary income [$] = i-n
+? 1200
+|Savings withdrawal|Find how long your savings last|savings-withdrawal retirement-withdrawal
+b Savings [$] 300000; w Taken out a month [$] 2000; r Growth a year [%] 4
+: q = 1-b*r/1200/w
+y Years it lasts = q>0 ? -log(q)/log(1+r/1200)/12 : "For ever"
+a You could take for ever, a month [$] = b*r/1200
+? 17.36
+|Savings interest rate|Find the rate your savings earned|savings-interest-rate compound-interest-rate
+a At the start [$] 1000; b At the end [$] 1200; n Years 4
+r Rate a year [%] = ((b/a)^(1/n)-1)*100
+? 4.6635
+|Continuous compounding|Find growth with interest added all the time|continuous-compound
+P Amount [$] 1000; r Rate a year [%] 5; t Years 10
+A Final amount [$] = P*exp(r/100*t)
+i Interest [$] = P*(exp(r/100*t)-1)
+? 1648.72
+|Time value of money|Link money now, money later, rate and time|time-value-of-money
+P Money now [$] 1000; r Rate a year [%] 5; n Years 10; m? Added each year [$] 0
+F Money later [$] = P*(1+r/100)^n+m*((1+r/100)^n-1)/(r/100)
+? 1628.89
+|Discount rate|Find the rate between two amounts|discount-rate
+P Worth now [$] 1000; F Worth later [$] 1500; n Years 5
+r Discount rate [%] = ((F/P)^(1/n)-1)*100
+? 8.447
+|Annuity present value|Find what future payments are worth now|annuity-present-value
+a Payment each year [$] 1000; r Rate a year [%] 5; n Years 10; k Paid at {The end|The start}
+P Present value [$] = a*(1-(1+r/100)^-n)/(r/100)*(k==="The start" ? 1+r/100 : 1)
+? 7721.73
+|Annuity future value|Find what regular payments grow to|annuity-future-value
+a Payment each year [$] 1000; r Rate a year [%] 5; n Years 10; k Paid at {The end|The start}
+F Future value [$] = a*((1+r/100)^n-1)/(r/100)*(k==="The start" ? 1+r/100 : 1)
+? 12577.89
+|Growing annuity|Value payments that grow each year|growing-annuity
+a First payment [$] 1000; g Growth a year [%] 3; r Rate a year [%] 7; n Years 10
+P Present value [$] = r===g ? a*n/(1+r/100) : a/((r-g)/100)*(1-((1+g/100)/(1+r/100))^n)
+F Future value [$] = (r===g ? a*n/(1+r/100) : a/((r-g)/100)*(1-((1+g/100)/(1+r/100))^n))*(1+r/100)^n
+? 7920
+|Deferred annuity|Value payments that start later|deferred-annuity
+a Payment each year [$] 10000; r Rate a year [%] 5; n Years of payments 20; d Years before they start 10
+P Worth now [$] = a*(1-(1+r/100)^-n)/(r/100)/(1+r/100)^d
+? 76507
+|Variable annuity|See an annuity with changing growth|variable-annuity
+b Money put in [$] 100000; g Growth each year [%] #5,-3,8,6; f? Fees a year [%] 1.5; n Years paid out 20; r Growth while paid [%] 4
+: V = g.reduce((s,x)=>s*(1+(x-f)/100),b)
+v Value after those years [$] = V
+p Payment a year after that [$] = pmt(V,r/100,n)
+? 109648
+|Perpetuity|Value payments that never end|perpetuity
+a Payment a year [$] 1000; r Rate a year [%] 5; g? Growth a year [%] 0
+P Worth now [$] = (need(r>g,"The rate must be above the growth."),a/((r-g)/100))
+? 20000
+|PVIFA|Find the present value factor of an annuity|pvifa
+r Rate each period [%] 5; n Periods 10
+f PVIFA = (1-(1+r/100)^-n)/(r/100)
+s PVIF, for one payment = (1+r/100)^-n
+? 7.7217
+|Sinking fund|Save for a bill you know is coming|sinking-fund
+g Money needed [$] 10000; r Rate a year [%] 4; n Years 5
+m Save a month [$] = g*(r/1200)/((1+r/1200)^(n*12)-1)
+i Interest earned [$] = g-g*(r/1200)/((1+r/1200)^(n*12)-1)*n*12
+? 150.83
+|Lump sum|Grow one amount over time|lumpsum
+P Amount [$] 100000; r Growth a year [%] 12; n Years 10
+F Final amount [$] = P*(1+r/100)^n
+g Gain [$] = P*(1+r/100)^n-P
+? 310585
+|Lump sum plus SIP|Grow one amount and monthly money|lumpsum-plus-sip
+P Amount now [$] 100000; m Added a month [$] 5000; r Growth a year [%] 12; n Years 10
+: i = r/1200
+F Final amount [$] = P*(1+r/100)^n+m*((1+i)^(n*12)-1)/i*(1+i)
+p Put in [$] = P+m*n*12
+? 1472280
+|SWP|Take money from a fund each month|swp
+P Money in the fund [$] 1000000; w Taken out a month [$] 8000; r Growth a year [%] 8; n Years 10
+B Left at the end [$] = max(0,P*(1+r/1200)^(n*12)-w*((1+r/1200)^(n*12)-1)/(r/1200))
+t Taken out in total [$] = w*n*12
+? 756072
+|Fixed deposit|Find the final amount of a fixed deposit|fixed-deposit maturity-value
+P Deposit [$] 100000; r Rate a year [%] 7; n Years 5; k Interest added {Every 3 months:4|Monthly:12|Every 6 months:2|Yearly:1}
+A Final amount [$] = P*(1+r/100/k)^(k*n)
+i Interest [$] = P*(1+r/100/k)^(k*n)-P
+? 141478
+|Recurring deposit|Find the final amount of monthly deposits|rd
+m Deposit a month [$] 5000; r Rate a year [%] 7; n Months 60
+: A = sum([...Array(int(n)).keys()].map(i=>m*(1+r/400)^((i+1)/3)))
+a Final amount [$] = A
+i Interest [$] = A-m*int(n)
+! Interest is added every 3 months, as most banks in India do.
+? 359664
+|Money market account|See what a money market account earns|money-market-account
+P Deposit [$] 10000; r Yield a year (APY) [%] 4; m Months 12; a? Added a month [$] 0
+: i = (1+r/100)^(1/12)-1
+F Balance [$] = P*(1+i)^m+(i ? a*((1+i)^m-1)/i : a*m)
+? 10400
+|PPF|Grow money in the Public Provident Fund|ppf
+a Deposit a year [₹] 150000; r Rate a year [%] 7.1; n Years 15
+F Final amount [₹] = a*((1+r/100)^n-1)/(r/100)*(1+r/100)
+i Interest [₹] = a*((1+r/100)^n-1)/(r/100)*(1+r/100)-a*n
+! 7.1% is the rate for October to December 2026. The most you can put in is ₹1,50,000 a year.
+? 4068209
+|Sukanya Samriddhi|Save for a girl's future|ssy
+a Deposit a year [₹] 100000; g Age of the girl 5; r Rate a year [%] 8.2
+: A = a*((1+r/100)^15-1)/(r/100)*(1+r/100)
+F Final amount [₹] = A*(1+r/100)^6
+p Put in over 15 years [₹] = a*15
+y She will be = g+21
+! Deposits run for 15 years and the account ends after 21. 8.2% is the rate for October to December 2026.
+? 4788000
+|EPF|Grow money in the Employees' Provident Fund|epf
+b Basic pay a month [₹] 30000; e You add [%] 12; m Employer adds to EPF [%] 3.67; r Rate a year [%] 8.25; n Years 20; g? Pay rise a year [%] 5; s? Saved so far [₹] 0
+: A = {let v=s;for(let y=0;y<int(n);y++){const c=b*(1+g/100)**y*(e+m)/100;let t=0,w=v;for(let k=0;k<12;k++){t+=w*r/1200;w+=c;}v=w+t;}return v;}
+F Balance [₹] = A
+! 8.25% is the rate for 2025–26. The rest of the employer's 12% goes to the pension scheme.
+|National Pension System|Plan money and pension from NPS|national-pension-scheme nps
+m Added a month [₹] 5000; a Age now 30; z? Age at the end 60; r Growth a year [%] 9; k? Used for the pension [%] 40; q? Pension rate a year [%] 6
+: F = m*((1+r/1200)^((z-a)*12)-1)/(r/1200)*(1+r/1200)
+f Money at the end [₹] = F
+p Pension a month [₹] = F*k/100*q/1200
+l Paid at once [₹] = F*(1-k/100)
+? 9222373
+|Atal Pension Yojana|Find the monthly payment for a pension|atal-pension-yojana
+a Age when you join 25; p Pension a month from 60 [₹] {5000:5|1000:1|2000:2|3000:3|4000:4}
+m Pay a month [₹] = (need(a>=18&&a<=40,"You can join from age 18 to 40."),atalPay(a,p))
+y Years to pay = 60-int(a)
+t Pay in total [₹] = atalPay(a,p)*12*(60-int(a))
+! For ₹2,000 to ₹4,000 the answer can differ by a rupee from the official chart.
+? 376
+|Post Office Monthly Income|Find monthly income from the post office scheme|post-office-monthly-income-scheme
+P Deposit [₹] 900000; r Rate a year [%] 7.4
+m Income a month [₹] = P*r/1200
+t Over 5 years [₹] = P*r/1200*60
+! The rate is set every three months. Check today's rate at the post office and change it here.
+? 5550
+|ELSS|See growth and tax saved with ELSS|elss
+a Put in a year [₹] 150000; r Growth a year [%] 12; n Years 10; t? Your tax rate [%] 30
+F Final amount [₹] = a*((1+r/100)^n-1)/(r/100)*(1+r/100)
+s Tax saved a year, old rules [₹] = min(a,150000)*t/100
+? 2948187
+|Gratuity|Find gratuity when you leave a job in India|gratuity
+b Last basic pay and DA a month [₹] 50000; y Years worked 10; l? Tax-exempt limit [₹] 2000000
+g Gratuity [₹] = 15/26*b*y
+x Tax-exempt part [₹] = min(15/26*b*y,l)
+? 288462
+|Lottery annuity|Compare yearly payments with cash|lottery-annuity
+j Jackpot [$] 100000000; n Payments 30; g Each payment grows [%] 5; r? You could earn [%] 5
+: a = j*(g/100)/((1+g/100)^n-1)
+f First payment [$] = a
+l Last payment [$] = a*(1+g/100)^(n-1)
+w Worth now [$] = sum([...Array(int(n)).keys()].map(i=>a*(1+g/100)^i/(1+r/100)^i))
+? 1505144
+|Powerball|Find Powerball payments and cash|powerball
+j Jackpot [US$] 200000000; c Cash value [%] 48; t Tax taken off [%] 37
+k Cash after tax [US$] = j*c/100*(1-t/100)
+f First of 30 yearly payments after tax [US$] = j*0.05/(1.05^30-1)*(1-t/100)
+l Last payment after tax [US$] = j*0.05/(1.05^30-1)*1.05^29*(1-t/100)
+! The cash value changes with each draw. State tax is not counted.
+? 60480000
+|Mega Millions|Find Mega Millions payments and cash|mega-millions-payout
+j Jackpot [US$] 300000000; c Cash value [%] 47; t Tax taken off [%] 37
+k Cash after tax [US$] = j*c/100*(1-t/100)
+f First of 30 yearly payments after tax [US$] = j*0.05/(1.05^30-1)*(1-t/100)
+l Last payment after tax [US$] = j*0.05/(1.05^30-1)*1.05^29*(1-t/100)
+! The cash value changes with each draw. State tax is not counted.
+? 88830000
+|Long-term care|Plan the cost of care later in life|long-term-care
+c Cost a month now [$] 5000; g Cost rises a year [%] 4; y Years until care 20; n Years of care 3; r? Your savings grow [%] 6
+: F = sum([...Array(int(n)).keys()].map(i=>c*12*(1+g/100)^(y+i)))
+f Total cost then [$] = F
+m Save a month from now [$] = F*(r/1200)/((1+r/1200)^(y*12)-1)
+? 410394
+
+@finance.stocks trendingUp #0369a1
+|Stock profit|Find what you made on shares|stock
+n Shares 100; b Price paid [$] 20; s Price sold [$] 25; f? Fees [$] 10
+p Profit [$] = n*(s-b)-f
+r Return [%] = (n*(s-b)-f)/(n*b)*100
+e Price to break even [$] = b+f/n
+? 490
+|Average stock price|Find your average price after many buys|stock-average
+n Shares each time #10,20,30; p Price each time [$] #50,45,40
+a Average price [$] = (pairs(n,p),sum(n.map((x,i)=>x*p[i]))/sum(n))
+t Paid in total [$] = sum(n.map((x,i)=>x*p[i]))
+? 43.33
+|Stock split|Find shares and price after a split|stock-split
+n Shares you own 100; p Price [$] 300; a New shares 3; b For each old 1
+s Shares after = n*a/b
+q Price after [$] = p*b/a
+? 300
+|Price per share|Find what one share is worth|price-per-share
+v Company value [$] 50000000; n Shares 2000000
+p Price for a share [$] = v/n
+? 25
+|Market cap|Find the value of all shares|market-capitalization
+p Price of a share [$] 150; n Shares 1000000
+m Market cap [$] = p*n
+? 150000000
+|Free float|Find the shares anyone can trade|free-float
+n All shares 1000000; l Locked shares 250000; p? Price of a share [$] 20
+f Free float = n-l
+s Share of all [%] = (n-l)/n*100
+v Worth [$] = (n-l)*p
+? 750000
+|Earnings per share|Find profit for each share|eps
+i Net profit [$] 5000000; d? Preferred dividends [$] 500000; n Shares 1500000
+e EPS [$] = (i-d)/n
+? 3
+|EPS growth|Find how fast profit per share grows|eps-growth
+a EPS before [$] 2; b EPS now [$] 3; n Years 3
+g Growth a year [%] = ((b/a)^(1/n)-1)*100
+? 14.47
+|Price to earnings|Compare a share price with its profit|price-to-earnings
+p Price of a share [$] 60; e EPS [$] 3
+r P/E ratio = p/e
+y Earnings yield [%] = e/p*100
+? 20
+|PEG ratio|Compare P/E with growth|peg-ratio
+p P/E ratio 20; g Profit growth a year [%] 15
+r PEG ratio = p/g
+? 1.3333
+|Price to book|Compare a share price with net assets|price-to-book-ratio
+p Price of a share [$] 30; a Net assets [$] 20000000; n Shares 1000000
+r P/B ratio = p/(a/n)
+b Book value for a share [$] = a/n
+? 1.5
+|Price to sales|Compare a share price with sales|price-to-sales-ratio
+m Market cap [$] 150000000; s Sales a year [$] 50000000
+r P/S ratio = m/s
+? 3
+|Price to cash flow|Compare a share price with cash flow|price-to-cash-flow-ratio
+m Market cap [$] 150000000; c Cash from the business [$] 15000000
+r P/CF ratio = m/c
+? 10
+|Dividend|Find the dividends from your shares|dividend
+n Shares 100; d Dividend a share a year [$] 2; p? Price of a share [$] 50
+t Dividends a year [$] = n*d
+y Yield [%] = d/p*100
+? 200
+|Dividend yield|Compare a dividend with the price|dividend-yield
+d Dividend a share a year [$] 2; p Price of a share [$] 50
+y Dividend yield [%] = d/p*100
+? 4
+|Dividend payout ratio|Find the share of profit paid out|dividend-payout-ratio
+d Dividends [$] 400000; i Net profit [$] 1000000
+r Payout ratio [%] = d/i*100
+k Kept by the company [%] = (1-d/i)*100
+? 40
+|Retention ratio|Find the share of profit kept|retention-ratio
+d Dividends [$] 400000; i Net profit [$] 1000000
+r Retention ratio [%] = (1-d/i)*100
+? 60
+|Capital gains yield|Find the return from the price alone|capital-gains-yield
+a Price paid [$] 50; b Price now [$] 56; d? Dividends received [$] 1
+y Capital gains yield [%] = (b-a)/a*100
+t With dividends [%] = (b-a+d)/a*100
+? 12
+|Dividend discount model|Value a share by its dividends|divdend-discount-model
+d Next dividend a share [$] 2; r Return you want [%] 8; g Dividend growth [%] 3
+v Value of a share [$] = (need(r>g,"The return must be above the growth."),d/((r-g)/100))
+? 40
+|Graham number|Find a fair price for a share|graham-number
+e EPS [$] 3; b Book value a share [$] 20
+g Graham number [$] = sqrt(22.5*e*b)
+? 36.74
+|Intrinsic value|Value a share with Graham's growth rule|intrinsic-value
+e EPS [$] 5; g Growth a year [%] 7; y Yield of good bonds now [%] 5; p? Price now [$] 90
+v Value of a share [$] = e*(8.5+2*g)*4.4/y
+m Above the price by [%] = (e*(8.5+2*g)*4.4/y/p-1)*100
+? 99
+|PVGO|Find the part of a price that is growth|pvgo
+p Price of a share [$] 50; e Next EPS [$] 3; r Return wanted [%] 10
+v Worth of growth [$] = p-e/(r/100)
+? 20
+|Margin of safety|See how far a price is below its value|margin-of-safety
+v Fair value [$] 100; p Price [$] 75
+m Margin of safety [%] = (1-p/v)*100
+? 25
+|Return on a holding|Find the return over the whole time|holding-period-return rate-of-return percentage-return
+a Price paid [$] 100; b Price now [$] 115; i? Income received [$] 5; n? Years held 2
+r Return [%] = (b-a+i)/a*100
+y Return a year [%] = (((b+i)/a)^(1/n)-1)*100
+? 20
+|Annualized rate of return|Turn any return into a yearly one|annualized-rate-of-return
+a At the start [$] 10000; b At the end [$] 12000; d Days held 500
+r Return a year [%] = ((b/a)^(365/d)-1)*100
+? 14.24
+|Expected return|Find the average return you can expect|expected-return
+p Chances [%] #30,50,20; r Returns [%] #20,8,-10
+: m = (pairs(p,r),sum(p.map((q,i)=>q*r[i]))/sum(p))
+e Expected return [%] = m
+s Risk (standard deviation) [%] = sqrt(sum(p.map((q,i)=>q*(r[i]-m)^2))/sum(p))
+? 8
+|CAPM|Find the return a share should give|capm
+f Safe rate [%] 4; b Beta 1.2; m Market return [%] 10
+r Expected return [%] = f+b*(m-f)
+? 11.2
+|Cost of equity|Find what shareholders expect|cost-of-equity
+f Safe rate [%] 4; b Beta 1.2; m Extra return of the market [%] 5.5; c? Extra country risk [%] 0
+r Cost of equity [%] = f+b*m+c
+? 10.6
+|Beta|Find how a share moves with the market|beta-stock
+s Share returns [%] #2,-1,3,4,-2; m Market returns [%] #1,-1,2,3,-2
+b Beta = (pairs(s,m),cov(s,m)/variance(m))
+c Correlation = corr(s,m)
+? 1.2442
+|Portfolio beta|Find the beta of all your shares|portfolio-beta
+w Money in each [$] #5000,3000,2000; b Beta of each #1.2,0.8,1.5
+r Portfolio beta = (pairs(w,b),sum(w.map((x,i)=>x*b[i]))/sum(w))
+? 1.14
+|Unlevered beta|Take debt out of beta|unlevered-beta
+b Beta 1.4; t Tax rate [%] 25; d Debt [$] 40; e Equity [$] 60
+u Unlevered beta = b/(1+(1-t/100)*d/e)
+? 0.9333
+|Alpha|See if a fund beat its risk|jensen-alpha
+r Fund return [%] 14; f Safe rate [%] 4; b Beta 1.2; m Market return [%] 10
+a Alpha [%] = r-(f+b*(m-f))
+? 2.8
+|Sharpe ratio|Compare return with risk|sharpe-ratio
+r Return [%] 12; f Safe rate [%] 4; s Standard deviation [%] 16
+q Sharpe ratio = (r-f)/s
+? 0.5
+|Sortino ratio|Compare return with bad risk only|sortino-ratio
+r Return [%] 12; f Safe or wanted rate [%] 4; s Downside deviation [%] 10
+q Sortino ratio = (r-f)/s
+? 0.8
+|Treynor ratio|Compare return with beta|treynor-ratio
+r Return [%] 12; f Safe rate [%] 4; b Beta 1.25
+q Treynor ratio = (r-f)/b
+? 6.4
+|Information ratio|See how well a manager beats the index|information-ratio
+r Fund return [%] 12; m Index return [%] 10; t Tracking error [%] 4
+q Information ratio = (r-m)/t
+? 0.5
+|Maximum drawdown|Find the worst fall in value|maximum-drawdown
+v Values in order [$] #100,120,90,110,80,130
+: M = v.reduce(([p,d],x)=>[max(p,x),max(d,(max(p,x)-x)/max(p,x))],[v[0],0])[1]
+d Maximum drawdown [%] = M*100
+g Gain needed to recover [%] = M/(1-M)*100
+? 33.33
+|Moving average|Smooth prices with an average|moving-average
+p Prices in order #10,11,12,13,14,15; n Days 3
+: N = clamp(int(n),1,p.length)
+s Simple average now = mean(p.slice(-N))
+e Weighted to new prices (EMA) = p.slice(N).reduce((a,x)=>a+(x-a)*2/(N+1),mean(p.slice(0,N)))
+l All simple averages = p.slice(N-1).map((_,i)=>num(mean(p.slice(i,i+N)))).join(", ")
+? 14
+|RSI|Find if a share is bought or sold too much|rsi
+p Prices in order #44,44.5,44.2,45,45.6,45.3,46; n? Days, or 0 for all 0
+: D = p.slice(1).map((x,i)=>x-p[i]).slice(n ? -n : 0)
+: g = mean(D.map(x=>max(0,x)))
+: l = mean(D.map(x=>max(0,-x)))
+r RSI = l===0 ? 100 : 100-100/(1+g/l)
+k Meaning = band(l===0 ? 100 : 100-100/(1+g/l),[30,"Sold a lot"],[70,"Normal"],["Bought a lot"])
+? 81.25
+|Pivot points|Find price levels for tomorrow|pivot-point
+h High 110; l Low 100; c Close 105
+p Pivot = (h+l+c)/3
+a First resistance = 2*(h+l+c)/3-l
+b First support = 2*(h+l+c)/3-h
+d Second resistance = (h+l+c)/3+h-l
+e Second support = (h+l+c)/3-(h-l)
+? 105
+|Fibonacci retracement|Find Fibonacci price levels|fibonacci-retracement
+h High 150; l Low 100; k Trend {Up|Down}
+r Levels = [23.6,38.2,50,61.8,78.6].map(x=>`${x}%: ${num(k==="Up" ? h-(h-l)*x/100 : l+(h-l)*x/100)}`).join("\n")
+|Expense ratio|See what fund fees take|expense-ratio investment-fees
+P Amount [$] 10000; a? Added a year [$] 0; r Growth a year [%] 7; f Fees a year [%] 1; n Years 30
+: V = x=>P*(1+x/100)^n+(x ? a*((1+x/100)^n-1)/(x/100) : a*n)
+c Lost to fees [$] = V(r)-V(r-f)
+e You have at the end [$] = V(r-f)
+? 18688
+|NAV|Find the price of one fund share|nav
+a What the fund owns [$] 10500000; d What it owes [$] 500000; n Fund shares 500000
+v Net asset value [$] = (a-d)/n
+? 20
+|Value at risk|Find how much you could lose|var
+P Money invested [$] 100000; m? Average daily return [%] 0; s Daily standard deviation [%] 1.5; c Confidence [%] 95; d? Days 1
+v Value at risk [$] = P*(ninv(c/100)*s/100*sqrt(d)-m/100*d)
+? 2467.28
+|Carried interest|Find a fund manager's share|carried-interest
+p Fund profit [$] 10000000; i Money invested [$] 50000000; h Return paid first [%] 8; c Manager's share [%] 20; k After that {Manager catches up|Manager shares only the rest}
+: q = i*h/100
+r Carried interest [$] = p<=q ? 0 : k.includes("catches") ? min(p*c/100,p-q) : (p-q)*c/100
+? 2000000
+|Pre and post-money value|Value a company before and after funding|pre-and-post-money-valuation
+i New money [$] 2000000; k Share given [%] 20
+p Post-money value [$] = i/(k/100)
+b Pre-money value [$] = i/(k/100)-i
+? 10000000
+|Impermanent loss|Compare a pool with holding coins|impermanent-loss
+a First coin price changed [%] 100; b Second coin price changed [%] 0
+: k = (1+a/100)/(1+b/100)
+l Impermanent loss [%] = (1-2*sqrt(k)/(1+k))*100
+? 5.719
+
+@finance.options barChart #7c3aed
+|Bond price|Find what a bond is worth|bond-price
+F Face value [$] 1000; c Coupon rate [%] 5; y Yield wanted [%] 6; n Years 10; k Paid {Twice a year:2|Yearly:1|Every 3 months:4}
+P Price [$] = F*c/100/k*(1-(1+y/100/k)^-(n*k))/(y/100/k)+F/(1+y/100/k)^(n*k)
+? 925.61
+|Bond yield|Find the yield of a bond|bond-yield bond-ytm yield-to-maturity
+P Price [$] 950; F Face value [$] 1000; c Coupon rate [%] 5; n Years 10; k Paid {Twice a year:2|Yearly:1|Every 3 months:4}
+: f = y=>F*c/100/k*(1-(1+y/k)^-(n*k))/(y/k)+F/(1+y/k)^(n*k)
+: Y = {let a=1e-9,b=5;for(let i=0;i<200;i++){const m=(a+b)/2;if(f(m)>P)a=m;else b=m;}return (a+b)/2;}
+y Yield to maturity [%] = Y*100
+u Current yield [%] = F*c/P
+? 5.662
+|Yield to call|Find the yield if a bond is paid early|yield-to-call
+P Price [$] 1050; F Face value [$] 1000; q Price when called [$] 1030; c Coupon rate [%] 6; n Years until the call 5; k Paid {Twice a year:2|Yearly:1|Every 3 months:4}
+: f = y=>F*c/100/k*(1-(1+y/k)^-(n*k))/(y/k)+q/(1+y/k)^(n*k)
+: Y = {let a=1e-9,b=5;for(let i=0;i<200;i++){const m=(a+b)/2;if(f(m)>P)a=m;else b=m;}return (a+b)/2;}
+y Yield to call [%] = Y*100
+|Current yield|Compare a bond's coupon with its price|bond-current-yield
+F Face value [$] 1000; c Coupon rate [%] 5; P Price [$] 950
+y Current yield [%] = F*c/P
+? 5.263
+|Bond equivalent yield|Compare a short bill with a bond|bond-equivalent-yield
+F Face value [$] 1000; P Price [$] 980; d Days left 90
+y Bond equivalent yield [%] = (F-P)/P*365/d*100
+? 8.277
+|Coupon payment|Find what a bond pays each time|coupon-payment
+F Face value [$] 1000; c Coupon rate [%] 5; k Paid {Twice a year:2|Yearly:1|Every 3 months:4}
+p Coupon payment [$] = F*c/100/k
+? 25
+|Coupon rate|Find a bond's coupon rate|coupon-rate
+F Face value [$] 1000; p Paid each time [$] 25; k Paid {Twice a year:2|Yearly:1|Every 3 months:4}
+c Coupon rate [%] = p*k/F*100
+? 5
+|Bond convexity|Find duration and convexity|bond-convexity
+F Face value [$] 1000; c Coupon rate [%] 5; y Yield [%] 5; n Years 10; k Paid {Twice a year:2|Yearly:1}
+: i = y/100/k
+: T = [...Array(int(n*k)).keys()].map(t=>[t+1,F*c/100/k+(t+1===int(n*k) ? F : 0)])
+: P = sum(T.map(([t,a])=>a/(1+i)^t))
+C Convexity = sum(T.map(([t,a])=>a*t*(t+1)/(1+i)^(t+2)))/(P*k^2)
+D Duration, years = sum(T.map(([t,a])=>a*t/(1+i)^t))/P/k
+M Modified duration = sum(T.map(([t,a])=>a*t/(1+i)^t))/P/k/(1+i)
+? 73.63
+|Effective duration|See how a bond price reacts to rates|effective-duration
+P Price now [$] 1000; a Price if rates fall [$] 1040; b Price if rates rise [$] 962; d Rate change [%] 0.5
+e Effective duration = (a-b)/(2*P*d/100)
+? 7.8
+|Credit spread|Compare two bond yields|credit-spread
+a Yield of the risky bond [%] 6.5; b Yield of the safe bond [%] 4
+s Spread [%] = a-b
+p In basis points = (a-b)*100
+? 2.5
+|Basis points|Turn basis points into percent|basis-point
+b Basis points 25; a? Amount [$] 100000
+p Percent [%] = b/100
+m On this amount [$] = a*b/10000
+? 0.25
+|Forward rate|Find the rate hidden between two rates|forward-rate
+a Rate for the short time [%] 4; n Short time, years 1; b Rate for the long time [%] 5; m Long time, years 2
+f Forward rate [%] = (((1+b/100)^m/(1+a/100)^n)^(1/(m-n))-1)*100
+? 6.0096
+|Black-Scholes|Find the price of an option|black-scholes
+S Share price [$] 100; K Strike price [$] 100; t Years left 1; v Volatility [%] 20; r Safe rate [%] 5; q? Dividend yield [%] 0
+: d = (log(S/K)+(r/100-q/100+(v/100)^2/2)*t)/(v/100*sqrt(t))
+: e = d-v/100*sqrt(t)
+c Call price [$] = S*exp(-q/100*t)*ncdf(d)-K*exp(-r/100*t)*ncdf(e)
+p Put price [$] = K*exp(-r/100*t)*ncdf(-e)-S*exp(-q/100*t)*ncdf(-d)
+g Call delta = exp(-q/100*t)*ncdf(d)
+? 10.45
+|Call and put|Find profit on an option|call-put-option
+k Option {Call|Put}; K Strike price [$] 100; p Price paid for the option [$] 5; S Share price at the end [$] 115; n? Shares 100
+: g = max(0,k==="Call" ? S-K : K-S)
+r Profit [$] = (g-p)*n
+b Share price to break even [$] = k==="Call" ? K+p : K-p
+? 1000
+|Put-call parity|Link the prices of a call and a put|put-call-parity
+c Call price [$] 10; S Share price [$] 100; K Strike price [$] 100; r Safe rate [%] 5; t Years left 1
+p Put price [$] = c-S+K*exp(-r/100*t)
+? 5.123
+|Option spread|Find the limits of a two-option trade|options-spread
+k Spread {Bull call|Bear put}; a Lower strike [$] 100; b Higher strike [$] 110; p Net price paid [$] 4; n? Shares 100
+m Most you can make [$] = (b-a-p)*n
+l Most you can lose [$] = p*n
+e Break-even price [$] = k==="Bull call" ? a+p : b-p
+? 600
+|Futures contract|Find profit on a futures trade|futures-contract
+k You {Buy|Sell}; a Price at the start [$] 70; b Price at the end [$] 75; s Contract size 1000; n Contracts 2; m? Deposit for each [$] 6000
+p Profit [$] = (k==="Buy" ? b-a : a-b)*s*n
+r Return on the deposit [%] = (k==="Buy" ? b-a : a-b)*s/m*100
+? 10000
+|Hedge ratio|Find how much of a position is protected|hedge-ratio
+h Value protected [$] 60000; t Whole value [$] 100000
+r Hedge ratio [%] = h/t*100
+? 60
+|Optimal hedge ratio|Find the best number of futures|optimal-hedge-ratio
+r Correlation 0.9; s Standard deviation of the thing you own 0.03; f Standard deviation of the futures 0.04; q? Amount you own 100000; c? Contract size 1000
+h Best hedge ratio = r*s/f
+n Contracts = r*s/f*q/c
+? 0.675
+|Margin call|Find the price that brings a margin call|margin-call
+p Price paid [$] 50; i You paid yourself [%] 50; m Must keep [%] 25
+c Margin call at [$] = p*(1-i/100)/(1-m/100)
+? 33.33
+|Margin interest|Find interest on borrowed money to trade|margin-interest
+b Borrowed [$] 20000; r Rate a year [%] 9; d Days 30
+i Interest [$] = b*r/100*d/360
+? 150
+|Currency forward|Find a fair future exchange rate|currency-forward interest-rate-parity
+s Rate now 1.1; h Interest at home [%] 5; f Interest abroad [%] 3; d Days 365
+F Forward rate = s*(1+h/100*d/365)/(1+f/100*d/365)
+? 1.12136
+|Forward premium|Compare future and present exchange rates|forward-premium
+s Rate now 1.1; f Forward rate 1.12; d Days 180
+p Premium a year [%] = (f/s-1)*360/d*100
+? 3.636
+|Cross exchange rate|Find a rate through a third currency|cross-exchange-rate
+a One of A costs this much C 1.1; b One of B costs this much C 1.25
+r One of A costs this much B = a/b
+? 0.88
+|Carry trade|Find profit from two interest rates|carry-trade
+P Amount [$] 100000; a Rate where you invest [%] 8; b Rate where you borrow [%] 2; e? Exchange rate change [%] -1; n? Years 1
+g Profit [$] = P*(((1+a/100)^n*(1+e/100))-(1+b/100)^n)
+? 4920
+
+@finance.metals scale #a16207
+|Gold melt value|Find the value of the gold in an item|gold-melt scrap-gold
+w Weight [g] 10; k Karat {24K:0.999|22K:0.9167|21K:0.875|18K:0.75|14K:0.5833|10K:0.4167|9K:0.375}; p Gold price for a gram [$] 130; f? The buyer pays [%] 100
+v Value [$] = w*k*p*f/100
+g Pure gold [g] = w*k
+! Look up the gold price today and change it here. A troy ounce is 31.1035 g.
+? 1298.7
+|Silver melt value|Find the value of the silver in an item|silver-melt scrap-silver
+w Weight [g] 100; k Kind {Sterling 925:0.925|Fine 999:0.999|Coin 900:0.9|800 silver:0.8}; p Silver price for a gram [$] 1.6; f? The buyer pays [%] 100
+v Value [$] = w*k*p*f/100
+g Pure silver [g] = w*k
+! Look up the silver price today and change it here. A troy ounce is 31.1035 g.
+? 148
+|UK coin weight|Count UK coins by weight|uk-coin-weight
+c Coin {1p:3.56|2p:7.12|5p:3.25|10p:6.5|20p:5|50p:8|£1:8.75|£2:12}; w Weight of the coins [g] 356; k? Weight of the bag [g] 0
+n Coins = round((w-k)/c)
+v Worth [£] = round((w-k)/c)*({3.56:0.01,7.12:0.02,3.25:0.05,6.5:0.1,5:0.2,8:0.5,8.75:1,12:2})[c]
+? 100
+|Pence to pounds|Turn pence into pounds|pence-to-pounds
+p Pence 250
+l Pounds [£] = p/100
+? 2.5
+|Money counter|Add up notes and coins|money-counter
+v Value of each note or coin [$] #100,50,20,10,5,1,0.25,0.1,0.05,0.01; n How many of each #1,2,3,1,0,4,3,2,1,4
+t Total [$] = (pairs(v,n),sum(v.map((x,i)=>x*n[i])))
+c Pieces = sum(n)
+? 275.04

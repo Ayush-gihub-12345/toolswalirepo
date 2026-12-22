@@ -6,7 +6,8 @@ import { getFirebaseAuth, firebaseEnabled } from "@/lib/firebase";
 import Icon from "./Icon";
 import ProfilePanel from "./profile/ProfilePanel";
 import { useLang } from "@/lib/useLang";
-import { t } from "@/lib/i18n";
+import { t } from "@/lib/i18n-en";
+import { isAdmin } from "@/components/admin/is-admin";
 
 const DEFAULT_LABELS = { signIn: "Sign in", signOut: "Sign out", likedBooks: "Liked books", notifications: "Notifications" };
 
@@ -21,6 +22,7 @@ export default function AuthButton({ labels = DEFAULT_LABELS, notifCount = 0, ma
   const pathname = usePathname();
   const [user, setUser] = useState(null);
   const [open, setOpen] = useState(false);
+  const [admin, setAdmin] = useState(false); // the server says whether this account may open the admin pages
   const close = useCallback(() => setOpen(false), []);
   // Where to come back to after signing in, for apps on their own address (the login page checks it is ours).
   const [next, setNext] = useState("");
@@ -32,10 +34,12 @@ export default function AuthButton({ labels = DEFAULT_LABELS, notifCount = 0, ma
   }, []);
 
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { if (!user) setAdmin(false); else if (open) isAdmin(user).then(setAdmin); }, [user, open]);
 
   const base = mainHref || `/${lang}`;
+  const mine = admin ? [{ href: "/admin", icon: "gauge", label: "Admin" }] : [];
   const links = user
-    ? [
+    ? [...mine, ...[
         { href: "/account", icon: "bookmark", label: tr("navSettings") },
         { href: "/settings", icon: "sparkles", label: tr("navSettingsPage") },
         { href: "/liked", icon: "heart", label: labels.likedBooks },
@@ -44,7 +48,7 @@ export default function AuthButton({ labels = DEFAULT_LABELS, notifCount = 0, ma
         { href: "/wrapped", icon: "barChart", label: tr("navWrapped") },
         { href: "/leaderboard", icon: "trophy", label: tr("navBookwormRanking") },
         { href: `/readers/${user.uid}`, icon: "user", label: tr("navPublicProfile") },
-      ].map((l) => ({ ...l, href: `${base}${l.href}` }))
+      ].map((l) => ({ ...l, href: `${base}${l.href}` }))]
     : [];
 
   const avatar = user?.photoURL ? (
@@ -62,7 +66,7 @@ export default function AuthButton({ labels = DEFAULT_LABELS, notifCount = 0, ma
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}
-        aria-label={user ? tr("navAccountMenu") : "Your profile"} title={user ? tr("navAccountMenu") : "Your profile"}
+        aria-label={user ? tr("navAccountMenu") : `${labels.signIn} or open your profile`} title={user ? tr("navAccountMenu") : "Your profile"}
         className={className || (wide
           ? "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 text-sm font-bold text-[var(--fg)] hover:border-[var(--ring)] sm:px-3.5"
           : "grid h-10 w-10 place-items-center rounded-full text-[var(--fg)] hover:bg-[var(--surface-2)]")}>

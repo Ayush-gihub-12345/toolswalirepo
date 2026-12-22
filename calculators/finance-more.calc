@@ -1,0 +1,241 @@
+@finance.loans dollar #b45309
+|Car loan EMI|Find the monthly EMI of a car loan and the interest in all|car-loan-emi
+c Price of the car [$] 30000; d Down payment [$] 5000; r Interest a year [%] 9; n Months 60
+E EMI a month [$] = pmt(c-d,r/1200,n)
+i Interest in all [$] = pmt(c-d,r/1200,n)*n-(c-d)
+t Paid in all, with the down payment [$] = pmt(c-d,r/1200,n)*n+d
+? 518.96
+|Car interest|Find the interest a car loan costs, in all and in the first month|car-interest
+P Amount borrowed [$] 25000; r Interest a year [%] 7; n Months 60
+i Interest in all [$] = pmt(P,r/1200,n)*n-P
+f Interest in the first month [$] = P*r/1200
+m Payment a month [$] = pmt(P,r/1200,n)
+s Interest for each borrowed 100 [$] = (pmt(P,r/1200,n)*n-P)/P*100
+? 4701.80
+|Personal loan EMI|Find the EMI of a personal loan with its fee|personal-loan-emi
+P Amount borrowed [$] 10000; r Interest a year [%] 14; n Months 36; f? Processing fee [%] 2
+E EMI a month [$] = pmt(P,r/1200,n)
+i Interest in all [$] = pmt(P,r/1200,n)*n-P
+F Fee [$] = P*f/100
+c Full cost of the loan [$] = pmt(P,r/1200,n)*n-P+P*f/100
+? 341.78
+|Loan payment|Find a loan's payment, monthly or on another schedule|loan-payment
+P Amount borrowed [$] 20000; r Interest a year [%] 6; y Years 5; k Paid {Every month:12|Every 2 weeks:26|Every week:52|Every 3 months:4|Every year:1}
+p Each payment [$] = pmt(P,r/100/k,y*k)
+n Number of payments = y*k
+i Interest in all [$] = pmt(P,r/100/k,y*k)*y*k-P
+? 386.66
+|Credit card payment|Find the monthly payment that clears a card by a date|credit-card-payment
+B Card balance [$] 4000; r Interest a year [%] 22; n Months to clear it 18
+p Payment a month [$] = pmt(B,r/1200,n)
+i Interest in all [$] = pmt(B,r/1200,n)*n-B
+t Paid in all [$] = pmt(B,r/1200,n)*n
+? 263.18
+|Credit card payoff|Find how long a fixed payment takes to clear a card|credit-card-payoff
+B Card balance [$] 4000; r Interest a year [%] 22; p Payment a month [$] 200
+: i = r/1200
+: ok = need(p>B*i,"That payment does not cover the interest. Try a larger one.")
+: n = i ? -log(1-B*i/p)/log(1+i) : B/p
+m Months to clear it = ceil(n-1e-9)
+c Interest in all [$] = p*n-B
+t Time = hm(0)&&[floor(ceil(n-1e-9)/12)&&plural(floor(ceil(n-1e-9)/12),"year"),ceil(n-1e-9)%12&&plural(ceil(n-1e-9)%12,"month")].filter(Boolean).join(", ")
+? 26
+|Student loan payment|Find the monthly payment on a student loan|student-loan-payment
+P Loan [$] 30000; r Interest a year [%] 5.5; y Years to repay 10
+p Payment a month [$] = pmt(P,r/1200,y*12)
+i Interest in all [$] = pmt(P,r/1200,y*12)*y*12-P
+? 325.58
+|student-loan-repayment-us|Student loan repayment (US)|Compare the standard, graduated and extended repayment terms|student-loan-repayment-us-calculator
+P Loan [$] 40000; r Interest a year [%] 6; e? Extra each month [$] 50
+: i = r/1200
+s Standard, 10 years: a month [$] = pmt(P,i,120)
+x Extended, 25 years: a month [$] = pmt(P,i,300)
+a Interest over 10 years [$] = pmt(P,i,120)*120-P
+b Interest over 25 years [$] = pmt(P,i,300)*300-P
+m Months to finish the 10 year plan with your extra = i ? ceil(-log(1-P*i/(pmt(P,i,120)+e))/log(1+i)-1e-9) : ceil(P/(P/120+e))
+! The extended term is for federal loans above $30,000. Income-based plans depend on your pay and family, so check studentaid.gov.
+? 444.08
+
+@finance.homes home #1d4ed8
+|Home loan|Find the payment, interest and first year of a home loan|home-loan
+P Loan [$] 300000; r Interest a year [%] 6.5; y Years 30
+p Payment a month [$] = pmt(P,r/1200,y*12)
+i Interest in all [$] = pmt(P,r/1200,y*12)*y*12-P
+f Interest in the first month [$] = P*r/1200
+b Paid off the loan in the first month [$] = pmt(P,r/1200,y*12)-P*r/1200
+? 1896.20
+|Home loan EMI|Find the monthly EMI of a home loan|home-loan-emi
+P Loan [$] 100000; r Interest a year [%] 8.5; y Years 20
+E EMI a month [$] = pmt(P,r/1200,y*12)
+i Interest in all [$] = pmt(P,r/1200,y*12)*y*12-P
+t Paid in all [$] = pmt(P,r/1200,y*12)*y*12
+? 867.82
+|Home mortgage|Find a mortgage payment from the home's price and your deposit|home-mortgage
+H Home price [$] 400000; d Down payment [%] 20; r Interest a year [%] 6.5; y Years 30
+: L = H*(1-d/100)
+p Payment a month [$] = pmt(L,r/1200,y*12)
+l Loan [$] = L
+c Down payment in money [$] = H*d/100
+i Interest in all [$] = pmt(L,r/1200,y*12)*y*12-L
+? 2022.62
+|Simple mortgage|Find a mortgage payment from three numbers|simple-mortgage
+P Loan [$] 250000; r Interest a year [%] 6; y Years 30
+p Payment a month [$] = pmt(P,r/1200,y*12)
+? 1498.88
+|Jumbo loan|See whether a home loan is a jumbo loan, and its payment|jumbo-loan
+H Home price [$] 1200000; d Down payment [$] 240000; r Interest a year [%] 7; y Years 30; m? Loan limit in your county [$] 832750
+: L = need(H>d,"The down payment must be less than the price.")&&H-d
+j Jumbo loan = L>m ? "Yes" : "No"
+p Payment a month [$] = pmt(L,r/1200,y*12)
+l Loan [$] = L
+o Above the limit by [$] = max(0,L-m)
+! $832,750 is the 2026 limit for a one-family home in most US counties. Costly areas have a higher one.
+? Yes
+|Mortgage with taxes and insurance|Find the full monthly cost of a home, not only the loan|mortgage-calculator-with-taxes-and-insurance
+P Loan [$] 320000; r Interest a year [%] 6.5; y Years 30; t Property tax a year [$] 4800; i Home insurance a year [$] 1800; h? Association fee a month [$] 0; g? Mortgage insurance a month [$] 0
+M Full payment a month [$] = pmt(P,r/1200,y*12)+(t+i)/12+h+g
+l Loan part [$] = pmt(P,r/1200,y*12)
+x Tax part [$] = t/12
+s Insurance part [$] = i/12+g
+? 2572.62
+|PITI|Add up principal, interest, tax and insurance, and check it against income|piti
+P Loan [$] 280000; r Interest a year [%] 6.25; y Years 30; t Property tax a year [$] 4200; i Home insurance a year [$] 1500; g? Income a month before tax [$] 8000
+M PITI a month [$] = pmt(P,r/1200,y*12)+(t+i)/12
+q Principal in the first month [$] = pmt(P,r/1200,y*12)-P*r/1200
+n Interest in the first month [$] = P*r/1200
+s Share of income [%] = g ? (pmt(P,r/1200,y*12)+(t+i)/12)/g*100 : ""
+! Many lenders like PITI to stay under 28% of income.
+? 2199.01
+|Mortgage rate|Find the interest rate behind a mortgage payment|mortgage-rate
+P Loan [$] 300000; p Payment a month [$] 1896.20; y Years 30
+: ok = need(p*y*12>P,"Those payments do not add up to the loan.")
+r Interest a year [%] = (()=>{let a=0,b=1;for(let i=0;i<200;i++){const m=(a+b)/2;pmt(P,m,y*12)>p?b=m:a=m}return (a+b)/2*1200})()
+i Interest in all [$] = p*y*12-P
+? 6.5
+|Mortgage acceleration|See the years a half payment every two weeks saves|mortgage-acceleration
+P Loan [$] 300000; r Interest a year [%] 6; y Years 30
+: i = r/1200
+: p = pmt(P,i,y*12)
+: q = p*13/12
+: n = i ? -log(1-P*i/q)/log(1+i) : P/q
+s Years saved = y-n/12
+c Interest saved [$] = p*y*12-q*n
+b Payment every two weeks [$] = p/2
+t Paid off after (years) = n/12
+! Half a payment every two weeks makes 13 full payments a year instead of 12.
+? 5.45
+|Mortgage extra payments|See what paying extra each month saves on a mortgage|mortgage-extra-payments
+P Loan still owed [$] 250000; r Interest a year [%] 6.5; y Years left 25; e Extra each month [$] 200
+: i = r/1200
+: p = pmt(P,i,y*12)
+: n = i ? -log(1-P*i/(p+e))/log(1+i) : P/(p+e)
+s Interest saved [$] = p*y*12-(p+e)*n
+m Months saved = y*12-ceil(n-1e-9)
+t Paid off after (years) = n/12
+p1 Payment without the extra [$] = p
+|Mortgage prepayment|See what one large payment does to your mortgage|mortgage-prepayment
+P Loan still owed [$] 250000; r Interest a year [%] 6.5; y Years left 25; x One large payment now [$] 20000; f? Fee for paying early [$] 0
+: ok = need(x<P,"The payment must be less than the loan.")
+: i = r/1200
+: p = pmt(P,i,y*12)
+: n = i ? -log(1-(P-x)*i/p)/log(1+i) : (P-x)/p
+s Saved after the fee [$] = p*y*12-(p*n+x)-f
+m Months saved = y*12-ceil(n-1e-9)
+l Or a lower payment for the same time [$] = pmt(P-x,i,y*12)
+|Mortgage refinance|See whether a new mortgage saves money, and when|mortgage-refinance
+B Loan still owed [$] 280000; r Rate now a year [%] 7.5; y Years left 27; q New rate a year [%] 6; z New years 30; c Closing costs [$] 6000
+: a = pmt(B,r/1200,y*12)
+: b = pmt(B,q/1200,z*12)
+s Saved each month [$] = a-b
+m Months to earn back the costs = a>b ? num(ceil(c/(a-b))) : "Never: the new payment is higher"
+t Saved over the full terms [$] = a*y*12-b*z*12-c
+n New payment [$] = b
+o Payment now [$] = a
+
+@finance.saving award #15803d
+|Savings|See what regular saving grows to|savings
+s Saved already [$] 2000; m Added each month [$] 250; r Interest a year [%] 4; y Years 10
+F Savings at the end [$] = s*(1+r/1200)^(y*12)+(r ? m*((1+r/1200)^(y*12)-1)/(r/1200) : m*y*12)
+p You put in [$] = s+m*y*12
+i Interest earned [$] = s*(1+r/1200)^(y*12)+(r ? m*((1+r/1200)^(y*12)-1)/(r/1200) : m*y*12)-s-m*y*12
+|Simple savings|See what one deposit grows to, with interest paid once a year|simple-savings
+P Deposit [$] 5000; r Interest a year [%] 4; y Years 5
+F Savings at the end [$] = P*(1+r/100)^y
+i Interest earned [$] = P*(1+r/100)^y-P
+d Time to double (years) = r>0 ? num(log(2)/log(1+r/100),4) : "Never"
+? 6083.26
+|Savings plan|Find how much to save each month to reach a goal|savings-plan
+G Goal [$] 20000; s Saved already [$] 1000; r Interest a year [%] 4; y Years 4
+: n = y*12
+: i = r/1200
+: k = (1+i)^n
+m Save each month [$] = max(0,(G-s*k)*(i ? i/(k-1) : 1/n))
+w Or each week [$] = max(0,(G-s*k)*(i ? i/(k-1) : 1/n))*12/52
+t You put in [$] = s+max(0,(G-s*k)*(i ? i/(k-1) : 1/n))*n
+|Dream come true|Find the date your savings pay for a dream|dream-come-true
+G Cost of your dream [$] 6000; s Saved already [$] 500; m Saved each month [$] 200; r? Interest a year [%] 3
+: i = r/1200
+: n = need(m>0||s>=G,"Add something each month to get there.")&&(s>=G ? 0 : i ? log((G*i+m)/(s*i+m))/log(1+i) : (G-s)/m)
+k Months to go = ceil(n-1e-9)
+y Which is = plural(floor(ceil(n-1e-9)/12),"year")+" and "+plural(ceil(n-1e-9)%12,"month")
+d Per day until then [$] = m*12/365
+
+@finance.growth trendingUp #0f766e
+|Annualized return|Find the yearly return behind a total gain|annualized-return
+a Value at the start [$] 10000; b Value at the end [$] 16000; y Years 5
+r Return a year [%] = ((b/a)^(1/y)-1)*100
+t Return in all [%] = (b/a-1)*100
+? 9.8561
+|Compound growth|See a value grow by the same percent each year|compound-growth
+a Starting value 1000; r Growth a year [%] 8; y Years 10
+F Value at the end = a*(1+r/100)^y
+g Growth in all [%] = ((1+r/100)^y-1)*100
+d Years to double = r>0 ? num(log(2)/log(1+r/100),4) : "Never"
+table Year by year = table(["Year","Value"],Array.from({length:min(60,floor(y))+1},(_,k)=>[k,a*(1+r/100)^k]))
+? 2158.92
+|Immediate annuity|Find the income a lump sum pays, starting now|immediate-annuity
+P Lump sum [$] 200000; r Interest a year [%] 4.5; y Years of income 20; k First payment {One month from now:0|Today:1}
+m Income a month [$] = pmt(P,r/1200,y*12)/(1+k*r/1200)
+a Income a year [$] = pmt(P,r/1200,y*12)/(1+k*r/1200)*12
+t Paid out in all [$] = pmt(P,r/1200,y*12)/(1+k*r/1200)*y*12
+! This is for a set number of years. An income for life also depends on your age.
+? 1265.30
+
+@finance.profit barChart #047857
+|Sales commission|Find commission on sales, with a base salary and a higher rate|sales-commission
+s Sales [$] 60000; r Commission [%] 5; b? Base pay [$] 2000; q? Sales before the higher rate starts [$] 40000; h? Higher rate [%] 8
+c Commission [$] = q>0&&h>0 ? min(s,q)*r/100+max(0,s-q)*h/100 : s*r/100
+t Pay in all [$] = b+(q>0&&h>0 ? min(s,q)*r/100+max(0,s-q)*h/100 : s*r/100)
+? 3600
+
+@everyday.shopping cart #c2410c
+|Percent off|Find the price after a percent off|percent-off
+p Price [$] 80; d Percent off [%] 30
+n You pay [$] = p*(1-d/100)
+s You save [$] = p*d/100
+? 56
+|Percentage discount|Find the discount from the old and the new price|percentage-discount
+a Old price [$] 120; b New price [$] 90
+d Discount [%] = (a-b)/a*100
+s Saved [$] = a-b
+? 25
+|Black Friday|Add up a basket with a sale, a code, and tax|black-friday
+p Prices of your items [$] #199,49,25; d Sale discount [%] 30; c? Extra code [%] 10; t? Sales tax [%] 8
+: a = sum(p)*(1-d/100)*(1-c/100)
+y You pay [$] = a*(1+t/100)
+s You save [$] = (sum(p)-a)*(1+t/100)
+r Real discount [%] = (1-a/sum(p))*100
+|Cyber Monday|Compare an online deal, with delivery, against the shop price|cyber-monday
+p Usual price [$] 250; d Online discount [%] 25; h? Delivery [$] 10; b? Cashback [%] 2; o? Price in a shop [$] 205
+: n = p*(1-d/100)
+y Online price in the end [$] = n+h-n*b/100
+r Real discount [%] = (1-(n+h-n*b/100)/p)*100
+w Cheaper = o ? (n+h-n*b/100<o ? "Online" : "In the shop") : ""
+g Difference [$] = o ? abs(n+h-n*b/100-o) : ""
+|Price per unit|Compare two packs by the price of one unit|price-per-unit
+p Price of pack A [$] 4.5; a Amount in pack A 500; q? Price of pack B [$] 7.8; b? Amount in pack B 900
+u Pack A, price for each 100 [$] = p/a*100
+v Pack B, price for each 100 [$] = q&&b ? q/b*100 : ""
+w Better buy = q&&b ? (abs(p/a-q/b)<1e-12 ? "The same" : p/a<q/b ? "Pack A" : "Pack B") : ""
+s Cheaper by [%] = q&&b ? abs(p/a-q/b)/max(p/a,q/b)*100 : ""
+? 0.9

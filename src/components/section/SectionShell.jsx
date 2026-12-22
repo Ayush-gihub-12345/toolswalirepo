@@ -1,28 +1,32 @@
 import Link from "next/link";
 import PlatformHeader, { appAddresses } from "@/components/section/PlatformHeader";
-import ToolsRail from "@/components/section/ToolsRail";
 import ToolsFooter from "@/components/section/ToolsFooter";
 import { BrandMark } from "@/components/Logo";
 import BackToTop from "@/customization/widgets/BackToTop";
 import { SurpriseProvider } from "@/components/surprise/SurpriseMe";
 import { getLang } from "@/lib/lang";
+import { cookies } from "next/headers";
+import SiteNotice from "@/components/section/SiteNotice";
+import SiteProvider from "@/components_qubittools/site-context";
+import { siteSettings, forBrowser, noteId } from "@/lib/admin/site";
 
 // An app section's own page frame: the shared platform header and its own footer, none of BookQubit's menus.
 export default async function SectionShell({ section, children }) {
   const lang = await getLang();
   const { home, mainHref } = await appAddresses(section, lang);
   const base = `/${lang}/${section.segment}`;
+  const site = await siteSettings();
+  const note = site.announcement, seen = (await cookies()).get("qt_note")?.value;
   return (
-    <>
+    <SiteProvider value={forBrowser(site)}>
       <SurpriseProvider locale={lang}>
         <a href="#main-content" className="skip-link">Skip to content</a>
+        {note.on && seen !== noteId(note) && <SiteNotice key={noteId(note)} note={note} id={noteId(note)} />}
         <PlatformHeader section={section} lang={lang} />
-        {/* QubitTools also has a left rail on a desktop, like BookQubit's, listing only its kinds of tools. */}
         <div className="flex flex-1">
-          {section.id === "qubittools" && <ToolsRail base={base} />}
           <main id="main-content" className="min-w-0 flex-1">{children}</main>
         </div>
-        {section.id === "qubittools" ? <ToolsFooter section={section} base={base} home={home} mainHref={mainHref} /> : (
+        {section.id === "qubittools" ? <ToolsFooter section={section} home={home} mainHref={mainHref} site={site} /> : (
         <footer className="mt-auto border-t border-[var(--line)] bg-[var(--surface)] py-8">
           <div className="container-bq flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -43,6 +47,6 @@ export default async function SectionShell({ section, children }) {
         )}
         <BackToTop app={section.id} />
       </SurpriseProvider>
-    </>
+    </SiteProvider>
   );
 }

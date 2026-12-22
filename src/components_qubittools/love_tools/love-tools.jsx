@@ -64,7 +64,7 @@ export function DaysTogether() {
       <Panel title="The day you started">
         <div className="max-w-xs"><Field label="Date" hint="The day you met, got together or married. A date in the future counts down instead."><input type="date" className="input w-full" value={date} min="1900-01-01" max="2200-12-31" onChange={(e) => setDate(e.target.value)} /></Field></div>
       </Panel>
-      {!r ? <p className="text-muted card p-5 text-sm">Pick your date to count the days. Your date is not saved or sent anywhere.</p> : r.future ? (
+      {!r ? <p className="text-muted card p-5 text-sm">Pick your date to count the days.</p> : r.future ? (
         <section className="card p-5 text-center"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Countdown</p><p className="mt-1 text-6xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{r.daysUntil.toLocaleString()}</p><p className="mt-1">{r.daysUntil === 1 ? "day to go" : "days to go"} until {showDate(start)}</p></section>
       ) : (
         <>

@@ -1,0 +1,540 @@
+@music.theory headphones #7c3aed
+|Chord|Find the notes in a chord|chord
+r Root note "C"; k Chord {Major|Minor|Dominant 7|Major 7|Minor 7|Diminished|Augmented|Suspended 2|Suspended 4|Sixth|Half diminished 7|Diminished 7|Dominant 9}
+: f = /b|♭/.test(r.slice(1))||(k.startsWith("Min")||k.startsWith("Dim"))&&!/#/.test(r)
+n Notes = CHORDS[k].map(i=>noteName(noteAt(r)+i,f)).join(", ")
+s Half steps from the root = CHORDS[k].join(", ")
+? C, E, G
+|Chord finder|Find the name of a chord from its notes|chord-finder
+t Notes "C E G"
+: a = [...new Set(t.trim().split(/[\s,]+/).map(noteAt))]
+c Chord = (()=>{const o=[];for(const r of a)for(const [k,v] of Object.entries(CHORDS)){if(v.length===a.length&&v.every(i=>a.includes(mod(r+i,12))))o.push(`${noteName(r)} ${k.toLowerCase()}${r===a[0] ? "" : ` over ${noteName(a[0])}`}`);}return o.join(", ")||"No common chord has these notes";})()
+? C major
+|Chord inversion|Find the inversions of a chord|chord-inversion
+r Root note "C"; k Chord {Major|Minor|Dominant 7|Major 7|Minor 7|Diminished|Augmented}
+: n = CHORDS[k].map(i=>noteName(noteAt(r)+i))
+a First inversion = [...n.slice(1),n[0]].join(", ")
+b Second inversion = [...n.slice(2),...n.slice(0,2)].join(", ")
+c Third inversion = n.length>3 ? [...n.slice(3),...n.slice(0,3)].join(", ") : "Only for chords with four notes"
+o Root position = n.join(", ")
+? E, G, C
+|Chord progression|Turn a chord pattern into chords in your key|chord-progression
+k Key "C"; m Scale {Major|Natural minor}; p Pattern {1 5 6 4|1 4 5|2 5 1|1 6 4 5|6 4 1 5|1 4 1 5}
+: q = m==="Major" ? ["","m","m","","","m","dim"] : ["m","dim","","m","m","",""]
+c Chords = p.split(" ").map(i=>noteName(noteAt(k)+SCALES[m][i-1])+q[i-1]).join(", ")
+a All chords in the key = SCALES[m].map((s,i)=>noteName(noteAt(k)+s)+q[i]).join(", ")
+? C, G, Am, F
+|Chord transposer|Move the chords of a song up or down|chord-transposer
+t Chords ""C G Am F""; n Half steps (minus for down) 2; f Write with {Sharps:0|Flats:1}
+r New chords = t.replace(/(^|[\s,|(\/])([A-G][#b♯♭]?)/g,(_,a,x)=>a+noteName(noteAt(x)+n,f))
+? D A Bm G
+|Music transposer|Move notes to another key|music-transposer
+t Notes ""C D E F""; a From key "C"; b To key "G"
+r New notes = t.replace(/[A-G][#b♯♭]?/g,x=>noteName(noteAt(x)+noteAt(b)-noteAt(a)))
+n Half steps up = mod(noteAt(b)-noteAt(a),12)
+? G A B C
+|Key signature|Find the sharps or flats of a key|key-signature
+k Key "D"; m Scale {Major:0|Minor:3}
+: i = mod((noteAt(k)+m)*7,12)
+s Key signature = i===0 ? "No sharps or flats" : i<=6&&!/b|♭/.test(k.slice(1)) ? `${i} sharp${i>1 ? "s" : ""}: ${["F♯","C♯","G♯","D♯","A♯","E♯"].slice(0,i).join(", ")}` : `${12-i} flat${12-i>1 ? "s" : ""}: ${["B♭","E♭","A♭","D♭","G♭","C♭","F♭"].slice(0,12-i).join(", ")}`
+r Related key = m ? `${noteName(noteAt(k)+3)} major` : `${noteName(noteAt(k)-3)} minor`
+? 2 sharps: F♯, C♯
+|Music interval|Find the interval between two notes|music-interval
+a First note "C"; b Second note "G"
+i Interval = ["Same note","Minor second","Major second","Minor third","Major third","Perfect fourth","Tritone","Perfect fifth","Minor sixth","Major sixth","Minor seventh","Major seventh"][mod(noteAt(b)-noteAt(a),12)]
+s Half steps = mod(noteAt(b)-noteAt(a),12)
+? Perfect fifth
+|Music scale|Find the notes of a scale|music-scale
+r Root note "C"; k Scale {Major|Natural minor|Harmonic minor|Melodic minor|Major pentatonic|Minor pentatonic|Blues|Dorian|Phrygian|Lydian|Mixolydian|Locrian}
+n Notes = SCALES[k].map(i=>noteName(noteAt(r)+i,/b|♭/.test(r.slice(1))||r.trim().toUpperCase()==="F")).join(", ")
+? C, D, E, F, G, A, B
+|Semitone|Find the half steps between two frequencies|semitone
+a First frequency [Hz] 440; b Second frequency [Hz] 880
+s Half steps = 12*log2(b/a)
+c Cents = 1200*log2(b/a)
+? 12
+|Harmonic series|Find the overtones of a note|harmonic-series
+f Main frequency [Hz] 110; n How many 8
+l Harmonics [Hz] = Array.from({length:min(64,n)},(_,i)=>num(f*(i+1))).join(", ")
+? 110, 220, 330, 440, 550, 660, 770, 880
+|BPM|Find the length of a beat and count beats in a song|bpm
+b Beats a minute 120; t? Song length "3:30"
+m Length of a beat [ms] = 60000/b
+B Length of a bar of four [s] = 240/b
+n Beats in the song = b*secs(t)/60
+? 500
+|Delay and reverb time|Find delay times that fit the beat|delay-reverb-times
+b Beats a minute 120
+q Quarter note [ms] = 60000/b
+e Eighth note [ms] = 30000/b
+d Dotted eighth [ms] = 45000/b
+s Sixteenth note [ms] = 15000/b
+r Long reverb (two bars) [ms] = 480000/b
+? 500
+|Music duration|Find how long a piece of music lasts|music-duration
+m Bars 64; t Beats in a bar 4; b Beats a minute 120
+d Duration = hms(m*t/b*60)
+? 2:08
+|Audio file size|Find the size of a sound file|audio-file-size
+t Length "3:30"; r Samples a second {44100:44100|48000:48000|96000:96000}; b Bit depth {16:16|24:24|32:32}; c Channels {Stereo:2|Mono:1}
+S WAV size [MB] = secs(t)*r*b*c/8/1e6
+m MP3 at 320 kbps [MB] = secs(t)*320/8/1000
+? 37.04
+|Fret positions|Find where the frets go on a guitar neck|fret
+s String length [mm] 648; n Fret 12
+d Distance from the nut [mm] = s*(1-2^(-n/12))
+table All frets = table(["Fret","From the nut (mm)"],Array.from({length:24},(_,i)=>[i+1,(s*(1-2^(-(i+1)/12))).toFixed(2)]))
+? 324
+|Guitar string tension|Find the pull of a guitar string|guitar-string-tension
+u String weight [lb/in] 0.00002215; L String length [in] 25.5; f Note frequency [Hz] 329.63
+T Tension [lbf] = u*(2*L*f)^2/386.4
+k Tension [N] = u*(2*L*f)^2/386.4*4.4482216
+? 16.2
+|Vocal range|Find your voice type from your lowest and highest notes|vocal-range
+a Lowest note "C3"; b Highest note "C5"
+: m = t=>{const x=t.trim().match(/^([A-Ga-g][#b♯♭]?)(\d)$/);need(x,"Write notes like C3 or F#4.");return noteAt(x[1])+12*x[2];}
+v Voice type = (()=>{const V=[["Bass",28,52],["Baritone",31,55],["Tenor",36,60],["Alto",41,65],["Mezzo-soprano",45,69],["Soprano",48,72]];return V.map(([n,p,q])=>[n,abs(p-m(a))+abs(q-m(b))]).sort((x,y)=>x[1]-y[1])[0][0];})()
+o Range [octaves] = (m(b)-m(a))/12
+? Tenor
+|Streaming royalties|Estimate what music streams pay|streaming-royalties
+n Streams 100000; s Service {Spotify:0.004|Apple Music:0.0075|YouTube Music:0.002|Amazon Music:0.004|Tidal:0.0125}; c? Your share [%] 80
+P You get about [$] = n*s*c/100
+! Services do not pay a fixed amount for each stream. These are commonly reported averages.
+? 320
+@gaming.tabletop dice #b91c1c
+|Point buy|Count the points for a fifth edition character|point-buy
+a Strength 15; b Dexterity 14; c Constitution 13; d Intelligence 12; e Wisdom 10; f Charisma 8
+: k = x=>{need(Number.isInteger(x)&&x>=8&&x<=15,"Scores go from 8 to 15.");return x<14 ? x-8 : x===14 ? 7 : 9;}
+p Points used = k(a)+k(b)+k(c)+k(d)+k(e)+k(f)
+l Points left of 27 = 27-(k(a)+k(b)+k(c)+k(d)+k(e)+k(f))
+? 27
+|Hit points|Find a fifth edition character's hit points|hit-points
+l Level 5; d Hit die {d8:8|d6:6|d10:10|d12:12}; c Constitution score 14
+: m = floor((c-10)/2)
+h Hit points = d+m+(l-1)*(d/2+1+m)
+? 38
+|Encounter difficulty (5e)|Find how hard a fight is for the party|encounter-5e
+n Characters 4; l Their level 5; m Monsters 3; x Total monster XP 1100
+: T = [[25,50,75,100],[50,100,150,200],[75,150,225,400],[125,250,375,500],[250,500,750,1100],[300,600,900,1400],[350,750,1100,1700],[450,900,1400,2100],[550,1100,1600,2400],[600,1200,1900,2800],[800,1600,2400,3600],[1000,2000,3000,4500],[1100,2200,3400,5100],[1250,2500,3800,5700],[1400,2800,4300,6400],[1600,3200,4800,7200],[2000,3900,5900,8800],[2100,4200,6300,9500],[2400,4900,7300,10900],[2800,5700,8500,12700]][clamp(round(l),1,20)-1]
+: k = band(m,[2,1],[3,1.5],[7,2],[11,2.5],[15,3],[4])
+r Difficulty = band(x*k/n,[T[0],"Trivial"],[T[1],"Easy"],[T[2],"Medium"],[T[3],"Hard"],["Deadly"])
+a XP counted for the fight = x*k
+? Medium
+|Fantasy coins|Turn copper, silver, gold and platinum into each other|dnd-money-conversion
+c? Copper 0; s? Silver 0; e? Electrum 0; g? Gold 100; p? Platinum 0
+: t = c+10*s+50*e+100*g+1000*p
+G In gold = t/100
+S In silver = t/10
+C In copper = t
+w Weight of the coins you hold [lb] = (c+s+e+g+p)/50
+? 100
+|Poker odds|Find your chance to hit a card|poker-odds
+o Cards that help you 9; s Cards still to come {Two:2|One:1}
+p Chance [%] = s===2 ? (1-(47-o)/47*(46-o)/46)*100 : o/46*100
+d Odds against = `${num((s===2 ? (47-o)/47*(46-o)/46 : 1-o/46)/(s===2 ? 1-(47-o)/47*(46-o)/46 : o/46),3)} to 1`
+? 34.97
+|Poker expected value|Find if a call makes money over time|poker-ev
+p Pot before your call [$] 100; c Price to call [$] 20; e Your chance to win [%] 25
+E Expected value [$] = e/100*p-(1-e/100)*c
+n Chance you need [%] = c/(p+c)*100
+r Result = e/100*p-(1-e/100)*c>=0 ? "The call makes money over time" : "The call loses money over time"
+? 10
+|Matched betting|Find the lay stake and the sure result|matched-betting
+s Back stake [$] 10; b Back odds 4; l Lay odds 4.2; c Exchange fee [%] 2; k Bet {Normal bet|Bonus bet (stake not returned)}
+: q = k[0]==="N" ? s*b/(l-c/100) : s*(b-1)/(l-c/100)
+L Lay stake [$] = q
+R Result either way [$] = q*(1-c/100)-(k[0]==="N" ? s : 0)
+X Money at risk on the exchange [$] = q*(l-1)
+! Odds can change and bets can be refused. Only bet what you can afford to lose.
+? 9.569
+@gaming.worlds gamepad #15803d
+|Minecraft circle|Draw a circle in blocks|minecraft-circle
+d Width in blocks 11; k Style {Outline|Filled}
+: D = (need(Number.isInteger(d)&&d>=3&&d<=101,"Use a whole number from 3 to 101."),d)
+g Pattern = (()=>{const r=D/2,o=[],f=(x,y)=>x>=0&&y>=0&&x<D&&y<D&&(x+.5-r)^2+(y+.5-r)^2<=r*r;for(let y=0;y<D;y++){let s="";for(let x=0;x<D;x++)s+=f(x,y)&&(k==="Filled"||!f(x-1,y)||!f(x+1,y)||!f(x,y-1)||!f(x,y+1)) ? "⬛" : "⬜";o.push(s);}return o.join("\n");})()
+n Blocks = (()=>{const r=D/2,f=(x,y)=>x>=0&&y>=0&&x<D&&y<D&&(x+.5-r)^2+(y+.5-r)^2<=r*r;let c=0;for(let y=0;y<D;y++)for(let x=0;x<D;x++)if(f(x,y)&&(k==="Filled"||!f(x-1,y)||!f(x+1,y)||!f(x,y-1)||!f(x,y+1)))c++;return c;})()
+|Minecraft stacks|Turn a number of items into stacks and chests|minecraft-stack
+n Items 1000; s Stack size {64:64|16:16|1:1}
+r Stacks = `${floor(n/s)} stacks and ${n%s} items`
+c Chests (27 places) = ceil(n/s/27)
+? 15 stacks and 40 items
+|Nether portal|Match portals between the Overworld and the Nether|nether-portal
+k You are in the {Overworld|Nether}; x X position 800; z Z position -400
+r Build the other portal at = k==="Overworld" ? `X ${floor(x/8)}, Z ${floor(z/8)}` : `X ${x*8}, Z ${z*8}`
+? X 100, Z -50
+|End portal finder|Find a stronghold from two ender eye throws|end-portal-finder
+x X at throw 1 0; z Z at throw 1 0; a Direction at throw 1 [°] -45; p X at throw 2 200; q Z at throw 2 0; b Direction at throw 2 [°] 0
+: d = [-sind(a),cosd(a)]
+: e = [-sind(b),cosd(b)]
+: D = d[0]*e[1]-d[1]*e[0]
+: t = ((p-x)*e[1]-(q-z)*e[0])/(abs(D)<1e-9 ? fail("Both throws point the same way. Move sideways and throw again.") : D)
+r Dig near = `X ${round(x+t*d[0])}, Z ${round(z+t*d[1])}`
+m Blocks from throw 1 = abs(t)
+? X 200, Z 200
+|Impostor odds|Find the chance a player is an impostor|among-us
+n Players alive 10; i Impostors 2; c? Players you trust 1
+p Chance for each of the others [%] = i/(n-1-c)*100
+g Chance to be the impostor at the start [%] = i/n*100
+? 25
+|Monster catch candy|Find the catches you need to evolve or power up|pokemon-go-candy
+w Candy needed 50; h Candy now 12; e Each catch {Normal:3|With a Pinap Berry:6}; t? Extra for each one sent away 1
+c Catches = ceil(max(0,w-h)/(e+t))
+? 10
+|Shots per minute|Find a weapon's rounds per minute|rounds-per-minute
+n Shots 30; t Time [s] 3
+r Rounds a minute = n/t*60
+d Time between shots [ms] = t/n*1000
+? 600
+|eDPI|Find your real mouse speed in a game|edpi
+d Mouse DPI 800; s Game sensitivity 0.5
+e eDPI = d*s
+? 400
+|Zombie invasion|See how a zombie outbreak spreads|zombie-invasion
+p People 100000; z Zombies at the start 10; b People each zombie bites a day 1; k Zombies each 100 people stop a day 2; d Days 20
+: R = (()=>{let s=p,q=z;const o=[[0,s,q]];for(let i=1;i<=min(1000,d);i++){const n=min(s,b*q*s/p),m=min(q,k/100*s*q/(q+100));s-=n;q+=n-m;if(i%max(1,round(d/10))===0)o.push([i,s,q]);}return o;})()
+l People left = round(R.at(-1)[1])
+z Zombies = round(R.at(-1)[2])
+table Day by day = table(["Day","People","Zombies"],R.map(r=>[r[0],round(r[1]),round(r[2])]))
+|Humans against vampires|See who wins when vampires turn up|humans-vs-vampires
+h Humans 1000000; v Vampires 1; b People each vampire turns in a month 1; g Human births a month [%] 0.1; s? Vampires each hunter group stops a month 0; m Months 24
+: R = (()=>{let a=h,c=v,e=null;const o=[[0,a,c]];for(let i=1;i<=min(1200,m);i++){const n=min(a,c*b);a=(a-n)*(1+g/100);c=max(0,c+n-s);if(a<1&&e===null)e=i;if(i%max(1,round(m/10))===0)o.push([i,a,c]);}return {o,e};})()
+r Result = R.e ? `Humans are gone after ${R.e} months` : R.o.at(-1)[2]<1 ? "The vampires are gone" : "Humans are still there"
+table Over time = table(["Month","Humans","Vampires"],R.o.map(x=>[x[0],round(x[1]),round(x[2])]))
+? Humans are gone after 20 months
+& kd-ratio-calculator kd
+& drop-rate-probability-calculator drop-chance
+@education.grades graduation #0369a1
+|GPA|Find your grade point average|gpa college-gpa
+g Grades ""A, B+, A-, C""; c? Credits for each #3, 4, 3, 2
+: G = {"A+":4,A:4,"A-":3.7,"B+":3.3,B:3,"B-":2.7,"C+":2.3,C:2,"C-":1.7,"D+":1.3,D:1,"D-":0.7,F:0}
+: a = g.toUpperCase().replace(/−/g,"-").split(/[\s,]+/).filter(Boolean).map(x=>{need(x in G,`"${x}" is not a grade this scale knows.`);return G[x];})
+: w = a.map((_,i)=>c&&c.length===a.length ? c[i] : 1)
+r GPA = sum(a.map((x,i)=>x*w[i]))/sum(w)
+t Credits = sum(w)
+? 3.358
+|High school GPA|Find your weighted and unweighted GPA|high-school-gpa
+g Grades ""A, B, A, C""; k Class kinds (R regular, H honours, A advanced) ""R, H, A, R""
+: G = {"A+":4,A:4,"A-":3.7,"B+":3.3,B:3,"B-":2.7,"C+":2.3,C:2,"C-":1.7,"D+":1.3,D:1,"D-":0.7,F:0}
+: a = g.toUpperCase().split(/[\s,]+/).filter(Boolean).map(x=>{need(x in G,`"${x}" is not a grade this scale knows.`);return G[x];})
+: b = k.toUpperCase().split(/[\s,]+/).filter(Boolean)
+W Weighted GPA = mean(a.map((x,i)=>x+(x>0 ? b[i]==="H" ? 0.5 : b[i]==="A" ? 1 : 0 : 0)))
+U Unweighted GPA = mean(a)
+? 3.625
+|Middle school GPA|Find your GPA from percent marks|middle-school-gpa
+m Marks [%] #92, 85, 78, 95
+: f = x=>x>=90 ? 4 : x>=80 ? 3 : x>=70 ? 2 : x>=60 ? 1 : 0
+r GPA = mean(m.map(f))
+a Average mark [%] = mean(m)
+? 3.25
+|GPA for Pakistan|Turn marks into a GPA on the 4.0 scale used in Pakistan|gpa-pakistan
+m Marks [%] #85, 76, 68, 90; c? Credit hours #3, 3, 4, 2
+: f = x=>x>=85 ? 4 : x>=80 ? 3.7 : x>=75 ? 3.3 : x>=70 ? 3 : x>=65 ? 2.7 : x>=61 ? 2.3 : x>=58 ? 2 : x>=55 ? 1.7 : x>=50 ? 1 : 0
+: w = m.map((_,i)=>c&&c.length===m.length ? c[i] : 1)
+r GPA = sum(m.map((x,i)=>f(x)*w[i]))/sum(w)
+! Universities set their own cut-offs, so check your prospectus.
+? 3.392
+|GWA|Find a general weighted average (Philippines)|gwa
+g Grades #1.5, 1.75, 2, 1.25; u Units #3, 3, 2, 5
+r GWA = (pairs(g,u),sum(g.map((x,i)=>x*u[i]))/sum(u))
+h Honours, in many schools = band(sum(g.map((x,i)=>x*u[i]))/sum(u),[1.2001,"Summa cum laude"],[1.4501,"Magna cum laude"],[1.7501,"Cum laude"],["None"])
+? 1.538
+|Grade|Find your grade from marks and weights|grade
+m Marks [%] #90, 80, 70; w Weights [%] #30, 30, 40
+g Grade [%] = (pairs(m,w),sum(m.map((x,i)=>x*w[i]))/sum(w))
+l Letter = band(sum(m.map((x,i)=>x*w[i]))/sum(w),[60,"F"],[70,"D"],[80,"C"],[90,"B"],["A"])
+? 79
+|Semester grade|Find your semester grade from two quarters and an exam|semester-grade
+a First quarter [%] 85; b Second quarter [%] 90; e Exam [%] 80; w Exam counts for [%] 20
+g Semester grade [%] = (a+b)/2*(1-w/100)+e*w/100
+? 86
+|ACT score|Find your ACT composite score|act-score
+e English 24; m Maths 26; r Reading 28; s? Science (0 if not taken) 0
+c Composite score = round((e+m+r)/3)
+o With science, the older way = s>0 ? round((e+m+r+s)/4) : "Science was not taken"
+! Since 2025 the composite score counts English, maths and reading.
+? 26
+|IELTS score|Find your overall IELTS band|ielts-score
+l Listening 6.5; r Reading 6.5; w Writing 5; s Speaking 7
+b Overall band = floor((l+r+w+s)/4*2+0.5)/2
+a Exact average = (l+r+w+s)/4
+? 6.5
+|PTE score|Match a PTE Academic score with an IELTS band|pte-score
+p PTE overall score 65
+i IELTS band, about = band(p,[30,"Below 4.5"],[36,"4.5"],[42,"5"],[50,"5.5"],[58,"6"],[65,"6.5"],[73,"7"],[79,"7.5"],[83,"8"],[86,"8.5"],["9"])
+! From Pearson's published comparison. The table has been updated before, so check the newest one for visas.
+? 7
+|AP Biology score|Estimate your AP Biology score|ap-bio-score
+m Multiple choice right (of 60) 42; a Long question 1 (of 9) 6; b Long question 2 (of 9) 6; s Four short questions, total (of 16) 11
+: t = m/60*50+(a+b+s)/34*50
+r Estimated AP score = band(t,[33,"1"],[47,"2"],[60,"3"],[73,"4"],["5"])
+c Combined score [%] = t
+! The cut-offs move a little every year, so this is an estimate.
+? 4
+|AP Chemistry score|Estimate your AP Chemistry score|ap-chem-score
+m Multiple choice right (of 60) 40; l Three long questions, total (of 30) 18; s Four short questions, total (of 16) 10
+: t = m/60*50+(l+s)/46*50
+r Estimated AP score = band(t,[30,"1"],[45,"2"],[60,"3"],[75,"4"],["5"])
+c Combined score [%] = t
+! The cut-offs move a little every year, so this is an estimate.
+? 4
+|AP English Language score|Estimate your AP English Language score|ap-lang-score
+m Multiple choice right (of 45) 32; e Three essays, total (of 18) 12
+: t = m/45*45+e/18*55
+r Estimated AP score = band(t,[35,"1"],[52,"2"],[66,"3"],[76,"4"],["5"])
+c Combined score [%] = t
+! The cut-offs move a little every year, so this is an estimate.
+? 4
+|AP World History score|Estimate your AP World History score|ap-world
+m Multiple choice right (of 55) 38; s Short answers (of 9) 6; d Document question (of 7) 5; l Long essay (of 6) 4
+: t = m/55*40+s/9*20+d/7*25+l/6*15
+r Estimated AP score = band(t,[28,"1"],[43,"2"],[57,"3"],[71,"4"],["5"])
+c Combined score [%] = t
+! The cut-offs move a little every year, so this is an estimate.
+? 4
+|School age|Find when a child starts school|school-age
+b Date of birth @2022-08-20; c Cut-off month {September:9|January:1|April:4|June:6|August:8}; a Starting age [years] 5
+: q = addMonths(day(b),a*12)
+: y = dateOf(q).getUTCFullYear()
+r Starts school in = q<=day(`${y}-${String(c).padStart(2,"0")}-01`) ? y : y+1
+? 2027
+|Graduation year|Find the year you finish school|graduation-year graduation-by-birthday
+y Year you started first grade 2020; n Years of school 12; c? Years of college 4
+g Finish school in = String(y+n)
+u Finish college in = String(y+n+c)
+? 2032
+|What grade was I in!|Find the school grade you were in during a year|what-grade-was-i-in-year
+b Year you were born 1995; y Year 2005; a? Age in first grade 6
+g Grade = band(y-b-a+1,[0,"Not in school yet"],[1,"Kindergarten"],[13,String(y-b-a+1)],["Finished school"])
+! For the school year that starts in that year. A birthday late in the year can move it by one.
+? 5
+|Classroom spacing|Find how many desks fit in a classroom|classroom-spacing
+l Room length [m] 9; w Room width [m] 7; d Space between students [m] 1; s Desk {60 × 50 cm|120 × 50 cm (two students)}; f? Space for the teacher at the front [m] 2
+: a = s[0]==="6" ? 0.6 : 1.2
+n Students = floor((w+d)/(a+d))*floor((l-f+d)/(0.5+0.4+d))*(s[0]==="6" ? 1 : 2)
+r Rows = floor((l-f+d)/(0.5+0.4+d))
+? 20
+|Impact factor|Find a journal's impact factor|impact-factor
+c Citations this year to the last two years 2500; n Articles in the last two years 500
+i Impact factor = c/n
+? 5
+|NaNoWriMo|Plan your words a day for a novel in a month|nanowrimo
+g Words wanted 50000; w Words written 12000; d Days left 20; s? Words you write in an hour 800
+n Words a day = (g-w)/d
+h Hours a day [h] = (g-w)/d/s
+p Done [%] = w/g*100
+? 1900
+& test-score-percentage-calculator test-grade
+@everyday.work briefcase #475569
+|Takt time|Find how often a product must be finished|takt-time
+t Working time a day [min] 450; b? Breaks [min] 30; d Products wanted a day 100
+T Takt time [min] = (t-b)/d
+s In seconds [s] = (t-b)/d*60
+? 4.2
+|PERT|Estimate how long a task will take|pert
+o Best case [days] 4; m Most likely [days] 6; p Worst case [days] 14
+E Expected time [days] = (o+4*m+p)/6
+s Standard deviation [days] = (p-o)/6
+r 95% sure it takes = `${num((o+4*m+p)/6-1.96*(p-o)/6,3)} to ${num((o+4*m+p)/6+1.96*(p-o)/6,3)} days`
+? 7
+|DPMO|Find defects per million and the sigma level|dpmo
+d Defects 25; u Units checked 1000; o Chances for a defect in each 5
+D Defects per million = d/(u*o)*1e6
+y Yield [%] = (1-d/(u*o))*100
+s Sigma level = ninv(1-d/(u*o))+1.5
+? 5000
+|Reorder point|Find when to order more stock|reorder-point
+u Used each day 20; l Delivery time [days] 7; s? Safety stock 50
+r Reorder when stock falls to = u*l+s
+? 190
+|CBM for shipping|Find the volume of a shipment|cbm-shipping
+l Length [cm] 60; w Width [cm] 40; h Height [cm] 40; n Boxes 10; m? Weight of each [kg] 12
+V Volume [m³] = l*w*h*n/1e6
+W Weight [kg] = m*n
+c Chargeable weight by air [kg] = max(m*n,l*w*h*n/6000)
+? 0.96
+|Dimensional weight|Find the weight a carrier charges for|dimensional-weight
+l Length [cm] 60; w Width [cm] 40; h Height [cm] 40; m Real weight [kg] 10; d Carrier rule {Air and express (5000):5000|Air cargo (6000):6000|Road (4000):4000}
+D Dimensional weight [kg] = l*w*h/d
+b You pay for [kg] = max(m,l*w*h/d)
+? 19.2
+|Freight class|Estimate the freight class of a shipment|freight-class
+l Length [in] 48; w Width [in] 40; h Height [in] 48; m Weight [lb] 500
+: d = m/(l*w*h/1728)
+c Freight class = band(d,[1,"500"],[2,"400"],[4,"300"],[6,"250"],[8,"175"],[10,"125"],[12,"100"],[15,"85"],[22.5,"70"],[30,"65"],[35,"60"],[50,"55"],["50"])
+D Density [lb/ft³] = d
+! Goods with their own rules may be in another class.
+? 125
+|Pallet|Find how many boxes fit on a pallet|pallet
+l Box length [cm] 40; w Box width [cm] 30; h Box height [cm] 25; p Pallet {120 × 80 cm|120 × 100 cm|48 × 40 in}; H Highest load [cm] 150; b? Pallet height [cm] 15; m? Box weight [kg] 10
+: P = {"120 × 80 cm":[120,80],"120 × 100 cm":[120,100],"48 × 40 in":[121.9,101.6]}[p]
+: a = max(floor(P[0]/l+1e-9)*floor(P[1]/w+1e-9),floor(P[0]/w+1e-9)*floor(P[1]/l+1e-9))
+: r = floor((H-b)/h+1e-9)
+n Boxes = a*r
+e Boxes in a layer = a
+y Layers = r
+W Load weight [kg] = a*r*m
+? 40
+|Container loading|Find how many boxes fit in a shipping container|container-loading
+l Box length [cm] 60; w Box width [cm] 40; h Box height [cm] 40; c Container {20 ft|40 ft|40 ft high cube}
+: C = {"20 ft":[589,235,239],"40 ft":[1203,235,239],"40 ft high cube":[1203,235,269]}[c]
+: k = [[l,w,h],[l,h,w],[w,l,h],[w,h,l],[h,l,w],[h,w,l]].map(b=>b.reduce((s,x,i)=>s*floor(C[i]/x+1e-9),1))
+n Boxes = max(...k)
+f Space used [%] = max(...k)*l*w*h/(C[0]*C[1]*C[2])*100
+|Hiring time|Find the time to screen CVs and interview|cv-screening-and-interview-time
+n Applications 150; s Time for each CV [min] 4; p Invited to interview [%] 10; i Interview length [min] 45; k? Interviewers 2
+T Total time [h] = (n*s+n*p/100*i*k)/60
+q Interviews = ceil(n*p/100)
+? 32.5
+|Expert or beginner|Compare hiring an expert with training a beginner|hire-an-expert-vs-train-a-fresher
+e Expert pay a month [$] 6000; f Beginner pay a month [$] 3500; t Training cost [$] 4000; m Months until fully trained 6; p Work done while learning [%] 50; y Months compared 24
+E Expert costs [$] = e*y
+F Beginner costs [$] = f*y+t+(1-p/100)*e*m
+r Cheaper = e*y<f*y+t+(1-p/100)*e*m ? "The expert" : "The beginner"
+? 144000
+|Job application trip|Find if a job in another place is worth the trip|travel-job-application
+c Trip cost for each interview [$] 300; n Interviews 3; p Chance of an offer each time [%] 25; g Extra pay a year [$] 8000
+E Expected gain in the first year [$] = (1-(1-p/100)^n)*g-c*n
+o Chance of at least one offer [%] = (1-(1-p/100)^n)*100
+? 3725
+|Volunteer hours|Find the worth of volunteer work|volunteer-engagement-profile
+n Volunteers 40; h Hours a month each [h] 6; v Value of an hour [$] 30; m? Months 12
+V Value a year [$] = n*h*m*v
+H Hours in all [h] = n*h*m
+? 86400
+|Pay gap|Compare the pay of two groups|gender-wage-gap pay-gap-us
+a Average pay of men [$] 60000; b Average pay of women [$] 50400
+g Pay gap [%] = (a-b)/a*100
+c Women earn for each dollar men earn [$] = b/a
+d Days women work unpaid at the end of the year = (a-b)/a*365
+? 16
+|Engagement rate|Find how much people react to a post|engagement-rate
+i Likes, comments, shares and saves 450; f Followers or people reached 10000; p? Posts 1
+e Engagement rate [%] = i/p/f*100
+r Result = band(i/p/f*100,[1,"Low"],[3.5,"Average"],[6,"High"],["Very high"])
+? 4.5
+|Tip from the net price|Find a tip before tax is added|tip-from-net-price
+b Bill with tax [$] 54; t Tax [%] 8; p Tip [%] 15
+T Tip [$] = b/(1+t/100)*p/100
+a Total to pay [$] = b+b/(1+t/100)*p/100
+? 7.5
+|Dating theory|Find how many people to date before you choose|dating-theory
+n People you could date 20
+r Say no to the first = round(n/E)
+p Chance to pick the best this way [%] = (()=>{const r=max(1,round(n/E));return r/n*sum(Array.from({length:n-r},(_,i)=>1/(r+i)))*100;})()
+! After those, pick the first one who is better than everyone before. This is the 37% rule.
+? 7
+@everyday.fun gift #be123c
+|Christmas tree|Find the lights and baubles for a tree|christmas-tree
+h Tree height [cm] 180
+b Baubles = round(sqrt(17)/20*h)
+l Lights length [cm] = PI*h
+t Tinsel length [cm] = 13*PI/8*h
+s Star height [cm] = h/10
+! From the formula by maths students at the University of Sheffield.
+? 37
+|Snowman|Find the snow for a snowman|snowman
+h Snowman height [cm] 150
+b Bottom ball [cm] = h*0.5
+m Middle ball [cm] = h*0.31
+t Head [cm] = h*0.19
+V Snow needed [L] = PI/6*((h*0.5)^3+(h*0.31)^3+(h*0.19)^3)/1000
+? 75
+|Trick or treat|Find the sweets to buy for Halloween|trick-or-treat
+v Visitors an hour 20; h Hours [h] 3; s Sweets each 2; b? Sweets in a bag 40
+n Sweets = ceil(v*h*s*1.1-1e-9)
+B Bags = ceil(v*h*s*1.1/b)
+? 132
+|White Christmas|Find the chance of snow at Christmas over the years|white-christmas
+p Chance in one year [%] 20; y Years ahead 5
+a Chance of at least one [%] = (1-(1-p/100)^y)*100
+e White Christmases to expect = p/100*y
+? 67.23
+|Sunscreen|Find how long sunscreen protects you|sunscreen
+s SPF 30; t Time you take to burn without it [min] 15; a Amount you put on {Half of what is needed:0.5|The full amount:1}
+m Protected for, at most [min] = min(120,t*s^a)
+u UV blocked [%] = (1-1/s)*100
+! Put it on again every two hours and after swimming, whatever the SPF.
+? 82.16
+|Rainfall volume|Find the water that falls on a roof or field|rainfall-volume
+A Area [m²] 100; r Rain [mm] 20; e? Water you can catch [%] 90
+V Water [L] = A*r
+c Water caught [L] = A*r*e/100
+? 2000
+|Rain to snow!|Find how deep the snow would be instead of rain|rain-to-snow
+r Rain [mm] 10; T Air temperature [°C] -5
+: k = T>0 ? 7 : T>-3 ? 10 : T>-7 ? 15 : T>-10 ? 20 : T>-13 ? 30 : T>-18 ? 40 : 50
+d Snow depth [cm] = r*k/10
+q Snow to rain = `${k} to 1`
+? 15
+|Earthquake|Compare the size and energy of two earthquakes|earthquake
+a First magnitude 7; b Second magnitude 5
+e Times more energy = 10^(1.5*(a-b))
+s Times more shaking = 10^(a-b)
+E Energy of the first [J] = 10^(1.5*a+4.8)
+? 1000
+|Angle of impact|Find the angle of a blood drop from its stain|angle-of-impact
+w Stain width [mm] 8; l Stain length [mm] 16
+a Angle [°] = deg(asin(w/l))
+? 30
+|Diamond weight|Find a cut diamond's carats from its size|diamond-weight diamond-carat
+s Cut {Round:0.0061|Princess:0.0083|Oval:0.0062|Emerald:0.0092|Cushion:0.0082|Pear:0.0059|Marquise:0.0058}; l Length [mm] 6.5; w Width [mm] 6.5; h Depth [mm] 4
+c Carats = l*w*h*s
+g Weight [mg] = l*w*h*s*200
+? 1.031
+|Millimetres to carats!|Find the carats of a round diamond from its width|mm-to-carat-conversion
+d Width [mm] 6.5
+c Carats = 0.0061*0.605*d^3
+? 1.0135
+|Carat weight|Turn carats into grams and points|carat-weight
+c Carats 1.5
+g Grams [g] = c*0.2
+p Points = c*100
+? 0.3
+|Aquarium volume|Find the water in a fish tank|aquarium-volume
+s Shape {Rectangular|Round|Half round}; l Length or diameter [cm] 100; w? Width [cm] 40; h Water height [cm] 45
+: V = (s[0]==="R"&&s[1]==="e" ? l*w : s==="Round" ? PI/4*l^2 : PI/8*l^2)*h/1000
+L Water [L] = V
+k Water weight [kg] = V*0.998
+f Small fish it can hold (2 L for each cm of 4 cm fish) = floor(V/8)
+? 180
+|Aquarium glass thickness|Find safe glass for a fish tank|aquarium-glass-thickness
+h Water height [cm] 50; l Tank length [cm] 100; s Safety factor 3.8
+: b = lerp(l/h,[[0.5,0.085],[0.666,0.1156],[1,0.16],[1.5,0.26],[2,0.32],[2.5,0.35],[3,0.37]])
+t Glass thickness [mm] = sqrt(b*(h*10)^3*1e-5/(19.2/s))
+! For a tank held at three sides and the bottom. Round up to the next glass size, and ask a glazier for large tanks.
+|Oxygen tank duration|Find how long an oxygen cylinder lasts|oxygen-tank-duration
+k Cylinder {E:0.28|D:0.16|M:1.56|G:2.41|H:3.14}; p Pressure on the gauge [psi] 2000; f Flow [L/min] 2; r? Keep in reserve [psi] 200
+t Lasts = hm((p-r)*k/f)
+m Minutes [min] = (p-r)*k/f
+! Do not rely on this alone. Change the cylinder before it runs low and follow your supplier's advice.
+? 4 h 12 min
+|Flag size|Find the flag for a flagpole|flag
+h Pole height [m] 6; r Shape {2 to 3:1.5|3 to 5:1.6667|10 to 19:1.9|1 to 2:2}
+l Flag length [cm] = h*100/4
+w Flag height [cm] = h*100/4/r
+? 150
+|Sandbox|Find the sand for a sandpit|sandbox
+l Length [m] 1.5; w Width [m] 1.5; d Depth [cm] 25; b? Bag size [kg] 25
+W Sand [kg] = l*w*d/100*1600
+n Bags = ceil(l*w*d/100*1600/b)
+? 900
+|Pyramid of blocks|Count the blocks in a pyramid|pyramid-block
+s Base {Square|Triangle}; n Layers 10
+b Blocks = s==="Square" ? n*(n+1)*(2*n+1)/6 : n*(n+1)*(n+2)/6
+l Blocks in the bottom layer = s==="Square" ? n^2 : n*(n+1)/2
+? 385
+|Distance between coordinates|Find the distance between two places on Earth|latitude-longitude-distance
+a Latitude 1 [°] 51.5074; b Longitude 1 [°] -0.1278; c Latitude 2 [°] 40.7128; d Longitude 2 [°] -74.006
+: h = sind((c-a)/2)^2+cosd(a)*cosd(c)*sind((d-b)/2)^2
+D Distance [km] = 2*6371.0088*asin(sqrt(h))
+m In nautical miles [NM] = 2*6371.0088*asin(sqrt(h))/1.852
+? 5570.2
+|Azimuth|Find the direction from one place to another|azimuth
+a Latitude 1 [°] 51.5074; b Longitude 1 [°] -0.1278; c Latitude 2 [°] 40.7128; d Longitude 2 [°] -74.006
+A Azimuth [°] = mod(deg(atan2(sind(d-b)*cosd(c),cosd(a)*sind(c)-sind(a)*cosd(c)*cosd(d-b))),360)
+w Compass direction = ["North","North-east","East","South-east","South","South-west","West","North-west"][round(mod(deg(atan2(sind(d-b)*cosd(c),cosd(a)*sind(c)-sind(a)*cosd(c)*cosd(d-b))),360)/45)%8]
+? 288.3
+|Antipode|Find the place on the other side of the Earth|antipode
+a Latitude [°] 51.5; b Longitude [°] -0.13
+r Other side = `${num(-a)}°, ${num(b>0 ? b-180 : b+180)}°`
+? −51.5°, 179.87°

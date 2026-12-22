@@ -1,0 +1,924 @@
+@everyday.time clock #0891b2
+|Add time|Add up a list of times in hours, minutes and seconds|add-time time-adder adding-hours-and-minutes time
+a Times, one on each line ""1:30:00\n0:45:30\n2:10:15""
+: T = sum(a.split(/[\n,;]+/).filter(x=>x.trim()).map(secs))
+t Total = hms(T)
+h In hours [h] = T/3600
+m In minutes [min] = T/60
+? 4:25:45
+|Add hours to a time|Find the time some hours from now or from any time|adding-hours hours
+t Start time @09:30; h Hours to add (minus to go back) [h] 8; m? Minutes to add 0
+r The time will be = clock(mins(t)+h*60+m)
+d Days later = floor((mins(t)+h*60+m)/1440)
+? 17:30 (5:30 pm)
+|Add minutes to a time|Find the time some minutes from any time|add-minutes 30-min
+t Start time @09:30; m Minutes to add (minus to go back) [min] 30
+r The time will be = clock(mins(t)+m)
+? 10:00 (10:00 am)
+|Subtract time|Take one time away from another|subtract-time
+a From "5:30:00"; b Take away "1:45:30"
+r Time left = `${secs(a)<secs(b) ? "−" : ""}${hms(abs(secs(a)-secs(b)))}`
+h In hours [h] = (secs(a)-secs(b))/3600
+? 3:44:30
+|Hours between two times|Find the hours and minutes between two times|hours-between-two-times time-difference elapsed-time count-hours clock-duration time-in-between
+a From @09:00; b To @17:30; c? Break [min] 0
+: m = mod(mins(b)-mins(a),1440)-c
+r Time between = hm(m)
+h In hours [h] = m/60
+n In minutes [min] = m
+! If the second time is earlier, it is read as the next day.
+? 8 h 30 min
+|Minutes between two times|Count the minutes between two times|minutes-between-two-times minute
+a From @09:00; b To @10:45
+m Minutes [min] = mod(mins(b)-mins(a),1440)
+? 105
+|8-hour shift|Find when a shift ends, with breaks|8-hour-shift
+s Shift starts @09:00; h Hours to work [h] 8; b? Unpaid break [min] 30
+e Shift ends = clock(mins(s)+h*60+b)
+m Half way = clock(mins(s)+(h*60+b)/2)
+? 17:30 (5:30 pm)
+|Hours to decimal|Turn hours and minutes into decimal hours|hours-to-decimal time-to-decimal decimal-time-conversion
+t Time in hours and minutes "7:45"
+d Decimal hours [h] = secs(`${t}:0`)/3600
+m Minutes [min] = secs(`${t}:0`)/60
+? 7.75
+|Decimal hours to hours and minutes!|Turn decimal hours into hours and minutes|hours-minutes time-to-hours-conversion
+d Decimal hours 7.75
+t Time = hm(d*60)
+? 7 h 45 min
+|Reverse time|Find when to start to finish on time|reverse-time
+e Finish at @18:00; h Hours needed 2; m? Minutes needed 45
+s Start at = clock(mins(e)-h*60-m)
+? 15:15 (3:15 pm)
+|Every second|Turn a yearly number into a number for each second|every-second
+n Amount in a year 1000000000; w? What it counts "things"
+s Each second = n/31556952
+m Each minute = n/525949.2
+h Each hour = n/8765.82
+d Each day = n/365.2425
+? 31.69
+|Cycle time|Find the time to make each item|cycle-time
+t Working time [min] 480; n Items made 120
+c Cycle time for each item [min] = t/n
+r Items an hour = n/t*60
+? 4
+|Lead time|Find how long an order takes from start to finish|lead-time
+p Getting ready [days] 2; m Making it [days] 5; d Delivery [days] 3
+L Lead time [days] = p+m+d
+r Stock to order again at, for each unit used a day = p+m+d
+? 10
+|Slack time|Find how long a task can wait without delaying the project|slack-time
+a Earliest start [days] 5; b Latest start [days] 9; f? Earliest finish [days] 12; g? Start of the next task [days] 14
+s Total slack [days] = b-a
+e Free slack [days] = g-f
+r Result = b-a===0 ? "On the critical path: no room for delay" : "It can wait"
+? 4
+|Date and time between|Find the exact time between two dates with times|date-and-time-between
+a From date @2026-01-01; b From time @08:00; c To date @2026-01-03; d To time @10:30
+: m = (day(c)-day(a))*1440+mins(d)-mins(b)
+r Time between = `${floor(m/1440)} days, ${floor(mod(m,1440)/60)} hours, ${mod(m,60)} minutes`
+h Hours [h] = m/60
+? 2 days, 2 hours, 30 minutes
+|Back to school|Count the days and shop for the new school year|back-to-school
+d School starts @2027-09-01; t Today @today; c Children 2; s? Supplies for each [$] 60; k? Clothes for each [$] 120; b? Bag and shoes for each [$] 80
+C Total to spend [$] = c*(s+k+b)
+n Days left = day(d)-day(t)
+w Put aside each week [$] = c*(s+k+b)/max(1,(day(d)-day(t))/7)
+? 520
+@everyday.car gauge #b91c1c
+|0 to 60|Estimate how fast a car reaches 60 mph|0-60
+w Weight with driver [kg] 1500; P Engine power [hp] 200; d Driven wheels {Front:0.92|Rear:1|All:1.08}
+: k = P*745.7
+t Time to 60 mph [s] = w*26.8224^2/2/(k*0.5*d)+0.6
+r Time to 100 km/h [s] = w*27.7778^2/2/(k*0.5*d)+0.6
+! An estimate: tyres, gears and grip change the real time.
+|Boat speed|Estimate a boat's top speed|boat-speed
+P Engine power [hp] 150; W Weight with everything [kg] 1200; C Boat {Runabout or cruiser:180|High-speed runabout:190|Race boat:210|Average boat:150}
+v Top speed [mph] = C/sqrt(W/0.45359237/P)
+k In knots [kn] = C/sqrt(W/0.45359237/P)*0.868976
+! Uses Crouch's formula, for boats that plane.
+|Boost horsepower|Find the power gain from a turbo or supercharger|boost-horsepower
+P Power now [hp] 200; b Boost [psi] 8
+N Power with boost [hp] = P*(b/14.7+1)
+g Gain [hp] = P*b/14.7
+? 308.8
+|Brake specific fuel consumption|Find how well an engine turns fuel into power|brake-specific-fuel-consumption
+f Fuel used [kg/h] 20; P Power [kW] 80
+b BSFC [g/kWh] = f*1000/P
+e Efficiency for petrol [%] = 3600/(f*1000/P*44)*100
+? 250
+|Horsepower|Find horsepower from torque and engine speed|horsepower
+T Torque [lbf·ft] 300; n Engine speed [rpm] 5252
+P Power [hp] = T*n/5252.113
+k In kilowatts [kW] = T*n/5252.113*0.745699872
+? 300
+|Wheel horsepower|Find the power that reaches the wheels|wheel-horsepower
+P Engine power [hp] 250; l Drive loss {Front wheels, 12%:12|Rear wheels, 15%:15|All wheels, 20%:20}
+w Wheel horsepower [hp] = P*(1-l/100)
+? 220
+|Engine RPM|Find engine speed from road speed, gears and tyres|rpm
+v Speed [mph] 65; g Gear ratio 1; f Final drive ratio 3.73; d Tyre height [in] 26
+n Engine speed [rpm] = v*g*f*336.135/d
+? 3134
+|Compression ratio to PSI!|Find the cylinder pressure from the compression ratio|compression-ratio-to-psi
+r Compression ratio 10; a? Air pressure [psi] 14.7; n? Exponent 1.2
+p Cylinder pressure [psi] = a*r^n-a
+? 218.3
+|Fuel injector|Find the injector size an engine needs|fuel-injector
+P Engine power [hp] 400; n Injectors 8; b Fuel use (BSFC) [lb/h for each hp] 0.5; d Most open time [%] 80
+F Injector size [lb/h] = P*b/(n*d/100)
+c In cc a minute [cc/min] = P*b/(n*d/100)*10.5
+? 31.25
+|Fuel pump|Find the fuel pump an engine needs|fuel-pump
+P Engine power [hp] 400; b Fuel use (BSFC) [lb/h for each hp] 0.5; s Spare [%] 20
+F Pump flow [lb/h] = P*b*(1+s/100)
+l In litres an hour [L/h] = P*b*(1+s/100)*0.45359237/0.74
+? 240
+|Turbo size|Find the air flow a turbo must move|turbo-size
+P Wanted power [hp] 400; a Air to fuel ratio 12; b Fuel use (BSFC) [lb/h for each hp] 0.55; V Engine size [L] 2; n Engine speed [rpm] 7000; e Breathing (volumetric efficiency) [%] 92; T Intake air [°C] 50
+W Air flow [lb/min] = P*a*b/60
+p Boost needed [psi] = P*a*b/60*639.6*(T*9/5+32+460)/(e/100*n/2*V*61.0237)-14.7
+? 44
+|Gas and oil mix|Find the oil for a two-stroke engine|gas-oil-ratio
+f Fuel [L] 5; r Mix {50 to 1:50|40 to 1:40|32 to 1:32|25 to 1:25}
+o Oil [mL] = f*1000/r
+? 100
+|Engine hours to miles!|Turn engine hours into miles for wear|engine-hours-to-miles-converter
+h Engine hours 1000; k Miles for each hour {Truck or car:33|Work van that idles:25|Motorway truck:60}
+m Same wear as [mi] = h*k
+? 33000
+|Idling fuel|Find the fuel and money burned while idling|idling-fuel-consumption
+V Engine size [L] 2; t Idling a day [min] 15; d? Days a year 250; p Fuel price per litre [$] 1.5
+F Fuel a year [L] = 0.6*V*t/60*d
+C Cost a year [$] = 0.6*V*t/60*d*p
+g Carbon a year [kg CO₂] = 0.6*V*t/60*d*2.31
+? 75
+|Fuel consumption|Find a car's fuel use from a trip|fuel-consumption gas gas-mileage mpg fuel-mileage
+d Distance [km] 500; f Fuel used [L] 35; p? Fuel price per litre [$] 1.5
+c Fuel use [L/100 km] = f/d*100
+u Miles per US gallon [mpg] = 235.214583/(f/d*100)
+k Kilometres per litre [km/L] = d/f
+m Cost for each 100 km [$] = f/d*100*p
+? 7
+|Fuel cost|Find what a trip costs in fuel|fuel-cost
+d Distance [km] 300; c Fuel use [L/100 km] 7; p Fuel price per litre [$] 1.5; n? People sharing 1; r Trip {One way:1|Return:2}
+C Fuel cost [$] = d*r*c/100*p
+e Each person pays [$] = d*r*c/100*p/n
+F Fuel [L] = d*r*c/100
+? 31.5
+|Fuel distance|Find how far you can go on a tank|fuel-distance
+f Fuel in the tank [L] 50; c Fuel use [L/100 km] 7; r? Keep in reserve [L] 5
+d Distance [km] = (f-r)/c*100
+? 642.9
+|Drive time|Find how long a drive takes and when you arrive|drive-time
+d Distance [km] 450; v Average speed [km/h] 90; s Leave at @08:00; b? Breaks [min] 30
+t Time on the road = hm(d/v*60+b)
+a Arrive at = clock(mins(s)+d/v*60+b)
+? 5 h 30 min
+|Miles to hours!|Turn miles into driving hours|miles-to-hours
+m Distance [mi] 300; v Average speed [mph] 60
+t Time = hm(m/v*60)
+h In hours [h] = m/v
+? 5 h 0 min
+|Mileage pay|Turn work miles into the money you can claim|miles-to-dollars
+m Miles driven 500; r Rate per mile [$] 0.7
+P Payment [$] = m*r
+! The rate changes each year. Enter this year's rate from your tax office or employer.
+? 350
+|Miles per year|Find how many miles you drive in a year|miles-per-year
+a First reading 24000; b Second reading 27500; d Days between 90
+y Miles a year = (b-a)/d*365
+w Miles a week = (b-a)/d*7
+? 14194
+|Cost per mile|Find what each mile in your car really costs|cost-per-mile
+m Miles a year 12000; f Fuel a year [$] 1800; i Insurance a year [$] 1200; r Repairs and tyres a year [$] 700; v Value lost a year [$] 2500; o? Tax, parking and other [$] 400
+c Cost per mile [$] = (f+i+r+v+o)/m
+y Cost a year [$] = f+i+r+v+o
+? 0.55
+|Carpooling|Find what you save by sharing a car|carpooling
+d Distance each way [km] 25; n People in the car 3; w Days a month 20; c Fuel use [L/100 km] 7; p Fuel price per litre [$] 1.5; k? Parking a day [$] 5
+S Each person saves a month [$] = (2*d*c/100*p+k)*w*(1-1/n)
+g Carbon saved a month [kg CO₂] = 2*d*c/100*2.31*w*(n-1)
+? 136.67
+|Tyre size|Read a tyre size and compare two tyres|tire-size
+a Width 1 [mm] 205; b Side height 1 [%] 55; c Wheel 1 [in] 16; w Width 2 [mm] 225; h Side height 2 [%] 45; r Wheel 2 [in] 17
+: p = 2*a*b/100+c*25.4
+: q = 2*w*h/100+r*25.4
+D Height of tyre 1 [mm] = p
+E Height of tyre 2 [mm] = q
+d Difference [%] = (q-p)/p*100
+s At a shown speed of 100 km/h you really do [km/h] = 100*q/p
+! Stay within 3% of the original height.
+? 631.9
+|Wheel offset|Find how a new wheel changes the fit|wheel-offset
+a Old width [in] 7; b Old offset [mm] 45; c New width [in] 8; d New offset [mm] 35
+o Sticks out more by [mm] = (c-a)*12.7+(b-d)
+i Closer to the suspension by [mm] = (c-a)*12.7-(b-d)
+s Backspacing of the new wheel [mm] = (c+1)*12.7+d
+? 22.7
+|Speedometer gear|Find the speedometer gear for new tyres or axle|speedometer-gear
+g Drive gear teeth 7; r Axle ratio 3.73; d Tyre height [in] 27
+n Driven gear teeth = round(g*r*20168/d/1001)
+x Exact answer = g*r*20168/d/1001
+? 19
+|Winch size|Find the winch for your vehicle or boat|winch-size
+w Vehicle weight, loaded [kg] 2500; k Use {Pulling a stuck vehicle:1.5|Pulling out of deep mud:2|Loading a boat or trailer:0.67}
+W Smallest winch [kg] = w*k
+? 3750
+|GVWR|Find what you can load and tow|gvwr
+g Most the loaded vehicle may weigh (GVWR) [kg] 3200; c Empty vehicle [kg] 2300; p? People [kg] 160; l? Cargo [kg] 200; t? Weight pressing on the tow bar [kg] 100
+L Load still allowed [kg] = g-c-p-l-t
+P Payload [kg] = g-c
+r Result = g-c-p-l-t>=0 ? "Within the limit" : "Too heavy"
+? 440
+|Traffic density|Find how crowded a road is|traffic-density
+q Cars an hour 1800; v Average speed [km/h] 90
+k Cars on each km = q/v
+g Gap between cars [s] = 3600/q
+? 20
+|Crosswind|Find the side wind and head wind on a runway or road|crosswind
+v Wind speed [kn] 20; w Wind comes from [°] 240; r Runway or road direction [°] 270
+c Crosswind [kn] = v*abs(sind(w-r))
+h Head wind (minus is a tail wind) [kn] = v*cosd(w-r)
+? 10
+|Windsock|Read the wind speed from a windsock|windsock
+s Stripes standing out {5|4|3|2|1}
+v Wind speed [kn] = Number(s)*3
+k In km/h [km/h] = Number(s)*3*1.852
+! For the common five-stripe sock, where each full stripe is about 3 knots.
+? 15
+|Pulse per mile|Find the number of pulses a speed sensor sends each mile|pulse-per-mile
+d Tyre height [in] 27; n Pulses each turn of the shaft 8; r Axle ratio 3.73
+p Pulses each mile = 63360/(PI*d)*n*r
+t Tyre turns each mile = 63360/(PI*d)
+? 22290
+|Tesla charging cost|Find the cost and time to charge an electric car|tesla-charging-cost
+B Battery [kWh] 75; a Charge now [%] 20; b Charge to [%] 80; p Electricity price per kWh [$] 0.2; P Charger power [kW] 11; e? Charging efficiency [%] 90
+C Cost [$] = B*(b-a)/100/(e/100)*p
+t Time = hm(B*(b-a)/100/(e/100)/P*60)
+E Energy [kWh] = B*(b-a)/100/(e/100)
+? 10
+|Nautical miles|Turn nautical miles into miles and kilometres, with sailing time|nautical-mile
+n Nautical miles 100; v? Boat speed [kn] 10
+k Kilometres [km] = n*1.852
+m Miles [mi] = n*1.150779448
+t Time = hm(n/v*60)
+? 185.2
+|Tent size|Find the tent for your group|tent-size
+n People 4; c Comfort {Some space:2.8|Tight:1.9|Lots of space:3.7}; g? Bags and gear [m²] 1
+A Floor area [m²] = n*c+g
+s Look for a tent for = `${ceil((n*c+g)/1.9)} people`
+? 12.2
+|Hammock hang|Find how high and far apart to hang a hammock|hammock-hang
+L Hammock length [cm] 330; a Rope angle [°] 30; h Sitting height [cm] 45; d Distance between trees [cm] 400
+r Ridge line length [cm] = L*0.83
+s Rope on each side [cm] = max(0,(d-L*0.83)/2/cosd(a))
+H Hang the ropes at [cm] = h+L*0.83/2*tand(a)+max(0,(d-L*0.83)/2)*tand(a)
+? 273.9
+@everyday.home home #0f766e
+|Appliance wattage|Find the power and running cost of an appliance|appliance-wattage
+V Voltage [V] 230; I Current [A] 8; h Hours a day [h] 1; p Electricity price per kWh [$] 0.2
+P Power [W] = V*I
+c Cost a month [$] = V*I/1000*h*30.4*p
+? 1840
+|Appliance depreciation|Find what a used appliance is worth|appliance-depreciation
+c Price when new [$] 800; a Age [years] 4; l Useful life [years] 10
+v Worth now [$] = max(0,c*(1-a/l))
+y Loses each year [$] = c/l
+? 480
+|One-off electricity cost|Find what one use of an appliance costs|electricity-cost-single-usage
+P Power [W] 2000; t Time used [min] 60; p Electricity price per kWh [$] 0.2; n? Times a week 3
+c Cost of one use [$] = P/1000*t/60*p
+y Cost a year [$] = P/1000*t/60*p*n*52
+? 0.4
+|LED savings|Find what you save with LED bulbs|led-savings
+n Bulbs 10; o Old bulb [W] 60; l LED bulb [W] 9; h Hours a day [h] 4; p Electricity price per kWh [$] 0.2; c? Price of an LED bulb [$] 3
+S Saved a year [$] = n*(o-l)/1000*h*365*p
+b Days to pay back = c/((o-l)/1000*h*p)
+? 148.92
+|Lumens to watts!|Find the watts of a bulb for the light you want|lumens-to-watts
+l Brightness [lm] 800; t Bulb {LED:90|Compact fluorescent:60|Halogen:20|Old filament bulb:13.5}
+w Power [W] = l/t
+? 8.889
+|Lighting|Find the light a room needs|lighting
+l Room length [m] 5; w Room width [m] 4; k Room {Living room:150|Kitchen:300|Bathroom:300|Bedroom:100|Office:500|Hall:100}; b? Light from each bulb [lm] 800
+L Light needed [lm] = l*w*k
+n Bulbs = ceil(l*w*k/b)
+? 3000
+|Recessed lighting|Plan the ceiling spots for a room|recessed-lighting
+l Room length [m] 5; w Room width [m] 4; h Ceiling height [m] 2.5
+: s = h/2
+: a = max(1,round(l/s))
+: b = max(1,round(w/s))
+n Lights = a*b
+r Rows = `${b} rows of ${a}`
+g Space between lights [m] = l/a
+e Distance from the wall [m] = l/a/2
+? 12
+|Gas or electric dryer|Compare the running cost of two dryers|gas-vs-electric-dryer
+n Loads a week 5; e Electric dryer, each load [kWh] 3.3; p Electricity price per kWh [$] 0.2; g Gas dryer, each load [kWh of gas] 3.8; q Gas price per kWh [$] 0.06; x? Gas dryer electricity [kWh] 0.3; d? Extra price of the gas dryer [$] 150
+S Gas saves a year [$] = n*52*(e*p-g*q-x*p)
+a Electric cost a year [$] = n*52*e*p
+b Gas cost a year [$] = n*52*(g*q+x*p)
+y Years to pay back the extra price = d/(n*52*(e*p-g*q-x*p))
+? 96.72
+|Generator wattage|Find the generator for the things you must run|generator-wattage
+r Running watts of everything [W] 2500; s Biggest extra start-up watts [W] 1500; m? Spare [%] 10
+G Generator size [W] = (r+s)*(1+m/100)
+? 4400
+|Battery charge time|Find how long a battery takes to charge|battery-charge-time
+C Battery size [mAh] 5000; I Charger current [mA] 2000; e? Charging efficiency [%] 85; a? Charge now [%] 0
+t Time = hm(C*(1-a/100)/I/(e/100)*60)
+h In hours [h] = C*(1-a/100)/I/(e/100)
+? 2 h 56 min
+|Microwave wattage|Change a recipe's time for your microwave|microwave-wattage
+w Recipe watts [W] 800; t Recipe time "5:00"; y Your microwave [W] 1000
+T Cook for = hms(secs(t)*w/y)
+? 4:00
+|Energy use of a building|Find the energy a building uses for its size|eui
+E Energy a year [kWh] 150000; A Floor area [m²] 1000
+e Energy for each m² [kWh/m²] = E/A
+k In US units [kBtu/ft²] = E/A*0.316998
+? 150
+|Shower cost|Find what a shower costs|shower-cost
+t Minutes [min] 8; f Shower flow [L/min] 9; c Cold water [°C] 12; h Shower water [°C] 39; p Energy price per kWh [$] 0.2; w Water price per m³ [$] 3; n? Showers a day in the home 2
+C Cost of one shower [$] = t*f*4.186*(h-c)/3600*p+t*f/1000*w
+y Cost a year [$] = (t*f*4.186*(h-c)/3600*p+t*f/1000*w)*n*365
+W Water [L] = t*f
+? 0.6681
+|Bath or shower|Compare the water and energy of a bath and a shower|bath-vs-shower-footprint
+b Bath water [L] 150; t Shower time [min] 8; f Shower flow [L/min] 9; d Water heated by [°C change] 27
+s The shower saves [L] = b-t*f
+e Energy saved each time [kWh] = (b-t*f)*4.186*d/3600
+r Shower time that uses as much as the bath [min] = b/f
+? 78
+|Hot tub cost|Find what a hot tub costs to run|hot-tub-cost
+V Water [L] 1200; a Starts at [°C] 12; b Heated to [°C] 38; p Electricity price per kWh [$] 0.2; k? Energy to stay warm each day [kWh] 6
+m Cost a month [$] = k*30.4*p
+f Cost of the first heating [$] = V*4.186*(b-a)/3600*p
+? 36.48
+|Well volume|Find the water standing in a well|well-volume
+d Well diameter [cm] 15; D Well depth [m] 50; w Depth to the water [m] 20
+V Water in the well [L] = PI/4*(d/100)^2*(D-w)*1000
+? 530.1
+|Pool salt|Find the salt for a pool|pool-salt
+V Pool water [m³] 50; a Salt now [ppm] 500; b Salt wanted [ppm] 3200
+S Salt to add [kg] = V*(b-a)/1000
+? 135
+|Pool shock|Find the chlorine to shock a pool|pool-shock
+V Pool water [m³] 50; a Chlorine now [ppm] 1; b Chlorine wanted [ppm] 10; k Product {Calcium hypochlorite 65%:65|Sodium dichlor 56%:56|Liquid chlorine 12.5%:12.5}
+S Product to add [kg] = V*(b-a)/1000/(k/100)
+! Follow the product label. Never mix two pool chemicals together.
+? 0.6923
+|Dilution ratio|Mix a cleaning product with water|dilution-ratio
+V Mix wanted [mL] 1000; r Parts of water to one part product 10
+p Product [mL] = V/(r+1)
+w Water [mL] = V*r/(r+1)
+s Strength [%] = 100/(r+1)
+? 90.91
+|Cleaning cost|Find a fair price for cleaning a home|cleaning-cost
+A Home size [m²] 100; r Cleaning speed [m² an hour] 30; w Price for an hour [$] 25; k Clean {Normal:1|Deep:1.8|Moving out:2.2}; s? Supplies [$] 5
+C Price [$] = A/r*k*w+s
+t Hours [h] = A/r*k
+? 88.33
+|Roll length|Find the length left on a roll|roll-length
+D Outside diameter [cm] 20; d Core diameter [cm] 5; t Material thickness [mm] 0.2
+L Length [m] = PI*(D^2-d^2)/4/t*10/100
+w Turns = (D-d)/2/t*10
+? 147.3
+|Paper thickness|Find how thick a stack of paper is|paper-thickness
+n Sheets 500; t Paper {Copy paper 80 g:0.1|Card 160 g:0.2|Newspaper:0.07|Photo paper:0.25}; f? Folds in half 0
+T Thickness [mm] = n*t*2^f
+? 50
+|Paper weight|Find the weight of sheets of paper|paper-weight
+n Sheets 500; g Paper weight [g/m²] 80; s Size {A4:0.0623700|A3:0.1247400|A5:0.0310800|US letter:0.0603223}
+W Weight [kg] = n*g*s/1000
+? 2.4948
+|Money weight|Find what a pile of cash weighs|money-weight
+a Amount of money 1000000; d Value of each note 100; w Weight of a note [g] 1; t? Thickness of a note [mm] 0.11
+W Weight [kg] = a/d*w/1000
+n Notes = a/d
+h Height of the pile [m] = a/d*t/1000
+? 10
+|Garbage bag size|Find the bag for your bin|garbage-bag-size
+s Bin {Round|Square or rectangular}; a Diameter or length [cm] 30; b? Width [cm] 30; h Height [cm] 60
+w Bag width [cm] = s==="Round" ? PI*a/2 : a+b
+l Bag height [cm] = h+(s==="Round" ? a/2 : b/2)+10
+V Bin size [L] = (s==="Round" ? PI/4*a^2 : a*b)*h/1000
+? 47.12
+|Cord of wood|Find the cords in a wood pile|cord-wood
+l Length [ft] 8; h Height [ft] 4; w Depth [ft] 4; p? Price of a cord [$] 300
+c Full cords = l*h*w/128
+f Face cords = l*h/32
+C Cost [$] = l*h*w/128*p
+? 1
+|Bathroom mirror size|Find the mirror for your basin unit|bathroom-mirror-size
+v Basin unit width [cm] 90; n? Mirrors 1
+w Mirror width up to [cm] = (v-5*n)/n
+m Middle of the mirror at [cm] = 150
+? 85
+|Picture frame|Find the size, mount and glass for a picture|picture-frame
+w Picture width [cm] 30; h Picture height [cm] 20; m Mount border [cm] 5; f Frame width [cm] 2
+: a = w+2*m+2*f
+: b = h+2*m+2*f
+s Outside size = `${num(a)} × ${num(b)} cm`
+g Glass size = `${num(w+2*m)} × ${num(h+2*m)} cm`
+L Frame wood needed [cm] = 2*(a+b)
+? 44 × 34 cm
+|Balloon arch|Find the balloons for an arch|balloon-arch
+w Arch width [m] 3; h Arch height [m] 2.2; d Balloon size [cm] 28; k Look {Full:4|Thin:3}
+: L = PI*(3*(w/2+h)-sqrt((3*w/2+h)*(w/2+3*h)))/2
+A Arch length [m] = L
+n Balloons = ceil(L/(d/100)*k*1.25)
+|Helium balloons|Find how many balloons lift a weight|helium-balloons
+m Weight to lift [kg] 70; d Balloon size [cm] 28; b? Weight of an empty balloon [g] 3
+: v = PI/6*(d/100)^3
+n Balloons = ceil(m*1000/(v*1025-b))
+l Each balloon lifts [g] = v*1025-b
+V Helium [m³] = ceil(m*1000/(v*1025-b))*v
+? 7972
+|Bean bag filling|Find the beans for a bean bag|bean-bag-filling
+s Shape {Round (ball):0.5236|Cylinder:0.7854|Cube:1}; d Width [cm] 80; h Height [cm] 80; f How full [%] 70
+V Filling [L] = s*d*d*h/1000*f/100
+W Weight of beads [kg] = s*d*d*h/1000*f/100*0.015
+? 187.7
+|Blind size|Find the blind to order for a window|blind-size
+k Fit {Inside the frame|Outside the frame}; w Window width [cm] 120; h Window height [cm] 140
+W Blind width [cm] = k[0]==="I" ? w-1 : w+15
+H Blind height [cm] = k[0]==="I" ? h : h+20
+? 119
+|Curtain size|Find the curtain width and length for a window|curtain-size curtain-panel
+w Rail width [cm] 200; f Fullness {Double:2|One and a half:1.5|Two and a half:2.5}; p Panel width [cm] 140; h Rail height above the floor [cm] 230; g? Gap to the floor [cm] 1
+n Panels = ceil(w*f/p)
+F Fabric width [cm] = w*f
+L Curtain length [cm] = h-g
+? 3
+|Rug size|Find the rug for your room|rug-size
+l Room length [cm] 450; w Room width [cm] 350; g Bare floor at the edge [cm] 45
+s Biggest rug = `${num(l-2*g)} × ${num(w-2*g)} cm`
+r Closest common size = [[160,230],[200,290],[240,340],[300,400],[120,170],[80,150]].filter(x=>x[1]<=l-2*g&&x[0]<=w-2*g).sort((a,b)=>b[0]*b[1]-a[0]*a[1]).map(x=>`${x[0]} × ${x[1]} cm`)[0]||"A smaller mat"
+? 360 × 260 cm
+|Sofa size|Find the sofa that fits a wall and the people|sofa-size
+w Wall length [cm] 350; n People to seat 3; d? Door width [cm] 80
+s Longest sofa for the wall [cm] = w*2/3
+m Length to seat them [cm] = n*60+35
+r Result = n*60+35<=w*2/3 ? "It fits nicely" : "Too long for this wall"
+? 233.3
+|Bed size|Find a mattress for two people and a room|bed-size
+h Tallest person [cm] 180; n People {Two|One}; w Room width [cm] 330; l Room length [cm] 350
+L Mattress length [cm] = max(190,ceil((h+15)/10)*10)
+W Mattress width = n==="One" ? "90 to 120 cm" : w>=300 ? "160 to 180 cm" : "140 cm"
+f Floor left at each side [cm] = (w-(n==="One" ? 100 : w>=300 ? 160 : 140))/2
+? 200
+|Desk height|Find the desk and chair height for you|desk-height
+h Your height [cm] 175
+d Desk height [cm] = h*0.41
+c Seat height [cm] = h*0.25
+m Middle of the screen [cm] = h*0.66
+? 71.75
+|Standing desk height|Find the height of a standing desk|standing-desk-height
+h Your height [cm] 175
+d Desk height [cm] = h*0.6
+m Top of the screen [cm] = h*0.94
+? 105
+|Tablecloth size|Find the tablecloth for a table|tablecloth-size
+s Table {Rectangular|Round|Square}; l Length or diameter [cm] 180; w? Width [cm] 90; d Hang at each side [cm] 25
+r Tablecloth = s==="Rectangular" ? `${num(l+2*d)} × ${num(w+2*d)} cm` : s==="Round" ? `${num(l+2*d)} cm across` : `${num(l+2*d)} × ${num(l+2*d)} cm`
+? 230 × 140 cm
+|How many tables|Find the tables for a wedding or event|how-many-tables
+n Guests 120; s Seats at each table 8; d? Table width [cm] 150
+t Tables = ceil(n/s)
+A Floor area [m²] = ceil(n/s)*((d+180)/100)^2
+? 15
+|Tickets|Find ticket income and how many you must sell|tickets
+n Tickets sold 200; p Price [$] 25; f? Fee for each ticket [$] 1.5; c? Event costs [$] 3000
+P Profit [$] = n*(p-f)-c
+b Tickets to break even = ceil(c/(p-f))
+I Income [$] = n*p
+? 1700
+@everyday.shopping cart #ea580c
+|Price per ounce|Compare packs by their price for each ounce|price-per-ounce
+p Price [$] 4.8; w Weight [oz] 16; q? Second pack price [$] 7; v? Second pack weight [oz] 28
+a Price per ounce [$] = p/w
+b Second pack, price per ounce [$] = q/v
+r Better deal = p/w<=q/v ? "First pack" : "Second pack"
+? 0.3
+|Price per pound|Find the price for each pound|price-per-pound
+p Price [$] 12; w Weight [lb] 2.5
+a Price per pound [$] = p/w
+k Price per kilogram [$] = p/w/0.45359237
+? 4.8
+|Price per weight|Find the price for 100 g and a kilo|price-per-weight
+p Price [$] 3.5; w Weight [g] 250
+k Price per kilogram [$] = p/w*1000
+h Price for 100 g [$] = p/w*100
+? 14
+|Price per acre|Find the price of land by the acre|price-per-acre
+p Price [$] 90000; a Area [acre] 12
+r Price per acre [$] = p/a
+h Price per hectare [$] = p/a/0.40468564
+? 7500
+|Price per linear foot|Find the price for each foot of length|price-per-linear-foot
+p Price [$] 45; l Length [ft] 12
+r Price per foot [$] = p/l
+m Price per metre [$] = p/l/0.3048
+? 3.75
+|Linear inches|Add up the size of a suitcase or parcel|linear-inches
+l Length [in] 28; w Width [in] 18; h Height [in] 11; m? Airline limit [in] 62
+t Linear inches [in] = l+w+h
+r Result = l+w+h<=m ? "Within the limit" : "Too big"
+? 57
+|Price per round|Find the price of each round of ammunition|price-per-round
+p Price of a box [$] 25; n Rounds in the box 50; s? Delivery [$] 0
+r Price per round [$] = (p+s)/n
+? 0.5
+|Price per square inch|Find the price for each square inch|price-per-square-inch
+p Price [$] 15; w Width [in] 12; h Height [in] 10
+r Price per square inch [$] = p/(w*h)
+? 0.125
+|Cost per minute|Find what each minute costs|cost-per-minute
+c Cost [$] 60; t Time [min] 45
+r Cost per minute [$] = c/t
+h Cost per hour [$] = c/t*60
+? 1.333
+|Grocery budget|Plan the money for food shopping|grocery
+a Adults 2; c? Children 2; b Spending {Normal:1|Careful:0.75|Generous:1.35}; p Cost to feed an adult for a week [$] 70
+w Budget a week [$] = (a+c*0.7)*p*b
+m Budget a month [$] = (a+c*0.7)*p*b*52/12
+? 238
+|Child cost|Estimate what a child costs to raise|child-cost
+f Food a month [$] 200; h Extra housing a month [$] 300; c Childcare and school a month [$] 350; o Clothes, health and fun a month [$] 200; y Years 18; i? Prices rise each year [%] 2
+T Total cost [$] = (f+h+c+o)*12*(i>0 ? ((1+i/100)^y-1)/(i/100) : y)
+m Cost a month today [$] = f+h+c+o
+|Diapers|Find how many nappies a baby uses|diaper
+n Nappies a day 7; m Months 12; p Price of each [$] 0.25
+C Cost [$] = n*30.4375*m*p
+t Nappies = ceil(n*30.4375*m)
+? 639.19
+|Period products cost|Find what period products cost in a year and a lifetime|period-products-cost
+n Products each period 20; p Price of each [$] 0.25; c Cycle length [days] 28; y? Years left 30
+C Cost a year [$] = 365.25/c*n*p
+L Cost over those years [$] = 365.25/c*n*p*y
+? 65.22
+|Beauty products|Find what your beauty products cost you|beauty-products
+p Price of the product [$] 30; d Days it lasts 45; n? How many like it 4
+y Cost a year [$] = p/d*365*n
+a Cost a day [$] = p/d*n
+? 973.3
+|Quit smoking|Find the money and time you get back by not smoking|quit-smoking
+c Cigarettes a day 15; p Price of a pack [$] 8; n? Cigarettes in a pack 20; y? Years ahead 5
+S Money saved in a year [$] = c/n*p*365
+T Money saved over the years [$] = c/n*p*365*y
+l Life gained in a year [days] = c*365*11/1440
+! Counts about 11 minutes of life for each cigarette, from a British study.
+? 2190
+|Toilet paper|Find how long your toilet paper lasts|toilet-paper
+r Rolls 9; s Sheets on a roll 200; p People 3; v Visits a day each 5; u Sheets each visit 8
+d Lasts for [days] = r*s/(p*v*u)
+y Rolls a year = p*v*u*365/s
+? 15
+|Toothpaste|Find how long a tube of toothpaste lasts|toothpaste
+g Tube [g] 100; p People 2; b Brushes a day each 2; u Used each time [g] 0.5
+d Lasts for [days] = g/(p*b*u)
+y Tubes a year = p*b*u*365/g
+? 50
+|Sun cream amount|Find the sun cream you need|sunscreen-amount
+h Height [cm] 170; w Weight [kg] 70; c Skin covered by clothes [%] 20; t Time outside [h] 4
+a Each time [mL] = sqrt(h*w/3600)*10000*(1-c/100)*0.002
+n Times to put it on = ceil(t/2)
+T Total [mL] = sqrt(h*w/3600)*10000*(1-c/100)*0.002*ceil(t/2)
+? 29.09
+|Shopping bag choice|Find which bag is cheaper to use|bag
+a Price of a reusable bag [$] 3; b Price of a throwaway bag [$] 0.1; n Bags each week 4; m? Reusable bags to buy 4
+w Weeks to pay back = a*m/(b*n)
+y Saved in a year [$] = b*n*52-a*m
+? 30
+|Beach price index|Find what a day at the beach costs|beach-price-index
+n People 4; i Ice cream [$] 2.5; w Water [$] 1.5; b Beer or soft drink [$] 3; l Lunch [$] 12; s Two chairs and an umbrella [$] 15
+C Cost of the day [$] = n*(i+w+b+l)+ceil(n/2)*s
+p For each person [$] = (n*(i+w+b+l)+ceil(n/2)*s)/n
+? 106
+@everyday.sizes ruler #9333ea
+|Ring size|Find your ring size from your finger or a ring|ring-size mm-to-ring-size-converter cm-to-ring-size-converter inches-to-ring-size-converter cm-to-mm-ring-size-converter
+k You measured {Around the finger|Across a ring}; m Measurement [mm] 54.4
+: d = k[0]==="A"&&k[1]==="c" ? m : m/PI
+u US size = round((d-11.63)/0.8128*2)/2
+e EU size = round(d*PI,1)
+b UK size = (()=>{const n=round((d*PI-37.8)/1.2542*2)/2;const l="ABCDEFGHIJKLMNOPQRSTUVWXYZ";return n<0||n>25.5 ? "Outside the chart" : l[floor(n)]+(n%1 ? "½" : "");})()
+w Inside diameter [mm] = d
+? 7
+|Bra size|Find your bra size from two measurements|bra-size
+u Under the bust [cm] 75; b Around the bust [cm] 91
+: s = round(u/5)*5
+: c = max(0,round((b-s-10)/2))
+r EU size = `${s}${["AA","A","B","C","D","E","F","G","H","I"][min(9,c)]}`
+k UK size = `${28+(s-60)/5*2}${["AA","A","B","C","D","DD","E","F","FF","G"][min(9,c)]}`
+? 75C
+|Dress size|Find your dress size from your measurements|dress-size
+b Bust [cm] 92; w Waist [cm] 74; h Hips [cm] 98
+: n = max((b-76)/4,(w-58)/4,(h-82)/4)
+: i = clamp(ceil(n-1e-9),0,14)
+u UK size = 4+2*i
+s US size = 2*i
+e EU size = 32+2*i
+? 12
+|Jacket size|Find your jacket size from your chest|jacket-size
+c Chest [cm] 100; h Height [cm] 178
+e EU size = round(c/2)
+k UK and US size = `${round(c/2.54)}${h<170 ? "S" : h<=183 ? "R" : "L"}`
+l Letter size = band(c,[89,"XS"],[95,"S"],[103,"M"],[111,"L"],[119,"XL"],["XXL"])
+? 50
+|Jeans size|Find your jeans size from waist and leg|jeans-size
+w Waist [cm] 84; l Inside leg [cm] 81
+r Jeans size = `W${round(w/2.54)} L${2*round(l/2.54/2)}`
+e EU size = round(w/2+6)
+? W33 L32
+|Belt size|Find the belt for your waist|belt-size
+w Trouser waist [cm] 86
+b Belt length to the middle hole [cm] = w+5
+i In inches [in] = (w+5)/2.54
+? 91
+|Hat size|Find your hat size from your head|hat-size
+c Around the head [cm] 57
+u US size = frac(round(c/2.54/PI*8)/8,true)
+k UK size = frac(round((c/2.54/PI-0.125)*8)/8,true)
+l Letter size = band(c,[55,"XS"],[57,"S"],[59,"M"],[61,"L"],["XL"])
+? 7 1/8
+|Glove size|Find your glove size from your hand|glove-size
+h Around the palm [cm] 20.5; l? Hand length [cm] 18.5
+s Glove size [in] = round(max(h,l)/2.54*2)/2
+L Letter size = band(max(h,l)/2.54,[7,"XS"],[7.5,"S"],[8.5,"M"],[9.5,"L"],["XL"])
+? 8
+|Sock size|Find your sock size from your shoe size|sock-size
+e EU shoe size 41
+s Sock size = band(e,[36,"33 to 35"],[39,"36 to 38"],[42,"39 to 41"],[45,"42 to 44"],["45 to 47"])
+f Foot length [cm] = e/1.5-1.5
+? 39 to 41
+|Tie length|Find the tie for your height|tie-length
+h Height [cm] 180; n Neck [cm] 40; k Knot {Four in hand:0|Half Windsor:5|Full Windsor:10}
+L Tie length [cm] = h*0.6+n+k
+|Shoelace length|Find the laces for your shoes|shoelace-length
+p Pairs of holes 6; v Space between holes up [cm] 1.5; w Space between holes across [cm] 5; e? Each end for the bow [cm] 25
+L Lace length [cm] = w+2*(p-1)*hypot(v,w)+2*e
+? 107.2
+|Swimwear size|Find your swimwear size|bikini
+b Bust [cm] 90; h Hips [cm] 98
+t Top = band(b,[84,"XS"],[89,"S"],[96,"M"],[104,"L"],["XL"])
+l Bottom = band(h,[90,"XS"],[95,"S"],[101,"M"],[109,"L"],["XL"])
+? M
+|Sunglasses size|Find the sunglasses for your face|sunglasses
+f Face width [cm] 13.5; l Light {Bright sun|Cloudy|Snow or sea}
+s Frame size = band(f,[12.9,"Small: lenses under 51 mm"],[13.6,"Medium: lenses 51 to 54 mm"],["Large: lenses 55 mm and up"])
+c Lens darkness = l==="Cloudy" ? "Category 1 or 2" : l==="Bright sun" ? "Category 3" : "Category 4 (not for driving)"
+? Medium: lenses 51 to 54 mm
+|Weighted blanket|Find the blanket weight for you|weighted-blanket
+w Your weight [kg] 70; p Share of body weight [%] 10
+b Blanket weight [kg] = w*p/100
+! Not for babies or young children. Ask a doctor first if you have breathing or heart trouble.
+? 7
+|Hair growth|Find how long your hair takes to grow|hair-growth
+a Length now [cm] 20; b Wanted length [cm] 40; g Growth each month [cm] 1.25; t? Trimmed off each month [cm] 0.2
+m Months needed = (b-a)/(g-t)
+y Years [years] = (b-a)/(g-t)/12
+? 19.05
+@everyday.sewing grid #be185d
+|Fabric|Find the fabric for pieces you need to cut|fabric
+n Pieces 10; l Piece length [cm] 40; w Piece width [cm] 30; F Fabric width [cm] 140
+L Fabric length [cm] = min(floor(F/w)>0 ? ceil(n/floor(F/w))*l : Infinity,floor(F/l)>0 ? ceil(n/floor(F/l))*w : Infinity)
+? 120
+|Quilt|Find the blocks, backing and wadding for a quilt|quilt
+w Quilt width [cm] 150; l Quilt length [cm] 200; b Block size when sewn [cm] 25; s? Seam [cm] 0.6
+n Blocks = ceil(w/b)*ceil(l/b)
+c Cut each block [cm] = b+2*s
+B Backing size = `${num(w+20)} × ${num(l+20)} cm`
+? 48
+|Quilt binding|Find the binding strips for a quilt|quilt-binding
+w Quilt width [cm] 150; l Quilt length [cm] 200; s Strip width [cm] 6.5; F Fabric width [cm] 110
+n Strips = ceil((2*(w+l)+25)/(F-s))
+L Fabric length [cm] = ceil((2*(w+l)+25)/(F-s))*s
+? 8
+|Hexagon quilt|Find the hexagons for a quilt|hexagon-quilt
+w Quilt width [cm] 150; l Quilt length [cm] 200; s Side of each hexagon [cm] 5
+n Hexagons = ceil(w/(1.5*s))*ceil(l/(sqrt(3)*s))
+a Hexagon height [cm] = sqrt(3)*s
+? 480
+|Half square triangles|Find the square to cut for half square triangles|half-square-triangle
+f Finished size [cm] 10; s Seam [cm] 0.6; k Method {Two at a time:2|Four at a time:4|Eight at a time:8}; n Triangle units needed 24
+c Cut squares of [cm] = k===2 ? f+3.4*s : k===4 ? (f+2*s)*sqrt(2)+0.3 : 2*(f+3.4*s)
+q Squares of each colour = ceil(n/k)
+? 12.04
+|Circle skirt|Find the circles to cut for a skirt|circle-skirt
+w Waist [cm] 72; l Skirt length [cm] 60; k Skirt {Full circle:1|Half circle:0.5|Three quarter circle:0.75|Quarter circle:0.25}; h? Hem [cm] 2
+r Waist radius [cm] = w/(2*PI*k)
+R Outside radius [cm] = w/(2*PI*k)+l+h
+? 11.46
+|Pleated skirt|Find the fabric for a pleated skirt|pleated-skirt
+w Waist [cm] 72; p Pleat width [cm] 3; d Pleat depth [cm] 3; s? Seams [cm] 3
+F Fabric width [cm] = w+w/p*2*d+s
+n Pleats = w/p
+? 219
+|Cross stitch|Find the finished size of a cross stitch|cross-stitch
+w Stitches across 120; h Stitches down 160; c Fabric count (stitches in an inch) 14; o? Stitched over {One thread:1|Two threads:2}; b? Extra at each side [cm] 7
+s Finished size = `${num(round(w/c*o*2.54,1))} × ${num(round(h/c*o*2.54,1))} cm`
+f Fabric to buy = `${num(round(w/c*o*2.54+2*b,1))} × ${num(round(h/c*o*2.54+2*b,1))} cm`
+? 21.8 × 29 cm
+|Clay shrinkage|Find how much clay shrinks in the kiln|clay-shrinkage
+a Wet size [cm] 10; b Fired size [cm] 8.8; w? Wanted fired size [cm] 15
+s Shrinkage [%] = (a-b)/a*100
+m Make it this big when wet [cm] = w/(b/a)
+? 12
+@everyday.reading bookOpen #4338ca
+|Reading speed|Find how fast you read and how long a book takes|reading-speed
+w Words you read 1000; t Time taken "4:00"; p Pages in the book 300; k? Words on a page 275
+s Reading speed [words/min] = w/secs(t)*60
+T Time for the book = hm(p*k/(w/secs(t)*60))
+? 250
+|Audiobook speed|Find how long an audiobook takes at another speed|audiobook-speed audiobooks
+h Audiobook length [h] 10; s Speed {1.25 times:1.25|1.5 times:1.5|1.75 times:1.75|2 times:2|0.75 times:0.75}; d? Listening a day [min] 45
+t New length = hm(h*60/s)
+v Time saved = hm(h*60-h*60/s)
+n Days to finish = ceil(h*60/s/d)
+? 8 h 0 min
+|Podcasts|Find how many podcasts fit in your week|podcasts
+l Episode length [min] 45; s Speed 1.25; t Listening time a day [min] 60
+n Episodes a week = t*7*s/l
+y Episodes a year = t*365*s/l
+? 11.67
+|Book challenge|Plan how to read a number of books in a year|book-challenge quarantine-books
+b Books to read 24; p Pages in each 300; d Days left 365; s? Pages an hour 40
+n Pages a day = b*p/d
+m Minutes a day [min] = b*p/d/s*60
+? 19.73
+|Read an author's books|Find how long an author's books take to read|olga-tokarczuk-books louise-gluck-poetry
+b Books 12; p Pages in each 280; s Pages an hour 40; m Reading a day [min] 30
+d Days needed = ceil(b*p/s*60/m)
+h Hours in all [h] = b*p/s
+? 168
+|Series binge planner|Find how long a TV series lasts|tv-series-duration
+s Seasons 5; e Episodes in each 10; l Episode length [min] 45; d? Hours a day [h] 2
+t Total time [h] = s*e*l/60
+n Days to finish = ceil(s*e*l/60/d)
+f Without breaks = `${floor(s*e*l/1440)} days, ${floor(mod(s*e*l,1440)/60)} hours`
+? 37.5
+|Typing speed (GWAM)|Find your gross words a minute|gwam
+c Characters typed 1500; t Time [min] 5; e? Mistakes 4
+g Gross words a minute = c/5/t
+n Net words a minute = c/5/t-e/t
+a Accuracy [%] = (c/5-e)/(c/5)*100
+? 60
+|Keystrokes per hour|Find your typing speed in keystrokes an hour|keystrokes-per-hour
+k Keystrokes 5000; t Time [min] 30; e? Mistakes 50
+h Keystrokes an hour = k/t*60
+n Correct keystrokes an hour = (k-e)/t*60
+w Words a minute = k/t/5
+? 10000
+|Screen time swap|See what you could do with the time you spend on a screen|social-media-time-alternatives tiktok-time-alternatives tv-alternatives social-media-ban-impact
+m Screen time a day [min] 120; w? Weight [kg] 70
+h Hours a year [h] = m*365/60
+b Books you could read = floor(m*365/60/7)
+k Distance you could walk [km] = m*365/60*4.8
+c Calories you could burn walking [kcal] = m*365*3.5*3.5*w/200
+l Share of the day you are awake [%] = m/960*100
+? 730
+|Phone data use|Find the data you use in a month|data-usage
+v? Video a day [min] 30; q Video quality {Normal (0.7 GB an hour):0.7|Low (0.3 GB an hour):0.3|HD (3 GB an hour):3|4K (7 GB an hour):7}; m? Music a day [min] 60; s? Social media a day [min] 45; b? Browsing a day [min] 30; c? Video calls a day [min] 10
+D Data a month [GB] = (v/60*q+m/60*0.07+s/60*0.7+b/60*0.06+c/60*1)*30.4
+|Headphone power|Find how loud headphones get|headphone-power
+s Sensitivity [dB for 1 mW] 100; P Power [mW] 10; R? Headphone resistance [Ω] 32
+L Loudness [dB] = s+10*log10(P)
+V Voltage [V] = sqrt(P/1000*R)
+t Safe listening time a day [h] = min(24,8/2^((s+10*log10(P)-85)/3))
+! Loud sound harms your hearing for good. Stay near 80 dB for long listening.
+? 110
+|Flight radiation|Find the radiation you get on a flight|flight-radiation
+h Flight hours [h] 10; r Radiation each hour [µSv] {Long flight, high up (6):6|Short flight (3):3|Over the poles (9):9}; n? Flights a year 2
+D Each flight [µSv] = h*r
+y In a year [µSv] = h*r*n
+c Same as chest X-rays = h*r*n/20
+! Everyone gets about 2,400 µSv a year from nature.
+? 60
+|Socks lost in the wash|Find how likely you are to lose a sock|socks-loss-index
+w Loads a week 3; t Kinds of wash each week 2; s Socks in each load 8; a How closely you check, from 1 to 5 3; p How much you like washing, from 1 to 5 2
+i Sock loss score = (w*2+t*s)-p*a
+! From a light-hearted British study made for a washing machine maker.
+? 16
+|Love equation|Estimate how many people could be right for you|drake-equation-for-love
+P People in your city 1000000; g The gender you like [%] 50; a The right age [%] 20; s Single [%] 40; l You would like them [%] 10; m They would like you [%] 10; k Get along [%] 25
+n Possible matches = P*g*a*s*l*m*k/1e12
+c One in = 1e12/(g*a*s*l*m*k)
+? 100
+|Wizard money|Add up Galleons, Sickles and Knuts|wizarding-currency
+g Galleons 1; s? Sickles 0; k? Knuts 0; r? Value of a Galleon [$] 7
+n In Knuts = g*493+s*29+k
+S In Sickles = (g*493+s*29+k)/29
+v Value [$] = (g*493+s*29+k)/493*r
+? 493
+|GMAT score|Find your total GMAT score from the three sections|gmat-score
+q Quantitative (60 to 90) 80; v Verbal (60 to 90) 82; d Data insights (60 to 90) 78
+T Total score = clamp(round(((q+v+d-180)*20/3+205-5)/10)*10+5,205,805)
+! An estimate from the published scale of 205 to 805.
+? 605
+|Acceptance rate|Find the share of people who get in|acceptance-rate
+a Accepted 1200; n Applied 15000
+r Acceptance rate [%] = a/n*100
+o One in = n/a
+? 8
+|Dollars in words|Write an amount of money in words|dollars-in-words
+a Amount [$] 1250.75
+: W = n=>{const o=["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],t=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"]; const h=k=>[k>=100 ? o[floor(k/100)]+" hundred" : "",k%100 ? (k%100<20 ? o[k%100] : t[floor(k%100/10)]+(k%10 ? "-"+o[k%10] : "")) : ""].filter(Boolean).join(" and "); if(!n)return "zero"; const p=[]; ["","thousand","million","billion","trillion"].forEach((s,i)=>{const k=floor(n/1000^i)%1000; if(k)p.unshift(h(k)+(s ? " "+s : ""));}); return p.join(" ");}
+w In words = (()=>{const c=round(a*100);const s=`${W(floor(c/100))} and ${String(c%100).padStart(2,"0")}/100`;return s[0].toUpperCase()+s.slice(1);})()
+? One thousand two hundred and fifty and 75/100
+& number-to-words numbers-to-words
+& timesheet-hours-calculator time-card
+& pomodoro-study-session-calculator pomodoro-technique
+& binge-watch-time-calculator binge-watching
+& commute-cost-calculator commute
+& language-fluency-hours-estimator english-learning
+& sat-act-score-converter sat-score
+& shoe-size-converter shoe-size-conversion
+& email-time-cost-calculator email-alternatives
+& yes-no-decision-maker yes-or-no
+@text.fonts penSquare #4f46e5
+|Bold text generator|Turn your words into bold letters you can paste anywhere|bold-text
+t Your text ""Hello world""
+r Bold = font(t,0x1D5D4,0x1D5EE,0x1D7EC)
+s Bold with serifs = font(t,0x1D400,0x1D41A,0x1D7CE)
+|Italic text generator|Turn your words into slanted letters you can paste anywhere|italic-text
+t Your text ""Hello world""
+r Italic = font(t,0x1D608,0x1D622)
+b Bold italic = font(t,0x1D63C,0x1D656)
+|Cursive text generator|Turn your words into handwriting-style letters|cursive-font
+t Your text ""Hello world""
+r Cursive = font(t,0x1D4D0,0x1D4EA)
+|Gothic text generator|Turn your words into old gothic letters|gothic-font-generator
+t Your text ""Hello world""
+r Gothic = font(t,0x1D56C,0x1D586)
+|Small caps generator|Turn small letters into small capitals|small-caps
+t Your text ""Hello world""
+r Small caps = swapLetters(t,"abcdefghijklmnopqrstuvwxyz","ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ")
+|Superscript generator|Turn letters and numbers into small raised ones|superscript-generator
+t Your text ""x2 + y2""
+r Superscript = swapLetters(t.toLowerCase(),"0123456789+-=()abcdefghijklmnoprstuvwxyz","⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ")
+? ˣ² ⁺ ʸ²
+|Subscript generator|Turn numbers and some letters into small lowered ones|subscript-generator
+t Your text ""H2O""
+r Subscript numbers = swapLetters(t,"0123456789+-=()","₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
+a Letters too = swapLetters(t.toLowerCase(),"0123456789+-=()aehijklmnoprstuvx","₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ")
+? H₂O
+|Underline text generator|Underline words where there is no underline button|underline-text
+t Your text ""Hello world""
+r Underlined = eachLetter(t,"\u0332")
+d Double underlined = eachLetter(t,"\u0333")
+|Strikethrough text generator|Cross out words you can paste anywhere|strikethrough-text
+t Your text ""Old price""
+r Crossed out = eachLetter(t,"\u0336")
+s Slashed = eachLetter(t,"\u0338")
+|Upside down text generator|Turn your words upside down|upside-down-text
+t Your text ""Hello world""
+r Upside down = [...swapLetters(t,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.,'?!()[]_","ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz∀qƆpƎℲפHIſʞ˥WNOԀQɹS┴∩ΛMX⅄ZƖᄅƐㄣϛ9ㄥ860˙',¿¡)(][‾")].reverse().join("")
+|Mirror text converter|Flip your words as in a mirror|mirror-text-converter
+t Your text ""Hello world""
+r Mirrored = [...swapLetters(t,"abcdefghjklmnpqrstuyzABCDEFGJKLNPQRSZ?()[]","ɒdɔbɘʇǫʜꞁʞlmnqpɿꙅƚuʏzAᗺƆᗡƎꟻӘႱꓘ⅃ИꟼϘЯƧZ⸮)(][")].reverse().join("")
+b Backwards = [...t].reverse().join("")
+|Wingdings translator|Turn letters into Wingdings-style symbols|wingdings-translator
+t Your text ""HELLO""
+r Symbols = swapLetters(t.toUpperCase(),"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789","✌👌👍👎☜☞☝☟✋☺😐☹💣☠⚐🏱✈☼💧❄🕆✞🕈✠✡☪📁📂📄🗏🗐🗄⌛🖮🖰🖲")
+|Sentence case converter|Give each sentence one capital letter|sentence-case-converter
+t Your text ""THIS IS A TEST. IT WORKS WELL!""
+r Sentence case = t.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(_,a,b)=>a+b.toUpperCase()).replace(/\bi\b/g,"I")
+? This is a test. It works well!
+|Title case converter|Write a title with the right capitals|title-case
+t Your title ""the lord of the dance""
+r Title case = (()=>{const s=new Set("a an and as at but by for if in nor of off on or per so the to up via yet".split(" "));const w=t.toLowerCase().split(/\s+/).filter(Boolean);return w.map((x,i)=>i&&i<w.length-1&&s.has(x) ? x : x[0].toUpperCase()+x.slice(1)).join(" ");})()
+e Every word = t.toLowerCase().replace(/(^|\s)(\S)/g,(_,a,b)=>a+b.toUpperCase())
+? The Lord of the Dance
+|Capital case converter|Turn text into all capitals or start each word with one|capital-case-converter
+t Your text ""hello big world""
+r Capital case = t.toLowerCase().replace(/(^|\s)(\S)/g,(_,a,b)=>a+b.toUpperCase())
+u All capitals = t.toUpperCase()
+? Hello Big World
+|T9 to text converter|Read a message typed on phone number keys|t9-to-text-converter
+t Key presses (space between letters) ""44 33 555 555 666""
+r Text = t.trim().split(/\s+/).map(p=>{if(/^0+$/.test(p))return " ";const k={2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"}[p[0]];need(k&&/^(.)\1*$/.test(p),"Put a space between letters, like 44 33.");return k[(p.length-1)%k.length];}).join("")
+? HELLO
+|Letters to numbers|Turn letters into their place in the alphabet|letters-to-numbers
+t Your text ""HELLO""
+r Numbers = [...t.toUpperCase()].map(c=>/[A-Z]/.test(c) ? c.charCodeAt(0)-64 : /\s/.test(c) ? "/" : c).join(" ")
+s Sum = sum([...t.toUpperCase()].filter(c=>/[A-Z]/.test(c)).map(c=>c.charCodeAt(0)-64))
+? 8 5 12 12 15
+|Numbers to letters|Turn numbers back into letters|numbers-to-letters
+t Numbers ""8 5 12 12 15""
+r Letters = t.split(/[\s,-]+/).filter(Boolean).map(x=>+x>=1&&+x<=26 ? String.fromCharCode(64+ +x) : x==="/" ? " " : "?").join("")
+? HELLO
+& text-reverser reverse-text-generator
+& small-text-generator small-text
+& zalgo-text-generator glitch-text
+& text-to-morse-code morse-code
+& date-calculator calendar-calculator
+& nato-phonetic-alphabet-converter nato-phonetic-alphabet
+& currency-calculator currency-converter
+& waist-to-height-ratio-calculator waist-height-ratio
+& waist-to-hip-ratio-calculator waist-hip-ratio
+& gcf-lcm-calculator gcf-and-lcm
+& transfer-time download-time
+& ip-converter ip-address-converter

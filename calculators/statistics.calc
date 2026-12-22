@@ -1,0 +1,461 @@
+& dice-roller 10-sided-dice-roller 2-dice-roller 4-sided-dice-roller 6-sided-dice-roller custom-dice-roller d100-dice-roller d20-dice-roller dice dnd-dice-roller random-dice-roller
+& dice-probability-calculator 6-sided-dice-probability
+& random-number-generator random-number
+& coin-toss-streak-calculator coin-flip-streak
+& bertrand-paradox betrand-paradox
+& chebyshev-theorem-calculator chebyshevs-theorem
+& smpx-distribution-calculator smpx
+& probability-of-3-events-calculator probability-three-events
+& statistics-calculator descriptive-statistics
+
+@statistics.describe barChart #0369a1
+|Median|Find the middle of a list|median
+a Numbers #7,3,9,12,5
+m Median = median(a)
+s In order = sorted(a).map(x=>num(x,12)).join(", ")
+? 7
+|Mode|Find the most common number|mode
+a Numbers #2,4,4,5,7,7,7,9
+m Mode = modes(a).map(x=>num(x,12)).join(", ")||"Every number appears once"
+t Times it appears = max(...a.map(x=>a.filter(y=>y===x).length))
+? 7
+|Range|Find the gap from smallest to largest|range min-max
+a Numbers #12,5,22,30,7
+r Range = max(...a)-min(...a)
+s Smallest = min(...a)
+l Largest = max(...a)
+? 25
+|Midrange|Find the point halfway from smallest to largest|midrange
+a Numbers #12,5,22,30,7
+m Midrange = (max(...a)+min(...a))/2
+? 17.5
+|Percentile|Find a percentile of a list|percentile
+a Numbers #15,20,35,40,50; p Percentile 40; k Way {Between values (Excel PERCENTILE.INC)|Nearest value}
+v Value = k[0]==="B" ? quantile(a,p/100) : sorted(a)[max(0,ceil(p/100*a.length)-1)]
+? 29
+|Quartiles|Find the quartiles of a list|quartile first-quartile third-quartile
+a Numbers #3,7,8,5,12,14,21,13,18; k Way {Between values (Excel QUARTILE.INC)|Halves without the middle}
+: s = sorted(a)
+: h = floor(s.length/2)
+: q = f=>k[0]==="B" ? quantile(a,f) : median(f<0.5 ? s.slice(0,h) : s.slice(s.length-h))
+Q First quartile = q(0.25)
+M Median = median(a)
+T Third quartile = q(0.75)
+I Range of the middle half = q(0.75)-q(0.25)
+? 7
+|Interquartile range|Find the range of the middle half|iqr
+a Numbers #3,7,8,5,12,14,21,13,18
+I Interquartile range = quantile(a,0.75)-quantile(a,0.25)
+? 7
+|Deciles|Split a list into ten parts|decile
+a Numbers #1,2,3,4,5,6,7,8,9,10,11
+d Deciles = [1,2,3,4,5,6,7,8,9].map(k=>num(quantile(a,k/10))).join(", ")
+? 2, 3, 4, 5, 6, 7, 8, 9, 10
+|Five number summary|Find smallest, quartiles and largest|5-number-summary
+a Numbers #3,7,8,5,12,14,21,13,18
+r Summary = [0,0.25,0.5,0.75,1].map(q=>num(quantile(a,q))).join(", ")
+? 3, 7, 12, 14, 21
+|Outliers|Find numbers far from the rest|outlier lower-fence upper-fence upper-lower-fence
+a Numbers #3,7,8,5,12,14,21,13,18,60; k? Fence distance 1.5
+: q = quantile(a,0.25)
+: r = quantile(a,0.75)
+o Outliers = a.filter(x=>x<q-k*(r-q)||x>r+k*(r-q)).map(x=>num(x,12)).join(", ")||"None"
+l Lower fence = q-k*(r-q)
+u Upper fence = r+k*(r-q)
+? 60
+|Variance|Find how spread out numbers are|variance
+a Numbers #4,8,6,5,3
+v Sample variance = (enough(a),variance(a))
+p Population variance = ss(a)/a.length
+s Standard deviation = sd(a)
+? 3.7
+|Population variance|Find the variance of a whole group|population-variance
+a Numbers #4,8,6,5,3
+v Population variance = ss(a)/a.length
+s Standard deviation = psd(a)
+? 2.96
+|Sum of squares|Add the squared distances from the mean|sum-of-squares
+a Numbers #4,8,6,5,3
+s Sum of squares = ss(a)
+r Plain sum of the squares = sum(a.map(x=>x*x))
+? 14.8
+|Coefficient of variation|Compare spread with the mean|coefficient-of-variation relative-standard-deviation dispersion
+a Numbers #4,8,6,5,3
+c Coefficient of variation [%] = sd(a)/abs(mean(a))*100
+s Standard deviation = sd(a)
+m Mean = mean(a)
+? 36.99
+|Mean absolute deviation|Find the mean distance from the middle|mad
+a Numbers #4,8,6,5,3; k Middle {Mean|Median}
+m Mean absolute deviation = mean(a.map(x=>abs(x-(k==="Mean" ? mean(a) : median(a)))))
+? 1.44
+|Median absolute deviation|Find the median distance from the median|median-absolute-deviation
+a Numbers #1,1,2,2,4,6,9
+m Median absolute deviation = median(a.map(x=>abs(x-median(a))))
+s As a standard deviation = 1.4826*median(a.map(x=>abs(x-median(a))))
+? 1
+|Skewness|Find which way a list leans|skewness
+a Numbers #2,3,5,8,14
+: n = (enough(a,3),a.length)
+g Sample skewness = n/((n-1)*(n-2))*sum(a.map(x=>((x-mean(a))/sd(a))^3))
+p Population skewness = mean(a.map(x=>((x-mean(a))/psd(a))^3))
+k Leans to the = mean(a.map(x=>((x-mean(a))/psd(a))^3))>0 ? "Right" : "Left"
+? 1.170
+|Order numbers|Put numbers from least to greatest|ascending-order least-to-greatest order-from-least-to-greatest ordering-numbers ordering-decimals least-to-greatest-decimals
+a Numbers #7,-3,0.5,12,0.45
+r Least to greatest = sorted(a).map(x=>num(x,12)).join(", ")
+? −3, 0.45, 0.5, 7, 12
+|Greatest to least|Put numbers from greatest to least|greatest-to-least
+a Numbers #7,-3,0.5,12,0.45
+r Greatest to least = sorted(a).reverse().map(x=>num(x,12)).join(", ")
+? 12, 7, 0.5, 0.45, −3
+|Grouped data|Find the mean and spread of grouped data|grouped-data-standard-deviation
+m Middle of each group #5,15,25,35; f How many in each #4,10,8,3
+: n = (pairs(m,f),sum(f))
+: M = sum(m.map((x,i)=>x*f[i]))/n
+s Sample standard deviation = sqrt(sum(m.map((x,i)=>f[i]*(x-M)^2))/(n-1))
+p Population standard deviation = sqrt(sum(m.map((x,i)=>f[i]*(x-M)^2))/n)
+a Mean = M
+? 9.092
+|Raw score|Turn a z-score back into a score|raw-score
+z z-score 1.5; m Mean 100; s Standard deviation 15
+x Score = m+z*s
+? 122.5
+|Standard deviation index|Compare a lab result with its group|sdi
+x Your lab's mean 102; m Group mean 100; s Group standard deviation 4
+i SDI = (x-m)/s
+r Meaning = band(abs((x-m)/s),[1.25,"Fine"],[1.5,"Look into it"],[2,"Limited"],["Not acceptable"])
+? 0.5
+|Pooled standard deviation|Join the spread of two groups|pooled-standard-deviation
+s First standard deviation 5; n First group size 30; t Second standard deviation 6; m Second group size 40
+p Pooled standard deviation = sqrt(((n-1)*s^2+(m-1)*t^2)/(n+m-2))
+? 5.595
+|Five star rating|Find the mean of star ratings|five-star-rating
+e 5 stars 40; d 4 stars 20; c 3 stars 5; b 2 stars 3; a 1 star 2
+r Rating = (5*e+4*d+3*c+2*b+a)/(a+b+c+d+e)
+n Ratings = a+b+c+d+e
+? 4.329
+|Qualitative variation|Find how evenly groups are filled|index-of-qualitative-variation
+f People in each group #20,30,50
+: n = sum(f)
+q Index = (enough(f),f.length/(f.length-1)*(1-sum(f.map(x=>(x/n)^2))))
+? 0.93
+|Simpson's diversity index|Find how varied a place is|simpsons-diversity-index
+f How many of each kind #10,20,30
+: n = sum(f)
+D Diversity (1 − D) = 1-sum(f.map(x=>x*(x-1)))/(n*(n-1))
+r Reciprocal (1/D) = n*(n-1)/sum(f.map(x=>x*(x-1)))
+? 0.6215
+|Shannon entropy|Find the information in a list of chances|shannon-entropy
+p Chances or counts #0.5,0.25,0.25
+: q = p.filter(x=>x>0).map(x=>x/sum(p))
+H Entropy [bits] = -sum(q.map(x=>x*log2(x)))
+n In nats = -sum(q.map(x=>x*log(x)))
+? 1.5
+|Proportion constant|Find k in y = kx from data|constant-of-proportionality
+x x values #2,4,6; y y values #5,10,15
+k Constant = (pairs(x,y),y[0]/x[0])
+r Always the same? = x.every((v,i)=>abs(y[i]/v-y[0]/x[0])<1e-9*abs(y[0]/x[0])) ? "Yes, y grows with x" : "No"
+? 2.5
+|Pie chart percentage|Turn values into shares of a pie|pie-chart-percentage pie-chart-angle
+a Values #25,40,35
+p Shares = a.map(x=>num(x/sum(a)*100,4)+"%").join(", ")
+g Angles = a.map(x=>num(x/sum(a)*360,4)+"°").join(", ")
+? 25%, 40%, 35%
+
+@statistics.tests shieldCheck #be185d
+|Confidence interval 90%|Find a 90% confidence interval|90-confidence-interval
+m Mean 50; s Standard deviation 10; n Sample size 100
+r Interval = `${num(m-ninv(0.95)*s/sqrt(n))} to ${num(m+ninv(0.95)*s/sqrt(n))}`
+e Margin of error = ninv(0.95)*s/sqrt(n)
+? 48.3551 to 51.6449
+|Confidence interval 95%|Find a 95% confidence interval|95-confidence-interval
+m Mean 50; s Standard deviation 10; n Sample size 100
+r Interval = `${num(m-ninv(0.975)*s/sqrt(n))} to ${num(m+ninv(0.975)*s/sqrt(n))}`
+e Margin of error = ninv(0.975)*s/sqrt(n)
+? 48.04 to 51.96
+|Confidence interval 99%|Find a 99% confidence interval|99-confidence-interval
+m Mean 50; s Standard deviation 10; n Sample size 100
+r Interval = `${num(m-ninv(0.995)*s/sqrt(n))} to ${num(m+ninv(0.995)*s/sqrt(n))}`
+e Margin of error = ninv(0.995)*s/sqrt(n)
+? 47.4242 to 52.5758
+|Margin of error|Find how far a poll can be off|margin-of-error sampling-error
+p Share in the poll [%] 50; n People asked 1000; c Confidence [%] 95; N? Whole population 1000000
+e Margin of error [%] = ninv(0.5+c/200)*sqrt(p/100*(1-p/100)/n)*sqrt((N-n)/(N-1))*100
+? 3.0975
+|Standard error|Find the standard error of a mean|standard-error standard-deviation-sample-mean
+s Standard deviation 10; n Sample size 25
+e Standard error = s/sqrt(n)
+? 2
+|Point estimate|Guess a rate from a sample|point-estimate
+x Successes 8; n Tries 10; c Confidence [%] 95
+: z = ninv(0.5+c/200)
+p Plain rate (maximum likelihood) = x/n
+w Wilson = (x+z^2/2)/(n+z^2)
+l Laplace = (x+1)/(n+2)
+j Jeffrey = (x+0.5)/(n+1)
+? 0.8
+|Critical value|Find the critical value for a test|critical-value
+k Test {z|t|Chi-square|F}; a Significance level 0.05; s Sides {Two-sided|Right side|Left side}; d? Degrees of freedom 10; e? Second degrees of freedom, for F 20
+: f = {z:p=>ninv(p),t:p=>tinv(p,d),"Chi-square":p=>chiinv(p,d),F:p=>finv(p,d,e)}[k]
+r Critical value = s[0]==="T" ? (k==="z"||k==="t" ? `±${num(f(1-a/2))}` : `${num(f(a/2))} and ${num(f(1-a/2))}`) : num(f(s[0]==="R" ? 1-a : a))
+? ±1.95996
+|Degrees of freedom|Find the degrees of freedom of a test|degrees-of-freedom
+k Test {One sample|Two samples, same spread|Two samples, other spread|Chi-square table|ANOVA}; n First size, rows or groups 12; m? Second size, columns or all values 15; s? First variance 4; t? Second variance 9
+d Degrees of freedom = k==="One sample" ? n-1 : k==="Two samples, same spread" ? n+m-2 : k==="Two samples, other spread" ? (s/n+t/m)^2/((s/n)^2/(n-1)+(t/m)^2/(m-1)) : k==="Chi-square table" ? (n-1)*(m-1) : n-1
+w Second one, for ANOVA = k==="ANOVA" ? m-n : "Not needed"
+? 11
+|Z-test|Test a mean when the spread is known|z-test hypothesis-testing
+x Sample mean 52; m Mean to test 50; s Known standard deviation 8; n Sample size 64; k Other idea {Different|Larger|Smaller}
+: z0 = (x-m)/(s/sqrt(n))
+z z = z0
+p p-value = k==="Different" ? 2*(1-ncdf(abs(z0))) : k==="Larger" ? 1-ncdf(z0) : ncdf(z0)
+r At the 5% level = (k==="Different" ? 2*(1-ncdf(abs(z0))) : k==="Larger" ? 1-ncdf(z0) : ncdf(z0))<0.05 ? "A real difference" : "No clear difference"
+? 2
+|T-test|Test one, two or paired groups|t-test
+k Test {Two groups, other spread (Welch)|Two groups, same spread|Paired}; a First group #5.1,4.9,6.2,5.8,5.5; b Second group #4.1,4.5,5.0,4.3,4.8
+: n = (enough(a),enough(b),a.length)
+: m = b.length
+: D = k==="Paired" ? (pairs(a,b),a.map((x,i)=>x-b[i])) : []
+: v = k==="Paired" ? n-1 : k.includes("same") ? n+m-2 : (variance(a)/n+variance(b)/m)^2/((variance(a)/n)^2/(n-1)+(variance(b)/m)^2/(m-1))
+: t0 = k==="Paired" ? mean(D)/(sd(D)/sqrt(n)) : k.includes("same") ? (mean(a)-mean(b))/sqrt((ss(a)+ss(b))/(n+m-2)*(1/n+1/m)) : (mean(a)-mean(b))/sqrt(variance(a)/n+variance(b)/m)
+t t = t0
+d Degrees of freedom = v
+p p-value, two-sided = 2*(1-tcdf(abs(t0),v))
+r At the 5% level = 2*(1-tcdf(abs(t0),v))<0.05 ? "A real difference" : "No clear difference"
+? 3.3607
+|T-statistic|Find t for one sample|t-statistic
+x Sample mean 52; m Mean to test 50; s Sample standard deviation 8; n Sample size 25
+t t = (x-m)/(s/sqrt(n))
+p p-value, two-sided = 2*(1-tcdf(abs((x-m)/(s/sqrt(n))),n-1))
+? 1.25
+|F-statistic|Compare the spread of two groups|f-statistic
+s First variance 25; n First group size 21; t Second variance 10; m Second group size 16
+F F = s/t
+p p-value, right side = 1-fcdf(s/t,n-1,m-1)
+? 2.5
+|A/B test|Compare two versions of a page|ab-test
+a Visitors of A 1000; x Sales from A 50; b Visitors of B 1000; y Sales from B 72
+: P = (x+y)/(a+b)
+: z0 = (y/b-x/a)/sqrt(P*(1-P)*(1/a+1/b))
+u B is better by [%] = (y/b/(x/a)-1)*100
+p p-value, two-sided = 2*(1-ncdf(abs(z0)))
+r Answer = 2*(1-ncdf(abs(z0)))<0.05 ? (z0>0 ? "B wins" : "A wins") : "No clear winner yet"
+z z = z0
+? 44
+|Power analysis|Find the sample size or power of a test|power-analysis
+d Effect size (Cohen's d) 0.5; a Significance level 0.05; w Wanted power [%] 80
+n People in each group = ceil(2*((ninv(1-a/2)+ninv(w/100))/d)^2)
+o People for a one group test = ceil(((ninv(1-a/2)+ninv(w/100))/d)^2)
+! Uses the normal curve. A t-test needs about one person more in each group.
+? 63
+|Bonferroni correction|Fix the level when you run many tests|bonferroni-correction
+a Significance level 0.05; n Tests 10
+b Level for each test = a/n
+s Šidák level = 1-(1-a)^(1/n)
+f Chance of a false alarm without it [%] = (1-(1-a)^n)*100
+? 0.005
+|Fisher's exact test|Test a small two by two table|fishers-exact-test
+a First row, first 3; b First row, second 1; c Second row, first 1; d Second row, second 3
+: n = a+b+c+d
+: P = x=>comb(a+b,x)*comb(c+d,a+c-x)/comb(n,a+c)
+: X = [...Array(min(a+b,a+c)-max(0,a-d)+1).keys()].map(i=>i+max(0,a-d))
+p p-value, two-sided = sum(X.map(P).filter(q=>q<=P(a)*(1+1e-9)))
+g One-sided, this many or more = sum(X.filter(x=>x>=a).map(P))
+o Odds ratio = b*c ? a*d/(b*c) : "Not defined"
+? 0.4857
+|McNemar's test|Compare yes or no answers in pairs|mcnemars-test
+b Yes then no 15; c No then yes 5
+x Chi-square = (b-c)^2/(b+c)
+p p-value = 1-chicdf((b-c)^2/(b+c),1)
+e With correction, p-value = 1-chicdf((abs(b-c)-1)^2/(b+c),1)
+? 5
+|Mann-Whitney U test|Compare two groups by rank|u-test wilcoxon-rank-sum-test
+a First group #12,15,18,20,22; b Second group #10,11,13,14,16
+: n = a.length
+: m = b.length
+: R = sum(ranks([...a,...b]).slice(0,n))
+: U = R-n*(n+1)/2
+: z0 = (U-n*m/2)/sqrt(n*m*(n+m+1)/12)
+u U = min(U,n*m-U)
+w Rank sum of the first group = R
+z z = z0
+p p-value, two-sided, about = 2*(1-ncdf(abs(z0)))
+? 4
+|Normal approximation|Use the normal curve for many tries|normal-approximation
+n Tries 100; p Chance each [%] 40; a From 35; b To 45
+: m = n*p/100
+: s = sqrt(n*p/100*(1-p/100))
+P Chance [%] = (ncdf((b+0.5-m)/s)-ncdf((a-0.5-m)/s))*100
+u Mean = m
+v Standard deviation = s
+? 73.85
+|Process capability|Find Cp and Cpk of a process|process-capability-index
+U Upper limit 10.5; L Lower limit 9.5; m Mean 10.1; s Standard deviation 0.1
+c Cpk = min(U-m,m-L)/(3*s)
+p Cp = (U-L)/(6*s)
+r Meaning = band(min(U-m,m-L)/(3*s),[1,"Not capable"],[1.33,"Just capable"],["Capable"])
+? 1.333
+
+@statistics.relation trendingUp #15803d
+|Correlation|Find how two lists move together|correlation pearson-correlation
+x First list #1,2,3,4,5; y Second list #2,4,5,4,5
+r Pearson correlation = (pairs(x,y),corr(x,y))
+s Spearman correlation = corr(ranks(x),ranks(y))
+q R² = corr(x,y)^2
+p p-value = {const r=corr(x,y),n=x.length;return 2*(1-tcdf(abs(r)*sqrt((n-2)/(1-r*r)),n-2));}
+? 0.7746
+|Spearman's rank correlation|Compare two lists by order|spearmans-rank-correlation
+x First list #10,20,30,40,50; y Second list #1,3,2,5,4
+r Spearman correlation = (pairs(x,y),corr(ranks(x),ranks(y)))
+? 0.8
+|Covariance|Find how two lists change together|covariance
+x First list #1,2,3,4,5; y Second list #2,4,5,4,5
+c Sample covariance = (pairs(x,y),cov(x,y))
+p Population covariance = cov(x,y)*(x.length-1)/x.length
+? 1.5
+|Coefficient of determination|Find R² of a straight line|coefficient-of-determination
+x x values #1,2,3,4,5; y y values #2,4,5,4,5
+r R² = (pairs(x,y),corr(x,y)^2)
+? 0.6
+|Matthews correlation|Score a yes or no predictor|matthews-correlation-coefficient
+a True yes 90; b False yes 10; c False no 5; d True no 95
+m MCC = (a*d-b*c)/sqrt((a+b)*(a+c)*(d+b)*(d+c))
+? 0.8511
+|Youden index|Score a medical or other test|youden-index
+s Finds true cases [%] 90; p Clears others [%] 85
+J Youden index = s/100+p/100-1
+? 0.75
+|Linear regression|Fit a line with errors and a forecast|linear-regression
+x x values #1,2,3,4,5; y y values #2,4,5,4,5; g? Guess y at x 6
+: p = polyfit(x,y,1)
+: s = sqrt(sum(y.map((v,i)=>(v-polyval(p,x[i]))^2))/(x.length-2))
+r Line = `y = ${poly(p.map(v=>round(v,8)))}`
+q R² = r2(y,x.map(v=>polyval(p,v)))
+f y at that x = polyval(p,g)
+e Error of the slope = s/sqrt(ss(x))
+? y = 0.6x + 2.2
+|Quadratic regression|Fit a parabola to data|quadratic-regression
+x x values #0,1,2,3; y y values #1,3,9,19; g? Guess y at x 4
+: p = polyfit(x,y,2)
+r Curve = `y = ${poly(p.map(v=>round(v,8)))}`
+q R² = r2(y,x.map(v=>polyval(p,v)))
+f y at that x = polyval(p,g)
+? y = 2x^2 + 1
+|Cubic regression|Fit a cubic curve to data|cubic-regression
+x x values #0,1,2,3,4; y y values #1,2,9,28,65; g? Guess y at x 5
+: p = polyfit(x,y,3)
+r Curve = `y = ${poly(p.map(v=>round(v,8)))}`
+q R² = r2(y,x.map(v=>polyval(p,v)))
+f y at that x = polyval(p,g)
+? y = x^3 + 1
+|Quartic regression|Fit a fourth power curve to data|quartic-regression
+x x values #-2,-1,0,1,2,3; y y values #16,1,0,1,16,81; g? Guess y at x 4
+: p = polyfit(x,y,4)
+r Curve = `y = ${poly(p.map(v=>round(v,7)))}`
+q R² = r2(y,x.map(v=>polyval(p,v)))
+f y at that x = polyval(p,g)
+? y = x^4
+|Polynomial regression|Fit a curve of any degree|polynomial-regression
+x x values #0,1,2,3,4; y y values #1,3,9,19,33; n Degree {2|1|3|4|5|6}; g? Guess y at x 5
+: p = polyfit(x,y,+n)
+r Curve = `y = ${poly(p.map(v=>round(v,7)))}`
+q R² = r2(y,x.map(v=>polyval(p,v)))
+f y at that x = polyval(p,g)
+? y = 2x^2 + 1
+|Exponential regression|Fit a growth curve to data|exponential-regression
+x x values #0,1,2,3; y y values #2,6,18,54; g? Guess y at x 4
+: p = (need(y.every(v=>v>0),"Every y must be above 0."),polyfit(x,y.map(v=>log(v)),1))
+r Curve = `y = ${num(exp(p[1]))} × ${num(exp(p[0]))}^x`
+q R² = r2(y.map(v=>log(v)),x.map(v=>polyval(p,v)))
+f y at that x = exp(polyval(p,g))
+? y = 2 × 3^x
+|Residuals|Find how far points are from the line|residual
+x x values #1,2,3,4,5; y y values #2,4,5,4,5
+: p = polyfit(x,y,1)
+s Sum of squared residuals = sum(y.map((v,i)=>(v-polyval(p,x[i]))^2))
+table Residuals = table(["x","y","Line","Residual"],x.map((v,i)=>[v,y[i],round(polyval(p,v),6),round(y[i]-polyval(p,v),6)]))
+? 2.4
+|Residual standard error|Find the typical miss of a line|rse
+x x values #1,2,3,4,5; y y values #2,4,5,4,5
+e Residual standard error = {const p=polyfit(x,y,1);return sqrt(sum(y.map((v,i)=>(v-polyval(p,x[i]))^2))/(x.length-2));}
+? 0.8944
+|Mean squared error|Score guesses against real values|mse
+a Real values #3,5,2.5,7; b Guesses #2.5,5,4,8
+: E = (pairs(a,b),a.map((x,i)=>x-b[i]))
+m Mean squared error = mean(E.map(x=>x*x))
+r Root of it (RMSE) = sqrt(mean(E.map(x=>x*x)))
+d Mean absolute error = mean(E.map(x=>abs(x)))
+? 0.875
+
+@statistics.errors target #b45309
+|Absolute uncertainty|Turn a percent error into a real one|absolute-uncertainty uncertainty
+v Measured value 25; r Relative uncertainty [%] 2
+u Absolute uncertainty = v*r/100
+i Range = `${num(v-v*r/100)} to ${num(v+v*r/100)}`
+? 0.5
+|Relative error|Compare an error with the real value|relative-error
+a Measured 9.7; b Real value 10
+r Relative error [%] = abs(a-b)/abs(b)*100
+d Absolute error = abs(a-b)
+? 3
+|Error propagation|Find the error of a sum or product|error-propagation
+k Sum {X + Y|X − Y|X × Y|X ÷ Y}; x X 10; a Error of X 0.2; y Y 5; b Error of Y 0.1
+v Result = k.includes("+") ? x+y : k.includes("−") ? x-y : k.includes("×") ? x*y : x/y
+e Error of the result = k.includes("+")||k.includes("−") ? hypot(a,b) : k.includes("×") ? abs(x*y)*hypot(a/x,b/y) : abs(x/y)*hypot(a/x,b/y)
+? 15
+|False positives|Find the chance a positive test is right|false-positive
+p People who have it [%] 1; s Test finds it [%] 95; q Test clears others [%] 90
+: t = p/100*s/100
+: f = (1-p/100)*(1-q/100)
+r A positive result is right [%] = t/(t+f)*100
+w False alarms for each 1,000 people = f*1000
+? 8.756
+
+@statistics.odds dice #7c3aed
+|Combinations with repetition|Count picks when you can pick again|combinations-with-repetition
+n Things 5; k Picked 3
+C Combinations = comb(int(n)+int(k)-1,k)
+? 35
+|Permutations with repetition|Count orders when you can pick again|permutation-with-repetition
+n Things 10; k Picked 4
+P Permutations = int(n)^int(k)
+? 10000
+|OR probability|Find the chance of one event or the other|or-probability
+a Chance of the first [%] 30; b Chance of the second [%] 40; k Events {Independent|Can not both happen}
+P Chance of one or both [%] = k==="Independent" ? a+b-a*b/100 : a+b
+? 58
+|Probability as a fraction|Turn a chance into a fraction and odds|probability-fraction
+a Good outcomes 3; b All outcomes 8
+f Fraction = frac(a/b)
+p Percent [%] = a/b*100
+o Odds for = `${a/gcd(int(a),int(b)-a)} to ${(b-a)/gcd(a,b-a)}`
+? 3/8
+|Decimal odds|Turn decimal odds into others|decimal-odds
+d Decimal odds 2.5
+p Chance they imply [%] = 100/d
+f Fractional odds = frac(d-1)
+m Moneyline = d>=2 ? "+"+num((d-1)*100) : num(-100/(d-1))
+? 40
+|Fractional odds|Turn fractional odds into others|fractional-odds
+f Fractional odds "3/2"
+d Decimal odds = unfrac(f)+1
+p Chance they imply [%] = 100/(unfrac(f)+1)
+m Moneyline = unfrac(f)>=1 ? "+"+num(unfrac(f)*100) : num(-100/unfrac(f))
+? 2.5
+|Moneyline odds|Turn American odds into others|moneyline-odds
+m Moneyline -150
+d Decimal odds = m>0 ? m/100+1 : 100/abs(m)+1
+p Chance they imply [%] = 100/(m>0 ? m/100+1 : 100/abs(m)+1)
+f Fractional odds = frac(m>0 ? m/100 : 100/abs(m))
+? 1.6667
+|Venn diagram|Find every part of two or three groups|venn-diagram
+a In the first 30; b In the second 25; c In both 10; n? Everyone 60
+u In one or both = a+b-c
+x Only the first = a-c
+y Only the second = b-c
+z In neither = n-(a+b-c)
+? 45
+random-decimal-generator|Random decimal generator|Make random decimal numbers|decimal-random-number-generator
+a From 0; b To 1; n How many 5; d? Decimal places 4
+r Numbers = [...Array(clamp(int(n),1,1000)).keys()].map(()=>(a+random()*(b-a)).toFixed(clamp(int(d),0,12))).join(", ")

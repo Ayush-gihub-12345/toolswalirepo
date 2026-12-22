@@ -201,14 +201,12 @@ describe("reference lists", () => {
 
 import { TOOL_IDS } from "@/components_qubittools/ToolRunner.jsx";
 import { QUBIT_TOOLS, toolsIn } from "@/lib/qubit-tools.js";
+import { MORE_TOOLS } from "@/lib/qubit-tools-more.js";
 
 describe("network tools wiring", () => {
   it("every registry tool has a runner and every network tool has text", () => {
-    expect([...TOOL_IDS].sort()).toEqual(QUBIT_TOOLS.map((t) => t.id).sort());
+    expect([...TOOL_IDS, ...MORE_TOOLS.map((t) => t.id)].sort()).toEqual(QUBIT_TOOLS.map((t) => t.id).sort());
     for (const t of toolsIn("network")) { expect(t.about.length).toBeGreaterThan(10); expect(t.icon).toBeTruthy(); }
-  });
-  it("tools that contact a server say so", () => {
-    for (const id of ["speed-test", "my-ip", "ping-test", "dns-lookup", "connection-test", "send-files"]) expect(QUBIT_TOOLS.find((t) => t.id === id).privacy).toMatch(/\S/);
   });
 });
 

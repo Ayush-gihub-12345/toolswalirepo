@@ -1,0 +1,500 @@
+@health.heart heart #dc2626
+cha2ds2-vasc-score|CHA₂DS₂-VASc score|Find the yearly stroke risk with atrial fibrillation|cha2ds2-vasc
++ Heart failure:1 | High blood pressure:1 | Age {Under 65:0|65 to 74:1|75 or more:2} | Diabetes:1 | Past stroke, mini stroke or clot:2 | Vascular disease (heart attack, leg arteries):1 | Sex {Male:0|Female:1}
+s Score = T
+r Stroke risk a year, without treatment = `${[0,1.3,2.2,3.2,4,6.7,9.8,9.6,6.7,15.2][T]}%`
+? 0
+|HAS-BLED score|Find the bleeding risk on blood thinners|has-bled
++ High blood pressure that is not controlled:1 | Kidney disease:1 | Liver disease:1 | Past stroke:1 | Past major bleeding:1 | INR often out of range:1 | Age over 65:1 | Takes aspirin or painkillers like ibuprofen:1 | Eight or more drinks a week:1
+s Score = T
+r Bleeding risk = band(T,[1,"Low, about 1% a year"],[3,"Medium, about 2 to 4% a year"],["High: needs care and regular checks"])
+? 0
+|HEART score|Find the risk of a heart problem with chest pain|heart-score
++ Story {Not suspicious:0|Partly suspicious:1|Very suspicious:2} | ECG {Normal:0|Small changes:1|Clear ST changes:2} | Age {Under 45:0|45 to 64:1|65 or more:2} | Risk factors {None:0|1 or 2:1|3 or more, or known artery disease:2} | Troponin {Normal:0|1 to 3 times the limit:1|More than 3 times:2}
+s Score = T
+r Risk in six weeks = band(T,[4,"Low, about 1.7%"],[7,"Medium, about 17%"],["High, about 50 to 65%"])
+! New chest pain is an emergency: call for help at once.
+? 0
+|TIMI score for STEMI|Find the 30-day risk after a STEMI heart attack|timi-stemi
++ Age {Under 65:0|65 to 74:2|75 or more:3} | Diabetes, high blood pressure or angina:1 | Upper blood pressure under 100:3 | Heart rate over 100:2 | Signs of heart failure (Killip 2 to 4):2 | Weight under 67 kg:1 | Front wall STEMI or left bundle branch block:1 | More than 4 hours to treatment:1
+s Score = T
+r Risk of death in 30 days [%] = [0.8,1.6,2.2,4.4,7.3,12.4,16.1,23.4,26.8,35.9][min(9,T)]
+? 0
+|TIMI score for unstable angina|Find the two-week risk with unstable angina or NSTEMI|timi-ua-nstemi
++ Age 65 or more:1 | Three or more heart risk factors:1 | Known narrowing of 50% or more:1 | Aspirin in the last 7 days:1 | Two or more angina attacks in 24 hours:1 | ST changes on the ECG:1 | Raised heart markers:1
+s Score = T
+r Risk in 14 days [%] = [4.7,4.7,8.3,13.2,19.9,26.2,40.9,40.9][T]
+? 0
+|GRACE score|Find the risk after an acute coronary syndrome|grace
+a Age [years] 60; h Heart rate [bpm] 80; b Upper blood pressure [mmHg] 130; c Creatinine [mg/dL] 1; k Heart failure signs {None (Killip 1):0|Crackles in the lungs (2):20|Fluid in the lungs (3):39|Shock (4):59}; x Cardiac arrest on arrival {No:0|Yes:39}; t ST changes {No:0|Yes:28}; e Raised heart markers {No:0|Yes:14}
+s Score = band(a,[30,0],[40,8],[50,25],[60,41],[70,58],[80,75],[90,91],[100])+band(h,[50,0],[70,3],[90,9],[110,15],[150,24],[200,38],[46])+band(b,[80,58],[100,53],[120,43],[140,34],[160,24],[200,10],[0])+band(c,[0.4,1],[0.8,4],[1.2,7],[1.6,10],[2,13],[4.01,21],[28])+k+x+t+e
+r Risk of death in hospital = band(s,[109,"Low, under 1%"],[141,"Medium, 1 to 3%"],["High, over 3%"])
+? 108
+|Heart disease risk|Find your 10-year risk of heart and artery disease|framingham-risk cvd-risk
+g Sex {Male|Female}; a Age, 30 to 74 [years] 55; c Total cholesterol [mg/dL] 213; h HDL cholesterol [mg/dL] 50; b Upper blood pressure [mmHg] 120; t Takes blood pressure medicine {No|Yes}; s Smokes {No:0|Yes:1}; d Diabetes {No:0|Yes:1}
+: m = g==="Male"
+: L = m ? 3.06117*log(a)+1.1237*log(c)-0.93263*log(h)+(t==="Yes" ? 1.99881 : 1.93303)*log(b)+0.65451*s+0.57367*d : 2.32888*log(a)+1.20904*log(c)-0.70833*log(h)+(t==="Yes" ? 2.82263 : 2.76157)*log(b)+0.52873*s+0.69154*d
+R 10-year risk [%] = (1-(m ? 0.88936^exp(L-23.9802) : 0.95012^exp(L-26.1931)))*100
+r Meaning = band(R,[6,"Low"],[20,"Medium"],["High"])
+! From the Framingham Heart Study.
+|Heart age|Find how old your arteries are|arterial-age
+g Sex {Male|Female}; a Age, 30 to 74 [years] 50; c Total cholesterol [mg/dL] 220; h HDL cholesterol [mg/dL] 45; b Upper blood pressure [mmHg] 140; t Takes blood pressure medicine {No|Yes}; s Smokes {No:0|Yes:1}; d Diabetes {No:0|Yes:1}
+: m = g==="Male"
+: x = m ? 1.1237*log(c/180)-0.93263*log(h/45)+(t==="Yes" ? 1.99881 : 1.93303)*log(b)-1.93303*log(125)+0.65451*s+0.57367*d : 1.20904*log(c/180)-0.70833*log(h/45)+(t==="Yes" ? 2.82263 : 2.76157)*log(b)-2.76157*log(125)+0.52873*s+0.69154*d
+A Heart age [years] = a*exp(x/(m ? 3.06117 : 2.32888))
+D Older than you by [years] = a*exp(x/(m ? 3.06117 : 2.32888))-a
+! The age at which someone with healthy numbers has your risk. From the Framingham Heart Study.
+|Revised cardiac risk index|Find the heart risk of an operation|rcri
++ High-risk operation (chest, belly or main arteries):1 | Heart disease from narrow arteries:1 | Past heart failure:1 | Past stroke or mini stroke:1 | Diabetes on insulin:1 | Creatinine over 2 mg/dL:1
+s Score = T
+r Risk of a major heart problem [%] = [3.9,6,10.1,15][min(3,T)]
+? 0
+|Duke treadmill score|Find the heart risk from a treadmill test|duke-score etg
+t Exercise time, Bruce test [min] 9; d Largest ST change [mm] 0; a Chest pain {None:0|Some:1|It stopped the test:2}
+s Score = t-5*d-4*a
+r Risk = band(t-5*d-4*a,[-10,"High: about 65% live 5 years"],[5,"Medium: about 90% live 5 years"],["Low: about 97% live 5 years"])
+? 9
+|DAPT score|See if longer treatment after a stent may help|dapt
++ Age {Under 65:0|65 to 74:-1|75 or more:-2} | Smokes:1 | Diabetes:1 | Heart attack now:1 | Past heart attack or stent:1 | Stent under 3 mm:1 | Paclitaxel stent:1 | Heart failure or weak heart:2 | Stent in a vein graft:2
+s Score = T
+r Meaning = T>=2 ? "Longer treatment may help more than it harms" : "Longer treatment may harm more than it helps"
+? 0
+|DASI|Find your fitness from daily activities|dasi
++ Look after yourself (eat, dress, wash):2.75 | Walk indoors:1.75 | Walk a block or two on flat ground:2.75 | Climb stairs or a hill:5.5 | Run a short distance:8 | Light housework:2.7 | Medium housework (vacuum, carry shopping):3.5 | Heavy housework (scrub, move furniture):8 | Garden work:4.5 | Sexual relations:5.25 | Medium sports (dancing, doubles tennis):6 | Hard sports (swimming, football, skiing):7.5
+s DASI score = T
+v Peak oxygen use [mL/kg/min] = 0.43*T+9.6
+m Fitness in METs = (0.43*T+9.6)/3.5
+? 0
+|Metabolic syndrome|Check the five signs of metabolic syndrome|metabolic-syndrome
+g Sex {Male|Female}; w Waist [cm] 105; t Triglycerides [mg/dL] 160; h HDL cholesterol [mg/dL] 38; b Upper blood pressure [mmHg] 125; d Lower blood pressure [mmHg] 80; s Fasting blood sugar [mg/dL] 98
+n Signs found = (w>(g==="Male" ? 102 : 88))+(t>=150)+(h<(g==="Male" ? 40 : 50))+(b>=130||d>=85)+(s>=100)
+r Result = n>=3 ? "Metabolic syndrome: 3 or more signs" : "Fewer than 3 signs"
+? 3
+@health.emergency alertTriangle #b91c1c
+|Glasgow coma scale|Find how awake a person is|gcs
++ Eyes open {By themselves:4|To a voice:3|To pressure:2|Not at all:1} | Speech {Makes sense:5|Confused:4|Words only:3|Sounds only:2|None:1} | Movement {Follows orders:6|Reaches to the pain:5|Pulls away:4|Bends abnormally:3|Straightens:2|None:1}
+s Score = T
+r Meaning = band(T,[9,"Severe"],[13,"Moderate"],["Mild"])
+? 15
+|Revised trauma score|Find how badly hurt a person is|revised-trauma-score
+g Glasgow coma scale 15; b Upper blood pressure [mmHg] 120; r Breaths a minute 16
+: G = band(g,[4,0],[6,1],[9,2],[13,3],[4])
+: B = band(b,[1,0],[50,1],[76,2],[90,3],[4])
+: R = r>29 ? 3 : band(r,[1,0],[6,1],[10,2],[4])
+s Score = 0.9368*G+0.7326*B+0.2908*R
+t Triage score (0 to 12) = G+B+R
+? 7.8408
+|Injury severity score|Find the injury severity score|iss
+a Worst area, grade 0 to 6 3; b Second area, grade 0 to 6 2; c Third area, grade 0 to 6 0
+: q = [a,b,c]
+s Score = max(...q)>=6 ? 75 : a^2+b^2+c^2
+r Meaning = band(s,[9,"Minor"],[16,"Moderate"],[25,"Serious"],["Severe"])
+! Grades are from the abbreviated injury scale. Use the three worst body areas.
+? 13
+|qSOFA score|Check quickly for danger from an infection|q-sofa
++ 22 breaths a minute or more:1 | Not fully awake or confused:1 | Upper blood pressure 100 or less:1
+s Score = T
+r Meaning = T>=2 ? "High risk: urgent check for sepsis" : "Not high risk by this test"
+? 0
+|Sepsis check (SIRS)|Check the signs of a strong body reaction to infection|sepsis
+x Infection known or suspected {No|Yes}; o Organ trouble or low blood pressure {No|Yes}
++ Temperature over 38 °C or under 36 °C:1 | Heart rate over 90:1 | More than 20 breaths a minute:1 | White cells over 12 or under 4 (×10⁹/L):1
+r Meaning = T<2 ? "Fewer than two signs" : x==="No" ? "SIRS: look for the cause" : o==="No" ? "Sepsis is possible: see a doctor at once" : "Severe sepsis is possible: this is an emergency"
+s Signs = T
+? Fewer than two signs
+|SOFA score|Find how well the organs work in intensive care|sofa-score
++ Lungs, PaO₂/FiO₂ {400 or more:0|300 to 399:1|200 to 299:2|100 to 199 with a ventilator:3|Under 100 with a ventilator:4} | Platelets (×10⁹/L) {150 or more:0|100 to 149:1|50 to 99:2|20 to 49:3|Under 20:4} | Bilirubin (mg/dL) {Under 1.2:0|1.2 to 1.9:1|2 to 5.9:2|6 to 11.9:3|12 or more:4} | Blood pressure {MAP 70 or more:0|MAP under 70:1|Low dose vasopressor:2|Medium dose:3|High dose:4} | Glasgow coma scale {15:0|13 to 14:1|10 to 12:2|6 to 9:3|Under 6:4} | Creatinine (mg/dL) {Under 1.2:0|1.2 to 1.9:1|2 to 3.4:2|3.5 to 4.9:3|5 or more:4}
+s Score = T
+r Risk of death in hospital = band(T,[7,"Under 10%"],[10,"15 to 20%"],[13,"40 to 50%"],[15,"50 to 60%"],["Over 80%"])
+? 0
+|APACHE II score|Find how ill a person is in the first day of intensive care|apache-ii
+t Temperature [°C] 37; m Mean arterial pressure [mmHg] 85; h Heart rate [bpm] 85; r Breaths a minute 16; f Oxygen given (FiO₂) [%] 21; o Arterial oxygen, PaO₂ [mmHg] 90; A? A-a gradient, if FiO₂ is 50% or more [mmHg] 0; p Arterial pH 7.4; n Sodium [mmol/L] 140; k Potassium [mmol/L] 4; c Creatinine [mg/dL] 1; u Sudden kidney failure {No:1|Yes:2}; e Hematocrit [%] 40; w White cells [×10⁹/L] 8; g Glasgow coma scale 15; a Age [years] 50; x Serious long-term illness {No:0|Yes, after a planned operation:2|Yes, otherwise:5}
+s Score = band(t,[30,4],[32,3],[34,2],[36,1],[38.5,0],[39,1],[41,3],[4])+band(m,[50,4],[70,2],[110,0],[130,2],[160,3],[4])+band(h,[40,4],[55,3],[70,2],[110,0],[140,2],[180,3],[4])+band(r,[6,4],[10,2],[12,1],[25,0],[35,1],[50,3],[4])+(f>=50 ? band(A,[200,0],[350,2],[500,3],[4]) : band(o,[55,4],[61,3],[71,1],[0]))+band(p,[7.15,4],[7.25,3],[7.33,2],[7.5,0],[7.6,1],[7.7,3],[4])+band(n,[111,4],[120,3],[130,2],[150,0],[155,1],[160,2],[180,3],[4])+band(k,[2.5,4],[3,2],[3.5,1],[5.5,0],[6,1],[7,3],[4])+u*band(c,[0.6,2],[1.5,0],[2,2],[3.5,3],[4])+band(e,[20,4],[30,2],[46,0],[50,1],[60,2],[4])+band(w,[1,4],[3,2],[15,0],[20,1],[40,2],[4])+15-g+band(a,[45,0],[55,2],[65,3],[75,5],[6])+x
+r Risk of death in hospital, about = band(s,[5,"4%"],[10,"8%"],[15,"15%"],[20,"25%"],[25,"40%"],[30,"55%"],[35,"75%"],["85%"])
+? 2
+|SAPS II score|Find the risk in intensive care from the first day|saps-ii
+a Age [years] 55; h Heart rate [bpm] 90; b Upper blood pressure [mmHg] 120; t Temperature 39 °C or more {No:0|Yes:3}; g Glasgow coma scale 15; v? PaO₂/FiO₂, only with a ventilator [mmHg] 0; u Urine in a day [L] 1.5; n Blood urea nitrogen [mg/dL] 15; w White cells [×10⁹/L] 9; k Potassium [mmol/L] 4; s Sodium [mmol/L] 140; c Bicarbonate [mmol/L] 24; l Bilirubin [mg/dL] 1; x Long-term illness {None:0|Cancer that has spread:9|Blood cancer:10|AIDS:17}; y Came in for {A planned operation:0|Medical care:6|An emergency operation:8}
+S Score = band(a,[40,0],[60,7],[70,12],[75,15],[80,16],[18])+band(h,[40,11],[70,2],[120,0],[160,4],[7])+band(b,[70,13],[100,5],[200,0],[2])+t+band(g,[6,26],[9,13],[11,7],[14,5],[0])+(v>0 ? band(v,[100,11],[200,9],[6]) : 0)+band(u,[0.5,11],[1,4],[0])+band(n,[28,0],[84,6],[10])+band(w,[1,12],[20,0],[3])+band(k,[3,3],[5,0],[3])+band(s,[125,5],[145,0],[1])+band(c,[15,6],[20,3],[0])+band(l,[4,0],[6,4],[9])+x+y
+r Risk of death in hospital [%] = 100/(1+exp(7.7631-0.0737*S-0.9971*log(S+1)))
+? 7
+mews-calculator|Early warning score (MEWS)|Spot a patient who is getting worse|mews-score
+b Upper blood pressure [mmHg] 120; h Heart rate [bpm] 80; r Breaths a minute 14; t Temperature [°C] 37; a State {Awake:0|Answers a voice:1|Answers pain:2|No answer:3}
+s Score = band(b,[71,3],[81,2],[101,1],[200,0],[2])+band(h,[40,2],[51,1],[101,0],[111,1],[130,2],[3])+band(r,[9,2],[15,0],[21,1],[30,2],[3])+(t<35||t>=38.5 ? 2 : 0)+a
+r Meaning = band(s,[3,"Low risk"],[5,"Watch closely"],["Urgent help is needed"])
+? 0
+|Aldrete score|See if a patient is ready to leave the recovery room|aldrete-score
++ Moves {All four limbs:2|Two limbs:1|None:0} | Breathing {Deep breath and cough:2|Shallow or hard:1|Not by themselves:0} | Blood pressure compared with before {Within 20%:2|Within 20 to 50%:1|More than 50% apart:0} | Awake {Fully:2|Wakes to a voice:1|No answer:0} | Oxygen {Over 92% on room air:2|Needs oxygen for 90%:1|Under 90% with oxygen:0}
+s Score = T
+r Meaning = T>=9 ? "Ready to leave the recovery room" : "Not ready yet"
+? 10
+|NEDOCS|Find how crowded an emergency department is|nedocs
+p Patients in the department 40; b Department beds 30; a Waiting for a hospital bed 5; h Hospital beds 300; v Patients on ventilators 1; l Longest wait for a hospital bed [h] 6; w Wait of the last patient given a bed [h] 1.5
+s Score = clamp(85.8*p/b+600*a/h+13.4*v+0.93*l+5.64*w-20,0,200)
+r Meaning = band(s,[21,"Not busy"],[61,"Busy"],[101,"Very busy, not overcrowded"],[141,"Overcrowded"],[181,"Severely overcrowded"],["Dangerously overcrowded"])
+? 131.8
+|PECARN rule|See if a child with a head injury may need a scan|pecarn
+a Age {2 years or older|Under 2 years}
++ Glasgow coma scale under 15 or not acting normally:10 | Signs of a skull fracture:10 | Passed out (5 seconds or more under age 2):1 | Vomiting (age 2 and over) or a scalp swelling not at the front (under 2):1 | Hard blow to the head:1 | Strong headache (age 2 and over) or a parent says the child is not acting normally (under 2):1
+r Result = T>=10 ? "Higher risk (about 4%): a scan is advised" : T>0 ? "Some risk (about 0.9%): watch the child or scan" : "Very low risk: a scan is not advised"
+! Any head injury in a child with drowsiness, vomiting or a fit needs a doctor at once.
+? Very low risk: a scan is not advised
+|Time of death|Estimate the hours since death from body temperature|time-of-death
+t Body temperature [°F] 90; n? Normal temperature [°F] 98.4
+h Hours since death [h] = (n-t)/1.5
+! The Glaister rule. It is rough: clothes, body size and the room change the result.
+? 5.6
+|Burn fluid (Parkland)|Find the fluid used after a large burn|parkland-formula
+w Weight [kg] 70; b Burned skin [%] 30; f Fluid for each kg and percent [mL] 4
+V Fluid in 24 hours [mL] = f*w*b
+a In the first 8 hours [mL/h] = f*w*b/2/8
+c In the next 16 hours [mL/h] = f*w*b/2/16
+! For trained staff. The first 8 hours count from the time of the burn.
+? 8400
+@health.lungs activity #0284c7
+|CURB-65 score|Find the risk from pneumonia|curb
++ Confused:1 | Blood urea nitrogen over 19 mg/dL (urea over 7 mmol/L):1 | 30 breaths a minute or more:1 | Upper blood pressure under 90, or lower 60 or less:1 | Age 65 or more:1
+s Score = T
+r Risk of death in 30 days [%] = [0.6,2.7,6.8,14,27.8,27.8][T]
+m Usual place of care = band(T,[2,"Home"],[3,"Hospital"],["Hospital, perhaps intensive care"])
+? 0
+|Pneumonia severity index|Find the risk class of pneumonia|psi
+a Age [years] 60; g Sex {Male:0|Female:-10}
++ Lives in a nursing home:10 | Cancer:30 | Liver disease:20 | Heart failure:10 | Past stroke:10 | Kidney disease:10 | Confused:20 | 30 breaths a minute or more:20 | Upper blood pressure under 90:20 | Temperature under 35 °C or 40 °C or more:15 | Heart rate 125 or more:10 | Arterial pH under 7.35:30 | Blood urea nitrogen 30 mg/dL or more:20 | Sodium under 130 mmol/L:20 | Blood sugar 250 mg/dL or more:10 | Hematocrit under 30%:10 | Oxygen under 60 mmHg or 90%:10 | Fluid around the lung:10
+s Points = a+g+T
+r Risk class = band(a+g+T,[71,"Class 1 or 2: under 1% risk"],[91,"Class 3: about 3% risk"],[131,"Class 4: about 8% risk"],["Class 5: about 29% risk"])
+? 60
+|Wells score for PE|Find how likely a clot in the lung is|wells-pe
++ Signs of a leg clot:3 | No other cause is more likely:3 | Heart rate over 100:1.5 | Bed rest or an operation in the last 4 weeks:1.5 | Past clot in a leg or lung:1.5 | Coughs up blood:1 | Cancer:1
+s Score = T
+r Chance = band(T,[2,"Low"],[6.5,"Medium"],["High"])
+t Two groups = T>4 ? "Lung clot likely" : "Lung clot unlikely"
+! Sudden breathlessness or chest pain is an emergency.
+? 0
+|Revised Geneva score|Find how likely a clot in the lung is|revised-geneva-score
++ Age over 65:1 | Past clot in a leg or lung:3 | Operation or broken bone in the last month:2 | Cancer:2 | Pain in one leg:3 | Coughs up blood:2 | Heart rate {Under 75:0|75 to 94:3|95 or more:5} | Pain on pressing a leg vein and swelling on one side:4
+s Score = T
+r Chance = band(T,[4,"Low, about 8%"],[11,"Medium, about 28%"],["High, about 74%"])
+? 0
+|PERC rule|See if a lung clot can be ruled out without tests|perc
++ Age 50 or more:1 | Heart rate 100 or more:1 | Oxygen under 95%:1 | One swollen leg:1 | Coughs up blood:1 | Operation or injury in the last 4 weeks:1 | Past clot in a leg or lung:1 | Takes estrogen:1
+r Result = T===0 ? "If a doctor also thinks the risk is low, no more tests are needed" : "The rule cannot rule out a clot"
+s Yes answers = T
+? If a doctor also thinks the risk is low, no more tests are needed
+|Padua score|Find the clot risk of a patient in hospital|padua-score
++ Active cancer:3 | Past clot:3 | Cannot move about:3 | Known clotting problem:3 | Injury or operation in the last month:2 | Age 70 or more:1 | Heart or lung failure:1 | Heart attack or stroke now:1 | Infection or rheumatic disease:1 | BMI 30 or more:1 | Takes hormones:1
+s Score = T
+r Clot risk = T>=4 ? "High, about 11%" : "Low, about 0.3%"
+? 0
+|BODE index|Find the outlook with COPD|bode-index
++ FEV₁ {65% or more:0|50 to 64%:1|36 to 49%:2|35% or less:3} | Walk in 6 minutes {350 m or more:0|250 to 349 m:1|150 to 249 m:2|149 m or less:3} | Breathlessness {Only with hard exercise:0|On hills:0|Slower than others:1|Stops after 100 m:2|When dressing:3} | BMI {Over 21:0|21 or less:1}
+s Score = T
+r Live 4 years or more, about [%] = band(T,[3,80],[5,67],[7,57],[18])
+? 0
+|STOP-BANG score|Find your risk of sleep apnea|stop-bang
++ You snore loudly:1 | You feel tired in the day:1 | Someone saw you stop breathing:1 | High blood pressure:1 | BMI over 35:1 | Age over 50:1 | Neck over 40 cm:1 | Male:1
+s Score = T
+r Risk = band(T,[3,"Low"],[5,"Medium"],["High: ask for a sleep test"])
+? 0
+|AHI|Find how strong sleep apnea is|ahi
+a Breathing stops in the night 30; h Shallow breaths in the night 40; t Time asleep [h] 7
+x Events an hour = (a+h)/t
+r Meaning = band((a+h)/t,[5,"Normal"],[15,"Mild"],[30,"Moderate"],["Severe"])
+? 10
+|Light's criteria|Find the type of fluid around a lung|lights-criteria
+p Fluid protein [g/dL] 4; q Blood protein [g/dL] 7; l Fluid LDH [U/L] 250; m Blood LDH [U/L] 300; u? Normal upper limit of blood LDH [U/L] 222
+r Fluid type = p/q>0.5||l/m>0.6||l>u*2/3 ? "Exudate" : "Transudate"
+a Protein ratio = p/q
+b LDH ratio = l/m
+? Exudate
+|Centor score|Find how likely a sore throat is strep|centor
++ Age {15 to 44:0|3 to 14:1|45 or more:-1} | White spots or swollen tonsils:1 | Sore lymph nodes at the front of the neck:1 | Fever over 38 °C:1 | No cough:1
+s Score = T
+r Chance of strep = band(T,[1,"1 to 2.5%"],[2,"5 to 10%"],[3,"11 to 17%"],[4,"28 to 35%"],["51 to 53%"])
+? 0
+@health.digestion droplet #a16207
+|Child-Pugh score|Find how well a damaged liver works|child-pugh
++ Bilirubin {Under 2 mg/dL:1|2 to 3:2|Over 3:3} | Albumin {Over 3.5 g/dL:1|2.8 to 3.5:2|Under 2.8:3} | INR {Under 1.7:1|1.7 to 2.3:2|Over 2.3:3} | Fluid in the belly {None:1|Some:2|A lot:3} | Confusion from the liver {None:1|Mild:2|Strong:3}
+s Score = T
+r Class = band(T,[7,"A: 1-year survival about 100%"],[10,"B: about 80%"],["C: about 45%"])
+? 5
+|MELD score|Find how urgent a liver transplant is|meld
+b Bilirubin [mg/dL] 2; i INR 1.5; c Creatinine [mg/dL] 1.2; n Sodium [mmol/L] 135; d Dialysis twice in the last week {No|Yes}
+: q = d==="Yes" ? 4 : clamp(c,1,4)
+: M = round((0.957*log(q)+0.378*log(max(1,b))+1.12*log(max(1,i))+0.643)*10)
+: N = clamp(n,125,137)
+s MELD score = clamp(M,6,40)
+t MELD-Na score = clamp(M>11 ? round(M+1.32*(137-N)-0.033*M*(137-N)) : M,6,40)
+r Risk of death in 3 months, about = band(M,[10,"2%"],[20,"6%"],[30,"20%"],[40,"53%"],["71%"])
+? 15
+|APRI|Find the chance of liver scarring|apri
+a AST [U/L] 60; u Normal upper limit of AST [U/L] 40; p Platelets [×10⁹/L] 180
+s APRI = a/u*100/p
+r Meaning = band(a/u*100/p,[0.5,"Scarring is unlikely"],[1.5,"Not clear"],["Marked scarring is likely"])
+? 0.8333
+|FIB-4|Find the chance of liver scarring from four values|fib-4
+a Age [years] 50; s AST [U/L] 40; l ALT [U/L] 40; p Platelets [×10⁹/L] 200
+f FIB-4 = a*s/(p*sqrt(l))
+r Meaning = band(a*s/(p*sqrt(l)),[1.3,"Advanced scarring is unlikely"],[2.67,"Not clear: more tests may help"],["Advanced scarring is likely"])
+? 1.581
+|NAFLD fibrosis score|Find the chance of scarring with a fatty liver|nafld-fibrosis-score
+a Age [years] 50; b BMI 30; d Diabetes or raised blood sugar {No:0|Yes:1}; s AST [U/L] 40; l ALT [U/L] 40; p Platelets [×10⁹/L] 220; m Albumin [g/dL] 4.2
+f Score = -1.675+0.037*a+0.094*b+1.13*d+0.99*s/l-0.013*p-0.66*m
+r Meaning = band(f,[-1.455,"Advanced scarring is unlikely"],[0.676,"Not clear"],["Advanced scarring is likely"])
+? -1.647
+|Fatty liver index (HSI)|Find the chance of a fatty liver|hsi
+l ALT [U/L] 30; s AST [U/L] 25; b BMI 28; g Sex {Male:0|Female:2}; d Diabetes {No:0|Yes:2}
+h HSI = 8*l/s+b+g+d
+r Meaning = band(8*l/s+b+g+d,[30,"Fatty liver is unlikely"],[36,"Not clear"],["Fatty liver is likely"])
+? 37.6
+|Maddrey's discriminant function|Find how severe alcoholic hepatitis is|discriminant-function
+p Prothrombin time [s] 18; c Normal prothrombin time [s] 12; b Bilirubin [mg/dL] 8
+d Score = 4.6*(p-c)+b
+r Meaning = 4.6*(p-c)+b>=32 ? "Severe" : "Not severe"
+? 35.6
+|Lille score|See if treatment works in alcoholic hepatitis|lille-score
+a Age [years] 50; l Albumin at the start [g/L] 30; b Bilirubin at the start [µmol/L] 200; B Bilirubin on day 7 [µmol/L] 120; c Creatinine over 115 µmol/L {No:0|Yes:1}; p Prothrombin time [s] 18
+: R = 3.19-0.101*a+0.147*l+0.0165*(b-B)-0.206*c-0.0065*b-0.0096*p
+s Lille score = exp(-R)/(1+exp(-R))
+r Meaning = exp(-R)/(1+exp(-R))>=0.45 ? "The treatment is not working well" : "The treatment is working"
+|SAAG|Find the cause of fluid in the belly|saag
+a Blood albumin [g/dL] 3.2; f Fluid albumin [g/dL] 1.5
+s SAAG [g/dL] = a-f
+r Meaning = a-f>=1.1 ? "High pressure in the liver vein is likely" : "Another cause is likely"
+? 1.7
+|Alvarado score|Find how likely appendicitis is|alvarado
++ Pain moved to the lower right:1 | No wish to eat:1 | Feels sick or vomits:1 | Pain when pressing the lower right belly:2 | Pain when letting go:1 | Temperature over 37.3 °C:1 | White cells over 10 (×10⁹/L):2 | More than 75% neutrophils:1
+s Score = T
+r Chance = band(T,[5,"Unlikely"],[7,"Possible"],[9,"Probable"],["Very probable"])
+! Strong belly pain needs a doctor at once.
+? 0
+|Crohn's disease activity index|Find how active Crohn's disease is|cdai
+s Loose stools in 7 days 10; p Belly pain, 7 days added (0 to 3 a day) 5; w Feeling, 7 days added (0 good to 4 terrible) 5; e Other signs (joints, eyes, skin, fever) 0; d Takes medicine for diarrhoea {No:0|Yes:1}; m Mass in the belly {None:0|Unsure:2|Clear:5}; g Sex {Male:47|Female:42}; h Hematocrit [%] 42; k Weight now [kg] 70; n Usual weight [kg] 72
+c CDAI = 2*s+5*p+7*w+20*e+30*d+10*m+6*max(0,g-h)+(1-k/n)*100
+r Meaning = band(c,[150,"Quiet"],[220,"Mild"],[450,"Moderate"],["Severe"])
+? 112.8
+@health.brain lightbulb #7c3aed
+|Depression check (PHQ-9)|Check for signs of depression over the last two weeks|depression-phq
++ Little interest or fun in doing things {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Feeling down or hopeless {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Trouble with sleep {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Tired or little energy {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Poor appetite or eating too much {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Feeling bad about yourself {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Trouble keeping your mind on things {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Moving or speaking slowly, or being restless {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Thoughts of being better off dead or of hurting yourself {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3}
+s Score = T
+r Meaning = band(T,[5,"Few or no signs"],[10,"Mild"],[15,"Moderate"],[20,"Moderately severe"],["Severe"])
+h What to do = q9>0 ? "Please talk to someone today. Call your local crisis line or emergency number, or go to someone you trust." : T>=10 ? "Talk to a doctor about how you feel." : "If the feelings stay, talk to a doctor."
+? 0
+|Anxiety check (GAD-7)|Check for signs of anxiety over the last two weeks|gad-7
++ Feeling nervous or on edge {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Not able to stop worrying {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Worrying too much about different things {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Trouble relaxing {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | So restless it is hard to sit still {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Easily annoyed {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Afraid that something awful might happen {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3}
+s Score = T
+r Meaning = band(T,[5,"Few or no signs"],[10,"Mild"],[15,"Moderate"],["Severe"])
+? 0
+|EPDS score meaning!|Read the total of the Edinburgh postnatal depression scale|epds
+s Your total (0 to 30) 9; q The question about harming yourself {Never|Any other answer}
+r Meaning = band(s,[10,"Depression is less likely"],[13,"Depression is possible: talk to your doctor or midwife"],["Depression is likely: see your doctor or midwife soon"])
+h What to do = q==="Never" ? "If you feel low for more than two weeks, ask for help." : "Please talk to someone today. Call your local crisis line or emergency number."
+? Depression is less likely
+|Epworth sleepiness score meaning!|Read the total of the Epworth sleepiness scale|epworth-sleepiness-scale pediatric-epworth-sleepiness-scale
+s Your total (0 to 24) 9
+r Meaning = band(s,[11,"Normal sleepiness"],[13,"Mild extra sleepiness"],[16,"Moderate extra sleepiness"],["Severe extra sleepiness: see a doctor"])
+? Normal sleepiness
+|Fatigue severity score meaning!|Read the total of the fatigue severity scale|fatigue-severity-scale
+s Your total for nine answers (9 to 63) 36
+m Average = s/9
+r Meaning = s>=36 ? "Strong tiredness: talk to a doctor" : "Tiredness is not strong by this test"
+? 4
+|Alcohol check (AUDIT-C)|Check your drinking with three questions|audit-c addiction
+g Sex {Male:4|Female:3}
++ How often do you drink? {Never:0|Monthly or less:1|2 to 4 times a month:2|2 to 3 times a week:3|4 or more times a week:4} | How many drinks on such a day? {1 or 2:0|3 or 4:1|5 or 6:2|7 to 9:3|10 or more:4} | How often 6 or more at once? {Never:0|Less than monthly:1|Monthly:2|Weekly:3|Daily or nearly:4}
+s Score = T
+r Meaning = T>=g ? "Your drinking may harm your health" : "Lower risk"
+? 0
+|AUDIT score meaning!|Read the total of the ten-question alcohol test|audit-test
+s Your total (0 to 40) 6
+r Meaning = band(s,[8,"Low risk"],[16,"Risky drinking: cut down"],[20,"Harmful drinking: talk to a doctor"],["You may depend on alcohol: get help from a doctor"])
+! Do not stop suddenly after heavy daily drinking. It can be dangerous without a doctor.
+? Low risk
+|DUDIT score meaning!|Read the total of the drug use test|dudit
+s Your total (0 to 44) 3; g Sex {Male:6|Female:2}
+r Meaning = s>=25 ? "You may depend on drugs: get help from a doctor" : s>=g ? "Your drug use may cause harm" : "Lower risk"
+? Lower risk
+|CAGE questions|Check your drinking with four questions|cage-questionnaire
++ Have you felt you should cut down?:1 | Have people annoyed you by criticising your drinking?:1 | Have you felt guilty about drinking?:1 | Have you needed a drink in the morning?:1
+s Yes answers = T
+r Meaning = T>=2 ? "A drinking problem is likely: talk to a doctor" : T===1 ? "Think about how much you drink" : "No sign from these questions"
+? 0
+|Nicotine dependence|Find how strongly you depend on cigarettes|fagerstrom-test-for-nicotine-dependence
++ First cigarette after waking {After an hour:0|31 to 60 minutes:1|6 to 30 minutes:2|Within 5 minutes:3} | Hard not to smoke where it is not allowed:1 | Hardest to give up is the first one in the morning:1 | Cigarettes a day {10 or fewer:0|11 to 20:1|21 to 30:2|31 or more:3} | You smoke more in the first hours of the day:1 | You smoke even when ill in bed:1
+s Score = T
+r Dependence = band(T,[3,"Very low"],[5,"Low"],[6,"Medium"],[8,"High"],["Very high"])
+? 0
+|CIWA score meaning!|Read the total of the alcohol withdrawal scale|ciwa
+s Total (0 to 67) 6
+r Withdrawal = band(s,[9,"Very mild"],[16,"Mild to moderate"],[21,"Strong"],["Severe: risk of fits and confusion"])
+! Shaking, fits or confusion after stopping alcohol is an emergency.
+? Very mild
+|BIMS score meaning!|Read the total of a short memory test|bims
+s Total (0 to 15) 13
+r Meaning = band(s,[8,"Severe memory trouble"],[13,"Some memory trouble"],["No sign of trouble"])
+? No sign of trouble
+|NIH stroke scale|Find how severe a stroke is|nih-stroke
++ Awake {Fully:0|Drowsy:1|Needs strong stimulation:2|Only reflexes:3} | Knows month and age {Both:0|One:1|Neither:2} | Closes eyes and fist when asked {Both:0|One:1|Neither:2} | Eye movement {Normal:0|Partly weak:1|Eyes forced to one side:2} | Sight {Normal:0|Part missing:1|Half missing:2|Blind:3} | Face {Normal:0|Slightly weak:1|Partly weak:2|Fully weak:3} | Left arm {No drift:0|Drifts:1|Some effort:2|Cannot lift:3|No movement:4} | Right arm {No drift:0|Drifts:1|Some effort:2|Cannot lift:3|No movement:4} | Left leg {No drift:0|Drifts:1|Some effort:2|Cannot lift:3|No movement:4} | Right leg {No drift:0|Drifts:1|Some effort:2|Cannot lift:3|No movement:4} | Shaky limb control {None:0|One limb:1|Two limbs:2} | Feeling {Normal:0|Partly lost:1|Lost:2} | Language {Normal:0|Mild trouble:1|Severe trouble:2|Cannot speak or understand:3} | Speech {Clear:0|Slurred:1|Cannot be understood:2} | Ignores one side {No:0|Partly:1|Fully:2}
+s Score = T
+r Meaning = band(T,[1,"No stroke signs"],[5,"Minor"],[16,"Moderate"],[21,"Moderate to severe"],["Severe"])
+! A drooping face, a weak arm or slurred speech is an emergency: call for help at once.
+? 0
+|ICH score|Find the outlook after bleeding in the brain|ich
++ Glasgow coma scale {13 to 15:0|5 to 12:1|3 to 4:2} | Blood volume 30 mL or more:1 | Blood in the brain chambers:1 | Bleeding in the lower back of the brain:1 | Age 80 or more:1
+s Score = T
+r Risk of death in 30 days [%] = [0,13,26,72,97,100,100][T]
+? 0
+|Brain bleed volume|Find the volume of a brain bleed on a scan|ich-volume
+a Longest width [cm] 4; b Width across it [cm] 3; c Height [cm] 3; s Shape {Round or oval:2|Uneven:3}
+V Volume [mL] = a*b*c/s
+? 18
+@health.care users #0f766e
+|Apgar score|Check a baby just after birth|apgar-score
++ Colour {Pink all over:2|Pink with blue hands and feet:1|Blue or pale:0} | Heart rate {100 or more:2|Under 100:1|None:0} | Face when touched {Cries or pulls away:2|Grimace:1|No reaction:0} | Movement {Active:2|Some:1|Limp:0} | Breathing {Strong cry:2|Weak or slow:1|None:0}
+s Score = T
+r Meaning = band(T,[4,"Needs help at once"],[7,"Needs some help"],["Doing well"])
+? 10
+|Braden score|Find the risk of pressure sores|braden-score
++ Feels pressure {No trouble:4|A little less:3|Much less:2|Not at all:1} | Skin is wet {Rarely:4|Sometimes:3|Often:2|Always:1} | Activity {Walks often:4|Walks sometimes:3|Sits in a chair:2|Stays in bed:1} | Moves in bed {Freely:4|A little less:3|Very little:2|Not at all:1} | Eating {Very well:4|Enough:3|Probably too little:2|Very little:1} | Rubbing and sliding {No problem:3|Possible:2|Yes:1}
+s Score = T
+r Risk = band(T,[10,"Very high"],[13,"High"],[15,"Medium"],[19,"Mild"],["No special risk"])
+? 23
+|Morse fall scale|Find a patient's risk of falling|morse-fall-scale
++ Fell in the last 3 months:25 | Has a second illness:15 | Walking help {None, or a nurse helps:0|Crutches, stick or frame:15|Holds on to furniture:30} | Has a drip:20 | Walk {Normal:0|Weak:10|Poor:20} | Forgets what they cannot do:15
+s Score = T
+r Risk = band(T,[25,"Low"],[45,"Medium"],["High"])
+? 0
+|Barthel index|Find how much help a person needs each day|barthel-index
++ Eating {Alone:10|With help:5|Not able:0} | Bath or shower {Alone:5|With help:0} | Washing face, hair and teeth {Alone:5|With help:0} | Dressing {Alone:10|With help:5|Not able:0} | Bowel control {Always:10|Mostly:5|No:0} | Bladder control {Always:10|Mostly:5|No:0} | Using the toilet {Alone:10|With help:5|Not able:0} | Bed to chair {Alone:15|A little help:10|A lot of help:5|Not able:0} | Walking on flat ground {Alone 50 m:15|With one person:10|In a wheelchair alone:5|Not able:0} | Stairs {Alone:10|With help:5|Not able:0}
+s Score = T
+r Meaning = band(T,[21,"Needs help with everything"],[61,"Needs a lot of help"],[91,"Needs some help"],[100,"Needs a little help"],["Independent"])
+? 100
+|Berg balance score meaning!|Read the total of the Berg balance test|berg-balance-test
+s Total (0 to 56) 45
+r Meaning = band(s,[21,"High fall risk: a wheelchair may be needed"],[41,"Medium fall risk: walking needs help"],["Low fall risk"])
+? Low fall risk
+|Tinetti score meaning!|Read the total of the Tinetti walking and balance test|tinetti
+b Balance part (0 to 16) 14; g Walking part (0 to 12) 11
+s Total = b+g
+r Fall risk = band(b+g,[19,"High"],[25,"Medium"],["Low"])
+? 25
+|Frailty|Check five signs of frailty|frailty-index
++ Lost more than 4.5 kg in a year without trying:1 | Feels worn out most days:1 | Weak grip:1 | Walks slowly:1 | Does little activity:1
+s Signs = T
+r Meaning = band(T,[1,"Not frail"],[3,"At risk of frailty"],["Frail"])
+? 0
+|Charlson comorbidity index|Find how much other illnesses add to risk|cci
++ Age {Under 50:0|50 to 59:1|60 to 69:2|70 to 79:3|80 or more:4} | Past heart attack:1 | Heart failure:1 | Leg artery disease:1 | Past stroke or mini stroke:1 | Dementia:1 | COPD:1 | Connective tissue disease:1 | Stomach ulcer:1 | Liver disease {None:0|Mild:1|Moderate or severe:3} | Diabetes {None or diet only:0|No damage:1|With organ damage:2} | Paralysis on one side:2 | Moderate or severe kidney disease:2 | Cancer {None:0|In one place:2|Has spread:6} | Leukemia:2 | Lymphoma:2 | AIDS:6
+s Index = T
+r Estimated 10-year survival [%] = 100*0.983^exp(T*0.9)
+? 0
+|SNAPPE-II score|Find the risk of a very ill newborn|snap-score
++ Lowest mean blood pressure {30 or more:0|20 to 29:9|Under 20:19} | Lowest temperature {Over 35.6 °C:0|35 to 35.6 °C:8|Under 35 °C:15} | PO₂ (mmHg) divided by FiO₂ (%) {2.5 or more:0|1 to 2.49:5|0.3 to 0.99:16|Under 0.3:28} | Lowest pH {7.2 or more:0|7.1 to 7.19:7|Under 7.1:16} | More than one fit:19 | Urine (mL/kg/h) {1 or more:0|0.1 to 0.9:5|Under 0.1:18} | Birth weight {1000 g or more:0|750 to 999 g:10|Under 750 g:17} | Small for the week of birth:12 | Apgar under 7 at 5 minutes:18
+s Score = T
+r Risk = band(T,[20,"Low"],[40,"Medium"],[60,"High"],["Very high"])
+? 0
+|Finnegan score meaning!|Read a newborn's withdrawal score|finnegan-nas
+a First score 6; b? Second score 6; c? Third score 6
+m Average = (a+b+c)/3
+r Meaning = min(a,b,c)>=8||(a>=12&&b>=12)||(b>=12&&c>=12) ? "Treatment is usually considered" : "Keep watching and scoring"
+? 6
+@health.conditions shieldCheck #be123c
+|Diabetes risk|Find your chance of type 2 diabetes in ten years|risk-dm
++ Age {Under 45:0|45 to 54:2|55 to 64:3|Over 64:4} | BMI {Under 25:0|25 to 30:1|Over 30:3} | Waist {Men under 94 cm, women under 80 cm:0|Men 94 to 102 cm, women 80 to 88 cm:3|Larger:4} | Less than 30 minutes of activity a day:2 | Fruit or vegetables not every day:1 | Takes blood pressure medicine:2 | High blood sugar found before:5 | Family with diabetes {None:0|Grandparent, aunt, uncle or cousin:3|Parent, brother, sister or child:5}
+s Score = T
+r Chance in 10 years = band(T,[7,"About 1 in 100"],[12,"About 1 in 25"],[15,"About 1 in 6"],[21,"About 1 in 3"],["About 1 in 2"])
+? 0
+|Osteoporosis risk|Find who should have a bone scan|osteoporosis-risk-score
+w Weight [kg] 60; a Age [years] 60
+s OST score = 0.2*(w-a)
+r Risk = band(0.2*(w-a),[-4,"High"],[-1,"Medium"],["Low"])
+! Made for women after the menopause.
+? 0
+|Kidney failure risk|Find the chance of kidney failure in 2 and 5 years|kidney-failure-risk
+a Age [years] 60; g Sex {Male:1|Female:0}; e eGFR [mL/min] 35; u Urine albumin to creatinine [mg/g] 300
+: L = -0.2201*(a/10-7.036)+0.2467*(g-0.5642)-0.5567*(e/5-7.222)+0.451*(log(u)-5.137)
+r In 5 years [%] = (1-0.924^exp(L))*100
+t In 2 years [%] = (1-0.975^exp(L))*100
+! For an eGFR under 60. Uses the four-value equation for North America.
+|4Ts score|Find how likely heparin caused low platelets|4ts-score
++ Platelet fall {Over 50% and lowest 20 or more:2|30 to 50%, or lowest 10 to 19:1|Under 30%, or lowest under 10:0} | Timing {Day 5 to 10, or within a day after recent heparin:2|After day 10, or not clear:1|Before day 4 without recent heparin:0} | Clot {New clot or skin damage:2|Possible or growing clot:1|None:0} | Other cause {None:2|Possible:1|Clear:0}
+s Score = T
+r Chance = band(T,[4,"Low, under 5%"],[6,"Medium, about 14%"],["High, about 64%"])
+? 8
+|DIC score|Find the chance of a clotting breakdown|dic-syndrome
++ Platelets (×10⁹/L) {Over 100:0|50 to 100:1|Under 50:2} | D-dimer or similar {Normal:0|Raised:2|Very high:3} | Prothrombin time longer by {Under 3 s:0|3 to 6 s:1|Over 6 s:2} | Fibrinogen {Over 1 g/L:0|1 g/L or less:1}
+s Score = T
+r Meaning = T>=5 ? "Fits overt DIC: test daily" : "Not overt DIC: test again in 1 to 2 days"
+? 0
+|Gout diagnosis|Find how likely joint pain is gout|gout-diagnosis
++ Male:2 | Has had joint attacks before:2 | Started within a day:0.5 | The joint is red:1 | Big toe joint:2.5 | High blood pressure or heart disease:1.5 | Uric acid over 5.88 mg/dL:3.5
+s Score = T
+r Gout is = band(T,[4.5,"Unlikely"],[8,"Possible: test the joint fluid"],["Likely"])
+? 0
+|LRINEC score|Find the risk of a dangerous soft tissue infection|lrinec-score
++ CRP 150 mg/L or more:4 | White cells (×10⁹/L) {Under 15:0|15 to 25:1|Over 25:2} | Hemoglobin {Over 13.5 g/dL:0|11 to 13.5:1|Under 11:2} | Sodium under 135 mmol/L:2 | Creatinine over 1.6 mg/dL:2 | Blood sugar over 180 mg/dL:1
+s Score = T
+r Risk = band(T,[6,"Low, under 50%"],[8,"Medium, 50 to 75%"],["High, over 75%"])
+! Severe pain with fast spreading redness is an emergency, whatever the score.
+? 0
+|TI-RADS|Find the class of a thyroid lump on ultrasound|tirads
++ Inside {Fluid or sponge-like:0|Mixed:1|Solid:2} | Brightness {Black:0|Bright or same as the gland:1|Dark:2|Very dark:3} | Shape {Wider than tall:0|Taller than wide:3} | Edge {Smooth or not clear:0|Wavy or uneven:2|Grows out of the gland:3} | Bright spots {None or comet tails:0|Large calcium:1|Calcium at the edge:2|Tiny bright dots:3}
+s Points = T
+r Class = band(T,[2,"TR1: benign"],[3,"TR2: not suspicious"],[4,"TR3: mildly suspicious"],[7,"TR4: moderately suspicious"],["TR5: highly suspicious"])
+? 0
+|Bladder cancer (EORTC)|Find the chance that bladder cancer comes back|eortc-bladder-cancer
+n Tumours {1|2 to 7|8 or more}; d Largest 3 cm or more {No:0|Yes:3}; p Came back before {First time|Up to once a year|More than once a year}; t Reaches the layer below (T1) {No:0|Yes:1}; c Carcinoma in situ {No:0|Yes:1}; g Grade {G1|G2|G3}
+: R = {"1":0,"2 to 7":3,"8 or more":6}[n]+d+{"First time":0,"Up to once a year":2,"More than once a year":4}[p]+t+c+{G1:0,G2:1,G3:2}[g]
+: P = (n==="1" ? 0 : 3)+d+(p==="First time" ? 0 : 2)+4*t+6*c+(g==="G3" ? 5 : 0)
+r Comes back in 5 years [%] = band(R,[1,31],[5,46],[10,62],[78])
+q Grows worse in 5 years [%] = band(P,[1,0.8],[7,6],[14,17],[45])
+s Comeback points = R
+? 31
+|Lymphoma outlook (IPI)|Find the risk group of diffuse large B-cell lymphoma|diffuse-large-b-cell-lymphoma-prognosis
++ Age over 60:1 | Stage 3 or 4:1 | LDH above normal:1 | Needs help in daily life (ECOG 2 or more):1 | More than one place outside the lymph nodes:1
+s Score = T
+r Risk group = band(T,[2,"Low"],[3,"Low to medium"],[4,"Medium to high"],["High"])
+? 0
+|MIPI score|Find the risk group of mantle cell lymphoma|mipi
+a Age [years] 60; e Needs help in daily life (ECOG 2 or more) {No:0|Yes:1}; l LDH [U/L] 220; u Normal upper limit of LDH [U/L] 240; w White cells [×10⁹/L] 7
+s Score = 0.03535*a+0.6978*e+1.367*log10(l/u)+0.9393*log10(w*1000)
+r Risk group = band(s,[5.7,"Low"],[6.2,"Medium"],["High"])
+? 5.68
+|EASI score|Find how strong eczema is|easi-score
+a Head: redness, thickness, scratches and lines added (0 to 12) 3; A Head: area (0 to 6) 1; b Arms: the four added 4; B Arms: area (0 to 6) 2; c Body: the four added 4; C Body: area (0 to 6) 2; d Legs: the four added 4; D Legs: area (0 to 6) 2
+s EASI = 0.1*a*A+0.2*b*B+0.3*c*C+0.4*d*D
+r Meaning = band(s,[0.1,"Clear"],[1.1,"Almost clear"],[7.1,"Mild"],[21.1,"Moderate"],[50.1,"Severe"],["Very severe"])
+! For people aged 8 and over.
+? 7.5
+|SCORAD|Find how strong eczema is with itch and sleep|scorad
+a Skin affected [%] 20; b Strength: six signs added (0 to 18) 6; i Itch (0 to 10) 4; l Lost sleep (0 to 10) 2
+s SCORAD = a/5+7*b/2+i+l
+r Meaning = band(a/5+7*b/2+i+l,[25,"Mild"],[50.1,"Moderate"],["Severe"])
+? 31
+|BASDAI|Find how active ankylosing spondylitis is|basdai
+a Tiredness (0 to 10) 4; b Neck, back or hip pain (0 to 10) 5; c Other joint pain (0 to 10) 2; d Pain on touch (0 to 10) 3; e Morning stiffness, strength (0 to 10) 4; f Morning stiffness, length (0 none to 10 two hours) 4
+s BASDAI = (a+b+c+d+(e+f)/2)/5
+r Meaning = (a+b+c+d+(e+f)/2)/5>=4 ? "Active disease" : "Low activity"
+? 3.6
+|Beighton score|Check how flexible your joints are|beighton-score
++ Little finger bends back past 90° {Neither:0|One hand:1|Both:2} | Thumb touches the forearm {Neither:0|One:1|Both:2} | Elbow bends back past 10° {Neither:0|One:1|Both:2} | Knee bends back past 10° {Neither:0|One:1|Both:2} | Hands flat on the floor with straight knees:1
+s Score = T
+r Meaning = T>=5 ? "Very flexible joints" : "Not very flexible by this test"
+! For adults. Children need 6 or more, and people over 50 need 4 or more.
+? 0
+|HIV testing score|See if an HIV test makes sense|denver-hiv-risk
+a Age {Under 22 or over 60:0|22 to 25, or 55 to 60:4|26 to 32, or 47 to 54:10|33 to 46:12}; g Sex {Female:0|Male:21}
++ Sex between men:22 | Vaginal sex:-10 | Receptive anal sex:8 | Injected drugs:9 | Past HIV test:-4
+s Score = a+g+T
+r Chance = band(a+g+T,[20,"Very low"],[30,"Low"],[40,"Medium"],[50,"High"],["Very high"])
+! Everyone should be tested at least once. Ask at once after a risk: early medicine can prevent infection.
+|Kidney stone passing|Find the chance that a kidney stone passes by itself|kidney-stone
+s Stone size [mm] 5
+p Chance to pass [%] = band(s,[2,87],[5,76],[8,60],[10,48],[25])
+! Fever, constant vomiting or no urine with a stone is an emergency.
+? 60
+|Diet risk|Check your eating habits|diet-risk-score
++ Vegetables fewer than 2 times a day:1 | Fruit fewer than 2 times a day:1 | Sweet drinks most days:1 | Fast food or snacks 2 or more times a week:1 | Red or processed meat most days:1 | Fish less than once a week:1 | White bread and rice instead of whole grain:1 | Adds salt without tasting:1 | Skips meals often:1
+s Points = T
+r Meaning = band(T,[3,"Good habits"],[6,"Some habits to improve"],["Many habits to improve"])
+! A simple list made from common healthy eating advice, not a medical test.
+? 0

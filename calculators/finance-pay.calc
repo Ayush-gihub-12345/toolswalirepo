@@ -1,0 +1,604 @@
+// ---------- pay ----------
+@finance.pay briefcase #0f766e
+|Hourly to salary|Turn hourly pay into yearly pay|hourly-to-annual-salary hourly-to-salary wage-to-salary annual-pay annual-income yearly-wage annual-salary
+h Pay for an hour [$] 20; w Hours a week 40; n? Weeks a year 52
+y Pay a year [$] = h*w*n
+m Pay a month [$] = h*w*n/12
+k Pay a week [$] = h*w
+? 41600
+|Salary to hourly|Turn yearly pay into hourly pay|salary-to-hourly annual-salary-per-hour hourly-wage rate-of-pay money-per-hour
+y Pay a year [$] 52000; w Hours a week 40; n? Weeks a year 52
+h Pay for an hour [$] = y/(w*n)
+d Pay for an 8-hour day [$] = y/(w*n)*8
+? 25
+|Annual to monthly salary|Turn yearly pay into monthly pay|annual-to-monthly-salary monthly-income
+y Pay a year [$] 60000
+m Pay a month [$] = y/12
+w Pay a week [$] = y/52
+? 5000
+|Hourly to monthly income|Turn hourly pay into monthly pay|monthly-income-hourly
+h Pay for an hour [$] 18; w Hours a week 40
+m Pay a month [$] = h*w*52/12
+? 3120
+|Weekly pay|Find your pay for one week|weekly-pay
+h Pay for an hour [$] 20; w Normal hours 40; o? Extra hours 5; k? Extra hours pay × 1.5
+p Pay a week [$] = h*w+h*k*o
+? 950
+|Biweekly pay|Find your pay every two weeks|biweekly-pay
+y Pay a year [$] 52000
+b Pay every two weeks [$] = y/26
+? 2000
+|Semi-monthly pay|Find your pay twice a month|semi-monthly-pay
+y Pay a year [$] 60000
+s Pay twice a month [$] = y/24
+b Every two weeks would be [$] = y/26
+? 2500
+|Hours pay|Find the pay for hours worked|hours-pay wage
+h Pay for an hour [$] 15; n Hours 38; t? Tax and other cuts [%] 0
+p Pay [$] = h*n*(1-t/100)
+? 570
+|Overtime|Find pay with extra hours|overtime overtime-paycheck hourly-to-salary-with-overtime florida-overtime georgia-overtime illinois-overtime new-york-overtime texas-overtime
+h Pay for an hour [$] 20; n Hours this week 48; f? Normal hours 40; k? Extra hours pay × 1.5
+p Pay this week [$] = h*min(n,f)+h*k*max(0,n-f)
+o From extra hours [$] = h*k*max(0,n-f)
+r Pay for an extra hour [$] = h*k
+! US federal law asks for 1.5 times the pay after 40 hours a week for most hourly workers.
+? 1040
+|Time and a half|Find pay at 1.5 times the normal rate|time-and-a-half
+h Pay for an hour [$] 20; n Extra hours 6
+r Time and a half [$] = h*1.5
+t For these hours [$] = h*1.5*n
+d Double time would be [$] = h*2
+? 30
+|California overtime|Find pay with California daily overtime|california-overtime
+h Pay for an hour [$] 20; d Hours each day of the week #10,8,8,13,8,0,0
+: L = d.map(x=>[min(x,8),clamp(x-8,0,4),max(0,x-12)])
+: N = sum(L.map(q=>q[0]))
+: X = max(0,N-40)
+p Pay this week [$] = (need(d.length<8,"Enter up to 7 days."),h*(N-X)+1.5*h*(sum(L.map(q=>q[1]))+X)+2*h*sum(L.map(q=>q[2])))
+o Hours at 1.5 times = sum(L.map(q=>q[1]))+X
+t Hours at 2 times = sum(L.map(q=>q[2]))
+! Working all seven days has its own rule for the seventh day, which is not counted here.
+? 1020
+|Salary with overtime|Find pay a year with extra hours|salary-with-overtime
+y Normal pay a year [$] 52000; w Hours a week 40; o Extra hours a month 10; k? Extra hours pay × 1.5
+p Pay a year [$] = y+y/(52*w)*k*o*12
+e From extra hours [$] = y/(52*w)*k*o*12
+? 56500
+|Pay raise|Find your pay after a raise|pay-raise
+y Pay now [$] 50000; r Raise [%] 4
+n New pay [$] = y*(1+r/100)
+m More a month [$] = y*r/1200
+? 52000
+|Salary and inflation|See if your pay kept up with prices|salary-inflation future-salary
+a Pay then [$] 50000; b Pay now [$] 55000; i Prices rose a year [%] 3; n Years 3
+r Real change [%] = (b/(a*(1+i/100)^n)-1)*100
+k Pay needed to keep up [$] = a*(1+i/100)^n
+? 0.666
+|Prorated salary|Find pay for part of a period|prorated-salary
+y Pay a year [$] 52000; d Days worked 12; t? Workdays in the year 260
+p Pay for these days [$] = y/t*d
+? 2400
+|Gross to net pay|Find pay after tax and other cuts|gross-to-net
+g Pay before cuts [$] 5000; t Tax [%] 20; s? Pension and insurance [%] 8; f? Fixed cuts [$] 0
+n Pay after cuts [$] = g*(1-(t+s)/100)-f
+? 3600
+|Net to gross pay|Find the pay before cuts|net-to-gross
+n Pay after cuts [$] 3600; t Tax [%] 20; s? Pension and insurance [%] 8
+g Pay before cuts [$] = n/(1-(t+s)/100)
+? 5000
+|Man-hours|Find the hours and cost of a job|man-hours
+p People 5; h Hours a day each 8; d Days 10; r? Pay for an hour [$] 25
+m Man-hours = p*h*d
+c Cost [$] = p*h*d*r
+? 400
+|Labor cost|Find what a worker really costs|labor-cost
+h Pay for an hour [$] 20; n Hours a year paid 2080; w? Hours off work 160; t? Taxes [%] 7.65; e? Insurance and other costs a year [$] 5000
+c Cost for each hour worked [$] = (h*n*(1+t/100)+e)/(n-w)
+y Cost a year [$] = h*n*(1+t/100)+e
+? 25.93
+|Full-time equivalent|Turn hours into full-time workers|full-time-equivalent
+f Full-time workers 10; h Hours a week of all part-time workers 120; w? Full-time hours a week 40
+e Full-time equivalent = f+h/w
+? 13
+|Absence percentage|Find the share of days missed|absence-percentage
+a Days missed 6; w People 1; d Workdays each 240
+p Absence [%] = a/(w*d)*100
+? 2.5
+|Bradford factor|Score short and long absences|bradford-factor
+s Times absent 5; d Days absent in total 8
+b Bradford factor = s^2*d
+? 200
+|Attrition rate|Find how many people left|attrition-rate turnover-rate
+l People who left 12; a People at the start 110; b People at the end 90
+r Attrition rate [%] = l/((a+b)/2)*100
+? 12
+|Retention rate of staff|Find how many people stayed|retention-ratio-staff
+a People at the start 100; l Of those, how many left 15
+r Retention rate [%] = (a-l)/a*100
+? 85
+|Job tenure|Find how long someone has worked|tenure
+a First day @2021-03-15; b Last day @2026-03-15
+y Years = round((day(b)-day(a))/365.2425,2)
+m Months = round((day(b)-day(a))/30.436875,1)
+d Days = day(b)-day(a)
+? 5
+|Lifetime earnings|Add up pay over a working life|lifetime-earnings
+y Pay a year now [$] 40000; n Years left to work 40; r Raise a year [%] 2
+t Total [$] = r ? y*((1+r/100)^n-1)/(r/100) : y*n
+l Pay in the last year [$] = y*(1+r/100)^(n-1)
+? 2416079
+|Sabbatical|Plan the money for a long break|sabbatical
+m Months off 6; c Spending a month [$] 2500; t? Travel and other costs [$] 3000; p? Income while off, a month [$] 0; s Months to save 24
+g Needed [$] = m*(c-p)+t
+k Save a month [$] = (m*(c-p)+t)/s
+? 18000
+|Selling leave days|Find the pay for leave you sell|selling-leave-days
+y Pay a year [$] 52000; d Days sold 5; t? Tax [%] 20; w? Workdays in the year 260
+p Pay after tax [$] = y/w*d*(1-t/100)
+g Before tax [$] = y/w*d
+? 800
+|Unpaid work|Find what work at home is worth|unpaid-work
+c Cooking and cleaning, hours a week 14; k Care for others, hours a week 10; o? Other work, hours a week 4; r Pay for an hour if hired [$] 15
+y Worth a year [$] = (c+k+o)*r*52
+w Worth a week [$] = (c+k+o)*r
+? 21840
+|Off days|Find days off left in the year|off-day
+t Days off a year 25; u Used 8; m Months worked 9
+e Earned so far = t*m/12
+l Left to use now = t*m/12-u
+y Left for the year = t-u
+? 18.75
+|Unemployment benefit|Estimate weekly benefit from past pay|unemployment-benefit
+w Pay a week before [$] 900; r Share paid [%] 50; x Highest a week [$] 600; n Weeks 26
+b Benefit a week [$] = min(w*r/100,x)
+t Total [$] = min(w*r/100,x)*n
+! The share, limit and weeks depend on where you live. Look them up and change them here.
+? 450
+|12-hour shift|Find pay for weeks of 12-hour shifts|12-hour-shift
+h Pay for an hour [$] 20; s Shifts this week 4; b? Unpaid break in each shift [h] 0.5; f? Normal hours a week 40; k? Extra hours pay × 1.5
+: H = s*(12-b)
+p Pay this week [$] = h*min(H,f)+h*k*max(0,H-f)
+t Hours paid [h] = H
+? 980
+|VA disability|Combine VA ratings and find the monthly pay|va-disability
+r Ratings [%] #50,30,20
+: C = 100-sorted(r).reverse().reduce((left,x)=>round(left*(1-x/100)),100)
+: R = min(100,round(C/10)*10)
+c Combined rating [%] = (need(r.every(x=>x>=0&&x<=100),"Each rating must be from 0 to 100."),R)
+p Pay a month, living alone with no dependents [US$] = vaPay(R)
+b Before rounding [%] = C
+! Rates from 1 December 2026. From 30% up the pay is higher with a spouse, children or parents. Ratings on both arms or both legs get a little extra, which is not counted here.
+? 70
+|Billable hours|Find the bill for hours worked|billable-hours
+h Hours to bill 32; r Price for an hour [$] 75; a? All hours worked 40
+b Bill [$] = h*r
+u Hours you can bill [%] = h/a*100
+e Earned for each hour worked [$] = h*r/a
+? 2400
+|Consulting fee|Find what to charge for an hour|consulting-fees
+y Pay you want a year [$] 80000; c Costs a year [$] 15000; h Hours to bill a week 25; w Weeks worked 46; p? Profit on top [%] 10
+f Fee for an hour [$] = (y+c)*(1+p/100)/(h*w)
+d Fee for a day [$] = (y+c)*(1+p/100)/(h*w)*8
+? 90.87
+|Bill rate|Find the price to charge for a worker|bill-rate
+p Pay for an hour [$] 30; b Taxes and other costs [%] 20; m Margin wanted [%] 25
+r Bill rate [$] = p*(1+b/100)/(1-m/100)
+g Profit for an hour [$] = p*(1+b/100)/(1-m/100)-p*(1+b/100)
+? 48
+|HR software return|See if staff software pays for itself|hr-software-roi
+n Workers 50; h Hours saved a month, all together 40; r Cost of an hour [$] 30; s Software for each worker a month [$] 6
+o Return [%] = (h*r/(n*s)-1)*100
+g Saved a year [$] = (h*r-n*s)*12
+? 300
+|Remote or office workers|Compare the cost of office and home work|remote-vs-on-location-workers
+n Workers 10; o Office cost for each a month [$] 600; p Pay for each a month [$] 4000; r? Pay change at home [%] 0; e? Home tools for each a month [$] 100
+s Saved a year with home work [$] = n*(o-e-p*r/100)*12
+? 60000
+|Mileage reimbursement|Find the money back for driving|mileage-reimbursement
+m Distance driven 500; r Money for each mile or km [$] 0.76; o? Tolls and parking [$] 0
+t Money back [$] = m*r+o
+! From 1 July 2026 the US rate for business is US$0.76 a mile. From January to June 2026 it was US$0.725.
+? 380
+
+// ---------- tax ----------
+@finance.tax receipt #be123c
+|California tax|Estimate state and federal tax on pay|california-tax
+p Pay a year [US$] 80000; s You file {Single|Married together}
+t California income tax [US$] = stateTax("California",p,s)
+f Federal income tax [US$] = fedTax(p-fedStandard(s),s)
+c Social Security and Medicare [US$] = socialSecurity(p)+medicare(p,s)
+n Left after tax [US$] = p-stateTax("California",p,s)-fedTax(p-fedStandard(s),s)-socialSecurity(p)-medicare(p,s)
+! 2026 rates with the standard deduction. Leaves out state disability insurance and other credits.
+|New York tax|Estimate state and federal tax on pay|new-york-tax
+p Pay a year [US$] 80000; s You file {Single|Married together}
+t New York state income tax [US$] = stateTax("New York",p,s)
+f Federal income tax [US$] = fedTax(p-fedStandard(s),s)
+c Social Security and Medicare [US$] = socialSecurity(p)+medicare(p,s)
+n Left after tax [US$] = p-stateTax("New York",p,s)-fedTax(p-fedStandard(s),s)-socialSecurity(p)-medicare(p,s)
+! 2026 rates with the standard deduction. New York City and Yonkers add their own tax.
+|Alabama tax|Estimate state and federal tax on pay|alabama-tax
+p Pay a year [US$] 60000; s You file {Single|Married together}
+t Alabama income tax [US$] = stateTax("Alabama",p,s)
+f Federal income tax [US$] = fedTax(p-fedStandard(s),s)
+c Social Security and Medicare [US$] = socialSecurity(p)+medicare(p,s)
+n Left after tax [US$] = p-stateTax("Alabama",p,s)-fedTax(p-fedStandard(s),s)-socialSecurity(p)-medicare(p,s)
+! 2026 rates. Alabama takes federal tax off first. Its standard deduction gets smaller as pay grows, so the real tax can be a little higher.
+|Illinois tax|Estimate state and federal tax on pay|illinois-tax
+p Pay a year [US$] 60000; s You file {Single|Married together}
+t Illinois income tax [US$] = stateTax("Illinois",p,s)
+f Federal income tax [US$] = fedTax(p-fedStandard(s),s)
+c Social Security and Medicare [US$] = socialSecurity(p)+medicare(p,s)
+n Left after tax [US$] = p-stateTax("Illinois",p,s)-fedTax(p-fedStandard(s),s)-socialSecurity(p)-medicare(p,s)
+! 2026 rate of 4.95% after one exemption for each adult.
+? 2825.21
+|Texas tax|Estimate tax on pay in Texas|texas-tax
+p Pay a year [US$] 60000; s You file {Single|Married together|Head of household}
+n Left after tax [US$] = p-fedTax(p-fedStandard(s),s)-socialSecurity(p)-medicare(p,s)
+f Federal income tax [US$] = fedTax(p-fedStandard(s),s)
+c Social Security and Medicare [US$] = socialSecurity(p)+medicare(p,s)
+! Texas has no state tax on pay. 2026 federal rates with the standard deduction.
+? 50390
+|State tax|Compare income tax between US states|state-tax
+p Pay a year [US$] 70000; s You file {Single|Married together}; a State {California|New York|New Jersey|Illinois|Georgia|Virginia|Pennsylvania|Ohio|Michigan|Missouri|Massachusetts|North Carolina|Arizona|Colorado|Indiana|Alabama|Texas, Florida or another with no pay tax}
+t State income tax [US$] = stateTax(a,p,s)
+r Share of your pay [%] = stateTax(a,p,s)/p*100
+f Federal income tax [US$] = fedTax(p-fedStandard(s),s)
+! 2026 state rates with the standard deduction or exemption. City and county taxes are not counted.
+|Tax bracket|Find your US federal tax bracket|tax-bracket
+p Income a year [US$] 80000; s You file {Single|Married together|Head of household}; d? Deduction, or 0 for the standard one [US$] 0
+: t = max(0,p-(d||fedStandard(s)))
+b Top rate you pay [%] = fedRate(t,s)*100
+f Federal income tax [US$] = fedTax(t,s)
+e Real share of income [%] = fedTax(t,s)/p*100
+x Taxable income [US$] = t
+! 2026 rates, for returns filed in 2027.
+? 22
+|FICA tax|Find Social Security and Medicare tax|fica-tax
+p Pay a year [US$] 80000; k You are {An employee|Self-employed}; s You file {Single|Married together}
+t Tax a year [US$] = k[0]==="A" ? socialSecurity(p)+medicare(p,s) : socialSecurity(p*0.9235)*2+p*0.9235*0.029+max(0,p*0.9235-(s[0]==="M" ? 250000 : 200000))*0.009
+o Social Security [US$] = k[0]==="A" ? socialSecurity(p) : socialSecurity(p*0.9235)*2
+! In 2026 Social Security tax stops at $184,500 of pay.
+? 6120
+|US capital gains tax|Find federal tax on things held over a year|capital-gains-tax
+g Gain [US$] 20000; i Other taxable income [US$] 40000; s You file {Single|Married together|Head of household}
+t Tax [US$] = gainsTax(i,g,s)
+r Share of the gain [%] = gainsTax(i,g,s)/g*100
+! 2026 rates of 0%, 15% and 20%. Things held for a year or less are taxed like pay. State tax is not counted.
+? 1582.5
+|Alternative minimum tax|Check if the US minimum tax applies|alternative-minimum-tax
+i Taxable income [US$] 300000; a Added back for the minimum tax [US$] 150000; s You file {Single|Married together}
+m Extra tax to pay [US$] = max(0,altMinimum(i+a,s)-fedTax(i,s))
+t Minimum tax [US$] = altMinimum(i+a,s)
+r Normal tax [US$] = fedTax(i,s)
+! 2026 figures. Leaves out the lower rates for long-held gains.
+|Adjusted gross income|Find your AGI from all income|agi
+w Pay [US$] 60000; i? Interest and dividends [US$] 500; b? Business and other income [US$] 0; r? Paid into an IRA or HSA [US$] 3000; s? Student loan interest [US$] 500; o? Other adjustments [US$] 0
+a Adjusted gross income [US$] = w+i+b-r-s-o
+? 57000
+|Modified AGI|Find your MAGI from your AGI|magi
+a Adjusted gross income [US$] 57000; s? Student loan interest [US$] 500; r? IRA money taken off [US$] 3000; e? Tax-exempt interest [US$] 0; f? Foreign income left out [US$] 0
+m Modified AGI [US$] = a+s+r+e+f
+! What is added back depends on the rule you check, so read the form for that credit.
+? 60500
+|Child tax credit|Estimate the US child tax credit|child-tax-credit
+i Income a year [US$] 90000; k Children under 17 2; s You file {Single|Married together}; o? Other people you support 0
+: c = 2200*k+500*o
+t Credit [US$] = max(0,c-50*ceil(max(0,i-(s[0]==="M" ? 400000 : 200000))/1000))
+! 2026 figures: $2,200 for each child, less $50 for each $1,000 above the income limit.
+? 4400
+|Capital gains tax UK|Find UK tax on things you sold|capital-gains-tax-uk
+g Gain [£] 20000; i Income a year [£] 35000; k? Losses to take off [£] 0
+: t = max(0,g-k-3000)
+: b = max(0,37700-max(0,i-12570))
+x Tax [£] = min(t,b)*0.18+max(0,t-b)*0.24
+n Taxed gain [£] = t
+! 2026 to 2027 rates: 18% in the basic band, 24% above it, after a £3,000 allowance.
+? 3166.2
+|National Insurance UK|Find UK National Insurance on pay|national-insurance-uk
+p Pay a year [£] 40000
+n National Insurance a year [£] = brackets(p,[[0,0],[12570,0.08],[50270,0.02]])
+m A month [£] = brackets(p,[[0,0],[12570,0.08],[50270,0.02]])/12
+! Employee class 1, 2026 to 2027.
+? 2194.4
+|UK take-home pay|Find UK pay after tax|uk-take-home-pay
+p Pay a year [£] 40000; k? Paid into a pension [%] 5
+: q = p*(1-k/100)
+: a = max(0,12570-max(0,q-100000)/2)
+: t = max(0,q-a)
+: x = min(t,37700)*0.2+max(0,min(t,125140)-37700)*0.4+max(0,t-125140)*0.45
+: n = brackets(p,[[0,0],[12570,0.08],[50270,0.02]])
+y Take-home a year [£] = q-x-n
+m Take-home a month [£] = (q-x-n)/12
+i Income tax [£] = x
+s National Insurance [£] = n
+! 2026 to 2027 rates for England, Wales and Northern Ireland. Scotland has its own income tax bands.
+? 30719.6
+|Stamp duty UK|Find stamp duty on a home in England|sdlt-uk
+p Price [£] 350000; k You are {Moving home|Buying a first home|Buying another home}
+: s = brackets(p,[[0,0],[125000,0.02],[250000,0.05],[925000,0.1],[1500000,0.12]])
+t Stamp duty [£] = k==="Buying a first home"&&p<=500000 ? brackets(p,[[0,0],[300000,0.05]]) : k==="Buying another home" ? s+p*0.05 : s
+r Share of the price [%] = (k==="Buying a first home"&&p<=500000 ? brackets(p,[[0,0],[300000,0.05]]) : k==="Buying another home" ? s+p*0.05 : s)/p*100
+! England and Northern Ireland, checked in December 2026.
+? 7500
+|Income tax Australia|Find tax on Australian pay|income-tax-australia
+p Taxable income a year [$] 90000; m? Medicare levy [%] 2
+: t = brackets(p,[[0,0],[18200,0.15],[45000,0.3],[135000,0.37],[190000,0.45]])
+t2 Tax and levy [$] = t+p*m/100
+i Income tax [$] = t
+n Left after tax [$] = p-t-p*m/100
+! Resident rates for 2026–27, before offsets.
+? 19320
+|Income tax Pakistan|Find tax on a salary in Pakistan|income-tax-pakistan
+m Salary a month [Rs] 200000
+: t = brackets(m*12,[[0,0],[600000,0.01],[1200000,0.11],[2200000,0.2],[3200000,0.25],[4100000,0.29],[5600000,0.32],[7000000,0.35]])
+a Tax a month [Rs] = t/12
+y Tax a year [Rs] = t
+n Left a month [Rs] = m-t/12
+! Rates for salaried people, tax year 2027 (from 1 July 2026).
+? 13000
+|Income tax Philippines|Find tax on pay in the Philippines|income-tax-philippines
+p Taxable pay a year [₱] 600000
+: t = brackets(p,[[0,0],[250000,0.15],[400000,0.2],[800000,0.25],[2000000,0.3],[8000000,0.35]])
+a Tax a year [₱] = t
+m Tax a month [₱] = t/12
+n Left a year [₱] = p-t
+! Rates from 1 January 2023, after SSS, PhilHealth and Pag-IBIG are taken off.
+? 62500
+|GST and QST|Find sales tax in Quebec|gst-qst
+p Price before tax [$] 100
+t Total with tax [$] = p*1.14975
+g GST [$] = p*0.05
+q QST [$] = p*0.09975
+? 114.975
+|California sales tax|Find California sales tax and total|california-sales-tax
+p Price [US$] 100; l? City and county tax [%] 1.78
+t Total [US$] = p*(1+(7.25+l)/100)
+x Tax [US$] = p*(7.25+l)/100
+! The state rate is 7.25%. The local rate shown is the average on 1 July 2026, so use your own.
+? 109.03
+|Florida sales tax|Find Florida sales tax and total|florida-sales-tax
+p Price [US$] 100; l? County tax [%] 0.98
+t Total [US$] = p*(1+(6+l)/100)
+x Tax [US$] = p*(6+l)/100
+! The state rate is 6%. The local rate shown is the average on 1 July 2026, so use your own.
+? 106.98
+|Missouri sales tax|Find Missouri sales tax and total|missouri-sales-tax
+p Price [US$] 100; l? City and county tax [%] 4.22
+t Total [US$] = p*(1+(4.225+l)/100)
+x Tax [US$] = p*(4.225+l)/100
+! The state rate is 4.225%. The local rate shown is the average on 1 July 2026, so use your own.
+? 108.445
+|New Jersey sales tax|Find New Jersey sales tax and total|new-jersey-sales-tax
+p Price [US$] 100
+t Total [US$] = p*1.06625
+x Tax [US$] = p*0.06625
+! The state rate is 6.625%.
+? 106.625
+|Ohio sales tax|Find Ohio sales tax and total|ohio-sales-tax
+p Price [US$] 100; l? County tax [%] 1.54
+t Total [US$] = p*(1+(5.75+l)/100)
+x Tax [US$] = p*(5.75+l)/100
+! The state rate is 5.75%. The local rate shown is the average on 1 July 2026, so use your own.
+? 107.29
+|Tariff|Find the price after an import tax|trump-tariff
+p Price from abroad [$] 100; t Tariff [%] 10; s Seller adds the cost to the price [%] 100; m? Shop margin [%] 40
+n New shop price [$] = p*(1+t/100*s/100)/(1-m/100)
+o Old shop price [$] = p/(1-m/100)
+d Tariff paid [$] = p*t/100
+? 183.33
+|Lottery tax|Find what is left of a lottery win|lottery-tax
+w Win [US$] 1000000; s? State tax [%] 5; k You file {Single|Married together}; o? Other income a year [US$] 50000
+: f = fedTax(w+o-fedStandard(k),k)-fedTax(o-fedStandard(k),k)
+n Left after tax [US$] = w-f-w*s/100
+f1 Federal tax [US$] = f
+t State tax [US$] = w*s/100
+! 2026 US rates for a win paid at once.
+|Effective corporate tax rate|Find the real tax rate of a company|effective-corporate-tax-rate
+t Tax paid [$] 210000; p Profit before tax [$] 1000000
+r Effective tax rate [%] = t/p*100
+? 21
+|Taxable equivalent yield|Compare tax-exempt and taxed bonds|taxable-equivalent-yield
+y Tax-exempt yield [%] 3; t Your tax rate [%] 25
+e Same as a taxed yield of [%] = y/(1-t/100)
+? 4
+|After-tax cost of debt|Find what a loan costs after tax|after-tax-cost-of-debt
+r Interest rate [%] 8; t Tax rate [%] 25
+c Cost after tax [%] = r*(1-t/100)
+? 6
+|TDS on interest|Find tax cut from bank interest in India|tds-interest
+p Deposit [₹] 1000000; r Interest rate [%] 7; l No tax cut below [₹] 50000; t? TDS rate [%] 10
+: i = p*r/100
+d TDS a year [₹] = i>l ? i*t/100 : 0
+n Interest you get [₹] = i-(i>l ? i*t/100 : 0)
+! Banks use a higher limit for senior citizens and 20% when there is no PAN.
+? 7000
+|HRA exemption|Find the tax-exempt part of house rent|hra-exemption
+b Basic pay a year [₹] 600000; h HRA received a year [₹] 240000; r Rent paid a year [₹] 220000; c Home is in {A metro city|Another place}
+e Exempt HRA [₹] = max(0,min(h,b*(c.includes("metro") ? 0.5 : 0.4),r-b*0.1))
+t Taxed HRA [₹] = h-max(0,min(h,b*(c.includes("metro") ? 0.5 : 0.4),r-b*0.1))
+? 160000
+
+// ---------- economics ----------
+@finance.economy globe #4338ca
+|GDP|Add up a country's output|gdp
+c People spend [$] 14000; i Firms invest [$] 4000; g Government spends [$] 3500; x Sold abroad [$] 2500; m Bought from abroad [$] 3000
+y GDP [$] = c+i+g+x-m
+? 21000
+|GDP per person|Share a country's output per person|gdp-per-capita
+g GDP [$] 25000000000000; p People 335000000
+r GDP per person [$] = g/p
+? 74627
+|GDP growth|Find how fast an economy grew|gdp-growth
+a GDP before [$] 21000; b GDP after [$] 21630
+r Growth [%] = (b/a-1)*100
+? 3
+|GDP deflator|Measure prices with GDP|gdp-deflator
+n GDP at today's prices [$] 22000; r GDP at base year prices [$] 20000
+d Deflator = n/r*100
+? 110
+|Real GDP|Take price rises out of GDP|real-gdp
+n GDP at today's prices [$] 22000; d Deflator 110
+r Real GDP [$] = n/d*100
+? 20000
+|GDP gap|Compare output with what is possible|gdp-gap
+a Real output [$] 19500; p Possible output [$] 20000
+g Gap [%] = (a-p)/p*100
+? -2.5
+|Okun's law|Link jobs and output|okun-law
+u Unemployment [%] 6; n Natural unemployment [%] 4; k? Okun factor 2
+g Output gap [%] = -k*(u-n)
+? -4
+|Phillips curve|Link inflation and jobs|phillips-curve
+e Expected inflation [%] 2; u Unemployment [%] 5; n Natural unemployment [%] 4; b? Strength 0.5; s? Price shock [%] 0
+i Inflation [%] = e-b*(u-n)+s
+? 1.5
+|Taylor rule|Find the interest rate the rule suggests|taylor-rule
+i Inflation [%] 3; g? Output gap [%] 1; r? Real rate [%] 2; t? Inflation goal [%] 2
+f Suggested rate [%] = r+i+0.5*(i-t)+0.5*g
+? 6
+|Unemployment rate|Find the share of people without a job|unemployment-rate
+u Looking for a job 6; e With a job 144
+r Unemployment rate [%] = u/(u+e)*100
+? 4
+|Labor force participation|Find who works or looks for work|labor-force-participation-rate
+e With a job 144; u Looking for a job 6; p All adults 240
+r Participation rate [%] = (e+u)/p*100
+? 62.5
+|Natural unemployment|Find unemployment in normal times|natural-rate-of-unemployment
+f Between jobs 3; s Skills do not fit 2; l Workers and job seekers 100
+r Natural rate [%] = (f+s)/l*100
+? 5
+|CPI inflation|Find inflation from two price indexes|cpi-inflation
+a Index before 300; b Index after 309
+i Inflation [%] = (b/a-1)*100
+? 3
+|Buying power|See what money is worth over time|buying-power
+m Money [$] 1000; i Prices rise a year [%] 3; n Years 10
+b Worth in today's money [$] = m/(1+i/100)^n
+l Lost [%] = (1-1/(1+i/100)^n)*100
+? 744.09
+|Purchasing power parity|Compare prices between two countries|ppp
+a Price at home 100; b Same thing abroad 80; r? Exchange rate, abroad for 1 at home 0.9
+p Fair exchange rate = b/a
+o Home money is too high by [%] = (r/(b/a)-1)*100
+? 0.8
+|Fisher equation|Link real rate, nominal rate and inflation|fisher-equation fisher-effect real-interest-rate real-rate-of-return
+n Interest rate [%] 7; i Inflation [%] 3
+r Real rate [%] = ((1+n/100)/(1+i/100)-1)*100
+q Quick estimate [%] = n-i
+? 3.8835
+|Consumer surplus|Find what buyers gain on a price|consumer-surplus
+m Highest price paid by anyone [$] 50; p Market price [$] 30; q Sold 100
+s Consumer surplus [$] = (m-p)*q/2
+? 1000
+|Deadweight loss|Find the loss from a tax or price limit|deadweight-loss
+a Old price [$] 10; b New price [$] 14; q Sold before 100; r Sold after 80
+d Deadweight loss [$] = abs(b-a)*abs(q-r)/2
+? 40
+|Price elasticity of demand|See how buyers react to a price|price-elasticity-demand
+p Old price [$] 10; q New price [$] 12; a Sold before 100; b Sold after 80
+: e = ((b-a)/((a+b)/2))/((q-p)/((p+q)/2))
+r Elasticity = e
+k Demand is = abs(e)>1 ? "Elastic, buyers react strongly" : abs(e)<1 ? "Inelastic, buyers react little" : "Unit elastic"
+c Sales change [%] = (q*b/(p*a)-1)*100
+? -1.2222
+|Price elasticity of supply|See how sellers react to a price|price-elasticity-supply
+p Old price [$] 10; q New price [$] 12; a Offered before 100; b Offered after 130
+r Elasticity = ((b-a)/((a+b)/2))/((q-p)/((p+q)/2))
+? 1.4348
+|Cross price elasticity|See how one price moves another product|cross-price-elasticity
+p Old price of the other product [$] 10; q New price of the other product [$] 12; a Sold before 100; b Sold after 110
+: e = ((b-a)/((a+b)/2))/((q-p)/((p+q)/2))
+r Elasticity = e
+k They are = e>0 ? "Substitutes" : e<0 ? "Bought together" : "Not linked"
+? 0.5238
+|Income elasticity of demand|See how income changes demand|income-elasticity-demand
+p Old income [$] 40000; q New income [$] 50000; a Sold before 100; b Sold after 120
+: e = ((b-a)/((a+b)/2))/((q-p)/((p+q)/2))
+r Elasticity = e
+k It is = e>1 ? "A luxury" : e>0 ? "A normal need" : "A cheap replacement"
+? 0.8182
+|Marginal propensity to consume|Find how much extra income is spent|mpc
+a Extra spending [$] 800; b Extra income [$] 1000
+m MPC = a/b
+s Spending multiplier = 1/(1-a/b)
+? 0.8
+|Marginal propensity to save|Find how much extra income is saved|mps
+a Extra saving [$] 200; b Extra income [$] 1000
+m MPS = a/b
+? 0.2
+|Average propensity to consume|Find the share of income spent|apc
+c Spending [$] 36000; y Income after tax [$] 45000
+a APC = c/y
+s Share saved [%] = (1-c/y)*100
+? 0.8
+|Spending multiplier|Find the total effect of new spending|spending-multiplier
+m Share of extra income spent (MPC) 0.8; s? New spending [$] 100
+k Multiplier = 1/(1-m)
+t Total effect [$] = s/(1-m)
+? 5
+|Money multiplier|Find how banks grow money|money-multiplier
+r Reserve share [%] 10; d? First deposit [$] 1000
+m Multiplier = 100/r
+t Most money made [$] = d*100/r
+? 10
+|Money supply|Add up M1 and M2|money-supply
+c Cash held by people [$] 2000; d Checking accounts [$] 5000; s? Savings accounts [$] 9000; t? Small time deposits and money funds [$] 3000
+m M2 [$] = c+d+s+t
+n M1 [$] = c+d
+! Since 2020 the US counts savings accounts in M1 too.
+? 19000
+|Velocity of money|Find how often money changes hands|velocity-of-money
+g GDP [$] 21000; m Money supply [$] 15000
+v Velocity = g/m
+? 1.4
+|Reserve ratio|Find a bank's reserve share|reserve-ratio
+r Reserves [$] 100; d Deposits [$] 1000
+q Reserve ratio [%] = r/d*100
+? 10
+|Private savings|Find what a country's people save|private-savings
+y Income (GDP) [$] 21000; t Taxes less benefits [$] 3000; c Spending [$] 14000
+s Private savings [$] = y-t-c
+? 4000
+|Comparative advantage|See who should make what|comparative-advantage
+a First makes of A in an hour 10; b First makes of B in an hour 5; c Second makes of A in an hour 6; d Second makes of B in an hour 6
+r Best split = b/a<d/c ? "First makes A, second makes B" : b/a>d/c ? "First makes B, second makes A" : "No gain from trade"
+x One A costs the first this much B = b/a
+y One A costs the second this much B = d/c
+? First makes A, second makes B
+|Gini coefficient|Measure how equal incomes are|gini-coefficient
+a Incomes #10,20,30,40
+: s = sorted(a)
+: n = s.length
+g Gini coefficient = 2*sum(s.map((x,i)=>(i+1)*x))/(n*sum(s))-(n+1)/n
+? 0.25
+|US income percentile|See where a US household income stands|us-income-percentile
+i Household income a year [US$] 90000
+p Higher than this share of homes [%] = i>=335700 ? 95 : lerp(i,[[0,0],[19900,10],[34510,20],[49520,30],[65100,40],[83730,50],[105500,60],[135000,70],[175700,80],[251000,90],[335700,95]])
+c Compared with the middle home [%] = (i/83730-1)*100
+! From US Census figures for 2024 (report P60-286). Values between the published points are estimated. Above $335,700 it only says top 5%.
+? 52.88
+|Expected utility|Weigh a risky choice|expected-utility
+p Chances [%] #50,50; w Money you end up with [$] #100,400; k How you feel about risk {Careful, square root|Very careful, logarithm|Neutral}
+: f = k.includes("root") ? sqrt : k.includes("log") ? log : (x=>x)
+: g = k.includes("root") ? (x=>x*x) : k.includes("log") ? exp : (x=>x)
+: u = (pairs(p,w),sum(p.map((q,i)=>q/100*f(w[i]))))
+r Expected utility = u
+c A sure amount worth the same [$] = g(u)
+e Expected money [$] = sum(p.map((q,i)=>q/100*w[i]))
+? 15
+|Cobb-Douglas production|Find output from work and capital|cobb-douglas-production-function
+A Technology level 1.5; L Work 100; K Capital 50; a? Power of work 0.7; b? Power of capital 0.3
+Y Output = A*L^a*K^b
+r If both double, output grows × = 2^(a+b)
+? 121.84
+|Lerner index|Measure the power to set prices|lerner-index
+p Price [$] 50; c Cost of one more [$] 30
+l Lerner index = (p-c)/p
+? 0.4
+|Herfindahl index|Measure how crowded a market is|hhi
+s Market shares [%] #40,30,20,10
+h HHI = sum(s.map(x=>x*x))
+r Market = band(sum(s.map(x=>x*x)),[1000,"Many rivals"],[1800,"Some big firms"],["A few firms hold it"])
+? 3000

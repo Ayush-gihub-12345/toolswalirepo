@@ -1,0 +1,565 @@
+@physics.circuits zap #b45309
+|Ohm's law|Find voltage from current and resistance, with the power used|ohms-law
+I Current [A] 2; R Resistance [Ω] 6
+V Voltage [V] = I*R
+P Power [W] = I^2*R
+? 12
+|Ohm's law current|Find the current from voltage and resistance
+V Voltage [V] 12; R Resistance [Ω] 6
+I Current [A] = V/R
+P Power [W] = V^2/R
+? 2
+|Ohm's law resistance|Find the resistance from voltage and current
+V Voltage [V] 12; I Current [A] 2
+R Resistance [Ω] = V/I
+P Power [W] = V*I
+? 6
+|Ohm's law power|Find electrical power from voltage and resistance
+V Voltage [V] 12; R Resistance [Ω] 6
+P Power [W] = V^2/R
+I Current [A] = V/R
+? 24
+|Voltage divider|Find the output voltage of two resistors in series
+V Input voltage [V] 12; a Resistor 1 [Ω] 1000; b Resistor 2 (output side) [Ω] 2000
+U Output voltage [V] = V*b/(a+b)
+I Current [A] = V/(a+b)
+? 8
+|Current divider|Find how current splits between two parallel resistors
+I Total current [A] 3; a Resistor 1 [Ω] 100; b Resistor 2 [Ω] 200
+p Current in resistor 1 [A] = I*b/(a+b)
+q Current in resistor 2 [A] = I*a/(a+b)
+? 2
+|Resistors in series|Add up resistors joined one after another|series-resistor
+r Resistors in ohms #100, 220, 330
+R Total resistance [Ω] = sum(r)
+~ R = R₁ + R₂ + R₃ + …
+? 650
+|Resistors in parallel|Find the total resistance of resistors joined side by side|parallel-resistor
+r Resistors in ohms #100, 220, 330
+R Total resistance [Ω] = 1/sum(r.map(x=>1/x))
+~ 1/R = 1/R₁ + 1/R₂ + 1/R₃ + …
+? 56.9
+|Resistor voltage drop|Find the voltage across each resistor in a series circuit|voltage-drop-across-resistor
+V Supply voltage [V] 12; r Resistors in ohms #100, 220, 330
+I Current [A] = V/sum(r)
+v Voltage across each = r.map(x=>`${num(x)} Ω: ${num(V*x/sum(r),4)} V`).join(", ")
+? 0.01846
+|Resistor wattage|Find the power rating a resistor needs
+V Voltage across it [V] 5; R Resistance [Ω] 100
+P Power turned into heat [W] = V^2/R
+s Pick a rating of at least [W] = 2*V^2/R
+? 0.25
+|Power dissipation|Find the power each resistor uses in a series or parallel circuit
+V Supply voltage [V] 12; r Resistors in ohms #100, 220; m Circuit {Series|Parallel}
+P Total power [W] = m==="Series" ? V^2/sum(r) : sum(r.map(x=>V^2/x))
+e Each resistor = r.map(x=>`${num(x)} Ω: ${num(m==="Series" ? (V/sum(r))^2*x : V^2/x,4)} W`).join(", ")
+? 0.45
+|Resistor colour code|Read a resistor's value from its colour bands|resistor-color-code
+a Band 1 {Brown:1|Red:2|Orange:3|Yellow:4|Green:5|Blue:6|Violet:7|Grey:8|White:9}; b Band 2 {Black:0|Brown:1|Red:2|Orange:3|Yellow:4|Green:5|Blue:6|Violet:7|Grey:8|White:9}; c Multiplier band {Red:100|Black:1|Brown:10|Orange:1000|Yellow:10000|Green:100000|Blue:1000000|Violet:10000000|Gold:0.1|Silver:0.01}; t Tolerance band {Gold:5|Silver:10|Brown:1|Red:2|Green:0.5|Blue:0.25|Violet:0.1|None:20}
+R Resistance [Ω] = (a*10+b)*c
+l Lowest [Ω] = (a*10+b)*c*(1-t/100)
+h Highest [Ω] = (a*10+b)*c*(1+t/100)
+? 1000
+|Delta to wye|Turn three delta resistors into their wye match|delta-to-wye
+a Resistor A (between 1 and 2) [Ω] 30; b Resistor B (between 2 and 3) [Ω] 60; c Resistor C (between 3 and 1) [Ω] 90
+p Wye resistor at 1 [Ω] = a*c/(a+b+c)
+q Wye resistor at 2 [Ω] = a*b/(a+b+c)
+r Wye resistor at 3 [Ω] = b*c/(a+b+c)
+? 15
+|Wheatstone bridge|Find the unknown resistor in a balanced bridge
+a R1 [Ω] 100; b R2 [Ω] 200; c R3 [Ω] 150
+x Unknown resistor Rx [Ω] = b*c/a
+? 300
+|Internal resistance|Find a battery's internal resistance from its voltage with and without a load
+E Voltage with no load [V] 12.6; V Voltage under load [V] 12.1; I Load current [A] 10
+r Internal resistance [Ω] = (E-V)/I
+? 0.05
+|LED resistor|Find the resistor an LED needs|led
+V Supply voltage [V] 12; f LED voltage [V] 2; I LED current [mA] 20; n LEDs in series 3
+R Resistor [Ω] = (V-n*f)/(I/1000)
+P Power in the resistor [W] = (V-n*f)*I/1000
+? 300
+@physics.electric zap #b45309
+|Electrical power|Find electrical power from voltage and current, with a power factor for AC|ac-wattage wattage watt watts
+V Voltage [V] 230; I Current [A] 5; f? Power factor (1 for DC) 1
+P Power [W] = V*I*f
+S Apparent power [VA] = V*I
+? 1150
+|Watts to amps|Find the current an appliance draws from its power and voltage|wattage-to-amperage watt-to-amps
+P Power [W] 1500; V Voltage [V] 120; f? Power factor 1; s Supply {DC or single phase:1|Three phase:1.7320508}
+I Current [A] = P/(V*f*s)
+? 12.5
+|HP to amps|Find a motor's current from its horsepower
+h Motor power [hp] 5; V Voltage [V] 230; e Efficiency [%] 88; f Power factor 0.85; s Supply {Single phase:1|Three phase:1.7320508|DC motor:1}
+I Current [A] = h*745.699872/(V*e/100*f*s)
+? 21.67
+|Three phase motor amperage|Find the current of a three phase motor from its power|3-phase-motor-amperage
+P Motor power [kW] 7.5; V Line voltage [V] 400; e Efficiency [%] 90; f Power factor 0.85
+I Current [A] = P*1000/(1.7320508*V*e/100*f)
+? 14.15
+|Three phase power|Find real, reactive and apparent power in a three phase circuit|three-phase
+V Line voltage [V] 400; I Line current [A] 10; f Power factor 0.9
+P Real power [W] = sqrt(3)*V*I*f
+S Apparent power [VA] = sqrt(3)*V*I
+Q Reactive power [VAR] = sqrt(3)*V*I*sqrt(1-f^2)
+? 6235
+|kVA|Find apparent power in kVA from voltage and current|kva
+V Voltage [V] 400; I Current [A] 50; s Supply {Three phase:1.7320508|Single phase:1}
+S Apparent power [kVA] = s*V*I/1000
+? 34.64
+|kVA to amps|Turn a kVA rating into current|kva-to-amperage
+S Apparent power [kVA] 50; V Voltage [V] 400; s Supply {Three phase:1.7320508|Single phase:1}
+I Current [A] = S*1000/(s*V)
+? 72.17
+|Transformer sizing|Find the transformer size a load needs|transformer-sizing
+V Load voltage [V] 230; I Load current [A] 40; s Supply {Single phase:1|Three phase:1.7320508}; m Spare capacity [%] 25
+S Smallest transformer [kVA] = s*V*I/1000*(1+m/100)
+n Next standard size [kVA] = [1,1.5,2,3,5,7.5,10,15,25,30,37.5,45,50,75,100,112.5,150,167,200,225,250,300,333,500,750,1000,1500,2000,2500].find(k=>k>=s*V*I/1000*(1+m/100)) || "Above 2,500 kVA"
+? 11.5
+|Ideal transformer|Find the output voltage and current of a transformer from its turns
+a Primary turns 500; b Secondary turns 50; V Primary voltage [V] 230; I? Secondary current [A] 10
+U Secondary voltage [V] = V*b/a
+J Primary current [A] = I*b/a
+r Turns ratio = a/b
+? 23
+|Generator power|Find the generator size your appliances need|generator-power generator-size
+r Running watts of everything [W] 3000; s Largest extra starting watts [W] 1500; m Spare capacity [%] 20
+P Generator size [W] = (r+s)*(1+m/100)
+k In kVA at 0.8 power factor [kVA] = (r+s)*(1+m/100)/800
+? 5400
+|Breaker size|Find the circuit breaker size for a load|breaker-size
+P Load [W] 3500; V Voltage [V] 240; c Load type {Continuous (3 hours or more):1.25|Not continuous:1}
+I Smallest breaker rating [A] = P/V*c
+n Next standard size [A] = [15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400].find(k=>k>=P/V*c) || "Above 400 A"
+! Local wiring rules decide the final size. Have a licensed electrician check it.
+? 18.23
+|Wire size|Find the copper or aluminium wire size that keeps the voltage drop low|dc-wire-size 12v-wire-size 24v-wire-size 220v-wire-size 100-amp-wire-size amp-to-wire-size wire-size-for-voltage-drop
+V Voltage [V] 12; I Current [A] 20; L One-way length [m] 5; d Allowed voltage drop [%] 3; r Wire {Copper:0.0172|Aluminium:0.0282}; s Supply {DC or single phase:2|Three phase:1.7320508}
+A Wire area needed [mm²] = r*s*L*I/(V*d/100)
+g Wire gauge = awgFor(r*s*L*I/(V*d/100))
+v Voltage drop allowed [V] = V*d/100
+! This looks at voltage drop only. The wire must also be rated for the current: check your wiring rules or ask an electrician.
+? 9.556
+|Voltage drop|Find how much voltage a cable loses over its length
+I Current [A] 15; L One-way length [m] 30; A Wire area [mm²] 2.5; V Supply voltage [V] 230; r Wire {Copper:0.0172|Aluminium:0.0282}; s Supply {DC or single phase:2|Three phase:1.7320508}
+D Voltage drop [V] = r*s*L*I/A
+p Voltage drop [%] = r*s*L*I/A/V*100
+W Voltage at the end [V] = V-r*s*L*I/A
+? 6.192
+|Wire gauge|Find the diameter, area and resistance of an AWG wire size|wire-gauge
+n Gauge (AWG) 12; r Wire {Copper:17.241|Aluminium:28.2}
+A Area [mm²] = PI/4*awgMm(n)^2
+d Diameter [mm] = awgMm(n)
+R Resistance of 1 km [Ω] = r/(PI/4*awgMm(n)^2)
+? 3.309
+|Wire resistance|Find a wire's resistance from its length, thickness and metal|wire-resistance
+L Length [m] 100; d Diameter [mm] 1; m Metal {Copper:1.68e-8|Silver:1.59e-8|Gold:2.44e-8|Aluminium:2.65e-8|Iron:9.7e-8|Nichrome:1.1e-6}
+R Resistance [Ω] = m*L/(PI/4*(d/1000)^2)
+G Conductance [S] = PI/4*(d/1000)^2/(m*L)
+? 2.139
+|Copper wire weight|Find the weight of a length of copper wire|copper-wire-weight
+L Length [m] 100; d Diameter [mm] 2
+W Weight [kg] = PI/4*(d/1000)^2*L*8960
+? 2.815
+|Conductivity to resistivity|Switch between how well a material conducts and how strongly it resists|resistivity conductivity
+s Conductivity [S/m] 5.96e7
+r Resistivity [Ω·m] = 1/s
+? 1.6779e-8
+|Voltage regulation|Find how much a supply's voltage falls from no load to full load
+E Voltage with no load [V] 240; V Voltage at full load [V] 230
+r Voltage regulation [%] = (E-V)/V*100
+? 4.348
+|Joule heating|Find the heat made by current in a resistor|joule-heating
+I Current [A] 5; R Resistance [Ω] 10; t Time [s] 60
+Q Heat [J] = I^2*R*t
+P Power [W] = I^2*R
+? 15000
+|Power factor|Find the power factor from real and apparent power
+P Real power [W] 900; V Voltage [V] 230; I Current [A] 4.5
+f Power factor = P/(V*I)
+S Apparent power [VA] = V*I
+a Phase angle [°] = deg(acos(P/(V*I)))
+? 0.8696
+|Watt hours|Find the energy in a battery or used by an appliance|watt-hours
+V Voltage [V] 12; A Capacity [Ah] 100
+W Energy [Wh] = V*A
+? 1200
+|Watts to heat|Find how much heat an electrical load gives off
+P Power [W] 1000; t Time [h] 1
+B Heat [BTU] = P*t*3.412142
+J Heat [MJ] = P*t*0.0036
+b Heat rate [BTU/h] = P*3.412142
+? 3412
+|RMS voltage|Find the RMS voltage of a sine, square or triangle wave
+V Peak voltage [V] 325; w Wave {Sine:1.41421356|Square:1|Triangle or sawtooth:1.7320508}
+R RMS voltage [V] = V/w
+p Peak to peak [V] = 2*V
+? 229.8
+|Electric motor torque|Find a motor's torque, speed and slip|electric-motor-torque
+P Power [kW] 7.5; n Speed [rpm] 1450; f? Mains frequency [Hz] 50; p? Poles 4
+T Torque [N·m] = P*1000/(n*2*PI/60)
+s Slip [%] = (120*f/p-n)/(120*f/p)*100
+y Synchronous speed [rpm] = 120*f/p
+? 49.39
+@physics.capacitors zap #b45309
+|Capacitance|Find the capacitance of two parallel plates|capacitor-parallel-plate
+A Plate area [cm²] 100; d Gap [mm] 1; e Material {Vacuum or air:1|Paper:3.5|Glass:5|Mica:6|Teflon:2.1|Ceramic (typical):100}
+C Capacitance [pF] = eps0*e*A*1e-4/(d*1e-3)*1e12
+? 88.54
+|Spherical capacitor|Find the capacitance of two nested spheres
+a Inner radius [cm] 5; b Outer radius [cm] 6; e? Relative permittivity 1
+C Capacitance [pF] = 4*PI*eps0*e/(1/(a/100)-1/(b/100))*1e12
+? 33.38
+|Capacitor|Find the capacitance, charge or voltage of a capacitor
+C Capacitance [µF] 100; V Voltage [V] 12
+Q Charge [mC] = C*V/1000
+E Stored energy [mJ] = C*V^2/2000
+? 1.2
+|Capacitor energy|Find the energy stored in a capacitor
+C Capacitance [µF] 100; V Voltage [V] 12
+E Stored energy [J] = C*1e-6*V^2/2
+Q Charge [C] = C*1e-6*V
+? 0.0072
+|Capacitor size|Find the capacitor that stores the energy a motor or circuit needs|capacitor-size
+E Energy to store [J] 5; V Voltage [V] 120
+C Capacitance [µF] = 2*E/V^2*1e6
+? 694.4
+|Motor capacitor size|Find the run capacitor for a single phase motor|motor-capacitor-size
+P Motor power [W] 750; V Voltage [V] 230; f Frequency [Hz] 50; e Power factor 0.8
+C Run capacitor [µF] = P*1000*e/(V^2*f)
+s Start capacitor, about [µF] = 2.5*P*1000*e/(V^2*f)
+! A starting point only. Use the size on the motor's label when there is one.
+|Capacitors in series|Find the total of capacitors joined one after another
+c Capacitors in µF #10, 22, 47
+C Total capacitance [µF] = 1/sum(c.map(x=>1/x))
+? 5.998
+|Capacitors in parallel|Add up capacitors joined side by side|parallel-capacitor
+c Capacitors in µF #10, 22, 47
+C Total capacitance [µF] = sum(c)
+? 79
+|Capacitor charge time|Find how long a capacitor takes to charge through a resistor|rc-circuit rc-time-constant
+R Resistance [Ω] 3000; C Capacitance [µF] 1000; p Charge to reach [%] 99.3
+t Charge time [s] = -R*C*1e-6*log(1-p/100)
+T Time constant [s] = R*C*1e-6
+f Cutoff frequency [Hz] = 1/(2*PI*R*C*1e-6)
+? 14.886
+|Capacitive reactance|Find how a capacitor resists AC
+f Frequency [Hz] 50; C Capacitance [µF] 10
+X Reactance [Ω] = 1/(2*PI*f*C*1e-6)
+? 318.3
+|Capacitive transformerless power supply|Size the dropping capacitor for a small mains supply
+V Mains voltage [V] 230; f Mains frequency [Hz] 50; I Output current [mA] 15; U Output voltage [V] 5
+C Dropping capacitor [µF] = I/1000/(2*PI*f*sqrt(V^2-U^2))*1e6*PI/(2*sqrt(2))
+P Zener rating of at least [W] = 2*U*I/1000
+! These circuits are joined straight to the mains and can kill. Only build one if you are trained to.
+|Inductive reactance|Find how an inductor resists AC
+f Frequency [Hz] 50; L Inductance [mH] 100
+X Reactance [Ω] = 2*PI*f*L/1000
+? 31.416
+|Inductor energy|Find the energy stored in an inductor
+L Inductance [mH] 10; I Current [A] 2
+E Stored energy [J] = L/1000*I^2/2
+? 0.02
+|Inductors in series|Add up inductors joined one after another|series-inductors
+l Inductors in mH #10, 22, 47
+L Total inductance [mH] = sum(l)
+? 79
+|Inductors in parallel|Find the total of inductors joined side by side|parallel-inductors
+l Inductors in mH #10, 22, 47
+L Total inductance [mH] = 1/sum(l.map(x=>1/x))
+? 5.998
+|Solenoid inductance|Find the inductance of a coil of wire|solenoid-inductance inductance
+N Turns 100; r Coil radius [cm] 1; l Coil length [cm] 10; k? Relative permeability of the core 1
+L Inductance [µH] = mu0*k*N^2*PI*(r/100)^2/(l/100)*1e6
+? 39.48
+|RLC circuit|Find the resonance and quality of an RLC circuit
+R Resistance [Ω] 10; L Inductance [mH] 10; C Capacitance [µF] 1; m Circuit {Series|Parallel}
+f Resonant frequency [Hz] = 1/(2*PI*sqrt(L/1000*C*1e-6))
+Q Q factor = m==="Series" ? sqrt(L/1000/(C*1e-6))/R : R*sqrt(C*1e-6/(L/1000))
+? 1591.5
+|RLC impedance|Find the impedance and phase angle of a series RLC circuit|rlc-impedance
+R Resistance [Ω] 100; L Inductance [mH] 100; C Capacitance [µF] 10; f Frequency [Hz] 50
+: X = 2*PI*f*L/1000-1/(2*PI*f*C*1e-6)
+Z Impedance [Ω] = hypot(R,X)
+p Phase angle [°] = deg(atan2(X,R))
+x Net reactance [Ω] = X
+? 303.8
+|LC resonant frequency|Find the resonant frequency of an inductor and capacitor|resonant-frequency-lc
+L Inductance [µH] 100; C Capacitance [pF] 100
+f Resonant frequency [kHz] = 1/(2*PI*sqrt(L*1e-6*C*1e-12))/1000
+? 1591.5
+|LC filter|Design an LC low pass filter for a cutoff frequency
+f Cutoff frequency [kHz] 10; Z Impedance [Ω] 50
+L Inductor [µH] = Z/(PI*f*1000)*1e6
+C Capacitor [µF] = 1/(PI*f*1000*Z)*1e6
+? 1591.5
+|RC filter|Find the cutoff frequency of a resistor and capacitor filter|rc-filter cutoff-frequency
+R Resistance [Ω] 1000; C Capacitance [nF] 100
+f Cutoff frequency [Hz] = 1/(2*PI*R*C*1e-9)
+? 1591.5
+|Low pass filter|Find how much a low pass filter weakens each frequency
+R Resistance [Ω] 1000; C Capacitance [nF] 100; f Signal frequency [Hz] 5000
+c Cutoff frequency [Hz] = 1/(2*PI*R*C*1e-9)
+g Gain at this frequency [dB] = -10*log10(1+(2*PI*f*R*C*1e-9)^2)
+p Phase shift [°] = -deg(atan(2*PI*f*R*C*1e-9))
+? 1591.5
+|High pass filter|Find how much a high pass filter weakens each frequency
+R Resistance [Ω] 1000; C Capacitance [nF] 100; f Signal frequency [Hz] 500
+c Cutoff frequency [Hz] = 1/(2*PI*R*C*1e-9)
+g Gain at this frequency [dB] = -10*log10(1+1/(2*PI*f*R*C*1e-9)^2)
+p Phase shift [°] = deg(atan(1/(2*PI*f*R*C*1e-9)))
+? 1591.5
+|Speaker crossover|Find the capacitor and inductor for a two-way speaker crossover|crossover
+z Tweeter impedance [Ω] 8; w Woofer impedance [Ω] 8; f Crossover frequency [Hz] 3000; o Order {First order (6 dB):1|Second order Butterworth (12 dB):2}
+C Tweeter capacitor [µF] = (o===1 ? 1/(2*PI*f*z) : 0.1125/(z*f))*1e6
+L Woofer inductor [mH] = (o===1 ? w/(2*PI*f) : 0.2251*w/f)*1000
+? 6.631
+@physics.charge zap #b45309
+|Coulomb's law|Find the electric force between two charges|coulombs-law
+a Charge 1 [µC] 1; b Charge 2 [µC] 2; r Distance [m] 0.1; e? Relative permittivity 1
+F Force [N] = a*1e-6*b*1e-6/(4*PI*eps0*e*r^2)
+d Direction = a*b>0 ? "They push apart" : a*b<0 ? "They pull together" : "No force"
+~ F = q₁ × q₂ ÷ (4πε₀ε r²)
+? 1.7975
+|Electric field of a point charge|Find the electric field around a charge
+q Charge [nC] 5; r Distance [m] 0.1
+E Electric field [V/m] = q*1e-9/(4*PI*eps0*r^2)
+? 4493.8
+|Electric potential|Find the electric potential near a charge
+q Charge [nC] 5; r Distance [m] 0.1
+V Electric potential [V] = q*1e-9/(4*PI*eps0*r)
+? 449.4
+|Dipole|Find the electric dipole moment and its field along the axis|dipole
+q Charge [nC] 1; d Distance between charges [mm] 1; r? Distance from the dipole [m] 0.1
+p Dipole moment [C·m] = q*1e-9*d*1e-3
+E Field on the axis [V/m] = 2*q*1e-12*d/(4*PI*eps0*r^3)
+? 1e-12
+|Dipole moment|Find a dipole moment in debye from charge and distance
+q Charge (in electrons) 1; d Distance [pm] 127
+p Dipole moment [D] = q*d*1e-12*qe/3.33564e-30
+? 6.1
+|Gauss's law|Find the electric flux through a closed surface|gauss-law
+q Charge inside [nC] 1
+F Electric flux [V·m] = q*1e-9/eps0
+? 112.94
+|Excess electrons|Find how many extra or missing electrons give an object its charge
+q Charge [nC] -1
+n Number of electrons = abs(q)*1e-9/qe
+s Meaning = q<0 ? "Extra electrons" : q>0 ? "Missing electrons" : "Neutral"
+? 6.2415e9
+|Acceleration of a particle in an electric field!|Find how fast a charged particle speeds up in a field|acceleration-of-particle-in-electric-field
+q Charge (in electrons) 1; m Particle {Electron:9.1093837e-31|Proton:1.67262192e-27|Alpha particle:6.6446573e-27}; E Electric field [V/m] 1000
+a Acceleration [m/s²] = q*qe*E/m
+? 1.7588e14
+|Drift velocity|Find how slowly electrons really move along a wire
+I Current [A] 1; A Wire area [mm²] 1; n Electrons per cubic metre 8.5e28
+v Drift velocity [mm/s] = I/(n*qe*A*1e-6)*1000
+? 0.0734
+|Electrical mobility|Find how easily charges move through a material
+v Drift velocity [m/s] 0.001; E Electric field [V/m] 1
+u Mobility [m²/(V·s)] = v/E
+D Diffusion constant at 25 °C [m²/s] = v/E*kB*298.15/qe
+? 0.001
+|Volts to electronvolts|Find the energy a charge gains crossing a voltage|volts-to-electron-volts
+V Voltage [V] 100; q Charge (in electrons) 1
+E Energy [eV] = V*q
+J In joules [J] = V*q*qe
+? 100
+@physics.magnetism zap #b45309
+|Solenoid magnetic field|Find the magnetic field inside a coil
+N Turns 500; I Current [A] 2; l Coil length [m] 0.25
+B Magnetic field [mT] = mu0*N*I/l*1000
+? 5.0265
+|Magnetic field of a straight wire|Find the magnetic field around a wire with current|magnetic-field-of-straight-current-carrying-wire
+I Current [A] 10; d Distance from the wire [m] 0.01
+B Magnetic field [µT] = mu0*I/(2*PI*d)*1e6
+? 200
+|Magnetic force between wires|Find the force between two parallel wires
+a Current 1 [A] 10; b Current 2 [A] 10; d Distance apart [m] 0.01; L Wire length [m] 1
+F Force [N] = mu0*a*b*L/(2*PI*d)
+s Direction = a*b>0 ? "They pull together" : "They push apart"
+? 0.002
+|Magnetic force on a current-carrying wire|Find the force on a wire in a magnetic field|magnetic-force-on-current-carrying-wire
+B Magnetic field [T] 0.5; I Current [A] 10; L Wire length [m] 0.2; a Angle [°] 90
+F Force [N] = B*I*L*sind(a)
+? 1
+|Lorentz force|Find the force on a charge moving through a magnetic field
+q Charge [C] 0.001; v Speed [m/s] 100; B Magnetic field [T] 0.5; a Angle [°] 90; E? Electric field [V/m] 0
+F Force [N] = q*(E+v*B*sind(a))
+? 0.05
+|Magnetic moment|Find the magnetic moment of a current loop|magnetic-dipole-moment
+I Current [A] 2; r Loop radius [m] 0.1; N? Turns 1; B? Magnetic field [T] 0.5
+m Magnetic moment [A·m²] = N*I*PI*r^2
+T Greatest torque in the field [N·m] = N*I*PI*r^2*B
+? 0.0628
+|Magnetic permeability|Find permeability from the field and the magnetising strength
+B Magnetic field [T] 1; H Magnetising field [A/m] 200
+u Permeability [H/m] = B/H
+r Relative permeability = B/H/mu0
+? 0.005
+|Curie constant|Find a paramagnet's Curie constant from its atoms and magnetic moment
+n Atoms per cubic metre 8e28; m Magnetic moment (in Bohr magnetons) 1
+C Curie constant [K] = mu0*n*(m*9.2740100783e-24)^2/(3*kB)
+|Curie's law|Find how strongly a paramagnet is magnetised|curies-law
+C Curie constant [K] 1.3; B Magnetic field [T] 1; T Temperature [K] 300
+M Magnetisation [A/m] = C*B/(mu0*T)
+? 3448
+|Hall coefficient|Find the Hall coefficient from a Hall effect measurement
+V Hall voltage [mV] 0.01; d Thickness [mm] 0.1; I Current [A] 1; B Magnetic field [T] 1
+R Hall coefficient [m³/C] = V/1000*d/1000/(I*B)
+n Carriers per cubic metre = I*B/(V/1000*d/1000*qe)
+? 1e-9
+|Cyclotron frequency|Find how fast a charged particle circles in a magnetic field
+B Magnetic field [T] 1; m Particle {Electron:9.1093837e-31|Proton:1.67262192e-27|Alpha particle:3.3223287e-27}
+f Cyclotron frequency [MHz] = qe*B/(2*PI*m)/1e6
+? 27992
+|Faraday's law|Find the voltage made by a changing magnetic field|faraday faradays-law
+N Turns 100; A Coil area [m²] 0.01; b Field at the start [T] 0; c Field at the end [T] 0.5; t Time [s] 0.1
+V Voltage made [V] = N*A*abs(c-b)/t
+F Change in magnetic flux [Wb] = A*(c-b)
+? 5
+|Energy density of electric and magnetic fields|Find the energy held in each cubic metre of a field
+E Electric field [V/m] 1000; B Magnetic field [T] 0.1
+u Total energy density [J/m³] = eps0*E^2/2+B^2/(2*mu0)
+a Electric part [J/m³] = eps0*E^2/2
+b Magnetic part [J/m³] = B^2/(2*mu0)
+? 3978.9
+@physics.chips zap #b45309
+|Shockley diode|Find the current through a diode from its voltage
+V Diode voltage [V] 0.65; s Saturation current [A] 1e-12; n Ideality factor 1; T Temperature [°C] 25
+I Diode current [A] = s*(exp(V*qe/(n*kB*(T+273.15)))-1)
+v Thermal voltage [mV] = kB*(T+273.15)/qe*1000
+|Bridge rectifier|Find the DC output and ripple of a full wave rectifier
+V AC voltage (RMS) [V] 12; d Drop in each diode [V] 0.7; I Load current [A] 1; f Mains frequency [Hz] 50; C? Smoothing capacitor [µF] 4700
+p Peak DC voltage [V] = V*sqrt(2)-2*d
+r Ripple [V] = I/(2*f*C*1e-6)
+a Average without a capacitor [V] = 2*(V*sqrt(2)-2*d)/PI
+? 15.57
+|Transistor biasing|Find the working point of a transistor with a voltage divider bias
+V Supply voltage [V] 12; a R1 [Ω] 47000; b R2 [Ω] 10000; c Collector resistor [Ω] 2200; e Emitter resistor [Ω] 1000; h Current gain (β) 100; d? Base-emitter voltage [V] 0.7
+: t = V*b/(a+b)
+: r = a*b/(a+b)
+: k = (t-d)/(r+(h+1)*e)
+I Collector current [mA] = h*k*1000
+B Base current [µA] = k*1e6
+U Collector-emitter voltage [V] = V-h*k*c-(h+1)*k*e
+|MOSFET|Find a MOSFET's drain current from its voltages|mosfet
+g Gate-source voltage [V] 3; d Drain-source voltage [V] 5; t Threshold voltage [V] 1; k Gain factor k'W/L [mA/V²] 2
+: o = g-t
+I Drain current [mA] = o<=0 ? 0 : d<o ? k*(o*d-d^2/2) : k*o^2/2
+r Region = o<=0 ? "Off" : d<o ? "Linear" : "Saturation"
+? 4
+|MOSFET threshold voltage|Find the threshold voltage with body effect
+z Threshold with no body bias [V] 0.7; y Body effect factor [√V] 0.4; p Surface potential 2φF [V] 0.6; s Source-body voltage [V] 1
+V Threshold voltage [V] = z+y*(sqrt(p+s)-sqrt(p))
+? 0.896
+|Fermi level|Find where the Fermi level sits in doped silicon
+N Doping per cm³ 1e16; n Intrinsic carriers per cm³ 1e10; T Temperature [K] 300
+E Distance from the middle of the gap [eV] = kB*T/qe*log(N/n)
+? 0.3572
+|Intrinsic carrier concentration|Find the free carriers in a pure semiconductor
+c Conduction band states per cm³ 2.8e19; v Valence band states per cm³ 1.04e19; g Band gap [eV] 1.12; T Temperature [K] 300
+n Carriers per cm³ = sqrt(c*v)*exp(-g*qe/(2*kB*T))
+|Buck converter|Find the duty cycle, inductor and capacitor of a step-down converter
+V Input voltage [V] 12; U Output voltage [V] 5; I Output current [A] 2; f Switching frequency [kHz] 100; r Current ripple [%] 30; v Voltage ripple [mV] 50
+D Duty cycle [%] = U/V*100
+L Smallest inductor [µH] = U*(1-U/V)/(f*1000*I*r/100)*1e6
+C Smallest capacitor [µF] = I*r/100/(8*f*1000*v/1000)*1e6
+? 41.67
+|Boost converter|Find the duty cycle, inductor and capacitor of a step-up converter
+V Input voltage [V] 5; U Output voltage [V] 12; I Output current [A] 1; f Switching frequency [kHz] 100; r Current ripple [%] 30; v Voltage ripple [mV] 100
+: d = 1-V/U
+D Duty cycle [%] = d*100
+L Smallest inductor [µH] = V*d/(f*1000*I/(1-d)*r/100)*1e6
+C Smallest capacitor [µF] = I*d/(f*1000*v/1000)*1e6
+? 58.33
+|Buck-boost converter|Find the duty cycle, inductor and capacitor of an inverting converter|inverting-buck-boost-converter
+V Input voltage [V] 12; U Output voltage (size) [V] 15; I Output current [A] 1; f Switching frequency [kHz] 100; r Current ripple [%] 30; v Voltage ripple [mV] 100
+: d = U/(V+U)
+D Duty cycle [%] = d*100
+L Smallest inductor [µH] = V*d/(f*1000*I/(1-d)*r/100)*1e6
+C Smallest capacitor [µF] = I*d/(f*1000*v/1000)*1e6
+? 55.56
+|Flyback converter|Find the duty cycle and turns ratio of a flyback converter
+V Input voltage [V] 48; U Output voltage [V] 5; n Turns ratio (primary ÷ secondary) 5; P Output power [W] 20; f Switching frequency [kHz] 100
+: d = U*n/(V+U*n)
+D Duty cycle [%] = d*100
+L Primary inductance at the edge of continuous current [µH] = (V*d)^2/(2*P*f*1000)*1e6
+S Voltage on the switch [V] = V+U*n
+? 34.25
+|Forward converter|Find the duty cycle and output inductor of a forward converter
+V Input voltage [V] 48; U Output voltage [V] 5; n Turns ratio (primary ÷ secondary) 3; I Output current [A] 10; f Switching frequency [kHz] 200; r Current ripple [%] 30
+D Duty cycle [%] = U*n/V*100
+L Output inductor [µH] = U*(1-U*n/V)/(f*1000*I*r/100)*1e6
+? 31.25
+|NE555 astable|Find the frequency and duty cycle of a 555 timer|ne555-astable 555-timer
+a R1 [Ω] 1000; b R2 [Ω] 10000; C Capacitor [µF] 10
+f Frequency [Hz] = 1/(log(2)*(a+2*b)*C*1e-6)
+D Duty cycle [%] = (a+b)/(a+2*b)*100
+h Time high [s] = log(2)*(a+b)*C*1e-6
+l Time low [s] = log(2)*b*C*1e-6
+? 6.87
+|SiPM photon detection efficiency|Find the photon detection efficiency of a silicon photomultiplier|pde-sipm
+q Quantum efficiency [%] 70; t Trigger probability [%] 80; g Fill factor [%] 60
+P Detection efficiency [%] = q*t*g/10000
+? 33.6
+@physics.radio zap #b45309
+|Skin depth|Find how deep high frequency current flows in a conductor
+f Frequency [kHz] 100; m Metal {Copper:1.68e-8|Aluminium:2.65e-8|Silver:1.59e-8|Gold:2.44e-8}; k? Relative permeability 1
+d Skin depth [mm] = sqrt(m/(PI*f*1000*mu0*k))*1000
+? 0.2063
+|Resistor noise|Find the thermal noise of a resistor|resistor-noise
+R Resistance [Ω] 10000; T Temperature [°C] 25; B Bandwidth [Hz] 20000
+V Noise voltage (RMS) [µV] = sqrt(4*kB*(T+273.15)*B*R)*1e6
+? 1.815
+|Signal to noise ratio|Find the signal to noise ratio in decibels
+s Signal 10; n Noise 0.01; k Values are {Power:10|Voltage or amplitude:20}
+S Signal to noise ratio [dB] = k*log10(s/n)
+? 30
+|Noise figure|Find a receiver's noise figure from signal to noise in and out
+a SNR at the input [dB] 30; b SNR at the output [dB] 26
+F Noise figure [dB] = a-b
+f Noise factor = 10^((a-b)/10)
+T Noise temperature [K] = 290*(10^((a-b)/10)-1)
+? 4
+|Decibel gain|Find gain or loss in dB from power or voltage|db-gain
+a Input 1; b Output 100; k Values are {Power:10|Voltage:20}
+G Gain [dB] = k*log10(b/a)
+? 20
+|Attenuation|Find how much a signal weakens along a cable|insertion-loss
+a Power in [mW] 10; b Power out [mW] 5; L? Cable length [m] 100
+A Loss [dB] = 10*log10(a/b)
+p Loss for each 100 m [dB] = 1000*log10(a/b)/L
+? 3.0103
+|EIRP|Find the effective radiated power of an antenna|eirp
+P Transmitter power [dBm] 20; G Antenna gain [dBi] 6; L? Cable loss [dB] 2
+E EIRP [dBm] = P+G-L
+W In milliwatts [mW] = 10^((P+G-L)/10)
+? 24
+|Free space path loss|Find how much a radio signal weakens over distance
+d Distance [km] 10; f Frequency [MHz] 2400; a? Transmit antenna gain [dBi] 0; b? Receive antenna gain [dBi] 0
+L Path loss [dB] = 20*log10(d)+20*log10(f)+32.4478-a-b
+? 120.05
+|Fresnel zone|Find the clear space a radio link needs around its line of sight
+d Link distance [km] 10; f Frequency [GHz] 2.4; p? Distance to the obstacle from one end [km] 5
+r Zone radius at that point [m] = 17.3205*sqrt(p*(d-p)/(f*d))
+c Keep clear (60%) [m] = 0.6*17.3205*sqrt(p*(d-p)/(f*d))
+? 17.68
+|J-pole antenna|Find the lengths for building a J-pole antenna|j-pole-antenna
+f Frequency [MHz] 146; v Velocity factor 0.96
+a Long section [cm] = 0.75*299.792458/f*v*100
+b Short section [cm] = 0.25*299.792458/f*v*100
+c Feed point above the bottom [cm] = 0.025*299.792458/f*v*100
+? 147.8
+|VSWR|Find the standing wave ratio and loss from a mismatch|vswr-voltage-standing-wave-ratio
+f Forward power [W] 100; r Reflected power [W] 4
+: g = sqrt(r/f)
+S VSWR = (1+g)/(1-g)
+R Return loss [dB] = -20*log10(g)
+G Reflection coefficient = g
+? 1.5
+|Modulation|Find the modulation index of an AM signal|modulation
+a Highest amplitude [V] 15; b Lowest amplitude [V] 5
+m Modulation index = (a-b)/(a+b)
+p Modulation depth [%] = (a-b)/(a+b)*100
+? 0.5

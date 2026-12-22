@@ -211,7 +211,7 @@ export function VideoCollage() {
     <div className="grid gap-5">
       {!media.length ? (
         <>
-          <Dropzone accept="video/*,image/*" filter={(f) => isVideo(f) || isImage(f)} onFiles={add} title="Drop videos and pictures here" hint="Add up to 12. They stay in this browser." icon="play" />
+          <Dropzone accept="video/*,image/*" filter={(f) => isVideo(f) || isImage(f)} onFiles={add} title="Drop videos and pictures here" hint="Add up to 12." icon="play" />
           <ErrorNote>{err}</ErrorNote>
         </>
       ) : (

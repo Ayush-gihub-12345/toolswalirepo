@@ -158,7 +158,7 @@ export function CollageMaker() {
   return (
     <div className="grid gap-5">
       {!media.length ? (
-        <Dropzone accept="image/*" filter={isImage} onFiles={add} title="Drop your pictures here" hint="Add 1 to 30 pictures. They stay on this device." icon="palette" />
+        <Dropzone accept="image/*" filter={isImage} onFiles={add} title="Drop your pictures here" hint="Add 1 to 30 pictures." icon="palette" />
       ) : (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="grid content-start gap-3">

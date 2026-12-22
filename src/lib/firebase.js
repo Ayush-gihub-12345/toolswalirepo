@@ -2,6 +2,7 @@
 
 import { initializeApp, getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import { FIREBASE_PROJECT } from "./firebase-project";
 
 // Client-side Firebase config. These are NEXT_PUBLIC_* variables, baked into the
 // bundle during `next build`, so they must be set as BUILD variables in the
@@ -15,7 +16,7 @@ import { getAuth } from "firebase/auth";
 const config = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "bookqubit-app.firebaseapp.com",
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "bookqubit-app",
+  projectId: FIREBASE_PROJECT,
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:826218899536:web:ea1004328068c3a1010955",
 };
 
