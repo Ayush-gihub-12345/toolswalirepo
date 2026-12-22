@@ -44,8 +44,8 @@ describe("titles and addresses", () => {
   });
 
   it("points every page at its English address on the live host", () => {
-    expect(qtUrl()).toBe("https://qubittools.bookqubit.com/");
-    expect(qtUrl("/merge-pdf")).toBe("https://qubittools.bookqubit.com/en/qubittools/merge-pdf");
+    expect(qtUrl()).toBe("https://www.qubittools.bookqubit.com/");
+    expect(qtUrl("/merge-pdf")).toBe("https://www.qubittools.bookqubit.com/en/qubittools/merge-pdf");
   });
 });
 
@@ -82,6 +82,6 @@ describe("sitemap", () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain(qtUrl("/pdf"));
     expect(urls).toContain(qtUrl("/merge-pdf"));
-    expect(urls.every((u) => u.startsWith("https://qubittools.bookqubit.com/"))).toBe(true);
+    expect(urls.every((u) => u.startsWith("https://www.qubittools.bookqubit.com/"))).toBe(true);
   });
 });

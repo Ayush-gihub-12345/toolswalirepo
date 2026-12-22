@@ -12,7 +12,7 @@ import { PROB_SEO } from "./tools-prob";
 import { DIST_SEO } from "./tools-dist";
 import { CSV_SEO } from "./tools-csv";
 
-export const QT_ORIGIN = "https://qubittools.bookqubit.com";
+export const QT_ORIGIN = "https://www.qubittools.bookqubit.com";
 export const QT_NAME = "QubitTools";
 // The icons and the sharing image load from the same address as the page. Google picks a site's favicon from its own
 // domain, so a picture served from another address (the Worker's workers.dev name) is not used for the search result.
