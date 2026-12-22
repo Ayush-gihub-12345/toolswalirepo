@@ -11,7 +11,8 @@ import { cleanWord, code2, suggest } from "@/lib/qubit/suggest";
 export const dynamic = "force-dynamic";
 
 const hits = new Map(), big = new Map(), cache = makeCache(30 * 60 * 1000);
-const json = async (url, ms = 12000) => { const r = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(ms) }); if (r.status === 404) return null; if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+// The archive turns away requests that do not name a client.
+const json = async (url, ms = 12000) => { const r = await fetch(url, { headers: { accept: "application/json", "user-agent": "Mozilla/5.0 (compatible; QubitTools/1.0)" }, signal: AbortSignal.timeout(ms) }); if (r.status === 404) return null; if (!r.ok) throw new Error(String(r.status)); return r.json(); };
 const VIDEO = /^[\w-]{11}$/;
 
 const KINDS = {
@@ -34,7 +35,7 @@ const KINDS = {
   async archive({ video }) {
     if (!VIDEO.test(video)) return null;
     const d = await json(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(`youtube.com/watch?v=${video}`)}&output=json&fl=timestamp,statuscode&filter=statuscode:200&limit=40`, 15000);
-    return { found: (d || []).slice(1).map((r) => r[0]) };
+    return { found: [...new Set((d || []).slice(1).map((r) => r[0]))] };
   },
 };
 
