@@ -22,7 +22,14 @@ export function searchesFor(q, more) {
 export const cleanWord = (q) => String(q ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
 export const code2 = (v, fallback) => (/^[a-z]{2}$/i.test(v || "") ? v.toLowerCase() : fallback);
 
-/** Every suggestion, once, with the search it came from. */
+/** Every suggestion once, with the search it came from. `lists` holds one list for each search, or null. */
+export function gather(asks, lists) {
+  const seen = new Map();
+  lists.forEach((list, i) => { if (Array.isArray(list)) for (const w of list) { const k = cleanWord(w); if (k && !seen.has(k.toLowerCase())) seen.set(k.toLowerCase(), { word: k, from: asks[i] }); } });
+  return [...seen.values()];
+}
+
+/** Asks one source from our server. */
 export async function suggest(source, q, { more, hl = "en", gl = "us", get = fetch } = {}) {
   const s = Object.hasOwn(SOURCES, source) ? SOURCES[source] : null; if (!s) return null;
   const asks = searchesFor(q, more), signal = AbortSignal.timeout(10000);
@@ -32,7 +39,5 @@ export async function suggest(source, q, { more, hl = "en", gl = "us", get = fet
     return s.read(JSON.parse(new TextDecoder(/charset=([\w-]+)/i.exec(res.headers.get("content-type") || "")?.[1] || "utf-8").decode(await res.arrayBuffer())));
   }));
   if (got.every((g) => g.status === "rejected")) throw new Error("no answer");
-  const seen = new Map();
-  got.forEach((g, i) => { if (g.status === "fulfilled") for (const w of g.value) { const k = cleanWord(w); if (k && !seen.has(k.toLowerCase())) seen.set(k.toLowerCase(), { word: k, from: asks[i] }); } });
-  return [...seen.values()];
+  return gather(asks, got.map((g) => (g.status === "fulfilled" ? g.value : null)));
 }

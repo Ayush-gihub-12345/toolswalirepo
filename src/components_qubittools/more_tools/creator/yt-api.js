@@ -1,4 +1,5 @@
 // The YouTube lookups shared by the creator tools. Every call goes through our server (lib/worker-backend.js).
+import { askGoogle } from "./ask-google.js";
 import { callWorkerBackend } from "../lib/worker-backend.js";
 import { resolveChannelItem } from "../lib/youtube-channel-resolve.js";
 import { serverCall } from "../lib/server-call.js";
@@ -43,6 +44,9 @@ export async function getComments(tool, id, { max = 500, order = "time", words =
   } while (page && out.length < max);
   return { comments: out.slice(0, max), more: Boolean(page) };
 }
-export const lookup = (kind, params) => serverCall("/api/qubit/lookup", { kind, ...params });
+export async function lookup(kind, params) {
+  if (kind === "suggest" && ["youtube", "google"].includes(params.source)) { const list = await askGoogle(params); if (list) return { list }; }
+  return serverCall("/api/qubit/lookup", { kind, ...params });
+}
 export const channelLink = (c) => `https://www.youtube.com/${c.snippet?.customUrl ? c.snippet.customUrl : `channel/${c.id?.channelId || c.id}`}`;
 export const videoLink = (id) => `https://www.youtube.com/watch?v=${id}`;

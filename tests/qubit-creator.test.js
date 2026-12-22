@@ -3,7 +3,7 @@ import { CREATOR_TOOLS } from "@/lib/qubit-tools-creator.js";
 import { CREATOR_SEO } from "@/lib/qubit-seo/tools-creator.js";
 import { gifFile, gifMapper, gifPalette, lzw } from "@/lib/qubit/gif.js";
 import { publicUrl } from "@/lib/qubit/web-page.js";
-import { suggest, searchesFor } from "@/lib/qubit/suggest.js";
+import { gather, suggest, searchesFor } from "@/lib/qubit/suggest.js";
 import { chaptersIn, chaptersWork, hashtagsIn, isoSeconds, length, playlistId, spamSigns, transcriptLines, videoId } from "@/lib/qubit/youtube-text.js";
 import { aboutChannel, nameIdeas, script, shortsCaptions, shortsTags, titleChecks, titleIdeas, userNames, videoIdeas } from "@/lib/qubit/youtube-ideas.js";
 import { combine, groupWords } from "@/lib/qubit/seo-text.js";
@@ -60,6 +60,7 @@ describe("pages and keywords", () => {
     expect(searchesFor("tea", "letters").length).toBe(27); const get = async () => new Response(JSON.stringify(["tea", ["Tea pot", "tea pot", "tea set"]]));
     expect((await suggest("google", "tea", { get })).map((x) => x.word)).toEqual(["Tea pot", "tea set"]); expect(await suggest("nobody", "tea", { get })).toBe(null); await expect(suggest("google", "tea", { get: async () => new Response("", { status: 500 }) })).rejects.toThrow();
   });
+  it("keeps a suggestion once, with the search that found it", () => { expect(gather(["a", "a b", "a c"], [["Tea", " tea "], null, ["tea set"]])).toEqual([{ word: "Tea", from: "a" }, { word: "tea set", from: "a c" }]); });
   it("combines and groups keywords", () => { expect(combine(["a\nb", "c"])).toEqual(["a c", "b c"]); const g = groupWords("dog food\ndog foods\ncat bed\ncat beds\nbird cage"); expect(g.length).toBeGreaterThan(1); });
   it("reads light and detail from pixels", () => { const w = 40, h = 20, data = new Uint8ClampedArray(w * h * 4).fill(255), r = lookAt({ data, width: w, height: h }); expect(Math.round(r.light)).toBe(100); expect(r.detail).toBe(0); });
 });
