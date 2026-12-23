@@ -102,7 +102,7 @@ export default function ImageStudio() {
   return (
     <div>
       {!item ? (
-        <Dropzone busy={busy} error={error} onFiles={add} onSample={() => addSample()} hint="Open one picture and edit it in one place. Nothing is uploaded." />
+        <Dropzone busy={busy} error={error} onFiles={add} onSample={() => addSample()} hint="Open one picture and edit it in one place." />
       ) : (
         <>
           <SourceBar item={item} onClear={clear} extra={<Btn variant="ghost" icon={Blank} onClick={() => { setS(START); setExported(null); }}>Reset all</Btn>} />

@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { SEO } from "@/components_qubittools/more_tools/creator/seo-specs.js";
 import { SEO_TOOLS } from "@/lib/qubit-tools-seo.js";
 import { SEO_TOOLS_TEXT } from "@/lib/qubit-seo/tools-seo.js";
-import { checkSchema, jsonLd, parseRobots, parseSitemap, robotsAllow, makeSitemap, urlChecks } from "@/lib/qubit/seo-text.js";
+import { jsonLd, parseRobots, parseSitemap, robotsAllow, makeSitemap, urlChecks } from "@/lib/qubit/seo-text.js";
 import { builtWith, cacheWords, headerChecks, urlsIn } from "@/lib/qubit/seo-page.js";
-import { cleanKeywords, clicksAt, intentOf, redirectRules, schemaOf, titleIdeasFor } from "@/lib/qubit/seo-make.js";
+import { cleanKeywords, clicksAt, intentOf, titleIdeasFor } from "@/lib/qubit/seo-make.js";
 
 const start = (s) => Object.fromEntries(s.fields.map((f) => [f.k, f.d ?? (f.t === "check" ? false : f.t === "pick" ? [f.o[0]].flat()[0] : "")]));
 
@@ -32,11 +32,9 @@ describe("reading pages", () => {
   it("suggests a cleaner address", () => { expect(urlChecks("http://www.Example.com/Blog_Posts/10%20Best.html?id=5").better).toBe("https://www.example.com/blog-posts/10-best"); });
 });
 describe("making things", () => {
-  it("writes schema that passes its own check", async () => { const s = SEO["schema-markup-generator"]; for (const [k] of s.fields[0].o) { const text = jsonLd(schemaOf({ ...start(s), k })).replace(/<\/?script[^>]*>/g, ""), got = checkSchema(text); expect(got.error, k).toBeFalsy(); expect(got.items.every((i) => !i.missing.length), `${k} ${JSON.stringify(got.items)}`).toBe(true); } });
   it("cannot be closed early by a script tag in the text", () => { expect(jsonLd({ "@type": "Article", headline: "</script><b>" })).not.toContain("</script><b>"); });
   it("tells what a searcher wants", () => { expect(["how to bake", "best oven", "buy oven", "oven repair near me", "gmail login", "oven"].map(intentOf)).toEqual(["To learn", "To compare", "To buy", "To visit a place", "To reach a site", "Not clear"]); });
   it("cleans a list", () => { expect(cleanKeywords("Best Shoes\nshoes best\n\"red  shoes\"\nfree shoes\nx", { drop: "free", least: 2 })).toEqual({ list: ["best shoes", "red shoes"], twice: 1, dropped: 2 }); });
   it("gives fewer clicks further down", () => { let last = 1; for (let p = 1; p < 60; p += 0.5) { const c = clicksAt(p); expect(c, `place ${p}`).toBeLessThan(last); expect(c).toBeGreaterThan(0); last = c; } });
-  it("writes redirect rules and spots a chain", () => { const r = redirectRules("/a.html | /b\n/b | https://x.com/c\nbad line\n/same | /same"); expect(r.n).toBe(2); expect(r.bad).toEqual(["bad line", "/same | /same"]); expect(r.loops).toEqual(["/a.html"]); expect(r.apache).toContain("RewriteRule ^a\\.html/?$ /b [R=301,L]"); expect(r.pages).toBe("/a.html /b 301\n/b https://x.com/c 301"); });
   it("makes titles", () => { for (const k of ["guide", "list", "product", "service", "home"]) for (const t of titleIdeasFor({ q: "bread", k, b: "", c: "", n: "" })) expect(t).toMatch(/bread/i); });
 });

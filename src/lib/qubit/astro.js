@@ -76,7 +76,11 @@ export const CHINESE_ELEMENTS = ["Wood", "Fire", "Earth", "Metal", "Water"];
 
 // The Chinese year a date falls in. The new year moves between late January and mid February, so the browser's own
 // Chinese calendar decides it. If the browser cannot, the Gregorian year is used and the result is marked approximate.
+// Days on which Intl's calendar can be a day out, because the new moon falls within minutes of midnight in Beijing.
+const NEAR_MIDNIGHT = { "1954-02-03": 1954, "2027-02-06": 2027, "2030-02-02": 2029 };
 export function chineseYear(date) {
+  const known = NEAR_MIDNIGHT[date.toISOString().slice(0, 10)];
+  if (known) return { year: known, exact: true };
   try {
     const parts = new Intl.DateTimeFormat("en-u-ca-chinese", { year: "numeric", timeZone: "UTC" }).formatToParts(date);
     const related = parts.find((p) => p.type === "relatedYear");

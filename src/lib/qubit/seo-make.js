@@ -1,5 +1,5 @@
 // Pure helpers behind the SEO makers and keyword tools.
-import { isUrl, lines, wordsIn } from "./seo-text.js";
+import { lines, wordsIn } from "./seo-text.js";
 
 const WANT = [
   ["To reach a site", /\b(login|log in|sign in|website|official|app download|customer (care|service)|contact number|homepage)\b/i],
@@ -36,38 +36,4 @@ export function titleIdeasFor({ q, k, b = "", c = "", n = 9 }) {
     home: [...(b.trim() ? [`${b.trim()}: ${w}${at}`, `${b.trim()}, ${w} made simple`] : []), `${W}${at}`, `${W} you can count on${at}`],
   };
   return [...new Set((T[k] || T.guide).flatMap((t) => (k === "home" || !end ? [t] : [`${t}${end}`, t])))];
-}
-
-const many = (t) => { const l = lines(t); return l.length ? l : undefined; }, up = (v) => (Number(v) > 0 ? Number(v) : undefined);
-/** A schema.org object from the form of the schema maker. Empty parts are dropped later, by jsonLd. */
-export function schemaOf(v) {
-  const t = v.k, base = { "@type": t, name: v.name, url: v.url, image: v.img, description: v.desc }, place = { "@type": "PostalAddress", streetAddress: v.street, addressLocality: v.city, addressCountry: v.land };
-  const rating = up(v.rate) && up(v.count) ? { "@type": "AggregateRating", ratingValue: v.rate, ratingCount: Math.round(Number(v.count)) } : undefined, by = (n, k = "Person") => (n?.trim() ? { "@type": k, name: n.trim() } : undefined);
-  switch (t) {
-    case "Article": return { "@type": t, headline: v.name, mainEntityOfPage: v.url, image: v.img, description: v.desc, datePublished: v.day, author: by(v.who), publisher: by(v.pub, "Organization") };
-    case "Product": return { "@type": t, name: v.name, image: v.img, description: v.desc, brand: by(v.brand, "Brand"), offers: v.price ? { "@type": "Offer", url: v.url, price: v.price, priceCurrency: v.cur?.toUpperCase(), availability: "https://schema.org/InStock" } : undefined, aggregateRating: rating };
-    case "LocalBusiness": return { ...base, telephone: v.phone, address: place, openingHours: v.hours };
-    case "Event": return { ...base, startDate: v.day, endDate: v.end, location: { "@type": "Place", name: v.place, address: place }, organizer: by(v.firm, "Organization") };
-    case "Recipe": return { "@type": t, name: v.name, image: v.img, description: v.desc, author: by(v.who), datePublished: v.day, totalTime: up(v.mins) ? `PT${Math.round(Number(v.mins))}M` : undefined, recipeIngredient: many(v.ing), recipeInstructions: many(v.steps)?.map((s) => ({ "@type": "HowToStep", text: s })), aggregateRating: rating };
-    case "VideoObject": return { "@type": t, name: v.name, description: v.desc, thumbnailUrl: v.img, uploadDate: v.day, duration: up(v.len) ? `PT${Math.round(Number(v.len))}S` : undefined, embedUrl: v.url };
-    case "Organization": return { "@type": t, name: v.name, url: v.url, logo: v.img, description: v.desc, telephone: v.phone, sameAs: many(v.same) };
-    case "Person": return { ...base, jobTitle: v.role, worksFor: by(v.firm, "Organization"), sameAs: many(v.same) };
-    default: return { "@type": t, title: v.name, description: v.desc, datePosted: v.day, validThrough: v.end, hiringOrganization: by(v.firm, "Organization"), jobLocation: { "@type": "Place", address: place }, baseSalary: up(v.pay) ? { "@type": "MonetaryAmount", currency: v.cur?.toUpperCase(), value: { "@type": "QuantitativeValue", value: Number(v.pay), unitText: "YEAR" } } : undefined };
-  }
-}
-
-/** Redirect rules for four kinds of server, from lines that hold an old path and a new address. */
-export function redirectRules(text, kind = "301") {
-  const pairs = [], bad = [];
-  for (const l of lines(text)) {
-    const [a, b] = l.split(/\s*[|\t]\s*|\s+->\s+/).map((x) => x.trim()); let from = a; if (isUrl(a)) { const u = new URL(a); from = u.pathname; }
-    if (from?.startsWith("/") && !/\s/.test(from) && b && !/\s/.test(b) && (b.startsWith("/") || isUrl(b)) && from !== b) pairs.push([from, b]); else bad.push(l);
-  }
-  const olds = new Set(pairs.map(([a]) => a)), re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), star = (s) => s.replace(/[(){}:*+?\\]/g, "\\$&");
-  return {
-    n: pairs.length, bad, loops: pairs.filter(([, b]) => olds.has(b)).map(([a]) => a),
-    apache: `RewriteEngine On\n${pairs.map(([a, b]) => `RewriteRule ^${re(a.slice(1).replace(/\/$/, ""))}/?$ ${b.replace(/%/g, "\\%")} [R=${kind},L${b.includes("%") ? ",NE" : ""}]`).join("\n")}`,
-    nginx: pairs.map(([a, b]) => `location = ${a} { return ${kind} ${b}; }`).join("\n"), pages: pairs.map(([a, b]) => `${a} ${b} ${kind}`).join("\n"),
-    next: `async redirects() {\n  return [\n${pairs.map(([a, b]) => `    { source: ${JSON.stringify(star(a))}, destination: ${JSON.stringify(b)}, permanent: ${kind === "301"} },`).join("\n")}\n  ];\n}`,
-  };
 }

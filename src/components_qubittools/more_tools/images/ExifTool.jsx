@@ -68,7 +68,7 @@ export default function ExifTool() {
   return (
     <div>
       {!item ? (
-        <Dropzone busy={busy} error={error} onFiles={add} onSample={loadSample} sampleLabel="Try a sample photo with a location" hint="Choose a photo to see what it reveals about where and when it was taken. Nothing is uploaded." />
+        <Dropzone busy={busy} error={error} onFiles={add} onSample={loadSample} sampleLabel="Try a sample photo with a location" hint="Choose a photo to see what it reveals about where and when it was taken." />
       ) : (
         <>
           <SourceBar item={item} onClear={clear} />

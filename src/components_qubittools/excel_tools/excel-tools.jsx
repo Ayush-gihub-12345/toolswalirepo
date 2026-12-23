@@ -325,7 +325,7 @@ export function ExcelViewer() {
   }, [sheet, q]);
   return (
     <div className="grid gap-5">
-      <BookDrop b={b} accept={ANY_ACCEPT} title="Drop a spreadsheet to look inside" hint="Excel, OpenDocument or CSV. Nothing is uploaded: it opens right here." />
+      <BookDrop b={b} accept={ANY_ACCEPT} title="Drop a spreadsheet to look inside" hint="Excel, OpenDocument or CSV." />
       {b.book && (
         <>
           <FileBar b={b} />

@@ -15,7 +15,12 @@ export const ABOUT_META = { title: "About QubitTools: one free toolbox, thousand
 const CATS = `
 pdf | Free PDF tools: merge, split and shrink without the sighing | Too big, too many, wrong way round? These free PDF tools join, split, shrink, turn and convert your pages in a few clicks.
 image | Free image tools: resize, compress and convert in a snap | Make photos smaller, just the right size or a whole new format. Free image tools for JPG, PNG and WebP, plus collages and favicons.
-video | Free video tools: trim, crop, make GIFs and grab frames | Cut the boring part, crop for Shorts, turn the best bit into a GIF. Free video tools that need no editing degree.
+video | Free video tools: trim, join, caption, compress, record | Cut the boring part, add captions, make it vertical or record your screen. Free video tools, with no watermark.
+seo | Free SEO tools: page checker, schema, sitemap, previews | Why is that page not ranking? Free SEO checks for titles, links, redirects and robots.txt, plus schema and sitemap makers.
+sfx | Free sound effects: generator, soundboard, whoosh, siren | Pew, whoosh, boing. Make your own free sound effects for games and videos, or play 58 of them on a soundboard.
+dsa | Free DSA visualizers: sorting, trees, graphs, DP | See algorithms move. Free step-by-step visualizers for sorting, trees, graphs, recursion and dynamic programming, with your own data.
+periodic-table | Free periodic table: 118 elements, trends and a quiz | Tap an element and watch its electrons spin. Free interactive periodic table with trends, a quiz and a page for each element.
+countries | Free country tools: ID checks, holidays, plugs, postcodes | Is that number typed right? Free checks for ID, tax and bank numbers, plus holidays, plugs and postcodes by country.
 text | Free text tools: count, clean and flip words in seconds | Word counts, wonky capitals, messy lists: sorted. Free text tools for essays, posts and everything you paste.
 markdown | Free Markdown tools: write, preview and convert with ease | Write Markdown, watch it come alive, then turn it into HTML or a PDF. Free tools for tidy notes and tidier docs.
 excel | Free Excel tools: open and convert sheets without Excel | Someone sent a spreadsheet and you have no Excel? Open, convert, merge or split it here with free tools.
@@ -26,7 +31,6 @@ health | Free health calculators: calories, BMI, sleep and due dates | Calories,
 math | Free maths calculators: algebra, shapes, fractions and more | Stuck on question seven? Free maths calculators for equations, fractions, triangles, matrices and the rest of the homework.
 education | Free study tools: grades, GPA, planners and citations | Find the grade you need, plan the week and cite the sources. Free study tools for getting more done before the deadline.
 youtube | Free YouTube tools: titles, tags, stats and thumbnails | Better titles, smarter tags, sharper thumbnails and the numbers behind any channel. Free YouTube tools for creators who want the click.
-seo | Free SEO tools: check pages, find keywords, get found | Why is that page stuck on page two? Free SEO tools that check your pages, dig up keywords and write the tags Google likes to read.
 productivity | Free productivity tools: timers, lists and planners | Start the timer, tick the list, win the day. Free tools for focus, meetings, deadlines and that thing you keep putting off.
 gaming | Free gaming calculators: FPS, sensitivity and drop rates | Match your aim, check your frames and learn the true odds of that rare drop. Free gaming calculators, no grinding.
 developer | Free developer tools: UUID, SQL, cURL and meta tags | Format it, generate it, convert it, ship it. Free developer tools for the small jobs that eat your afternoon.
@@ -41,22 +45,34 @@ photography | Free photo and screen calculators: focus, ratio and PPI | Blurry b
 electronics | Free electronics calculators: PCB, battery, binary, network | Size the trace, stretch the battery, flip the bits. Free calculators for makers, students and people who own a soldering iron.
 biology | Free biology calculators: pets, plants, genes and the lab | Dog years, tomato spacing, Punnett squares and dilutions. Free biology calculators for the garden, the barn and the bench.
 chemistry | Free chemistry calculators: moles, pH and equations | Balance it, dilute it, weigh it out. Free chemistry calculators for moles, pH, gases and stubborn equations.
+simulators | Free simulators: orbits, pendulums, random walks and CPUs | Run a made-up world and watch it unfold. Free simulators for physics, chance, investing futures and computer science.
 statistics | Free statistics calculators: odds, tests, charts and more | What are the chances? Free calculators for probability, averages, distributions, tests and charts that explain themselves.
 data | Free data tools: JSON, XML, YAML and CSV converters | One wants JSON, the other wants XML. Keep the peace with free tools to convert, check and compare your data.
 csv | Free CSV tools: open, fix, edit and convert CSV files | Broken rows, twin rows, wrong separator? Free CSV tools to view, repair, filter and convert the file.
-numerology | Free numerology calculators: life path and name numbers | What do your name and birthday add up to? Free calculators for life path, name number, Mulank and Bhagyank.
-astrology | Free astrology tools: sun sign, moon sign and matches | Find your sun sign, moon sign, nakshatra and tonight's moon, then see how two signs get along. Free and fun to share.
-tarot | Free tarot readings: draw your cards and see what they say | Ask a question, turn a card. Free tarot spreads, a card of the day and the meaning of all 78 cards.
-palmistry | Free palm reading: what do the lines on your hand say? | Heart line, head line, life line. Read your own palm with a free guide to every line and mount.
-calendars | Free calendars: Hijri, panchang and Hindu date converters | What is today in another calendar? Free Hijri dates, daily panchang, Hindu festivals and date converters.
+numerology | Free numerology: life path, lucky and mobile numbers | What do your name, birthday and phone add up to? Free life path, Lo Shu grid, lucky number and Mulank calculators.
+panchang | Free panchang today: tithi, Rahu Kaal and choghadiya | Which tithi is it, and when is Rahu Kaal? Free panchang for your own city, today, tomorrow or all month, with every Ekadashi.
+horoscopes | Free horoscopes: daily, weekly, monthly and yearly | What is the sky up to for your sign? Free daily, weekly, monthly, love and money horoscopes from the real positions of the planets.
+astrology | Free birth chart and astrology tools: transits and signs | Free birth chart, synastry, transits, retrogrades and Moon phases, worked out from the real sky, plus every pair of sun signs.
+vedic-astrology | Free kundli and Vedic astrology: matching, dasha, nakshatra | Free janam kundli, guna milan, dashas, Sade Sati and Manglik check, plus a page for every rashi and nakshatra.
+chinese-astrology | Free Chinese astrology: BaZi, zodiac animals, lucky days | Which animal and element are you? Free BaZi chart, compatibility, almanac and a page for all 60 years.
+mayan-astrology | Free Mayan astrology: day sign, tone and Long Count | What is your Mayan day sign? Free Tzolkin, Haab' and Long Count calculators, with a page for every sign and tone.
+vastu | Free vastu and feng shui tools: rooms, bed and bagua | Is the kitchen in the right corner? Free vastu room checker, home score, sleeping direction and bagua map.
+tarot | Free tarot readings: draw your cards and see what they say | Ask a question, shuffle and turn your cards. Free love, career and yes or no tarot, all 78 card meanings, a quiz and a memory game.
+palmistry | Free palm reading: what do the lines on your hand say? | Heart, head, life, fate and marriage lines. Free palm reading with a hand that follows your answers, a photo tracer and a quiz.
+calendars | Free calendars: Hijri, Hindu and date converters | What is today in another calendar? Free Hijri dates, Hindu festivals, date converters and countdowns.
 islamic | Free Islamic tools: prayer times, Qibla, Ramadan and zakat | Prayer times for any place, the Qibla direction, a Ramadan timetable, a zakat calculator and a tasbih counter, all free.
 love | Free love calculator, FLAMES and days together counter | Is it fate or just spelling? Test two names with the free love calculator and FLAMES, then count your days together.
 pets | Free pet calculators: dog years, cat years and dinner size | How old is your dog, really? Free calculators for pet ages in human years and how much should go in the bowl.
-automation | Free automation tools: cron builder and mail merge | Let the machine do Mondays. Build cron schedules in plain English and turn one template into many messages, free.
+automation | Free automation tools: scripts, cron, macros, workflows | Let the machine do Mondays. Free scripts, schedules, macros, Dockerfiles and workflows, written from a few boxes you fill in.
+personality | Free personality tests: Big Five, 16 types, Enneagram | Who are you before coffee? Free personality, career, love and money tests with honest results, and a few just for fun.
+vehicles | Free vehicle tools: VIN decoder, fault codes, road signs | What is that light on the dash? Free VIN and fault code lookup, road signs, fuel costs, service plans and a mileage log.
+keyboards | Free online keyboards in 62 languages and typing tests | Type namaste, get नमस्ते. Free keyboards for 62 languages, typing speed tests, lessons and a keyboard tester.
+hindu | Free Hindu tools: Hanuman Chalisa, mantras, Gita, japa | Chalisa with meaning, a japa mala of 108, a Gita verse each day, puja lists and tithi birthdays. Free, and made with care.
+religions | Free religion tools: Christian, Sikh, Jain, Buddhist, Jewish | Nine faiths, one calendar. Free holy days, prayer beads, reading plans, Hebrew dates and a guide to visiting any place of worship.
 utility | Free utilities: JSON formatter, Base64, QR codes, passwords | Small tools, big relief. Format JSON, make QR codes, decode Base64 and get a strong password, all free.
 share | Free file sharing: device to device, plus short links | Send a file across the room with a 6-digit code, or shrink a monster link. Free, with no account to make.
 network | Free network tools: speed test, my IP, DNS and subnets | Is it the Wi-Fi or is it you? Test your speed, see your IP, look up DNS and work out subnets, all free.
-audio | Free audio tools: trim, join, tune up and find the BPM | Cut the silence, join the clips, find the beat and tune the guitar. Free audio tools that play along.
+audio | Free audio tools: trim, voice changer, EQ and recorder | Cut the silence, change a voice, boost the bass and tune the guitar. Free audio tools that play along.
 sleep | Free sleep sounds: rain, waves, white noise and calm | Rain on the roof, waves on the shore. Mix free sleep sounds, set the timer and drift off.
 music | Free online instruments: piano, guitar, synth and drums | No band? No problem. Play a free piano, guitar, synth or drum machine right on your screen and find any chord.
 css | Free CSS generators: gradients, shadows, clamp and flexbox | Drag, tweak, copy. Free CSS tools for gradients, shadows, fluid type and flexbox that finally behaves.
@@ -123,19 +139,15 @@ youtube-live-stream-finder | Free YouTube live stream finder: what's on right no
 video-to-gif | Free video to GIF converter: loop the best bit
 video-trimmer | Free video trimmer: keep the good part
 video-to-audio | Free video to audio converter: keep just the sound
-seo-page-checker | Free SEO checker: what is holding this page back?
 meta-tag-checker | Free meta tag checker: what does Google read?
 broken-link-checker | Free broken link checker: hunt down the dead ends
 redirect-checker | Free redirect checker: where does this link really go?
 robots-txt-tester | Free robots.txt tester: who gets past the door?
 sitemap-checker | Free sitemap checker: is your map any good?
-open-graph-checker | Free Open Graph checker: how your link looks when shared
-schema-markup-checker | Free schema markup checker: spot what is missing
 indexability-checker | Free indexability checker: can Google see me now?
 website-technology-checker | Free website technology checker: what's under the hood?
 page-seo-comparison | Free page SEO comparison: you versus them
 subdomain-finder | Free subdomain finder: the doors behind the domain
-google-keyword-tool | Free Google keyword tool: what is everyone typing?
 question-keyword-finder | Free question keyword finder: what do people ask?
 related-keywords-finder | Free related keywords finder: six searches in one
 amazon-keyword-tool | Free Amazon keyword tool: what are shoppers typing?
@@ -176,14 +188,14 @@ const LINES = {
   education: ["free, and no homework", "free help before the bell", "free, top marks for effort", "study smarter, free"],
   gaming: ["free, no loot boxes", "free, no grinding", "level up your maths, free", "free, press start"],
   youtube: ["free for every creator", "free, and made for more views", "free help for your channel", "free, no subscribe needed", "free, lights, camera, go"],
-  seo: ["free, climb a little higher", "free help to get found", "free, Google will notice", "free, no guru needed", "free, page one says hello"],
   music: ["free, and always in tune", "free, hit the right note", "play it free, right here"],
   productivity: ["free, get it done today", "free, tick it off the list", "less fuss, more done, free"],
   developer: ["free, ship it sooner", "free, works on every machine", "free, and no config"],
   css: ["free, copy and paste ready", "tweak it, copy it, free"],
   network: ["free, find out right now", "free answers, no jargon"],
-  tarot: ["free, what will you draw?"], astrology: ["free, written in the stars"], numerology: ["free, what's your number?"], palmistry: ["free, take a closer look"], calendars: ["free, for any date"],
-  sleep: ["free, close your eyes"], audio: ["free, sounds good already"], pets: ["free, tail wags included"], love: ["free, just for fun"],
+  tarot: ["free, what will you draw?"], astrology: ["free, written in the stars"], horoscopes: ["free, for your sign"], "vedic-astrology": ["free, the Jyotish way"], "chinese-astrology": ["free, year by year"], "mayan-astrology": ["free, day by day"], panchang: ["free, for your city"], vastu: ["free, room by room"], numerology: ["free, what's your number?"], palmistry: ["free, take a closer look"], calendars: ["free, for any date"],
+  seo: ["free, no login wall", "free, see what Google sees"], sfx: ["free, make some noise", "free, ready to drop in"], dsa: ["free, step by step", "free, watch it work"], "periodic-table": ["free, elementary", "free chemistry facts"], countries: ["free, checked in seconds", "free, wherever you are"], video: ["free, no watermark", "free, ready to post"],
+  sleep: ["free, close your eyes"], audio: ["free, sounds good already", "free, loud and clear"], pets: ["free, tail wags included"], love: ["free, just for fun"],
   "": ["free, quick and easy", "free, done in a few clicks", "free and fuss-free", "free, and that's the job done", "sorted in seconds, free"],
 };
 const SHORT = ["free and quick", "free and easy", "free, in a tap"];
