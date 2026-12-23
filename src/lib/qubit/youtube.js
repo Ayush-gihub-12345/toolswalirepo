@@ -8,7 +8,7 @@ export function youtubeUrl(tool, endpoint, params = {}) {
   if (!call) return null;
   const url = new URL(BASE + call.path);
   for (const [name, template] of Object.entries(call.query)) {
-    const value = template.replace(/:(\w+)/g, (_, p) => { const v = params?.[p]; return typeof v === "string" || typeof v === "number" ? String(v).slice(0, 3000) : ""; });
+    const value = template.replace(/:(\w+)/g, (_, p) => { const v = params?.[p]; return typeof v === "string" || typeof v === "number" ? String(v).slice(0, p === "page" ? 14000 : 3000) : ""; });
     if (value) url.searchParams.set(name, value);
   }
   return url;

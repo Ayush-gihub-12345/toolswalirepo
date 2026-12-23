@@ -9,7 +9,7 @@ const GROUPS = [
   { id: "science", label: "Maths and science", cats: ["math", "statistics", "conversion", "physics", "chemistry", "periodic-table", "biology", "education", "electronics", "simulators"] },
   { id: "text", label: "Text and typing", cats: ["text", "keyboards", "markdown"] },
   { id: "code", label: "Developer", cats: ["developer", "automation", "code", "css", "data", "utility", "network", "dsa"] },
-  { id: "web", label: "Web and SEO", cats: ["seo"] },
+  { id: "web", label: "Web and SEO", cats: ["seo", "backlinks", "website-research", "rankings", "website-health", "content-marketing", "online-ads", "local-seo", "social-media", "email-marketing", "structured-data", "web-analytics", "online-store", "copywriting"] },
   { id: "media", label: "Media and games", cats: ["youtube", "gaming", "audio", "sfx", "music"] },
   { id: "faith", label: "Faith and stars", cats: ["hindu", "islamic", "religions", "calendars", "panchang", "horoscopes", "astrology", "vedic-astrology", "chinese-astrology", "mayan-astrology", "numerology", "tarot", "palmistry", "vastu"] },
 ];

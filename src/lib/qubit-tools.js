@@ -10,12 +10,14 @@ import { HORO_TOOLS, HORO_SUBS, NUM_SUBS } from "./qubit-tools-horoscope.js";
 import { FAITH_TOOLS, FAITH_SUBS } from "./qubit-tools-faith.js";
 import { LAB_TOOLS, LAB_SUBS } from "./qubit-tools-lab.js";
 import { WORLD_TOOLS, WORLD_SUBS } from "./qubit-tools-world.js";
+import { WEB_CATEGORIES, WEB_SUBS } from "./qubit-tools-web.js";
 
 export const TOOL_CATEGORIES = [
   { id: "pdf", label: "PDF", about: "Merge, split, compress and edit PDFs" },
   { id: "image", label: "Image", about: "Compress, resize and convert pictures, make collages and favicons" },
   { id: "video", label: "Video tools", about: "Trim, join, speed up, caption, compress and record videos in your browser" },
   { id: "seo", label: "SEO tools", about: "Page checks, structured data, sitemaps, redirects, previews and keywords", icon: "search", tone: "#2563eb" },
+  ...WEB_CATEGORIES,
   { id: "sfx", label: "Sound effects", about: "Make lasers, whooshes, sirens and footsteps, or play 58 sounds on a board", icon: "zap", tone: "#db2777" },
   { id: "dsa", label: "DSA visualizers", about: "Watch searches, sorts, trees, graphs and dynamic programming step by step", icon: "share", tone: "#7c3aed" },
   { id: "periodic-table", label: "Periodic table", about: "An interactive table, trends, a quiz and a page for every element", icon: "grid", tone: "#0d9488" },
@@ -113,6 +115,7 @@ export const SUB_CATEGORIES = [
   ...FAITH_SUBS,
   ...LAB_SUBS,
   ...WORLD_SUBS,
+  ...WEB_SUBS,
   ...HORO_SUBS,
   ...CHART_SUBS,
   ...ASTRO_SUBS,

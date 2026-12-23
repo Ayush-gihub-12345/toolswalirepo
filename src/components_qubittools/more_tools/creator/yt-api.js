@@ -38,7 +38,8 @@ export const needPlaylist = (text) => playlistId(text) || stop("Paste the link o
 export async function getComments(tool, id, { max = 500, order = "time", words = "", onStep } = {}) {
   const out = []; let page = "";
   do {
-    const d = await yt(tool, "comments", { videoId: id, order, words, page });
+    let d;
+    try { d = await yt(tool, "comments", { videoId: id, order, words, page }); } catch (e) { if (out.length) return { comments: out, more: true }; throw e; } // keep what is already read
     for (const t of d.items || []) { const c = t.snippet.topLevelComment; out.push({ id: c.id, name: c.snippet.authorDisplayName, who: c.snippet.authorChannelId?.value || c.snippet.authorDisplayName, text: c.snippet.textOriginal || c.snippet.textDisplay, likes: Number(c.snippet.likeCount || 0), replies: Number(t.snippet.totalReplyCount || 0), at: c.snippet.publishedAt, href: `https://www.youtube.com/watch?v=${id}&lc=${c.id}` }); }
     page = d.nextPageToken || ""; onStep?.(out.length);
   } while (page && out.length < max);

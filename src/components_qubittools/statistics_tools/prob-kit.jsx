@@ -108,7 +108,7 @@ export function Result({ res, name = "result" }) {
             {t.title && <h3 className="text-sm font-bold">{t.title}</h3>}
             <div className="max-h-96 overflow-auto rounded-xl border border-[var(--line)]">
               <table className="w-full text-left text-sm tabular-nums">
-                <thead className="sticky top-0 bg-[var(--card,#fff)]"><tr>{t.head.map((h) => <th key={h} className="border-b border-[var(--line)] px-3 py-1.5 font-semibold">{h}</th>)}</tr></thead>
+                <thead className="sticky top-0 bg-[var(--surface)]"><tr>{t.head.map((h) => <th key={h} className="border-b border-[var(--line)] px-3 py-1.5 font-semibold">{h}</th>)}</tr></thead>
                 <tbody>{t.rows.map((r, k) => <tr key={k} className="odd:bg-[var(--line)]/30">{r.map((c, j) => <td key={j} className="whitespace-nowrap px-3 py-1">{c}</td>)}</tr>)}</tbody>
               </table>
             </div>

@@ -26,6 +26,7 @@ import { CSV_SEO } from "./tools-csv";
 import { MORE_SEO } from "./tools-more";
 import { CREATOR_SEO } from "./tools-creator.js";
 import { SEO_TOOLS_TEXT } from "./tools-seo.js";
+import { WEB_CAT_SEO, WEB_TOOLS_TEXT } from "./tools-sites.js";
 import { homeMeta } from "./titles.js";
 
 export { QT_ORIGIN };
@@ -35,15 +36,16 @@ export const QT_NAME = "QubitTools";
 export const QT_ICONS = "/icons/qubittools";
 export const QT_OG_IMAGE = `${QT_ORIGIN}/icons/qubittools/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
-export const CONTENT_UPDATED = "2026-12-23";
+export const CONTENT_UPDATED = "2026-12-24";
 
-const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT };
+const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT, ...WEB_TOOLS_TEXT };
 
 // Every page's main address is the English one: the other language copies show the same English text.
 export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
 
 // Category pages: the heading (up to the colon) and the short intro shown under it. Search titles are in titles.js.
 export const CAT_SEO = {
+  ...WEB_CAT_SEO,
   simulators: { title: "Simulators: random walks, orbits, pendulums, investing futures and CPU scheduling", intro: "Run a made-up world and watch what happens. Let random walkers drift, throw darts to find pi, run Conway's Game of Life, swing a pendulum, launch a planet, try thousands of futures for your savings, and see how a CPU, memory and a disk handle their work." },
   pdf: { title: "PDF tools: merge, split, compress and convert PDFs online", intro: "Join PDFs, pull out pages, shrink files to email, add page numbers or a watermark, and turn pages into pictures and back." },
   image: { title: "Image tools: compress, resize and convert JPG, PNG and WebP", intro: "Make pictures smaller without changing how they look, set exact sizes, switch formats, turn or mirror photos, make photo collages and create favicons." },

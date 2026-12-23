@@ -2,10 +2,12 @@
 // components_qubittools/more_tools; their search titles, steps and questions are in lib/qubit-seo/tools-more.js.
 import { CREATOR_TOOLS } from "./qubit-tools-creator.js";
 import { SEO_TOOLS } from "./qubit-tools-seo.js";
+import { WEB_TOOLS } from "./qubit-tools-web.js";
 
 export const MORE_TOOLS = [
   ...CREATOR_TOOLS,
   ...SEO_TOOLS,
+  ...WEB_TOOLS,
   // finance
   { id: "mortgage-calculator", cat: "finance", sub: "loans", name: "Mortgage calculator", about: "Calculate your monthly mortgage payment with property tax, insurance, PMI, and HOA, plus a full amortization schedule and payoff charts.", icon: "dollar", tone: "#16a34a", keywords: "home loan taxes extra biweekly 30 year 15 affordability" },
   { id: "loan-calculator", cat: "finance", sub: "loans", name: "Loan calculator", about: "Calculate payments for amortized, deferred, or bond-style loans with any compounding frequency, plus a full payment schedule.", icon: "dollar", tone: "#0369a1", keywords: "schedule personal student" },

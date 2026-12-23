@@ -71,7 +71,7 @@ export default function AuthButton({ labels = DEFAULT_LABELS, notifCount = 0, ma
           ? "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 text-sm font-bold text-[var(--fg)] hover:border-[var(--ring)] sm:px-3.5"
           : "grid h-10 w-10 place-items-center rounded-full text-[var(--fg)] hover:bg-[var(--surface-2)]")}>
         {avatar}
-        {wide && canSignIn && <span className="max-sm:hidden">{labels.signIn}</span>}
+        {wide && canSignIn && <span className="max-sm:hidden xl:hidden">{labels.signIn}</span>}
       </button>
       {open && (
         <ProfilePanel lang={lang} user={user} canSignIn={canSignIn && firebaseEnabled} labels={labels} links={links} onClose={close}

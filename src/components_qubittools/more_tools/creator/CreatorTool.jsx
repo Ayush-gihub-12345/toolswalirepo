@@ -114,8 +114,9 @@ export default function CreatorTool({ spec }) {
     } catch (e) { if (now()) setGot({ blocks: null, error: e?.message || "That did not work. Please try again.", busy: false, step: "" }); }
   };
   useEffect(() => { if (spec.live) work(v); }, [v]); // eslint-disable-line react-hooks/exhaustive-deps
-  const eg = spec.fields.some((f) => f.eg !== undefined);
-  const example = () => { const next = { ...v, ...Object.fromEntries(spec.fields.filter((f) => f.eg !== undefined).map((f) => [f.k, f.eg])) }; setV(next); if (!spec.live) press(next); };
+  const eg = spec.fields.some((f) => f.eg !== undefined || (f.t !== "check" && f.t !== "pick" && f.d));
+  // The example is the starting values with each field’s own example on top.
+  const example = () => { const next = { ...start(spec), ...Object.fromEntries(spec.fields.filter((f) => f.eg !== undefined).map((f) => [f.k, f.eg])) }; setV(next); press(next); };
   // A long form pushes the answer off the screen, so a button press brings it into view.
   const out = useRef(null), pressed = useRef(false);
   useEffect(() => {

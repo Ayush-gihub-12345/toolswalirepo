@@ -11,7 +11,7 @@
 .ph-hero::before { content: ""; position: absolute; width: min(19rem, 80%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(190 24 93 / .22), rgb(217 119 6 / .12) 45%, transparent 70%); animation: ph-aura 4s ease-in-out infinite; }
 .ph-hero .ph { position: relative; max-width: 15rem; animation: ph-float 5s ease-in-out infinite; }
 .ph-opt { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .8rem; text-align: start; font-size: .875rem; font-weight: 600; transition: border-color .15s, background .15s, translate .15s; }
-.ph-opt:hover { translate: 3px 0; border-color: var(--tool); } .ph-opt[aria-checked="true"] { border-color: var(--tool); background: color-mix(in srgb, var(--tool) 10%, transparent); color: var(--tool); } .ph-opt:focus-visible { outline: 3px solid var(--tool); outline-offset: 2px; }
+.ph-opt:hover { translate: 3px 0; border-color: var(--tool); } .ph-opt[aria-checked="true"] { border-color: var(--tool); background: color-mix(in srgb, var(--tool) 14%, transparent); color: color-mix(in srgb, var(--tool) 55%, var(--fg)); } .ph-opt:focus-visible { outline: 3px solid var(--tool); outline-offset: 2px; }
 .ph-dot { flex: none; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid var(--line-strong, #94a3b8); display: grid; place-items: center; } .ph-opt[aria-checked="true"] .ph-dot { border-color: var(--tool); background: var(--tool); color: #fff; animation: ph-tick .3s ease-out; }
 .ph-say { animation: ph-rise .45s ease-out both; }
 .ph-print path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; animation: ph-draw 1.6s calc(var(--i) * 110ms) ease-out both; }
