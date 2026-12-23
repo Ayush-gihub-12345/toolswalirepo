@@ -1,0 +1,5 @@
+"use client";
+import CreatorTool from "../more_tools/creator/CreatorTool";
+import { SEO } from "./seo-specs.js";
+
+export default function SeoTool({ id }) { return <CreatorTool key={id} spec={SEO[id]} />; }

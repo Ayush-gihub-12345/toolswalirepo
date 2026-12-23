@@ -1,0 +1,9 @@
+/* Sound pads and the moving bars beside a playing sound. */
+.sx-pads { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: .6rem; }
+.sx-pad { --h: 250; position: relative; display: grid; align-content: center; justify-items: center; gap: .2rem; min-height: 5rem; padding: .5rem; border-radius: 1rem; color: #fff; font-weight: 800; font-size: .85rem; text-align: center; line-height: 1.2; background: linear-gradient(160deg, hsl(var(--h) 72% 52%), hsl(calc(var(--h) + 25) 70% 34%)); box-shadow: 0 5px 0 hsl(calc(var(--h) + 25) 70% 24%); transition: translate .08s, box-shadow .08s, filter .2s; touch-action: manipulation; }
+.sx-pad:hover { filter: brightness(1.1); } .sx-pad:active, .sx-pad[data-on="true"] { translate: 0 4px; box-shadow: 0 1px 0 hsl(calc(var(--h) + 25) 70% 24%); } .sx-pad[data-on="true"]::after { content: ""; position: absolute; inset: -4px; border-radius: 1.2rem; border: 3px solid hsl(var(--h) 85% 62%); animation: sx-ring .7s ease-out infinite; } .sx-pad:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.sx-pad kbd { font-size: .65rem; opacity: .8; border: 1px solid rgb(255 255 255 / .5); border-radius: .3rem; padding: 0 .3rem; }
+.sx-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 1.4rem; } .sx-eq i { width: 4px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: sx-eq .7s calc(var(--i) * -130ms) ease-in-out infinite alternate; }
+.sx-rec { animation: sx-rec 1.2s ease-in-out infinite; }
+@keyframes sx-ring { to { inset: -12px; opacity: 0; } } @keyframes sx-eq { from { transform: scaleY(.2); } } @keyframes sx-rec { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .sx-pad, .sx-pad::after, .sx-eq i, .sx-rec { animation: none !important; transition: none !important; } }

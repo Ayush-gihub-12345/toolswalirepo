@@ -1,0 +1,6 @@
+/* The text workflow: a chain of steps joined by a line. */
+.wf { display: grid; gap: 1.1rem; position: relative; } .wf-step { position: relative; padding: .8rem; animation: wf-in .3s backwards calc(var(--i) * 50ms); } .wf-step[data-bad="1"] { border-color: #dc2626; }
+.wf-step::after { content: ""; position: absolute; left: 1.6rem; top: 100%; width: 3px; height: 1.1rem; background: repeating-linear-gradient(var(--tool) 0 5px, transparent 5px 9px); background-size: 100% 18px; animation: wf-flow .7s linear infinite; }
+.wf-n { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; flex: none; border-radius: 50%; background: var(--tool); color: #fff; font-size: .8rem; font-weight: 800; } .wf-add .input { width: 100%; border-style: dashed; }
+@keyframes wf-in { from { opacity: 0; translate: 0 .6rem; } } @keyframes wf-flow { to { background-position: 0 18px; } }
+@media (prefers-reduced-motion: reduce) { .wf-step, .wf-step::after { animation: none; } }

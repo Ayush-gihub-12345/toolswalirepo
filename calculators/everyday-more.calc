@@ -85,7 +85,7 @@ C Total to spend [$] = c*(s+k+b)
 n Days left = day(d)-day(t)
 w Put aside each week [$] = c*(s+k+b)/max(1,(day(d)-day(t))/7)
 ? 520
-@everyday.car gauge #b91c1c
+@vehicles.car gauge #b91c1c
 |0 to 60|Estimate how fast a car reaches 60 mph|0-60
 w Weight with driver [kg] 1500; P Engine power [hp] 200; d Driven wheels {Front:0.92|Rear:1|All:1.08}
 : k = P*745.7

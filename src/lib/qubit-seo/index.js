@@ -12,6 +12,15 @@ import { LIFE_SEO } from "./tools-life";
 import { DATA_SEO } from "./tools-data";
 import { STATS_SEO } from "./tools-stats";
 import { PROB_SEO } from "./tools-prob";
+import { SIM_SEO } from "./tools-sim";
+import { ASTRO_SEO } from "./tools-astro";
+import { CHART_SEO } from "./tools-charts";
+import { TAROT_SEO } from "./tools-tarot";
+import { PALM_SEO } from "./tools-palm";
+import { HORO_SEO } from "./tools-horoscope";
+import { FAITH_SEO } from "./tools-faith";
+import { LAB_SEO } from "./tools-lab";
+import { WORLD_SEO } from "./tools-world";
 import { DIST_SEO } from "./tools-dist";
 import { CSV_SEO } from "./tools-csv";
 import { MORE_SEO } from "./tools-more";
@@ -27,18 +36,24 @@ export const QT_OG_IMAGE = `${QT_ORIGIN}/icons/qubittools/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
 export const CONTENT_UPDATED = "2026-12-23";
 
-const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO };
+const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO };
 
 // Every page's main address is the English one: the other language copies show the same English text.
 export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
 
 // Category pages: the heading (up to the colon) and the short intro shown under it. Search titles are in titles.js.
 export const CAT_SEO = {
+  simulators: { title: "Simulators: random walks, orbits, pendulums, investing futures and CPU scheduling", intro: "Run a made-up world and watch what happens. Let random walkers drift, throw darts to find pi, run Conway's Game of Life, swing a pendulum, launch a planet, try thousands of futures for your savings, and see how a CPU, memory and a disk handle their work." },
   pdf: { title: "PDF tools: merge, split, compress and convert PDFs online", intro: "Join PDFs, pull out pages, shrink files to email, add page numbers or a watermark, and turn pages into pictures and back." },
   image: { title: "Image tools: compress, resize and convert JPG, PNG and WebP", intro: "Make pictures smaller without changing how they look, set exact sizes, switch formats, turn or mirror photos, make photo collages and create favicons." },
+  seo: { title: "SEO tools: page checker, schema, sitemaps and previews", intro: "Check any page for the things search engines read first, follow redirects, test robots.txt and find broken links. Then write the title, structured data, sitemap and tags, and sort your keywords." },
+  sfx: { title: "Sound effects: generator, soundboard, whooshes and sirens", intro: "Every sound here is made from numbers in your browser, so you can use it in your own videos, games and apps. Press for a new one, shape it by hand, add echo or room, and save it as WAV." },
+  dsa: { title: "DSA visualizers: algorithms and data structures step by step", intro: "Type your own values and watch what an algorithm does with them, one step at a time, with a plain sentence and the line of code for each step. Searches, sorts, lists, trees, graphs, dynamic programming and backtracking." },
+  "periodic-table": { title: "Periodic table: all 118 elements, trends and quiz", intro: "Tap an element for its electrons, melting point and uses, colour the table by family or by state at any temperature, compare two elements, or test yourself with the quiz. Every element has a page of its own." },
+  countries: { title: "Country tools: ID checks, holidays, plugs and postcodes", intro: "Check an ID, tax or bank number from more than 30 countries before you send a form. Look up holidays, plugs, calling codes and emergency numbers, and find the state behind a postcode. The numbers never leave your browser." },
   text: { title: "Text tools: word counter, case converter and line sorter", intro: "Count words and characters, change text to UPPER, Title or camelCase, and sort or clean up lists." },
   markdown: { title: "Markdown tools: editor, Markdown to HTML and PDF", intro: "Write Markdown with a live preview, turn it into clean HTML or a PDF, or turn a web page back into Markdown." },
-  video: { title: "Video tools: screenshots, crop and resize, and video collage", intro: "Save frames from a video as pictures, crop and resize a clip for Shorts or Reels, and play several clips in one frame." },
+  video: { title: "Video tools: trim, join, caption, compress and record", intro: "Cut, join, speed up, turn, caption or compress a video, make it vertical for Shorts and Reels, record your screen, or turn photos and songs into a video. Your files stay on your device." },
   csv: { title: "CSV tools: viewer, editor, validator and CSV converters", intro: "Open, search and edit CSV files, check them for broken rows, remove duplicates and blank rows, filter by value, and convert to and from JSON, XML, YAML and SQL." },
   statistics: { title: "Statistics tools: probability, distributions, charts, odds and tests", intro: "Work out probabilities and odds, flip coins and roll dice, find chances on the normal, binomial, Poisson and other distributions, draw histograms, box plots and pie charts, build frequency tables, test with chi-square, ANOVA and confidence intervals, and explore famous paradoxes with live simulations." },
   data: { title: "Data tools: JSON, XML, YAML, TOML and CSV converters", intro: "Convert between JSON and XML, YAML, TOML, CSV and query strings, decode JWT tokens, make hashes, test regular expressions and compare two texts." },
@@ -64,19 +79,30 @@ export const CAT_SEO = {
   electronics: { title: "Electronics and computing calculators: PCB, battery, network, binary", intro: "Size circuit board traces, estimate battery life and transfer times, check parity and Hamming codes, and use classic ciphers." },
   biology: { title: "Biology calculators: pets, garden, crops, DNA and the lab", intro: "Find your dog or cat's age, food and due date, plan lawns, seeds, fertilizer and trees, look after farm animals, cross genes in a Punnett square, and work out cell counts, dilutions and DNA amounts in the lab." },
   chemistry: { title: "Chemistry tools: molar mass, pH and equation balancer", intro: "Find the molar mass of any formula, move between pH, pOH and concentrations, and balance chemical equations." },
-  numerology: { title: "Numerology calculators: life path, name number, Mulank and Bhagyank", intro: "Work out your life path, expression and soul urge numbers, the number of any name, and your Mulank and Bhagyank." },
-  astrology: { title: "Astrology tools: zodiac sign, moon sign, moon phase and compatibility", intro: "Find your sun sign and Chinese zodiac animal, your Vedic moon sign and nakshatra, the moon phase and tithi for any date, and how two signs match." },
-  tarot: { title: "Tarot online: card readings, card of the day and all 78 meanings", intro: "Draw a spread for your question, turn over today's card, or look up the upright and reversed meaning of any of the 78 cards." },
-  palmistry: { title: "Palmistry: palm reader and guide to the lines of the hand", intro: "Answer a few questions about your palm for a reading, or learn what each line and mount traditionally means." },
-  calendars: { title: "Calendars: Hijri, Vedic panchang, Hindu calendar and date converters", intro: "Today's Hijri date, the panchang for any place, a Hindu calendar with festivals, conversions between calendars and a date calculator." },
-  islamic: { title: "Islamic tools: prayer times, Ramadan timetable, Qibla and zakat", intro: "Prayer times for any place and method, a printable Ramadan timetable, the Qibla direction, a zakat calculator and a tasbih counter." },
-  love: { title: "Love tools: love calculator, FLAMES and days together", intro: "A love percentage and FLAMES result for two names, just for fun, and a counter for the days since you got together." },
+  numerology: { title: "Numerology calculators: life path, name number, Lo Shu grid and lucky numbers", intro: "What do your birthday, name, phone or house number add up to? Work it out here, then read what every life path, mulank, bhagyank, personal year and angel number is said to mean." },
+  panchang: { title: "Panchang today: tithi, nakshatra, Rahu Kaal and more", intro: "The five parts of the day, sunrise and moonrise, good times and times to avoid, all worked out for your own place. Look at today, tomorrow or a whole month, and find the dates of Ekadashi, Purnima, Pradosh, Sankashti and Sankranti." },
+  horoscopes: { title: "Horoscopes: today, this week, this month and the year ahead", intro: "Pick your sign and a date. The readings come from where the Moon and planets really are, by Western or Vedic sign. The pages for the coming year move on by themselves every December." },
+  astrology: { title: "Astrology: birth charts, transits and sun signs", intro: "Draw your birth chart, lay two charts over each other, and look up transits, returns, retrogrades, eclipses and Moon phases, all worked out in your browser. Then read about every sun sign and every pair of signs. Vedic, Chinese and Mayan astrology have their own sections." },
+  "vedic-astrology": { title: "Vedic astrology: kundli, matching, dashas and nakshatras", intro: "Make a kundli, match two charts, and find your nakshatra, dasha, Sade Sati or Ishta Devata. Then read a page for every rashi, nakshatra, graha and mahadasha. The sidereal zodiac with the Lahiri ayanamsa is used throughout." },
+  "chinese-astrology": { title: "Chinese astrology: BaZi, the 12 animals and lucky days", intro: "Work out your Four Pillars and five elements, compare two people, and look up the almanac, lucky days and solar terms. Then read about the twelve animals and all sixty animal and element years." },
+  "mayan-astrology": { title: "Mayan astrology: day signs, tones and calendars", intro: "Turn any date into a Tzolkin day, a Haab' date or a Long Count, and write numbers the Mayan way. Then read about the 20 day signs, the 13 tones and the months of the Haab' year." },
+  vastu: { title: "Vastu and feng shui: rooms, directions and the bagua map", intro: "See which direction tradition gives to each room, score your home, turn the bed, lay the bagua over a room and find your Kua number. Old customs of home design, with light, air and safety first." },
+  tarot: { title: "Tarot online: card readings, card of the day and all 78 meanings", intro: "Shuffle the deck, turn over your cards and read them: love, career, yes or no, the week or the year ahead. Then meet all 78 cards one by one, or learn them with a quiz and a memory game." },
+  palmistry: { title: "Palmistry: palm reader and guide to the lines of the hand", intro: "Look at your own hand and pick what you see: the drawn palm follows along and your reading builds as you go. Take it line by line, check your hand shape, fingers and mounts, trace a photo or try the quiz." },
+  calendars: { title: "Calendars: Hijri, Hindu calendar and date converters", intro: "Today's Hijri date, a Hindu calendar with festivals, conversions between calendars, a date calculator and countdowns. The daily panchang has a section of its own." },
+  islamic: { title: "Islamic tools: prayer times, Ramadan timetable, Qibla and zakat", intro: "Prayer times for any place and method, a printable Ramadan timetable, the Qibla direction, a zakat calculator, a tasbih counter, the 99 names, daily duas and the holidays of any year." },
+  love: { title: "Love tools: love calculator, FLAMES and friendship", intro: "A love percentage, FLAMES, friendship and name match for two names, just for fun, and a counter for the days since you got together." },
   pets: { title: "Pet calculators: dog and cat age, and feeding amounts", intro: "Turn your dog's or cat's age into human years and work out how much food they need each day." },
-  automation: { title: "Automation tools: cron expression builder and mail merge", intro: "Read and build cron schedules in plain English, and fill a template from a table to make one message per row." },
+  automation: { title: "Automation tools: scripts, schedules, macros and workflows", intro: "Let the computer do the dull part. Build a schedule, rename a thousand files, sort a folder, send mail from a sheet, or get a ready Dockerfile, GitHub workflow or Kubernetes file. Fill in a few boxes and copy the result." },
+  personality: { title: "Personality tests: Big Five, 16 types, Enneagram and careers", intro: "Short, honest tests about how you think, love, lead and spend. Each one says how far it can be trusted. Your answers stay in your browser." },
+  vehicles: { title: "Vehicle tools: VIN decoder, fault codes, road signs and running costs", intro: "Read a chassis number or a fault code, learn the lights and signs, compare petrol, diesel, CNG and electric, plan the next service and keep a fuel log. The car, fuel and engine calculators are here too." },
+  keyboards: { title: "Keyboards and typing: 62 languages, typing tests and lessons", intro: "Type Hindi, Tamil, Arabic, Russian or Korean on screen or with your own keys, or write with English letters and get the right script. Then measure your speed, learn touch typing or test your keyboard and mouse." },
+  hindu: { title: "Hindu tools: Hanuman Chalisa, mantras, Gita and puja lists", intro: "Read the Hanuman Chalisa with its meaning, count your japa, take a verse of the Gita each day, and find tithi birthdays, puja lists, fasting food and names. The panchang and calendars have sections of their own." },
+  religions: { title: "Religion tools: Christian, Sikh, Jain, Buddhist and Jewish", intro: "Holy days of nine faiths in one calendar, prayer beads and bells, reading plans, converters for the Hebrew and Nanakshahi calendars, and how to be a good guest in any place of worship." },
   utility: { title: "Utilities: JSON formatter, Base64, QR codes and passwords", intro: "Format and check JSON, encode and decode Base64 and URLs, make QR codes and create strong passwords." },
   share: { title: "Share tools: send files between devices and short links", intro: "Send files straight from one device to another with a 6-digit code, and make short links without an account." },
   network: { title: "Network tools: speed test, IP, DNS, ping and subnet calculator", intro: "Test your connection, see your IP, look up DNS records, and work with subnets, CIDR blocks, ports and HTTP status codes." },
-  audio: { title: "Audio tools: trim, join, tone generator, metronome and tuner", intro: "Cut and join audio files, play test tones, keep time with a metronome, find a song's BPM and tune your instrument." },
+  audio: { title: "Audio tools: trim, voice changer, equalizer, recorder and tuner", intro: "Cut and join audio files, remove silence or vocals, change a voice, slow a song down, add reverb or bass, record your microphone, keep time with a metronome and tune your instrument." },
   sleep: { title: "Sleep sounds: rain, ocean, white noise and binaural beats", intro: "Mix rain, waves and noise with a sleep timer, play binaural beats or a gentle music box, and follow a calm breathing guide." },
   music: { title: "Music tools: virtual piano, guitar, synth and drum machine", intro: "Play a piano, guitar, synthesizer or theremin on screen, make a beat, hear chord progressions and find any scale." },
   css: { title: "CSS tools: gradient, box shadow, clamp() and flexbox generators", intro: "Make gradients, shadows and rounded corners, fluid font sizes with clamp(), convert CSS units, minify CSS and try flexbox live." },
@@ -107,7 +133,7 @@ const crumb = (items) => ({
   itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
 
-const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
+const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", simulators: "UtilitiesApplication", sfx: "MultimediaApplication", seo: "DeveloperApplication", dsa: "EducationalApplication", "periodic-table": "EducationalApplication", countries: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
 
 // Structured data for one tool page: what the tool is, the steps, the questions shown on the page and where it sits.
 export function toolJsonLd(t, faq) {
