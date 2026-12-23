@@ -304,7 +304,7 @@ export function BayesTheoremCalculator() {
               const isBaseRateTrap = d.prior < 0.2 && d.posterior < 0.5;
               return (
                 <>
-                  <Panel title="Answer">
+                  <Panel title="Answer" out>
                     <div className="grid gap-4">
                       <div
                         className="text-center"
@@ -428,7 +428,7 @@ P(A | B) = ${fmtNum(d.sensitivity * d.prior, 4)} / ${fmtNum(d.pEvidence, 4)} = $
                     </div>
                   </Panel>
 
-                  <Panel title={`Out of ${d.base.toLocaleString()} people`}>
+                  <Panel title={`Out of ${d.base.toLocaleString()} people`} out>
                     <BaseRateTable counts={d.counts} base={d.base} />
                     <Note>
                       Rounded to whole people. The highlighted count of true
@@ -605,7 +605,7 @@ P(A | B) = ${fmtNum(d.sensitivity * d.prior, 4)} / ${fmtNum(d.pEvidence, 4)} = $
                     </Panel>
                   )}
 
-                  <Panel title="Answer">
+                  <Panel title="Answer" out>
                     <div className="grid gap-4">
                       <dl className="grid gap-2 sm:grid-cols-2">
                         <div className="card p-3">

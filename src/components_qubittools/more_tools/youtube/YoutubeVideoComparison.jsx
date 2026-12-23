@@ -108,7 +108,7 @@ export default function YoutubeVideoComparison({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <div className="card p-5">
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
@@ -121,9 +121,9 @@ export default function YoutubeVideoComparison({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
+          <div className="qt-sheet">
             {result.videos.map(v => (
-              <div key={v.id} className="rounded-xl bg-[var(--surface-2)] p-3">
+              <div key={v.id} className="qt-part">
                 <div className="flex items-start gap-3 mb-2">
                   {v.thumbnail && <img src={v.thumbnail} alt="" className="w-20 h-12 rounded-lg object-cover shrink-0" />}
                   <div className="min-w-0">

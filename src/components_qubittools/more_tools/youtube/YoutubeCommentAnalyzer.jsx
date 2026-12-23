@@ -97,10 +97,10 @@ export default function YoutubeCommentAnalyzer({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>YouTube video URL or ID</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ" className={inputClass} />
@@ -115,20 +115,20 @@ export default function YoutubeCommentAnalyzer({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+          <div className="qt-sheet">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.count}</p>
                 <p className="text-sm text-muted">Comments analyzed</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.avgLikes.toFixed(1)}</p>
                 <p className="text-sm text-muted">Avg likes/comment</p>
               </div>
             </div>
 
             {result.mostLiked && (
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-part">
                 <div className="flex items-center gap-2 mb-1.5">
                   <p className="text-sm text-muted">Most liked comment</p>
                 </div>
@@ -137,7 +137,7 @@ export default function YoutubeCommentAnalyzer({ onResult, initialInputs, result
               </div>
             )}
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-muted mb-2">Word frequency (top 8)</p>
               <div className="space-y-1.5">
                 {result.topWords.map(([word, count]) => (

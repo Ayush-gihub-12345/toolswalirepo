@@ -37,10 +37,10 @@ export default function YesNoDecisionCalculator({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Your question (optional)</label>
             <input type="text" value={question} onChange={e => setQuestion(e.target.value)} placeholder="Should I order pizza tonight?" className={inputClass} />
@@ -53,8 +53,8 @@ export default function YesNoDecisionCalculator({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-6 text-center">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center justify-center gap-2 mb-3">
                 <p className="text-sm text-muted">{result.question}</p>
               </div>

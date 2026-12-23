@@ -1,5 +1,6 @@
 "use client";
 
+import Result from "../Result.jsx";
 import { useCallback, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { ActionBar, CopyButton, Dropzone, ErrorNote, Field, FileList, Panel, ResultCard, Segmented, Toggle, moveItem, textareaCls, useJob } from "../kit.jsx";
@@ -240,9 +241,10 @@ export function ExcelToJson() {
               </div>
             </div>
           </Panel>
-          <Field label="JSON" hint={json.length > SHOW_CHARS ? "Only the start is shown here because it is long. Copy and Download give you all of it." : "Empty cells become null."}>
-            <textarea className={textareaCls} style={{ minHeight: 320 }} readOnly value={json.length > SHOW_CHARS ? `${json.slice(0, SHOW_CHARS)}\n…` : json} aria-label="JSON" />
-          </Field>
+          <Result title="JSON">
+            <textarea className={`${textareaCls} qt-bare`} style={{ minHeight: 320 }} readOnly value={json.length > SHOW_CHARS ? `${json.slice(0, SHOW_CHARS)}\n…` : json} aria-label="JSON" />
+            <p className="text-muted text-sm">{json.length > SHOW_CHARS ? "Only the start is shown here because it is long. Copy and Download give you all of it." : "Empty cells become null."}</p>
+          </Result>
           <div className="flex flex-wrap gap-2">
             <CopyButton text={json} label="Copy JSON" />
             <button type="button" className="btn btn-primary btn-sm" onClick={() => saveBlob(new Blob([json], { type: "application/json" }), name)}>Download .json</button>
@@ -323,7 +325,7 @@ export function ExcelViewer() {
   }, [sheet, q]);
   return (
     <div className="grid gap-5">
-      <BookDrop b={b} accept={ANY_ACCEPT} title="Drop a spreadsheet to look inside" hint="Excel, OpenDocument or CSV. Nothing is uploaded: it opens right here." />
+      <BookDrop b={b} accept={ANY_ACCEPT} title="Drop a spreadsheet to look inside" hint="Excel, OpenDocument or CSV." />
       {b.book && (
         <>
           <FileBar b={b} />

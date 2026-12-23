@@ -50,10 +50,10 @@ export default function StudentLoanRepaymentEstimator({ onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="mt-4 space-y-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Loan amount ({curSymbol})</label>
             <input type="number" value={loanAmount} onChange={e => setLoanAmount(e.target.value)} placeholder="30000" className={inputClass} />
@@ -76,17 +76,17 @@ export default function StudentLoanRepaymentEstimator({ onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="text-sm text-muted mb-1">Monthly payment</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{curSymbol}{result.monthlyPayment.toFixed(2)}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Total paid</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{curSymbol}{result.totalPaid.toFixed(2)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Total interest</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{curSymbol}{result.totalInterest.toFixed(2)}</p>
               </div>

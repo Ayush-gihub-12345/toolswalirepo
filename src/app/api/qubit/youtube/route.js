@@ -14,7 +14,7 @@ const slow = makeCache(10 * 60 * 1000), fresh = makeCache(45 * 1000);
 
 export async function POST(request) {
   if (!fromOwnSite(request)) return reply({ error: "This lookup only works from the QubitTools site." }, 403);
-  const body = await readJson(request, 8000);
+  const body = await readJson(request, 20000);
   const url = body && youtubeUrl(String(body.tool || ""), String(body.endpoint || "default"), body.params);
   if (!url) return reply({ error: "That lookup is not available." }, 400);
   const cache = isFresh(body.tool, body.endpoint) ? fresh : slow; // the live counters

@@ -46,10 +46,10 @@ export default function WhitespaceRemover({ onResult, initialInputs, resultActio
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-3 mt-4">
+        <div className="qt-fields mt-4">
           <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Paste messy text here..." className={inputClass} />
           <label className="flex items-center gap-2.5 cursor-pointer">
             <input type="checkbox" checked={trimLines} onChange={e => setTrimLines(e.target.checked)} className="w-4 h-4 rounded accent-[var(--tool)]" />
@@ -71,12 +71,12 @@ export default function WhitespaceRemover({ onResult, initialInputs, resultActio
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center justify-between">
+          <div className="qt-sheet">
+            <div className="qt-part flex items-center justify-between">
               <span className="text-xs text-muted">Characters: {result.before} → {result.after}</span>
               <span className="text-xs font-semibold text-[#16a34a]">-{result.before - result.after}</span>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="mb-2 text-sm text-muted">Cleaned text</p>
               <p className="text-sm text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.result}</p>
             </div>

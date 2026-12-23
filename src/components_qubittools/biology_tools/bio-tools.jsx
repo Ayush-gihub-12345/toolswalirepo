@@ -39,11 +39,11 @@ export function DnaTool() {
       {!seq && !parsed.error && <p className="text-muted card p-5 text-sm">Paste a sequence to see its length, GC content, complement and protein.</p>}
       {seq && stats && (
         <>
-          <div className="grid gap-3 sm:grid-cols-4">
-            <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Length</p><p className="mt-1 text-3xl font-extrabold" style={{ color: "var(--tool)" }}>{stats.length}</p><p className="text-muted text-xs">{rna ? "bases (RNA)" : "base pairs (DNA)"}</p></div>
-            <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">GC content</p><p className="mt-1 text-3xl font-extrabold" style={{ color: "var(--tool)" }}>{stats.gc.toFixed(1)}%</p></div>
-            <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Melting temp.</p><p className="mt-1 text-3xl font-extrabold" style={{ color: "var(--tool)" }}>{stats.tm == null ? "-" : `${stats.tm.toFixed(1)}°C`}</p><p className="text-muted text-xs">{stats.length < 14 ? "Wallace rule" : "basic formula"}</p></div>
-            <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Base counts</p><p className="mt-1 text-sm font-semibold leading-relaxed">A {stats.counts.A} ({pct(stats.counts.A)})<br />C {stats.counts.C} ({pct(stats.counts.C)})<br />G {stats.counts.G} ({pct(stats.counts.G)})<br />{L} {stats.counts.T} ({pct(stats.counts.T)})</p></div>
+          <div className="qt-out qt-stats" aria-live="polite">
+            <div className="card p-4"><p className="text-muted text-sm font-semibold">Length</p><p className="mt-1 text-3xl font-extrabold" style={{ color: "var(--tool)" }}>{stats.length}</p><p className="text-muted text-xs">{rna ? "bases (RNA)" : "base pairs (DNA)"}</p></div>
+            <div className="card p-4"><p className="text-muted text-sm font-semibold">GC content</p><p className="mt-1 text-3xl font-extrabold" style={{ color: "var(--tool)" }}>{stats.gc.toFixed(1)}%</p></div>
+            <div className="card p-4"><p className="text-muted text-sm font-semibold">Melting temp.</p><p className="mt-1 text-3xl font-extrabold" style={{ color: "var(--tool)" }}>{stats.tm == null ? "-" : `${stats.tm.toFixed(1)}°C`}</p><p className="text-muted text-xs">{stats.length < 14 ? "Wallace rule" : "basic formula"}</p></div>
+            <div className="card p-4"><p className="text-muted text-sm font-semibold">Base counts</p><p className="mt-1 text-sm font-semibold leading-relaxed">A {stats.counts.A} ({pct(stats.counts.A)})<br />C {stats.counts.C} ({pct(stats.counts.C)})<br />G {stats.counts.G} ({pct(stats.counts.G)})<br />{L} {stats.counts.T} ({pct(stats.counts.T)})</p></div>
           </div>
           <Panel title="Other strands">
             <div className="divide-y divide-[var(--border)]">
@@ -86,7 +86,7 @@ export function PunnettSquare() {
       <ErrorNote>{r.error}</ErrorNote>
       {r.grid && (
         <>
-          <Panel title={`Punnett square (${r.total} boxes)`}>
+          <Panel title={`Punnett square (${r.total} boxes)`} out>
             <div className="overflow-x-auto">
               <table className="mx-auto border-separate border-spacing-1 text-center font-mono text-sm">
                 <thead><tr><th aria-hidden /><th scope="col" colSpan={r.cols.length} className="text-muted pb-1 text-xs font-semibold uppercase">Parent 2 gametes</th></tr>

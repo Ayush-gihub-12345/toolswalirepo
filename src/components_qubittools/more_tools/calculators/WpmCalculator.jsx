@@ -50,10 +50,10 @@ export default function WpmCalculator({ onResult, initialInputs, resultActions }
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Words typed</label>
             <input type="number" value={words} onChange={e => setWords(e.target.value)} placeholder="250" className={inputClass} />
@@ -74,8 +74,8 @@ export default function WpmCalculator({ onResult, initialInputs, resultActions }
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-2">
                   <p className="text-sm text-muted">Net speed</p>
@@ -84,12 +84,12 @@ export default function WpmCalculator({ onResult, initialInputs, resultActions }
               </div>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.netWpm.toFixed(0)} <span className="text-base font-medium text-muted">WPM</span></p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Gross WPM</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.grossWpm.toFixed(0)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Accuracy</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.accuracy.toFixed(1)}%</p>
               </div>

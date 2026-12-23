@@ -71,10 +71,10 @@ export default function TimestampConverter({ onResult, initialInputs, resultActi
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Mode" options={MODES} value={mode} onChange={setMode} />
           {mode === 'toDate' ? (
             <div>
@@ -96,20 +96,20 @@ export default function TimestampConverter({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Unix timestamp</p>
               <p className="text-2xl font-bold text-[var(--fg)] tabular-nums">{result.unixSeconds}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-xs text-muted mb-1">ISO 8601</p>
               <p className="text-sm font-mono text-[var(--fg)] break-all">{result.iso}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-xs text-muted mb-1">UTC</p>
               <p className="text-sm font-mono text-[var(--fg)] break-all">{result.utc}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-xs text-muted mb-1">Your local time</p>
               <p className="text-sm font-mono text-[var(--fg)] break-all">{result.local}</p>
             </div>

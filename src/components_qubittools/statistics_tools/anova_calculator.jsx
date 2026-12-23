@@ -107,7 +107,7 @@ export function AnovaCalculator() {
 
       {r && (
         <>
-          <Panel title="Result">
+          <Panel title="Result" out>
             <div className="grid gap-3">
               <p className="text-base font-semibold" role="status" aria-live="polite">
                 {r.significant

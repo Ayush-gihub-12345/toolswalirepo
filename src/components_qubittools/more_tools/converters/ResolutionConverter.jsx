@@ -54,10 +54,10 @@ export default function ResolutionConverter({ onResult, initialInputs, resultAct
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Direction" options={MODES} value={mode} onChange={setMode} />
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">{mode === 'px_to_physical' ? 'Pixels' : 'Inches'}</label>
@@ -75,20 +75,20 @@ export default function ResolutionConverter({ onResult, initialInputs, resultAct
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
+          <div className="qt-sheet">
             <div className="flex items-center gap-2 px-1">
               <p className="text-sm text-muted">Converted sizes</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Pixels</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.px.toFixed(1)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Inches</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.inches.toFixed(3)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Centimeters</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.cm.toFixed(3)}</p>
               </div>

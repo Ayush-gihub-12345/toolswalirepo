@@ -54,10 +54,10 @@ export default function HeartRateZoneCalculator({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Age</label>
             <input type="number" value={age} onChange={e => setAge(e.target.value)} placeholder="35" className={inputClass} />
@@ -74,8 +74,8 @@ export default function HeartRateZoneCalculator({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Estimated max HR</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.max} <span className="text-base font-normal text-muted">bpm</span></p>
             </div>
@@ -88,7 +88,7 @@ export default function HeartRateZoneCalculator({ onResult, initialInputs, resul
                 ['Zone 4 (Threshold)', result.z4],
                 ['Zone 5 (Peak)', result.z5],
               ].map(([label, val]) => (
-                <div key={label} className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center justify-between">
+                <div key={label} className="qt-part flex items-center justify-between">
                   <p className="text-xs text-muted">{label}</p>
                   <p className="text-sm font-bold text-[var(--fg)]">{val}</p>
                 </div>

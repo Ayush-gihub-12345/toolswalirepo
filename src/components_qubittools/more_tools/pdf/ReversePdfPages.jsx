@@ -88,7 +88,7 @@ export default function ReversePdfPages({ onResult, resultActions }) {
 
   if (showResult && result && !result.error) {
     return (
-      <div className="max-w-xl mx-auto text-center space-y-6 py-4">
+      <div className="qt-out qt-slip space-y-6 text-center">
         <button type="button" onClick={handleBackToEdit} className="btn btn-soft btn-sm">
           <ArrowLeft className="w-3.5 h-3.5" /> Back to edit
         </button>
@@ -153,7 +153,7 @@ export default function ReversePdfPages({ onResult, resultActions }) {
             type="button"
             onClick={handleReverse}
             disabled={calculating}
-            className="btn btn-primary w-full"
+            className="btn btn-primary w-full sm:w-auto sm:min-w-48"
           >
             {calculating ? (<><Loader2 className="w-4 h-4 animate-spin" /> Reversing...</>) : (<><ArrowLeftRight className="w-4 h-4" /> Reverse Page Order</>)}
           </button>

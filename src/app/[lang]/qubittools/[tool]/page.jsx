@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import ToolRunner from "@/components_qubittools/ToolRunner";
 import CopyLink from "@/components_qubittools/CopyLink";
+import ExampleButton from "@/components_qubittools/ExampleButton";
 import FavButtons from "@/components/fav/FavButtons";
 import { RecordRecent } from "@/components/qubittools/Workbench";
 import { THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
@@ -99,6 +100,7 @@ export default async function ToolPage({ params }) {
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
+          {!maintenance.on && <ExampleButton key={t.id} id={t.id} />}
           <FavButtons item={{ kind: "tool", href: `/qubittools/${t.id}`, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
           <CopyLink />
         </div>

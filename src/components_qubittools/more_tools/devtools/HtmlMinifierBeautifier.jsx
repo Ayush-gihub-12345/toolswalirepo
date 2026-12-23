@@ -77,10 +77,10 @@ export default function HtmlMinifierBeautifier({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Mode" options={MODES} value={mode} onChange={setMode} />
           <textarea value={html} onChange={e => setHtml(e.target.value)} placeholder="Paste your HTML here..." className={textareaClass} />
         </div>
@@ -91,12 +91,11 @@ export default function HtmlMinifierBeautifier({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center justify-between">
+          <div className="qt-sheet">
+            <div className="qt-part flex items-center justify-between">
               <span className="text-xs text-muted">Characters: {result.before} → {result.after}</span>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 max-h-96 overflow-y-auto">
-              <p className="mb-2 text-sm text-muted">Result</p>
+            <div className="qt-part max-h-96 overflow-y-auto">
               <pre className="text-xs text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.result}</pre>
             </div>
           </div>

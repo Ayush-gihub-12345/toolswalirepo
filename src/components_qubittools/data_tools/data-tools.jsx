@@ -7,6 +7,7 @@ import {
 } from "@/lib/qubit/data-formats.js";
 import { formatBytes } from "@/lib/qubit/image-math.js";
 import { CopyButton, ErrorNote, Field, Panel, Segmented, Toggle, textareaCls } from "../kit.jsx";
+import Result from "../Result.jsx";
 import { saveBlob } from "../utils.js";
 
 const pretty = (v) => JSON.stringify(v, null, 2);
@@ -38,19 +39,22 @@ function TwoBox({ inLabel, outLabel, input, setInput, out, err, sample, fileName
   return (
     <div className="grid gap-5">
       {options}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label={inLabel}><textarea className={textareaCls} style={{ minHeight: 340 }} value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} placeholder={placeholder} /></Field>
-        <Field label={outLabel}><textarea className={textareaCls} style={{ minHeight: 340 }} value={out} readOnly spellCheck={false} aria-live="polite" /></Field>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <CopyButton text={out} label="Copy result" />
-        <button type="button" className="btn btn-ghost btn-sm" disabled={!out} onClick={() => saveBlob(new Blob([out], { type: `${mime};charset=utf-8` }), fileName)}>Download</button>
-        {onUseResult && <button type="button" className="btn btn-ghost btn-sm" disabled={!out} onClick={onUseResult}>Use result as input</button>}
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setInput(sample)}>Try an example</button>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => open.current && open.current.click()}>Open a file</button>
-        <button type="button" className="btn btn-ghost btn-sm" disabled={!input} onClick={() => setInput("")}>Clear</button>
-        <input ref={open} type="file" hidden accept=".json,.xml,.yaml,.yml,.toml,.csv,.tsv,.txt,text/*,application/json,application/xml" onChange={onFile} />
-        {out && !err && <span className="badge badge-brand">{out.length.toLocaleString()} characters</span>}
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className="btn btn-soft btn-sm" onClick={() => setInput(sample)}>Try an example</button>
+          <button type="button" className="btn btn-soft btn-sm" onClick={() => open.current && open.current.click()}>Open a file</button>
+          <button type="button" className="btn btn-soft btn-sm" disabled={!input} onClick={() => setInput("")}>Clear</button>
+          <input ref={open} type="file" hidden accept=".json,.xml,.yaml,.yml,.toml,.csv,.tsv,.txt,text/*,application/json,application/xml" onChange={onFile} />
+        </div>
+        <Result title={outLabel} actions={<span className="flex flex-wrap items-center gap-2">
+          <CopyButton text={out} label="Copy result" />
+          <button type="button" className="btn btn-soft btn-sm" disabled={!out} onClick={() => saveBlob(new Blob([out], { type: `${mime};charset=utf-8` }), fileName)}>Download</button>
+          {onUseResult && <button type="button" className="btn btn-soft btn-sm" disabled={!out} onClick={onUseResult}>Use result as input</button>}
+        </span>}>
+          <textarea aria-label={outLabel} className={`${textareaCls} qt-bare`} style={{ minHeight: 340 }} value={out} readOnly spellCheck={false} />
+          {out && !err && <p className="text-muted mt-3 text-sm">{out.length.toLocaleString()} characters</p>}
+        </Result>
       </div>
       {note && <p className="text-muted text-sm">{note}</p>}
       <ErrorNote>{err}</ErrorNote>
@@ -325,7 +329,7 @@ export function HashGenerator() {
         {fmt === "hex" && <Toggle checked={upper} onChange={setUpper}>Capital letters</Toggle>}
       </div>
       <ErrorNote>{err}</ErrorNote>
-      <Panel title="Hashes">
+      <Panel title="Hashes" out>
         {any ? (
           <ul className="grid gap-3">
             {HASH_ALGOS.map((a) => (

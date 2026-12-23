@@ -51,8 +51,8 @@ export default function GradeDistributionAnalyzer({ onResult, initialInputs, res
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">Scores (comma or newline separated)</label>
@@ -65,28 +65,28 @@ export default function GradeDistributionAnalyzer({ onResult, initialInputs, res
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-sheet">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Mean</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.mean.toFixed(2)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Std deviation</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.stdDev.toFixed(2)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Min</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.min}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Max</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.max}</p>
               </div>
             </div>
             <div className="space-y-1.5">
               {Object.entries(result.counts).map(([letter, count]) => (
-                <div key={letter} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-center justify-between">
+                <div key={letter} className="qt-part flex items-center justify-between">
                   <p className="text-sm font-semibold text-[var(--fg)]">{letter}</p>
                   <p className="text-sm text-muted">{count} student{count === 1 ? '' : 's'}</p>
                 </div>

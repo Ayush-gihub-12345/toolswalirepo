@@ -9,6 +9,7 @@ import { useCurrency } from "../more_tools/lib/currency-context.jsx";
 import Loading from "../more_tools/Loading";
 import DataTable from "../more_tools/DataTable";
 import ResultActions from "../more_tools/ResultActions";
+import Result from "../Result.jsx";
 
 const bare = (l) => l.replace(/\s*\([^)]*\)\s*$/, "");
 const lower = (l) => bare(l).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
@@ -117,15 +118,15 @@ export default function CalcTool({ id, file }) {
   return (
     <div>
       {money && <p className="mb-4 text-sm text-muted">Amounts are in <b className="text-[var(--fg)]">{currency}</b>. To change it, pick your country in Preferences.</p>}
-      <div className={`grid grid-cols-[minmax(0,1fr)] items-start gap-5 ${def.in.length ? "lg:grid-cols-2" : ""}`}>
+      <div className="qt-flow">
         {def.in.length > 0 && (
-          <section aria-label="Your values" className="card p-5">
+          <section aria-label="Your values" className="card qt-ask">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <h2 className="me-auto text-lg font-bold">Your details</h2>
               <button type="button" className="btn btn-soft btn-sm" onClick={reset}>Load example</button>
               <button type="button" className="btn btn-soft btn-sm" onClick={clear}>Clear</button>
             </div>
-            <div className="grid gap-4">
+            <div className="qt-fields">
               {solveList.length > 0 && (
                 <div>
                   <label htmlFor={`${uid}-find`} className="mb-1.5 block text-sm font-semibold">Solve for</label>
@@ -143,33 +144,31 @@ export default function CalcTool({ id, file }) {
             </div>
           </section>
         )}
-        <section aria-label="Result" aria-live="polite" className="card min-w-0 self-start p-5 lg:sticky lg:top-[calc(var(--qt-nav-h,7rem)+1rem)]">
-          <h2 className="mb-4 text-lg font-bold">Answer</h2>
+        <Result actions={top && <ResultActions result={Object.fromEntries([top, ...rest].filter((o) => o.k !== "table").map((o) => [o.l, text(o)]))} name={id} />}>
           {answer?.ask ? <p className="text-sm text-muted">Fill in {answer.ask.join(", ")} to see the answer.</p>
             : answer?.error ? <p className="text-sm font-semibold text-[#dc2626]">{answer.error}</p>
               : top && (
-                <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+                <div className="qt-sheet">
                   {top.k === "table" ? null : (
-                    <div>
-                      <div className="flex items-center justify-between gap-3"><p className="text-sm text-muted">{top.l}</p>{typeof top.v === "number" && pickUnit(top, !!find)}</div>
-                      <p className={`mt-1 whitespace-pre-wrap break-words font-extrabold leading-tight tabular-nums text-[var(--tool)] ${long(top) ? "text-lg" : "text-3xl sm:text-4xl"}`}>{text(top)}</p>
+                    <div className="qt-lead">
+                      <div className="flex items-center justify-between gap-3"><p>{top.l}</p>{typeof top.v === "number" && pickUnit(top, !!find)}</div>
+                      <p className={`whitespace-pre-wrap text-[var(--tool)] ${long(top) ? "text-lg" : "text-4xl"}`}>{text(top)}</p>
                     </div>
                   )}
                   {rest.some((o) => o.k !== "table") && (
-                    <dl className="divide-y divide-[var(--line)]">
+                    <dl className="qt-facts">
                       {rest.filter((o) => o.k !== "table").map((o) => (long(o) ? (
-                        <div key={o.k} className="py-3"><dt className="mb-1.5 text-sm text-muted">{o.l}</dt><dd className="whitespace-pre-wrap break-words rounded-xl bg-[var(--surface-2)] px-3 py-3 text-sm">{text(o)}</dd></div>
+                        <div key={o.k} className="qt-fact qt-long"><dt>{o.l}</dt><dd>{text(o)}</dd></div>
                       ) : (
-                        <div key={o.k} className="flex items-baseline justify-between gap-4 py-2.5"><dt className="text-sm text-muted">{o.l}</dt><dd className="min-w-0 break-words text-end text-sm font-semibold tabular-nums">{text(o)}</dd></div>
+                        <div key={o.k} className="qt-fact"><dt>{o.l}</dt><dd>{text(o)}</dd></div>
                       )))}
                     </dl>
                   )}
                   {[top, ...rest].filter((o) => o.k === "table").map((o) => <DataTable key="table" title={o.l} columns={o.v.columns} rows={o.v.rows} />)}
-                  <ResultActions result={Object.fromEntries([top, ...rest].filter((o) => o.k !== "table").map((o) => [o.l, text(o)]))} name={id} />
                 </div>
               )}
           {def.note && <p className="mt-4 border-t border-[var(--line)] pt-4 text-sm leading-relaxed text-muted">{def.note}</p>}
-        </section>
+        </Result>
       </div>
     </div>
   );

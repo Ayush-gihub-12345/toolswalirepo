@@ -40,10 +40,10 @@ export default function PalindromeCheckerCalculator({ onResult, initialInputs, r
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Word, Phrase, or Number</label>
             <input type="text" value={text} onChange={e => setText(e.target.value)} placeholder="A man a plan a canal Panama" className={inputClass} />
@@ -56,16 +56,13 @@ export default function PalindromeCheckerCalculator({ onResult, initialInputs, r
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-6 text-center">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <p className="text-sm text-muted">Result</p>
-              </div>
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className={`text-3xl font-bold ${result.isPalindrome ? 'text-emerald-500' : 'text-red-500'}`}>
                 {result.isPalindrome ? 'Yes, it is a palindrome!' : 'Not a palindrome'}
               </p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-xs text-muted mb-1">Cleaned (letters/numbers only)</p>
               <p className="text-sm font-mono text-[var(--fg)] break-words">{result.cleaned}</p>
             </div>

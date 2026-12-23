@@ -28,6 +28,12 @@ describe("tool search copy", () => {
     for (const [id, c] of Object.entries(CAT_SEO)) expect(JSON.stringify(c), id).not.toMatch(FREE);
   });
 
+  it("says nothing about what happens to people's data", () => {
+    const DATA = /sent anywhere|never (leaves?|sent|stored|uploaded)|nothing (you type )?(is|leaves) (uploaded|stored|sent|kept|your|this)|(stays?|keeps? your files|files) (in|on) (your|this) (browser|device)/i;
+    for (const t of QUBIT_TOOLS) expect(`${t.about} ${JSON.stringify(toolSeo(t))}`, t.id).not.toMatch(DATA);
+    for (const [id, c] of Object.entries(CAT_SEO)) expect(JSON.stringify(c), id).not.toMatch(DATA);
+  });
+
   it("has a title and intro for every kind of tool, and no kind shares an address with a tool", () => {
     for (const c of TOOL_CATEGORIES) {
       expect(CAT_SEO[c.id]?.title, c.id).toBeTruthy();

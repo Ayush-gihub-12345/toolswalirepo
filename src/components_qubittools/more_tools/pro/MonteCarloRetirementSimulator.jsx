@@ -157,10 +157,10 @@ export default function MonteCarloRetirementSimulator({ onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelClass}>Starting Balance ({curSymbol})</label>
@@ -204,7 +204,7 @@ export default function MonteCarloRetirementSimulator({ onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className={`rounded-xl p-5 text-center ${result.successRate >= 80 ? 'bg-emerald-500/10 border border-emerald-500/30' : result.successRate >= 50 ? 'bg-amber-500/10 border border-amber-500/30' : 'bg-red-500/10 border border-red-500/30'}`}>
               {result.successRate >= 80 ? (
                 null
@@ -221,7 +221,7 @@ export default function MonteCarloRetirementSimulator({ onResult, initialInputs,
               <StatCard icon={Blank} label="90th %ile at Retirement" value={`${curSymbol}${money(result.retirement.p90)}`} tone="#10B981" />
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-muted mb-3">Distribution of balance at retirement</p>
               <div className="space-y-1.5">
                 {result.buckets.map((count, i) => (
@@ -235,7 +235,7 @@ export default function MonteCarloRetirementSimulator({ onResult, initialInputs,
               </div>
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-muted mb-3">Balance after full retirement period</p>
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div><p className="text-sm font-bold text-[var(--fg)]">{curSymbol}{money(result.end.p10)}</p><p className="text-xs text-muted">10th %ile</p></div>

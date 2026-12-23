@@ -87,10 +87,10 @@ export default function YoutubeTagExtractor({ onResult, initialInputs, resultAct
   };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>YouTube video URL or ID</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ" className={inputClass} />
@@ -103,30 +103,30 @@ export default function YoutubeTagExtractor({ onResult, initialInputs, resultAct
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="flex items-center gap-3">
               {result.thumbnail && <img src={result.thumbnail} alt="" className="w-20 h-12 rounded-lg object-cover shrink-0" />}
               <p className="text-sm font-bold text-[var(--fg)] line-clamp-2">{result.title}</p>
             </div>
 
             {result.tagCount === 0 ? (
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center text-sm text-muted">
+              <div className="qt-part text-center text-sm text-muted">
                 This video has no visible tags set.
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+                <div className="qt-facts">
+                  <div className="qt-fact">
                     <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.tagCount}</p>
                     <p className="text-sm text-muted">Total tags</p>
                   </div>
-                  <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+                  <div className="qt-fact">
                     <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.charCount}/500</p>
                     <p className="text-sm text-muted">Characters used</p>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[var(--surface-2)] p-4">
+                <div className="qt-part">
                   <div className="flex flex-wrap gap-1.5">
                     {result.tags.map((tag, i) => (
                       <span key={i} className="inline-block rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-xs text-[var(--fg)]">{tag}</span>

@@ -59,7 +59,7 @@ function Progress({ p }) {
   if (!p) return null;
   const pct = p.total ? Math.min(100, Math.round((p.done / p.total) * 100)) : 0;
   return (
-    <div className="card p-4" role="status" aria-live="polite">
+    <div className="qt-out qt-slip p-4" role="status" aria-live="polite">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <span className="font-semibold">{p.name || "Transferring"} {p.count > 1 ? `(${p.index + 1} of ${p.count})` : ""}</span>
         <span className="text-muted tabular-nums">{formatBytes(p.done)} of {formatBytes(p.total)}{p.speed ? ` · ${formatSpeed(p.speed)}` : ""}{p.eta ? ` · ${formatEta(p.eta)}` : ""}</span>

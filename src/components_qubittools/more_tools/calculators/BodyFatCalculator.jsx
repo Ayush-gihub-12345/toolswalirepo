@@ -92,11 +92,11 @@ export default function BodyFatCalculator({ onResult, initialInputs, resultActio
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       {/* Inputs */}
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="flex flex-wrap gap-2">
             {['male', 'female'].map(s => (
               <button
@@ -148,8 +148,8 @@ export default function BodyFatCalculator({ onResult, initialInputs, resultActio
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-end justify-between mb-1">
                 <div>
                   <p className="text-sm text-muted mb-1">Body fat percentage</p>
@@ -181,7 +181,7 @@ export default function BodyFatCalculator({ onResult, initialInputs, resultActio
             </div>
 
             {result.fatMass !== null && (
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-part">
                 <p className="text-sm text-muted mb-3">Mass breakdown</p>
                 <div className="flex h-3 rounded-full overflow-hidden mb-3">
                   <div className="bg-amber-500" style={{ width: `${result.bf}%` }} />
@@ -200,7 +200,7 @@ export default function BodyFatCalculator({ onResult, initialInputs, resultActio
               </div>
             )}
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-muted mb-3">Categories ({result.sex === 'female' ? 'Women' : 'Men'})</p>
               <div className="space-y-2">
                 {result.bands.map(b => (

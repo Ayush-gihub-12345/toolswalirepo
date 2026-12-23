@@ -74,10 +74,10 @@ export default function BillSplitterCalculator({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-3 mt-4">
+        <div className="qt-fields mt-4">
           {people.map((p, i) => (
             <div key={p.id} className="flex items-center gap-2">
               <input type="text" value={p.name} onChange={e => updatePerson(p.id, 'name', e.target.value)} placeholder={`Person ${i + 1}`} className={`${inputClass} flex-1`} />
@@ -102,13 +102,13 @@ export default function BillSplitterCalculator({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Grand total</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{curSymbol}{result.total.toFixed(2)}</p>
               <p className="text-xs text-muted mt-1">Subtotal {curSymbol}{result.subtotal.toFixed(2)} + {curSymbol}{result.extra.toFixed(2)} tax/tip</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 space-y-2">
+            <div className="qt-part space-y-2">
               <p className="text-sm text-muted mb-1">Each person owes</p>
               {result.shares.map((s, i) => (
                 <div key={i} className="flex items-center justify-between text-sm rounded-lg bg-[var(--surface-2)] px-3 py-2">

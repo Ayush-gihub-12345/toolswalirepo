@@ -44,10 +44,10 @@ export default function HtaccessRedirectGenerator({ onResult, initialInputs, res
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Redirect type" options={TYPES} value={type} onChange={setType} />
           <div>
             <label className={labelClass}>Old path</label>
@@ -65,7 +65,7 @@ export default function HtaccessRedirectGenerator({ onResult, initialInputs, res
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-part">
             <div className="flex items-center gap-2 mb-2">
               <ArrowRightLeft className="w-4 h-4 text-[var(--tool)]" />
               <p className="text-sm text-muted">.htaccess Rule</p>

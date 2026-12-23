@@ -61,7 +61,7 @@ export function Bars({ items }) {
 }
 
 /** A chart with a button to save it as an SVG picture. */
-function PlotBox({ name, children }) {
+function PlotBox({ name, children, save: canSave = true }) {
   const ref = useRef(null);
   const save = () => {
     const svg = ref.current?.querySelector("svg");
@@ -75,14 +75,14 @@ function PlotBox({ name, children }) {
   return (
     <div className="grid gap-2">
       <div ref={ref} className="rounded-xl border border-[var(--line)] p-2">{children}</div>
-      <div><button type="button" className="btn btn-soft btn-sm" onClick={save}>Download chart (SVG)</button></div>
+      {canSave && <div><button type="button" className="btn btn-soft btn-sm" onClick={save}>Download chart (SVG)</button></div>}
     </div>
   );
 }
 
 export function Result({ res, name = "result" }) {
   return (
-    <Panel title="Result">
+    <Panel title="Result" out>
       <div className="grid gap-4" aria-live="polite">
         {res.headline && (
           <div className="rounded-2xl bg-[var(--tool,#7c3aed)]/10 px-4 py-3">
@@ -101,14 +101,14 @@ export function Result({ res, name = "result" }) {
             ))}
           </dl>
         )}
-        {res.plot && <PlotBox name={name}>{res.plot}</PlotBox>}
+        {res.plot && <PlotBox name={name} save={res.plotSave !== false}>{res.plot}</PlotBox>}
         {res.bars && <Bars items={res.bars} />}
         {res.tables?.map((t, i) => (
           <div key={i} className="grid gap-1.5">
             {t.title && <h3 className="text-sm font-bold">{t.title}</h3>}
             <div className="max-h-96 overflow-auto rounded-xl border border-[var(--line)]">
               <table className="w-full text-left text-sm tabular-nums">
-                <thead className="sticky top-0 bg-[var(--card,#fff)]"><tr>{t.head.map((h) => <th key={h} className="border-b border-[var(--line)] px-3 py-1.5 font-semibold">{h}</th>)}</tr></thead>
+                <thead className="sticky top-0 bg-[var(--surface)]"><tr>{t.head.map((h) => <th key={h} className="border-b border-[var(--line)] px-3 py-1.5 font-semibold">{h}</th>)}</tr></thead>
                 <tbody>{t.rows.map((r, k) => <tr key={k} className="odd:bg-[var(--line)]/30">{r.map((c, j) => <td key={j} className="whitespace-nowrap px-3 py-1">{c}</td>)}</tr>)}</tbody>
               </table>
             </div>
@@ -126,10 +126,12 @@ export function Result({ res, name = "result" }) {
 
 /**
  * fields: [{ key, label (text, or a function of the values), type: "prob" | "num" | "int" | "text" | "area" | "select" | "check", def, hint, options, show(v), min, max, optional, wide }]
- * compute(parsed, raw) returns { headline?, rows?, bars?, tables?, notes? } or throws an Error with a message for the reader.
+ * compute(parsed, raw, run) returns { headline?, rows?, plot?, plotSave?, bars?, tables?, notes? } or throws an Error with a message for the reader.
+ * `rerun` (a button label) adds a button that runs the compute again; `run` counts the presses, for tools that draw random numbers.
  */
-export function Calc({ fields, compute, examples = [], name = "result", intro }) {
+export function Calc({ fields, compute, examples = [], name = "result", intro, rerun }) {
   const [v, setV] = useState(() => Object.fromEntries(fields.map((f) => [f.key, f.def ?? (f.type === "check" ? false : "")])));
+  const [run, setRun] = useState(0);
   const set = (k, x) => setV((o) => ({ ...o, [k]: x }));
   const shown = fields.filter((f) => !f.show || f.show(v));
   const lab = (f) => (typeof f.label === "function" ? f.label(v) : f.label);
@@ -155,11 +157,11 @@ export function Calc({ fields, compute, examples = [], name = "result", intro })
 
   const out = useMemo(() => {
     if (missing || Object.keys(errors).length) return null;
-    try { return { res: compute(parsed, v) }; } catch (e) { return { error: String(e.message || e) }; }
-  }, [compute, parsed, v, missing, errors]);
+    try { return { res: compute(parsed, v, run) }; } catch (e) { return { error: String(e.message || e) }; }
+  }, [compute, parsed, v, missing, errors, run]);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+    <div className="qt-flow">
       <Panel title="Your numbers">
         <div className="grid gap-4">
           {intro && <p className="text-muted text-sm leading-relaxed">{intro}</p>}
@@ -193,12 +195,13 @@ export function Calc({ fields, compute, examples = [], name = "result", intro })
               </div>
             ))}
           </div>
+          {rerun && <div><button type="button" className="btn btn-primary" onClick={() => setRun((n) => n + 1)}>{rerun}</button></div>}
         </div>
       </Panel>
       <div className="grid gap-4">
         {out?.error && <ErrorNote>{out.error}</ErrorNote>}
         {out?.res && <Result res={out.res} name={name} />}
-        {!out && <Panel title="Result"><p className="text-muted text-sm">{Object.keys(errors).length ? "Fix the highlighted number to see the result." : "Fill in the numbers on the left to see the result."}</p></Panel>}
+        {!out && <Panel title="Result" out><p className="text-muted text-sm">{Object.keys(errors).length ? "Fix the highlighted number to see the result." : "Fill in the numbers on the left to see the result."}</p></Panel>}
       </div>
     </div>
   );

@@ -45,8 +45,8 @@ export default function LinearEquationSolver({ onResult, initialInputs, resultAc
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <p className="text-sm text-muted mt-2 mb-2">Solve <span className="tabular-nums">ax + b = c</span></p>
         <div className="grid grid-cols-3 gap-3">
@@ -70,13 +70,13 @@ export default function LinearEquationSolver({ onResult, initialInputs, resultAc
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             {result.special ? (
-              <div className="rounded-xl bg-[var(--surface-2)] p-5">
+              <div className="qt-lead">
                 <p className="text-sm font-semibold text-[var(--fg)]">{result.special}</p>
               </div>
             ) : (
-              <div className="rounded-xl bg-[var(--surface-2)] p-5">
+              <div className="qt-lead">
                 <p className="text-sm text-muted mb-1">x =</p>
                 <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.x.toFixed(4).replace(/\.?0+$/, '') || '0'}</p>
               </div>

@@ -51,7 +51,7 @@ export function CoinFlipper() {
   const shown = flips && flips.length <= 40 ? flips : null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+    <div className="qt-flow">
       <style>{`@keyframes qt-flip{0%{transform:rotateY(0) translateY(0)}50%{transform:rotateY(900deg) translateY(-18px)}100%{transform:rotateY(1800deg) translateY(0)}}.qt-coin{animation:qt-flip .45s ease-in-out}@media (prefers-reduced-motion:reduce){.qt-coin{animation:none}}`}</style>
       <Panel title="Flip">
         <div className="grid gap-4">
@@ -70,7 +70,7 @@ export function CoinFlipper() {
           </div>
         </div>
       </Panel>
-      <Panel title="Results">
+      <Panel title="Results" out>
         <div className="grid gap-3 text-sm">
           {flips ? <p><b>This flip:</b> {heads.toLocaleString("en-US")} heads ({share(heads / flips.length)}) and {(flips.length - heads).toLocaleString("en-US")} tails. Longest run: {longestRun(flips)}.</p> : <p className="text-muted">Nothing flipped yet.</p>}
           <dl className="grid gap-y-1.5">
@@ -107,7 +107,7 @@ export function DiceRoller({ start = "2d6" }) {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+    <div className="qt-flow">
       <Panel title="Roll">
         <div className="grid gap-4">
           <Lab label="Dice" hint="Like 2d6, 1d20+5, 4d6kh3 (keep the 3 highest), 2d20kl1 (keep the lowest), or 1d8+1d4+2."><input className="input" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && roll()} spellCheck={false} /></Lab>
@@ -121,7 +121,7 @@ export function DiceRoller({ start = "2d6" }) {
           {avg && <p className="text-muted text-sm">Average {fmt(avg.mean, 6)}, lowest {fmt(avg.min)}, highest {fmt(avg.max)}.</p>}
         </div>
       </Panel>
-      <Panel title="Result">
+      <Panel title="Result" out>
         <div className="grid gap-4" aria-live="polite">
           {!rolls.length && <p className="text-muted text-sm">Press Roll.</p>}
           {rolls.map((r, i) => (
@@ -166,7 +166,7 @@ export function RandomNumberGenerator() {
   const stats = nums && nums.length ? { sum: nums.reduce((a, b) => a + b, 0), lo: Math.min(...nums), hi: Math.max(...nums) } : null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+    <div className="qt-flow">
       <Panel title="Settings">
         <div className="grid gap-4 sm:grid-cols-2">
           <Lab label="Lowest"><input className="input" value={min} onChange={(e) => setMin(e.target.value)} inputMode="decimal" /></Lab>
@@ -224,7 +224,7 @@ export function MontyHallProblem() {
     notes: [knows ? "The host knows where the car is and always opens doors with goats. Your first pick was right 1 time in " + toInt(doors) + ", and opening doors does not change that, so the rest of the chance moves to the doors left." : "Here the host opens doors at random and happens to show goats. Rounds where the host shows the car do not count. Now staying and switching are equally likely, which is why what the host knows matters."],
   };
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+    <div className="qt-flow">
       <Panel title="The game">
         <div className="grid gap-4 sm:grid-cols-2">
           <Lab label="Doors" hint="3 in the classic game."><input className="input" value={doors} onChange={(e) => setDoors(e.target.value)} inputMode="numeric" /></Lab>
@@ -287,7 +287,7 @@ export function ParrondoParadox() {
     notes: ["Game A is a coin that loses slightly. Game B pays well when your money is not a multiple of 3 and badly when it is. Each loses on its own, yet switching between them can win, because A nudges your money away from the multiples of 3 where B is bad."],
   };
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+    <div className="qt-flow">
       <Panel title="Settings">
         <div className="grid gap-4 sm:grid-cols-2">
           <Lab label="Bias against you (ε)" hint="Both games lose by this much on every win chance."><input className="input" value={eps} onChange={(e) => setEps(e.target.value)} inputMode="decimal" /></Lab>
@@ -299,7 +299,7 @@ export function ParrondoParadox() {
         </div>
       </Panel>
       <div className="grid gap-4">
-        {!out && <Panel title="Result"><p className="text-muted text-sm">Press Play to run the games.</p></Panel>}
+        {!out && <Panel title="Result" out><p className="text-muted text-sm">Press Play to run the games.</p></Panel>}
         {out && (
           <Panel title="Average money over time">
             <Chart series={out.series} />
@@ -333,7 +333,7 @@ export function TwoEnvelopesParadox() {
     notes: ["The 'paradox' says: if my envelope holds X, the other holds 2X or X/2, so swapping is worth 1.25X on average. That argument gives the other envelope's chances as 50/50 whatever X is, and no real way of filling envelopes can do that for every amount. In the simulation, swapping gains nothing.", "A rule that swaps when you see a small amount and keeps when you see a large one does hold the bigger envelope more than half the time, because small amounts are more often the smaller envelope."],
   };
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+    <div className="qt-flow">
       <Panel title="Settings">
         <div className="grid gap-4 sm:grid-cols-2">
           <Lab label="Smaller amount is from 1 up to" hint="One envelope holds x, the other 2x. x is picked evenly from 1 to this number."><input className="input" value={max} onChange={(e) => setMax(e.target.value)} inputMode="numeric" /></Lab>
@@ -343,7 +343,7 @@ export function TwoEnvelopesParadox() {
           <div className="sm:col-span-2"><ErrorNote>{err}</ErrorNote></div>
         </div>
       </Panel>
-      <div className="grid gap-4">{res ? <Result res={res} name="two-envelopes" /> : <Panel title="Result"><p className="text-muted text-sm">Press Simulate.</p></Panel>}</div>
+      <div className="grid gap-4">{res ? <Result res={res} name="two-envelopes" /> : <Panel title="Result" out><p className="text-muted text-sm">Press Simulate.</p></Panel>}</div>
     </div>
   );
 }
@@ -367,7 +367,7 @@ function Quiz({ make, intro }) {
   };
   const show = () => { if (q && !fb) { setFb({ ok: false, gave: true }); setScore((s) => ({ ...s, total: s.total + 1, streak: 0 })); } };
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
+    <div className="qt-flow">
       <Panel title="Question">
         <div className="grid gap-4">
           {intro && <p className="text-muted text-sm">{intro}</p>}

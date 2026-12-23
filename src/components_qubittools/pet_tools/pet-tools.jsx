@@ -31,12 +31,12 @@ export function PetAge() {
       </Panel>
       {!human ? <p className="text-muted card p-5 text-sm">Enter an age above 0 (up to 40 years).</p> : (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">In human years</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(human)}</p></div>
-            <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Life stage</p><p className="mt-1 text-2xl font-extrabold" style={{ color: "var(--tool)" }}>{lifeStage(type, age, size)}</p></div>
-            {clock != null && <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Newer dog formula</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(clock)}</p><p className="text-muted text-xs">16 × ln(age) + 31</p></div>}
+          <div className="qt-out qt-stats" aria-live="polite">
+            <div className="card p-4"><p className="text-muted text-sm font-semibold">In human years</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(human)}</p></div>
+            <div className="card p-4"><p className="text-muted text-sm font-semibold">Life stage</p><p className="mt-1 text-2xl font-extrabold" style={{ color: "var(--tool)" }}>{lifeStage(type, age, size)}</p></div>
+            {clock != null && <div className="card p-4"><p className="text-muted text-sm font-semibold">Newer dog formula</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(clock)}</p><p className="text-muted text-xs">16 × ln(age) + 31</p></div>}
           </div>
-          <Panel title={`${type === "dog" ? "Dog" : "Cat"} years in human years`}>
+          <Panel title={`${type === "dog" ? "Dog" : "Cat"} years in human years`} out>
             <div className="overflow-x-auto">
               <table className="w-full text-sm tabular-nums">
                 <thead><tr className="text-muted text-left text-xs uppercase"><th className="py-1 pe-3">Pet age</th><th className="text-right">Human years</th></tr></thead>
@@ -83,10 +83,10 @@ export function PetFeeding() {
       </Panel>
       {!r ? <p className="text-muted card p-5 text-sm">Enter a weight from 0.2 kg to 120 kg.</p> : (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Calories a day</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(r.kcal)}</p><p className="text-muted text-xs">kcal</p></div>
-            {r.gramsPerDay ? <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Food a day</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(r.gramsPerDay)}</p><p className="text-muted text-xs">grams</p></div> : null}
-            {r.gramsPerMeal ? <div className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Per meal</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(r.gramsPerMeal)}</p><p className="text-muted text-xs">grams, {meals} meal{meals === "1" ? "" : "s"} a day</p></div> : null}
+          <div className="qt-out qt-stats" aria-live="polite">
+            <div className="card p-4"><p className="text-muted text-sm font-semibold">Calories a day</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(r.kcal)}</p><p className="text-muted text-xs">kcal</p></div>
+            {r.gramsPerDay ? <div className="card p-4"><p className="text-muted text-sm font-semibold">Food a day</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(r.gramsPerDay)}</p><p className="text-muted text-xs">grams</p></div> : null}
+            {r.gramsPerMeal ? <div className="card p-4"><p className="text-muted text-sm font-semibold">Per meal</p><p className="mt-1 text-4xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{Math.round(r.gramsPerMeal)}</p><p className="text-muted text-xs">grams, {meals} meal{meals === "1" ? "" : "s"} a day</p></div> : null}
           </div>
           <p className="text-muted text-sm">Treats should stay under about {Math.round(r.treatKcal)} kcal a day (10%); take them off the meals. Resting need is {Math.round(r.rer)} kcal, times {r.factor} for this life stage. {NOTE} Check the weight and body shape every few weeks and adjust.</p>
           <div><CopyButton text={summary} label="Copy" /></div>

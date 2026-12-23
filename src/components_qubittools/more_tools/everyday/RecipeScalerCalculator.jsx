@@ -82,10 +82,10 @@ export default function RecipeScalerCalculator({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelClass}>Original servings</label>
@@ -108,7 +108,7 @@ export default function RecipeScalerCalculator({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <p className="mb-1 text-sm text-muted">Scaled Ingredients ({result.factor.toFixed(2)}x)</p>
             <ul className="space-y-2">
               {result.scaled.map((line, i) => (

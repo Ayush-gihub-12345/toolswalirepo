@@ -56,10 +56,10 @@ export default function TextCensorTool({ onResult, initialInputs, resultActions 
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Paste your text here..." className={textareaClass} />
           <div>
             <label className={labelClass}>Words or phrases to censor (comma-separated)</label>
@@ -73,12 +73,12 @@ export default function TextCensorTool({ onResult, initialInputs, resultActions 
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-sheet">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Words censored</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.count}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <div className="flex items-center gap-2 mb-2">
                 <EyeOff className="w-4 h-4 text-[var(--tool)]" />
                 <p className="text-sm text-muted">Censored text</p>

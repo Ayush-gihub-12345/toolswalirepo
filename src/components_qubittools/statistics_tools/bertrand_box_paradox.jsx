@@ -246,7 +246,7 @@ export function BertrandBoxParadox() {
 
       {d && (
         <>
-          <Panel title="Answer">
+          <Panel title="Answer" out>
             <div className="grid gap-4">
               <div className="text-center" role="status" aria-live="polite">
                 <p className="text-6xl font-extrabold tabular-nums">

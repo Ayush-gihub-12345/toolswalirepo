@@ -66,10 +66,10 @@ export default function TextSummarizer({ onResult, initialInputs, resultActions 
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Paste an article or long passage here..." className={textareaClass} />
           <div>
             <label className={labelClass}>Summary length (sentences)</label>
@@ -83,12 +83,12 @@ export default function TextSummarizer({ onResult, initialInputs, resultActions 
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-sheet">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Sentences kept</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.summaryCount} of {result.sentenceTotal}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+            <div className="qt-lead">
               <p className="mb-2 text-sm text-muted">Summary</p>
               <p className="text-sm text-[var(--fg)] leading-relaxed whitespace-pre-wrap break-words">{result.summary}</p>
             </div>

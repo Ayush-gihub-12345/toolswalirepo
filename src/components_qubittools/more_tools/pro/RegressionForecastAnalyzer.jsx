@@ -154,10 +154,10 @@ export default function RegressionForecastAnalyzer({ onResult, initialInputs, re
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Data Points (one "x,y" pair per line)</label>
             <textarea value={points} onChange={e => setPoints(e.target.value)} placeholder={'1,4.8\n2,7.1\n3,9.4'} className={textareaClass} />
@@ -175,8 +175,8 @@ export default function RegressionForecastAnalyzer({ onResult, initialInputs, re
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Fitted equation</p>
               <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.equation}</p>
             </div>
@@ -194,7 +194,7 @@ export default function RegressionForecastAnalyzer({ onResult, initialInputs, re
             )}
 
             {result.forecast.length > 0 && (
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-part">
                 <p className="text-sm text-muted mb-3">Forecast (± 95% interval, normal approx.)</p>
                 <div className="space-y-1.5">
                   {result.forecast.map((f, i) => (

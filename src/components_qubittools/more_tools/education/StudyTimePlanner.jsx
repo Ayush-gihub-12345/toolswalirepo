@@ -43,10 +43,10 @@ export default function StudyTimePlanner({ onResult, initialInputs, resultAction
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="mt-4 grid grid-cols-1 gap-3">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Total topics to cover</label>
             <input type="number" value={totalTopics} onChange={e => setTotalTopics(e.target.value)} placeholder="24" className={inputClass} />
@@ -67,17 +67,17 @@ export default function StudyTimePlanner({ onResult, initialInputs, resultAction
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="text-sm text-muted mb-1">Topics per day</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.topicsPerDay.toFixed(2)}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Total study hours</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.totalStudyHours}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Hours per topic</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.hoursPerTopic.toFixed(2)}</p>
               </div>

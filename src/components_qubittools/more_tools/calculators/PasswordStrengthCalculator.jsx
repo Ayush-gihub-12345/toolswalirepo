@@ -83,10 +83,10 @@ export default function PasswordStrengthCalculator({ onResult, initialInputs, re
   ];
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Password</label>
             <input type="text" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter a password to test" className={inputClass} />
@@ -99,8 +99,8 @@ export default function PasswordStrengthCalculator({ onResult, initialInputs, re
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <p className="text-sm text-muted">Strength</p>
@@ -112,7 +112,7 @@ export default function PasswordStrengthCalculator({ onResult, initialInputs, re
               </div>
               <p className="text-xs text-muted">{result.entropy} bits of entropy · {result.length} characters</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 space-y-2">
+            <div className="qt-part space-y-2">
               {CHECK_LABELS.map(([key, label]) => (
                 <div key={key} className="flex items-center justify-between text-sm">
                   <span className="text-muted">{label}</span>

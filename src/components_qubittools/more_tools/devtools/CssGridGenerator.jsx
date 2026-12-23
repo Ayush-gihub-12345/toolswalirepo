@@ -44,10 +44,10 @@ export default function CssGridGenerator({ onResult, initialInputs, resultAction
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelClass}>Columns</label>
@@ -70,15 +70,15 @@ export default function CssGridGenerator({ onResult, initialInputs, resultAction
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 h-32">
+          <div className="qt-sheet">
+            <div className="qt-part h-32">
               <div className="h-full w-full" style={{ display: 'grid', gridTemplateColumns: `repeat(${result.columns}, 1fr)`, gridTemplateRows: `repeat(${result.rows}, 1fr)`, gap: `${result.gap || 0}px` }}>
                 {Array.from({ length: result.columns * result.rows }).map((_, i) => (
                   <div key={i} className="rounded-lg bg-[color-mix(in_srgb,var(--tool)_60%,transparent)]" />
                 ))}
               </div>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="mb-2 text-sm text-muted">CSS</p>
               <pre className="text-sm text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.css}</pre>
             </div>

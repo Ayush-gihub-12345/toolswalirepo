@@ -110,10 +110,10 @@ export default function YoutubeShortsEligibilityChecker({ onResult, initialInput
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>YouTube video URL or ID</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ" className={inputClass} />
@@ -126,7 +126,7 @@ export default function YoutubeShortsEligibilityChecker({ onResult, initialInput
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="flex items-center gap-3">
               {result.thumbnail && <img src={result.thumbnail} alt="" className="w-20 h-12 rounded-lg object-cover shrink-0" />}
               <p className="text-sm font-bold text-[var(--fg)] line-clamp-2">{result.title}</p>
@@ -142,12 +142,12 @@ export default function YoutubeShortsEligibilityChecker({ onResult, initialInput
               <p className="text-xs text-muted mt-1">Duration {result.duration} · {result.orientation}</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.duration}</p>
                 <p className="text-sm text-muted">Duration</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] capitalize">{result.orientation}</p>
                 <p className="text-sm text-muted">Aspect ratio</p>
               </div>

@@ -130,10 +130,10 @@ export default function YoutubeUploadConsistency({ onResult, initialInputs, resu
   const maxAvgViews = result && !result.error ? Math.max(...result.dayBars.map(d => d.avgViews), 1) : 1;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel @handle, URL, ID, or name</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -148,22 +148,22 @@ export default function YoutubeUploadConsistency({ onResult, initialInputs, resu
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <p className="text-sm font-bold text-[var(--fg)]">{result.channelTitle}</p>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.avgGapDays.toFixed(1)}d</p>
                 <p className="text-sm text-muted">Avg days between uploads</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.longestGapDays.toFixed(0)}d</p>
                 <p className="text-sm text-muted">Longest gap</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)]">{result.mostCommonDay}</p>
                 <p className="text-sm text-muted">Most common day</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.mostCommonHour}:00 UTC</p>
                 <p className="text-sm text-muted">Most common hour</p>
                 <p className="text-xs text-muted mt-1">
@@ -171,7 +171,7 @@ export default function YoutubeUploadConsistency({ onResult, initialInputs, resu
                 </p>
               </div>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <div className="flex items-center gap-2 mb-3">
                 <p className="text-sm text-muted">Avg views by upload day</p>
               </div>

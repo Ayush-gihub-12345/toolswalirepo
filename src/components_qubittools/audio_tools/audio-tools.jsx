@@ -139,7 +139,7 @@ export function AudioTrimmer() {
   }
   return (
     <div className="grid gap-4">
-      <Panel title={name}>
+      <Panel title={name} out>
         <div className="grid gap-4">
           <Waveform peaks={peaks} start={start} end={end} seconds={clip.seconds} />
           <p className="text-muted text-sm">Length {formatTime(clip.seconds)} · {clip.rate} Hz · {clip.channels.length === 1 ? "mono" : "stereo"} · loudest point {num(gainToDb(peakOf(clip.channels)), 1)} dB</p>
@@ -420,7 +420,7 @@ export function TapTempo() {
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTaps([])} disabled={!taps.length}>Reset</button>
         </div>
       </Panel>
-      <Panel title={`Note lengths at ${num(bpm, 1)} BPM`}>
+      <Panel title={`Note lengths at ${num(bpm, 1)} BPM`} out>
         <div className="grid gap-3">
           {!r && (
             <Field label="No taps yet. Type a tempo instead:"><input type="number" className="input w-32" min={20} max={400} value={manual} aria-label="Tempo to use for the table" onChange={(e) => setManual(Math.min(400, Math.max(20, Number(e.target.value) || 120)))} /></Field>
@@ -579,7 +579,7 @@ export function NoteFrequency() {
           <Field label="A4 reference (Hz)" hint="Most music uses 440."><input type="number" className="input w-28" min={400} max={480} step={0.5} value={a4} aria-label="A4 reference frequency" onChange={(e) => { const v = Number(e.target.value); if (v >= 400 && v <= 480) setA4(v); }} /></Field>
         </div>
       </Panel>
-      <Panel title="Result">
+      <Panel title="Result" out>
         {!valid ? <ErrorNote>Enter a valid {mode === "freq" ? "frequency above zero" : mode === "midi" ? "MIDI number from 0 to 127" : "note"}.</ErrorNote> : (
           <div className="grid gap-4">
             <dl className="grid gap-2 sm:grid-cols-2">

@@ -19,7 +19,7 @@ export const HEADINGS = {
     look: ["Colours and details", "color-picker-from-image image-color-palette-extractor image-exif-viewer-remover image-print-size-dpi"],
   },
   text: {
-    count: ["Count and measure", "word-counter character-counter reading-time syllable-counter letter-frequency-counter word-frequency-counter keyword-density-checker readability-score-checker text-similarity-checker anagram-checker"],
+    count: ["Count and measure", "word-counter character-counter reading-time syllable-counter letter-frequency-counter word-frequency-counter readability-score-checker text-similarity-checker anagram-checker"],
     clean: ["Clean and change", "case line-tools whitespace-remover find-and-replace remove-html-tags word-wrap-tool text-truncator text-reverser text-repeater text-scrambler text-censor-tool slug-generator html-entity-encoder text-summarizer"],
     fonts: ["Fonts and fancy letters", "fancy-text-generator small-text-generator zalgo-text-generator ascii-art-text-generator"],
     make: ["Make and translate", "lorem-ipsum-generator acronym-generator random-quote-generator passphrase-generator text-to-speech text-to-morse-code nato-phonetic-alphabet pig-latin-translator leetspeak text-emoji-translator"],
@@ -37,7 +37,7 @@ export const HEADINGS = {
     layout: ["Layout and code", "flexbox-playground css-grid-generator css-clamp css-units css-minifier css-specificity"],
   },
   developer: {
-    make: ["Generators", "uuid-generator random-string-generator rsa-key-generator curl-command-generator lorem-json-generator html-table-generator html-boilerplate-generator git-commit-message-generator gitignore-generator robots-txt-generator meta-tag-generator htaccess-redirect-generator http-basic-auth-generator"],
+    make: ["Generators", "uuid-generator random-string-generator rsa-key-generator curl-command-generator lorem-json-generator html-table-generator html-boilerplate-generator git-commit-message-generator gitignore-generator http-basic-auth-generator"],
     look: ["Format, decode and look up", "html-minifier-beautifier sql-formatter timestamp character-code-lookup semver-parser base32-encoder-decoder http-method-reference mime-type-lookup env-file"],
   },
   network: {
@@ -50,7 +50,7 @@ export const HEADINGS = {
     plan: ["Plan and organise", "todo-list habit-tracker notepad kanban-board eisenhower-matrix time-block-planner weekly-time-budget focus-hours"],
     decide: ["Decide and rank", "decision-wheel decision-matrix rice-score ice-score time-value"],
     projects: ["Projects and meetings", "meeting-cost task-estimate working-days project-deadline sprint-capacity project-progress-forecaster email-time-cost"],
-    words: ["Typing and speaking", "words-per-minute typing-speed-test speaking-time"],
+    words: ["Typing and speaking", "words-per-minute speaking-time"],
   },
   education: {
     grades: ["Grades and GPA", "final-grade class-attendance weighted-grade letter-grade grade-curve semester-gpa-planner cumulative-gpa class-rank-percentile test-score-percentage sat-act-score percentile-rank grade-distribution-analyzer exam-difficulty-index multiple-choice-guessing"],
@@ -64,8 +64,19 @@ export const HEADINGS = {
     "home-life": "Home, weather and daily life",
     random: "Pickers and number fun",
   },
+  audio: {
+    edit: ["Edit and clean", "audio-trimmer audio-joiner silence-remover audio-leveler vocal-remover bleep-censor audio-to-wav-converter audio-speed-changer audio-pitch-changer"],
+    fx: ["Effects", "voice-changer slowed-reverb-maker audio-equalizer bass-booster 8d-audio-maker reverb-and-echo"],
+    make: ["Record, play and measure", "voice-recorder audio-visualizer tone-generator metronome tap-tempo instrument-tuner note-frequency"],
+  },
+  video: {
+    edit: ["Edit", "video-trimmer video-merger video-crop-resize video-speed-changer rotate-video reverse-video loop-video mute-video compress-video vertical-video-maker"],
+    add: ["Add to a video", "add-text-to-video add-subtitles-to-video add-music-to-video add-logo-to-video video-filters"],
+    make: ["Record and make", "screen-recorder webcam-recorder photo-slideshow-maker audio-visualizer-video-maker video-collage-maker"],
+    save: ["Save parts and convert", "video-to-screenshot video-to-gif video-to-audio subtitle-converter"],
+  },
   calendars: {
-    see: ["Calendars", "calendar hijri-calendar vedic-panchang hindu-calendar"],
+    see: ["Calendars", "calendar hijri-calendar hindu-calendar"],
     days: ["Days and countdowns", "date event-countdown leap-year-checker age-difference days-until-birthday travel-time"],
   },
   physics: {
@@ -130,7 +141,7 @@ export const HEADINGS = {
   food: { baking: "Baking", pizza: "Pizza", coffee: "Coffee and tea", drinks: "Drinks", cooking: "Cooking and conversions", party: "Parties and portions" },
   ecology: { footprint: "Carbon and waste", energy: "Clean energy", water: "Water", nature: "Nature" },
   sports: { running: "Running", cycling: "Cycling", triathlon: "Swimming and triathlon", strength: "Strength", heart: "Heart rate and fitness", calories: "Calories burned", outdoor: "Outdoor and water sports", stats: "Scores and statistics" },
-  everyday: { time: "Time", dates: "Dates and countdowns", age: "Age and birthdays", home: "Home", car: "Cars, travel and fuel", shopping: "Shopping and prices", sizes: "Clothes and body sizes", sewing: "Sewing and crafts", reading: "Reading, screens and tests", work: "Work and shipping", fun: "Seasons, nature and fun" },
+  everyday: { time: "Time", dates: "Dates and countdowns", age: "Age and birthdays", home: "Home", shopping: "Shopping and prices", sizes: "Clothes and body sizes", sewing: "Sewing and crafts", reading: "Reading, screens and tests", work: "Work and shipping", fun: "Seasons, nature and fun" },
   health: {
     body: ["Body measurements", "blood-pressure-category-checker"],
     nutrition: "Food and energy",

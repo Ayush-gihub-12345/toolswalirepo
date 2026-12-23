@@ -77,8 +77,8 @@ export default function ClassScheduleConflictChecker({ onResult, initialInputs, 
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">Schedule (one per line: ClassName, Start, End, Days)</label>
@@ -92,9 +92,9 @@ export default function ClassScheduleConflictChecker({ onResult, initialInputs, 
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
+          <div className="qt-sheet">
             {result.conflicts.length === 0 ? (
-              <div className="rounded-xl bg-[var(--surface-2)] p-5">
+              <div className="qt-lead">
                 <p className="text-sm font-semibold text-[var(--fg)]">No conflicts found</p>
               </div>
             ) : (

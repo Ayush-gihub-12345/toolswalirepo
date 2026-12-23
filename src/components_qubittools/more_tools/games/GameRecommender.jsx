@@ -91,7 +91,7 @@ export default function GameRecommender({ onResult, resultActions }) {
         <div className="space-y-5">
           <GamePicker title="Games you have played" selection="multi" selectedIds={selected} onChange={setSelected} fields={{ hours: 'Hours played' }} />
           <p className="text-xs text-muted">Add up to six games and the hours you spent in each. More hours count for more. The sample loadout uses real titles for this tool.</p>
-          <button type="button" onClick={run} disabled={chosen.length === 0 || state.status === 'loading'} className="btn btn-primary w-full">
+          <button type="button" onClick={run} disabled={chosen.length === 0 || state.status === 'loading'} className="btn btn-primary w-full sm:w-auto sm:min-w-48">
             {state.status === 'loading' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Reading your taste…</> : <>Find my next games</>}
           </button>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Result from "../Result.jsx";
 import { useCallback, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { ActionBar, CopyButton, Dropzone, ErrorNote, Field, Panel, ResultCard, Segmented, Toggle, textareaCls, useJob } from "../kit.jsx";
@@ -139,9 +140,10 @@ export function WordToText() {
       {d.doc && (
         <>
           <DocBar d={d} extra={`${textStats(text).words.toLocaleString()} words`} />
-          <Field label="Text" hint={longNote(text) || "Pictures and formatting are left out."}>
-            <textarea className={textareaCls} style={{ minHeight: 360, fontFamily: "inherit" }} readOnly value={shown(text)} aria-label="Text from the document" />
-          </Field>
+          <Result title="Text">
+            <textarea className={`${textareaCls} qt-bare`} style={{ minHeight: 360, fontFamily: "inherit" }} readOnly value={shown(text)} aria-label="Text from the document" />
+            <p className="text-muted text-sm">{longNote(text) || "Pictures and formatting are left out."}</p>
+          </Result>
           <div className="flex flex-wrap gap-2">
             <CopyButton text={text} label="Copy text" />
             <button type="button" className="btn btn-primary btn-sm" disabled={!text} onClick={() => saveBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), `${safeName(stem(d.doc.file.name))}.txt`)}>Download .txt</button>
@@ -175,9 +177,10 @@ export function WordToHtml() {
               <Toggle checked={pictures} onChange={setPictures}>Include pictures (saved inside the file)</Toggle>
             </div>
           </Panel>
-          <Field label="HTML" hint={longNote(out)}>
-            <textarea className={textareaCls} style={{ minHeight: 300 }} readOnly value={shown(out)} aria-label="HTML" spellCheck={false} />
-          </Field>
+          <Result title="HTML">
+            <textarea className={`${textareaCls} qt-bare`} style={{ minHeight: 300 }} readOnly value={shown(out)} aria-label="HTML" spellCheck={false} />
+            {longNote(out) && <p className="text-muted text-sm">{longNote(out)}</p>}
+          </Result>
           <div className="flex flex-wrap gap-2">
             <CopyButton text={out} label="Copy HTML" />
             <button type="button" className="btn btn-primary btn-sm" disabled={!out} onClick={() => saveBlob(new Blob([out], { type: "text/html;charset=utf-8" }), `${safeName(stem(d.doc.file.name))}.html`)}>Download .html</button>
@@ -209,9 +212,10 @@ export function WordToMarkdown() {
       {d.doc && (
         <>
           <DocBar d={d} />
-          <Field label="Markdown" hint={longNote(md) || "Headings, lists, bold, italic, links and tables are kept. Pictures are left out."}>
-            <textarea className={textareaCls} style={{ minHeight: 360 }} readOnly value={shown(md)} aria-label="Markdown" spellCheck={false} />
-          </Field>
+          <Result title="Markdown">
+            <textarea className={`${textareaCls} qt-bare`} style={{ minHeight: 360 }} readOnly value={shown(md)} aria-label="Markdown" spellCheck={false} />
+            <p className="text-muted text-sm">{longNote(md) || "Headings, lists, bold, italic, links and tables are kept. Pictures are left out."}</p>
+          </Result>
           <div className="flex flex-wrap gap-2">
             <CopyButton text={md} label="Copy Markdown" />
             <button type="button" className="btn btn-primary btn-sm" disabled={!md} onClick={() => saveBlob(new Blob([md], { type: "text/markdown;charset=utf-8" }), `${safeName(stem(d.doc.file.name))}.md`)}>Download .md</button>
@@ -302,12 +306,12 @@ export function WordStats() {
           <DocBar d={d} />
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {cards.map(([k, v]) => (
-              <li key={k} className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">{k}</p><p className="mt-1 text-2xl font-extrabold tabular-nums">{v}</p></li>
+              <li key={k} className="card p-4"><p className="text-muted text-sm font-semibold">{k}</p><p className="mt-1 text-2xl font-extrabold tabular-nums">{v}</p></li>
             ))}
           </ul>
           <p className="text-muted text-xs">Counted from the text of the document (not headers, footers or text boxes). Pages are estimated at 500 words each, so Word may show a different number.</p>
           {s.top.length > 0 && (
-            <Panel title="Most used words">
+            <Panel title="Most used words" out>
               <ol className="grid gap-1.5 sm:grid-cols-2">
                 {s.top.map(([w, n]) => (
                   <li key={w} className="flex items-center gap-3 text-sm"><span className="min-w-0 flex-1 truncate font-semibold">{w}</span><span className="h-2 rounded-full" style={{ width: `${Math.max(8, (n / s.top[0][1]) * 90)}px`, background: "var(--tool)" }} aria-hidden /><span className="text-muted w-8 text-end tabular-nums">{n}</span></li>

@@ -105,10 +105,10 @@ export default function YoutubeMoneyCalculator({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Average monthly views</label>
             <input type="number" min="0" value={monthlyViews} onChange={e => setMonthlyViews(e.target.value)} placeholder="500000" className={inputClass} />
@@ -127,24 +127,24 @@ export default function YoutubeMoneyCalculator({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5 text-center">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center justify-center gap-2 mb-1">
                 <p className="text-sm text-muted">Estimated monthly revenue</p>
               </div>
               <p className="text-2xl font-bold text-[var(--fg)] tabular-nums">{fmtUsd(result.monthlyLow)} – {fmtUsd(result.monthlyHigh)}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-sm text-muted mb-1">Yearly estimate</p>
                 <p className="text-sm font-bold text-[var(--fg)]">{fmtUsd(result.yearlyLow)} – {fmtUsd(result.yearlyHigh)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-sm text-muted mb-1">Effective RPM</p>
                 <p className="text-sm font-bold text-[var(--fg)]">${result.rpmLow.toFixed(2)} – ${result.rpmHigh.toFixed(2)}</p>
               </div>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-xs text-muted mb-2">Low → High Estimate</p>
               <div className="h-2.5 rounded-full bg-[var(--surface-2)] overflow-hidden relative">
                 <div className="h-full rounded-full" style={{ width: '100%', background: 'linear-gradient(90deg, rgba(255,0,0,0.25), rgba(255,0,0,0.9))' }} />

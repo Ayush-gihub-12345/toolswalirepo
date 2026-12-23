@@ -65,10 +65,10 @@ export default function AgeDifferenceCalculator({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-2 gap-3">
             <input type="text" value={name1} onChange={e => setName1(e.target.value)} placeholder="Person A" className={inputClass} />
             <input type="date" value={birth1} onChange={e => setBirth1(e.target.value)} className={inputClass} />
@@ -85,16 +85,16 @@ export default function AgeDifferenceCalculator({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Age difference</p>
               <p className="text-2xl font-bold text-[var(--fg)]">{result.years}y {result.months}m {result.days}d</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Older</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.olderName}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Total days apart</p>
               <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.totalDays.toLocaleString()}</p>
             </div>

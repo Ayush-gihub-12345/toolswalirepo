@@ -123,10 +123,10 @@ export default function YoutubeSeoAnalyzer({ onResult, initialInputs, resultActi
   const bandColors = { emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-600', ring: 'border-emerald-500/20' }, amber: { bg: 'bg-amber-500/10', text: 'text-amber-500', ring: 'border-amber-500/20' }, red: { bg: 'bg-red-500/10', text: 'text-red-600', ring: 'border-red-500/20' } };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Video title</label>
             <input type="text" value={title} onChange={e => setTitle(e.target.value)} placeholder="iPhone 16 Pro Review — Is It Worth the Upgrade?" className={inputClass} />
@@ -143,7 +143,7 @@ export default function YoutubeSeoAnalyzer({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className={`rounded-xl ${bandColors[band].bg} border ${bandColors[band].ring} p-5 text-center`}>
               <p className="text-sm text-muted mb-1">SEO score</p>
               <p className={`text-4xl font-bold tabular-nums ${bandColors[band].text}`}>{result.score}<span className="text-lg text-muted">/100</span></p>
@@ -152,7 +152,7 @@ export default function YoutubeSeoAnalyzer({ onResult, initialInputs, resultActi
               {result.checks.map((c, i) => {
                 const Icon = statusIcon[c.status];
                 return (
-                  <div key={i} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-start gap-2.5">
+                  <div key={i} className="qt-part flex items-start gap-2.5">
                     <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${statusColor[c.status]}`} />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-[var(--fg)]">{c.label}</p>

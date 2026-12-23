@@ -115,10 +115,10 @@ export default function YoutubeVideoSearch({ onResult, initialInputs, resultActi
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Search keyword</label>
             <input type="text" value={query} onChange={e => setQuery(e.target.value)} placeholder="iphone 16 review" className={inputClass} />
@@ -137,14 +137,14 @@ export default function YoutubeVideoSearch({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+          <div className="qt-sheet">
+            <div className="qt-fact">
               <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.total}</p>
               <p className="text-sm text-muted">Results for "{result.query}"</p>
             </div>
 
             {result.results.map((video, i) => (
-              <div key={video.videoId} className="rounded-xl bg-[var(--surface-2)] p-3 flex gap-3">
+              <div key={video.videoId} className="qt-part flex gap-3">
                 <span className="text-xs font-bold text-muted w-5 shrink-0 pt-1">{i + 1}</span>
                 {video.thumbnail && (
                   <img src={video.thumbnail} alt="" className="w-24 h-14 rounded-lg object-cover shrink-0" />

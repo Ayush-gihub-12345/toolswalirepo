@@ -1,9 +1,13 @@
 // More tools, listed the same way as in qubit-tools.js, which adds them to QUBIT_TOOLS. Their code is in
 // components_qubittools/more_tools; their search titles, steps and questions are in lib/qubit-seo/tools-more.js.
 import { CREATOR_TOOLS } from "./qubit-tools-creator.js";
+import { SEO_TOOLS } from "./qubit-tools-seo.js";
+import { WEB_TOOLS } from "./qubit-tools-web.js";
 
 export const MORE_TOOLS = [
   ...CREATOR_TOOLS,
+  ...SEO_TOOLS,
+  ...WEB_TOOLS,
   // finance
   { id: "mortgage-calculator", cat: "finance", sub: "loans", name: "Mortgage calculator", about: "Calculate your monthly mortgage payment with property tax, insurance, PMI, and HOA, plus a full amortization schedule and payoff charts.", icon: "dollar", tone: "#16a34a", keywords: "home loan taxes extra biweekly 30 year 15 affordability" },
   { id: "loan-calculator", cat: "finance", sub: "loans", name: "Loan calculator", about: "Calculate payments for amortized, deferred, or bond-style loans with any compounding frequency, plus a full payment schedule.", icon: "dollar", tone: "#0369a1", keywords: "schedule personal student" },
@@ -265,7 +269,7 @@ export const MORE_TOOLS = [
   { id: "anagram-checker", cat: "text", name: "Anagram checker", about: "Check whether two words or phrases are anagrams of each other, ignoring spaces, case, and punctuation.", icon: "switch", tone: "#0ea5e9", keywords: "" },
   { id: "text-similarity-checker", cat: "text", name: "Text similarity checker", about: "Compare two texts and get a similarity score based on shared vocabulary, plus unique and common words.", icon: "percent", tone: "#7c3aed", keywords: "" },
   { id: "readability-score-checker", cat: "text", name: "Readability score checker", about: "Analyze text with the Flesch Reading Ease score and estimated US grade level.", icon: "graduation", tone: "#16a34a", keywords: "" },
-  { id: "keyword-density-checker", cat: "text", name: "Keyword density checker", about: "Check how often a target keyword or phrase appears in your content, as a percentage of total words.", icon: "target", tone: "#d97706", keywords: "" },
+  { id: "keyword-density-checker", cat: "seo", sub: "seo-words", name: "Keyword density checker", about: "Check how often a target keyword or phrase appears in your content, as a percentage of total words.", icon: "target", tone: "#d97706", keywords: "" },
   { id: "ascii-art-text-generator", cat: "text", name: "ASCII art text generator", about: "Turn short text into large block-letter ASCII art banners, perfect for terminals, code comments, and README files.", icon: "grid", tone: "#db2777", keywords: "" },
   { id: "text-to-morse-code", cat: "text", name: "Text to Morse code converter", about: "Encode text into Morse code or decode Morse code back into readable text.", icon: "bellRing", tone: "#0891b2", keywords: "" },
   { id: "nato-phonetic-alphabet-converter", cat: "text", name: "NATO phonetic alphabet converter", about: "Spell out any text using the NATO phonetic alphabet (Alpha, Bravo, Charlie...) for clear radio and phone communication.", icon: "barChart", tone: "#0ea5e9", keywords: "" },
@@ -300,7 +304,7 @@ export const MORE_TOOLS = [
   { id: "meeting-time-planner", cat: "productivity", name: "Meeting time planner", about: "Find a meeting time that works across time zones.", icon: "users", tone: "#2563eb", keywords: "zones best meet zone overlap hours schedule team" },
   { id: "time-tracker", cat: "productivity", name: "Time tracker", about: "Start a timer for a task, stop it to save an entry and see how much time you tracked today, by task.", icon: "clock", tone: "#ea580c", keywords: "work hours timesheet tracking" },
   { id: "kanban-board", cat: "productivity", name: "Kanban board", about: "A three-column Kanban board with To do, In progress and Done.", icon: "grid", tone: "#d97706", keywords: "simple task project agile" },
-  { id: "typing-speed-test", cat: "productivity", name: "Typing speed test", about: "Test your typing speed and accuracy with a 30, 60 or 120 second test.", icon: "penSquare", tone: "#059669", keywords: "wpm words per minute keyboard" },
+  { id: "typing-speed-test", cat: "keyboards", sub: "kb-test", name: "Typing speed test", about: "Test your typing speed and accuracy with a 30, 60 or 120 second test.", icon: "penSquare", tone: "#059669", keywords: "wpm words per minute keyboard" },
   { id: "decision-matrix", cat: "productivity", name: "Decision matrix", about: "Compare options against weighted criteria and get a ranked score.", icon: "scale", tone: "#2563eb", keywords: "pugh scoring model making" },
   { id: "timesheet-hours-calculator", cat: "productivity", name: "Timesheet hours calculator", about: "Add up the hours across a week or month of shifts.", icon: "list", tone: "#ea580c", keywords: "worked time card weekly minutes payroll" },
   { id: "time-block-planner", cat: "productivity", name: "Time block planner", about: "Turn a task list with durations into a schedule.", icon: "calendar", tone: "#d97706", keywords: "blocking schedule day calculator tasks daily maker timeboxing" },
@@ -322,14 +326,14 @@ export const MORE_TOOLS = [
   // developer
   { id: "uuid-generator", cat: "developer", name: "UUID generator", about: "Generate one or many random version 4 UUIDs for use as unique identifiers in your applications.", icon: "shieldCheck", tone: "#334155", keywords: "" },
   { id: "html-minifier-beautifier", cat: "developer", name: "HTML minifier/beautifier", about: "Minify HTML markup for production, or beautify compressed HTML into readable, indented code.", icon: "code", tone: "#0f766e", keywords: "" },
-  { id: "meta-tag-generator", cat: "developer", name: "Meta tag generator", about: "Generate title, description, Open Graph, and Twitter Card meta tags for any web page.", icon: "bookmark", tone: "#4338ca", keywords: "" },
+  { id: "meta-tag-generator", cat: "seo", sub: "seo-make", name: "Meta tag generator", about: "Generate title, description, Open Graph, and Twitter Card meta tags for any web page.", icon: "bookmark", tone: "#4338ca", keywords: "" },
   { id: "timestamp-converter", cat: "developer", name: "Unix timestamp converter", about: "Convert Unix timestamps to human-readable dates, or dates to Unix timestamps.", icon: "clock", tone: "#111827", keywords: "" },
   { id: "character-code-lookup", cat: "developer", name: "Character code lookup", about: "Look up a character's Unicode code point, decimal value, HTML entity, and UTF-8 byte representation.", icon: "hash", tone: "#334155", keywords: "" },
   { id: "random-string-generator", cat: "developer", name: "Random string generator", about: "Generate random alphanumeric strings or tokens with a custom length and character set.", icon: "dice", tone: "#0f766e", keywords: "" },
   { id: "sql-formatter", cat: "developer", name: "SQL formatter", about: "Format a raw SQL query into readable, indented SQL with keywords capitalized.", icon: "layers", tone: "#4338ca", keywords: "" },
   { id: "curl-command-generator", cat: "developer", name: "curl command generator", about: "Build a curl command from a method, URL, headers, and request body.", icon: "code", tone: "#111827", keywords: "" },
   { id: "gitignore-generator", cat: "developer", name: ".gitignore generator", about: "Generate a combined .gitignore file for your language and platform choices.", icon: "gitCompare", tone: "#334155", keywords: "" },
-  { id: "robots-txt-generator", cat: "developer", name: "robots.txt generator", about: "Generate a robots.txt file with disallowed paths and a sitemap reference.", icon: "sparkles", tone: "#0f766e", keywords: "" },
+  { id: "robots-txt-generator", cat: "seo", sub: "seo-make", name: "robots.txt generator", about: "Generate a robots.txt file with disallowed paths and a sitemap reference.", icon: "sparkles", tone: "#0f766e", keywords: "" },
   { id: "git-commit-message-generator", cat: "developer", name: "Git commit message generator", about: "Build a well-formatted Conventional Commits message from a type, scope, and description.", icon: "gitCompare", tone: "#4338ca", keywords: "" },
   { id: "semver-parser", cat: "developer", name: "Semantic version parser", about: "Parse a semantic version string into its major, minor, patch, prerelease, and build parts.", icon: "bookmark", tone: "#111827", keywords: "" },
   { id: "base32-encoder-decoder", cat: "developer", name: "Base32 encoder/decoder", about: "Encode text to Base32 or decode Base32 back into readable text.", icon: "hash", tone: "#334155", keywords: "" },
@@ -337,7 +341,7 @@ export const MORE_TOOLS = [
   { id: "mime-type-lookup", cat: "developer", name: "MIME type lookup", about: "Look up the MIME type for a given file extension.", icon: "code", tone: "#4338ca", keywords: "" },
   { id: "http-basic-auth-generator", cat: "developer", name: "HTTP basic auth header generator", about: "Generate an HTTP Basic Authentication header from a username and password.", icon: "key", tone: "#111827", keywords: "" },
   { id: "html-boilerplate-generator", cat: "developer", name: "HTML boilerplate generator", about: "Generate a clean HTML5 starter document with title, meta description, and viewport tags.", icon: "code", tone: "#334155", keywords: "" },
-  { id: "htaccess-redirect-generator", cat: "developer", name: ".htaccess redirect generator", about: "Generate a .htaccess redirect rule (301 or 302) for an Apache web server.", icon: "switch", tone: "#0f766e", keywords: "" },
+  { id: "htaccess-redirect-generator", cat: "seo", sub: "seo-make", name: ".htaccess redirect generator", about: "Generate a .htaccess redirect rule (301 or 302) for an Apache web server.", icon: "switch", tone: "#0f766e", keywords: "" },
   { id: "lorem-json-generator", cat: "developer", name: "Mock JSON data generator", about: "Generate mock JSON test data from a simple field:type schema definition.", icon: "code", tone: "#4338ca", keywords: "" },
   { id: "html-table-generator", cat: "developer", name: "HTML table generator", about: "Build an HTML <table> from column headers and row data.", icon: "grid", tone: "#111827", keywords: "" },
   { id: "env-file-converter", cat: "developer", name: ".env file converter", about: "Convert between .env file format and JSON, in both directions.", icon: "code", tone: "#334155", keywords: "" },

@@ -30,14 +30,14 @@ export function LoveCalculator() {
       </Panel>
       {!pct ? <p className="text-muted card p-5 text-sm">Type two names to see your love percentage and your FLAMES result. {NOTE}</p> : (
         <>
-          <section className="card p-5 text-center" aria-live="polite">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">Love percentage</p>
+          <section className="qt-out qt-slip p-5 text-center" aria-live="polite">
+            <p className="text-muted text-sm font-semibold">Love percentage</p>
             <p className="mt-1 text-6xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}><span aria-hidden>♥ </span>{pct}%</p>
             <div className="mx-auto mt-3 h-3 max-w-sm overflow-hidden rounded-full bg-[var(--surface-3,#e5e7eb)]" role="img" aria-label={`${pct} percent`}><div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--tool)" }} /></div>
             <p className="mt-3 font-semibold">{loveMessage(pct)}</p>
           </section>
           <section className="card p-5">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">FLAMES</p>
+            <p className="text-muted text-sm font-semibold">FLAMES</p>
             <ul className="mt-2 flex flex-wrap gap-2" aria-label="FLAMES letters">
               {FLAMES.map((f) => <li key={f.letter} className="grid h-11 w-11 place-items-center rounded-xl border text-lg font-extrabold" style={f.letter === fl.result.letter ? { background: "var(--tool)", color: "#fff", borderColor: "transparent" } : { borderColor: "var(--border)", color: "var(--muted)" }} title={f.name}>{f.letter}</li>)}
             </ul>
@@ -65,17 +65,17 @@ export function DaysTogether() {
         <div className="max-w-xs"><Field label="Date" hint="The day you met, got together or married. A date in the future counts down instead."><input type="date" className="input w-full" value={date} min="1900-01-01" max="2200-12-31" onChange={(e) => setDate(e.target.value)} /></Field></div>
       </Panel>
       {!r ? <p className="text-muted card p-5 text-sm">Pick your date to count the days.</p> : r.future ? (
-        <section className="card p-5 text-center"><p className="text-muted text-xs font-semibold uppercase tracking-wide">Countdown</p><p className="mt-1 text-6xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{r.daysUntil.toLocaleString()}</p><p className="mt-1">{r.daysUntil === 1 ? "day to go" : "days to go"} until {showDate(start)}</p></section>
+        <section className="card p-5 text-center"><p className="text-muted text-sm font-semibold">Countdown</p><p className="mt-1 text-6xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{r.daysUntil.toLocaleString()}</p><p className="mt-1">{r.daysUntil === 1 ? "day to go" : "days to go"} until {showDate(start)}</p></section>
       ) : (
         <>
-          <section className="card p-5 text-center" aria-live="polite">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">Together for</p>
+          <section className="qt-out qt-slip p-5 text-center" aria-live="polite">
+            <p className="text-muted text-sm font-semibold">Together for</p>
             <p className="mt-1 text-6xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}><span aria-hidden>♥ </span>{r.days.toLocaleString()}</p>
             <p className="mt-1 font-semibold">{r.days === 1 ? "day" : "days"}</p>
             <p className="text-muted mt-2 text-sm">{plural(r.spanYears, "year")}, {plural(r.spanMonths, "month")} and {plural(r.spanDays, "day")} · {plural(r.weeks, "week")} · {r.hours.toLocaleString()} hours</p>
           </section>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <Panel title="Next anniversary">
+          <div className="grid gap-4">
+            <Panel title="Next anniversary" out>
               <p className="text-2xl font-extrabold" style={{ color: "var(--tool)" }}>{r.nextDays === 0 ? "Today!" : plural(r.nextDays, "day")}</p>
               <p className="text-sm">{r.nextDays === 0 ? `Happy ${ordinal(r.nextYears)} anniversary.` : `until your ${ordinal(r.nextYears)} anniversary on ${showDate(r.next)}.`}</p>
             </Panel>

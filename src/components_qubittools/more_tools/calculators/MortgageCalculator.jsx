@@ -6,7 +6,7 @@ import AmortizationTable from '../AmortizationTable.jsx';
 import PieChartCard from '../PieChartCard.jsx';
 import LineChartCard from '../LineChartCard.jsx';
 import DataTable from '../DataTable.jsx';
-import { sentence } from "../sentence.js";
+import LoanAnswer from './LoanAnswer.jsx';
 
 function fmt(value, curSymbol) {
   const num = Number(value) || 0;
@@ -254,8 +254,8 @@ export default function MortgageCalculator({ curSymbol, onResult }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-        <div className="card space-y-4 p-5" onKeyDown={handleContainerEnter}>
+      <div className="qt-flow">
+        <div className="card qt-ask qt-fields" onKeyDown={handleContainerEnter}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-bold">Loan details</h2>
             <button
@@ -360,34 +360,18 @@ Load example
             type="button"
             onClick={calculate}
             disabled={calculating}
-            className="btn btn-primary mt-2 w-full"
+            className="btn btn-primary mt-2 w-full sm:w-auto sm:min-w-48 justify-self-start"
           >
             {calculating ? <><Loader2 className="h-4 w-4 animate-spin" /> Calculating...</> : <>Calculate</>}
           </button>
         </div>
 
-        <div className="card space-y-4 p-5">
-          <h2 className="text-lg font-bold">Answer</h2>
-          {result ? (
-            <div>
-              {Object.entries(result).filter(([key]) => !['table', 'breakdown', 'series', '_schedule'].includes(key)).map(([key, value]) => (
-                <div key={key} className="flex items-baseline justify-between gap-4 border-b border-[var(--line)] py-2.5 last:border-0">
-                  <span className="text-sm text-muted">{sentence(key)}</span>
-                  <span className="text-end text-sm font-bold tabular-nums">{value}</span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-muted text-sm">
-              Enter loan details and press Calculate
-            </div>
-          )}
-        </div>
+        <LoanAnswer result={result}>Enter loan details and press Calculate.</LoanAnswer>
       </div>
 
       {result && (
         <>
-          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-2">
             <PieChartCard data={result.breakdown} curSymbol={curSymbol} title="Cost breakdown" />
             <LineChartCard data={result.series} series={[{ key: 'Balance', label: 'Balance' }, { key: 'Cumulative Interest', label: 'Cumulative Interest' }]} curSymbol={curSymbol} title="Balance over time" />
           </div>

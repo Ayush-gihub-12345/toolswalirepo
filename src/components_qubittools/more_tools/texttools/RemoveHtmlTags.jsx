@@ -43,8 +43,8 @@ export default function RemoveHtmlTags({ onResult, initialInputs, resultActions 
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <textarea value={html} onChange={e => setHtml(e.target.value)} placeholder="Paste HTML markup here..." className={textareaClass} />
@@ -56,12 +56,12 @@ export default function RemoveHtmlTags({ onResult, initialInputs, resultActions 
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-sheet">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Tags removed</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.tagCount}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="mb-2 text-sm text-muted">Plain text</p>
               <p className="text-sm text-[var(--fg)] whitespace-pre-wrap break-words">{result.text}</p>
             </div>

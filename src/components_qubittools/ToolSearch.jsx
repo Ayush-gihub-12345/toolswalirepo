@@ -12,16 +12,14 @@ import { useAllTools } from "./use-all-tools";
 import { useSite } from "./site-context";
 import { count } from "./count";
 import { POPULAR } from "./popular";
+import { findTools } from "@/lib/qubit/fuzzy.js";
 
-// Name matches first (starting with the words typed, then containing them), then matches in the description or keywords.
+// Name matches first (starting with the words typed, then containing them), then matches in the description or keywords,
+// and last the tools that are close to what was typed, so a slip of the finger still finds something.
 export function rankTools(q, tools, popular = null, max = 8) {
   const s = q.trim().toLowerCase();
   if (!s) return popular || POPULAR.map((id) => QUBIT_TOOLS.find((t) => t.id === id)).filter(Boolean);
-  const words = s.split(/\s+/);
-  const score = (t) => { const n = t.name.toLowerCase(); return n.startsWith(s) ? 0 : n.split(/\s+/).some((w) => w.startsWith(s)) ? 1 : n.includes(s) ? 2 : words.every((w) => n.includes(w)) ? 3 : 4; };
-  // Every word has to be somewhere in the tool, in any order: "volume cone" finds the cone volume calculator.
-  return tools.filter((t) => { const all = `${t.name} ${t.about} ${t.keywords} ${t.cat}`.toLowerCase(); return words.every((w) => all.includes(w)); })
-    .map((t) => [score(t), t]).sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length).map((x) => x[1]).slice(0, max);
+  return findTools(s, tools, max).list;
 }
 
 const catLabel = (id) => TOOL_CATEGORIES.find((c) => c.id === id)?.label;
@@ -40,7 +38,7 @@ export default function ToolSearch({ size = "header", focus = false, onPick }) {
   useEffect(() => { if (open) loadTools(); }, [open, loadTools]);
   useEffect(() => { if (focus) input.current?.focus(); }, [focus]);
   const { popular, off } = useSite();
-  const list = useMemo(() => rankTools(q, tools, popular), [q, tools, popular]);
+  const { list, close } = useMemo(() => (q.trim() ? findTools(q, tools) : { list: rankTools("", tools, popular), close: false }), [q, tools, popular]);
   // A search that still finds nothing two seconds after the last letter is counted, so the owner knows what is missing.
   const nothing = list.length === 0 && tools.length > QUBIT_TOOLS.length ? q.trim() : "";
   useEffect(() => { if (nothing.length < 3) return undefined; const t = setTimeout(() => count({ miss: nothing }), 2000); return () => clearTimeout(t); }, [nothing]);
@@ -83,6 +81,7 @@ export default function ToolSearch({ size = "header", focus = false, onPick }) {
       {showList && (
         <div className="absolute inset-x-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-2xl">
           {!q.trim() && <p className="px-4 pt-3 text-xs font-semibold text-[var(--muted)]">Popular tools</p>}
+          {close && list.length > 0 && <p className="px-4 pt-3 text-xs font-semibold text-[var(--muted)]">Nothing is called “{q.trim()}”. Did you mean one of these?</p>}
           <ul id={`${ids}-list`} role="listbox" aria-label="Tools" className="max-h-[60vh] overflow-y-auto p-2">
             {list.map((t, i) => (
               <li key={t.id} role="presentation">

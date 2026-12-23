@@ -70,10 +70,10 @@ export default function YoutubeThumbnailDownloader({ onResult, initialInputs, re
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>YouTube video URL or ID</label>
             <input
@@ -92,9 +92,9 @@ export default function YoutubeThumbnailDownloader({ onResult, initialInputs, re
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
+          <div className="qt-sheet">
             {result.thumbnails.map(t => (
-              <div key={t.key} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-center gap-3">
+              <div key={t.key} className="qt-part flex items-center gap-3">
                 <div className="w-28 h-16 shrink-0 rounded-lg overflow-hidden bg-black/10 flex items-center justify-center">
                   {t.key === 'maxresdefault' && maxresFailed ? (
                     <ImageOff className="w-5 h-5 text-muted" />

@@ -53,10 +53,10 @@ export default function IdealWeightCalculator({ onResult, initialInputs, resultA
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Sex" options={SEX} value={sex} onChange={setSex} />
           <div>
             <label className={labelClass}>Height (cm)</label>
@@ -70,23 +70,23 @@ export default function IdealWeightCalculator({ onResult, initialInputs, resultA
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Ideal body weight</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.devine} <span className="text-base font-normal text-muted">kg</span></p>
               <p className="text-xs text-muted mt-1">Devine formula</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Robinson formula</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.robinson} kg</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Hamwi formula</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.hamwi} kg</p>
               </div>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Healthy BMI range</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.bmiLow} - {result.bmiHigh} kg</p>
             </div>

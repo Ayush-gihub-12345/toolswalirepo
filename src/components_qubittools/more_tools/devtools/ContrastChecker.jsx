@@ -50,10 +50,10 @@ export default function ContrastChecker({ onResult, initialInputs, resultActions
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Text color</label>
             <input type="color" value={foreground} onChange={e => setForeground(e.target.value)} className={`${inputClass} h-12 p-1`} />
@@ -70,12 +70,12 @@ export default function ContrastChecker({ onResult, initialInputs, resultActions
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="rounded-xl p-6 text-center" style={{ backgroundColor: background, color: foreground }}>
               <p className="text-lg font-semibold">Sample text</p>
               <p className="text-sm">The quick brown fox jumps over the lazy dog.</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-5 text-center">
+            <div className="qt-lead">
               <div className="flex items-center justify-center gap-2 mb-1">
                 <p className="text-sm text-muted">Contrast ratio</p>
               </div>

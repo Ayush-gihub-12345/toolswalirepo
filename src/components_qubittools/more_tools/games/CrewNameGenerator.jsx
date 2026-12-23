@@ -38,7 +38,7 @@ export default function CrewNameGenerator() {
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => roll()} className="btn btn-primary w-full">
+          <button type="button" onClick={() => roll()} className="btn btn-primary w-full sm:w-auto sm:min-w-48">
             Roll new names
           </button>
           <p className="text-xs text-muted">Names are built from plain word lists, so they are original and free to use for your crew, clan or lobby. Check a game’s own naming rules before you register one.</p>

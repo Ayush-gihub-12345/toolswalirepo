@@ -60,8 +60,8 @@ export default function LetterGradeConverter({ onResult, initialInputs, resultAc
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <label className={labelClass}>Percentage score</label>
@@ -74,12 +74,12 @@ export default function LetterGradeConverter({ onResult, initialInputs, resultAc
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="text-sm text-muted mb-1">Letter grade</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.letter}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">4.0-Scale GPA Points</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.gpa.toFixed(1)}</p>
             </div>

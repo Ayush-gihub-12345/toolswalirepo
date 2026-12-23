@@ -24,7 +24,7 @@ const isoLocal = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt
 function Stat({ label, value, sub, big }) {
   return (
     <div className="card p-4">
-      <p className="text-muted text-xs font-semibold uppercase tracking-wide">{label}</p>
+      <p className="text-muted text-sm font-semibold">{label}</p>
       <p className={`mt-1 font-extrabold ${big ? "text-4xl" : "text-2xl"}`} style={{ color: "var(--tool)" }}>{value}</p>
       {sub && <p className="text-muted mt-1 text-sm">{sub}</p>}
     </div>
@@ -38,7 +38,7 @@ function NumberMeaning({ label, n }) {
     <li className="card flex gap-4 p-4">
       <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-2xl font-extrabold text-white" style={{ background: "var(--tool)" }}>{n}</span>
       <div className="min-w-0">
-        <p className="text-muted text-xs font-semibold uppercase tracking-wide">{label}</p>
+        <p className="text-muted text-sm font-semibold">{label}</p>
         <p className="font-bold">{m.title}</p>
         <p className="text-sm leading-relaxed">{m.text}</p>
       </div>
@@ -81,7 +81,7 @@ export function NumerologyCalculator() {
       </Panel>
       {!r ? <Empty>Pick your date of birth to see your numbers. {NOTE}</Empty> : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="qt-out qt-stats" aria-live="polite">
             <Stat big label="Life path" value={r.lifePath} sub={meaning(r.lifePath)?.title} />
             <Stat big label="Birthday number" value={r.birthday} sub={meaning(r.birthday)?.title} />
             {r.expression ? <Stat big label="Expression" value={r.expression} sub={meaning(r.expression)?.title} /> : <Stat label="Expression" value="Add a name" sub="Needs your full name" />}
@@ -139,8 +139,8 @@ export function MulankBhagyank() {
   const mu = day ? mulank(day.d) : 0;
   const bh = day ? bhagyank(day.y, day.m, day.d) : 0;
   const card = (label, n, how) => (
-    <div className="card p-5">
-      <p className="text-muted text-xs font-semibold uppercase tracking-wide">{label}</p>
+    <div className="qt-out qt-slip p-5">
+      <p className="text-muted text-sm font-semibold">{label}</p>
       <p className="mt-1 text-5xl font-extrabold" style={{ color: "var(--tool)" }}>{n}</p>
       <p className="mt-2 font-bold">Ruled by {PLANETS[n].en} ({PLANETS[n].hi})</p>
       <p className="mt-1 text-sm">{MULANK_TRAITS[n]}</p>
@@ -173,9 +173,9 @@ export function ZodiacSign() {
     <div className="grid gap-5">
       <Panel title="Date of birth"><div className="max-w-xs"><DateField value={dob} onChange={setDob} /></div></Panel>
       {!sign ? <Empty>Pick your date of birth to find your sun sign and Chinese zodiac animal. {NOTE}</Empty> : (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <section className="card p-5">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">Sun sign (Western)</p>
+        <div className="grid gap-4">
+          <section className="qt-out qt-slip p-5">
+            <p className="text-muted text-sm font-semibold">Sun sign (Western)</p>
             <p className="mt-1 text-4xl font-extrabold" style={{ color: "var(--tool)" }}><span aria-hidden>{sign.symbol}</span> {sign.name}</p>
             <p className="text-muted mt-1 text-sm">{sign.dates}</p>
             <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
@@ -186,8 +186,8 @@ export function ZodiacSign() {
             <p className="mt-3 text-sm leading-relaxed">{sign.text}</p>
             <p className="text-muted mt-3 text-xs">Born near the first or last day of a sign? The change-over day moves by a day from year to year, so the exact time matters.</p>
           </section>
-          <section className="card p-5">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">Chinese zodiac</p>
+          <section className="qt-out qt-slip p-5">
+            <p className="text-muted text-sm font-semibold">Chinese zodiac</p>
             <p className="mt-1 text-4xl font-extrabold" style={{ color: "var(--tool)" }}>{cn.element} {cn.animal.name}</p>
             <p className="text-muted mt-1 text-sm">{cn.polarity} · Chinese year {cn.year}</p>
             <p className="mt-3 text-sm leading-relaxed">{cn.animal.text}</p>
@@ -224,7 +224,7 @@ export function MoonSign() {
       </Panel>
       {!chart ? <Empty>Enter your birth date and time to find your Vedic moon sign (Rashi) and nakshatra. {NOTE}</Empty> : (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="qt-out qt-stats" aria-live="polite">
             <Stat big label="Moon sign (Rashi)" value={chart.moon.rashi.name} sub={`${chart.moon.rashi.english} · ${deg(chart.moon.rashi.degree)}`} />
             <Stat big label="Nakshatra" value={chart.moon.nakshatra.name} sub={`Pada ${chart.moon.nakshatra.pada} · ruled by ${chart.moon.nakshatra.lord}`} />
             <Stat big label="Sun sign (sidereal)" value={chart.sun.rashi.name} sub={`${chart.sun.rashi.english} · ${deg(chart.sun.rashi.degree)}`} />
@@ -265,14 +265,14 @@ export function MoonPhase() {
       </Panel>
       {!info ? <Empty>Pick a date to see the moon phase.</Empty> : (
         <>
-          <section className="card flex flex-wrap items-center gap-5 p-5">
+          <section className="qt-out qt-slip p-5 flex flex-wrap items-center gap-5" aria-live="polite">
             <span aria-hidden className="text-7xl leading-none">{PHASE_ICON[PHASE_ORDER.indexOf(info.phase.name)]}</span>
             <div>
               <p className="text-3xl font-extrabold" style={{ color: "var(--tool)" }}>{info.phase.name}</p>
               <p className="mt-1 text-sm">{Math.round(info.phase.illumination * 100)}% lit · moon age {info.phase.ageDays.toFixed(1)} days</p>
             </div>
           </section>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="qt-out qt-stats" aria-live="polite">
             <Stat label="Tithi" value={info.phase.tithi.name} sub={`${info.phase.tithi.number} of 15 · ${info.phase.tithi.paksha}`} />
             <Stat label="Next new moon" value={fmt(info.newMoon)} />
             <Stat label="Next full moon" value={fmt(info.fullMoon)} />
@@ -305,8 +305,8 @@ export function ZodiacCompatibility() {
         </div>
         <p className="text-muted mt-2 text-xs">Not sure of a sign? Use the Zodiac sign finder.</p>
       </Panel>
-      <section className="card p-5">
-        <p className="text-muted text-xs font-semibold uppercase tracking-wide">{sa.name} and {sb.name}</p>
+      <section className="qt-out qt-slip p-5" aria-live="polite">
+        <p className="text-muted text-sm font-semibold">{sa.name} and {sb.name}</p>
         <p className="mt-1 text-5xl font-extrabold" style={{ color: "var(--tool)" }}>{res.score}%</p>
         <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-[var(--surface-3,#e5e7eb)]" role="img" aria-label={`${res.score} percent`}><div className="h-full rounded-full" style={{ width: `${res.score}%`, background: "var(--tool)" }} /></div>
         <p className="mt-3 font-bold">{res.label}</p>

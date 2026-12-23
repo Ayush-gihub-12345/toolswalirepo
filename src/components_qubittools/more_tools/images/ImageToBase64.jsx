@@ -66,7 +66,7 @@ export default function ImageToBase64() {
           <SourceBar item={item} onClear={clear} />
           {failure && <p role="alert" className="text-sm font-medium text-[#dc2626]">{failure}</p>}
           {dataUrl && (
-            <Panel title="Base64 output">
+            <Panel title="Base64 output" out>
               <p className="tabular-nums text-sm text-muted" data-testid="b64-size">
                 {formatBytes(base64.length)} of text for a {formatBytes(item.size)} file (Base64 adds about a third).
               </p>

@@ -120,10 +120,10 @@ export default function YoutubePlaylistAnalyzer({ onResult, initialInputs, resul
     : [];
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Playlist URL or ID</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="https://www.youtube.com/playlist?list=PL..." className={inputClass} />
@@ -136,35 +136,35 @@ export default function YoutubePlaylistAnalyzer({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             {result.truncated && (
               <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-xs text-amber-600">First 50 videos (playlist has more).</div>
             )}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <Eye className="w-4 h-4 mx-auto mb-1" style={{ color: '#FF0000' }} />
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{formatCount(result.totalViews)}</p>
                 <p className="text-sm text-muted">Combined views</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.totalHours}h {result.totalMinutes}m</p>
                 <p className="text-sm text-muted">Total watch time</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{formatCount(result.avgViews)}</p>
                 <p className="text-sm text-muted">Avg views/video</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.videos.length}</p>
                 <p className="text-sm text-muted">Videos analyzed</p>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl bg-[var(--surface-2)] p-3">
+              <div className="qt-part">
                 <p className="text-muted mb-1">Most viewed</p>
                 <p className="font-semibold text-[var(--fg)] line-clamp-2">{result.mostViewed?.title}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-3">
+              <div className="qt-part">
                 <p className="text-muted mb-1">Least viewed</p>
                 <p className="font-semibold text-[var(--fg)] line-clamp-2">{result.leastViewed?.title}</p>
               </div>

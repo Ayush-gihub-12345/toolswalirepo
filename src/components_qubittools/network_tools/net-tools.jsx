@@ -12,7 +12,7 @@ import { CopyButton, ErrorNote, Field, Panel, Segmented, textareaCls } from "../
 function Stat({ label, value, unit, sub, tone }) {
   return (
     <div className="card p-4 text-center">
-      <div className="text-muted text-xs font-bold uppercase tracking-wide">{label}</div>
+      <div className="text-muted text-sm font-bold">{label}</div>
       <div className="mt-1 text-3xl font-extrabold tabular-nums" style={tone ? { color: tone } : undefined}>{value}<span className="text-muted ml-1 text-sm font-bold">{unit}</span></div>
       {sub && <div className="text-muted mt-0.5 text-xs">{sub}</div>}
     </div>
@@ -24,7 +24,7 @@ function Rows({ rows, title }) {
   const shown = rows.filter((r) => r && r[1] !== "" && r[1] != null);
   if (!shown.length) return null;
   return (
-    <Panel title={title}>
+    <Panel title={title} out>
       <dl className="divide-y divide-[var(--border)]">
         {shown.map(([label, value, copy = true]) => (
           <div key={label} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
@@ -165,8 +165,8 @@ export function SpeedTest() {
   const shown = phase === "download" || phase === "upload" ? live : phase === "done" ? res.download ?? 0 : 0;
   return (
     <div className="grid gap-5">
-      <section className="card grid place-items-center gap-3 p-8 text-center" aria-live="polite">
-        <div className="text-muted text-sm font-bold uppercase tracking-wide">{{ idle: "Ready", latency: "Checking delay…", download: "Testing download…", upload: "Testing upload…", done: "Your download speed" }[phase]}</div>
+      <section className="qt-out qt-slip grid place-items-center gap-3 p-8 text-center" aria-live="polite">
+        <div className="text-muted text-sm font-bold">{{ idle: "Ready", latency: "Checking delay…", download: "Testing download…", upload: "Testing upload…", done: "Your download speed" }[phase]}</div>
         <div className="text-6xl font-extrabold tabular-nums sm:text-7xl" data-testid="speed-now">{phase === "idle" || phase === "latency" ? "–" : formatMbps(shown)}<span className="text-muted ml-2 text-2xl font-bold">Mbps</span></div>
         {running ? (
           <button type="button" className="btn btn-ghost" onClick={stop}>Stop</button>
@@ -175,7 +175,7 @@ export function SpeedTest() {
         )}
       </section>
       <ErrorNote>{err}</ErrorNote>
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="qt-out qt-stats" aria-live="polite">
         <Stat label="Download" value={res.download != null ? formatMbps(res.download) : "–"} unit="Mbps" />
         <Stat label="Upload" value={res.upload != null ? formatMbps(res.upload) : "–"} unit="Mbps" />
         <Stat label="Delay" value={res.latency ? Math.round(res.latency.avg) : "–"} unit="ms" sub="unloaded" />
@@ -200,8 +200,8 @@ export function MyIp() {
   const place = [info?.city, info?.region, info?.country].filter(Boolean).join(", ");
   return (
     <div className="grid gap-5">
-      <section className="card grid place-items-center gap-3 p-8 text-center" aria-live="polite">
-        <div className="text-muted text-sm font-bold uppercase tracking-wide">Your public IP address</div>
+      <section className="qt-out qt-slip grid place-items-center gap-3 p-8 text-center" aria-live="polite">
+        <div className="text-muted text-sm font-bold">Your public IP address</div>
         <div className="break-all text-3xl font-extrabold sm:text-5xl" data-testid="my-ip">{ip || (info ? "Not available" : "Looking up…")}</div>
         <div className="flex gap-2"><CopyButton text={ip} label="Copy IP" /><button type="button" className="btn btn-ghost btn-sm" onClick={load}><Icon name="refresh" size={15} /> Refresh</button></div>
       </section>
@@ -267,7 +267,7 @@ export function PingTest() {
       </Panel>
       {samples.length > 0 && (
         <>
-          <div className="grid gap-3 sm:grid-cols-5">
+          <div className="qt-out qt-stats" aria-live="polite">
             <Stat label="Average" value={stats.received ? Math.round(stats.avg) : "–"} unit="ms" />
             <Stat label="Lowest" value={stats.received ? Math.round(stats.min) : "–"} unit="ms" />
             <Stat label="Highest" value={stats.received ? Math.round(stats.max) : "–"} unit="ms" />
@@ -306,7 +306,7 @@ export function NetworkInfo() {
   if (!state) return <p className="text-muted text-sm">Reading your connection…</p>;
   return (
     <div className="grid gap-5">
-      <section className="card flex items-center gap-4 p-6" aria-live="polite">
+      <section className="qt-out qt-slip flex items-center gap-4 p-6" aria-live="polite">
         <span aria-hidden className="h-4 w-4 rounded-full" style={{ background: state.online ? "#16a34a" : "#e5484d" }} />
         <div><div className="text-xl font-extrabold">{state.online ? "Your browser is online" : "Your browser is offline"}</div><div className="text-muted text-sm">This updates by itself if the connection changes.</div></div>
       </section>
@@ -424,7 +424,7 @@ export function DnsLookup() {
       <div><button type="submit" className="btn btn-primary btn-lg min-w-[12rem]" disabled={busy || !name.trim()}>{busy ? "Looking up…" : "Look up"}</button></div>
       <ErrorNote>{err}</ErrorNote>
       {res && (
-        <Panel title={`${res.type} records for ${res.name}`}>
+        <Panel title={`${res.type} records for ${res.name}`} out>
           <p className="text-muted mb-3 text-sm">Result: <strong>{res.status}</strong>{res.authenticated ? " · DNSSEC verified" : ""}</p>
           {res.answers.length ? (
             <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="text-muted"><th className="py-1 pr-4">Name</th><th className="pr-4">Type</th><th className="pr-4">TTL</th><th>Value</th></tr></thead><tbody className="font-mono">{res.answers.map((a, i) => <tr key={i} className="border-t border-[var(--border)] align-top"><td className="py-1 pr-4 break-all">{a.name}</td><td className="pr-4">{a.type}</td><td className="pr-4">{a.ttl}s</td><td className="break-all">{a.data}</td></tr>)}</tbody></table></div>
@@ -508,7 +508,7 @@ export function UrlParser() {
             </ul>
             <button type="button" className="btn btn-soft btn-sm mt-3" onClick={() => setParams([...list, { key: "", value: "" }])}><Icon name="plus" size={15} /> Add parameter</button>
           </Panel>
-          <Panel title="Rebuilt address"><p className="break-all font-mono text-sm" data-testid="rebuilt">{rebuilt}</p><div className="mt-3"><CopyButton text={rebuilt} label="Copy address" /></div></Panel>
+          <Panel title="Rebuilt address" out><p className="break-all font-mono text-sm" data-testid="rebuilt">{rebuilt}</p><div className="mt-3"><CopyButton text={rebuilt} label="Copy address" /></div></Panel>
         </>
       )}
     </div>
@@ -539,8 +539,8 @@ export function TransferTime() {
           <div className="mt-3 flex flex-wrap gap-2">{SPEED_PRESETS.map(([n, v, u]) => <button key={n} type="button" className="pill" onClick={() => { setSpeed(String(v)); setSpeedUnit(u); }}>{n}</button>)}</div>
         </Panel>
       </div>
-      <section className="card p-6 text-center" aria-live="polite">
-        <div className="text-muted text-sm font-bold uppercase tracking-wide">Time to transfer</div>
+      <section className="qt-out qt-slip p-6 text-center" aria-live="polite">
+        <div className="text-muted text-sm font-bold">Time to transfer</div>
         <div className="mt-1 text-4xl font-extrabold" data-testid="transfer-result">{Number.isFinite(secs) ? formatDuration(secs) : "–"}</div>
         {!Number.isFinite(secs) && (size || speed) && <p className="text-muted mt-1 text-sm">Enter a size and a speed above zero.</p>}
       </section>
@@ -598,7 +598,7 @@ export function ConnectionTest() {
       <ErrorNote>{err}</ErrorNote>
       {out && (
         <>
-          <section className="card flex items-start gap-3 p-5" aria-live="polite" style={{ borderColor: tone[out.verdict.level] }}>
+          <section className="qt-out qt-slip flex items-start gap-3 p-5" aria-live="polite" style={{ borderColor: tone[out.verdict.level] }}>
             <span aria-hidden className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: tone[out.verdict.level] }} />
             <p className="font-semibold" data-testid="verdict">{out.verdict.text}</p>
           </section>
@@ -652,7 +652,7 @@ export function IpRangeCidr() {
       </div>
       <ErrorNote>{ready ? r.error : ""}</ErrorNote>
       {r.list && (
-        <Panel title={`${r.list.length} CIDR ${r.list.length === 1 ? "block" : "blocks"} · ${r.total.toLocaleString("en-US")} addresses`}>
+        <Panel title={`${r.list.length} CIDR ${r.list.length === 1 ? "block" : "blocks"} · ${r.total.toLocaleString("en-US")} addresses`} out>
           <ul className="grid gap-1 font-mono text-sm" data-testid="cidr-list">{r.list.map((c) => <li key={c}>{c}</li>)}</ul>
           <div className="mt-3"><CopyButton text={r.list.join("\n")} label="Copy list" /></div>
         </Panel>

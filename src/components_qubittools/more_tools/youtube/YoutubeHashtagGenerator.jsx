@@ -97,10 +97,10 @@ export default function YoutubeHashtagGenerator({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Topic / keyword</label>
             <input type="text" value={keyword} onChange={e => setKeyword(e.target.value)} placeholder="iphone review" className={inputClass} />
@@ -114,7 +114,7 @@ export default function YoutubeHashtagGenerator({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm text-muted">Suggested hashtags</p>

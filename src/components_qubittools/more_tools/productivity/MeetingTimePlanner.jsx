@@ -60,7 +60,7 @@ export default function MeetingTimePlanner() {
         </div>
       </Card>
 
-      <Card title="Best times for everyone">
+      <Card title="Best times for everyone" out>
         {!valid ? <p className="text-sm text-muted">The working day must end after it starts.</p> : windows.length === 0 ? (
           <p className="text-sm text-muted">There is no time when everyone is inside working hours. Try widening the working day, or drop one city.</p>
         ) : (

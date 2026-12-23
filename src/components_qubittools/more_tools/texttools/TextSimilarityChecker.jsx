@@ -56,10 +56,10 @@ export default function TextSimilarityChecker({ onResult, initialInputs, resultA
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Text A</label>
             <textarea value={textA} onChange={e => setTextA(e.target.value)} placeholder="Paste the first text..." className={textareaClass} />
@@ -76,24 +76,24 @@ export default function TextSimilarityChecker({ onResult, initialInputs, resultA
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Similarity score</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.similarity.toFixed(1)}%</p>
               <div className="mt-3 h-2 rounded-full bg-[var(--surface-2)] overflow-hidden">
                 <div className="h-full bg-[var(--tool)] rounded-full" style={{ width: `${result.similarity}%` }} />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Common</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.common}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Unique to A</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.uniqueA}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Unique to B</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.uniqueB}</p>
               </div>

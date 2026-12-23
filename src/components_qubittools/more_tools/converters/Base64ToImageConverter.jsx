@@ -43,8 +43,8 @@ export default function Base64ToImageConverter({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <textarea value={base64} onChange={e => setBase64(e.target.value)} placeholder="Paste a base64 string or data URL..." className={textareaClass} />
@@ -56,11 +56,11 @@ export default function Base64ToImageConverter({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="flex items-center justify-center rounded-xl bg-[var(--surface-2)] p-4">
               <img src={result.dataUrl} alt="Decoded from base64" className="max-w-full max-h-64 h-auto rounded-lg" />
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center justify-between">
+            <div className="qt-part flex items-center justify-between">
               <span className="text-xs text-muted">Approx. size</span>
               <span className="text-sm font-bold text-[var(--fg)]">{result.sizeBytes.toLocaleString()} bytes</span>
             </div>

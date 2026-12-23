@@ -13,21 +13,25 @@ export const FESTIVAL_OPTIONS = [
   { id: "horror", name: "Horror", hint: "Dark red", icon: "ghost" },
 ];
 
-// What is saved: { mode, dismissed? }. mode is one of the option ids ("auto" when nothing is saved). `dismissed` is the key of
+// What is saved: { mode, dismissed? }. mode is one of the option ids ("off" when nothing is saved). `dismissed` is the key of
 // the one festival look the visitor switched off with its toggle in Preferences. Older { off: true } saves mean "off".
 export function festivalState(raw, now = new Date()) {
-  let mode = "auto";
+  let mode = "off";
   let saved = "";
   try {
     const v = JSON.parse(raw || "{}") || {};
     if (typeof v.mode === "string") mode = v.mode;
     else if (v.off === true) mode = "off";
     if (typeof v.dismissed === "string") saved = v.dismissed;
-  } catch { mode = "auto"; }
+  } catch { mode = "off"; }
 
   const day = istYmd(now);
   const next = nextFestival(day);
-  if (mode === "off") return { mode, showing: false, festival: null, today: null, dismissed: false, key: null, next };
+  if (mode === "off") {
+    // `today` is still told, so Preferences can offer the look on its days.
+    const w = activeFestival(day);
+    return { mode, showing: false, festival: null, today: w ? { id: w.id, name: w.name } : null, dismissed: false, key: null, next };
+  }
 
   // `today` is the festival the toggle in Preferences controls: the calendar's festival in auto mode, or the picked one.
   let today = null;

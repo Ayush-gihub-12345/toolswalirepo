@@ -9,8 +9,9 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  // The QR scanner needs the camera on this site's own pages.
-  { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" },
+  // The scanner and webcam recorder need the camera, the voice recorder and tuner the microphone, and prayer times and
+  // Qibla the location. Only this site's own pages may ask, and the browser still asks the visitor each time.
+  { key: "Permissions-Policy", value: "camera=(self), microphone=(self), geolocation=(self)" },
   ...(dev ? [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] : []),
 ];
 
@@ -22,7 +23,8 @@ const ORIGIN = dev ? "https://qubittools-dev.toolsqubit.workers.dev" : "https://
 /** @type {import('next').NextConfig} */
 export default {
   devIndicators: false,
-  assetPrefix: process.env.NODE_ENV === "production" ? ORIGIN : undefined,
+  // QT_LOCAL=1 runs a finished build on this computer, with its own files.
+  assetPrefix: process.env.NODE_ENV === "production" && !process.env.QT_LOCAL ? ORIGIN : undefined,
   images: { unoptimized: true },
   async headers() { return [{ source: "/:path*", headers: securityHeaders }]; },
 };

@@ -5,7 +5,7 @@ import GameBadge, { gameGradient } from './GameBadge.jsx';
 /** Shared two-column layout for Gaming Tools: inputs on the left, live result on the right. */
 export default function GameToolFrame({ left, right, resultActions, onSample }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <div className="card p-5">
         {onSample && (
           <button

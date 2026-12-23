@@ -2,6 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { localDb } from "./local-db";
 
 const LOCAL = process.env.NODE_ENV === "development";
+let once = null; // a built site on your own computer (QT_LOCAL): one local runtime for all requests, not a new one for each
 let noRuntime = false; // local only: the Cloudflare runtime did not start, so it is not asked again on every request
 
 /**
@@ -14,7 +15,7 @@ let noRuntime = false; // local only: the Cloudflare runtime did not start, so i
 export async function getCf() {
   if (!noRuntime) {
     try {
-      const { env, ctx, cf } = await getCloudflareContext({ async: true });
+      const { env, ctx, cf } = await (process.env.QT_LOCAL ? (once ||= getCloudflareContext({ async: true })) : getCloudflareContext({ async: true }));
       return { env: env || {}, ctx: ctx || null, cf: cf || null };
     } catch {
       if (!LOCAL) return { env: {}, ctx: null, cf: null };

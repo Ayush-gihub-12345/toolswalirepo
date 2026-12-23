@@ -112,9 +112,9 @@ export default function SimpleInterest() {
 
       {result && (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="qt-out qt-stats" aria-live="polite">
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Interest
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums text-amber-600">
@@ -122,7 +122,7 @@ export default function SimpleInterest() {
               </p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Total
               </p>
               <p
@@ -133,7 +133,7 @@ export default function SimpleInterest() {
               </p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Time in years
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums">
@@ -142,7 +142,7 @@ export default function SimpleInterest() {
             </div>
           </div>
 
-          <section className="card p-5" aria-live="polite">
+          <section className="qt-out qt-slip p-5" aria-live="polite">
             <p className="text-muted text-sm">
               Simple interest ={" "}
               <span className="font-semibold">P × R × T ÷ 100</span>

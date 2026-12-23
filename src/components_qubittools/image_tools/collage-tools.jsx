@@ -160,7 +160,7 @@ export function CollageMaker() {
       {!media.length ? (
         <Dropzone accept="image/*" filter={isImage} onFiles={add} title="Drop your pictures here" hint="Add 1 to 30 pictures." icon="palette" />
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="qt-flow">
           <div className="grid content-start gap-3">
             <div className="card overflow-hidden p-2" style={{ background: "var(--surface-2)" }}>
               <canvas ref={canvas} role="img" aria-label="Collage preview. Click a tile to edit it." onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} className="mx-auto block w-full touch-none rounded-lg" style={{ maxHeight: "72vh", width: "auto", maxWidth: "100%", cursor: layout === WALL ? "grab" : "pointer" }} />

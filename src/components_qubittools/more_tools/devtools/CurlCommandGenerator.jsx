@@ -56,10 +56,10 @@ export default function CurlCommandGenerator({ onResult, initialInputs, resultAc
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-3 gap-3">
             <OptionDropdown label="Method" options={METHODS} value={method} onChange={setMethod} />
             <div className="col-span-2">
@@ -83,7 +83,7 @@ export default function CurlCommandGenerator({ onResult, initialInputs, resultAc
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-part">
             <p className="mb-2 text-sm text-muted">curl Command</p>
             <pre className="text-xs text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.result}</pre>
           </div>

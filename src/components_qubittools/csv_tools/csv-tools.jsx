@@ -7,6 +7,7 @@ import {
   parseSqlInserts, readTable, removeDuplicates, removeEmpty, sortRows, sqlToCsvText, tableToCsv, validateCsv, xmlToCsvText, yamlToCsvText,
 } from "@/lib/qubit/csv-tools.js";
 import { CopyButton, ErrorNote, Field, Panel, Segmented, Toggle, textareaCls } from "../kit.jsx";
+import Result from "../Result.jsx";
 import { saveBlob } from "../utils.js";
 
 // All of these tools read and write CSV text in this browser. Nothing is uploaded.
@@ -65,19 +66,18 @@ function OutputBox({ label = "Result", text, fileName, mime = "text/plain", minH
   const [bom, setBom] = useState(true);
   const isCsv = mime === "text/csv";
   return (
-    <div className="grid content-start gap-2">
-      <Field label={label}>
-        <textarea className={textareaCls} style={{ minHeight }} value={text} readOnly spellCheck={false} aria-live="polite" />
-      </Field>
-      <div className="flex flex-wrap items-center gap-2">
+    <Result title={label} actions={<span className="flex flex-wrap items-center gap-2">
         <CopyButton text={text} label="Copy result" />
         <button type="button" className="btn btn-soft btn-sm" disabled={!text} onClick={() => saveBlob(new Blob([isCsv && bom ? "\ufeff" : "", text], { type: `${mime};charset=utf-8` }), fileName)}>
           <Icon name="download" size={15} /> Download {fileName}
         </button>
-        {text && <span className="badge badge-brand">{text.length.toLocaleString()} characters</span>}
+      </span>}>
+      <textarea aria-label={label} className={`${textareaCls} qt-bare`} style={{ minHeight }} value={text} readOnly spellCheck={false} />
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+        {isCsv && <Toggle checked={bom} onChange={setBom}>Add a marker so Excel shows accents and other scripts correctly</Toggle>}
+        {text && <span className="text-muted">{text.length.toLocaleString()} characters</span>}
       </div>
-      {isCsv && <Toggle checked={bom} onChange={setBom}>Add a marker so Excel shows accents and other scripts correctly</Toggle>}
-    </div>
+    </Result>
   );
 }
 
@@ -214,7 +214,7 @@ export function CsvFormatter() {
           </div>
         </div>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <SourceBox label="Your CSV" value={s.text} onChange={s.setText} sample={SAMPLE_MESSY} />
         <OutputBox label="Tidy CSV" text={out} fileName="formatted.csv" mime="text/csv" />
       </div>
@@ -429,7 +429,7 @@ export function CsvDuplicates() {
           </div>
         </div>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <SourceBox label="Your CSV" value={s.text} onChange={s.setText} sample={SAMPLE_CSV} />
         <OutputBox label="CSV without duplicates" text={res ? res.csv : ""} fileName="no-duplicates.csv" mime="text/csv" />
       </div>
@@ -461,7 +461,7 @@ export function CsvEmptyRows() {
           </div>
         </div>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <SourceBox label="Your CSV" value={s.text} onChange={s.setText} sample={SAMPLE_GAPS} />
         <OutputBox label="Cleaned CSV" text={res ? res.csv : ""} fileName="no-empty-rows.csv" mime="text/csv" />
       </div>
@@ -519,7 +519,7 @@ export function CsvFilter() {
       )}
       <ErrorNote>{s.err || (res && res.err)}</ErrorNote>
       {res && !res.err && (
-        <Panel title="Result">
+        <Panel title="Result" out>
           <div className="grid gap-3">
             <p className="text-sm font-semibold" role="status">{res.active ? `${res.kept.toLocaleString()} of ${res.total.toLocaleString()} rows ${invert ? "remain" : "match"}.` : "Fill in a condition to filter. Until then every row is kept."}</p>
             <OutputBox label="Filtered CSV" text={res.csv} fileName="filtered.csv" mime="text/csv" minHeight={200} />
@@ -536,7 +536,7 @@ function Converter({ inLabel, outLabel, input, setInput, sample, out, err, fileN
   return (
     <div className="grid gap-5">
       {options && <Panel title="Options">{options}</Panel>}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <SourceBox label={inLabel} value={input} onChange={setInput} sample={sample} accept={accept} minHeight={340} placeholder={placeholder} />
         <OutputBox label={outLabel} text={out} fileName={fileName} mime={mime} minHeight={340} />
       </div>

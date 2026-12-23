@@ -510,7 +510,7 @@ export function VirtualGuitar() {
   return (
     <div className="grid gap-4">
       <ErrorNote>{loadError || error}</ErrorNote>
-      <Panel title={`Chord: ${chord.name}`}>
+      <Panel title={`Chord: ${chord.name}`} out>
         <div className="grid gap-4 sm:grid-cols-[10rem_1fr] sm:items-center">
           <ChordDiagram frets={chord.frets} />
           <div className="grid gap-3">
@@ -725,7 +725,7 @@ export function ScaleFinder() {
         </div>
       </Panel>
       {triads.length > 0 && (
-        <Panel title={`Chords in ${root} ${scaleId}`}>
+        <Panel title={`Chords in ${root} ${scaleId}`} out>
           <div className="grid gap-3">
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
               {triads.map((c) => <li key={c.degree}><button type="button" className="card w-full p-2 text-center" onClick={() => playChord(chordTypeSteps(c.type), 12 * 4 + pcOf(c.root))} disabled={!Tone} aria-label={`Hear ${c.name}`}><span className="block text-lg font-extrabold" data-testid="triad">{c.name}</span><span className="text-muted block text-xs">{c.roman}</span></button></li>)}

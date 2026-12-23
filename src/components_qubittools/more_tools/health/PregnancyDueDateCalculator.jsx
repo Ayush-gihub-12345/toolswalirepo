@@ -57,10 +57,10 @@ export default function PregnancyDueDateCalculator({ onResult, initialInputs, re
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>First day of last menstrual period</label>
             <input type="date" value={lmp} onChange={e => setLmp(e.target.value)} className={inputClass} />
@@ -77,23 +77,23 @@ export default function PregnancyDueDateCalculator({ onResult, initialInputs, re
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Estimated due date</p>
               <p className="text-3xl font-extrabold text-[var(--tool)] tabular-nums">{result.due}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Second trimester starts</p>
                 <p className="text-sm font-bold text-[var(--fg)]">{result.t2}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Third trimester starts</p>
                 <p className="text-sm font-bold text-[var(--fg)]">{result.t3}</p>
               </div>
             </div>
             {result.progress && (
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Current progress</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.progress}</p>
               </div>

@@ -58,10 +58,10 @@ export default function YoutubeChannelTopicFinder({ onResult, initialInputs, res
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel @handle, URL, ID, or name</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -75,13 +75,13 @@ export default function YoutubeChannelTopicFinder({ onResult, initialInputs, res
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="flex items-center gap-3">
               {result.avatar && <img src={result.avatar} alt="" className="w-14 h-14 rounded-full object-cover shrink-0" />}
               <p className="text-base font-bold text-[var(--fg)] truncate">{result.title}</p>
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <div className="flex items-center gap-2 mb-3">
                 <p className="text-sm text-muted">Wikipedia topic categories</p>
               </div>

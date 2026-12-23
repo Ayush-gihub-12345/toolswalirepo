@@ -42,8 +42,8 @@ export default function EssayWordCountPlanner({ onResult, initialInputs, resultA
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <label className={labelClass}>Total essay word count</label>
@@ -56,16 +56,16 @@ export default function EssayWordCountPlanner({ onResult, initialInputs, resultA
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center justify-between">
+          <div className="qt-sheet">
+            <div className="qt-part flex items-center justify-between">
               <p className="text-sm font-semibold text-[var(--fg)]">Introduction (10%)</p>
               <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.intro} words</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center justify-between">
+            <div className="qt-part flex items-center justify-between">
               <p className="text-sm font-semibold text-[var(--fg)]">Body (80%)</p>
               <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.body} words</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center justify-between">
+            <div className="qt-part flex items-center justify-between">
               <p className="text-sm font-semibold text-[var(--fg)]">Conclusion (10%)</p>
               <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.conclusion} words</p>
             </div>

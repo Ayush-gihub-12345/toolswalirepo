@@ -56,11 +56,11 @@ export default function MacroCalculator({ onResult, initialInputs, resultActions
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       {/* Inputs */}
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Daily calories</label>
             <input type="number" value={calories} onChange={e => setCalories(e.target.value)} placeholder="2200" className={inputClass} />
@@ -77,7 +77,7 @@ export default function MacroCalculator({ onResult, initialInputs, resultActions
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <PieChartCard
               data={[
                 { name: 'Protein', value: result.proteinG },
@@ -85,16 +85,16 @@ export default function MacroCalculator({ onResult, initialInputs, resultActions
                 { name: 'Fat', value: result.fatG },
               ]}
             />
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Protein</p>
                 <p className="text-xl font-bold text-[var(--fg)]">{result.proteinG}g</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Carbs</p>
                 <p className="text-xl font-bold text-[var(--fg)]">{result.carbsG}g</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Fat</p>
                 <p className="text-xl font-bold text-[var(--fg)]">{result.fatG}g</p>
               </div>

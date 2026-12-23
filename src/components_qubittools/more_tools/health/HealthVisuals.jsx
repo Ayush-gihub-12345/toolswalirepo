@@ -16,7 +16,7 @@ export function BandGauge({ value, max, bands, unit = '', activeKey, title }) {
   const active = activeKey || (bands.find(b => value >= b.min && value < b.max) || bands[bands.length - 1]).key;
 
   return (
-    <div className="rounded-xl bg-[var(--surface-2)] p-4">
+    <div className="qt-part">
       {title && <p className="text-sm text-muted mb-3">{title}</p>}
       <div className="relative mt-2 mb-1">
         <div className="flex h-3 rounded-full overflow-hidden">
@@ -29,9 +29,10 @@ export function BandGauge({ value, max, bands, unit = '', activeKey, title }) {
           style={{ left: `${pointerPct}%`, transform: 'translateX(-50%)' }}
         />
       </div>
-      <div className="flex text-xs text-muted mt-1.5" style={{ justifyContent: 'space-between' }}>
-        {bands.map(b => <span key={b.key}>{b.min}{unit}</span>)}
-        <span>{gaugeMax}{unit}+</span>
+      <div className="relative mt-1.5 h-4 text-xs text-muted">
+        {/* Each number stands under the place on the bar it names. */}
+        {bands.map((b, i) => (i && (b.min - bands[i - 1].min) / gaugeMax < 0.05 ? null : <span key={b.key} className={`absolute ${i ? '-translate-x-1/2' : ''}`} style={{ left: `${(b.min / gaugeMax) * 100}%` }}>{b.min}{unit}</span>))}
+        <span className="absolute end-0">{gaugeMax}{unit}+</span>
       </div>
       <div className="space-y-1.5 mt-3">
         {bands.map(b => (
@@ -57,7 +58,7 @@ export function SplitBar({ segments, title, unit = '' }) {
   if (!segments || !segments.length) return null;
   const total = segments.reduce((s, x) => s + (Number(x.value) || 0), 0) || 1;
   return (
-    <div className="rounded-xl bg-[var(--surface-2)] p-4">
+    <div className="qt-part">
       {title && <p className="text-sm text-muted mb-3">{title}</p>}
       <div className="flex h-3 rounded-full overflow-hidden mb-3">
         {segments.map((s, i) => (
@@ -96,7 +97,7 @@ export function DonutChart({ segments, centerLabel, centerValue, title, unit = '
   const gradient = `conic-gradient(${stops.join(', ')})`;
 
   return (
-    <div className="rounded-xl bg-[var(--surface-2)] p-4">
+    <div className="qt-part">
       {title && <p className="text-sm text-muted mb-3">{title}</p>}
       <div className="flex items-center gap-5">
         <div className="relative w-28 h-28 shrink-0 rounded-full" style={{ background: gradient }}>
@@ -131,7 +132,7 @@ export function ProgressRing({ value, max = 100, label, color = '#10b981', size 
   const dash = (pct / 100) * circumference;
 
   return (
-    <div className="rounded-xl bg-[var(--surface-2)] p-4 flex items-center gap-5">
+    <div className="qt-part flex items-center gap-5">
       <svg width={size} height={size} viewBox="0 0 100 100" className="shrink-0 -rotate-90">
         <circle cx="50" cy="50" r={r} fill="none" stroke="currentColor" className="text-[var(--surface-2)]" strokeWidth="10" />
         <circle
@@ -156,7 +157,7 @@ export function ProgressRing({ value, max = 100, label, color = '#10b981', size 
 export function Timeline({ events, title }) {
   if (!events || !events.length) return null;
   return (
-    <div className="rounded-xl bg-[var(--surface-2)] p-4">
+    <div className="qt-part">
       {title && <p className="text-sm text-muted mb-4">{title}</p>}
       <div className="relative overflow-x-auto">
         <div className="flex items-start min-w-max gap-0">

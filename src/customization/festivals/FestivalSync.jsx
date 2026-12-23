@@ -29,7 +29,7 @@ export function setFestivalMode(mode) {
 
 // The toggle in Preferences: turn the current festival look on or off. Off remembers this one festival's window only.
 export function setFestivalOn(state, on) {
-  const value = on || !state.key ? { mode: state.mode } : { mode: state.mode, dismissed: state.key };
+  const value = on || !state.key ? { mode: on && state.mode === "off" ? "auto" : state.mode } : { mode: state.mode, dismissed: state.key };
   try { localStorage.setItem(FESTIVAL_KEY, JSON.stringify(value)); } catch { /* private mode: nothing to save */ }
   window.dispatchEvent(new Event(FESTIVAL_EVENT));
 }

@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { formatBytes } from "@/lib/qubit/image-math.js";
 import { copyText, saveBlob } from "./utils.js";
+import Result from "./Result.jsx";
 
 // Small building blocks shared by every tool: drop area, file list, busy/error handling, result card.
 
@@ -93,10 +94,12 @@ export function useJob() {
   return { busy, error, setError, progress, run };
 }
 
-export function Panel({ title, children, className = "" }) {
+/** A titled box. With out, it is the sheet the answer goes on. */
+export function Panel({ title, children, className = "", out = false }) {
+  if (out) return <Result title={title} className={className}>{children}</Result>;
   return (
     <section className={`card p-5 ${className}`}>
-      {title && <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">{title}</h2>}
+      {title && <h2 className="mb-3 text-base font-bold">{title}</h2>}
       {children}
     </section>
   );
@@ -166,25 +169,18 @@ export function ActionBar({ onClick, busy, disabled, children, progress, seconda
 export function ResultCard({ title = "Your file is ready", files, note, onReset }) {
   // files: [{ blob, name }]
   return (
-    <section className="card animate-pop border-[#16a34a]/50 p-5 sm:p-6" aria-live="polite">
-      <div className="flex items-start gap-3">
-        <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#16a34a] text-white"><Icon name="check" size={22} /></span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-bold">{title}</h2>
-          {note && <p className="text-muted mt-0.5 text-sm">{note}</p>}
-        </div>
-      </div>
-      <ul className="mt-4 grid gap-2">
+    <Result title={<span className="flex items-center gap-2"><Icon name="check" size={20} className="text-[#15803d] dark:text-[#4ade80]" />{title}</span>} actions={onReset && <button type="button" className="btn btn-ghost btn-sm" onClick={onReset}>Start over</button>}>
+      {note && <p className="text-muted mb-3 text-sm">{note}</p>}
+      <ul className="grid divide-y divide-[var(--line)]">
         {files.map((f) => (
-          <li key={f.name} className="flex items-center gap-3 rounded-xl bg-[var(--surface-2)] px-3 py-2">
+          <li key={f.name} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
             {f.preview && <img src={f.preview} alt="" className="h-10 w-10 rounded-md object-cover" />}
             <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{f.name}</span><span className="text-muted text-xs">{formatBytes(f.blob.size)}{f.extra ? ` · ${f.extra}` : ""}</span></span>
             <button type="button" className="btn btn-primary btn-sm" onClick={() => saveBlob(f.blob, f.name)}>Download</button>
           </li>
         ))}
       </ul>
-      {onReset && <button type="button" className="btn btn-ghost btn-sm mt-4" onClick={onReset}>Start over</button>}
-    </section>
+    </Result>
   );
 }
 

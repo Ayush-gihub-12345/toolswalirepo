@@ -54,10 +54,10 @@ export default function SemesterGpaPlanner({ onResult, initialInputs, resultActi
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="mt-4 space-y-2">
+        <div className="qt-fields mt-4">
           <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">Courses (one per line: Name, Credits, Grade)</label>
           <textarea value={courses} onChange={e => setCourses(e.target.value)} placeholder={'Calculus I, 4, A-\nEnglish Composition, 3, B+'} className={textareaClass} />
         </div>
@@ -68,18 +68,18 @@ export default function SemesterGpaPlanner({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="text-sm text-muted mb-1">Semester GPA</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.gpa.toFixed(2)}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Total credits</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.totalCredits}</p>
             </div>
             <div className="space-y-2">
               {result.rows.map((r, i) => (
-                <div key={i} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-center justify-between">
+                <div key={i} className="qt-part flex items-center justify-between">
                   <p className="text-sm font-semibold text-[var(--fg)]">{r.name}</p>
                   <p className="text-xs text-muted">{r.credits} cr · {r.grade} ({r.points.toFixed(1)})</p>
                 </div>

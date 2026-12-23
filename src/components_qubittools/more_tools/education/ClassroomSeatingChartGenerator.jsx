@@ -66,10 +66,10 @@ export default function ClassroomSeatingChartGenerator({ onResult, initialInputs
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="mt-4 space-y-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Student names (one per line)</label>
             <textarea value={studentNames} onChange={e => setStudentNames(e.target.value)} placeholder={'Ava\nLiam\nMia\nNoah'} className={textareaClass} />
@@ -92,7 +92,7 @@ export default function ClassroomSeatingChartGenerator({ onResult, initialInputs
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             {result.mismatch && (
               <p className="text-xs text-amber-500 px-1">
                 {result.leftover > 0 ? `${result.leftover} student(s) have no seat — increase rows/columns.` : `Not enough students to fill all ${result.seats} seats — empty seats shown as "—".`}

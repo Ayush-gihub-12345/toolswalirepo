@@ -80,8 +80,8 @@ export function PercentageCalculator() {
         />
         <NumberInput label={lb} value={b} onChange={setB} />
       </div>
-      <section className="card p-5" aria-live="polite">
-        <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+      <section className="qt-out qt-slip p-5" aria-live="polite">
+        <p className="text-muted text-sm font-semibold">
           {question}
         </p>
         {r ? (
@@ -176,9 +176,9 @@ export function EmiCalculator() {
         </p>
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="qt-out qt-stats" aria-live="polite">
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Monthly EMI
               </p>
               <p
@@ -189,7 +189,7 @@ export function EmiCalculator() {
               </p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Total interest
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums">
@@ -197,7 +197,7 @@ export function EmiCalculator() {
               </p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Total payment
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums">

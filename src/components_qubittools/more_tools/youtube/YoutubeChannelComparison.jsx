@@ -94,10 +94,10 @@ export default function YoutubeChannelComparison({ onResult, initialInputs, resu
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel A @handle, URL, ID, or name</label>
             <input type="text" value={channelA} onChange={e => setChannelA(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -116,7 +116,7 @@ export default function YoutubeChannelComparison({ onResult, initialInputs, resu
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="grid grid-cols-2 gap-3">
               {[result.a, result.b].map((ch, i) => (
                 <div key={i} className="flex flex-col items-center text-center gap-1">
@@ -126,7 +126,7 @@ export default function YoutubeChannelComparison({ onResult, initialInputs, resu
               ))}
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <Row label="Subscribers" aVal={result.a.subscribers ?? -1} bVal={result.b.subscribers ?? -1}
                 aDisplay={result.a.hiddenSubs ? 'Hidden' : `≈${formatCount(result.a.subscribers)}`}
                 bDisplay={result.b.hiddenSubs ? 'Hidden' : `≈${formatCount(result.b.subscribers)}`} />
