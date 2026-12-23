@@ -91,10 +91,10 @@ export default function YoutubeOutlierFinder({ onResult, initialInputs, resultAc
   const hasOutliers = result && !result.error && (result.overperformers.length > 0 || result.underperformers.length > 0);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel @handle, URL, ID, or name</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -108,14 +108,14 @@ export default function YoutubeOutlierFinder({ onResult, initialInputs, resultAc
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+          <div className="qt-sheet">
+            <div className="qt-fact">
               <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{formatCount(result.medianViews)}</p>
               <p className="text-sm text-muted">Channel Median Views (last {result.sampleSize})</p>
             </div>
 
             {!hasOutliers ? (
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center text-sm text-muted">
+              <div className="qt-part text-center text-sm text-muted">
                 This channel's uploads are fairly consistent — no major outliers in the last {result.sampleSize} videos.
               </div>
             ) : (
@@ -127,7 +127,7 @@ Overperformers
                     </p>
                     <div className="space-y-2">
                       {result.overperformers.map(v => (
-                        <div key={v.id} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-center gap-3">
+                        <div key={v.id} className="qt-part flex items-center gap-3">
                           {v.thumbnail && <img src={v.thumbnail} alt="" className="w-16 h-10 rounded-lg object-cover shrink-0" />}
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-[var(--fg)] line-clamp-1">{v.title}</p>
@@ -146,7 +146,7 @@ Underperformers
                     </p>
                     <div className="space-y-2">
                       {result.underperformers.map(v => (
-                        <div key={v.id} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-center gap-3">
+                        <div key={v.id} className="qt-part flex items-center gap-3">
                           {v.thumbnail && <img src={v.thumbnail} alt="" className="w-16 h-10 rounded-lg object-cover shrink-0" />}
                           <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium text-[var(--fg)] line-clamp-1">{v.title}</p>

@@ -66,7 +66,7 @@ export function TarotReading() {
       </Panel>
       {!drawn ? <Empty>Take a breath, hold your question in mind and press the button. The cards are shuffled fairly at random.</Empty> : (
         <>
-          <Panel title={question.trim() ? question.trim() : spread.name}>
+          <Panel title={question.trim() ? question.trim() : spread.name} out>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm">{all ? "All cards are turned." : "Tap a card to turn it over."}</p>
               {!all && <button type="button" className="btn btn-soft btn-sm" onClick={() => setShown(drawn.map((_, i) => i))}>Turn all</button>}
@@ -74,7 +74,7 @@ export function TarotReading() {
             <ul className={`grid gap-x-3 gap-y-6 ${drawn.length === 1 ? "grid-cols-1" : drawn.length === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-5"} justify-items-center`}>
               {drawn.map((d, i) => (
                 <li key={i} className="grid justify-items-center gap-2 text-center">
-                  <span className="text-muted text-xs font-bold uppercase tracking-wide">{d.position}</span>
+                  <span className="text-muted text-sm font-bold">{d.position}</span>
                   <button type="button" onClick={() => flip(i)} aria-label={shown.includes(i) ? `${d.position}: ${d.card.name}${d.reversed ? ", reversed" : ""}` : `Turn over the card for ${d.position}`} className="rounded-xl">
                     {shown.includes(i) ? <CardFace card={d.card} reversed={d.reversed} size={drawn.length === 1 ? "lg" : "md"} /> : <CardBack size={drawn.length === 1 ? "lg" : "md"} />}
                   </button>
@@ -123,10 +123,10 @@ export function DailyTarot() {
         <div className="mt-3"><button type="button" className="btn btn-soft btn-sm" onClick={() => setDateKey(todayKey())}>Today</button></div>
       </Panel>
       {!d ? <Empty>Pick a date.</Empty> : (
-        <section className="card grid items-center gap-6 p-5 sm:grid-cols-[auto_1fr]" aria-live="polite">
+        <section className="qt-out qt-slip grid items-center gap-6 p-5 sm:grid-cols-[auto_1fr]" aria-live="polite">
           <div className="justify-self-center"><CardFace card={d.card} reversed={d.reversed} size="lg" /></div>
           <div>
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">Card of the day{name.trim() ? ` for ${name.trim()}` : ""}</p>
+            <p className="text-muted text-sm font-semibold">Card of the day{name.trim() ? ` for ${name.trim()}` : ""}</p>
             <p className="mt-1 text-2xl font-extrabold" style={{ color: "var(--tool)" }}>{d.card.name}{d.reversed ? " (reversed)" : ""}</p>
             <p className="mt-2 text-sm">{d.reversed ? "Be mindful of" : "Themes for today"}: <b>{meaningOf(d)}</b>.</p>
             <p className="text-muted mt-2 text-sm">{d.reversed ? `Upright, this card stands for ${d.card.upright}. Reversed, it asks you to look at where that energy feels blocked or turned inward.` : `Reversed, this card can mean ${d.card.reversed}. Today, lean into its upright side.`}</p>
@@ -160,10 +160,10 @@ export function TarotMeanings() {
         <Field label="Search by name or meaning"><input className="input w-full sm:max-w-sm" value={q} placeholder="Try 'love', 'Tower' or 'new beginnings'" onChange={(e) => setQ(e.target.value)} /></Field>
         <div className="mt-4"><Segmented value={filter} onChange={setFilter} label="Show" options={FILTERS} /></div>
       </Panel>
-      <section className="card grid items-start gap-5 p-5 sm:grid-cols-[auto_1fr]" aria-live="polite">
+      <section className="qt-out qt-slip grid items-start gap-5 p-5 sm:grid-cols-[auto_1fr]" aria-live="polite">
         <div className="justify-self-center"><CardFace card={c} size="lg" /></div>
         <div>
-          <p className="text-muted text-xs font-semibold uppercase tracking-wide">{c.arcana === "major" ? `Major arcana, ${c.numeral}` : `${suit.name} · ${suit.element}`}</p>
+          <p className="text-muted text-sm font-semibold">{c.arcana === "major" ? `Major arcana, ${c.numeral}` : `${suit.name} · ${suit.element}`}</p>
           <p className="mt-1 text-2xl font-extrabold" style={{ color: "var(--tool)" }}>{c.name}</p>
           <p className="mt-3 text-sm"><b>Upright:</b> {cap(c.upright)}.</p>
           <p className="mt-2 text-sm"><b>Reversed:</b> {cap(c.reversed)}.</p>
@@ -202,7 +202,7 @@ export function PalmReader() {
       {QUESTIONS.map((q) => (
         <fieldset key={q.id} className="card p-5">
           <legend className="sr-only">{q.title}</legend>
-          <p className="text-muted text-xs font-semibold uppercase tracking-wide">{q.group}</p>
+          <p className="text-muted text-sm font-semibold">{q.group}</p>
           <p className="mt-1 font-bold">{q.title}</p>
           <p className="text-muted mb-3 text-xs">{q.hint}</p>
           <div role="radiogroup" aria-label={q.title} className="grid gap-2 sm:grid-cols-2">
@@ -214,8 +214,8 @@ export function PalmReader() {
           </div>
         </fieldset>
       ))}
-      <section className="card p-5" aria-live="polite">
-        <p className="text-muted text-xs font-semibold uppercase tracking-wide">Your reading · {r.answered} of {QUESTIONS.length} answered</p>
+      <section className="qt-out qt-slip p-5" aria-live="polite">
+        <p className="text-muted text-sm font-semibold">Your reading · {r.answered} of {QUESTIONS.length} answered</p>
         {!text ? <p className="text-muted mt-2 text-sm">Answer the questions above and your reading builds here.</p> : (
           <>
             {r.element && <div className="mt-3"><p className="text-lg font-extrabold" style={{ color: "var(--tool)" }}>{r.element.name}</p><p className="mt-1 text-sm">{r.element.text}</p></div>}

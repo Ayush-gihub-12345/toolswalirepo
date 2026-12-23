@@ -58,8 +58,8 @@ export default function PigLatinTranslator({ onResult, initialInputs, resultActi
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Type or paste your text here..." className={textareaClass} />
@@ -71,7 +71,7 @@ export default function PigLatinTranslator({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-lead">
             <p className="mb-2 text-sm text-muted">Pig Latin</p>
             <p className="text-sm text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.result}</p>
           </div>

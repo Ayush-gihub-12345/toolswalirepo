@@ -26,6 +26,7 @@ health | Free health calculators: calories, BMI, sleep and due dates | Calories,
 math | Free maths calculators: algebra, shapes, fractions and more | Stuck on question seven? Free maths calculators for equations, fractions, triangles, matrices and the rest of the homework.
 education | Free study tools: grades, GPA, planners and citations | Find the grade you need, plan the week and cite the sources. Free study tools for getting more done before the deadline.
 youtube | Free YouTube tools: titles, tags, stats and thumbnails | Better titles, smarter tags, sharper thumbnails and the numbers behind any channel. Free YouTube tools for creators who want the click.
+seo | Free SEO tools: check pages, find keywords, get found | Why is that page stuck on page two? Free SEO tools that check your pages, dig up keywords and write the tags Google likes to read.
 productivity | Free productivity tools: timers, lists and planners | Start the timer, tick the list, win the day. Free tools for focus, meetings, deadlines and that thing you keep putting off.
 gaming | Free gaming calculators: FPS, sensitivity and drop rates | Match your aim, check your frames and learn the true odds of that rare drop. Free gaming calculators, no grinding.
 developer | Free developer tools: UUID, SQL, cURL and meta tags | Format it, generate it, convert it, ship it. Free developer tools for the small jobs that eat your afternoon.
@@ -107,9 +108,49 @@ youtube-thumbnail-tester | Free YouTube thumbnail tester: would you click it?
 youtube-deleted-video-finder | Free deleted YouTube video finder: what was it called?
 youtube-multi-view | Free YouTube multi view: nine videos, one screen
 random-youtube-video | Random YouTube video, free: press it, see what you get
+youtube-thumbnail-maker | Free YouTube thumbnail maker: stop the scroll
+youtube-loop-player | Free YouTube loop player: play it again, and again
+youtube-playlist-shuffler | Free YouTube playlist shuffler: properly shuffled
+youtube-playlist-maker | Free YouTube playlist maker: many videos, one link
+youtube-first-video-finder | Free first YouTube video finder: back to day one
+youtube-most-viewed-videos-finder | Free most viewed videos finder: the greatest hits
+youtube-watch-hours-calculator | Free 4,000 watch hours calculator: nearly there?
+youtube-end-screen-maker | Free YouTube end screen maker: finish in style
+youtube-shorts-safe-zone-checker | Free Shorts safe zone checker: mind the buttons
+youtube-sponsorship-rate-calculator | Free sponsorship rate calculator: name your price
+youtube-competitor-tag-finder | Free competitor tag finder: peek at the top videos
+youtube-live-stream-finder | Free YouTube live stream finder: what's on right now?
 video-to-gif | Free video to GIF converter: loop the best bit
 video-trimmer | Free video trimmer: keep the good part
 video-to-audio | Free video to audio converter: keep just the sound
+seo-page-checker | Free SEO checker: what is holding this page back?
+meta-tag-checker | Free meta tag checker: what does Google read?
+broken-link-checker | Free broken link checker: hunt down the dead ends
+redirect-checker | Free redirect checker: where does this link really go?
+robots-txt-tester | Free robots.txt tester: who gets past the door?
+sitemap-checker | Free sitemap checker: is your map any good?
+open-graph-checker | Free Open Graph checker: how your link looks when shared
+schema-markup-checker | Free schema markup checker: spot what is missing
+indexability-checker | Free indexability checker: can Google see me now?
+website-technology-checker | Free website technology checker: what's under the hood?
+page-seo-comparison | Free page SEO comparison: you versus them
+subdomain-finder | Free subdomain finder: the doors behind the domain
+google-keyword-tool | Free Google keyword tool: what is everyone typing?
+question-keyword-finder | Free question keyword finder: what do people ask?
+related-keywords-finder | Free related keywords finder: six searches in one
+amazon-keyword-tool | Free Amazon keyword tool: what are shoppers typing?
+keyword-grouping-tool | Free keyword grouping tool: tame that giant list
+google-snippet-preview | Free Google snippet preview: would you click it?
+title-tag-generator | Free title tag generator: titles that beg a click
+schema-markup-generator | Free schema markup generator: no code headache
+xml-sitemap-generator | Free XML sitemap generator: show Google the way
+meta-tag-generator | Free meta tag generator: say it right to Google
+robots-txt-generator | Free robots.txt generator: house rules for bots
+utm-link-builder | Free UTM link builder: who sent all these people?
+google-review-link-generator | Free Google review link generator: ask in one tap
+website-worth-calculator | Free website worth calculator: what is yours worth?
+website-revenue-calculator | Free website revenue calculator: do clicks pay?
+seo-roi-calculator | Free SEO ROI calculator: when does it pay off?
 mm-to-inches-converter | MM to inches converter: free answer in a blink
 isosceles-triangle-a-calculator | Isosceles triangle angle A calculator: free and quick`;
 const OWN = Object.fromEntries(TOP.trim().split("\n").map((l) => l.split(" | ")));
@@ -135,6 +176,7 @@ const LINES = {
   education: ["free, and no homework", "free help before the bell", "free, top marks for effort", "study smarter, free"],
   gaming: ["free, no loot boxes", "free, no grinding", "level up your maths, free", "free, press start"],
   youtube: ["free for every creator", "free, and made for more views", "free help for your channel", "free, no subscribe needed", "free, lights, camera, go"],
+  seo: ["free, climb a little higher", "free help to get found", "free, Google will notice", "free, no guru needed", "free, page one says hello"],
   music: ["free, and always in tune", "free, hit the right note", "play it free, right here"],
   productivity: ["free, get it done today", "free, tick it off the list", "less fuss, more done, free"],
   developer: ["free, ship it sooner", "free, works on every machine", "free, and no config"],

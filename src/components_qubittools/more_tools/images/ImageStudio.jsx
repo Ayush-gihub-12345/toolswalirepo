@@ -106,7 +106,7 @@ export default function ImageStudio() {
       ) : (
         <>
           <SourceBar item={item} onClear={clear} extra={<Btn variant="ghost" icon={Blank} onClick={() => { setS(START); setExported(null); }}>Reset all</Btn>} />
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="qt-flow">
             <Panel title="Preview">
               <div className="flex min-h-[16rem] items-center justify-center">
                 {tab === 'crop' ? (

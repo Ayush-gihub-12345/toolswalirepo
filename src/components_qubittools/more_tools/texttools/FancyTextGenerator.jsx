@@ -90,8 +90,8 @@ export default function FancyTextGenerator({ onResult, initialInputs, resultActi
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <input type="text" value={text} onChange={e => setText(e.target.value)} onKeyDown={handleEnter} placeholder="QubitTools" className={inputClass} />
@@ -103,7 +103,7 @@ export default function FancyTextGenerator({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
+          <div className="qt-sheet">
             <div className="flex items-center gap-2 px-1">
               <p className="text-sm text-muted">Fancy Styles — Tap to Copy</p>
             </div>

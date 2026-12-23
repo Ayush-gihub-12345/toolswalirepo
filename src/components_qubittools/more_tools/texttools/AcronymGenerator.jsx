@@ -45,10 +45,10 @@ export default function AcronymGenerator({ onResult, initialInputs, resultAction
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Phrase</label>
             <input type="text" value={phrase} onChange={e => setPhrase(e.target.value)} placeholder="Random Access Memory" className={inputClass} />
@@ -61,14 +61,14 @@ export default function AcronymGenerator({ onResult, initialInputs, resultAction
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-6 text-center">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center justify-center gap-2 mb-2">
                 <p className="text-sm text-muted">Acronym</p>
               </div>
               <p className="text-4xl font-bold text-[var(--tool)]">{result.acronymAll}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Skipping Small Words (a, the, of...)</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.acronymSkipSmall}</p>
             </div>

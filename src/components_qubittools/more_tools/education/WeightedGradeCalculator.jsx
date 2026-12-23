@@ -52,10 +52,10 @@ export default function WeightedGradeCalculator({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="mt-4 space-y-2">
+        <div className="qt-fields mt-4">
           <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">Categories (one per line: Name, Weight%, Score%)</label>
           <textarea value={categories} onChange={e => setCategories(e.target.value)} placeholder={'Homework, 20, 92\nQuizzes, 15, 85\nFinal Exam, 30, 88'} className={textareaClass} />
         </div>
@@ -66,14 +66,14 @@ export default function WeightedGradeCalculator({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="text-sm text-muted mb-1">Final weighted grade</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.finalGrade.toFixed(2)}%</p>
             </div>
             <div className="space-y-2">
               {result.rows.map((r, i) => (
-                <div key={i} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-center justify-between">
+                <div key={i} className="qt-part flex items-center justify-between">
                   <div>
                     <p className="text-sm font-semibold text-[var(--fg)]">{r.name}</p>
                     <p className="text-xs text-muted">Weight {r.weight}% · Score {r.score}%</p>

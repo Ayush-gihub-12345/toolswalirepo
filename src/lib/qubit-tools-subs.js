@@ -19,7 +19,7 @@ export const HEADINGS = {
     look: ["Colours and details", "color-picker-from-image image-color-palette-extractor image-exif-viewer-remover image-print-size-dpi"],
   },
   text: {
-    count: ["Count and measure", "word-counter character-counter reading-time syllable-counter letter-frequency-counter word-frequency-counter keyword-density-checker readability-score-checker text-similarity-checker anagram-checker"],
+    count: ["Count and measure", "word-counter character-counter reading-time syllable-counter letter-frequency-counter word-frequency-counter readability-score-checker text-similarity-checker anagram-checker"],
     clean: ["Clean and change", "case line-tools whitespace-remover find-and-replace remove-html-tags word-wrap-tool text-truncator text-reverser text-repeater text-scrambler text-censor-tool slug-generator html-entity-encoder text-summarizer"],
     fonts: ["Fonts and fancy letters", "fancy-text-generator small-text-generator zalgo-text-generator ascii-art-text-generator"],
     make: ["Make and translate", "lorem-ipsum-generator acronym-generator random-quote-generator passphrase-generator text-to-speech text-to-morse-code nato-phonetic-alphabet pig-latin-translator leetspeak text-emoji-translator"],
@@ -37,7 +37,7 @@ export const HEADINGS = {
     layout: ["Layout and code", "flexbox-playground css-grid-generator css-clamp css-units css-minifier css-specificity"],
   },
   developer: {
-    make: ["Generators", "uuid-generator random-string-generator rsa-key-generator curl-command-generator lorem-json-generator html-table-generator html-boilerplate-generator git-commit-message-generator gitignore-generator robots-txt-generator meta-tag-generator htaccess-redirect-generator http-basic-auth-generator"],
+    make: ["Generators", "uuid-generator random-string-generator rsa-key-generator curl-command-generator lorem-json-generator html-table-generator html-boilerplate-generator git-commit-message-generator gitignore-generator htaccess-redirect-generator http-basic-auth-generator"],
     look: ["Format, decode and look up", "html-minifier-beautifier sql-formatter timestamp character-code-lookup semver-parser base32-encoder-decoder http-method-reference mime-type-lookup env-file"],
   },
   network: {

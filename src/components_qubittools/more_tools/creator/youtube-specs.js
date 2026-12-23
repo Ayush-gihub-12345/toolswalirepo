@@ -4,6 +4,7 @@ import { chaptersIn, chaptersWork, mood, spamSigns, transcriptLines } from "@/li
 import { aboutChannel, nameIdeas, script, shortsCaptions, shortsTags, titleChecks, titleIdeas, userNames, videoIdeas } from "@/lib/qubit/youtube-ideas.js";
 import { esc, groupWords } from "@/lib/qubit/seo-text.js";
 import { luma } from "./draw.js";
+import { YOUTUBE_MORE } from "./youtube-more-specs.js";
 import { ago, channelLink, compact, count, date, getChannel, getComments, getVideo, hashtagsIn, isoSeconds, length, lookup, needPlaylist, needVideo, playlistVideos, stop, videoLink, yt } from "./yt-api.js";
 
 const VIDEO = "https://www.youtube.com/watch?v=dQw4w9WgXcQ", CHANNEL = "@YouTubeCreators", LIST = "https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI";
@@ -25,6 +26,7 @@ const full = async (id, found) => { const ids = (found.items || []).map((x) => x
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 export const YOUTUBE = {
+  ...YOUTUBE_MORE,
   "youtube-comment-finder": { fields: [video(), { k: "w", l: "Words to look for", opt: 1, eg: "love" }, { k: "a", l: "Written by", opt: 1, ph: "Part of a name" }, { k: "o", l: "Order", t: "pick", o: [["relevance", "Best match first"], ["time", "Newest first"], ["likes", "Most liked first"]] }], go: "Find comments", wide: true,
     async run({ v, w, a, o }, step) {
       const { comments, more } = await getComments("youtube-comment-finder", needVideo(v), { max: 1000, order: o === "time" ? "time" : "relevance", words: w.trim(), onStep: reading(step) });

@@ -95,7 +95,7 @@ export function BertrandParadox() {
       </Panel>
 
       <Panel title="See it">
-        <div className="grid items-start gap-4 md:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+        <div className="qt-flow">
           <ChordCanvas chords={chords} label={`${count} random chords picked by ${m.label}. Long chords are green, short chords are red.`} />
           <div className="grid gap-3">
             <div className="flex items-center justify-between gap-3 text-sm"><span className="font-semibold">Chords drawn</span><Slider value={count} onChange={(v) => setCount(v)} min={10} max={400} step={10} /></div>

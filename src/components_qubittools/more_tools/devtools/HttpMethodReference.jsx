@@ -48,8 +48,8 @@ export default function HttpMethodReference({ onResult, initialInputs, resultAct
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <OptionDropdown label="HTTP method" options={OPTIONS} value={method} onChange={setMethod} />
@@ -61,17 +61,17 @@ export default function HttpMethodReference({ onResult, initialInputs, resultAct
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-2 text-sm text-muted">{result.method}</p>
               <p className="text-sm text-[var(--fg)] leading-relaxed">{result.desc}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Request body</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.body}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Idempotent</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.idempotent}</p>
               </div>

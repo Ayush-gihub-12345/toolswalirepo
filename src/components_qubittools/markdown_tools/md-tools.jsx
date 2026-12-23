@@ -1,5 +1,6 @@
 "use client";
 
+import Result from "../Result.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CopyButton, ErrorNote, Field, Panel, Segmented, Toggle, textareaCls } from "../kit.jsx";
 import { loadScript, saveBlob } from "../utils.js";
@@ -58,7 +59,7 @@ const PREVIEW_CSS = `.md-preview{line-height:1.7;overflow-wrap:anywhere}.md-prev
 
 function Preview({ html, empty = "The preview appears here." }) {
   return (
-    <div className="card min-h-[220px] p-5">
+    <div className="min-h-[220px]">
       <style>{PREVIEW_CSS}</style>
       {html ? <div className="md-preview" dangerouslySetInnerHTML={{ __html: html }} /> : <p className="text-muted text-sm">{empty}</p>}
     </div>
@@ -120,12 +121,12 @@ export function MarkdownEditor() {
       <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Formatting">
         {tools.map(([label, short, fn]) => <button key={label} type="button" className="btn btn-soft btn-sm" aria-label={label} title={label} onClick={fn}>{short}</button>)}
       </div>
-      <div className="lg:hidden"><Segmented label="View" value={view} onChange={setView} options={[{ value: "write", label: "Write" }, { value: "preview", label: "Preview" }]} /></div>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className={view === "write" ? "" : "hidden lg:block"}>
+      <div><Segmented label="View" value={view} onChange={setView} options={[{ value: "write", label: "Write" }, { value: "preview", label: "Preview" }]} /></div>
+      <div className="qt-flow">
+        <div className={view === "write" ? "" : "hidden"}>
           <textarea ref={area} className={textareaCls} style={{ minHeight: 480 }} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} spellCheck aria-label="Markdown text" placeholder="Write Markdown here…" />
         </div>
-        <div className={view === "preview" ? "" : "hidden lg:block"}><Preview html={html} empty={libs ? "Nothing to preview yet." : "Loading the preview…"} /></div>
+        <div className={view === "write" ? "" : view === "preview" ? "" : "hidden"}><Preview html={html} empty={libs ? "Nothing to preview yet." : "Loading the preview…"} /></div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <CopyButton text={text} label="Copy Markdown" />
@@ -166,14 +167,13 @@ export function MarkdownToHtml() {
           <Toggle checked={clean} onChange={setClean}>Clean the HTML (remove scripts and unsafe code)</Toggle>
         </div>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label="Your Markdown"><textarea className={textareaCls} style={{ minHeight: 360 }} value={text} onChange={(e) => setText(e.target.value)} placeholder="# Paste or type Markdown here" /></Field>
-        <div className="grid gap-2">
-          <div className="flex items-center justify-between gap-3"><span className="text-sm font-semibold">Result</span><Segmented label="Result view" value={show} onChange={setShow} options={[{ value: "code", label: "HTML code" }, { value: "preview", label: "Preview" }]} /></div>
+        <Result actions={<Segmented label="Result view" value={show} onChange={setShow} options={[{ value: "code", label: "HTML code" }, { value: "preview", label: "Preview" }]} />}>
           {show === "code"
-            ? <textarea className={textareaCls} style={{ minHeight: 360 }} value={code} readOnly aria-label="HTML code" placeholder={libs ? "The HTML appears here" : "Loading the converter…"} />
+            ? <textarea className={`${textareaCls} qt-bare`} style={{ minHeight: 360 }} value={code} readOnly aria-label="HTML code" placeholder={libs ? "The HTML appears here" : "Loading the converter…"} />
             : <Preview html={preview} empty="Nothing to preview yet." />}
-        </div>
+        </Result>
       </div>
       <div className="flex flex-wrap gap-2">
         <CopyButton text={code} label="Copy HTML" />
@@ -227,13 +227,14 @@ export function HtmlToMarkdown() {
         </div>
         <div className="mt-4"><Toggle checked={gfm} onChange={setGfm}>Tables and strikethrough (GitHub style)</Toggle></div>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label="Your HTML" hint="Paste HTML code, or copy from a web page and paste it here: the formatting comes with it.">
           <textarea className={textareaCls} style={{ minHeight: 360 }} value={html} onChange={(e) => setHtml(e.target.value)} onPaste={onPaste} placeholder="<h1>Paste HTML or a web page here</h1>" aria-label="HTML" />
         </Field>
-        <Field label="Markdown" hint={looksPlain ? "This looks like plain text, not HTML, so it is shown as it is." : undefined}>
-          <textarea className={textareaCls} style={{ minHeight: 360 }} value={md} readOnly placeholder={libs ? "The Markdown appears here" : "Loading the converter…"} />
-        </Field>
+        <Result title="Markdown">
+          <textarea aria-label="Markdown" className={`${textareaCls} qt-bare`} style={{ minHeight: 360 }} value={md} readOnly placeholder={libs ? "The Markdown appears here" : "Loading the converter…"} />
+          {looksPlain && <p className="text-muted text-sm">This looks like plain text, not HTML, so it is shown as it is.</p>}
+        </Result>
       </div>
       <div className="flex flex-wrap gap-2">
         <CopyButton text={md} label="Copy Markdown" />
@@ -281,9 +282,9 @@ export function MarkdownToPdf() {
           <Field label="Text size"><Segmented label="Text size" value={fontSize} onChange={setFontSize} options={TEXT_SIZES.map((t) => ({ value: t.id, label: t.label }))} /></Field>
         </div>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label="Your Markdown"><textarea className={textareaCls} style={{ minHeight: 420 }} value={text} onChange={(e) => setText(e.target.value)} placeholder="# Paste or type Markdown here" /></Field>
-        <div className="grid gap-1.5"><span className="text-sm font-semibold">Preview</span><Preview html={html} empty={libs ? "Nothing to show yet." : "Loading…"} /></div>
+        <Result title="Preview"><Preview html={html} empty={libs ? "Nothing to show yet." : "Loading…"} /></Result>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className="btn btn-primary btn-lg min-w-[12rem]" disabled={!html} onClick={save}>Save as PDF</button>

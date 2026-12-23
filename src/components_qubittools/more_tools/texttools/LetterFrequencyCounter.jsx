@@ -53,8 +53,8 @@ export default function LetterFrequencyCounter({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Paste your text here..." className={textareaClass} />
@@ -66,34 +66,34 @@ export default function LetterFrequencyCounter({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+          <div className="qt-sheet">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Letters</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.letters}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Vowels</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.vowels}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Consonants</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.consonants}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Digits</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.digits}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Spaces</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.spaces}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Other</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.other}</p>
               </div>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <div className="flex items-center gap-2 mb-3">
                 <p className="text-sm text-muted">Most common letters</p>
               </div>

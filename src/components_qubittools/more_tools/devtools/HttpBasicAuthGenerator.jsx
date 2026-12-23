@@ -41,10 +41,10 @@ export default function HttpBasicAuthGenerator({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Username</label>
             <input type="text" value={username} onChange={e => setUsername(e.target.value)} onKeyDown={handleEnter} placeholder="admin" className={inputClass} />
@@ -61,12 +61,12 @@ export default function HttpBasicAuthGenerator({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-sheet">
+            <div className="qt-part">
               <p className="text-xs text-muted mb-1">Base64 (user:pass)</p>
               <p className="text-sm font-mono text-[var(--fg)] break-all">{result.encoded}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <div className="flex items-center gap-2 mb-2">
                 <Lock className="w-4 h-4 text-[var(--tool)]" />
                 <p className="text-sm text-muted">Authorization header</p>

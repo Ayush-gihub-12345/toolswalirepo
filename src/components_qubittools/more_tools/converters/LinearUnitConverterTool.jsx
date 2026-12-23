@@ -62,10 +62,10 @@ export default function LinearUnitConverterTool({ tool, onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">Value</label>
             <input type="number" value={value} onChange={e => setValue(e.target.value)} onKeyDown={handleEnter} placeholder={config?.sampleValue ?? '1'} className={inputClass} />
@@ -79,7 +79,7 @@ export default function LinearUnitConverterTool({ tool, onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
+          <div className="qt-sheet">
             <div className="flex items-center gap-2 px-1">
               <ArrowLeftRight className="w-4 h-4 text-[var(--tool)]" />
               <p className="text-sm text-muted">Converted values</p>

@@ -47,7 +47,7 @@ export default function PaletteExtractor() {
       ) : (
         <>
           <SourceBar item={item} onClear={clear} />
-          <Panel title="Palette">
+          <Panel title="Palette" out>
             <Slider label="Number of colours" value={count} onChange={setCount} min={3} max={10} />
             {palette?.length > 0 && (
               <>

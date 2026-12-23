@@ -45,10 +45,10 @@ export default function AnagramChecker({ onResult, initialInputs, resultActions 
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>First word or phrase</label>
             <input type="text" value={textA} onChange={e => setTextA(e.target.value)} onKeyDown={handleEnter} placeholder="Listen" className={inputClass} />
@@ -66,9 +66,6 @@ export default function AnagramChecker({ onResult, initialInputs, resultActions 
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
           <div className={`rounded-xl p-6 text-center ${result.isAnagram ? 'bg-emerald-500/10' : 'bg-[var(--surface-2)]'}`}>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <p className="text-sm text-muted">Result</p>
-            </div>
             <p className={`text-3xl font-bold ${result.isAnagram ? 'text-emerald-500' : 'text-[var(--fg)]'}`}>
               {result.isAnagram ? 'Anagrams!' : 'Not Anagrams'}
             </p>

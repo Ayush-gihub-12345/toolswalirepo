@@ -1,5 +1,6 @@
 "use client";
 
+import Result from "../Result.jsx";
 import { useMemo, useState } from "react";
 import { CopyButton, ErrorNote, Field, Panel, textareaCls } from "../kit.jsx";
 import { checkIp, mergeCidrs } from "@/lib/qubit/ip-match.js";
@@ -12,14 +13,14 @@ export function IpInCidr() {
   const r = useMemo(() => checkIp(ip, list), [ip, list]);
   return (
     <div className="grid gap-5">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,18rem)_1fr]">
+      <div className="grid gap-4">
         <Field label="IP address" hint="IPv4 or IPv6"><input className="input w-full font-mono" value={ip} onChange={(e) => setIp(e.target.value)} spellCheck={false} autoComplete="off" /></Field>
         <Field label="CIDR blocks" hint="One per line, or separated by commas. A single address counts as /32 (IPv6: /128). Anything after # is a note."><textarea className={textareaCls} style={{ minHeight: 160 }} value={list} onChange={(e) => setList(e.target.value)} spellCheck={false} /></Field>
       </div>
       <ErrorNote>{r.error}</ErrorNote>
       {!r.error && r.results.length > 0 && (
         <>
-          <section className="card p-5" aria-live="polite">
+          <section className="qt-out qt-slip p-5" aria-live="polite">
             <p className="text-3xl font-extrabold" style={{ color: r.matches ? "#16a34a" : "#dc2626" }}>{r.matches ? "Yes, it is inside" : "No, it is not inside"}</p>
             <p className="text-muted mt-1 text-sm">{r.ip} {r.matches ? `matches ${r.matches} of ${r.results.length} entr${r.results.length === 1 ? "y" : "ies"}.` : `matches none of the ${r.results.length} entr${r.results.length === 1 ? "y" : "ies"}.`}</p>
           </section>
@@ -46,16 +47,15 @@ export function CidrMerge() {
   const out = r.blocks.join("\n");
   return (
     <div className="grid gap-5">
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label="Your list" hint="CIDR blocks or single addresses, IPv4 and IPv6. One per line, or separated by commas."><textarea className={textareaCls} style={{ minHeight: 260 }} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} /></Field>
-        <div className="grid gap-1.5">
-          <div className="flex items-center justify-between"><span className="text-sm font-semibold">Merged list</span><CopyButton text={out} label="Copy" /></div>
-          <textarea className={textareaCls} style={{ minHeight: 260 }} value={out} readOnly aria-label="Merged list" />
-        </div>
+        <Result title="Merged list" actions={<CopyButton text={out} label="Copy" />}>
+          <textarea className={`${textareaCls} qt-bare`} style={{ minHeight: 260 }} value={out} readOnly aria-label="Merged list" />
+        </Result>
       </div>
       <ErrorNote>{r.bad.length ? `Skipped, not valid: ${r.bad.slice(0, 5).join(", ")}${r.bad.length > 5 ? ` and ${r.bad.length - 5} more` : ""}` : ""}</ErrorNote>
       {r.before > 0 && (
-        <Panel title="Result">
+        <Panel title="What changed">
           <p className="text-sm">{r.before} entr{r.before === 1 ? "y" : "ies"} became <strong>{r.after}</strong> block{r.after === 1 ? "" : "s"}. Overlapping and neighbouring blocks are joined, and each is written in its shortest form.</p>
           {r.addresses4 > 0n && <p className="text-muted mt-1 text-sm">IPv4 addresses covered: {r.addresses4.toLocaleString()}</p>}
           {r.addresses6 > 0n && <p className="text-muted mt-1 text-sm">IPv6 addresses covered: {r.addresses6.toLocaleString()}</p>}

@@ -39,12 +39,12 @@ export function CronBuilder() {
       <ErrorNote>{cron.error}</ErrorNote>
       {ok && (
         <>
-          <section className="card p-5" aria-live="polite">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">In plain English</p>
+          <section className="qt-out qt-slip p-5" aria-live="polite">
+            <p className="text-muted text-sm font-semibold">In plain English</p>
             <p className="mt-1 text-2xl font-extrabold leading-snug" style={{ color: "var(--tool)" }}>{describeCron(cron)}</p>
             <div className="mt-3"><CopyButton text={cron.text} label="Copy expression" /></div>
           </section>
-          <Panel title="Next runs">
+          <Panel title="Next runs" out>
             <div className="mb-3"><Segmented label="Time zone" value={zone} onChange={setZone} options={[{ value: "local", label: "Your time zone" }, { value: "utc", label: "UTC" }]} /></div>
             {!now ? <p className="text-muted text-sm">Working it out…</p> : runs.length ? (
               <ol className="grid gap-1 text-sm tabular-nums">{runs.map((d, i) => <li key={i} className="flex gap-3"><span className="text-muted w-5 text-right">{i + 1}.</span><span>{fmt(d)}</span></li>)}</ol>

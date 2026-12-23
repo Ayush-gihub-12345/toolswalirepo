@@ -139,7 +139,7 @@ export function Color({ value, onChange, label }) {
 export function Section({ title, children, open = true }) {
   return (
     <details open={open} className="card group p-0">
-      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-bold uppercase tracking-wide text-[var(--muted)]">{title}</summary>
+      <summary className="cursor-pointer select-none px-4 py-3 text-sm font-bold text-[var(--muted)]">{title}</summary>
       <div className="grid gap-3 px-4 pb-4">{children}</div>
     </details>
   );

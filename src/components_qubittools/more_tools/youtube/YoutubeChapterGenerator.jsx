@@ -112,7 +112,7 @@ export default function YoutubeChapterGenerator({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <div className="card p-5">
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
@@ -125,7 +125,7 @@ export default function YoutubeChapterGenerator({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             {result.valid ? (
               <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3 flex items-center gap-2 text-sm font-medium text-emerald-600">
                 <CheckCircle2 className="w-4 h-4 shrink-0" /> Valid — will display as YouTube chapters

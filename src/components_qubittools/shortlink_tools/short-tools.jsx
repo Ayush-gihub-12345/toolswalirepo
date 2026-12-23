@@ -30,7 +30,7 @@ function Landing({ target, onMake }) {
     );
   }
   return (
-    <Panel title="This link goes to">
+    <Panel title="This link goes to" out>
       <p className="text-lg font-semibold break-all">{hostOf(target.url)}</p>
       <p className="text-muted mt-1 text-sm break-all">{target.url}</p>
       <div className="mt-4 flex flex-wrap gap-2">

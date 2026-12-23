@@ -16,6 +16,7 @@ import { DIST_SEO } from "./tools-dist";
 import { CSV_SEO } from "./tools-csv";
 import { MORE_SEO } from "./tools-more";
 import { CREATOR_SEO } from "./tools-creator.js";
+import { SEO_TOOLS_TEXT } from "./tools-seo.js";
 import { homeMeta } from "./titles.js";
 
 export { QT_ORIGIN };
@@ -27,7 +28,7 @@ export const QT_OG_IMAGE = `${QT_ORIGIN}/icons/qubittools/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
 export const CONTENT_UPDATED = "2026-12-23";
 
-const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO };
+const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT };
 
 // Every page's main address is the English one: the other language copies show the same English text.
 export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
@@ -50,6 +51,7 @@ export const CAT_SEO = {
   math: { title: "Maths calculators: algebra, geometry, fractions and matrices", intro: "Work with fractions, percentages, roots and number bases, solve equations and systems, find sides, angles, areas and volumes of any shape, and calculate with trigonometry, vectors, complex numbers and matrices." },
   education: { title: "Education tools: GPA, grades, study planner and citations", intro: "Work out grades and GPA, plan study time and exams, make citations, flashcard goals and seating charts, and check student costs." },
   youtube: { title: "YouTube tools: stats, thumbnails, tags, chapters and earnings", intro: "Look up any public video, channel or playlist, save thumbnails, check tags and chapters, build embeds and descriptions, and estimate earnings." },
+  seo: { title: "SEO tools: page checks, keywords, tags and sitemaps", intro: "Check any page or site for faults, find and sort keywords, make titles, structured data, sitemaps and redirects, and work out what traffic from search is worth." },
   productivity: { title: "Productivity tools: timers, to-do list, planner and time tracker", intro: "A stopwatch, countdown and Pomodoro timer, lists, notes and boards and calculators for meetings, sprints and deadlines." },
   gaming: { title: "Gaming calculators: FPS, sensitivity, storage and drop rates", intro: "Convert mouse sensitivity and FOV, check frame times, plan downloads and storage, and work out win rates, drop chances and what your games really cost." },
   developer: { title: "Developer tools: UUID, SQL formatter, meta tags and more", intro: "Make UUIDs, meta tags, robots.txt, .gitignore and cURL commands, format SQL and HTML, convert timestamps and look up HTTP methods and MIME types." },
@@ -107,7 +109,7 @@ const crumb = (items) => ({
   itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
 
-const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
+const KIND = { seo: "DeveloperApplication", calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
 
 // Structured data for one tool page: what the tool is, the steps, the questions shown on the page and where it sits.
 export function toolJsonLd(t, faq) {

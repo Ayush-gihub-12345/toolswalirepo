@@ -5,6 +5,7 @@ import { gifFile, gifMapper, gifPalette, lzw } from "@/lib/qubit/gif.js";
 import { publicUrl } from "@/lib/qubit/web-page.js";
 import { gather, suggest, searchesFor } from "@/lib/qubit/suggest.js";
 import { chaptersIn, chaptersWork, hashtagsIn, isoSeconds, length, playlistId, spamSigns, transcriptLines, videoId } from "@/lib/qubit/youtube-text.js";
+import { askedIn, bestUpload, median, playlistLink, reachGoal, shuffled, uploadTime } from "@/lib/qubit/youtube-sums.js";
 import { aboutChannel, nameIdeas, script, shortsCaptions, shortsTags, titleChecks, titleIdeas, userNames, videoIdeas } from "@/lib/qubit/youtube-ideas.js";
 import { combine, groupWords } from "@/lib/qubit/seo-text.js";
 import { lookAt } from "@/components_qubittools/more_tools/creator/draw.js";
@@ -20,7 +21,7 @@ describe("creator tools", () => {
     for (const [id, s] of Object.entries(CREATOR_SEO)) { expect(s.steps.length, id).toBe(3); expect(s.faq.length, id).toBeGreaterThan(1); for (const [q, a] of s.faq) { expect(q, id).toMatch(/\?$/); expect(a.length, `${id}: ${q}`).toBeGreaterThan(10); } }
   });
   it("only ask YouTube for calls they are allowed to make", async () => {
-    const src = (await import("node:fs")).readFileSync("src/components_qubittools/more_tools/creator/youtube-specs.js", "utf8");
+    const fs = await import("node:fs"), src = ["youtube-specs", "youtube-more-specs"].map((f) => fs.readFileSync(`src/components_qubittools/more_tools/creator/${f}.js`, "utf8")).join("\n");
     for (const m of src.matchAll(/yt\("([a-z-]+)", "([a-zA-Z]+)"/g)) expect(YOUTUBE_CALLS[m[1]]?.[m[2]], `${m[1]} ${m[2]}`).toBeTruthy();
     for (const m of src.matchAll(/get(Video|Channel|Comments)\("([a-z-]+)"/g)) expect(YOUTUBE_CALLS[m[2]]?.[{ Video: "video", Channel: "byId", Comments: "comments" }[m[1]]], m[0]).toBeTruthy();
     expect(youtubeUrl("youtube-top-channels", "popular", { region: "IN" }).href).toContain("regionCode=IN");
@@ -47,6 +48,13 @@ describe("YouTube text", () => {
     for (const [, t] of aboutChannel({ name: "Home", topic: "food" })) { expect(t.length).toBeLessThan(1000); expect(t).not.toMatch(/undefined/); }
     const p = script("bread", 10, "how", 150); expect(p[0].at).toBe(0); expect(p.reduce((s, x) => s + x.words, 0)).toBeGreaterThan(1480); expect(p.reduce((s, x) => s + x.words, 0)).toBeLessThan(1520);
   });
+});
+describe("YouTube sums", () => {
+  it("finds the day a goal is reached", () => { expect(reachGoal(900, 1000, 100)).toBe(30); expect(reachGoal(0, 1000, 100)).toBe(300); expect(reachGoal(0, 300, 100, 100)).toBe(60); expect(reachGoal(5, 5, 0)).toBe(0); expect(reachGoal(0, 10, 0)).toBe(null); expect(reachGoal(0, 1e6, 100, -50)).toBe(null); });
+  it("gives the advised bitrates and upload times", () => { expect(bestUpload(1080, 30, false)).toEqual([8, 8]); expect(bestUpload(2160, 60, true)).toEqual([66, 85]); expect(bestUpload(360, 60, true)).toEqual([1.5, 1.5]); expect(uploadTime(1500, 20)).toBe("10 min"); expect(uploadTime(9000, 10)).toBe("2 h"); expect(uploadTime(1, 100)).toBe("Under a minute"); });
+  it("makes a playlist link and says which lines it left out", () => { const p = playlistLink("https://youtu.be/jNQXAC9IVRw\nhttps://youtu.be/jNQXAC9IVRw\nhttps://example.com dQw4w9WgXcQ"); expect(p.link).toBe("https://www.youtube.com/watch_videos?video_ids=jNQXAC9IVRw,dQw4w9WgXcQ"); expect(p.bad).toEqual(["https://example.com"]); });
+  it("tells a question from a remark", () => { for (const q of ["What oven do you use?", "how long do you bake it", "can you do rye next"]) expect(askedIn(q), q).toBe(true); for (const q of ["What a lovely video", "Great, thanks!", "see https://x.com/?a=1 for more", "How cool is that!"]) expect(askedIn(q), q).toBe(false); });
+  it("keeps every video when it shuffles", () => { const l = [...Array(50).keys()]; expect(shuffled(l).sort((a, b) => a - b)).toEqual(l); expect(median([3, 1, 2, 10])).toBe(2.5); });
 });
 describe("GIF writer", () => {
   const unlzw = (data, min) => { let bits = 0, held = 0, at = 0, size = min + 1; const clear = 1 << min, out = []; let table = [], prev = null; const reset = () => { table = Array.from({ length: clear + 2 }, (_, i) => [i]); size = min + 1; prev = null; }; reset();

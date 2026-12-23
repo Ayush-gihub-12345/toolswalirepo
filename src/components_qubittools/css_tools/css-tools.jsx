@@ -67,7 +67,7 @@ export function GradientGenerator() {
   return (
     <div className="grid gap-4">
       <Stage style={{ background: gradientValue(cfg), minHeight: 220 }} className="min-h-[220px]"><span className="sr-only">Gradient preview</span></Stage>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Panel title="Gradient">
           <div className="grid gap-4">
             <Segmented label="Gradient type" value={type} onChange={setType} options={[{ value: "linear", label: "Linear" }, { value: "radial", label: "Radial" }, { value: "conic", label: "Conic" }]} />
@@ -98,7 +98,7 @@ export function GradientGenerator() {
           </div>
         </Panel>
       </div>
-      <Panel title="CSS"><Code text={gradientCss(cfg)} /></Panel>
+      <Panel title="CSS" out><Code text={gradientCss(cfg)} /></Panel>
     </div>
   );
 }
@@ -127,7 +127,7 @@ export function BoxShadowGenerator() {
       <Stage style={{ background: bg, minHeight: 260 }}>
         <div style={{ width: 180, height: 180, background: boxColor, borderRadius: radius, boxShadow: shadowValue(layers) }} role="img" aria-label="Box with the shadow applied" />
       </Stage>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Panel title="Shadow layers">
           <div className="grid gap-4">
             <div className="flex flex-wrap gap-2">
@@ -162,7 +162,7 @@ export function BoxShadowGenerator() {
           </div>
         </Panel>
       </div>
-      <Panel title="CSS"><Code text={shadowCss(layers)} /></Panel>
+      <Panel title="CSS" out><Code text={shadowCss(layers)} /></Panel>
     </div>
   );
 }
@@ -205,7 +205,7 @@ export function BorderRadiusGenerator() {
           )}
         </div>
       </Panel>
-      <Panel title="CSS"><Code text={radiusCss(cfg)} /></Panel>
+      <Panel title="CSS" out><Code text={radiusCss(cfg)} /></Panel>
     </div>
   );
 }
@@ -238,8 +238,8 @@ export function ClampGenerator() {
       </Panel>
       {r.error ? <ErrorNote>{r.error}</ErrorNote> : (
         <>
-          <Panel title="CSS"><Code text={`${prop}: ${r.css};`} /></Panel>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <Panel title="CSS" out><Code text={`${prop}: ${r.css};`} /></Panel>
+          <div className="qt-flow">
             <Panel title="Try a screen width">
               <div className="grid gap-3">
                 <Slider value={view} onChange={setView} min={200} max={2000} step={10} format={(x) => `${x}px`} />
@@ -288,7 +288,7 @@ export function CssUnitConverter() {
           </div>
         </div>
       </Panel>
-      <Panel title="Results">
+      <Panel title="Results" out>
         {!all ? <ErrorNote>Enter a number, and font sizes above zero.</ErrorNote> : (
           <ul className="grid gap-2 sm:grid-cols-2">
             {UNITS.map((u) => {
@@ -338,7 +338,7 @@ export function CssMinifier() {
           </div>
         </div>
       </Panel>
-      <Panel title={mode === "minify" ? "Minified CSS" : "Beautified CSS"}>
+      <Panel title={mode === "minify" ? "Minified CSS" : "Beautified CSS"} out>
         <div className="grid gap-3">
           <textarea className={textareaCls} value={out} readOnly aria-label="Result" />
           <div className="flex flex-wrap items-center gap-3">
@@ -379,7 +379,7 @@ export function FlexboxPlayground() {
           })}
         </div>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Panel title="Container">
           <div className="grid gap-4">
             <Field label="flex-direction"><Segmented label="flex-direction" value={direction} onChange={setDirection} options={opts(FLEX.direction)} /></Field>
@@ -391,7 +391,7 @@ export function FlexboxPlayground() {
             <Field label="Number of items"><Slider value={count} onChange={setCount} min={1} max={8} /></Field>
           </div>
         </Panel>
-        <Panel title="CSS"><Code text={css} /></Panel>
+        <Panel title="CSS" out><Code text={css} /></Panel>
       </div>
     </div>
   );

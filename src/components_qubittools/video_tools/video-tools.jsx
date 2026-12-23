@@ -146,7 +146,7 @@ export function VideoScreenshot() {
   const total = shots.reduce((n, s) => n + s.blob.size, 0);
   return (
     <div className="grid gap-5">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="qt-flow">
         <div className="grid content-start gap-3">
           <video ref={vid} src={src.url} controls playsInline muted preload="auto" onLoadedMetadata={onMeta} onError={fail} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} className="w-full rounded-xl bg-black" style={{ maxHeight: "60vh" }} />
           <div className="flex flex-wrap items-center gap-2">
@@ -336,7 +336,7 @@ export function VideoCrop() {
   );
   const pct = (n) => `${n * 100}%`;
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+    <div className="qt-flow">
       <div className="grid content-start gap-3">
         <div ref={wrap} className="relative mx-auto select-none overflow-hidden rounded-xl bg-black" style={{ width: `min(100%, ${60 * aspect}vh)`, aspectRatio: `${src.w || 16} / ${src.h || 9}` }}>
           <video ref={vid} src={src.url} playsInline preload="auto" onLoadedMetadata={(e) => meta(e.currentTarget)} onError={fail} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} className="absolute inset-0 h-full w-full" />
@@ -377,7 +377,7 @@ export function VideoCrop() {
         </Panel>
         <ErrorNote>{err}</ErrorNote>
         {out && (
-          <Panel title="Your video is ready">
+          <Panel title="Your video is ready" out>
             <video src={out.url} controls playsInline className="w-full rounded-lg bg-black" style={{ maxHeight: 280 }} />
             <p className="text-muted my-2 text-sm">{out.w}×{out.h} · {formatBytes(out.blob.size)}{out.note ? ` · ${out.note}` : ""}</p>
             <button type="button" className="btn btn-primary" onClick={() => saveBlob(out.blob, out.name)}>Download {out.name.split(".").pop().toUpperCase()}</button>

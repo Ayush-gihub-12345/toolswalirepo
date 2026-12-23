@@ -41,10 +41,10 @@ export default function CreditHourStudyTimeCalculator({ onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Credit hours</label>
             <input type="number" value={creditHours} onChange={e => setCreditHours(e.target.value)} placeholder="15" className={inputClass} />
@@ -61,12 +61,12 @@ export default function CreditHourStudyTimeCalculator({ onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="text-sm text-muted mb-1">Weekly study hours</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.weeklyStudyHours.toFixed(1)}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Total Weekly Commitment (Class + Study)</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.totalWeeklyCommitment.toFixed(1)} hrs</p>
             </div>

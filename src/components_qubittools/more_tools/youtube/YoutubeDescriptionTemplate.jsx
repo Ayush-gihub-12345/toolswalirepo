@@ -110,10 +110,10 @@ export default function YoutubeDescriptionTemplate({ onResult, initialInputs, re
   };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Opening hook</label>
             <textarea value={hook} onChange={e => setHook(e.target.value)} placeholder="The first 150 characters viewers see in search results..." className={textareaClass} />
@@ -146,15 +146,15 @@ export default function YoutubeDescriptionTemplate({ onResult, initialInputs, re
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+          <div className="qt-sheet">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className={`text-lg font-bold tabular-nums ${result.overLimit ? 'text-red-500' : 'text-[var(--fg)]'}`}>
                   {result.charCount}
                 </p>
                 <p className="text-sm text-muted">of {MAX_CHARS} chars</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.hashtagCount}</p>
                 <p className="text-sm text-muted">Hashtags</p>
               </div>
@@ -166,12 +166,12 @@ export default function YoutubeDescriptionTemplate({ onResult, initialInputs, re
               </div>
             )}
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-muted mb-2">Shows above "Show more"</p>
               <p className="text-xs text-[var(--fg)]">{result.hookPreview}</p>
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <pre className="text-xs text-[var(--fg)] whitespace-pre-wrap break-words font-sans">{result.output}</pre>
             </div>
 

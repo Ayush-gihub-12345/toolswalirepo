@@ -81,10 +81,10 @@ export default function YoutubeCpmRpmCalculator({ onResult, initialInputs, resul
   const fmt = n => `${curSymbol}${Number(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Calculate" options={MODES} value={mode} onChange={setMode} />
           <div>
             <label className={labelClass}>Total views</label>
@@ -114,15 +114,15 @@ export default function YoutubeCpmRpmCalculator({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-5">
+              <div className="qt-lead">
                 <div className="flex items-center gap-1.5 mb-1">
                   <p className="text-sm text-muted">RPM</p>
                 </div>
                 <p className="text-2xl font-bold text-[var(--fg)] tabular-nums">{fmt(result.rpm)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-5">
+              <div className="qt-lead">
                 <div className="flex items-center gap-1.5 mb-1">
                   <p className="text-sm text-muted">CPM</p>
                 </div>
@@ -130,7 +130,7 @@ export default function YoutubeCpmRpmCalculator({ onResult, initialInputs, resul
               </div>
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-muted mb-3">Revenue split (55/45)</p>
               <div className="flex h-3 rounded-full overflow-hidden mb-3">
                 <div style={{ width: '55%', background: '#FF0000' }} />
@@ -152,7 +152,7 @@ export default function YoutubeCpmRpmCalculator({ onResult, initialInputs, resul
               </div>
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 space-y-2">
+            <div className="qt-part space-y-2">
               <div className="flex justify-between text-sm">
                 <span className="text-muted">Total views</span>
                 <span className="font-semibold text-[var(--fg)] tabular-nums">{result.views.toLocaleString()}</span>

@@ -35,7 +35,7 @@ export default function TimeTracker() {
   const byLabel = Object.entries(today.reduce((acc, e) => ({ ...acc, [e.label]: (acc[e.label] || 0) + (e.end - e.start) }), {})).sort((a, b) => b[1] - a[1]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <Card>
         {active ? (
           <>

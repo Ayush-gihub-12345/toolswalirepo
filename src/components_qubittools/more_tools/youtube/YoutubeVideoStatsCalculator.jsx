@@ -126,10 +126,10 @@ export default function YoutubeVideoStatsCalculator({ onResult, initialInputs, r
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>YouTube video URL or ID</label>
             <input
@@ -148,7 +148,7 @@ export default function YoutubeVideoStatsCalculator({ onResult, initialInputs, r
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="rounded-xl bg-[var(--surface-2)] overflow-hidden">
               {result.thumbnail && (
                 <div className="relative w-full aspect-video bg-black/10">
@@ -179,21 +179,21 @@ export default function YoutubeVideoStatsCalculator({ onResult, initialInputs, r
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <Eye className="w-4 h-4 mx-auto mb-1" style={{ color: '#FF0000' }} />
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{formatCount(result.views)}</p>
                 <p className="text-sm text-muted">Views</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{formatCount(result.likes)}</p>
                 <p className="text-sm text-muted">Likes</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{formatCount(result.comments)}</p>
                 <p className="text-sm text-muted">Comments</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.engagementRate !== null ? `${result.engagementRate.toFixed(2)}%` : '—'}</p>
                 <p className="text-sm text-muted">Engagement</p>
               </div>

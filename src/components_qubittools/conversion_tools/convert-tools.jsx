@@ -62,7 +62,7 @@ export function NumberBase() {
         </div>
       </Panel>
       {!res.ok ? <Empty>{res.error || "Type a number to convert it."}</Empty> : (
-        <Panel title="Same number in other bases"><ul>{res.rows.map(([k, v]) => <Row key={k} k={k} v={v} copy />)}</ul></Panel>
+        <Panel title="Same number in other bases" out><ul>{res.rows.map(([k, v]) => <Row key={k} k={k} v={v} copy />)}</ul></Panel>
       )}
     </div>
   );
@@ -119,7 +119,7 @@ export function NumberToWords() {
         </div>
       </Panel>
       {!res.ok ? <Empty>{res.error || "Type a number to see it in words."}</Empty> : (
-        <section className="card p-5" aria-live="polite">
+        <section className="qt-out qt-slip p-5" aria-live="polite">
           <p className="text-xl font-extrabold leading-snug sm:text-2xl" style={{ color: "var(--tool)" }}>{res.text}</p>
           <div className="mt-3"><CopyButton text={res.text} /></div>
           <Note>Amounts in words, like those on a cheque, are rounded down to two decimal places.</Note>
@@ -158,7 +158,7 @@ export function ColorConverter() {
             <span aria-hidden className="h-20 w-28 shrink-0 rounded-xl border border-[var(--line)]" style={{ background: hex }} />
             <p className="text-2xl font-extrabold" style={{ color: "var(--tool)" }}>{hex}</p>
           </div>
-          <Panel title="Formats">
+          <Panel title="Formats" out>
             <ul>
               <Row k="HEX" v={hex} copy />
               <Row k="RGB" v={`rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`} copy />
@@ -197,7 +197,7 @@ export function FuelEconomy() {
         </div>
       </Panel>
       {!ok ? <Empty>Type a number greater than zero.</Empty> : (
-        <Panel title="The same economy in every unit">
+        <Panel title="The same economy in every unit" out>
           <ul>{FUEL_UNITS.map((u) => { const v = trim(fuelConvert(n, from, u.id), 2); return <Row key={u.id} k={u.name} v={v} copy />; })}</ul>
           <Note>Litres per 100 km goes down as a car gets better; km/l and mpg go up. A US gallon is 3.785 litres and a UK gallon is 4.546 litres.</Note>
         </Panel>
@@ -310,7 +310,7 @@ export function TimeZoneConverter() {
         <div className="mt-4"><button type="button" className="btn btn-soft btn-sm" onClick={() => setNow(zone)}>Use the time now in this place</button></div>
       </Panel>
       {!instant ? <Empty>Pick a date and a time.</Empty> : (
-        <Panel title="The same moment elsewhere">
+        <Panel title="The same moment elsewhere" out>
           <ul>
             {targets.map((tz) => {
               const s = show(tz);

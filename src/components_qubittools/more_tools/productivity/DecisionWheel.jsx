@@ -38,7 +38,7 @@ export default function DecisionWheel() {
   };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <Card>
         <label htmlFor="dw-options" className={labelClass}>Options, one per line (2 to 24)</label>
         <textarea id="dw-options" value={text} onChange={(e) => { setText(e.target.value); setWinner(null); }} rows={9} className={`${fieldClass} resize-y`} />

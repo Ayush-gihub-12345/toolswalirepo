@@ -54,10 +54,10 @@ export default function LeapYearCalculator({ onResult, initialInputs, resultActi
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Year</label>
             <input type="number" value={year} onChange={e => setYear(e.target.value)} placeholder={String(new Date().getFullYear())} className={inputClass} />
@@ -70,8 +70,8 @@ export default function LeapYearCalculator({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-2">
                   <p className="text-sm text-muted">{result.year}</p>
@@ -82,11 +82,11 @@ export default function LeapYearCalculator({ onResult, initialInputs, resultActi
               </div>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.days} <span className="text-base font-medium text-muted">days</span></p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Rule applied</p>
               <p className="text-sm font-semibold text-[var(--fg)]">{result.reason}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Next leap year</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.nextLeap}</p>
             </div>

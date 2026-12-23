@@ -176,7 +176,7 @@ export default function ImageConvertHub() {
             ))}
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div className="qt-flow">
             <Panel title="Queue">
               <ul className="grid gap-2" data-testid="hub-queue">
                 {items.map((item) => {

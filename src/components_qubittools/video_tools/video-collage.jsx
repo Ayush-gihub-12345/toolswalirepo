@@ -215,7 +215,7 @@ export function VideoCollage() {
           <ErrorNote>{err}</ErrorNote>
         </>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="qt-flow">
           <div className="grid content-start gap-3">
             <div className="card overflow-hidden p-2" style={{ background: "var(--surface-2)" }}>
               <canvas ref={canvas} role="img" aria-label="Video collage preview. Click a tile to edit it." onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} className="mx-auto block touch-none rounded-lg" style={{ maxHeight: "68vh", maxWidth: "100%", cursor: "pointer" }} />
@@ -264,7 +264,7 @@ export function VideoCollage() {
               <p className="text-muted text-xs">It records live at normal speed, so keep this tab open until it finishes.</p>
             </Section>
             {out && (
-              <Panel title="Your video is ready">
+              <Panel title="Your video is ready" out>
                 <video src={out.url} controls playsInline className="w-full rounded-lg bg-black" style={{ maxHeight: 260 }} />
                 <p className="text-muted my-2 text-sm">{out.w}×{out.h} · {formatBytes(out.blob.size)}</p>
                 <button type="button" className="btn btn-primary" onClick={() => saveBlob(out.blob, out.name)}>Download {out.name.split(".").pop().toUpperCase()}</button>

@@ -97,9 +97,9 @@ export default function AgeCalculator() {
 
       {result && (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="qt-out qt-stats" aria-live="polite">
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Age
               </p>
               <p
@@ -111,7 +111,7 @@ export default function AgeCalculator() {
               <p className="text-muted text-sm">years</p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Plus
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums">
@@ -121,7 +121,7 @@ export default function AgeCalculator() {
               <p className="text-muted text-sm">{result.days} days</p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Next birthday
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums">
@@ -132,7 +132,7 @@ export default function AgeCalculator() {
           </div>
 
           <section className="card p-5">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+            <p className="text-muted text-sm font-semibold">
               You have been alive for
             </p>
             <div className="mt-2 grid gap-2 text-sm tabular-nums sm:grid-cols-2">

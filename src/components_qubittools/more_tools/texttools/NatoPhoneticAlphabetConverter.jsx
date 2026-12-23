@@ -51,8 +51,8 @@ export default function NatoPhoneticAlphabetConverter({ onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <input type="text" value={text} onChange={e => setText(e.target.value)} onKeyDown={handleEnter} placeholder="QubitTools 123" className={inputClass} />
@@ -64,7 +64,7 @@ export default function NatoPhoneticAlphabetConverter({ onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-lead">
             <p className="mb-2 text-sm text-muted">Phonetic spelling</p>
             <p className="text-sm text-[var(--fg)] font-mono whitespace-pre-wrap break-words leading-relaxed">{result.result}</p>
           </div>

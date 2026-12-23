@@ -66,7 +66,7 @@ export default function DecisionMatrix() {
         </div>
         <p className="mt-3 text-xs text-muted">Weight shows how much a criterion matters (0 to 10). Give cost-like criteria a score where higher means better, for example a cheap option scores high on Cost.</p>
       </Card>
-      <Card title="Ranking">
+      <Card title="Ranking" out>
         <p className="mb-4 text-sm text-muted">{best && best.total > 0 ? `Best fit: ${best.name}.` : 'Enter scores to see a ranking.'}</p>
         <ol className="space-y-2">
           {ranked.map((r, i) => (

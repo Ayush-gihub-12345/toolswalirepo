@@ -84,10 +84,10 @@ export default function YoutubeTrendingExplorer({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <div className="card p-5">
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Country" options={COUNTRIES} value={region} onChange={setRegion} />
           <OptionDropdown label="Category" options={CATEGORIES} value={categoryId} onChange={setCategoryId} />
         </div>

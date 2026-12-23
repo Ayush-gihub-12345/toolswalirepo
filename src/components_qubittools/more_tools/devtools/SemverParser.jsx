@@ -43,8 +43,8 @@ export default function SemverParser({ onResult, initialInputs, resultActions })
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <input type="text" value={version} onChange={e => setVersion(e.target.value)} onKeyDown={handleEnter} placeholder="2.14.3-beta.1+build.5" className={`${inputClass} font-mono`} />
@@ -56,22 +56,22 @@ export default function SemverParser({ onResult, initialInputs, resultActions })
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+          <div className="qt-sheet">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Major</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.major}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Minor</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.minor}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Patch</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.patch}</p>
               </div>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="mb-1 text-sm text-muted">Prerelease / build</p>
               <p className="text-sm text-[var(--fg)] tabular-nums">Prerelease: {result.prerelease || 'none'}</p>
               <p className="text-sm text-[var(--fg)] tabular-nums">Build: {result.build || 'none'}</p>

@@ -60,10 +60,10 @@ export default function TileFlooringCalculator({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <p className="text-sm text-muted">Room size (m)</p>
           <div className="grid grid-cols-2 gap-3">
             <input type="number" value={roomWidth} onChange={e => setRoomWidth(e.target.value)} placeholder="Width 4" className={inputClass} />
@@ -92,17 +92,17 @@ export default function TileFlooringCalculator({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Tiles needed</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.tilesNeeded}</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Room area</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.roomArea.toFixed(1)} m²</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Estimated cost</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{curSymbol}{result.cost.toFixed(2)}</p>
               </div>

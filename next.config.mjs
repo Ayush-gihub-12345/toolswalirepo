@@ -22,7 +22,8 @@ const ORIGIN = dev ? "https://qubittools-dev.toolsqubit.workers.dev" : "https://
 /** @type {import('next').NextConfig} */
 export default {
   devIndicators: false,
-  assetPrefix: process.env.NODE_ENV === "production" ? ORIGIN : undefined,
+  // QT_LOCAL=1 runs a finished build on this computer, with its own files.
+  assetPrefix: process.env.NODE_ENV === "production" && !process.env.QT_LOCAL ? ORIGIN : undefined,
   images: { unoptimized: true },
   async headers() { return [{ source: "/:path*", headers: securityHeaders }]; },
 };

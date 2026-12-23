@@ -82,7 +82,7 @@ function PlotBox({ name, children }) {
 
 export function Result({ res, name = "result" }) {
   return (
-    <Panel title="Result">
+    <Panel title="Result" out>
       <div className="grid gap-4" aria-live="polite">
         {res.headline && (
           <div className="rounded-2xl bg-[var(--tool,#7c3aed)]/10 px-4 py-3">
@@ -159,7 +159,7 @@ export function Calc({ fields, compute, examples = [], name = "result", intro })
   }, [compute, parsed, v, missing, errors]);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+    <div className="qt-flow">
       <Panel title="Your numbers">
         <div className="grid gap-4">
           {intro && <p className="text-muted text-sm leading-relaxed">{intro}</p>}
@@ -198,7 +198,7 @@ export function Calc({ fields, compute, examples = [], name = "result", intro })
       <div className="grid gap-4">
         {out?.error && <ErrorNote>{out.error}</ErrorNote>}
         {out?.res && <Result res={out.res} name={name} />}
-        {!out && <Panel title="Result"><p className="text-muted text-sm">{Object.keys(errors).length ? "Fix the highlighted number to see the result." : "Fill in the numbers on the left to see the result."}</p></Panel>}
+        {!out && <Panel title="Result" out><p className="text-muted text-sm">{Object.keys(errors).length ? "Fix the highlighted number to see the result." : "Fill in the numbers on the left to see the result."}</p></Panel>}
       </div>
     </div>
   );

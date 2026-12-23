@@ -52,10 +52,10 @@ export default function CaffeineIntakeCalculator({ onResult, initialInputs, resu
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelClass}>Caffeine per serving (mg)</label>
@@ -74,12 +74,12 @@ export default function CaffeineIntakeCalculator({ onResult, initialInputs, resu
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Total caffeine</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{Math.round(result.totalMg)} <span className="text-base font-normal text-muted">mg/day</span></p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Status</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.status}</p>
             </div>

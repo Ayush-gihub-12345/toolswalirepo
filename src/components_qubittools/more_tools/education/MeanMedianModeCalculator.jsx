@@ -49,8 +49,8 @@ export default function MeanMedianModeCalculator({ onResult, initialInputs, resu
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-[var(--fg)]">Numbers (comma or newline separated)</label>
@@ -63,20 +63,20 @@ export default function MeanMedianModeCalculator({ onResult, initialInputs, resu
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-facts">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Mean</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.mean.toFixed(3)}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Median</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.median}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Mode</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.noMode ? 'No mode' : result.modes.join(', ')}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-fact">
               <p className="text-xs text-muted mb-1">Range</p>
               <p className="text-lg font-bold text-[var(--fg)]">{result.range}</p>
             </div>

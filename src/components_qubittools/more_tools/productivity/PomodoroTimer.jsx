@@ -64,7 +64,7 @@ export default function PomodoroTimer() {
   const labels = { work: 'Focus', short: 'Short break', long: 'Long break' };
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <Card>
         <p className={`mb-2 text-center text-sm font-semibold ${mode === 'work' ? 'text-[var(--tool)]' : 'text-green-600'}`}>
           {labels[mode]} · round {round} of {cfg.rounds}

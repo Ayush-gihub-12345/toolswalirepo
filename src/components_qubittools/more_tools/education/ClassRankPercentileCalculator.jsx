@@ -40,10 +40,10 @@ export default function ClassRankPercentileCalculator({ onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Your rank</label>
             <input type="number" value={rank} onChange={e => setRank(e.target.value)} placeholder="12" className={inputClass} />
@@ -60,8 +60,8 @@ export default function ClassRankPercentileCalculator({ onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="text-sm text-muted mb-1">Percentile</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.percentile.toFixed(1)}th</p>
             </div>

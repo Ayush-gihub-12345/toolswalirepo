@@ -73,10 +73,10 @@ export default function YoutubeChannelStats({ onResult, initialInputs, resultAct
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel @handle, URL, ID, or name</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -90,7 +90,7 @@ export default function YoutubeChannelStats({ onResult, initialInputs, resultAct
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="flex items-center gap-3">
               {result.avatar && <img src={result.avatar} alt="" className="w-14 h-14 rounded-full object-cover shrink-0" />}
               <div className="min-w-0">
@@ -101,21 +101,21 @@ Joined {result.publishedAt}
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.hiddenSubs ? 'Hidden' : `≈${formatCount(result.subscribers)}`}</p>
                 <p className="text-sm text-muted">Subscribers</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <Eye className="w-4 h-4 mx-auto mb-1" style={{ color: '#FF0000' }} />
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{formatCount(result.views)}</p>
                 <p className="text-sm text-muted">Total views</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.videos}</p>
                 <p className="text-sm text-muted">Videos</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <Eye className="w-4 h-4 mx-auto mb-1 opacity-60" />
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.avgViewsPerVideo !== null ? formatCount(result.avgViewsPerVideo) : '—'}</p>
                 <p className="text-sm text-muted">Avg views/video</p>

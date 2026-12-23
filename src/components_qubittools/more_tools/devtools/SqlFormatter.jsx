@@ -56,8 +56,8 @@ export default function SqlFormatter({ onResult, initialInputs, resultActions })
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <textarea value={sql} onChange={e => setSql(e.target.value)} placeholder="Paste a raw SQL query here..." className={textareaClass} />
@@ -69,7 +69,7 @@ export default function SqlFormatter({ onResult, initialInputs, resultActions })
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-4 max-h-96 overflow-y-auto">
+          <div className="qt-part max-h-96 overflow-y-auto">
             <p className="mb-2 text-sm text-muted">Formatted SQL</p>
             <pre className="text-xs text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.formatted}</pre>
           </div>

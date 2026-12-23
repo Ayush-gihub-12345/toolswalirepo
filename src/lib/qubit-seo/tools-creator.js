@@ -219,6 +219,81 @@ Where else can I look? In the YouTube Audio Library, inside YouTube Studio.
 youtube-shorts-earnings-calculator: YouTube Shorts earnings calculator | Enter your monthly views. | Set the rate for 1,000 views. | Read the day, month and year.
 How much do Shorts pay? Creators often report 1 to 7 US cents for 1,000 views.
 Why is it less than for long videos? Ads play between Shorts, not on them, and the money is shared out by views.
+youtube-bulk-video-stats: YouTube bulk video stats: up to 200 videos at once | Paste the video links, one on each line. | Press Get the numbers. | Sort the table or save it as CSV.
+How many videos can I check at once? Up to 200. Links that appear twice are counted once.
+Why is a video missing from the table? It is private, deleted or typed wrong. The page lists those links below the table.
+youtube-upload-date-checker: YouTube upload date checker: exact day and time | Paste the video link. | Press Show the date. | Read the time in your zone and in UTC.
+Why does YouTube show another day? YouTube shows the day in its own way for each viewer. Near midnight, the day differs between time zones.
+What about a premiere or a video that was private? The date is the moment it became public.
+youtube-live-stream-finder: YouTube live stream finder: what is live right now | Type a topic. | Choose the order. | Open a stream from the list.
+Does it find every stream? No. YouTube returns up to 50 streams for a search, so use exact words for a wide topic.
+Why is the number of viewers hidden? The channel can turn that number off.
+youtube-channel-age-checker: YouTube channel age checker: when did it start? | Type the channel link or @handle. | Press Check the age. | Read its start date and averages.
+Is the start date the date of the first video? No. It is the day the channel was made. The first video often came later.
+What are the averages for? They show the pace over the channel's whole life. A newer channel with the same total has grown faster.
+youtube-most-viewed-videos-finder: Most viewed videos of any YouTube channel | Type the channel link or @handle. | Choose all videos, long ones or Shorts. | Press Find the top videos.
+Why are Shorts apart from long videos? A Short gets views in another way, so the two are hard to compare in one list.
+How many videos does it show? The top 50, with views, likes, comments, length and date.
+youtube-first-video-finder: First video of a YouTube channel: find the oldest | Type the channel link or @handle. | Press Find the first videos. | Open the oldest one from the list.
+Is it really the first video? It is the oldest one still public. Many channels delete or hide their earliest videos.
+Why does a large channel take longer? The page reads its videos from the newest back, or searches its first months when there are too many.
+youtube-channel-video-search: Search inside a YouTube channel by word | Type the channel link or @handle. | Type the words to look for. | Press Search the channel.
+Where does it look? In the titles and descriptions of the newest 1,000 videos. A video must hold every word you type.
+Can it search what is said in a video? No. It reads only the title and the description.
+youtube-shorts-vs-long-videos: Shorts or long videos: which works better? | Type the channel link or @handle. | Press Compare them. | Look at the views on a middle video.
+Why use a middle video and not the average? One viral video can lift an average a lot. The middle one shows what usually happens.
+Does it mean I should stop making the weaker kind? Not always. Shorts often bring new viewers, and long videos earn more watch time.
+youtube-playlist-duplicate-finder: YouTube playlist duplicate finder: clean your list | Paste the playlist link. | Press Check the playlist. | Remove the extra copies on YouTube.
+Can it remove them for me? No. It shows the place of each copy, so you can remove it on YouTube.
+Why does it list videos with no title? They are private or deleted. YouTube gives only their ID.
+youtube-top-commenters-finder: YouTube top commenters: who writes the most? | Paste the video link. | Press Find the top commenters. | Save the list as CSV if you need it.
+Does it count replies? No. It counts comments, not the replies under them.
+How many comments does it read? Up to 2,000 of the top comments of the video.
+youtube-comment-question-finder: YouTube comment questions: what viewers ask | Paste the video link. | Press Find the questions. | Answer them, or make a video about them.
+How does it know that a comment is a question? It looks for a question mark, or a short comment that starts with a word such as how or where.
+Which questions should I answer first? The ones with the most likes and no reply. Many people wait for that answer.
+youtube-comment-word-counter: YouTube comment word counter: words and emoji | Paste the video link. | Press Count the words. | Look for topics that come back often.
+Why is a common word missing? Words such as the, this and just are left out, as they say little.
+How are emoji counted? By the number of comments that hold them, so a row of ten hearts counts once.
+youtube-competitor-tag-finder: YouTube competitor tags: what top videos use | Type your keyword. | Press Find their tags. | Copy the ones that fit your video.
+Do tags help a video to rank? Only a little. YouTube says they help mostly with words that people misspell.
+May I copy all of them? Use only tags that describe your video. Misleading tags are against YouTube's rules.
+youtube-script-length-calculator: YouTube script length calculator: words to minutes | Paste your script. | Choose how fast you speak. | Add the seconds without speech.
+How many words are in a minute? Most people say about 150 words a minute on video. Lively hosts reach 170 or more.
+How do I split the script into parts? Leave an empty line between them. The table then shows when each part begins.
+youtube-playlist-maker: YouTube playlist link maker: no account needed | Paste the video links, one on each line. | Copy the link. | Open it or send it to someone.
+How long does the link work? As long as the videos are online. YouTube makes the list again each time the link is opened.
+How many videos can it hold? Up to 50. Use a playlist in your account for more.
+youtube-loop-player: YouTube loop player: repeat a video or a part | Paste the video link. | Set where to start and where to go back. | Choose the speed and press play.
+How do I repeat one line of a song? Play the video, press Now beside Start at when it begins, and Now beside Go back at when it ends.
+Why does a video not play here? Its owner does not allow it on other sites. It then plays only on YouTube.
+youtube-playlist-shuffler: YouTube playlist shuffler: a truly mixed order | Paste the playlist link. | Press Shuffle it. | Use Next, or pick a video from the list.
+How is this different from shuffle on YouTube? YouTube often plays the same few videos of a long list. This mixes the whole list, up to 500 videos.
+Can I use my private playlist? No. Set it to unlisted or public first.
+youtube-thumbnail-maker: YouTube thumbnail maker: words, picture, done | Type a few words. | Add a picture and choose the colours. | Download the JPG.
+What size is the picture? It is 1280 by 720 pixels and under 2 MB, which is what YouTube asks for.
+How many words should a thumbnail have? Three to five. Many people see it on a phone, where small letters cannot be read.
+youtube-end-screen-maker: YouTube end screen maker: videos and subscribe | Choose what the screen shows. | Set the words, colours and background. | Download it and put it at the end of your video.
+How long can an end screen be? From 5 to 20 seconds, and the video must be at least 25 seconds long.
+How do the frames become real videos? In YouTube Studio, open the video, choose End screen, and place each part on top of its frame.
+youtube-shorts-safe-zone-checker: YouTube Shorts safe zone: what gets covered? | Add a frame or cover of your Short. | Look at the red parts. | Move words and faces into the green frame.
+What size should a Short be? 1080 by 1920 pixels, which is 9 by 16.
+Why does the green part look small? The app puts the title, sound and buttons on top of the video. Phones differ, so the frame leaves some room.
+youtube-sponsorship-rate-calculator: YouTube sponsorship rate calculator: what to ask | Type your usual views and engagement. | Choose your topic and the kind of deal. | Use the range when you talk to a brand.
+Should I count subscribers or views? Views. Brands pay for the people who will see the video.
+Why does my topic change the price? Some buyers earn more from each new customer. Money and software brands often pay more than game brands.
+youtube-super-chat-calculator: Super Chat calculator: what do you really keep? | Type what viewers send. | Add your members and the price. | Read what is left for you.
+What part does YouTube take? YouTube keeps 30% after taxes and app store fees, and you keep 70%.
+Why does an iPhone matter? Purchases inside an iPhone app carry a store fee, so less is left to share.
+youtube-subscriber-goal-calculator: YouTube subscriber goal calculator: when will you get there? | Type your subscribers and your goal. | Type how many you gained in 30 days. | Read the day you may reach it.
+What growth should I use? Compare the last two months in YouTube Studio. If both are alike, use 0.
+Is the day exact? No. One strong video can bring it closer, and a quiet month moves it back.
+youtube-watch-hours-calculator: YouTube 4,000 watch hours calculator: how far to go? | Type your views and the minutes watched. | Add the hours you have. | Read the months and views that are left.
+Do Shorts count? Views in the Shorts feed do not count. Shorts have their own goal of 10 million views in 90 days.
+Which hours count? Public hours from the last 12 months. Private, unlisted and deleted videos are left out.
+youtube-upload-settings-calculator: YouTube upload settings: bitrate, size and time | Choose the picture size and frames a second. | Type the length and your upload speed. | Use the bitrate when you export.
+Does a higher bitrate look better? A little at most. YouTube makes its own copies, so going far above the advice only makes the file larger.
+Should I upload in 4K if I film in 1080p? It can look slightly sharper, because YouTube gives 4K uploads better copies. The file is four times as large.
 video-to-gif: Video to GIF converter: MP4 to animated GIF | Drop a video. | Pick the part, width and frames a second. | Press Make the GIF.
 How long can the GIF be? Up to 30 seconds. Under 6 works best.
 How do I make the file smaller? Pick a smaller width, fewer frames a second or a shorter part.

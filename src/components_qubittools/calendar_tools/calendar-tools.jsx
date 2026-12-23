@@ -37,7 +37,7 @@ function Empty({ children }) {
 function Stat({ label, value, sub }) {
   return (
     <div className="card p-4">
-      <p className="text-muted text-xs font-semibold uppercase tracking-wide">{label}</p>
+      <p className="text-muted text-sm font-semibold">{label}</p>
       <p className="mt-1 text-xl font-extrabold leading-tight" style={{ color: "var(--tool)" }}>{value}</p>
       {sub && <p className="text-muted mt-1 text-sm">{sub}</p>}
     </div>
@@ -196,7 +196,7 @@ export function HijriCalendar() {
       </Panel>
       {!h || !day ? <Empty>Pick a date between 1900 and 2100.</Empty> : (
         <>
-          <section className="card flex flex-wrap items-center gap-x-6 gap-y-2 p-5" aria-live="polite">
+          <section className="qt-out qt-slip flex flex-wrap items-center gap-x-6 gap-y-2 p-5" aria-live="polite">
             <div>
               <p className="text-3xl font-extrabold sm:text-4xl" style={{ color: "var(--tool)" }}>{h.d} {HIJRI_MONTHS[h.m - 1]} {h.y} AH</p>
               <p className="mt-1 text-sm">{longDate(day)}</p>
@@ -237,7 +237,7 @@ export function HijriCalendar() {
               <p className="text-muted mt-2 text-xs">Big number: Hijri day. Small number: Gregorian day.</p>
             </Panel>
           )}
-          <Panel title={`Islamic dates in ${day.y}`}>
+          <Panel title={`Islamic dates in ${day.y}`} out>
             <ul>
               {events.map((e) => <Row key={`${e.hy}-${e.id}`} k={e.name} v={`${WEEKDAYS[e.weekday].slice(0, 3)}, ${e.greg.d} ${GREG_MONTHS[e.greg.m - 1]}`} />)}
             </ul>
@@ -287,8 +287,8 @@ export function VedicPanchang() {
       </Panel>
       {!day ? <Empty>Pick a date between 1900 and 2100.</Empty> : !p ? <Empty>The Sun does not rise or set on this date at this place, so there is no panchang day. Pick another place.</Empty> : (
         <>
-          <section className="card p-5" aria-live="polite">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">Hindu date at sunrise, {longDate(day)}</p>
+          <section className="qt-out qt-slip p-5" aria-live="polite">
+            <p className="text-muted text-sm font-semibold">Hindu date at sunrise, {longDate(day)}</p>
             <p className="mt-1 text-2xl font-extrabold sm:text-3xl" style={{ color: "var(--tool)" }}>
               {p.month.adhika ? "Adhika " : ""}{p.month.name} {p.paksha} {p.tithi.name}
             </p>
@@ -298,7 +298,7 @@ export function VedicPanchang() {
               {p.paksha === "Krishna" && !p.month.adhika ? ` In the Purnimanta system (North India) this dark fortnight is already in ${p.month.purnimanta}.` : ""}
             </p>
           </section>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="qt-out qt-stats" aria-live="polite">
             <Stat label="Tithi" value={`${p.paksha} ${p.tithi.name}`} sub={`${p.tithi.number <= 15 ? p.tithi.number : p.tithi.number - 15} of 15 · until ${at(p.tithi.ends)}`} />
             <Stat label="Nakshatra" value={p.nakshatra.name} sub={`Pada ${p.nakshatra.pada} · until ${at(p.nakshatra.ends)}`} />
             <Stat label="Yoga" value={p.yoga.name} sub={`until ${at(p.yoga.ends)}`} />
@@ -306,7 +306,7 @@ export function VedicPanchang() {
             <Stat label="Vara (weekday)" value={p.vara} sub={WEEKDAYS[p.weekday]} />
             <Stat label="Sun and Moon signs" value={nameOf(p.moonRashi)} sub={`Moon sign at sunrise · Sun in ${nameOf(p.sunRashi)}`} />
           </div>
-          <Panel title={`Times in ${place.name}`}>
+          <Panel title={`Times in ${place.name}`} out>
             <ul>
               <Row k="Sunrise" v={at(p.sunrise)} />
               <Row k="Sunset" v={at(p.sunset)} />
@@ -359,7 +359,7 @@ export function HinduCalendar() {
       </Panel>
       {!ok ? <Empty>Pick a month between 1900 and 2100.</Empty> : (
         <>
-          <Panel title={`${GREG_MONTHS[mo - 1]} ${y}`}>
+          <Panel title={`${GREG_MONTHS[mo - 1]} ${y}`} out>
             <div className="mb-3 flex items-center justify-between gap-2">
               <button type="button" className="btn btn-soft btn-sm" onClick={() => shift(-1)} aria-label="Previous month">Prev</button>
               <p className="text-center text-sm font-semibold">Tithi at sunrise in {place.name}</p>
@@ -396,8 +396,8 @@ export function HinduCalendar() {
             <p className="text-muted mt-2 text-xs">S = Shukla (waxing) and K = Krishna (waning) fortnight, then the tithi number. S15 is Purnima and K15 is Amavasya.</p>
           </Panel>
           {chosen && !chosen.none && (
-            <section className="card p-5" aria-live="polite">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">{longDate({ y, m: mo, d: chosen.d })}</p>
+            <section className="qt-out qt-slip p-5" aria-live="polite">
+              <p className="text-muted text-sm font-semibold">{longDate({ y, m: mo, d: chosen.d })}</p>
               <p className="mt-1 text-xl font-extrabold" style={{ color: "var(--tool)" }}>{chosen.month.adhika ? "Adhika " : ""}{chosen.month.name} {chosen.paksha} {chosen.tithi.name}</p>
               <p className="mt-1 text-sm">Nakshatra {chosen.nakshatra.name} · tithi until {timeIn(chosen.tithi.ends, tz, { y, m: mo, d: chosen.d })} · sunrise {timeIn(chosen.sunrise, tz)}</p>
               {[...chosen.festivals.map((f) => f.name), ...chosen.marks].length > 0 && <p className="mt-2 text-sm font-semibold">{[...chosen.festivals.map((f) => f.name), ...chosen.marks].join(" · ")}</p>}
@@ -454,7 +454,7 @@ export function CalendarConverter() {
         </div>
       </Panel>
       {!day ? <Empty>Pick a date between 1900 and 2100.</Empty> : (
-        <Panel title={longDate(day)}>
+        <Panel title={longDate(day)} out>
           <ul>
             <Row k="Julian Day Number" v={String(jdn)} />
             <Row k="ISO week · day of year" v={`Week ${isoWeek(day.y, day.m, day.d).week} · day ${dayOfYear(day.y, day.m, day.d)}`} />
@@ -539,12 +539,12 @@ export function DateCalculator() {
           </Panel>
           {!between ? <Empty>Pick two dates between 1900 and 2100.</Empty> : (
             <>
-              <section className="card p-5" aria-live="polite">
+              <section className="qt-out qt-slip p-5" aria-live="polite">
                 <p className="text-3xl font-extrabold sm:text-4xl" style={{ color: "var(--tool)" }}>{between.total.toLocaleString()} days</p>
                 <p className="mt-1 text-sm">{between.ymd.years} years, {between.ymd.months} months, {between.ymd.days} days{inclusive ? " (the last day not included in this split)" : ""}</p>
                 {between.reversed && <p className="text-muted mt-1 text-sm">The second date is earlier, so the days are counted backwards.</p>}
               </section>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="qt-out qt-stats" aria-live="polite">
                 <Stat label="Weeks" value={`${between.weeks} weeks`} sub={`and ${between.rest} day${between.rest === 1 ? "" : "s"}`} />
                 <Stat label="Weekdays (Mon to Fri)" value={String(between.weekdays)} sub="no holidays removed" />
                 <Stat label="Hours" value={(between.total * 24).toLocaleString()} />
@@ -568,8 +568,8 @@ export function DateCalculator() {
             </div>
           </Panel>
           {!da || n == null ? <Empty>Enter a start date (1900 to 2100) and a whole number.</Empty> : !okResult ? <Empty>That lands outside the years this tool covers.</Empty> : (
-            <section className="card p-5" aria-live="polite">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">Result</p>
+            <section className="qt-out qt-slip p-5" aria-live="polite">
+              <p className="text-muted text-sm font-semibold">Result</p>
               <p className="mt-1 text-2xl font-extrabold sm:text-3xl" style={{ color: "var(--tool)" }}>{longDate(result)}</p>
               <p className="text-muted mt-1 text-sm">{unit === "months" || unit === "years" ? "If the day does not exist in that month, the last day of the month is used." : ""}</p>
             </section>
@@ -580,7 +580,7 @@ export function DateCalculator() {
         <>
           <Panel title="Date"><div className="max-w-xs"><DateField value={a} onChange={setA} /></div></Panel>
           {!facts ? <Empty>Pick a date between 1900 and 2100.</Empty> : (
-            <Panel title={longDate(da)}>
+            <Panel title={longDate(da)} out>
               <ul>
                 <Row k="ISO week" v={`Week ${facts.wk.week} of ${facts.wk.year}`} />
                 <Row k="Day of the year" v={`${facts.doy} of ${facts.len} (${facts.left} left)`} />

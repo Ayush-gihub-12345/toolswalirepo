@@ -68,10 +68,10 @@ export default function BloodPressureCategoryCalculator({ onResult, initialInput
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelClass}>Systolic (mmHg)</label>
@@ -90,13 +90,13 @@ export default function BloodPressureCategoryCalculator({ onResult, initialInput
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className={`rounded-xl p-5 ${result.crisis ? 'bg-red-500/10' : 'bg-[var(--surface-2)]'}`}>
               <p className="mb-1 text-sm text-muted">Category</p>
               <p className={`text-3xl font-bold tabular-nums ${result.crisis ? 'text-red-500' : 'text-[var(--fg)]'}`}>{result.category}</p>
               <p className="text-sm text-muted mt-2">{result.systolic}/{result.diastolic} mmHg</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-[var(--fg)]">{result.description}</p>
             </div>
             <BandGauge title="Systolic scale (mmHg)" value={result.systolic} max={220} bands={BP_BANDS} activeKey={result.category} unit="" />

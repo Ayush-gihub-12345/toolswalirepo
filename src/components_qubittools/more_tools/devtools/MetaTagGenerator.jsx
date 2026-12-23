@@ -65,10 +65,10 @@ export default function MetaTagGenerator({ onResult, initialInputs, resultAction
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Page title</label>
             <input type="text" value={title} onChange={e => setTitle(e.target.value)} placeholder="My Awesome Page" className={inputClass} />
@@ -93,7 +93,7 @@ export default function MetaTagGenerator({ onResult, initialInputs, resultAction
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-part">
             <p className="mb-2 text-sm text-muted">Meta tags</p>
             <pre className="text-xs text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.html}</pre>
           </div>

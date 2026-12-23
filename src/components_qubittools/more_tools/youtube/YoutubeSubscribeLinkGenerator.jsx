@@ -95,10 +95,10 @@ export default function YoutubeSubscribeLinkGenerator({ onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel Handle, URL, or ID</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -115,8 +115,8 @@ export default function YoutubeSubscribeLinkGenerator({ onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5 flex justify-center">
+          <div className="qt-sheet">
+            <div className="qt-part flex justify-center">
               <a
                 href={result.subscribeUrl}
                 target="_blank"

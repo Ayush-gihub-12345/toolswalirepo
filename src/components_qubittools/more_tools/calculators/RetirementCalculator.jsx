@@ -3,7 +3,7 @@ import { useEnterToAdvance } from '../hooks/useEnterToAdvance.js';
 import { Loader2 } from "../icons.jsx";
 import { getSampleInputs } from '../lib/sample-data.js';
 import LineChartCard from '../LineChartCard.jsx';
-import { sentence } from "../sentence.js";
+import LoanAnswer from './LoanAnswer.jsx';
 
 function fmt(value, curSymbol) {
   const num = Number(value) || 0;
@@ -233,8 +233,8 @@ export default function RetirementCalculator({ curSymbol, onResult }) {
         ))}
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-        <div className="card space-y-4 p-5" onKeyDown={handleContainerEnter}>
+      <div className="qt-flow">
+        <div className="card qt-ask qt-fields" onKeyDown={handleContainerEnter}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-bold">Details</h2>
             <button
@@ -305,29 +305,13 @@ Load example
             type="button"
             onClick={calculate}
             disabled={calculating}
-            className="btn btn-primary mt-2 w-full"
+            className="btn btn-primary mt-2 w-full sm:w-auto sm:min-w-48 justify-self-start"
           >
             {calculating ? <><Loader2 className="h-4 w-4 animate-spin" /> Calculating...</> : <>Calculate</>}
           </button>
         </div>
 
-        <div className="card space-y-4 p-5">
-          <h2 className="text-lg font-bold">Answer</h2>
-          {result ? (
-            <div>
-              {Object.entries(result).map(([key, value]) => (
-                <div key={key} className="flex items-baseline justify-between gap-4 border-b border-[var(--line)] py-2.5 last:border-0">
-                  <span className="text-sm text-muted">{sentence(key)}</span>
-                  <span className="text-end text-sm font-bold tabular-nums">{value}</span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-muted text-sm">
-              Enter details and press Calculate
-            </div>
-          )}
-        </div>
+        <LoanAnswer result={result}>Enter details and press Calculate.</LoanAnswer>
       </div>
 
       {series && (

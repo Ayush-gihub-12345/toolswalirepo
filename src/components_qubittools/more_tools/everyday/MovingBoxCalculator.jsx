@@ -46,10 +46,10 @@ export default function MovingBoxCalculator({ onResult, initialInputs, resultAct
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Home size" options={BEDROOMS} value={bedrooms} onChange={setBedrooms} />
         </div>
         <CalculateButton onClick={handleCalculate} calculating={calculating} />
@@ -59,21 +59,21 @@ export default function MovingBoxCalculator({ onResult, initialInputs, resultAct
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Total Boxes ({result.label})</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.total}</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Small</p>
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.small}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Medium</p>
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.medium}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Large</p>
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.large}</p>
               </div>

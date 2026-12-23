@@ -77,8 +77,8 @@ export default function ReadabilityScoreChecker({ onResult, initialInputs, resul
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Paste an article, essay, or paragraph..." className={textareaClass} />
@@ -90,22 +90,22 @@ export default function ReadabilityScoreChecker({ onResult, initialInputs, resul
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Flesch reading ease</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.fleschScore.toFixed(1)}</p>
               <p className="text-sm text-muted mt-1">{result.label}</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Grade level</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.gradeLevel.toFixed(1)}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Words</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.words}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Sentences</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.sentences}</p>
               </div>

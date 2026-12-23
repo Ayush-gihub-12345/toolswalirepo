@@ -59,10 +59,10 @@ export default function EventCountdownCalculator({ onResult, initialInputs, resu
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Event name</label>
             <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} placeholder="New Year" className={inputClass} />
@@ -86,21 +86,21 @@ export default function EventCountdownCalculator({ onResult, initialInputs, resu
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">{result.eventName}</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.totalDays} <span className="text-base font-medium text-muted">days {result.past ? 'ago' : 'to go'}</span></p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Weeks</p>
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.weeks}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Hours</p>
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.hours}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Minutes</p>
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.minutes}</p>
               </div>

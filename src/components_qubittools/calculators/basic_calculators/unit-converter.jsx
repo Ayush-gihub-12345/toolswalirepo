@@ -189,7 +189,7 @@ export default function UnitConverter() {
       <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
         <div className="card p-4">
           <label className="grid gap-2">
-            <span className="text-muted text-xs font-semibold uppercase tracking-wide">
+            <span className="text-muted text-sm font-semibold">
               From
             </span>
             <select
@@ -224,7 +224,7 @@ export default function UnitConverter() {
 
         <div className="card p-4">
           <label className="grid gap-2">
-            <span className="text-muted text-xs font-semibold uppercase tracking-wide">
+            <span className="text-muted text-sm font-semibold">
               To
             </span>
             <select
@@ -249,7 +249,7 @@ export default function UnitConverter() {
       </div>
 
       {result !== null && (
-        <section className="card p-5 text-center" aria-live="polite">
+        <section className="qt-out qt-slip p-5 text-center" aria-live="polite">
           <p className="text-muted text-sm">
             {fmt(parseFloat(value))} {fromUnit} =
           </p>

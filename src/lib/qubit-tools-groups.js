@@ -8,6 +8,7 @@ const GROUPS = [
   { id: "health", label: "Health and living", cats: ["health", "sports", "food", "sleep", "pets", "love", "ecology"] },
   { id: "science", label: "Maths and science", cats: ["math", "statistics", "conversion", "physics", "chemistry", "biology", "education"] },
   { id: "code", label: "Text and code", cats: ["text", "markdown", "developer", "data", "utility", "css", "code", "network", "electronics", "automation"] },
+  { id: "web", label: "Web and SEO", cats: ["seo"] },
   { id: "media", label: "Media and games", cats: ["youtube", "gaming", "audio", "music"] },
   { id: "faith", label: "Faith and stars", cats: ["islamic", "calendars", "astrology", "numerology", "tarot", "palmistry"] },
 ];

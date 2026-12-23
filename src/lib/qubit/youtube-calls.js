@@ -471,4 +471,13 @@ Object.assign(YOUTUBE_CALLS, {
   "youtube-influencer-finder": { find: find("channel"), channels: { path: "channels", query: { part: COUNT, id: ":channelIds" } } },
   "youtube-top-channels": { popular: { path: "videos", query: { part: "snippet", chart: "mostPopular", regionCode: ":region", videoCategoryId: ":categoryId", maxResults: "50", pageToken: ":page" } }, channels: { path: "channels", query: { part: COUNT, id: ":channelIds", maxResults: "50" } } },
   "creative-commons-music-finder": { find: { path: "search", query: { part: "snippet", type: "video", q: ":query", videoLicense: "creativeCommon", videoCategoryId: "10", videoDuration: ":length", maxResults: "50" } } },
+  "youtube-bulk-video-stats": { video: video(BASIC) },
+  "youtube-upload-date-checker": { video: video("snippet,liveStreamingDetails") },
+  "youtube-live-stream-finder": { find: { path: "search", query: { part: "snippet", type: "video", eventType: "live", q: ":query", order: ":order", maxResults: "50" } }, video: { ...video("snippet,liveStreamingDetails"), fresh: true } },
+  "youtube-channel-age-checker": channel(COUNT),
+  "youtube-first-video-finder": { ...channel(BASIC), items, video: video(BASIC), old: { path: "search", query: { part: "snippet", type: "video", channelId: ":channelId", publishedBefore: ":before", order: "date", maxResults: "50" } } },
+  ...Object.fromEntries(["youtube-most-viewed-videos-finder", "youtube-channel-video-search", "youtube-shorts-vs-long-videos"].map((id) => [id, { ...channel(BASIC), items, video: video(BASIC) }])),
+  ...Object.fromEntries(["youtube-playlist-duplicate-finder", "youtube-playlist-shuffler"].map((id) => [id, { items, video: video("snippet,contentDetails") }])),
+  ...Object.fromEntries(["youtube-top-commenters-finder", "youtube-comment-question-finder", "youtube-comment-word-counter"].map((id) => [id, { comments }])),
+  "youtube-competitor-tag-finder": { find: find("video"), video: video(BASIC) },
 });

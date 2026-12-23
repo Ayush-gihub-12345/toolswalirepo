@@ -46,8 +46,8 @@ export default function SpacedRepetitionScheduler({ onResult, initialInputs, res
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <label className={labelClass}>Start date</label>
@@ -62,7 +62,7 @@ export default function SpacedRepetitionScheduler({ onResult, initialInputs, res
         ) : result && !result.error ? (
           <div className="space-y-2">
             {result.reviews.map((r, i) => (
-              <div key={i} className="rounded-xl bg-[var(--surface-2)] p-3 flex items-center justify-between">
+              <div key={i} className="qt-part flex items-center justify-between">
                 <p className="text-sm font-semibold text-[var(--fg)]">{r.label} <span className="text-xs text-muted font-normal">(+{r.days}d)</span></p>
                 <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{r.date}</p>
               </div>

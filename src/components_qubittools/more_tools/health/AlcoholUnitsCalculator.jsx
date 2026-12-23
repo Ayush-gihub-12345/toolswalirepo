@@ -45,10 +45,10 @@ export default function AlcoholUnitsCalculator({ onResult, initialInputs, result
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelClass}>Drink volume (mL)</label>
@@ -71,13 +71,13 @@ export default function AlcoholUnitsCalculator({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Total alcohol units</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.totalUnits.toFixed(1)} <span className="text-base font-normal text-muted">units</span></p>
               <p className="text-sm text-muted mt-2">{result.unitsPerDrink.toFixed(1)} units per drink x {result.quantity}</p>
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-[var(--fg)]">UK guidance suggests no more than 14 units per week, spread over 3 or more days. Guidelines vary by country.</p>
             </div>
             <ProgressRing value={result.totalUnits} max={14} color="#ef4444" label="of 14-unit weekly guidance (UK)" />

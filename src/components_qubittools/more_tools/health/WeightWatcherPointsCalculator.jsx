@@ -46,10 +46,10 @@ export default function WeightWatcherPointsCalculator({ onResult, initialInputs,
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Calories</label>
             <input type="number" value={calories} onChange={e => setCalories(e.target.value)} placeholder="250" className={inputClass} />
@@ -76,8 +76,8 @@ export default function WeightWatcherPointsCalculator({ onResult, initialInputs,
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <p className="mb-1 text-sm text-muted">Estimated points</p>
               <p className="text-4xl font-extrabold text-[var(--tool)] tabular-nums">{result.points}</p>
             </div>

@@ -49,8 +49,8 @@ export default function UuidGenerator({ onResult, initialInputs, resultActions }
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <label className={labelClass}>How many UUIDs (v4)</label>
@@ -63,7 +63,7 @@ export default function UuidGenerator({ onResult, initialInputs, resultActions }
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-4 max-h-96 overflow-y-auto">
+          <div className="qt-part max-h-96 overflow-y-auto">
             <div className="flex items-center gap-2 mb-3">
               <p className="text-sm text-muted">Generated UUIDs ({result.uuids.length})</p>
             </div>

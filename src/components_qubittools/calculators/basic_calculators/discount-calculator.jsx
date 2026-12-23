@@ -90,9 +90,9 @@ export default function DiscountCalculator() {
 
       {result && (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="qt-out qt-stats" aria-live="polite">
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 You pay
               </p>
               <p
@@ -103,7 +103,7 @@ export default function DiscountCalculator() {
               </p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 You save
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-600">
@@ -111,7 +111,7 @@ export default function DiscountCalculator() {
               </p>
             </div>
             <div className="card p-4">
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+              <p className="text-muted text-sm font-semibold">
                 Effective discount
               </p>
               <p className="mt-1 text-2xl font-extrabold tabular-nums">
@@ -120,7 +120,7 @@ export default function DiscountCalculator() {
             </div>
           </div>
 
-          <section className="card p-5" aria-live="polite">
+          <section className="qt-out qt-slip p-5" aria-live="polite">
             <p className="text-muted text-sm">
               Original{" "}
               <span className="font-semibold">{fmt(result.original)}</span>

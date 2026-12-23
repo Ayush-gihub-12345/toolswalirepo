@@ -264,10 +264,10 @@ export default function TextToSpeechTool({ onResult, initialInputs, resultAction
   const canPause = typeof window !== 'undefined' && !!window.speechSynthesis?.pause;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-5 mt-4">
+        <div className="qt-fields mt-4">
           <textarea value={text} onChange={e => setText(e.target.value)} placeholder="Type or paste text to speak..." className={textareaClass} />
 
           <VoicePicker voices={voices} value={voiceURI} onChange={setVoiceURI} />
@@ -303,7 +303,7 @@ Voice Controls
           type="button"
           onClick={handleCalculate}
           disabled={calculating}
-          className="btn btn-primary mt-6 w-full"
+          className="btn btn-primary mt-6 w-full sm:w-auto sm:min-w-48"
         >
 Prepare Speech
         </button>
@@ -313,8 +313,8 @@ Prepare Speech
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center gap-2 mb-3">
                 <p className="text-sm text-muted">
                   {speaking ? (paused ? 'Paused' : 'Speaking...') : 'Ready to Play'}
@@ -340,7 +340,7 @@ Prepare Speech
               )}
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 max-h-40 overflow-y-auto">
+            <div className="qt-part max-h-40 overflow-y-auto">
               <p className="text-sm text-muted mb-2">
 Live Preview
               </p>
@@ -356,12 +356,12 @@ Live Preview
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Word count</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.words}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Est. Duration</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.estimatedSeconds}s</p>
               </div>

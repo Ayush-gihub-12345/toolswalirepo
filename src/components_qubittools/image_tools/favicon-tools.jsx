@@ -125,7 +125,7 @@ export function FaviconGenerator() {
   const noContent = o.mode === "image" ? !bitmap : !o.text;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+    <div className="qt-flow">
       <div className="grid content-start gap-4">
         <Segmented label="Made from" value={o.mode} onChange={(m) => set({ mode: m, text: m === "emoji" ? "🚀" : m === "text" ? "Q" : o.text })} options={[{ value: "text", label: "Letters" }, { value: "emoji", label: "Emoji" }, { value: "image", label: "Picture" }]} />
         {o.mode === "image" ? (
@@ -159,7 +159,7 @@ export function FaviconGenerator() {
       </div>
 
       <div className="grid content-start gap-4">
-        <Panel title="Preview">
+        <Panel title="Preview" out>
           <div className="flex flex-wrap items-end gap-6">
             <canvas ref={prev} aria-label="Favicon preview" className="h-32 w-32 rounded-xl border border-[var(--line)]" style={{ background: "repeating-conic-gradient(#8881 0% 25%, transparent 0% 50%) 0 0/16px 16px" }} />
             <div className="grid gap-2">

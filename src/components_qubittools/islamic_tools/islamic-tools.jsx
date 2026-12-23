@@ -112,12 +112,12 @@ export function PrayerTimes() {
       </Panel>
       {!day ? <Empty>Pick a date between 1900 and 2100.</Empty> : !t ? <Empty>The Sun does not rise or set on this date at this place, so the usual prayer times cannot be worked out. Pick another place.</Empty> : (
         <>
-          <section className="card p-5" aria-live="polite">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">{longDate(day)}</p>
+          <section className="qt-out qt-slip p-5" aria-live="polite">
+            <p className="text-muted text-sm font-semibold">{longDate(day)}</p>
             <p className="mt-1 text-2xl font-extrabold" style={{ color: "var(--tool)" }}>{hijri.d} {HIJRI_MONTHS[hijri.m - 1]} {hijri.y} AH</p>
             {next && (next.done ? <p className="mt-2 text-sm">All of today's prayers are done. Fajr is next, tomorrow morning.</p> : <p className="mt-2 text-sm"><b>{next.name}</b> in {next.left}</p>)}
           </section>
-          <Panel title={`Prayer times in ${place.name}`}>
+          <Panel title={`Prayer times in ${place.name}`} out>
             <ul>
               {MAIN.map(([k, name]) => (
                 <li key={k} className={`flex items-baseline justify-between gap-4 border-b border-[var(--line)] py-2.5 last:border-0 ${next?.key === k ? "rounded-lg bg-[color-mix(in_srgb,var(--tool)_12%,transparent)] px-2" : ""}`}>
@@ -182,7 +182,7 @@ export function RamadanTimetable() {
         <div className="mt-4"><MethodPicker method={method} setMethod={(v) => { touched.current = true; setMethod(v); }} school={school} setSchool={setSchool} /></div>
       </Panel>
       {!okYear ? <Empty>Type a Hijri year between 1318 and 1500.</Empty> : !rows ? <Empty>Could not work out that Ramadan. Try another year.</Empty> : (
-        <Panel title={`Ramadan ${y} AH in ${place.name}`}>
+        <Panel title={`Ramadan ${y} AH in ${place.name}`} out>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm">Starts about <b>{longDate(rows[0].g)}</b> and ends about <b>{longDate(rows[rows.length - 1].g)}</b>.</p>
             <button type="button" className="btn btn-soft btn-sm print:hidden" onClick={() => window.print()}>Print</button>
@@ -241,12 +241,12 @@ export function QiblaDirection() {
   return (
     <div className="grid gap-5">
       <Panel title="Where are you?"><PlacePicker place={place} onChange={setPlace} /></Panel>
-      <section className="card grid items-center gap-6 p-5 sm:grid-cols-2" aria-live="polite">
+      <section className="qt-out qt-slip grid items-center gap-6 p-5 sm:grid-cols-2" aria-live="polite">
         <Compass bearing={atKaaba ? 0 : q.bearing} />
         <div>
           {atKaaba ? <p className="text-xl font-extrabold" style={{ color: "var(--tool)" }}>You are at the Kaaba.</p> : (
             <>
-              <p className="text-muted text-xs font-semibold uppercase tracking-wide">Qibla from {place.name}</p>
+              <p className="text-muted text-sm font-semibold">Qibla from {place.name}</p>
               <p className="mt-1 text-4xl font-extrabold" style={{ color: "var(--tool)" }}>{q.bearing.toFixed(1)}° {compassPoint(q.bearing)}</p>
               <p className="mt-2 text-sm">Measured clockwise from true north. Stand facing north, then turn {Math.round(q.bearing)}° to the right.</p>
               <p className="mt-3 text-sm"><b>{Math.round(q.km).toLocaleString()} km</b> ({Math.round(q.km * 0.621371).toLocaleString()} miles) from the Kaaba, along the shortest path.</p>
@@ -301,7 +301,7 @@ export function ZakatCalculator() {
         <div className="max-w-sm">{input("debts", "Debts and bills due now", "Loans and bills you must pay soon, not the full price of long loans.")}</div>
       </Panel>
       {!anything ? <Empty>Fill in what you own to see your zakat.</Empty> : (
-        <section className="card p-5" aria-live="polite">
+        <section className="qt-out qt-slip p-5" aria-live="polite">
           {!r.nisabKnown ? <p className="mb-3 text-sm font-semibold">Add the {basis} price per gram so the nisab can be worked out.</p> : null}
           <ul>
             <Row k="Total you own" v={f(r.assets)} />

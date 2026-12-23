@@ -60,11 +60,11 @@ export default function CssAnimationGenerator({ onResult, initialInputs, resultA
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
+    <div className="qt-flow">
       <style>{`@keyframes qt-fade { 0% { opacity: 0; } 100% { opacity: 1; } } @keyframes qt-slide-up { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } } @keyframes qt-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } } @keyframes qt-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } @keyframes qt-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }`}</style>
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Preset" options={PRESETS} value={preset} onChange={setPreset} />
           <div>
             <label className={labelClass}>Duration (seconds)</label>
@@ -86,11 +86,11 @@ export default function CssAnimationGenerator({ onResult, initialInputs, resultA
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="flex items-center justify-center h-32 rounded-xl bg-[var(--surface-2)]">
               <div key={playKey} className="w-16 h-16 rounded-xl bg-[var(--tool)]" style={{ animation: `${result.name} ${result.duration}s ${result.timing} ${result.iteration}` }} />
             </div>
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="mb-2 text-sm text-muted">CSS</p>
               <pre className="text-xs text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.css}</pre>
             </div>

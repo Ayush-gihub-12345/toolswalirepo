@@ -59,7 +59,7 @@ export default function ClipTools({ job }) {
   if (!src) return <div className="grid gap-4"><Dropzone multiple={false} accept="video/*" filter={isVideo} onFiles={put} title="Drop a video here" hint="MP4, WebM or MOV" icon="play" /><ErrorNote>{err}</ErrorNote></div>;
   const time = (label, v, set) => <Field label={label}><span className="flex gap-2"><input className="input w-full tabular-nums" value={v} onChange={(e) => set(e.target.value)} /><button type="button" className="btn btn-soft btn-sm shrink-0" onClick={() => set(formatTime(vid.current.currentTime, 2))}>Now</button></span></Field>;
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-2">
+    <div className="qt-flow">
       <div className="grid gap-3"><video ref={vid} src={src.url} controls playsInline onLoadedMetadata={(e) => measure(e.currentTarget)} onError={() => { setErr("This video could not be opened. Try an MP4 (H.264) or WebM file."); setSrc(null); }} className="max-h-[26rem] w-full rounded-xl bg-black" /><button type="button" className="btn btn-ghost btn-sm justify-self-start" onClick={() => { off.current = true; setSrc(null); setOut(null); }}>Choose another video</button></div>
       <div className="grid gap-4">
         <Panel title="Which part"><div className="grid grid-cols-2 gap-3">{time("From", from, setFrom)}{time("To", to, setTo)}
@@ -67,7 +67,7 @@ export default function ClipTools({ job }) {
           <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" className="btn btn-primary" disabled={Boolean(busy)} onClick={run}>{J.go}</button>{busy && <><button type="button" className="btn btn-soft" onClick={() => { off.current = true; }}>Stop</button><span className="text-muted text-sm" role="status">{busy}</span></>}</div>
           {job === "part" && <p className="text-muted mt-3 text-sm">Saving takes as long as the part plays. Keep this page open.</p>}</Panel>
         <ErrorNote>{err}</ErrorNote>
-        {out && <Panel title="Your file">{job === "gif" ? <img src={out.url} alt="The finished GIF" className="max-h-80 rounded-xl" /> : job === "part" ? <video src={out.url} controls playsInline className="max-h-80 w-full rounded-xl bg-black" /> : <audio src={out.url} controls className="w-full" />}<p className="text-muted my-3 text-sm">{out.note}, {size(out.blob.size)}</p><button type="button" className="btn btn-primary" onClick={() => saveBlob(out.blob, out.name)}>Download {out.ext.toUpperCase()}</button></Panel>}
+        {out && <Panel title="Your file" out>{job === "gif" ? <img src={out.url} alt="The finished GIF" className="max-h-80 rounded-xl" /> : job === "part" ? <video src={out.url} controls playsInline className="max-h-80 w-full rounded-xl bg-black" /> : <audio src={out.url} controls className="w-full" />}<p className="text-muted my-3 text-sm">{out.note}, {size(out.blob.size)}</p><button type="button" className="btn btn-primary" onClick={() => saveBlob(out.blob, out.name)}>Download {out.ext.toUpperCase()}</button></Panel>}
       </div>
     </div>
   );

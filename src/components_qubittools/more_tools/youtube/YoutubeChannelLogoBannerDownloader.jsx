@@ -80,10 +80,10 @@ export default function YoutubeChannelLogoBannerDownloader({ onResult, initialIn
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel @handle, URL, ID, or name</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -97,7 +97,7 @@ export default function YoutubeChannelLogoBannerDownloader({ onResult, initialIn
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <p className="text-sm font-bold text-[var(--fg)]">{result.title}</p>
             <AssetCard label="Profile picture" url={result.logo} aspect="aspect-square max-w-[160px] mx-auto" filenamePrefix="channel-logo" />
             <AssetCard label="Channel banner" url={result.banner} aspect="aspect-[6/1]" filenamePrefix="channel-banner" />

@@ -1,5 +1,6 @@
 "use client";
 
+import Result from "../Result.jsx";
 import { useMemo, useState } from "react";
 import { CASE_MODES, convertCase, formatMinutes, lineOps, textStats } from "@/lib/qubit/text-ops.js";
 import { CopyButton, Field, Panel, Segmented, Toggle, textareaCls } from "../kit.jsx";
@@ -9,7 +10,7 @@ function Stat({ label, value }) {
   return (
     <div className="card px-4 py-3 text-center">
       <p className="text-2xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{value}</p>
-      <p className="text-muted text-xs font-medium uppercase tracking-wide">{label}</p>
+      <p className="text-muted text-xs font-medium">{label}</p>
     </div>
   );
 }
@@ -38,7 +39,7 @@ export function WordCounter() {
         <span className="text-muted text-sm">Speaking time: {formatMinutes(s.speakingMinutes)}</span>
       </div>
       {top.length > 0 && (
-        <Panel title="Most used words">
+        <Panel title="Most used words" out>
           <ul className="flex flex-wrap gap-2">{top.map(([w, n]) => <li key={w} className="badge badge-brand !h-8 !px-3 text-sm">{w} <b className="ml-1">{n}</b></li>)}</ul>
         </Panel>
       )}
@@ -53,12 +54,11 @@ export function CaseConverter() {
   return (
     <div className="grid gap-5">
       <Segmented label="Case style" value={mode} onChange={setMode} options={CASE_MODES.map((m) => ({ value: m.id, label: m.label }))} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4">
         <Field label="Your text"><textarea className={textareaCls} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste text…" /></Field>
-        <Field label="Result"><textarea className={textareaCls} value={out} readOnly placeholder="The converted text appears here" /></Field>
+        <Result actions={<CopyButton text={out} label="Copy result" />}><textarea aria-label="Result" className={`${textareaCls} qt-bare`} value={out} readOnly placeholder="The converted text appears here" /></Result>
       </div>
       <div className="flex flex-wrap gap-2">
-        <CopyButton text={out} label="Copy result" />
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setText(out)} disabled={!text}>Use result as input</button>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setText("")} disabled={!text}>Clear</button>
       </div>
@@ -89,13 +89,9 @@ export function LineTools() {
           </div>
         </div>
       </Panel>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4">
         <Field label="Your lines"><textarea className={textareaCls} value={text} onChange={(e) => setText(e.target.value)} placeholder="One item per line…" /></Field>
-        <Field label={text ? `Result: ${r.after} of ${r.before} lines` : "Result"}><textarea className={textareaCls} value={text ? r.text : ""} readOnly /></Field>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <CopyButton text={text ? r.text : ""} label="Copy result" />
-        <button type="button" className="btn btn-soft btn-sm" disabled={!text} onClick={() => saveBlob(new Blob([r.text], { type: "text/plain" }), "lines.txt")}>Download .txt</button>
+        <Result title={text ? `Result: ${r.after} of ${r.before} lines` : "Result"} actions={<div className="flex flex-wrap gap-2"><CopyButton text={text ? r.text : ""} label="Copy result" /><button type="button" className="btn btn-soft btn-sm" disabled={!text} onClick={() => saveBlob(new Blob([r.text], { type: "text/plain" }), "lines.txt")}>Download .txt</button></div>}><textarea aria-label="Result" className={`${textareaCls} qt-bare`} value={text ? r.text : ""} readOnly /></Result>
       </div>
     </div>
   );

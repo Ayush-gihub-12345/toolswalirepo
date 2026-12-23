@@ -43,8 +43,8 @@ export default function CssSpecificityCalculator({ onResult, initialInputs, resu
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
         <div className="mt-4">
           <input type="text" value={selector} onChange={e => setSelector(e.target.value)} onKeyDown={handleEnter} placeholder="#nav .menu-item.active > a:hover" className={`${inputClass} font-mono`} />
@@ -56,23 +56,23 @@ export default function CssSpecificityCalculator({ onResult, initialInputs, resu
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-[var(--surface-2)] p-5 text-center">
+          <div className="qt-sheet">
+            <div className="qt-lead">
               <div className="flex items-center justify-center gap-2 mb-2">
                 <p className="text-sm text-muted">Specificity score</p>
               </div>
               <p className="text-3xl font-extrabold text-[var(--tool)] tabular-nums">{result.score}</p>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">IDs</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.ids}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Classes/attrs</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.classesAttrsPseudo}</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-xs text-muted mb-1">Elements</p>
                 <p className="text-lg font-bold text-[var(--fg)]">{result.elements}</p>
               </div>

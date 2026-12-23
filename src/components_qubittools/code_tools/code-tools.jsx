@@ -83,11 +83,11 @@ export function CodeRunner() {
     <div className="grid gap-5">
       <Segmented label="Language" value={langId} onChange={pick} options={CODE_LANGUAGES.map((l) => ({ value: l.id, label: l.label }))} />
       <p className="text-muted text-sm">{lang.engine}. {lang.note} The first run of each language downloads its engine (a few MB), and later runs are fast.</p>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label="Code">
           <textarea className={textareaCls} value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} aria-label={`${lang.label} code`} />
         </Field>
-        <Panel title="Output">
+        <Panel title="Output" out>
           <pre className="min-h-[220px] whitespace-pre-wrap break-words font-mono text-sm leading-relaxed" data-testid="code-output" aria-live="polite">
             {busy ? "Running…" : output || (result ? "(no output)" : "Press Run to see the output here.")}
           </pre>

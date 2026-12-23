@@ -28,8 +28,8 @@ export function MolarMassCalculator() {
       <ErrorNote>{p.error}</ErrorNote>
       {mm && (
         <>
-          <section className="card p-5">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">Molar mass of {prettyFormula(formula.replace(/\s+/g, "").replace(/[.*]/g, "·"))}</p>
+          <section className="qt-out qt-slip p-5" aria-live="polite">
+            <p className="text-muted text-sm font-semibold">Molar mass of {prettyFormula(formula.replace(/\s+/g, "").replace(/[.*]/g, "·"))}</p>
             <p className="mt-1 text-5xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{mm.total.toFixed(3)} <span className="text-muted text-lg font-bold">g/mol</span></p>
             <div className="mt-3"><CopyButton text={mm.total.toFixed(3)} label="Copy" /></div>
           </section>
@@ -84,7 +84,7 @@ export function PhCalculator() {
         <>
           <div className="grid gap-3 sm:grid-cols-4">
             {[["pH", sig(r.pH, 4)], ["pOH", sig(r.pOH, 4)], ["[H⁺] mol/L", sci(r.H)], ["[OH⁻] mol/L", sci(r.OH)]].map(([l, v]) => (
-              <div key={l} className="card p-4"><p className="text-muted text-xs font-semibold uppercase tracking-wide">{l}</p><p className="mt-1 text-2xl font-extrabold tabular-nums" style={{ color: l === "pH" ? color : undefined }}>{v}</p></div>
+              <div key={l} className="card p-4"><p className="text-muted text-sm font-semibold">{l}</p><p className="mt-1 text-2xl font-extrabold tabular-nums" style={{ color: l === "pH" ? color : undefined }}>{v}</p></div>
             ))}
           </div>
           <section className="card p-5">
@@ -116,8 +116,8 @@ export function EquationBalancer() {
       <div className="flex flex-wrap gap-2">{EXAMPLES.map((x) => <button key={x} type="button" className="pill" onClick={() => setText(x)}>{prettyFormula(x.replace("->", "→"))}</button>)}</div>
       <ErrorNote>{r.error}</ErrorNote>
       {r.text && (
-        <section className="card p-5" aria-live="polite">
-          <p className="text-muted text-xs font-semibold uppercase tracking-wide">Balanced equation</p>
+        <section className="qt-out qt-slip p-5" aria-live="polite">
+          <p className="text-muted text-sm font-semibold">Balanced equation</p>
           <p className="mt-2 break-words text-2xl font-extrabold leading-snug sm:text-3xl" style={{ color: "var(--tool)" }}>{pretty}</p>
           <div className="mt-3 flex flex-wrap items-center gap-3"><CopyButton text={r.text} label="Copy" /><span className="text-muted text-sm">Coefficients: {r.coefficients.join(", ")}</span></div>
         </section>

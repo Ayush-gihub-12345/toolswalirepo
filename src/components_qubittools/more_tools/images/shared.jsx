@@ -1,3 +1,4 @@
+import Result from "../../Result.jsx";
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, Download, Loader2, X } from "../icons.jsx";
 import { canvasToFile, downloadBlob, loadImageFile, makeSampleCanvas } from '../lib/image-canvas.js';
@@ -140,7 +141,8 @@ export function Dropzone({ onFiles, onSample, multiple = false, accept = 'image/
   );
 }
 
-export function Panel({ title, children, className = '' }) {
+export function Panel({ title, children, className = '', out = false }) {
+  if (out) return <Result title={title} className={className}>{children}</Result>;
   return (
     <section className={`card p-5 ${className}`}>
       {title && <h2 className="mb-3 text-lg font-bold">{title}</h2>}
@@ -261,7 +263,7 @@ export function ResultCard({ blob, name, width, height, beforeBytes, children, c
   const url = useBlobUrl(blob);
   if (!blob) return null;
   return (
-    <Panel title="Result" className="mt-5">
+    <Panel title="Result" out className="mt-5">
       <div className={`flex max-h-[28rem] items-center justify-center overflow-auto rounded-xl border border-[var(--line)] p-2 ${checker ? 'bg-[length:16px_16px] bg-[linear-gradient(45deg,var(--surface-2)_25%,transparent_25%,transparent_75%,var(--surface-2)_75%),linear-gradient(45deg,var(--surface-2)_25%,transparent_25%,transparent_75%,var(--surface-2)_75%)] [background-position:0_0,8px_8px]' : 'bg-[var(--surface-2)]'}`}>
         <img src={url} alt="Result preview" className="max-h-[26rem] max-w-full object-contain" />
       </div>
@@ -312,7 +314,7 @@ export function ResultList({ results, loading, error, checker = false }) {
   if (!results?.length) return loading ? <p className="mt-5 flex items-center gap-2 text-sm text-muted"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Working...</p> : null;
   const total = results.reduce((n, r) => n + r.blob.size, 0);
   return (
-    <Panel title={results.length > 1 ? `Results (${results.length})` : 'Result'} className="mt-5">
+    <Panel title={results.length > 1 ? `Results (${results.length})` : 'Result'} out className="mt-5">
       <ul className="grid gap-3" data-testid="result-list">
         {results.map((r, i) => (
           <li key={r.id ?? i} className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--line)] p-2">

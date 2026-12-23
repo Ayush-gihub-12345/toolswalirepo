@@ -44,10 +44,10 @@ export default function RobotsTxtGenerator({ onResult, initialInputs, resultActi
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <label className="flex items-center gap-2.5 cursor-pointer">
             <input type="checkbox" checked={allowAll} onChange={e => setAllowAll(e.target.checked)} className="w-4 h-4 rounded accent-[var(--tool)]" />
             <span className="text-sm text-[var(--fg)]">Allow all crawlers by default</span>
@@ -68,7 +68,7 @@ export default function RobotsTxtGenerator({ onResult, initialInputs, resultActi
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="rounded-xl bg-[var(--surface-2)] p-4">
+          <div className="qt-part">
             <p className="mb-2 text-sm text-muted">robots.txt</p>
             <pre className="text-xs text-[var(--fg)] font-mono whitespace-pre-wrap break-words">{result.result}</pre>
           </div>

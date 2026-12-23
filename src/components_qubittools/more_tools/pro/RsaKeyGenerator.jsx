@@ -199,10 +199,10 @@ export default function RsaKeyGenerator({ onResult, initialInputs, resultActions
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Key size" options={BIT_OPTIONS} value={bitsPerPrime} onChange={setBitsPerPrime} />
           <div>
             <label className={labelClass}>Demo Message (as a whole number, optional)</label>
@@ -220,7 +220,7 @@ export default function RsaKeyGenerator({ onResult, initialInputs, resultActions
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className={`rounded-xl p-4 flex items-center gap-3 ${result.verified ? 'bg-emerald-500/10 border border-emerald-500/30' : 'bg-red-500/10 border border-red-500/30'}`}>
               {result.verified ? <CheckCircle2 className="w-6 h-6 text-[#16a34a] shrink-0" /> : <XCircle className="w-6 h-6 text-red-500 shrink-0" />}
               <div>
@@ -242,7 +242,7 @@ export default function RsaKeyGenerator({ onResult, initialInputs, resultActions
               <CopyField label="Private exponent d = e⁻¹ mod φ(n)" value={result.d} />
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4 space-y-2">
+            <div className="qt-part space-y-2">
               <p className="text-sm text-muted mb-1">Encryption demo</p>
               <div className="flex justify-between text-xs"><span className="text-muted">Message (M)</span><span className="tabular-nums text-[var(--fg)]">{result.message}</span></div>
               <div className="flex justify-between text-xs"><span className="text-muted">Ciphertext (C = M^e mod n)</span><span className="font-mono text-[var(--fg)] break-all text-right ml-3">{result.cipher}</span></div>

@@ -104,7 +104,7 @@ export default function ReorderPdfPages({ onResult, resultActions }) {
 
   if (showResult && result && !result.error) {
     return (
-      <div className="max-w-xl mx-auto text-center space-y-6 py-4">
+      <div className="qt-out qt-slip space-y-6 text-center">
         <button type="button" onClick={handleBackToEdit} className="btn btn-soft btn-sm">
           <ArrowLeft className="w-3.5 h-3.5" /> Back to edit
         </button>
@@ -178,7 +178,7 @@ export default function ReorderPdfPages({ onResult, resultActions }) {
             type="button"
             onClick={handleReorder}
             disabled={isUnchanged || calculating}
-            className="btn btn-primary w-full"
+            className="btn btn-primary w-full sm:w-auto sm:min-w-48"
           >
             {calculating ? (<><Loader2 className="w-4 h-4 animate-spin" /> Saving order...</>) : (<>{isUnchanged ? 'Drag pages to reorder' : 'Save New Order'}</>)}
           </button>

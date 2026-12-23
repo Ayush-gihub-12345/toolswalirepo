@@ -160,8 +160,8 @@ export default function BmiCalculator() {
 
       {result && (
         <>
-          <section className="card p-5 text-center" aria-live="polite">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+          <section className="qt-out qt-slip p-5 text-center" aria-live="polite">
+            <p className="text-muted text-sm font-semibold">
               Your BMI
             </p>
             <p
@@ -180,7 +180,7 @@ export default function BmiCalculator() {
           </section>
 
           <section className="card p-5">
-            <p className="text-muted text-xs font-semibold uppercase tracking-wide">
+            <p className="text-muted text-sm font-semibold">
               Healthy weight for your height
             </p>
             <p className="mt-1 text-xl font-bold tabular-nums">
@@ -191,7 +191,7 @@ export default function BmiCalculator() {
           </section>
 
           <section className="card p-5">
-            <p className="text-muted mb-2 text-xs font-semibold uppercase tracking-wide">
+            <p className="text-muted mb-2 text-sm font-semibold">
               BMI scale
             </p>
             <div className="flex h-3 w-full overflow-hidden rounded-full">

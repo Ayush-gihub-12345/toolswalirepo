@@ -130,10 +130,10 @@ export default function YoutubeVideoBenchmark({ onResult, initialInputs, resultA
   const medianPct = result && !result.error && result.maxViews > 0 ? (result.medianViews / result.maxViews) * 100 : 0;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>YouTube video URL or ID</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ" className={inputClass} />
@@ -146,7 +146,7 @@ export default function YoutubeVideoBenchmark({ onResult, initialInputs, resultA
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="rounded-xl p-5 text-center" style={{ backgroundColor: result.percentVsMedian >= 0 ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)' }}>
               <p className="text-sm text-muted mb-1">Performance vs. Channel Recent Average</p>
               <p className="text-2xl font-bold" style={{ color: result.percentVsMedian >= 0 ? '#10b981' : '#ef4444' }}>
@@ -155,7 +155,7 @@ export default function YoutubeVideoBenchmark({ onResult, initialInputs, resultA
               <p className="text-xs text-muted mt-1">{result.percentVsMedian >= 0 ? 'above' : 'below'} this channel's median of its last {result.sampleSize} videos</p>
             </div>
 
-            <div className="rounded-xl bg-[var(--surface-2)] p-4">
+            <div className="qt-part">
               <p className="text-sm text-muted mb-3">Views: Min → Median → Max (last {result.sampleSize})</p>
               <div className="relative h-3 rounded-full bg-[var(--surface-2)] overflow-hidden">
                 <div className="absolute top-0 bottom-0 w-0.5 bg-[color-mix(in_srgb,var(--fg)_40%,transparent)]" style={{ left: `${medianPct}%` }} />
@@ -169,12 +169,12 @@ export default function YoutubeVideoBenchmark({ onResult, initialInputs, resultA
               <p className="text-xs text-muted mt-2">Red marker = this video's view count.</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">{result.percentile}th</p>
                 <p className="text-sm text-muted">Percentile rank</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-4 text-center">
+              <div className="qt-fact">
                 <p className="text-lg font-bold text-[var(--fg)] tabular-nums">
                   {result.percentEngagementVsMedian !== null ? `${result.percentEngagementVsMedian > 0 ? '+' : ''}${result.percentEngagementVsMedian.toFixed(0)}%` : '—'}
                 </p>

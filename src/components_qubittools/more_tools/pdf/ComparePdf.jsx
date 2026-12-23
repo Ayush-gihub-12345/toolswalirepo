@@ -127,7 +127,7 @@ export default function ComparePdf({ onResult, resultActions }) {
 
   if (showResult && result && !result.error) {
     return (
-      <div className="max-w-2xl mx-auto space-y-6 py-4">
+      <div className="qt-out qt-slip space-y-5">
         <div className="text-center space-y-4">
           <button type="button" onClick={handleBackToEdit} className="btn btn-soft btn-sm">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to edit
@@ -176,7 +176,7 @@ export default function ComparePdf({ onResult, resultActions }) {
   }
 
   return (
-    <div className="space-y-5 max-w-xl mx-auto">
+    <div className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <FileSlot label="First PDF" file={fileA} onFile={setFileA} dragOver={dragOverA} setDragOver={setDragOverA} />
         <FileSlot label="Second PDF" file={fileB} onFile={setFileB} dragOver={dragOverB} setDragOver={setDragOverB} />
@@ -194,7 +194,7 @@ export default function ComparePdf({ onResult, resultActions }) {
         type="button"
         onClick={handleCompare}
         disabled={!fileA || !fileB || calculating}
-        className="btn btn-primary w-full"
+        className="btn btn-primary w-full sm:w-auto sm:min-w-48"
       >
         {calculating ? (<><Loader2 className="w-4 h-4 animate-spin" /> Comparing...</>) : (<>Compare PDFs</>)}
       </button>

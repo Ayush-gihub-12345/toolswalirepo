@@ -207,10 +207,10 @@ export default function YoutubeChannelAnalyzer({ onResult, initialInputs, result
   const trendColor = result?.trend?.direction === 'up' ? '#10b981' : result?.trend?.direction === 'down' ? '#ef4444' : '#6b7280';
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <div>
             <label className={labelClass}>Channel @handle, URL, ID, or name</label>
             <input type="text" value={input} onChange={e => setInput(e.target.value)} placeholder="@mkbhd" className={inputClass} />
@@ -224,7 +224,7 @@ export default function YoutubeChannelAnalyzer({ onResult, initialInputs, result
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-4">
+          <div className="qt-sheet">
             <div className="flex items-center gap-3">
               {result.avatar && <img src={result.avatar} alt="" className="w-14 h-14 rounded-full object-cover shrink-0" />}
               <div className="min-w-0">
@@ -236,17 +236,17 @@ Joined {result.publishedAt}
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
+            <div className="qt-facts">
+              <div className="qt-fact">
                 <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{result.hiddenSubs ? 'Hidden' : `≈${formatCount(result.subscribers)}`}</p>
                 <p className="text-sm text-muted">Subscribers</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
+              <div className="qt-fact">
                 <Eye className="w-4 h-4 mx-auto mb-1" style={{ color: '#FF0000' }} />
                 <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{formatCount(result.totalViews)}</p>
                 <p className="text-sm text-muted">Total views</p>
               </div>
-              <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
+              <div className="qt-fact">
                 <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{result.totalVideos}</p>
                 <p className="text-sm text-muted">Videos</p>
               </div>
@@ -255,20 +255,20 @@ Joined {result.publishedAt}
             {result.sampleSize > 0 && (
               <>
                 <p className="text-sm text-muted px-1">Last {result.sampleSize} uploads</p>
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
+                <div className="qt-facts">
+                  <div className="qt-fact">
                     <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{result.avgViews !== null ? formatCount(result.avgViews) : '—'}</p>
                     <p className="text-sm text-muted">Avg views</p>
                   </div>
-                  <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
+                  <div className="qt-fact">
                     <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{result.medianViews !== null ? formatCount(result.medianViews) : '—'}</p>
                     <p className="text-sm text-muted">Median views</p>
                   </div>
-                  <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
+                  <div className="qt-fact">
                     <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{result.uploadFrequencyDays !== null ? `${result.uploadFrequencyDays.toFixed(1)}d` : '—'}</p>
                     <p className="text-sm text-muted">Days between uploads</p>
                   </div>
-                  <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
+                  <div className="qt-fact">
                     <p className="text-sm font-bold text-[var(--fg)] tabular-nums">{formatDuration(result.totalWatchTime)}</p>
                     <p className="text-sm text-muted">Sample watch time</p>
                   </div>
@@ -309,7 +309,7 @@ Joined {result.publishedAt}
                 )}
 
                 {(result.standoutVideos?.length > 0 || result.underperformers?.length > 0) && (
-                  <div className="rounded-xl bg-[var(--surface-2)] p-3 space-y-2.5">
+                  <div className="qt-part space-y-2.5">
                     <p className="text-sm text-muted">Statistical outliers vs. this channel's own baseline (z-score)</p>
                     {result.standoutVideos?.map(v => (
                       <div key={v.id} className="flex items-center gap-2.5">
@@ -339,7 +339,7 @@ z={v.z.toFixed(1)}
                 )}
 
                 {result.mostViewed && (
-                  <div className="rounded-xl bg-[var(--surface-2)] p-3">
+                  <div className="qt-part">
                     <p className="text-sm text-muted mb-2">Top performing recent video</p>
                     <div className="flex items-center gap-3">
                       {result.mostViewed.thumbnail && <img src={result.mostViewed.thumbnail} alt="" className="w-20 h-12 rounded-lg object-cover shrink-0" />}

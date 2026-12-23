@@ -1,5 +1,6 @@
 "use client";
 
+import Result from "../Result.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { b64Decode, b64Encode, formatJson, minifyJson, urlDecode, urlEncode } from "@/lib/qubit/encode.js";
@@ -21,19 +22,19 @@ export function JsonFormatter() {
   const valid = useMemo(() => (text.trim() ? formatJson(text).ok : null), [text]);
   return (
     <div className="grid gap-5">
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label="Your JSON"><textarea className={textareaCls} style={{ minHeight: 360 }} value={text} onChange={(e) => setText(e.target.value)} placeholder='{"name": "QubitTools", "tools": 20}' spellCheck={false} /></Field>
-        <Field label="Result"><textarea className={textareaCls} style={{ minHeight: 360 }} value={out} readOnly spellCheck={false} /></Field>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn btn-primary" onClick={() => apply(() => formatJson(text, indent))}>Beautify</button>
         <button type="button" className="btn btn-soft" onClick={() => apply(() => minifyJson(text))}>Minify</button>
         <Segmented label="Indent" value={indent} onChange={setIndent} options={[{ value: 2, label: "2 spaces" }, { value: 4, label: "4 spaces" }, { value: "tab", label: "Tab" }]} />
-        <CopyButton text={out} label="Copy result" />
-        <button type="button" className="btn btn-ghost btn-sm" disabled={!out} onClick={() => saveBlob(new Blob([out], { type: "application/json" }), "data.json")}>Download</button>
         {valid !== null && <span className={`badge ${valid ? "badge-brand" : ""}`} style={valid ? undefined : { background: "#e5484d22", color: "#b42318" }}>{valid ? "Valid JSON" : "Not valid yet"}</span>}
       </div>
       <ErrorNote>{err}</ErrorNote>
+      <Result actions={<div className="flex flex-wrap gap-2"><CopyButton text={out} label="Copy result" /><button type="button" className="btn btn-soft btn-sm" disabled={!out} onClick={() => saveBlob(new Blob([out], { type: "application/json" }), "data.json")}>Download</button></div>}>
+        <textarea aria-label="Result" className={`${textareaCls} qt-bare`} style={{ minHeight: 320 }} value={out} readOnly spellCheck={false} placeholder="The tidy JSON appears here" />
+      </Result>
     </div>
   );
 }
@@ -56,12 +57,11 @@ export function Base64Tool() {
         <Segmented label="Type" value={kind} onChange={setKind} options={[{ value: "base64", label: "Base64" }, { value: "url", label: "URL text" }]} />
         <Segmented label="Direction" value={dir} onChange={setDir} options={[{ value: "encode", label: "Encode" }, { value: "decode", label: "Decode" }]} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="qt-flow">
         <Field label={dir === "encode" ? "Plain text" : "Encoded text"}><textarea className={textareaCls} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} placeholder={dir === "encode" ? "Hello, नमस्ते" : "SGVsbG8="} /></Field>
-        <Field label="Result"><textarea className={textareaCls} value={out} readOnly spellCheck={false} /></Field>
+        <Result actions={<CopyButton text={out} label="Copy result" />}><textarea aria-label="Result" className={`${textareaCls} qt-bare`} value={out} readOnly spellCheck={false} /></Result>
       </div>
       <div className="flex flex-wrap gap-2">
-        <CopyButton text={out} label="Copy result" />
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setText(out); setDir(dir === "encode" ? "decode" : "encode"); }} disabled={!out}>Swap</button>
       </div>
       <ErrorNote>{err}</ErrorNote>
@@ -115,7 +115,7 @@ export function QrCode() {
   const png = async () => saveBlob(await toBlob(canvas.current, "image/png"), "qr-code.png");
   const svg = () => qrRef.current && saveBlob(new Blob([qrSvg(qrRef.current, dark, light, 4)], { type: "image/svg+xml" }), "qr-code.svg");
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+    <div className="qt-flow">
       <div className="grid content-start gap-5">
         <Field label="Link or text"><textarea className={textareaCls} style={{ minHeight: 120 }} value={text} onChange={(e) => setText(e.target.value)} placeholder="https://example.com" /></Field>
         <Panel title="Style">
@@ -130,7 +130,7 @@ export function QrCode() {
         </Panel>
         <ErrorNote>{err}</ErrorNote>
       </div>
-      <div className="card grid content-start justify-items-center gap-4 p-5 lg:sticky lg:top-24">
+      <div className="qt-out grid content-start justify-items-center gap-4 p-5">
         <canvas ref={canvas} className="aspect-square w-full max-w-[300px] rounded-xl border border-[var(--line)]" style={{ imageRendering: "pixelated" }} aria-label="QR code preview" />
         <div className="flex flex-wrap justify-center gap-2">
           <button type="button" className="btn btn-primary" onClick={png} disabled={!text || !!err}>Download PNG</button>

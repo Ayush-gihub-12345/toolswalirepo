@@ -81,10 +81,10 @@ export default function RandomQuoteGenerator({ onResult, initialInputs, resultAc
   }, [result]);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-2">
-      <div className="card p-5" onKeyDown={handleContainerEnter}>
+    <div className="qt-flow">
+      <div className="card qt-ask" onKeyDown={handleContainerEnter}>
         <CalculatorInputHeader onSample={handleSample} />
-        <div className="space-y-4 mt-4">
+        <div className="qt-fields mt-4">
           <OptionDropdown label="Category" options={CATEGORIES} value={category} onChange={setCategory} />
           <div>
             <label className={labelClass}>Number of quotes</label>
@@ -98,9 +98,9 @@ export default function RandomQuoteGenerator({ onResult, initialInputs, resultAc
         {calculating ? (
           <CalculatorResultSkeleton />
         ) : result && !result.error ? (
-          <div className="space-y-3">
+          <div className="qt-sheet">
             {result.quotes.map((q, i) => (
-              <div key={i} className="rounded-xl bg-[var(--surface-2)] p-4">
+              <div key={i} className="qt-part">
 
                 <p className="text-sm text-[var(--fg)] italic leading-relaxed">"{q.text}"</p>
                 <p className="text-xs text-muted mt-2">— {q.author}</p>
