@@ -6,6 +6,6 @@ export function like(all, id, base, { set = {}, units, order, solve } = {}) {
   all[id] = {
     ...b, solve, units, in: b.in.map(start),
     out: order ? order.map((n) => b.out[n]) : b.out,
-    calc: order ? (a) => { const r = b.calc(a); return order.map((n) => r[n]); } : b.calc,
+    calc: order ? (a, see) => { const r = b.calc(a, see); return order.map((n) => r[n]); } : b.calc,
   };
 }

@@ -7,6 +7,10 @@ import ExampleButton from "@/components_qubittools/ExampleButton";
 import FavButtons from "@/components/fav/FavButtons";
 import { RecordRecent } from "@/components/qubittools/Workbench";
 import RecordHistory from "@/components/account/RecordHistory";
+import AnswerLoader from "@/components_qubittools/loader/AnswerLoader";
+import ScreenWorking from "@/components_qubittools/calc/ScreenWorking";
+import { SCREEN } from "@/components_qubittools/calc/older-steps.js";
+import { isCalculator, sceneOf, wordsOf } from "@/lib/qubit/loader-scene.js";
 import ShareResult, { SharedNote } from "@/components/account/ShareResult";
 import { THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { aliasOf, allToolsIn, anyTool } from "@/lib/qubit-tools-all";
@@ -88,6 +92,8 @@ export default async function ToolPage({ params }) {
     <div className="container-bq max-w-6xl py-6 sm:py-8">
       {!maintenance.on && <RecordRecent id={t.id} />}
       {!maintenance.on && <RecordHistory key={t.id} id={t.id} name={t.name} cat={t.cat} />}
+      {!maintenance.on && isCalculator(t) && <AnswerLoader key={`loader-${t.id}`} scene={sceneOf(t)} words={wordsOf(t.name)} />}
+      {!maintenance.on && SCREEN[t.id] && <ScreenWorking key={`steps-${t.id}`} id={t.id} />}
       <JsonLd data={toolJsonLd(t, faq)} />
       <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
         <Link href="/" prefetch={false} className="qt-link">All tools</Link>

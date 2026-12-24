@@ -7,7 +7,7 @@ import { CHALISA, DUAS, EIGHT, GITA, GITA_CHAPTERS, GODS, GREETINGS, GURUS, KJV,
 import { FAITH } from "./faith-specs.js";
 import "./faith.css";
 
-export default function FaithTool({ id }) { return <CreatorTool key={id} spec={FAITH[id]} />; }
+export default function FaithTool({ id }) { return <CreatorTool key={id} id={id} spec={FAITH[id]} />; }
 
 // Lists to look through: { rows, tag: column for the pills, name, big: large text, lines: [[label, column]], note }
 const at = (i) => (r) => r[i];
