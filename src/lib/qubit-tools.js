@@ -174,6 +174,7 @@ export const subsIn = (cat) => SUB_CATEGORIES.filter((x) => x.cat === cat);
 
 export const QUBIT_TOOLS = [
   // ─── PDF ─────────────────────────────────────────────────────────────
+  { id: "pdf-editor", cat: "pdf", name: "PDF editor", about: "Change text, sign, draw, highlight, add pictures and arrange pages.", icon: "penSquare", tone: "#4f46e5", keywords: "pdf editor edit pdf change text add text sign signature fill form highlight draw annotate write on pdf picture" },
   { id: "merge-pdf", cat: "pdf", name: "Merge PDF", about: "Combine PDFs in the order you want.", icon: "layers", tone: "#e5484d", keywords: "join combine" },
   { id: "split-pdf", cat: "pdf", name: "Split PDF", about: "Pull out pages, or split into one file per page.", icon: "layers", tone: "#f26a1b", keywords: "extract pages separate" },
   { id: "compress-pdf", cat: "pdf", name: "Compress PDF", about: "Shrink a PDF to a size you can email.", icon: "zap", tone: "#0e9f6e", keywords: "reduce size smaller" },
@@ -185,6 +186,7 @@ export const QUBIT_TOOLS = [
   { id: "pdf-to-jpg", cat: "pdf", name: "PDF to JPG", about: "Save every page as a sharp image.", icon: "eye", tone: "#c026d3", keywords: "image picture convert" },
 
   // ─── Image ───────────────────────────────────────────────────────────
+  { id: "image-editor", cat: "image", name: "Image editor", about: "Crop, resize and colour a picture, and add text, arrows, drawings and blur.", icon: "penSquare", tone: "#db2777", keywords: "image editor photo editor edit picture add text arrow draw blur crop resize filter annotate screenshot" },
   { id: "compress-image", cat: "image", name: "Compress image", about: "Smaller JPG, PNG and WebP, same look.", icon: "zap", tone: "#16a34a", keywords: "reduce size optimize" },
   { id: "resize-image", cat: "image", name: "Resize image", about: "Set exact pixels, or scale by percent.", icon: "grid", tone: "#e5484d", keywords: "scale dimensions" },
   { id: "convert-image", cat: "image", name: "Convert image", about: "Switch between JPG, PNG and WebP.", icon: "switch", tone: "#7c3aed", keywords: "format jpeg webp png" },
@@ -376,6 +378,7 @@ export const QUBIT_TOOLS = [
   { id: "csv-formatter", cat: "csv", name: "CSV formatter", about: "Tidy a CSV: one separator, steady quotes, clean line endings.", icon: "sparkles", tone: "#7c3aed", keywords: "csv formatter beautify clean normalize quotes delimiter line endings trim" },
   { id: "csv-validator", cat: "csv", name: "CSV validator", about: "Find rows with the wrong number of values, broken quotes and blank rows.", icon: "shield", tone: "#16a34a", keywords: "csv validator check errors broken rows quotes columns lint" },
   { id: "csv-editor", cat: "csv", name: "CSV editor", about: "Edit cells, rows and columns of a CSV, sort it and save it again.", icon: "penSquare", tone: "#d97706", keywords: "csv editor edit cells rows columns sort find replace online" },
+  { id: "csv-excel-cleaner", cat: "csv", name: "CSV and Excel clean-up: names, case, phones and dates", about: "Pick columns, rows or cells and fix capitals, spaces, names, phones, emails and dates, with a preview before anything changes.", icon: "list", tone: "#16a34a", keywords: "csv excel cleaner change case column row uppercase lowercase proper name standard format phone date email trim spaces data cleaning xlsx" },
   { id: "csv-to-json", cat: "csv", name: "CSV to JSON", about: "Turn a CSV into a JSON list you can copy or download.", icon: "switch", tone: "#e5484d", keywords: "csv to json convert objects array" },
   { id: "json-to-csv", cat: "csv", name: "JSON to CSV", about: "Turn a JSON list of objects into a CSV, with nested fields spread out.", icon: "switch", tone: "#0891b2", keywords: "json to csv convert flatten nested array objects" },
   { id: "csv-to-xml", cat: "csv", name: "CSV to XML", about: "Turn each CSV row into an XML element.", icon: "switch", tone: "#7c3aed", keywords: "csv to xml convert elements" },

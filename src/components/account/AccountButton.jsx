@@ -9,13 +9,15 @@ import Icon from "@/components/Icon";
 import { isAdmin } from "@/components/admin/is-admin";
 import { firebaseEnabled, getFirebaseAuth } from "@/lib/firebase";
 import { useAccount } from "./use-account";
+import { useFavs } from "@/lib/favs";
 import { flush, useHistory } from "./history-client";
 import { Avatar, Calculation } from "./parts";
 
 function Menu({ account, close, admin }) {
   const { user } = account, { entries } = useHistory(account), pathname = usePathname() || "/";
+  const pinned = (useFavs().list || []).filter((x) => x.kind === "tool" && x.save).slice(0, 5);
   const signOut = async () => { await flush(user); await getFirebaseAuth().signOut(); close(); };
-  const links = [...(user ? [["/account", "grid", "Dashboard"]] : []), ["/history", "clock", "History"], ...(user ? [["/account#pinned", "bookmark", "Pinned tools"]] : []), ...(admin ? [["/admin", "gauge", "Admin"]] : [])];
+  const links = [...(user ? [["/account", "grid", "Dashboard"]] : []), ["/history", "clock", "History"], ...(admin ? [["/admin", "gauge", "Admin"]] : [])];
   return (
     <>
       {user ? (
@@ -28,6 +30,11 @@ function Menu({ account, close, admin }) {
       )}
       {entries?.length > 0 && (
         <section aria-labelledby="qa-last"><h2 id="qa-last">Last calculations</h2><ul>{entries.slice(0, 3).map((e) => <Calculation key={e.id} e={e} compact />)}</ul></section>
+      )}
+      {pinned.length > 0 && (
+        <section aria-labelledby="qa-menu-pins"><h2 id="qa-menu-pins">Pinned tools</h2>
+          {pinned.map((p) => <Link key={p.key} href={`/${p.href.split("/").pop()}`} prefetch={false} onClick={close} className="qa-link"><Icon name="bookmark" size={18} /><span className="truncate">{p.title}</span></Link>)}
+        </section>
       )}
       <nav aria-label="Your pages">
         {links.map(([href, icon, label]) => <Link key={href} href={href} prefetch={false} onClick={close} aria-current={pathname === href ? "page" : undefined} className="qa-link"><Icon name={icon} size={18} />{label}</Link>)}

@@ -38,11 +38,16 @@ export default function Workbench() {
   const pinned = (list || []).filter((x) => x.kind === "tool" && x.save).map((x) => byId.get(x.href.split("/").pop())).filter(Boolean);
   const used = recent.map((id) => byId.get(id)).filter((t) => t && !pinned.includes(t));
   if (!pinned.length && !used.length) return null;
-  const items = [...pinned, ...used].slice(0, 6);
-  return (
-    <nav className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm" aria-label="Tools you used last">
-      <span className="text-[var(--muted)]">Used last</span>
+  const line = (label, items) => items.length > 0 && (
+    <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+      <span className="text-[var(--muted)]">{label}</span>
       {items.map((t) => <Link key={t.id} href={`/${t.id}`} prefetch={false} className="qt-link inline-flex min-h-8 items-center">{t.name}</Link>)}
+    </p>
+  );
+  return (
+    <nav className="mt-5 grid gap-1 text-sm" aria-label="Your tools">
+      {line("Pinned", pinned.slice(0, 8))}
+      {line("Used last", used.slice(0, 6))}
     </nav>
   );
 }

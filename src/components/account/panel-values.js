@@ -69,7 +69,7 @@ export const isWork = (b) => b.matches(".btn-primary,[type=submit]") && WORK.tes
 export const waitsForButton = (panel) => [...panel.querySelectorAll("button.btn-primary,button[type=submit]")].some((b) => asked(b) && isWork(b));
 
 /** Whether this tool works on what is typed or picked. Tools for files, and any with a password box, do not count. */
-export const canKeep = (panel) => !panel.querySelector("input[type=password]") && !(panel.querySelector("input[type=file]") && !panel.querySelector("textarea")) && (boxes(panel).length > 0 || choices(panel).length > 0);
+export const canKeep = (panel) => !panel.querySelector("[data-editor]") && !panel.querySelector("input[type=password]") && !(panel.querySelector("input[type=file]") && !panel.querySelector("textarea")) && (boxes(panel).length > 0 || choices(panel).length > 0);
 
 /** Works the answer out after the boxes were filled in. Only sums: a button that fetches or sends something is left to the visitor. */
 export function pressWork(panel) {

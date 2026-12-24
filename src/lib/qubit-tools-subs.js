@@ -9,13 +9,13 @@ export const HEADINGS = {
   pdf: {
     pages: ["Pages", "merge-pdf split-pdf remove-pages rotate-pdf reverse-pdf-pages reorder-pdf-pages insert-blank-pages-pdf crop-pdf pdf-page-size-resizer pdf-pages-per-sheet"],
     turn: ["Convert", "jpg-to-pdf pdf-to-jpg pdf-to-text"],
-    edit: ["Edit and mark", "number-pages watermark-pdf pdf-header-footer redact-pdf flatten-pdf-forms grayscale-pdf pdf-brightness-contrast compress-pdf"],
+    edit: ["Edit and mark", "pdf-editor number-pages watermark-pdf pdf-header-footer redact-pdf flatten-pdf-forms grayscale-pdf pdf-brightness-contrast compress-pdf"],
     look: ["Check and compare", "compare-pdf pdf-word-counter pdf-metadata-editor"],
   },
   image: {
     turn: ["Convert", "convert-image image-convert-hub png-to-jpg jpg-to-png webp-to-png base64-to-image image-to-base64"],
     size: ["Resize, crop and compress", "resize-image compress-image compress-image-to-size image-cropper passport-photo-resizer social-media-image-cropper circle-crop-image round-image-corners make-image-square image-splitter-grid rotate-image"],
-    edit: ["Edit and decorate", "image-studio remove-image-background-color add-background-to-transparent-image add-watermark-to-image add-border-to-image blur-pixelate-image black-and-white-photo collage-maker meme-maker favicon-generator"],
+    edit: ["Edit and decorate", "image-editor image-studio remove-image-background-color add-background-to-transparent-image add-watermark-to-image add-border-to-image blur-pixelate-image black-and-white-photo collage-maker meme-maker favicon-generator"],
     look: ["Colours and details", "color-picker-from-image image-color-palette-extractor image-exif-viewer-remover image-print-size-dpi"],
   },
   text: {
@@ -25,7 +25,7 @@ export const HEADINGS = {
     make: ["Make and translate", "lorem-ipsum-generator acronym-generator random-quote-generator passphrase-generator text-to-speech text-to-morse-code nato-phonetic-alphabet pig-latin-translator leetspeak text-emoji-translator"],
   },
   csv: {
-    view: ["View and clean", "csv-viewer csv-editor csv-formatter csv-validator csv-duplicate-remover csv-empty-row-remover csv-filter"],
+    view: ["View and clean", "csv-viewer csv-editor csv-excel-cleaner csv-formatter csv-validator csv-duplicate-remover csv-empty-row-remover csv-filter"],
     turn: ["Convert", "csv-to-json json-to-csv csv-to-xml xml-to-csv csv-to-yaml yaml-to-csv csv-to-sql sql-to-csv csv-to-tsv csv-to-markdown-table"],
   },
   data: {

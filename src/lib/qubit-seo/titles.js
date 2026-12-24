@@ -141,6 +141,9 @@ export const CAT_META = Object.fromEntries(CATS.trim().split("\n").map((l) => { 
 
 // The tools most people look for. id | title
 const TOP = `
+pdf-editor | Free PDF editor: fix the typo, sign it, send it
+image-editor | Free image editor: crop, write, draw and hide faces
+csv-excel-cleaner | Free CSV and Excel cleaner: tame messy names and dates
 merge-pdf | Merge PDF free: many files in, one tidy PDF out
 split-pdf | Split PDF free: keep the pages you want, lose the rest
 compress-pdf | Compress PDF free: small enough to send at last

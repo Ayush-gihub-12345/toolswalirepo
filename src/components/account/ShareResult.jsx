@@ -19,11 +19,11 @@ export async function shareLink(tool, name, entry) {
     try { await navigator.share({ title: name, url }); return ""; } catch (e) { if (e?.name === "AbortError") return ""; }
   }
   try { await navigator.clipboard.writeText(url); } catch { throw new Error("The link could not be copied. Allow copying for this site and try again."); }
-  return "Link copied. It opens with your values and answer.";
+  return "Link copied";
 }
 
 export default function ShareResult({ id, name }) {
-  const [on, setOn] = useState(false), toast = useToast();
+  const [on, setOn] = useState(false), [said, setSaid] = useState(""), toast = useToast();
   useEffect(() => {
     const p = panelOf(); if (!p || skipTool(id)) return undefined;
     let frame = 0;
@@ -37,11 +37,11 @@ export default function ShareResult({ id, name }) {
   const share = async () => {
     const p = panelOf(), answer = readAnswer(p);
     if (!answer) { toast("Get an answer first, then share it.", "info"); return; }
-    try { const said = await shareLink(id, name, { in: readInputs(p), ...answer }); if (said) toast(said); } catch (e) { toast(e.message, "error"); }
+    try { setSaid(await shareLink(id, name, { in: readInputs(p), ...answer })); setTimeout(() => setSaid(""), 1800); } catch (e) { toast(e.message, "error"); }
   };
   return (
-    <button type="button" onClick={share} className="btn-ghost inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold">
-      <Icon name="share" size={16} />Share result
+    <button type="button" onClick={share} className="btn-ghost inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold" aria-live="polite">
+      <Icon name={said ? "check" : "share"} size={16} />{said || "Share result"}
     </button>
   );
 }

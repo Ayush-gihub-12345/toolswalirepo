@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Icon from "@/components/Icon";
 
 // "Load example" for tools that have no example button of their own. It shows once the tool has something to fill in,
 // and puts in sample values or a small sample file (see example-fill.js, loaded only when someone presses it).
@@ -19,7 +18,7 @@ export default function ExampleButton({ id }) {
       frame = 0; const boxes = [...p.querySelectorAll(BOX)];
       for (const b of boxes) if (b.type !== "file" && !first.has(b)) first.set(b, b.value);
       const choices = !boxes.length && [...p.querySelectorAll("[role=radiogroup],fieldset")].some((g) => g.querySelector("[role=radio],input[type=radio]") && !g.querySelector("[aria-checked=true],input:checked"));
-      setOn((boxes.length > 0 || choices) && ![...p.querySelectorAll("button")].some((b) => OWN.test(b.textContent)));
+      setOn(!p.querySelector("[data-editor=open]") && (boxes.length > 0 || choices) && ![...p.querySelectorAll("button")].some((b) => OWN.test(b.textContent)));
     };
     look();
     const watch = new MutationObserver(() => { frame ||= requestAnimationFrame(look); });
@@ -30,7 +29,7 @@ export default function ExampleButton({ id }) {
   const load = async () => { setBusy(true); try { const { fillExample } = await import("./example-fill.js"); await fillExample(panelOf(), id); } catch { /* the tool says itself what it could not read */ } setBusy(false); };
   return (
     <button type="button" onClick={load} disabled={busy} data-example className="btn-ghost inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold">
-      <Icon name="sparkles" size={16} />{busy ? "Loading…" : "Load example"}
+      <span className="qt-dot" aria-hidden="true" />{busy ? "Loading…" : "Load example"}
     </button>
   );
 }
