@@ -140,7 +140,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
           {apps && <AppMenu current={section.id} onClose={() => setApps(false)} className="animate-pop top-[calc(100%+10px)]" hrefs={{ books: mainHref, [section.id]: home }} />}
         </div>
 
-        <nav data-qt-menu aria-label="Kinds of tools" className="ms-3 hidden h-full items-stretch xl:flex">
+        <nav data-qt-menu aria-label="Kinds of tools" className="mx-7 hidden h-full min-w-0 flex-1 items-stretch justify-between xl:flex">
           {CAT_GROUPS.map((g) => (
             <button key={g.id} id={`qt-group-${g.id}`} type="button" onClick={() => { setApps(false); setGroup(group === g.id ? "" : g.id); }}
               aria-expanded={group === g.id} aria-controls={group === g.id ? "qt-group-panel" : undefined} data-here={(!group && hereGroup === g.id) || undefined} aria-label={g.tab && g.label} className="qt-tab">
