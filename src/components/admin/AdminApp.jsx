@@ -34,7 +34,7 @@ export default function AdminApp({ loginHref }) {
   }, [check]);
 
   const signIn = async () => {
-    if (loginHref) { window.location.href = `${loginHref}?next=${encodeURIComponent(window.location.href)}`; return; }
+    if (loginHref) { window.location.href = `${loginHref}?next=${encodeURIComponent(window.location.pathname)}`; return; }
     try { await signInWithPopup(getFirebaseAuth(), new GoogleAuthProvider()); }
     catch (e) { if (!/popup-closed|cancelled-popup/.test(e.code)) setState({ step: "signed-out", why: e.code === "auth/unauthorized-domain" ? "Google sign-in is not allowed on this address yet. Add it to the authorised domains in Firebase." : "Sign-in did not finish. Try again." }); }
   };

@@ -25,6 +25,9 @@ export default function SsoSync() {
       } catch { /* stays signed out here; the reader can sign in as usual */ }
     };
 
+    // Only when the shared sign-in is switched on may its cookie end a session made here.
+    const shared = () => fetch("/api/auth/sso", { cache: "no-store" }).then(async (r) => r.ok && (await r.json()).enabled !== false).catch(() => false);
+
     return auth.onAuthStateChanged(async (user) => {
       const state = decodeURIComponent(readCookie(document.cookie, STATE_COOKIE));
       const first = !restored;
@@ -34,7 +37,7 @@ export default function SsoSync() {
 
       if (user) {
         // A session restored on this address that no longer matches the others (signed out, or another account).
-        if (first && state && state !== user.uid) {
+        if (first && state && state !== user.uid && await shared()) {
           forced = true;
           await auth.signOut();
           return;
