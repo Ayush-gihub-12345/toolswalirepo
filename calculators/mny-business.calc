@@ -1,0 +1,851 @@
+@property-investing.rentals building #0369a1
+|BRRRR|Find what stays in a buy, repair, rent and refinance deal|brrrr-calculator
+p Purchase price [$] 120000; r Repairs [$] 35000; c Buying and holding costs [$] 8000; v Value after repairs [$] 210000; l New loan, share of the value [%] 75; i Loan rate a year [%] 7; n Rent a month [$] 1800; e Costs a month without the loan [$] 700
+: L = v*l/100
+: m = pmt(L,i/1200,360)
+K Money left in the deal [$] = max(0,p+r+c-L)
+A Cash back at the refinance [$] = L
+M Loan payment a month [$] = m
+F Cash flow a month [$] = n-e-m
+R Return on the money left in = p+r+c-L<=0 ? "No end: all your money is back" : `${num((n-e-m)*12/(p+r+c-L)*100,4)}% a year`
+? 5500
+|House flip profit!|Find the profit of buying, fixing and selling a house|fix-and-flip house-flipping
+p Purchase price [$] 150000; r Repairs [$] 40000; s Selling price [$] 250000; c Selling costs [%] 8; m Months you hold it 5; h Holding costs a month [$] 1500; b Buying costs [%] 2; k Your own money put in [$] 70000
+P Profit [$] = s*(1-c/100)-p*(1+b/100)-r-m*h
+R Return on your money [%] = (s*(1-c/100)-p*(1+b/100)-r-m*h)/k*100
+B Lowest selling price without a loss [$] = (p*(1+b/100)+r+m*h)/(1-c/100)
+? 29500
+|70% rule for houses!|Find the most to pay for a house you want to flip|70-percent-rule maximum-allowable-offer mao
+v Value after repairs [$] 250000; r Repairs [$] 40000; k Rule [%] 70; f Your fee if you pass the deal on [$] 0
+O Highest offer [$] = v*k/100-r-f
+? 135000
+|1% rule for rent!|Check a rental with the one percent rule|1-percent-rule-rental 2-percent-rule
+p Price with repairs [$] 200000; r Rent a month [$] 1800
+R Rent ÷ price [%] = r/p*100
+G Rent needed for 1% [$] = p/100
+t Result = r/p>=0.02 ? "Passes even the 2% rule" : r/p>=0.01 ? "Passes the 1% rule" : "Under the 1% rule"
+? 0.9
+|50% rule for rent!|Guess the cash flow of a rental in a minute|50-percent-rule
+r Rent a month [$] 1800; l Loan payment a month [$] 750
+C Cash flow a month [$] = r*0.5-l
+E Costs without the loan, about [$] = r*0.5
+? 150
+|Rental yield|Find gross and net yield of a property|gross-rental-yield net-rental-yield
+p Price [$] 250000; r Rent a month [$] 1400; c Costs a year [$] 3500; v Weeks empty a year 2
+G Gross yield [%] = r*12/p*100
+N Net yield [%] = (r*12*(52-v)/52-c)/p*100
+? 6.72
+|Holiday rental income!|Find what a short-stay rental earns|airbnb-profit short-term-rental airbnb-income
+n Price of a night [$] 120; o Nights booked [%] 65; f Site fee [%] 3; c Cleaning for each stay [$] 60; q Cleaning you charge guests [$] 50; s Nights in a stay 3; m Costs a month [$] 900
+: k = 30.4*o/100
+P Profit a month [$] = k*n*(1-f/100)-k/s*(c-q)-m
+R Income a month [$] = k*n
+Y Profit a year [$] = (k*n*(1-f/100)-k/s*(c-q)-m)*12
+? 1334.2
+|House hacking|Find your housing cost when others share the home|house-hack
+l Loan payment a month [$] 2200; t Taxes, insurance and repairs a month [$] 600; r Rent from others a month [$] 1900; w Rent you would pay elsewhere [$] 1500
+C You pay a month [$] = l+t-r
+S Better than renting by [$] = w-(l+t-r)
+? 900
+|Vacancy rate|Find how much of the year a rental is empty|vacancy-loss
+u Homes 12; d Days empty, all homes added up 150; r Rent a month [$] 1200
+V Vacancy [%] = d/(u*365)*100
+L Rent lost a year [$] = d/30.4*r
+? 3.425
+|Landlord repair fund!|Find how much to put aside for repairs|rental-maintenance capex-reserve
+v Home value [$] 250000; a Home age [years] 25; r Rent a month [$] 1600
+M Put aside a month [$] = v*(a<10 ? 0.01 : a<30 ? 0.015 : 0.02)/12
+p Share of the rent [%] = v*(a<10 ? 0.01 : a<30 ? 0.015 : 0.02)/12/r*100
+? 312.5
+|Property tax|Find the property tax on a home|property-tax-calculator millage-rate
+v Market value [$] 300000; a Taxed share of the value [%] 100; m Tax rate for each $1,000 [$] 12; e Exemption [$] 0
+T Tax a year [$] = max(0,v*a/100-e)*m/1000
+M Tax a month [$] = max(0,v*a/100-e)*m/12000
+p Of the market value [%] = max(0,v*a/100-e)*m/1000/v*100
+? 3600
+|Closing costs|Find the costs of buying a home|home-closing-costs
+p Home price [$] 350000; d Down payment [%] 10; l Lender fee [% of the loan] 1; t Title and transfer [% of the price] 0.9; f Survey, inspection and legal [$] 1800; e Tax and insurance paid ahead [$] 3000
+: L = p*(1-d/100)
+C Closing costs [$] = L*l/100+p*t/100+f+e
+K Cash to bring [$] = p*d/100+L*l/100+p*t/100+f+e
+s Closing costs ÷ price [%] = (L*l/100+p*t/100+f+e)/p*100
+? 11100
+|Seller net sheet!|Find what is left after you sell a home|home-sale-proceeds seller-closing-costs
+s Selling price [$] 400000; l Loan left [$] 220000; c Agents [%] 5.5; t Taxes and title [%] 1.5; r Repairs and gifts to the buyer [$] 4000
+N You keep [$] = s*(1-c/100-t/100)-l-r
+C Selling costs [$] = s*(c+t)/100+r
+? 148000
+|Price of land!|Find the price of land for each unit of area|land-price price-per-hectare
+p Price [$] 90000; a Area [m²] 4500
+A For a square metre [$] = p/a
+f For a square foot [$] = p/a*0.09290304
+h For an acre [$] = p/a*4046.856
+? 20
+|Home equity|Find the part of your home you own|home-equity-calculator
+v Home value [$] 400000; l All loans on it [$] 250000; k Most a lender allows [%] 80
+E Your share [$] = v-l
+p Your share [%] = (v-l)/v*100
+B You could borrow [$] = max(0,v*k/100-l)
+? 150000
+|Home appreciation|Find what a home may be worth later|house-appreciation home-value-growth
+v Value now [$] 300000; g Growth a year [%] 4; y Years 10
+F Value then [$] = v*(1+g/100)^y
+G Growth in all [$] = v*(1+g/100)^y-v
+? 444073
+|Home inflation check!|Find the yearly growth between two home prices|property-growth-rate
+a Price then [$] 180000; b Price now [$] 320000; y Years between 12
+G Growth a year [%] = ((b/a)^(1/y)-1)*100
+T Growth in all [%] = (b/a-1)*100
+? 4.912
+|Real estate depreciation!|Find the yearly tax write-off of a rental|rental-property-depreciation
+p Purchase price [$] 275000; l Land share [%] 20; i Improvements [$] 0; y Written off over {27.5 years, homes:27.5|39 years, shops and offices:39}; t Your tax rate [%] 24
+D Write-off a year [$] = (p*(1-l/100)+i)/y
+S Tax saved a year [$] = (p*(1-l/100)+i)/y*t/100
+? 8000
+|1031 exchange|Find the tax you put off by swapping a property|like-kind-exchange
+s Selling price [$] 500000; c Selling costs [$] 30000; b What it cost you, less write-offs [$] 250000; n Price of the new property [$] 480000; t Tax rate on the gain [%] 20
+G Gain [$] = s-c-b
+X Taxed now [$] = clamp(s-c-n,0,max(0,s-c-b))
+T Tax put off [$] = (max(0,s-c-b)-clamp(s-c-n,0,max(0,s-c-b)))*t/100
+? 220000
+|Loan to cost!|Find loan to cost and loan to value of a build|loan-to-cost construction-loan
+c Cost of land and building [$] 800000; l Loan [$] 600000; v Value when finished [$] 1000000; r Interest rate [%] 9; m Months to build 12
+C Loan to cost [%] = l/c*100
+V Loan to value [%] = l/v*100
+I Interest while building, about [$] = l*0.55*r/100*m/12
+? 75
+|Debt yield|Find the debt yield a lender looks at|debt-yield-ratio
+n Net income of the building a year [$] 120000; l Loan [$] 1200000
+D Debt yield [%] = n/l*100
+M Largest loan at 10% [$] = n/0.1
+? 10
+|Price per door!|Compare apartment buildings by the door|apartment-price-per-unit
+p Price [$] 1800000; u Homes in the building 20; r Rent of one a month [$] 1100
+U Price for one [$] = p/u
+g Price ÷ yearly rent = p/(u*r*12)
+? 90000
+|Moving cost|Find what a move costs|moving-cost-calculator relocation-cost
+r Rooms 3; d Distance [km] 40; h Movers an hour [$] 130; k Truck and fuel for a km [$] 1.5; b Boxes and tape [$] 120
+C Cost [$] = (r*1.75+d/50)*h+d*k+b
+t Hours of work = r*1.75+d/50
+? 966.5
+|Roommate rent by room size!|Split rent by the size of each room|split-rent-by-room
+R Rent [$] 1800; a Room sizes [m²] #14, 11, 9; s Shared rooms [m²] 36
+: A = sum(a)+s
+P First room pays [$] = R*(a[0]+s/a.length)/A
+table Each pays = table(["Room","Size (m²)","Rent ($)"],a.map((x,i)=>[i+1,x,(R*(x+s/a.length)/A).toFixed(2)]))
+? 668.6
+|Buyer agent and broker fee!|Find the fee each side pays|broker-fee
+p Price [$] 350000; f Fee [%] 5; s Buyer agent's share [%] 50; k Agent keeps from their broker [%] 70
+T Fee [$] = p*f/100
+A One agent takes home [$] = p*f/100*s/100*k/100
+? 17500
+@insurance.cover shield #0f766e
+|Life insurance need!|Find how much life cover your family needs|life-insurance-calculator dime-method
+i Income a year [$] 60000; y Years to replace it 10; d Debts without the home loan [$] 15000; m Home loan [$] 200000; e School and college [$] 60000; f Funeral [$] 10000; s Savings and cover you have [$] 80000
+C Cover needed [$] = max(0,i*y+d+m+e+f-s)
+t Times your income = max(0,i*y+d+m+e+f-s)/i
+? 805000
+|Human life value!|Find what your future income is worth today|human-life-value-calculator
+i Income a year [$] 60000; o You spend on yourself [%] 30; y Years until you retire 25; g Pay rises a year [%] 3; r Return on savings [%] 6
+: k = (1+g/100)/(1+r/100)
+V Value today [$] = i*(1-o/100)*(k===1 ? y : k*(1-k^y)/(1-k))
+? 737940
+|Term or whole life!|Compare two kinds of life insurance|term-vs-whole-life buy-term-invest-the-difference
+t Term price a month [$] 35; w Whole life price a month [$] 350; y Years 20; r Return if you invest the difference [%] 6; c Cash value of whole life then [$] 90000
+: q = r/1200
+F Difference invested grows to [$] = (w-t)*((1+q)^(y*12)-1)/q
+B Better by [$] = (w-t)*((1+q)^(y*12)-1)/q-c
+? 145543
+|Disability cover need!|Find the income cover you need if you cannot work|disability-insurance income-protection
+i Income a month [$] 5000; e Must-have costs a month [$] 3800; o Other income then [$] 600; p Policy replaces at most [%] 60; s Savings [$] 12000
+C Cover a month [$] = min(i*p/100,max(0,e-o))
+g Gap a month [$] = max(0,e-o-min(i*p/100,max(0,e-o)))
+w Months your savings last = s/e
+? 3000
+|Home insurance cover!|Find the rebuild cost to insure a home for|homeowners-insurance dwelling-coverage
+a Floor area [m²] 160; c Cost to build a square metre [$] 1700; g Garage, fences and extras [$] 20000; b Things inside, share of the house [%] 50
+H Insure the house for [$] = a*c+g
+T Things inside [$] = (a*c+g)*b/100
+? 292000
+|80% rule for home claims!|Find what the insurer pays when cover is too low|coinsurance-penalty underinsurance average-clause
+v Rebuild cost [$] 400000; c Cover you have [$] 250000; l Damage [$] 100000; d Deductible [$] 1000; r Cover you must have [%] 80
+P Insurer pays [$] = max(0,min(c,l*min(1,c/(v*r/100))-d))
+Y You pay [$] = l-max(0,min(c,l*min(1,c/(v*r/100))-d))
+? 77125
+|Best deductible|Find if a higher deductible is worth it|deductible-comparison insurance-deductible
+a Low deductible [$] 500; p Its price a year [$] 1400; b High deductible [$] 1500; q Its price a year 2 [$] 1150
+Y Years without a claim to come out ahead = (b-a)/(p-q)
+S Saved a year [$] = p-q
+? 4
+|Health plan comparison!|Compare two health plans by your real yearly cost|health-insurance-comparison hdhp-vs-ppo
+c Care you expect a year [$] 4000; p Plan A price a month [$] 450; d Its deductible [$] 1000; s You pay after it [%] 20; m Most you pay a year [$] 5000; q Plan B price a month [$] 280; e Its deductible 2 [$] 3500; t You pay after it 2 [%] 10; n Most you pay a year 2 [$] 7000
+: f = (P,D,S,M)=>P*12+min(M,min(c,D)+max(0,c-D)*S/100)
+A Plan A a year [$] = f(p,d,s,m)
+B Plan B a year [$] = f(q,e,t,n)
+w Cheaper = f(p,d,s,m)<f(q,e,t,n) ? "Plan A" : "Plan B"
+? 7000
+|HSA savings|Find the tax a health savings account saves|hsa-calculator health-savings-account
+c Put in a year [$] 4000; t Income tax rate [%] 22; s Social tax saved [%] 7.65; y Years 20; r Return [%] 6; u Spent on care a year [$] 1000
+S Tax saved a year [$] = c*(t+s)/100
+F Account after that time [$] = (c-u)*((1+r/100)^y-1)*100/r
+? 1186
+|Car insurance cost check!|See how much of your income goes to car insurance|car-insurance-cost auto-insurance
+p Price a month [$] 140; c Car value [$] 9000; f Share for damage to your own car [%] 45; d Deductible [$] 1000
+Y Price a year [$] = p*12
+R Own damage cover ÷ most it can pay [%] = p*12*f/100/max(1,c-d)*100
+t Hint = p*12*f/100/max(1,c-d)>=0.1 ? "Think about dropping own damage cover" : "Own damage cover still makes sense"
+? 1680
+|Travel insurance price!|Find a fair price for travel insurance|travel-insurance-cost
+c Trip cost [$] 4000; a Age 45; k Cover {Trip and medical:0.055|Medical only:0.015|Cancel for any reason:0.085}
+P Fair price, about [$] = c*k*(a<35 ? 0.8 : a<60 ? 1 : a<70 ? 1.4 : 2)
+? 220
+|Pet insurance|Find if pet insurance is worth it|pet-insurance-calculator
+p Price a month [$] 40; d Deductible a year [$] 250; r Insurer pays [%] 80; v Vet bills you expect a year [$] 900
+N Gain or loss a year [$] = max(0,v-d)*r/100-p*12
+B Bills to break even [$] = p*12/(r/100)+d
+? 40
+|Business interruption cover!|Find the cover for a business that must close|business-interruption-insurance
+r Sales a month [$] 60000; v Costs that stop when closed [%] 45; x Extra costs a month [$] 3000; m Months to get back 4
+C Cover [$] = (r*(1-v/100)+x)*m
+? 144000
+|Workers' compensation price!|Find the yearly price from payroll and rate|workers-comp-premium
+p Payroll a year [$] 400000; r Rate for each $100 [$] 2.5; x Experience factor 0.95
+P Price a year [$] = p/100*r*x
+e For each $1,000 of pay [$] = r*x*10
+? 9500
+|No claims discount!|Find your price after years without a claim|no-claims-bonus ncb
+p Full price [$] 900; y Years without a claim {1:20|2:25|3:35|4:45|5 or more:50|0:0}
+D You pay [$] = p*(1-y/100)
+S Saved [$] = p*y/100
+? 720
+|Loss ratio of an insurer!|Read how an insurer spends its income|insurance-loss-ratio expense-ratio-insurance
+c Claims paid and expected [$] 6500000; e Costs of running it [$] 2500000; p Premiums earned [$] 10000000
+L Losses [%] = c/p*100
+E Costs [%] = e/p*100
+C Both together [%] = (c+e)/p*100
+r Result = (c+e)/p<1 ? "It earns on insurance" : "It loses on insurance"
+? 65
+@small-business.start briefcase #b45309
+|Startup cost|Add up the money you need to start|startup-costs business-startup-cost
+o One-time costs [$] #5000, 2500, 1200, 800; m Costs a month [$] 3500; n Months until it pays for itself 6; s Safety [%] 15
+T Money needed [$] = (sum(o)+m*n)*(1+s/100)
+F One-time costs [$] = sum(o)
+? 35075
+|Runway|Find how many months your cash lasts|cash-runway startup-runway
+c Cash [$] 150000; e Money out a month [$] 28000; r Money in a month [$] 12000; g Income grows a month [%] 5
+: f = (function(){ let k=c,x=r,n=0; while(k>0 && n<240){ k+=x-e; x*=1+g/100; n++; } return n; })()
+M Months without growth = e>r ? c/(e-r) : undefined
+G Months with growth = f>=240 ? "It never runs out" : String(f)
+b Burned a month now [$] = e-r
+? 9.375
+|Founder equity split!|Split a company by what each founder brings|equity-split co-founder-equity
+i Idea, 1 to 10 for each founder #7, 3; w Work, 1 to 10 for each #8, 10; m Money, 1 to 10 for each #2, 6; k Skill, 1 to 10 for each #6, 8
+: ok = need(i.length===w.length && w.length===m.length && m.length===k.length, "Give the same number of founders in every list.")
+: s = i.map((x,j)=>x*1+w[j]*3+m[j]*2+k[j]*2)
+A First founder [%] = s[0]/sum(s)*100
+table Shares = table(["Founder","Share (%)"],s.map((x,j)=>[j+1,(x/sum(s)*100).toFixed(1)]))
+? 43.52
+|Equity dilution|Find your share after new investors come in|dilution share-dilution
+s Your share now [%] 60; r Money raised [$] 1000000; v Value before the money [$] 4000000; o New option pool [%] 10
+N Your share after [%] = s*(1-r/(v+r)-o/100)
+i Investors get [%] = r/(v+r)*100
+w Your share is worth [$] = s/100*(1-r/(v+r)-o/100)*(v+r)
+? 42
+|SAFE note|Find the shares a SAFE turns into|safe-note convertible-note
+i Money put in [$] 100000; c Value cap [$] 5000000; d Discount [%] 20; v Value of the next round, before the money [$] 8000000; n Shares before the round 10000000
+: p = v/n
+: q = min(c/n,p*(1-d/100))
+S Shares = i/q
+P Price of a share for the SAFE [$] = q
+w Worth at the new price [$] = i/q*p
+? 200000
+|Stock option value for staff!|Find what your options may be worth|employee-stock-options option-value startup-options
+n Options 10000; k Price to buy each [$] 1.2; v Share price later [$] 6; t Tax [%] 30; o Vested [%] 50
+G Gain after tax [$] = n*o/100*max(0,v-k)*(1-t/100)
+C Cost to buy the vested ones [$] = n*o/100*k
+? 16800
+|Vesting schedule|Find how many shares are yours by now|vesting
+n Shares 10000; y Years to vest all 4; c Months before the first ones 12; m Months worked 18
+V Yours now = m<c ? 0 : floor(n*min(1,m/(y*12)))
+p Share of all [%] = m<c ? 0 : min(1,m/(y*12))*100
+? 3750
+|Company value by sales!|Find a first value of a business to sell|sell-my-business sde-multiple
+p Profit before your pay a year [$] 150000; k Kind {Small service:2.2|Shop or cafe:2|Online store:3|Software:5|Factory:3.5}; g Growing {Steady:1|Fast:1.25|Shrinking:0.7}; s Stock and tools [$] 20000
+V Value [$] = p*k*g+s
+? 350000
+|Franchise cost|Find the full cost and payback of a franchise|franchise-calculator
+f Franchise fee [$] 35000; b Build and tools [$] 180000; w Money to run it at first [$] 40000; s Sales a year [$] 700000; r Fees to the brand [%] 9; m Profit before those fees [%] 22
+T Cost to open [$] = f+b+w
+P Profit a year [$] = s*(m-r)/100
+Y Years to earn it back = (f+b+w)/(s*(m-r)/100)
+? 255000
+|Food truck profit!|Find what a food truck earns|food-truck
+c Customers a day 90; a Spent by each [$] 12; f Cost of food [%] 30; d Days open a month 22; m Costs a month: staff, spot, fuel [$] 9000
+P Profit a month [$] = c*a*(1-f/100)*d-m
+B Customers a day to break even = ceil(m/d/(a*(1-f/100)))
+? 7632
+|Restaurant food cost!|Find the menu price from the cost of a dish|menu-price food-cost-percentage recipe-cost
+c Cost of the food [$] 4.2; t Food cost you want [%] 30; p Your menu price [$] 13
+M Menu price [$] = c/(t/100)
+f Food cost at your price [%] = c/p*100
+g Left from each plate [$] = p-c
+? 14
+|Bar drink cost!|Find the cost and price of a pour|pour-cost liquor-cost drink-pricing
+b Bottle price [$] 24; v Bottle [mL] 750; s Pour [mL] 45; x Mixer and garnish [$] 0.4; t Cost you want [%] 20
+P Drink price [$] = (b/(v/s)+x)/(t/100)
+c Cost of a drink [$] = b/(v/s)+x
+n Pours in a bottle = floor(v/s)
+? 9.2
+|Table turnover|Find how much a restaurant earns for each seat|restaurant-revenue revpash
+s Seats 60; g Guests a day 150; a Spent by each [$] 25; h Hours open 10
+T Table turns a day = g/s
+R Sales a day [$] = g*a
+h1 For each seat an hour [$] = g*a/(s*h)
+? 2.5
+|Salon and service price!|Find the price of a service from time and costs|service-pricing hair-salon-pricing
+t Time [min] 60; w Pay you want an hour [$] 30; m Products used [$] 8; o Costs a month [$] 2500; h Hours booked a month 120; p Profit [%] 15
+P Price [$] = (t/60*(w+o/h)+m)*(1+p/100)
+b Lowest price [$] = t/60*(w+o/h)+m
+? 67.66
+|Handmade item price!|Find a fair price for something you make|craft-pricing etsy-pricing handmade-pricing
+m Materials [$] 8; h Hours 1.5; w Pay an hour [$] 18; o Extra costs [%] 10; k Shop multiplier 2
+W Price to shops [$] = (m+h*w)*(1+o/100)
+R Price to buyers [$] = (m+h*w)*(1+o/100)*k
+? 38.5
+|Cleaning job price!|Find the price of a cleaning job|cleaning-business-pricing house-cleaning-price janitorial-bid
+a Floor area [m²] 120; s Speed [m² an hour] 40; w Pay an hour [$] 18; o Costs and products [%] 25; p Profit [%] 25; n Times a month 4
+J Price of a visit [$] = a/s*w*(1+o/100)*(1+p/100)
+M Price a month [$] = a/s*w*(1+o/100)*(1+p/100)*n
+t Hours for a visit = a/s
+? 84.38
+|Lawn mowing business!|Find what a mowing round earns|lawn-care-business
+l Lawns a week 25; p Price of each [$] 45; t Time for each with driving [min] 50; c Fuel and wear for each [$] 7; w Weeks a season 30
+P Profit a season [$] = l*(p-c)*w
+h Earned an hour [$] = (p-c)/(t/60)
+? 28500
+|Photography price!|Find what to charge for a photo job|photography-pricing wedding-photographer-price
+s Hours of photos 6; e Hours of editing 12; w Pay you want an hour [$] 45; g Gear and studio a year [$] 6000; n Jobs a year 40; x Album, travel and helper [$] 250; p Profit [%] 15
+P Price [$] = ((s+e)*w+g/n+x)*(1+p/100)
+? 1391.5
+|Vending machine profit!|Find what a vending machine earns|vending-machine
+n Items sold a day 25; p Price [$] 1.75; c Cost of an item [$] 0.75; r Rent or share of sales [%] 10; m Machine price [$] 3500; v Visits and fuel a month [$] 60
+P Profit a month [$] = n*30*(p*(1-r/100)-c)-v
+M Months to pay for the machine = m/(n*30*(p*(1-r/100)-c)-v)
+? 558.75
+|Laundromat profit!|Find the income of a coin laundry|laundromat-calculator
+w Washers 16; t Loads a day for each 3.5; p Price of a load, wash and dry [$] 6; c Water, power and gas [%] 25; m Rent and staff a month [$] 5500
+P Profit a month [$] = w*t*p*30.4*(1-c/100)-m
+S Sales a month [$] = w*t*p*30.4
+? 2160.8
+|Gym members to break even!|Find the members a gym needs|gym-break-even membership-break-even
+f Costs a month [$] 18000; p Price a month [$] 45; v Cost of each member [$] 5; l Members who leave a month [%] 4; m Members now 400
+B Members needed = ceil(f/(p-v))
+P Profit a month now [$] = m*(p-v)-f
+N New members a month just to stay level = ceil(m*l/100)
+? 450
+|Event ticket price!|Find the ticket price that pays for an event|event-budget ticket-pricing
+f Fixed costs [$] 8000; v Cost of each guest [$] 15; g Guests 200; s Sponsors pay [$] 2000; p Profit you want [$] 2000; c Card fee [%] 3
+T Ticket price [$] = ((f+v*g-s+p)/g)/(1-c/100)
+B Guests to break even at that price = ceil((f-s)/(((f+v*g-s+p)/g)/(1-c/100)*(1-c/100)-v))
+? 56.7
+|Crowdfunding goal!|Find the goal that covers all costs|kickstarter-goal
+c Cost to make each [$] 25; n Backers 400; s Shipping for each [$] 8; f Fixed costs [$] 6000; q Site and card fees [%] 8; p Price of a reward [$] 60
+G Goal [$] = (c*n+s*n+f)/(1-q/100)
+L Left over [$] = p*n*(1-q/100)-(c*n+s*n+f)
+? 20870
+|Print on demand profit!|Find what you earn on a printed shirt|print-on-demand t-shirt-profit
+p Price [$] 25; b Base cost [$] 11; s Shipping you pay [$] 4; f Shop fee [%] 6.5; c Card fee [%] 3; x Fixed fee [$] 0.45; a Ads for each sale [$] 2
+P Profit [$] = p*(1-(f+c)/100)-b-s-x-a
+m Margin [%] = (p*(1-(f+c)/100)-b-s-x-a)/p*100
+? 5.175
+|Subscription box!|Find the profit of a subscription box|subscription-box-pricing
+p Price a month [$] 35; g Goods in the box [$] 12; b Box and packing [$] 3; s Shipping [$] 7; f Card fees [%] 3.5; l Members who leave a month [%] 8; a Cost to win a member [$] 30
+M Left from each box [$] = p*(1-f/100)-g-b-s
+L A member brings in all [$] = (p*(1-f/100)-g-b-s)/(l/100)
+r Value ÷ cost of a member = (p*(1-f/100)-g-b-s)/(l/100)/a
+? 11.775
+|Wholesale price|Find shop and wholesale prices from cost|wholesale-pricing msrp retail-price
+c Cost to make [$] 10; w Your margin [%] 50; r Shop's margin [%] 50
+W Wholesale price [$] = c/(1-w/100)
+R Shop price [$] = c/(1-w/100)/(1-r/100)
+? 20
+|Consignment|Split a sale between owner and shop|consignment-split
+p Selling price [$] 80; s Shop keeps [%] 40; f Fee for each item [$] 1
+O Owner gets [$] = p*(1-s/100)-f
+S Shop gets [$] = p*s/100+f
+? 47
+|Late payment interest!|Find interest on an unpaid invoice|late-fee invoice-interest
+a Invoice [$] 2500; r Interest a year [%] 8; d Days late 45; f Fixed fee [$] 40
+I Interest [$] = a*r/100*d/365
+T Total to pay [$] = a*(1+r/100*d/365)+f
+? 24.66
+|Early payment discount!|Find what a 2/10 net 30 offer is worth|2-10-net-30 trade-discount
+d Discount [%] 2; e Days to get it 10; n Days without it 30; a Invoice [$] 5000
+R Same as a yearly rate of [%] = ((1+d/(100-d))^(365/(n-e))-1)*100
+s Simple yearly rate [%] = d/(100-d)*365/(n-e)*100
+S Saved [$] = a*d/100
+? 44.59
+|Invoice factoring|Find the cost of selling your invoices|factoring-fee
+a Invoice [$] 10000; v Paid up front [%] 85; f Fee for 30 days [%] 3; d Days until the client pays 45
+F Fee [$] = a*f/100*ceil(d/30)
+U Paid up front [$] = a*v/100
+R Paid later [$] = a*(1-v/100)-a*f/100*ceil(d/30)
+y Same as a yearly rate of [%] = f*ceil(d/30)/(v)*365/d*100
+? 600
+|Merchant cash advance!|Find the real cost of a cash advance|factor-rate cash-advance-cost
+a You get [$] 20000; f Factor rate 1.3; d Paid each day [$] 200
+C You pay back [$] = a*f
+n Days to pay it = a*f/d
+y Same as a yearly rate of, about [%] = (a*f-a)/a/(a*f/d/252)*2*100
+? 26000
+|Card processing fees!|Find what card payments cost your shop|credit-card-processing-fees merchant-fees stripe-fee square-fee
+s Card sales a month [$] 20000; n Payments a month 400; p Fee [%] 2.9; f Fixed fee for each [$] 0.3; m Monthly fee [$] 0
+F Fees a month [$] = s*p/100+n*f+m
+r Real rate [%] = (s*p/100+n*f+m)/s*100
+? 700
+|Price increase break-even!|Find how many buyers you can lose after a price rise|price-change-effect
+m Margin now [%] 40; p Price change [%] 10
+L Sales you can lose [%] = p/(m+p)*100
+t Meaning = p>=0 ? "With fewer lost sales you earn more" : "You need this many more sales, shown as a minus"
+? 20
+|Discount break-even!|Find the extra sales a discount needs|promotion-break-even
+m Margin [%] 40; d Discount [%] 15; u Sales now a month 500
+E Extra sales needed [%] = d/(m-d)*100
+N Sales needed = ceil(u*m/(m-d))
+? 60
+|Conversion value of a website visitor!|Find what one visitor is worth|value-per-visitor earnings-per-click
+v Visitors a month 20000; c They buy [%] 2; a Average order [$] 60; m Margin [%] 35
+V Worth of a visitor [$] = c/100*a*m/100
+S Sales a month [$] = v*c/100*a
+? 0.42
+|Trade show return!|Find if a trade show paid off|trade-show-roi
+c Cost of the show [$] 12000; l Leads 80; w Leads that buy [%] 10; d Average deal [$] 6000; m Margin [%] 40
+R Return [%] = (l*w/100*d*m/100-c)/c*100
+p Cost of a lead [$] = c/l
+? 60
+@hr-and-payroll.pay users #7c3aed
+|Employer cost of a worker!|Find what a worker really costs|cost-of-an-employee employee-cost true-cost-of-employee
+s Pay a year [$] 50000; t Payroll taxes [%] 7.65; b Health and pension [$] 9000; i Insurance and other [%] 2; e Desk, tools and training [$] 3000
+C Cost a year [$] = s*(1+(t+i)/100)+b+e
+f Times the pay = (s*(1+(t+i)/100)+b+e)/s
+h Cost of a worked hour [$] = (s*(1+(t+i)/100)+b+e)/1840
+? 66825
+|Cost of hiring!|Find what it costs to fill a job|cost-per-hire recruitment-cost
+a Ads and job sites [$] 1500; g Agency [$] 4000; h Hours of your team 40; w Their pay an hour [$] 35; o Travel, tests and other [$] 500; n People hired 2
+C Cost of each hire [$] = (a+g+h*w+o)/n
+? 3700
+|Cost of losing a worker!|Find what it costs when someone leaves|employee-turnover-cost
+s Pay a year [$] 50000; m Weeks the job is empty 6; t Weeks until the new one is up to speed 12; h Cost of hiring [$] 4000; n People who leave a year 5
+C Cost of each [$] = h+s/52*m*0.5+s/52*t*0.5
+Y Cost a year [$] = (h+s/52*m*0.5+s/52*t*0.5)*n
+? 12654
+|Holiday entitlement|Find paid days off for part of a year|holiday-entitlement-calculator pto-accrual annual-leave
+d Days off in a full year 25; w Days worked a week 5; f Full-time days a week 5; m Months worked this year 7; u Days already taken 6
+E Days earned = d*w/f*m/12
+L Days left = d*w/f*m/12-u
+p Earned each month = d*w/f/12
+? 14.58
+|Sick leave|Find paid sick time earned by hours worked|sick-leave-accrual
+h Hours worked 1040; r One hour earned for each 30; m Most in a year [h] 56
+S Sick hours = min(m,h/r)
+d In days of 8 hours = min(m,h/r)/8
+? 34.67
+|Severance pay|Find severance from years of service|severance-package redundancy-pay
+w Pay a week [$] 1000; y Years worked 8; k Weeks for each year 2; e Extra weeks 4; t Tax [%] 25
+S Severance [$] = w*(y*k+e)
+N After tax [$] = w*(y*k+e)*(1-t/100)
+? 20000
+|Notice period|Find your last day at work|notice-period-end last-working-day
+d Notice given on @today; n Length 30; u In {Days:1|Weeks:7|Months:0}
+L Last day = u ? longDate(day(d)+n*u) : longDate(addMonths(day(d),n))
+w Days from now = u ? n*u : addMonths(day(d),n)-day(d)
+|Shift differential|Find pay with extra for nights and weekends|shift-pay night-shift-pay
+h Pay an hour [$] 20; n Normal hours 24; e Extra-pay hours 16; p Extra [%] 15
+T Pay [$] = h*n+h*(1+p/100)*e
+x Extra earned [$] = h*p/100*e
+? 848
+|Holiday pay|Find pay for working on a public holiday|holiday-pay-calculator double-time double-time-pay
+h Pay an hour [$] 20; w Hours worked on the day 8; k Rate {Double:2|Time and a half:1.5|Double and a half:2.5}; d Paid day off as well {Yes:1|No:0}
+P Pay for the day [$] = h*w*k+d*h*8
+? 480
+|On-call pay|Find pay for being on call|standby-pay
+n Nights on call 7; r Pay for each [$] 40; c Times called in 3; h Hours each time 2; p Pay an hour [$] 45
+T Pay [$] = n*r+c*h*p
+? 550
+|Piece work pay!|Find pay by the piece and the hour|piece-rate
+q Pieces 320; r Pay for a piece [$] 0.65; h Hours 10; m Lowest pay an hour [$] 15
+P Pay [$] = max(q*r,h*m)
+H Pay an hour [$] = max(q*r,h*m)/h
+? 208
+|Bonus|Find a bonus and what is left after tax|bonus-calculator bonus-after-tax bonus-tax
+s Pay a year [$] 60000; b Bonus [%] 10; f Tax held back [%] 22; o Social taxes [%] 7.65; t State tax [%] 5
+N After tax [$] = s*b/100*(1-(f+o+t)/100)
+B Bonus [$] = s*b/100
+? 3921
+|Profit sharing|Split profit between workers|profit-sharing-calculator
+p Profit shared [$] 50000; s Yearly pay of each [$] #60000, 45000, 45000, 30000
+F First person gets [$] = p*s[0]/sum(s)
+r Share of the pay [%] = p/sum(s)*100
+table Shares = table(["Person","Pay ($)","Share ($)"],s.map((x,i)=>[i+1,x,(p*x/sum(s)).toFixed(2)]))
+? 16666.7
+|Tip pool!|Share tips by hours worked|tip-pooling tip-out tip-sharing
+t Tips [$] 480; h Hours of each person #6, 8, 5, 8
+A First person gets [$] = t*h[0]/sum(h)
+R Tips an hour [$] = t/sum(h)
+table Shares = table(["Person","Hours","Tips ($)"],h.map((x,i)=>[i+1,x,(t*x/sum(h)).toFixed(2)]))
+? 106.67
+|Timesheet rounding|Round clock times to the quarter hour|time-clock-rounding
+a Start @08:53; b End @17:08; l Lunch [min] 30; r Round to [min] {15:15|5:5|6:6|10:10|1:1}
+: x = round(mins(a)/r)*r
+: y = round(mins(b)/r)*r
+H Hours = mod(y-x,1440)/60-l/60
+s Start used = clock(x)
+e End used = clock(y)
+? 7.75
+|4 day week!|Find hours and pay for a shorter week|4-day-work-week compressed-hours 4-10-schedule
+h Hours a week now 40; d New days a week 4; k Plan {Same hours, longer days:1|Fewer hours, same pay:2|Fewer hours, less pay:3}; p Pay a year [$] 50000; H Hours a day 8
+L Hours a day = k===1 ? h/d : H
+P Pay a year [$] = k===3 ? p*d*H/h : p
+R Pay an hour [$] = (k===3 ? p*d*H/h : p)/(52*(k===1 ? h : d*H))
+? 10
+|Part-time pay!|Turn a full-time salary into part-time|pro-rata-salary part-time-salary
+s Full-time pay a year [$] 48000; f Full-time hours a week 40; h Your hours a week 24
+P Your pay a year [$] = s*h/f
+M Each month [$] = s*h/f/12
+w Of full time [%] = h/f*100
+? 28800
+|Contractor or employee!|Compare a contract rate with a salary|contractor-vs-employee 1099-vs-w2 w2-to-1099
+s Salary offer [$] 90000; b Benefits worth [$] 15000; r Contract rate an hour [$] 70; h Hours you can bill a year 1800; x Extra tax and costs [%] 12
+C Contract worth [$] = r*h*(1-x/100)
+E Job worth [$] = s+b
+q Rate that matches the job [$] = (s+b)/(h*(1-x/100))
+w Better = r*h*(1-x/100)>s+b ? "The contract" : "The job"
+? 110880
+|Freelance rate|Find the hourly rate a freelancer needs|freelance-rate-calculator freelance-hourly-rate day-rate
+i Income you want a year [$] 60000; c Costs a year [$] 8000; t Tax [%] 25; w Weeks of work 46; h Hours you can bill a week 25
+R Rate an hour [$] = (i/(1-t/100)+c)/(w*h)
+D Rate a day of 8 hours [$] = (i/(1-t/100)+c)/(w*h)*8
+? 76.52
+|Project quote|Find a price for a project with room for surprises|project-pricing fixed-price-quote
+h Hours you expect 60; r Rate an hour [$] 75; b Extra for surprises [%] 20; x Things you must buy [$] 300; d Discount [%] 0
+Q Quote [$] = (h*r*(1+b/100)+x)*(1-d/100)
+l Lowest you should take [$] = h*r+x
+? 5700
+|Retainer|Find a monthly retainer for a client|retainer-fee
+h Hours a month 20; r Rate an hour [$] 90; d Discount for steady work [%] 10
+M Price a month [$] = h*r*(1-d/100)
+Y Price a year [$] = h*r*(1-d/100)*12
+? 1620
+|Self-employment tax|Find the US self-employment tax|self-employment-tax-calculator se-tax 1099-tax
+p Profit a year [$] 60000; w Pay from a job [$] 0
+: b = p*0.9235
+: s = min(b,max(0,184500-w))
+T Tax [$] = s*0.124+b*0.029+max(0,b+w-200000)*0.009
+h Half you may deduct [$] = (s*0.124+b*0.029)/2
+q Put aside each quarter for it [$] = (s*0.124+b*0.029)/4
+! For 2026: Social Security stops at $184,500.
+? 8477.7
+|Quarterly tax|Find how much tax to put aside|estimated-tax quarterly-estimated-taxes
+p Profit you expect a year [$] 60000; f Income tax rate [%] 12; s Self-employment tax [%] 14.13; t State tax [%] 5; a Paid already [$] 0
+Q Pay each quarter [$] = max(0,p*(f+s+t)/100-a)/4
+Y Tax a year [$] = p*(f+s+t)/100
+m Put aside from each $100 [$] = f+s+t
+? 4669.5
+|Work from home savings!|Find what you save without the commute|work-from-home-savings commute-cost
+d Days at home a week 3; k Commute both ways [km] 30; c Cost of a km [$] 0.35; t Time both ways [min] 70; l Lunch and coffee saved a day [$] 9; e Extra power at home a day [$] 1.5; w Weeks a year 46
+S Saved a year [$] = d*w*(k*c+l-e)
+H Hours saved a year = d*w*t/60
+? 2484
+|Raise or new job!|Compare a raise with a new offer over some years|job-offer-comparison salary-comparison
+a Pay now with the raise [$] 62000; g Yearly raise there [%] 3; b New pay [$] 70000; h Yearly raise there 2 [%] 3; x Extra costs of the new job a year [$] 2000; s Sign-on bonus [$] 3000; y Years 3
+D New job is better by [$] = sum(Array.from({length:min(60,max(0,round(y)))},(_,i)=>b*(1+h/100)^i-x-a*(1+g/100)^i))+s
+? 21727
+|Real pay after inflation!|See if your raise beat inflation|real-wage inflation-adjusted-salary
+a Pay before [$] 50000; b Pay now [$] 52000; i Prices rose by [%] 5
+R Real change [%] = (b/a/(1+i/100)-1)*100
+n Pay needed to keep up [$] = a*(1+i/100)
+? -0.952
+|Commission with levels!|Find commission that grows with sales|tiered-commission commission-tiers
+s Sales [$] 80000; a First level up to [$] 30000; p Paid on it [%] 3; b Second level up to [$] 60000; q Paid on it 2 [%] 5; r Paid above [%] 8; f Fixed pay [$] 2000
+C Commission [$] = brackets(s,[[0,p/100],[a,q/100],[b,r/100]])
+T Pay in all [$] = f+brackets(s,[[0,p/100],[a,q/100],[b,r/100]])
+? 4000
+|Draw against commission!|Find pay when an advance is taken from commission|commission-draw
+s Sales [$] 40000; r Commission [%] 6; d Advance already paid [$] 1500
+P You get now [$] = max(0,s*r/100-d)
+o Still owed [$] = max(0,d-s*r/100)
+? 900
+|Meeting time wasted!|Find what long meetings cost a team in a year|meeting-waste
+n People 8; h Hours a week in meetings 5; w Average pay an hour [$] 40; u Useful share [%] 50
+W Wasted a year [$] = n*h*w*(1-u/100)*48
+? 38400
+|Staff needed for a shift plan!|Find how many workers cover all shifts|staffing-calculator shift-coverage 24-7-coverage
+p Workers needed at once 3; h Hours open a day 24; d Days open a week 7; w Hours for each worker a week 40; a Away for holiday or illness [%] 12
+N Workers = ceil(p*h*d/w/(1-a/100))
+H Hours to cover a week = p*h*d
+? 15
+|Employee engagement score!|Find eNPS from a staff survey|enps nps net-promoter-score
+p People who said 9 or 10 45; m People who said 7 or 8 30; d People who said 0 to 6 25
+S Score = (p-d)/(p+m+d)*100
+r Result = (p-d)/(p+m+d)*100>=50 ? "Excellent" : (p-d)/(p+m+d)*100>=20 ? "Good" : (p-d)/(p+m+d)*100>=0 ? "Fair" : "Poor"
+? 20
+|Span of control!|Find how many managers a company needs|management-ratio
+e Workers 120; s Workers for each manager 8
+M First managers = ceil(e/s)
+L Levels above them = ceil(log(ceil(e/s))/log(s))
+? 15
+@personal-money.plans home #be185d
+|Latte factor|Find what a small daily habit costs over the years|daily-coffee-cost latte-factor-calculator
+c Spent a day [$] 5; d Days a week 5; y Years 20; r Return if you invest it [%] 6
+: m = c*d*52/12
+T Worth if invested [$] = m*((1+r/1200)^(y*12)-1)/(r/1200)
+s Spent in all [$] = c*d*52*y
+? 50054
+|52 week savings challenge!|Find what a weekly savings challenge adds up to|52-week-challenge money-saving-challenge
+a First week [$] 1; s More each week [$] 1; w Weeks 52
+T Saved at the end [$] = w*(2*a+(w-1)*s)/2
+l Last week [$] = a+(w-1)*s
+? 1378
+|Round-up savings!|Find what rounding up your payments saves|round-up-savings-calculator
+n Payments a month 60; a Average round-up [$] 0.5; r Return [%] 5; y Years 10
+T Saved in all [$] = n*a*((1+r/1200)^(y*12)-1)/(r/1200)
+m Saved a month [$] = n*a
+? 4658.5
+|Zero-based budget!|Give every bit of your income a job|zero-based-budget-calculator budget-planner-monthly
+i Income a month [$] 4000; c Costs a month [$] #1300, 500, 250, 200, 150; s Savings [$] 600; d Debt payments [$] 300
+L Left to give a job [$] = i-sum(c)-s-d
+p Savings share [%] = s/i*100
+? 700
+|Christmas budget|Split a Christmas budget between people|gift-budget christmas-spending
+b Budget [$] 800; p People to give to 10; f Food and trees [%] 30; m Months until Christmas 5
+G For each person [$] = b*(1-f/100)/p
+S Save a month [$] = b/m
+? 56
+|Holiday savings plan!|Find how much to save for a trip|vacation-savings trip-savings
+c Trip cost [$] 3000; h Saved already [$] 400; w Weeks until you go 30
+W Save a week [$] = max(0,c-h)/w
+m Save a month [$] = max(0,c-h)/w*52/12
+? 86.67
+|Cost of a baby!|Find what the first year of a baby costs|baby-cost first-year-baby-cost
+o First things: bed, seat, pram [$] 1500; d Nappies a month [$] 80; f Milk and food a month [$] 120; c Childcare a month [$] 800; m Months of childcare 6; x Clothes and other a month [$] 70
+Y First year [$] = o+(d+f+x)*12+c*m
+M Each month, on average [$] = (o+(d+f+x)*12+c*m)/12
+? 9540
+|Cost of a car a month!|Find what your car really costs|total-cost-of-car-ownership car-cost-per-month
+p Price [$] 25000; v Worth after some years [$] 13000; y Years you keep it 5; i Insurance a year [$] 1300; k Distance a year [km] 15000; f Fuel for 100 km [$] 10; r Repairs and tax a year [$] 900
+M Each month [$] = ((p-v)/y+i+k/100*f+r)/12
+K Each km [$] = ((p-v)/y+i+k/100*f+r)/k
+? 508.3
+|Keep or replace a car!|Find if fixing the old car is cheaper|repair-or-replace-car
+r Repair now [$] 2500; m Repairs each later year [$] 1200; v Car worth now [$] 4000; n New car price [$] 24000; w New car worth after the time [$] 13000; k New car repairs a year [$] 400; y Years 4
+O Old car costs [$] = r+m*(y-1)+v*0.6
+N New car costs [$] = n-w+k*y
+b Cheaper = r+m*(y-1)+v*0.6<n-w+k*y ? "Keep the old car" : "Buy the new car"
+? 8500
+|Buy or lease!|Compare buying and leasing a car|lease-vs-buy
+p Car price [$] 30000; d Down payment to buy [$] 3000; r Loan rate [%] 6; n Loan months 60; l Lease a month [$] 380; u Lease paid up front [$] 2500; m Lease months 36; v Car worth after the lease time [$] 18000
+: q = pmt(p-d,r/1200,n)
+: b = (p-d)*(1+r/1200)^m-q*((1+r/1200)^m-1)/(r/1200)
+B Buying costs over that time [$] = d+q*m+max(0,b)-v
+L Leasing costs [$] = u+l*m
+M Loan payment a month [$] = q
+w Cheaper = d+q*m+max(0,b)-v<u+l*m ? "Buying" : "Leasing"
+|Alimony|Find a first guess for spousal support|alimony-calculator spousal-support
+h Higher income a year [$] 90000; l Lower income a year [$] 35000; y Years married 10
+M Support a month [$] = max(0,min(0.3*h-0.2*l,0.4*(h+l)-l))/12
+n Months, about = y*12*(y<5 ? 0.2 : y<20 ? 0.4 : 0.6)
+! Uses the well-known 30% minus 20% rule. Every court has its own rules.
+? 1250
+|Child support|Find a first guess for child support by shared income|child-support-calculator
+a Your income a month [$] 4500; b Other parent's income a month [$] 3000; k Children {1:0.17|2:0.25|3:0.29|4:0.31}; t Nights with you a year 90
+S You pay a month [$] = max(0,(a+b)*k*(a/(a+b)-t/365))
+p Your share of the income [%] = a/(a+b)*100
+! Shares of income as used in several US states. Your court's own table decides.
+? 450.6
+|Divorce split!|Share what you own and owe between two people|asset-division marital-assets
+a What you own together [$] 420000; d What you owe together [$] 150000; s Your share [%] 50; k What you keep already [$] 90000
+G You still get [$] = (a-d)*s/100-k
+N All shared, net [$] = a-d
+? 45000
+|Inheritance split!|Share money between heirs by their parts|estate-division will-split
+e Money to share [$] 300000; c Costs and debts first [$] 20000; p Parts of each heir #2, 1, 1
+F First heir gets [$] = (e-c)*p[0]/sum(p)
+table Shares = table(["Heir","Parts","Money ($)"],p.map((x,i)=>[i+1,x,((e-c)*x/sum(p)).toFixed(2)]))
+? 140000
+|Funeral cost|Add up the cost of a funeral|funeral-cost-calculator
+k Kind {Burial:1|Cremation:0}; s Service and home [$] 3500; c Coffin or urn [$] 2300; g Grave and stone [$] 4000; f Flowers, notices and food [$] 900
+T Cost [$] = s+(k ? c+g : c*0.15)+f
+? 10700
+|Solar or savings account!|Compare an investment that saves money with a bank|investment-vs-savings
+c Cost [$] 8000; s Saves a year [$] 900; y Years it lasts 20; b Bank rate [%] 4
+I Saves in all [$] = s*y-c
+B Bank would give [$] = c*(1+b/100)^y-c
+r Same as a bank rate of [%] = irr([-c,...Array(clamp(round(y),1,100)).fill(s)])*100
+? 10000
+|Price in hours of work!|See how long you work for something|hours-of-work-cost
+p Price [$] 900; w Take-home pay an hour [$] 18
+H Hours of work = p/w
+D Work days of 8 hours = p/w/8
+? 50
+|Buy now, pay later!|Find the real cost of paying in parts|bnpl pay-in-4 klarna-afterpay
+p Price [$] 400; n Payments 4; f Fee for each late payment [$] 8; l Late payments 1; w Weeks between payments 2
+T You pay in all [$] = p+f*l
+e Each payment [$] = p/n
+r Same as a yearly rate of [%] = f*l/(p/2)/(n*w/52)*100
+? 408
+|Minimum wage pay!|Find pay at the lowest legal wage|minimum-wage-calculator
+w Lowest wage an hour [$] 7.25; h Hours a week 40
+Y Pay a year [$] = w*h*52
+W Pay a week [$] = w*h
+? 15080
+|Cost of living|Find the pay you need in another city|cost-of-living-calculator salary-by-city
+s Pay now [$] 60000; a Cost index of your city 100; b Cost index of the new city 125
+N Pay needed there [$] = s*b/a
+d Costs change by [%] = (b/a-1)*100
+? 75000
+|Currency trip money!|Find how much foreign money you get after fees|travel-money exchange-fee foreign-transaction-fee
+a You change [$] 500; r Rate shown 0.92; m Real rate 0.95; f Fee [$] 3
+G You get = (a-f)*r
+L Lost against the real rate [$] = a-(a-f)*r/m
+p Lost [%] = (a-(a-f)*r/m)/a*100
+? 457.24
+|Tax refund as a loan!|Find what you lose by paying too much tax ahead|tax-refund-interest
+r Tax refund [$] 3000; i Rate you could earn or pay [%] 8
+C Lost in a year [$] = r*i/100*0.55
+M More pay each month instead [$] = r/12
+? 132
+|Donation tax saving!|Find what a gift to charity costs you|charitable-donation-tax donation-tax-deduction
+d Gift [$] 1000; t Your tax rate [%] 24
+C Real cost to you [$] = d*(1-t/100)
+S Tax saved [$] = d*t/100
+? 760
+|Tithe|Find ten percent of your income|tithe-calculator tithing
+i Income [$] 3500; p Share [%] 10
+T Tithe [$] = i*p/100
+Y In a year of 12 such payments [$] = i*p/100*12
+? 350
+|Allowance for kids!|Find pocket money by age|pocket-money kids-allowance chore-pay
+a Age 9; r For each year of age a week [$] 0.75; s Save share [%] 30
+W Pocket money a week [$] = a*r
+S Saved a year [$] = a*r*52*s/100
+? 6.75
+@trading.trades trendingUp #15803d
+|Position size|Find how many shares to buy for your risk|position-sizing position-size-calculator risk-per-trade
+a Account [$] 10000; r Risk [%] 1; e Buying price [$] 50; s Stop price [$] 47
+N Shares = floor(a*r/100/abs(e-s))
+R Money at risk [$] = floor(a*r/100/abs(e-s))*abs(e-s)
+V Money in the trade [$] = floor(a*r/100/abs(e-s))*e
+? 33
+|Forex lot size!|Find the lot size for a currency trade|forex-position-size lot-size
+a Account [$] 5000; r Risk [%] 1; s Stop [pips] 25; v Value of a pip for a full lot [$] 10
+L Lots = a*r/100/(s*v)
+m Mini lots = a*r/100/(s*v)*10
+R Money at risk [$] = a*r/100
+? 0.2
+|Pip value|Find what one pip is worth|pip-value-calculator pip-calculator
+l Lots 1; k Pair {Most pairs:0.0001|Pairs with yen:0.01}; q Price of the pair 1.1; u Your account is in {The second money:1|The first money:0}
+P Value of a pip = u ? 100000*l*k : 100000*l*k/q
+? 10
+|Risk reward ratio!|Find reward, risk and the wins you need|risk-reward-calculator risk-to-reward
+e Buying price [$] 50; s Stop price [$] 47; t Goal price [$] 59
+R Reward for each 1 of risk = abs(t-e)/abs(e-s)
+w Wins needed to break even [%] = 1/(1+abs(t-e)/abs(e-s))*100
+? 3
+|Trading expectancy|Find what a trade earns on average|expectancy-calculator win-rate-trading
+w Wins [%] 45; a Average win [$] 300; b Average loss [$] 180; n Trades a year 200
+E Earned on each trade [$] = w/100*a-(1-w/100)*b
+Y In a year [$] = (w/100*a-(1-w/100)*b)*n
+p Profit factor = w*a/((100-w)*b)
+? 36
+|Kelly criterion|Find how much to put on a good bet|kelly-bet kelly-criterion-calculator
+p Chance to win [%] 55; b Win for each 1 you risk 1; f Use {Half Kelly:0.5|Full Kelly:1|Quarter Kelly:0.25}
+K Share of your money [%] = max(0,(p/100-(1-p/100)/b)*f)*100
+F Full Kelly [%] = max(0,p/100-(1-p/100)/b)*100
+? 5
+|Loss recovery!|Find the gain needed after a loss|drawdown-recovery break-even-after-loss
+l Loss [%] 40
+G Gain needed [%] = l/(100-l)*100
+? 66.67
+|Risk of ruin!|Find the chance to lose a set share of your money|risk-of-ruin-calculator
+w Wins [%] 52; r Reward for each 1 of risk 1; k Risk for each trade [%] 2; d Loss that counts as ruin [%] 30
+: e = w/100*r-(1-w/100)
+: a = e/sqrt(w/100*r^2+(1-w/100))
+R Chance [%] = e<=0 ? 100 : min(1,((1-a)/(1+a))^(d/k))*100
+? 30.1
+|Leverage|Find profit, loss and the price where a trade is closed|leverage-calculator liquidation-price
+c Your money [$] 1000; l Leverage 10; e Buying price [$] 100; x Selling price [$] 104; m Money that must stay [%] 0.5; k Trade {Long:1|Short:-1}
+P Profit or loss [$] = c*l*(x-e)/e*k
+r On your money [%] = l*(x-e)/e*k*100
+L Closed at a price of [$] = e*(1-k*(1/l-m/100))
+? 400
+|Crypto profit|Find the profit of a coin after fees|crypto-calculator bitcoin-profit
+b Buying price [$] 30000; s Selling price [$] 42000; i Money put in [$] 1000; f Fee each way [%] 0.5; t Tax on the gain [%] 0
+: q = i*(1-f/100)/b*s*(1-f/100)-i
+P Profit after tax [$] = q-max(0,q)*t/100
+r Return [%] = q/i*100
+c Coins = i*(1-f/100)/b
+? 386.03
+|Bitcoin mining|Find what a mining machine earns|mining-profitability btc-mining
+h Speed [TH/s] 200; n Network speed [EH/s] 900; p Bitcoin price [$] 90000; w Power [W] 3500; e Price of a kWh [$] 0.08; f Pool fee [%] 1; r Coins in a block 3.125
+: g = h/(n*1e6)*r*144*(1-f/100)*p
+P Profit a day [$] = g-w*24/1000*e
+G Earned a day [$] = g
+c Power cost a day [$] = w*24/1000*e
+? 2.19
+|Staking rewards|Find what staked coins earn|staking-calculator apy-crypto
+a Coins staked 32; r Reward a year [%] 4; d Days 365; c Paid out and staked again every [days] 1; p Coin price [$] 3000
+R Coins earned = a*((1+r/100*c/365)^(d/c)-1)
+v Worth today [$] = a*((1+r/100*c/365)^(d/c)-1)*p
+? 1.306
+|Dollar cost averaging!|Find the average price of regular buying|dca-calculator dollar-cost-average
+m Money each time [$] 200; p Prices on each date [$] #50, 40, 32, 45, 48
+A Average price you paid [$] = m*p.length/sum(p.map(x=>m/x))
+S Shares = sum(p.map(x=>m/x))
+r Return at the last price [%] = (sum(p.map(x=>m/x))*p[p.length-1]/(m*p.length)-1)*100
+? 41.93
+|Average down!|Find the new average price after buying more|average-down-calculator
+n Shares you have 100; p Price you paid [$] 50; m Shares to buy 100; q Price now [$] 40
+A New average [$] = (n*p+m*q)/(n+m)
+b Price must rise by [%] = ((n*p+m*q)/(n+m)/q-1)*100
+? 45
+|Dividend reinvestment|Find what dividends grow to when bought back in|drip-calculator dividend-growth
+i Money put in [$] 10000; y Dividend yield [%] 3; g Dividend growth a year [%] 5; p Price growth a year [%] 5; n Years 20
+: r = (function(){ let s=1,q=i,d=i*y/100; for(let k=0;k<min(n,100);k++){ q*=1+p/100; s+=s*d/q; d*=1+g/100; } return [s*q,s*d]; })()
+V Worth at the end [$] = r[0]
+D Dividends a year then [$] = r[1]
+|Options break-even!|Find the price where an option pays off|option-break-even option-profit
+k Option {Call:1|Put:-1}; s Strike price [$] 100; p Price you paid [$] 4; n Contracts 1; e Share price at the end [$] 110
+B Break-even price [$] = s+k*p
+P Profit [$] = (max(0,k*(e-s))-p)*100*n
+m Most you can lose [$] = p*100*n
+? 104
+|Covered call|Find the return of selling a call on your shares|covered-call-calculator
+s Share price [$] 50; k Strike price [$] 53; p Money you get for each share [$] 1.2; d Days to the end 30
+R Return if the price stays [%] = p/s*100
+M Most you can earn [%] = (k-s+p)/s*100
+b Break-even price [$] = s-p
+y Return a year if the price stays [%] = p/s*365/d*100
+? 2.4
+|Rule of 40!|Check a software company's growth and profit|rule-of-40-calculator
+g Growth of sales [%] 30; m Profit margin [%] 12
+R Score = g+m
+r Result = g+m>=40 ? "Healthy" : "Under 40"
+? 42
+|Stock price target!|Find a price target from profit and P/E|price-target
+e Profit for each share now [$] 4; g Growth a year [%] 10; y Years 3; m P/E then 18; r Return you want a year [%] 9
+T Price then [$] = e*(1+g/100)^y*m
+B Fair price today [$] = e*(1+g/100)^y*m/(1+r/100)^y
+? 95.83
+|Portfolio rebalancing|Find what to buy and sell to get back to your plan|rebalance-portfolio asset-allocation
+v Worth of each part now [$] #6000, 2500, 1500; t Plan for each [%] #50, 30, 20; a New money [$] 0
+: ok = need(v.length===t.length, "Give one plan share for each part.")
+: ok2 = need(abs(sum(t)-100)<0.01, "The plan must add up to 100%.")
+F First part: buy, or sell with a minus [$] = (sum(v)+a)*t[0]/100-v[0]
+table Trades = table(["Part","Now ($)","Plan ($)","Buy or sell ($)"],v.map((x,i)=>{ const g=(sum(v)+a)*t[i]/100; return [i+1,x,g.toFixed(2),(g-x).toFixed(2)]; }))
+? -1000
+|Stocks and bonds by age!|Find a simple split of stocks and bonds|100-minus-age age-based-asset-allocation
+a Age 35; r Rule {110 minus age:110|100 minus age:100|120 minus age:120}
+S Stocks [%] = clamp(r-a,0,100)
+B Bonds [%] = 100-clamp(r-a,0,100)
+? 75

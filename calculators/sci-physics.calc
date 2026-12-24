@@ -1,0 +1,589 @@
+@physics.motion activity #0369a1
+|Average speed for a trip in parts!|Find the average speed when the speed changes|average-speed-two-parts
+d Distance of each part [km] #60, 40; v Speed of each part [km/h] #90, 50
+: ok = need(d.length===v.length, "Give one speed for each distance.")
+A Average speed [km/h] = sum(d)/sum(d.map((x,i)=>x/v[i]))
+T Time [h] = sum(d.map((x,i)=>x/v[i]))
+? 68.18
+|Two trains meeting!|Find when and where two trains meet|two-trains-problem meeting-point
+d Distance between them [km] 300; a Speed of the first [km/h] 80; b Speed of the second [km/h] 70
+T They meet after [h] = d/(a+b)
+X The first has gone [km] = a*d/(a+b)
+? 2
+|Catch-up time!|Find when a faster car catches a slower one|catch-up-calculator overtake-time
+g Head start [km] 20; a Faster speed [km/h] 100; b Slower speed [km/h] 80
+: ok = need(a>b, "The faster speed must be higher.")
+T Time [h] = g/(a-b)
+D Distance [km] = a*g/(a-b)
+? 1
+|Overtaking distance!|Find the road you need to pass a truck|passing-distance
+v Your speed [km/h] 100; u Truck speed [km/h] 80; l Truck length [m] 16; g Gap before and after [m] 25
+: t = (l+4.5+2*g)/((v-u)/3.6)
+D Road you need [m] = v/3.6*t
+T Time [s] = t
+? 352.5
+|Vertical throw|Find how high and how long a ball flies straight up|throw-a-ball-up
+v Speed up [m/s] 15; h Starting height [m] 1.5
+H Highest point [m] = h+v^2/(2*g0)
+T Time in the air [s] = (v+sqrt(v^2+2*g0*h))/g0
+? 12.97
+|Vertical jump physics!|Find the take-off speed and power of a jump|jump-height-to-speed hang-time
+h Jump height [cm] 50; m Your weight [kg] 75
+V Take-off speed [m/s] = sqrt(2*g0*h/100)
+T Time in the air [s] = 2*sqrt(2*h/100/g0)
+P Peak power, about [W] = max(0,60.7*h+45.3*m-2055)
+? 3.13
+|Jerk|Find how fast the acceleration changes|jerk-physics
+a Acceleration at the start [m/s²] 1; b Acceleration at the end [m/s²] 4; t Time [s] 2
+J Jerk [m/s³] = (b-a)/t
+? 1.5
+|Relative velocity|Find the speed of one thing seen from another|relative-speed
+a Speed of the first [m/s] 25; b Speed of the second [m/s] 15; t Angle between their directions [°] 60
+R Relative speed [m/s] = sqrt(a^2+b^2-2*a*b*cosd(t))
+? 21.79
+|River crossing!|Find where a boat lands across a river|boat-across-a-river
+w River width [m] 100; b Boat speed [m/s] 4; r River speed [m/s] 2
+T Time to cross [s] = w/b
+D Carried downstream [m] = r*w/b
+A Aim upstream to go straight [°] = r<b ? deg(asin(r/b)) : undefined
+S Speed over the ground [m/s] = sqrt(b^2+r^2)
+? 25
+|Banked curve speed!|Find the fastest speed on a curve|maximum-speed-on-a-curve curve-speed
+r Curve radius [m] 60; m Tyre grip 0.7; b Bank angle [°] 5
+V Fastest speed [km/h] = 3.6*sqrt(r*g0*(m+tand(b))/(1-m*tand(b)))
+? 79.98
+|Loop the loop!|Find the speed and height for a loop|vertical-circle roller-coaster-loop
+r Loop radius [m] 10
+V Slowest speed at the top [m/s] = sqrt(g0*r)
+B Speed at the bottom [m/s] = sqrt(5*g0*r)
+H Start from at least [m] = 2.5*r
+? 9.9
+|Conical pendulum|Find the time for one turn of a swinging mass|conical-pendulum-calculator
+l String length [m] 1; a Angle from straight down [°] 30; m Mass [kg] 0.5
+T Time for one turn [s] = 2*PI*sqrt(l*cosd(a)/g0)
+F Pull in the string [N] = m*g0/cosd(a)
+v Speed [m/s] = sqrt(g0*l*sind(a)*tand(a))
+? 1.867
+|Rotating space station!|Find the spin that makes gravity|artificial-gravity spin-gravity
+r Radius [m] 100; g Gravity wanted [g] 1
+N Spin [rpm] = sqrt(g*g0/r)*30/PI
+v Rim speed [m/s] = sqrt(g*g0*r)
+? 2.99
+|Swing speed!|Find the speed at the bottom of a swing|pendulum-speed
+l Rope length [m] 2.5; a Angle at the top [°] 45
+V Speed at the bottom [m/s] = sqrt(2*g0*l*(1-cosd(a)))
+G You feel at the bottom [g] = 1+2*(1-cosd(a))
+? 3.79
+@physics.forces target #b45309
+|Atwood machine|Find the acceleration of two hanging weights|atwood-machine-calculator
+a First mass [kg] 5; b Second mass [kg] 3
+A Acceleration [m/s²] = abs(a-b)*g0/(a+b)
+T Pull in the rope [N] = 2*a*b*g0/(a+b)
+? 2.452
+|Block on a table and a hanging weight!|Find the acceleration of two joined masses|connected-masses modified-atwood
+a Block on the table [kg] 4; b Hanging weight [kg] 2; m Friction coefficient 0.2
+: f = b*g0>m*a*g0
+A Acceleration [m/s²] = f ? (b-m*a)*g0/(a+b) : 0
+T Pull in the rope [N] = f ? a*((b-m*a)*g0/(a+b)+m*g0) : b*g0
+? 1.961
+|Apparent weight in a lift!|Find what a scale shows in a moving lift|elevator-weight apparent-weight
+m Your mass [kg] 70; a Lift speeds up by [m/s²] 1.5; d Direction {Up:1|Down:-1}
+W The scale shows [kg] = m*(g0+d*a)/g0
+F Force from the floor [N] = m*(g0+d*a)
+? 80.71
+|Ladder against a wall!|Find if a leaning ladder slides|ladder-physics
+l Ladder length [m] 4; m Ladder mass [kg] 12; p Person [kg] 80; d Person up the ladder [m] 3; a Angle with the floor [°] 75
+F Push at the wall [N] = (m*g0*l/2+p*g0*d)*cosd(a)/(l*sind(a))
+M Friction needed at the floor = (m*l/2+p*d)*cosd(a)/(l*sind(a))/(m+p)
+? 173.5
+|Hanging sign cable!|Find the pull in a cable that holds a beam
+m Mass at the end [kg] 20; b Beam mass [kg] 5; a Cable angle [°] 35
+T Pull in the cable [N] = (m*g0+b*g0/2)/sind(a)
+C Push along the beam [N] = (m*g0+b*g0/2)/tand(a)
+? 384.7
+|Rope around a post!|Find how a rope around a post holds a load|belt-friction
+l Load [N] 5000; m Friction coefficient 0.3; n Turns 3
+H Hold with [N] = l/exp(m*2*PI*n)
+g Force is cut by [times] = exp(m*2*PI*n)
+? 17.5
+|Balance point of a seesaw!|Find where to sit to balance|seesaw-calculator balance-point
+a First person [kg] 30; d Sits from the middle [m] 2; b Second person [kg] 45
+X The second sits at [m] = a*d/b
+? 1.333
+|Tipping angle|Find when a box or van tips over|tipping-angle-calculator stability-angle
+w Width between the wheels [m] 1.5; h Centre of mass height [m] 0.9
+A Tips at a slope of [°] = deg(atan2(w/2,h))
+G Side force to tip it [g] = w/2/h
+? 39.81
+|Wind on a sign or person!|Find the push of the wind|wind-load-on-sign wind-force-on-a-person
+v Wind [km/h] 80; a Area [m²] 0.7; c Shape {Flat sign:1.2|Person:1|Ball:0.47|Streamlined:0.1}
+F Push [N] = 0.5*1.225*(v/3.6)^2*a*c
+k Same as a weight of [kg] = 0.5*1.225*(v/3.6)^2*a*c/g0
+? 254
+|Gravity between two people!|Find the pull between any two things|force-of-gravity-between-objects
+a First mass [kg] 70; b Second mass [kg] 60; r Distance [m] 1
+F Pull [µN] = Grav*a*b/r^2*1e6
+? 0.2803
+|Tidal force|Find the tide-raising pull of a moon|tidal-force-calculator
+m Mass of the moon [×10²² kg] 7.35; r Planet radius [km] 6371; d Distance [km] 384400
+A Stretch at the surface [µm/s²] = 2*Grav*m*1e22*r*1000/(d*1000)^3*1e6
+? 1.1
+@physics.work flame #dc2626
+|Climbing stairs power!|Find the power and calories of climbing stairs|stair-power
+m Your weight [kg] 70; h Height climbed [m] 12; t Time [s] 20
+P Power [W] = m*g0*h/t
+E Energy your body uses [kcal] = m*g0*h/0.22/4184
+? 411.9
+|Elastic collision|Find the speeds after a bounce|elastic-collision-calculator
+a First mass [kg] 2; u First speed [m/s] 5; b Second mass [kg] 3; v Second speed [m/s] -1
+A First speed after [m/s] = ((a-b)*u+2*b*v)/(a+b)
+B Second speed after [m/s] = ((b-a)*v+2*a*u)/(a+b)
+? -2.2
+|Inelastic collision|Find the speed when two things stick together|inelastic-collision-calculator
+a First mass [kg] 1500; u First speed [m/s] 20; b Second mass [kg] 2000; v Second speed [m/s] 0
+V Speed after [m/s] = (a*u+b*v)/(a+b)
+E Energy lost [kJ] = (a*u^2/2+b*v^2/2-(a*u+b*v)^2/(2*(a+b)))/1000
+? 8.571
+|Bounciness|Find how bouncy a ball is|coefficient-of-restitution bounce-height
+h Dropped from [cm] 200; b Bounces to [cm] 120; n Bounces 3
+E Coefficient of restitution = sqrt(b/h)
+H Height after the bounces [cm] = h*(b/h)^n
+t Energy lost at each bounce [%] = (1-b/h)*100
+? 0.7746
+|Ballistic pendulum|Find the speed of a bullet from a swing|ballistic-pendulum-calculator
+m Bullet [g] 8; b Block [kg] 2; h Block rises [cm] 8
+V Bullet speed [m/s] = (m/1000+b)/(m/1000)*sqrt(2*g0*h/100)
+? 314.4
+|Spring launcher!|Find the speed of a ball from a spring|spring-gun
+k Spring stiffness [N/m] 500; x Pushed in by [cm] 8; m Ball [g] 50
+V Speed [m/s] = x/100*sqrt(k/(m/1000))
+H Height straight up [m] = 0.5*k*(x/100)^2/(m/1000*g0)
+? 8
+|Bow energy!|Find the energy and arrow speed of a bow|bow-draw-weight
+f Draw weight [N] 200; d Draw length [m] 0.5; m Arrow [g] 25; e Efficiency [%] 75
+E Stored energy [J] = f*d/2
+V Arrow speed [m/s] = sqrt(2*f*d/2*e/100/(m/1000))
+? 50
+|Rocket momentum and water rocket!|Find the speed from water pushed out|water-rocket-calculator
+m Empty rocket [kg] 0.15; w Water [kg] 0.5; p Air pressure [bar] 4
+: q = sqrt(2*p*1e5/1000)
+V Speed, about [m/s] = q*0.8*log((m+w)/m)-g0*0.1
+u Water leaves at [m/s] = q
+|Impact force of a drop!|Find the force when something lands|drop-force landing-force
+m Mass [kg] 5; h Drop height [m] 2; d Stops over [cm] 1
+F Average force [kN] = m*g0*(h+d/100)/(d/100)/1000
+G Deceleration [g] = (h+d/100)/(d/100)
+? 9.856
+|Airbag and seat belt!|Find the force on you in a crash|seat-belt-force
+v Speed [km/h] 50; m Your weight [kg] 75; d You stop over [cm] 60
+F Average force [kN] = m*(v/3.6)^2/(2*d/100)/1000
+G Deceleration [g] = (v/3.6)^2/(2*d/100)/g0
+? 12.06
+|Energy in food and fuel!|Compare the energy in foods, fuels and batteries|energy-density-comparison
+m Mass [kg] 1; k Kind {Petrol:46|Diesel:45.5|Wood:16|Coal:27|Hydrogen:120|Lithium battery:0.72|Sugar:17|Fat:37|TNT:4.2|Uranium-235:79500000}
+E Energy [MJ] = m*k
+W In kWh [kWh] = m*k/3.6
+? 46
+@physics.rotation rewind #7c3aed
+|Rolling race!|Find which shape rolls down fastest|rolling-down-an-incline
+h Height [m] 1; a Slope [°] 20; k Shape {Solid ball:0.4|Solid cylinder:0.5|Hollow ball:0.6667|Ring:1|Sliding block:0}
+V Speed at the bottom [m/s] = sqrt(2*g0*h/(1+k))
+T Time [s] = 2*h/sind(a)/sqrt(2*g0*h/(1+k))
+? 3.743
+|Ice skater spin!|Find the spin when arms are pulled in|figure-skater-spin
+a Moment of inertia, arms out [kg·m²] 4; b Arms in [kg·m²] 1.5; n Spin at the start [rpm] 60
+N Spin after [rpm] = n*a/b
+E Energy goes up [times] = a/b
+? 160
+|Moment of inertia of shapes!|Find the moment of inertia of a wheel, ball or rod|moment-of-inertia-formulas
+m Mass [kg] 2; r Radius or length [m] 0.3; k Shape {Solid cylinder:0.5|Ring:1|Solid ball:0.4|Hollow ball:0.66667|Rod, middle:0.083333|Rod, end:0.33333}
+I Moment of inertia [kg·m²] = k*m*r^2
+? 0.09
+|Gyroscope|Find how fast a spinning wheel turns round|gyroscope-calculator precession
+m Wheel mass [kg] 1; r Wheel radius [m] 0.15; n Spin [rpm] 1500; l Distance to the support [m] 0.1
+: L = 0.5*m*r^2*n*2*PI/60
+P Precession [rpm] = m*g0*l/L*60/(2*PI)
+? 5.3
+|Bike wheel spin speed!|Find wheel turns from speed|wheel-rpm wheel-rpm-calculator tire-rpm
+v Speed [km/h] 30; d Wheel width across [cm] 68
+N Turns a minute [rpm] = v*1000/60/(PI*d/100)
+w Angular speed [rad/s] = v/3.6/(d/200)
+? 234
+@physics.swings activity #0f766e
+|Spring and mass|Find the bounce time of a mass on a spring|mass-on-a-spring spring-mass-period
+m Mass [kg] 0.5; k Spring stiffness [N/m] 50; a Pulled by [cm] 5
+T Time of one bounce [s] = 2*PI*sqrt(m/k)
+F Frequency [Hz] = sqrt(k/m)/(2*PI)
+V Fastest speed [m/s] = a/100*sqrt(k/m)
+? 0.6283
+|Pendulum length for a clock!|Find the pendulum for a beat|pendulum-length seconds-pendulum
+t Time of a full swing [s] 2; g Gravity [m/s²] 9.81
+L Length [cm] = g*(t/(2*PI))^2*100
+? 99.4
+|Large swing pendulum!|Find the period when the swing is wide|pendulum-large-amplitude
+l Length [m] 1; a Angle [°] 60
+: q = rad(a)
+T Period [s] = 2*PI*sqrt(l/g0)*(1+q^2/16+11*q^4/3072)
+S Small swing period [s] = 2*PI*sqrt(l/g0)
+? 2.153
+|Damped swing!|Find how a swing dies out|damped-oscillation logarithmic-decrement
+a First swing 10; b Later swing 6; n Swings between 5; t Time of a swing [s] 1
+D Logarithmic decrement = log(a/b)/n
+Z Damping ratio = (log(a/b)/n)/sqrt(4*PI^2+(log(a/b)/n)^2)
+H Halves every [s] = log(2)/(log(a/b)/n)*t
+? 0.1022
+|Resonance|Find how much a vibration grows at resonance|resonance-calculator amplification-factor
+f Shaking frequency [Hz] 9; n Natural frequency [Hz] 10; z Damping ratio 0.05
+: r = f/n
+A Grows by [times] = 1/sqrt((1-r^2)^2+(2*z*r)^2)
+Q At resonance [times] = 1/(2*z)
+? 4.76
+|Quality factor|Find the Q of a resonator|q-factor-calculator
+f Resonance frequency [Hz] 1000; b Bandwidth [Hz] 20
+Q Q factor = f/b
+T Ring time to 37% [ms] = f/b/(PI*f)*1000
+? 50
+@physics.waves activity #0891b2
+|Guitar string physics!|Find the note of a string from its tension|string-frequency vibrating-string string-tension
+l String length [cm] 65; t Tension [N] 73; m Mass of a metre [g] 0.7; n Harmonic 1
+F Frequency [Hz] = n/(2*l/100)*sqrt(t/(m/1000))
+v Wave speed [m/s] = sqrt(t/(m/1000))
+o Closest note = noteName(round(69+12*log2(n/(2*l/100)*sqrt(t/(m/1000))/440)))
+? 248.4
+|Organ pipe and flute!|Find the note of a tube of air|pipe-resonance organ-pipe standing-waves-in-pipes
+l Tube length [cm] 50; k Tube {Open at both ends:2|Closed at one end:4}; t Air temperature [°C] 20
+: c = 331.3*sqrt(1+t/273.15)
+F Lowest note [Hz] = c/(k*l/100)
+S Next harmonic [Hz] = c/(k*l/100)*(k===2 ? 2 : 3)
+? 343.2
+|Standing wave on a string!|Find nodes and wavelengths of a string|standing-wave-calculator
+l String length [m] 1.2; n Harmonic 3
+W Wavelength [m] = 2*l/n
+N Nodes = n+1
+A Antinodes = n
+? 0.8
+|Safe listening time!|Find how long a loud sound is safe|noise-exposure safe-noise-exposure hearing-damage
+d Sound level [dB] 94
+T Safe time a day [min] = 480/2^((d-85)/3)
+r Like = band(d,[60,"Talking"],[75,"Busy street"],[90,"Lawn mower"],[105,"Nightclub"],[120,"Rock concert"],["Jet engine"])
+? 60
+|Sound intensity|Turn decibels into watts for each square metre|sound-intensity-calculator db-to-watts
+d Sound level [dB] 90
+I Intensity [mW/m²] = 1e-12*10^(d/10)*1000
+P Sound pressure [Pa] = 20e-6*10^(d/20)
+? 1
+|Loudness in sones!|Turn phons into sones|phons-to-sones sones-to-phons sone
+p Loudness [phon] 60
+S Loudness [sone] = 2^((p-40)/10)
+? 4
+|Echo distance|Find how far a wall is from its echo|echo-calculator sonar-distance
+t Time until the echo [s] 1.2; k Through {Air:343|Fresh water:1482|Sea water:1530|Steel:5960}
+D Distance [m] = k*t/2
+? 205.8
+|Room modes|Find the booming notes of a room|room-mode-calculator standing-waves-in-a-room
+l Length [m] 5; w Width [m] 4; h Height [m] 2.5
+L Along the length [Hz] = 343/(2*l)
+W Along the width [Hz] = 343/(2*w)
+H Along the height [Hz] = 343/(2*h)
+F Bass gets uneven below [Hz] = 1100/sqrt(l*w*h)*sqrt(3)
+? 34.3
+|Speaker delay|Find the delay for speakers far from the stage|speaker-delay-calculator sound-delay
+d Distance to the main speakers [m] 30; t Air temperature [°C] 20
+D Delay [ms] = d/(331.3*sqrt(1+t/273.15))*1000+10
+s Sound alone takes [ms] = d/(331.3*sqrt(1+t/273.15))*1000
+? 97.4
+|Sonic boom|Find the angle and reach of a sonic boom|mach-cone mach-angle
+m Mach number 1.5; h Height of the plane [m] 12000
+A Cone angle [°] = deg(asin(1/m))
+D Boom reaches you after it passed by [km] = h*sqrt(m^2-1)/1000
+? 41.81
+|Seismic and water waves!|Find the speed of waves on water|water-wave-speed ocean-wave-speed
+l Wavelength [m] 50; d Water depth [m] 100
+V Speed [m/s] = sqrt(g0*l/(2*PI)*tanh(2*PI*d/l))
+T Period [s] = l/sqrt(g0*l/(2*PI)*tanh(2*PI*d/l))
+? 8.835
+@physics.light eye #ca8a04
+|Critical angle|Find when light can't leave glass or water|critical-angle-calculator total-internal-reflection
+a Inside {Water:1.333|Glass:1.52|Diamond:2.417|Acrylic:1.49}; b Outside 1
+C Critical angle [°] = deg(asin(min(1,b/a)))
+? 48.61
+|Apparent depth|Find how deep water looks|apparent-depth-calculator real-and-apparent-depth
+d Real depth [m] 2; n Refractive index 1.333
+A Looks like [m] = d/n
+s Looks shallower by [m] = d-d/n
+? 1.5
+|Prism|Find how much a prism bends light|prism-calculator angle-of-deviation
+a Prism angle [°] 60; n Refractive index 1.52; i Light comes in at [°] 50
+: r = deg(asin(sind(i)/n))
+: q = sind(a-r)*n
+: ok = need(abs(q)<=1, "The light can't leave this prism.")
+D Bends by [°] = i+deg(asin(q))-a
+M Smallest bend [°] = 2*deg(asin(min(1,n*sind(a/2))))-a
+? 38.93
+|Double slit|Find the bright bands of a double slit|double-slit-experiment youngs-experiment fringe-spacing
+w Wavelength [nm] 550; d Slit distance [mm] 0.2; l Distance to the screen [m] 2
+S Between bands [mm] = w*1e-9*l/(d/1000)*1000
+? 5.5
+|Single slit|Find the dark bands behind one slit|single-slit-diffraction
+w Wavelength [nm] 633; a Slit width [mm] 0.1; l Distance to the screen [m] 2
+M Width of the bright middle [mm] = 2*w*1e-9*l/(a/1000)*1000
+? 25.32
+|Two lenses|Join two lenses into one focal length|combined-focal-length lens-combination
+a First focal length [cm] 20; b Second focal length [cm] 30; d Distance between [cm] 5
+F Focal length [cm] = a*b/(a+b-d)
+? 13.33
+|Magnifying glass|Find how much a lens magnifies|magnifying-glass-calculator magnification lens-magnification
+f Focal length [cm] 5
+M Magnifies [times] = 25/f+1
+R With a relaxed eye [times] = 25/f
+? 6
+|Pinhole camera|Find the best pinhole size|pinhole-camera-calculator pinhole-size
+f Box depth [mm] 100
+D Pinhole [mm] = 1.9*sqrt(550e-6*f)
+N f-number = f/(1.9*sqrt(550e-6*f))
+? 0.4456
+|Optical fibre!|Find the light a fibre takes in|numerical-aperture fiber-optic acceptance-angle
+a Core index 1.48; b Cladding index 1.46; r Core radius [µm] 25; w Wavelength [nm] 850
+: n = sqrt(a^2-b^2)
+N Numerical aperture = n
+A Takes in light up to [°] = deg(asin(min(1,n)))
+M Modes, about = max(1,round((2*PI*r/(w/1000)*n)^2/2))
+? 0.2425
+|Reflection of light on glass!|Find the light that bounces off glass|fresnel-equations reflectance
+a From index 1; b Into index 1.52; i Angle [°] 0
+: t = asin(min(1,a*sind(i)/b))
+: s = ((a*cosd(i)-b*cos(t))/(a*cosd(i)+b*cos(t)))^2
+: p = ((a*cos(t)-b*cosd(i))/(a*cos(t)+b*cosd(i)))^2
+R Reflected [%] = (s+p)/2*100
+T Goes in [%] = 100-(s+p)/2*100
+? 4.26
+|Colour of a wavelength!|Find the colour of light from its wavelength|wavelength-to-color wavelength-to-rgb visible-light-spectrum
+w Wavelength [nm] 580
+C Colour = band(w,[380,"Ultraviolet: you can't see it"],[450,"Violet"],[485,"Blue"],[500,"Cyan"],[565,"Green"],[590,"Yellow"],[625,"Orange"],[750,"Red"],["Infrared: you can't see it"])
+f Frequency [THz] = cLight/(w*1e-9)/1e12
+e Photon energy [eV] = 1239.84/w
+|Rainbow height!|Find when and where you see a rainbow|rainbow-calculator
+s Sun height [°] 20
+R Top of the rainbow [°] = max(0,42-s)
+r Rainbow = s<42 ? "Look away from the sun, at rain" : "The sun is too high: no rainbow"
+? 22
+|Mirror size!|Find the mirror to see your whole body|full-length-mirror-size
+h Your height [cm] 175; e Eyes below the top of the head [cm] 11
+M Mirror height [cm] = h/2
+B Bottom of the mirror at [cm] = (h-e)/2
+? 87.5
+|Images in two mirrors!|Count the images between two mirrors|two-mirrors-images
+a Angle between mirrors [°] 60
+N Images = max(1,ceil(360/a)-1)
+? 5
+|Lux from a lamp!|Find the light on a table from a lamp|lumens-to-lux candela-to-lux
+l Lamp [lm] 800; d Distance [m] 2; b Beam angle [°] 120
+: w = 2*PI*(1-cosd(b/2))
+L Light on the surface [lx] = l/w/d^2
+C Candela [cd] = l/w
+? 63.7
+@physics.atoms zap #9333ea
+|Particle in a box|Find the energy levels of a trapped electron|particle-in-a-box-calculator
+l Box width [nm] 1; n Level 1; k Particle {Electron:9.1093837e-31|Proton:1.67262192e-27}
+E Energy [eV] = n^2*hPlanck^2/(8*k*(l*1e-9)^2)/qe
+N Light to jump to the next level [nm] = 1239.84/(((n+1)^2-n^2)*hPlanck^2/(8*k*(l*1e-9)^2)/qe)
+? 0.376
+|Quantum tunnelling|Find the chance a particle passes a barrier|quantum-tunneling-calculator
+u Barrier [eV] 5; e Particle energy [eV] 3; w Barrier width [nm] 0.3
+: ok = need(u>e, "The barrier must be higher than the energy.")
+: k = sqrt(2*9.1093837e-31*(u-e)*qe)/(hPlanck/(2*PI))
+T Chance to pass [%] = 100/(1+(u^2*(sinh(k*w*1e-9))^2)/(4*e*(u-e)))
+? 4.854
+|Nuclear binding energy|Find the energy that holds a nucleus|binding-energy-calculator mass-defect
+z Protons 26; n Neutrons 30; m Mass of the atom [u] 55.934936
+D Mass lost [u] = z*1.00782503+n*1.00866492-m
+E Binding energy [MeV] = (z*1.00782503+n*1.00866492-m)*931.494
+A For each particle [MeV] = (z*1.00782503+n*1.00866492-m)*931.494/(z+n)
+? 0.52846
+|Nucleus size!|Find the radius and density of a nucleus|nuclear-radius
+a Mass number 208
+R Radius [fm] = 1.2*a^(1/3)
+? 7.11
+|Cyclotron energy!|Find the energy a cyclotron gives|cyclotron-kinetic-energy
+b Magnetic field [T] 1.5; r Radius [m] 0.5; k Particle {Proton:1|Alpha:2}
+: q = k*qe
+: m = k===1 ? 1.67262192e-27 : 6.6446573e-27
+E Energy [MeV] = (q*b*r)^2/(2*m)/qe/1e6
+f Frequency [MHz] = q*b/(2*PI*m)/1e6
+? 26.94
+|X-ray tube|Find the shortest X-ray wavelength|x-ray-wavelength duane-hunt
+v Tube voltage [kV] 50
+W Shortest wavelength [pm] = 1239.84/v
+E Highest photon energy [keV] = v
+? 24.8
+|Electron microscope wavelength!|Find the electron wavelength from the voltage|electron-wavelength
+v Voltage [kV] 100
+W Wavelength [pm] = hPlanck/sqrt(2*9.1093837e-31*qe*v*1000*(1+qe*v*1000/(2*9.1093837e-31*cLight^2)))*1e12
+? 3.701
+|Radiation shield|Find the lead or concrete to stop radiation|radiation-shielding half-value-layer
+d Dose now [µSv/h] 100; w Dose wanted [µSv/h] 5; k Shield {Lead, Cs-137:6.5|Concrete, Cs-137:48|Steel, Cs-137:16|Lead, Co-60:12|Concrete, Co-60:62}
+T Thickness [mm] = log2(d/w)*k
+n Half layers = log2(d/w)
+? 28.09
+|Radiation by distance!|Find the dose farther from a source|radiation-distance inverse-square-radiation
+d Dose rate now [µSv/h] 80; a Distance now [m] 1; b New distance [m] 4
+D New dose rate [µSv/h] = d*(a/b)^2
+? 5
+|Radioactive activity!|Find the becquerels in a sample|radioactivity-calculator specific-activity
+m Mass [mg] 1; k Isotope {Radium-226:0|Caesium-137:1|Cobalt-60:2|Uranium-238:3|Tritium:4|Carbon-14:5}
+: q = [[226,1600],[137,30.08],[60,5.271],[238,4.468e9],[3,12.32],[14,5700]][k]
+A Activity [MBq] = log(2)/(q[1]*31557600)*(m/1000/q[0]*NA)/1e6
+c In millicuries [mCi] = log(2)/(q[1]*31557600)*(m/1000/q[0]*NA)/3.7e7
+? 36.58
+|Fusion and fission energy!|Find the energy in nuclear fuel|nuclear-energy fission-energy
+m Fuel [g] 1; k Reaction {Fission of uranium-235:82|Fusion, D and T:337}
+E Energy [GJ] = m*k
+c Same as coal [t] = m*k/27
+? 82
+@physics.heat flame #ea580c
+|Mixing hot and cold water!|Find the temperature after mixing|mixing-water-temperature water-mixing
+a First amount [L] 10; t Its temperature [°C] 60; b Second amount [L] 15; u Its temperature [°C] 15
+T Mixed [°C] = (a*t+b*u)/(a+b)
+? 33
+|Melting ice!|Find the energy and time to melt ice|ice-melting heat-of-fusion
+m Ice [kg] 2; t Ice temperature [°C] -10; p Heat [W] 500
+E Energy [kJ] = m*(2.1*max(0,-t)+334)
+T Time [min] = m*(2.1*max(0,-t)+334)*1000/p/60
+? 710
+|Ice to cool a drink!|Find the ice to cool water or juice|ice-needed-to-cool
+v Drink [L] 1; a Now [°C] 25; b Wanted [°C] 5
+I Ice [g] = v*1000*4.186*(a-b)/(334+4.186*b)
+c Cubes of 25 g = ceil(v*1000*4.186*(a-b)/(334+4.186*b)/25)
+? 235.9
+|Kettle time|Find how long a kettle takes and what it costs|kettle-boil-time time-to-boil-water
+v Water [L] 1; p Kettle [W] 2000; t Water now [°C] 15; e Efficiency [%] 85; k Price of a kWh [$] 0.18
+T Time [min] = v*4186*(100-t)/(p*e/100)/60
+C Cost [$] = v*4186*(100-t)/(e/100)/3.6e6*k
+? 3.488
+|Coffee cooling!|Find when a hot drink is ready to drink|coffee-cooling-time drink-cooling
+h Drink now [°C] 85; r Room [°C] 21; w Wanted [°C] 60; k Cup {Mug:0.026|Mug with a lid:0.013|Paper cup:0.035|Thermos:0.0015}
+T Wait [min] = -log((w-r)/(h-r))/k
+? 19.05
+|Heat index of metals!|Find how much a bar grows when hot|metal-expansion
+l Length [m] 10; k Metal {Steel:12|Aluminium:23|Copper:17|Brass:19|Glass:9|Concrete:11}; d Warmer by [°C] 40
+G Grows by [mm] = l*k*d/1000
+? 4.8
+|Heat from a person!|Find the heat people add to a room|body-heat-room
+n People 20; k Doing {Sitting:100|Office work:130|Dancing:300|Sport:450}; v Room volume [m³] 200
+H Heat [W] = n*k
+R Air would warm in 10 minutes by [°C] = n*k*600/(v*1.2*1005)
+? 2000
+|Heat engine|Find the work and waste of an engine|heat-engine-calculator
+q Heat in [kJ] 1000; h Hot side [°C] 500; c Cold side [°C] 30; r Share of the best possible [%] 60
+: e = 1-(c+273.15)/(h+273.15)
+W Work [kJ] = q*e*r/100
+X Waste heat [kJ] = q-q*e*r/100
+B Best possible efficiency [%] = e*100
+? 364.7
+|Adiabatic compression|Find how hot air gets when squeezed fast|adiabatic-process adiabatic-calculator
+t Temperature [°C] 20; r Volume shrinks [times] 10; g Gas {Air:1.4|Helium:1.667|Carbon dioxide:1.3}
+T Temperature after [°C] = (t+273.15)*r^(g-1)-273.15
+P Pressure goes up [times] = r^g
+? 463.2
+@physics.fluids droplet #0284c7
+|Venturi meter|Find the flow from a pressure drop|venturi-calculator venturi-effect
+a Wide pipe [mm] 100; b Narrow part [mm] 50; p Pressure drop [kPa] 10; r Density [kg/m³] 1000
+: A = PI/4*(b/1000)^2
+: v = sqrt(2*p*1000/(r*(1-(b/a)^4)))
+Q Flow [L/s] = A*v*1000
+V Speed in the narrow part [m/s] = v
+? 9.069
+|Pitot tube|Find air speed from pressure|pitot-tube-calculator dynamic-pressure
+p Pressure difference [Pa] 500; r Density [kg/m³] 1.225
+V Speed [m/s] = sqrt(2*p/r)
+K In km/h [km/h] = sqrt(2*p/r)*3.6
+? 28.57
+|Siphon|Find the flow of a siphon hose|siphon-calculator
+h Outlet below the water [m] 1; d Hose [mm] 12; l Hose length [m] 3
+: v = sqrt(2*g0*h/(1.5+0.03*l/(d/1000)))
+Q Flow [L/min] = PI/4*(d/1000)^2*v*60000
+T Time for 100 L [min] = 100/(PI/4*(d/1000)^2*v*60000)
+? 10
+|Water jet height!|Find how high a hose sprays|fountain-height hose-spray-height
+p Pressure at the nozzle [bar] 2; l Loss in the air [%] 20
+H Height [m] = p*1e5/(1000*g0)*(1-l/100)
+v Speed [m/s] = sqrt(2*p*1e5/1000)
+? 16.32
+|Capillary rise|Find how high water climbs in a thin tube|capillary-action capillary-rise-calculator
+d Tube [mm] 0.5; s Liquid {Water:0|Alcohol:1|Mercury:2}
+: q = [[0.0728,1000,0],[0.0223,789,0],[0.485,13534,140]][s]
+H Rises [mm] = 4*q[0]*cosd(q[2])/(q[1]*g0*d/1000)*1000
+? 59.4
+|Bubble and drop pressure!|Find the pressure inside a bubble|bubble-pressure laplace-pressure
+d Width across [mm] 1; k Kind {Drop or air bubble in water:0|Soap bubble:1}
+: q = [[4,0.0728],[8,0.025]][k]
+P Extra pressure inside [Pa] = q[0]*q[1]/(d/1000)
+? 291.2
+|Floating ice and boats!|Find how much of an object is under water|floating-object percent-submerged
+o Density of the object [kg/m³] 917; w Density of the water [kg/m³] 1025
+U Under water [%] = min(1,o/w)*100
+r Result = o<w ? "It floats" : "It sinks"
+? 89.46
+|Hull and pressure on a dam!|Find the push of water on a wall|dam-force hydrostatic-force
+h Water depth [m] 10; w Wall width [m] 50
+F Push [MN] = 1000*g0*h^2/2*w/1e6
+Y Acts above the bottom at [m] = h/3
+? 24.52
+|Cavitation number!|Find if a pump or propeller cavitates|cavitation
+p Pressure [kPa] 120; v Speed [m/s] 12; t Water temperature [°C] 20
+: e = 0.6108*exp(17.27*t/(t+237.3))
+S Cavitation number = (p-e)*1000/(0.5*998*v^2)
+r Risk = (p-e)*1000/(0.5*998*v^2)<1 ? "High" : (p-e)*1000/(0.5*998*v^2)<2 ? "Some" : "Low"
+? 1.637
+@physics.charge zap #dc2626
+|Van de Graaff and sparks!|Find the voltage of a spark in air|spark-gap breakdown-voltage static-electricity
+d Spark length [mm] 10
+V Voltage [kV] = 3*d+1.35*sqrt(d)
+? 34.27
+|Static shock energy!|Find the energy in a static shock|static-shock
+c Capacitance of a person [pF] 150; v Voltage [kV] 10
+E Energy [mJ] = 0.5*c*1e-12*(v*1000)^2*1000
+Q Charge [µC] = c*1e-12*v*1000*1e6
+? 7.5
+|Millikan oil drop!|Find the charge on an oil drop|oil-drop-experiment
+r Drop radius [µm] 1; d Oil density [kg/m³] 860; p Plate gap [mm] 5; v Voltage to hold it [V] 552
+: q = 4/3*PI*(r*1e-6)^3*(d-1.2)*g0*(p/1000)/v
+N Electrons = round(q/qe)
+Q Charge [×10⁻¹⁹ C] = q*1e19
+? 2
+|Electron in a tube!|Find the bend of an electron beam|crt-deflection electron-beam
+u Speeding voltage [V] 2000; v Plate voltage [V] 100; l Plate length [cm] 4; d Plate gap [cm] 1; s Distance to the screen [cm] 20
+A Moves on the screen by [mm] = v*(l/100)*(s/100+l/200)/(2*u*d/100)*1000
+S Electron speed [km/s] = sqrt(2*qe*u/9.1093837e-31)/1000
+? 22
+@physics.magnetism target #475569
+|Magnet pull force!|Find the pull of a neodymium magnet|magnet-strength magnet-pull-force
+b Magnet field at the face [T] 0.4; a Face area [cm²] 3
+F Pull [N] = b^2*a/10000/(2*mu0)
+k Holds [kg] = b^2*a/10000/(2*mu0)/g0
+? 19.1
+|Electromagnet|Find the pull of an electromagnet|electromagnet-calculator
+n Turns 500; i Current [A] 2; a Pole area [cm²] 4; g Gap [mm] 2
+: b = min(1.6,mu0*n*i/(2*g/1000))
+F Pull [N] = b^2*a/10000/mu0
+B Field in the gap [T] = b
+? 31.42
+|Generator voltage!|Find the voltage of a spinning coil|ac-generator induced-emf
+n Turns 200; b Magnetic field [T] 0.3; a Coil area [cm²] 100; r Speed [rpm] 1500
+V Highest voltage [V] = n*b*a/10000*r*2*PI/60
+R Effective voltage [V] = n*b*a/10000*r*2*PI/60/sqrt(2)
+f Frequency [Hz] = r/60
+? 94.25
+|Mass spectrometer|Find the path of an ion in a magnet|mass-spectrometer-calculator
+m Ion mass [u] 40; z Charge 1; v Voltage [V] 3000; b Magnetic field [T] 0.5
+R Path radius [cm] = sqrt(2*m*1.66053907e-27*v/(z*qe))/b*100
+? 9.97
+|Helmholtz coil|Find the even field between two coils|helmholtz-coil-calculator
+n Turns on each coil 100; i Current [A] 1; r Radius [cm] 15
+B Field [mT] = 0.8^1.5*mu0*n*i/(r/100)*1000
+? 0.5995
+|Toroid|Find the field and inductance of a ring coil|toroid-calculator toroid-inductance
+n Turns 100; m Core permeability 2000; r Average radius [mm] 15; a Core area [mm²] 40; i Current [A] 0.1
+L Inductance [mH] = mu0*m*n^2*a*1e-6/(2*PI*r/1000)*1000
+B Field [mT] = mu0*m*n*i/(2*PI*r/1000)*1000
+? 10.67

@@ -105,6 +105,11 @@ export const mins = (t) => { const p = String(t).trim().split(":").map(Number); 
 export const secs = (t) => { const p = String(t).trim().split(":").map(Number); need(p.length && p.every(Number.isFinite), "Enter a time like 25:30."); return p.reduce((s, x) => s * 60 + x, 0); };
 export const hm = (m) => { const s = m < 0 ? "−" : ""; m = Math.round(Math.abs(m)); return `${s}${Math.floor(m / 60)} h ${m % 60} min`; };
 export const hms = (s) => { const t = Math.round(s), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), p = (x) => String(x).padStart(2, "0"); return h ? `${h}:${p(m)}:${p(t % 60)}` : `${m}:${p(t % 60)}`; };
+/** Minutes a time zone is ahead of UTC at a moment given in minutes since 1970. */
+const zones = {};
+export const zoneAt = (tz, m) => { const f = zones[tz] ||= new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }), p = Object.fromEntries(f.formatToParts(new Date(m * 60000)).map((x) => [x.type, +x.value])); return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) / 60000 - Math.floor(m); };
+/** A date and a time in one zone, in another: { m: minutes of the day, day: that day, ahead: minutes the other zone is ahead }. Summer time is worked out for the date. */
+export const zoned = (date, time, from, to) => { const at = day(date) * 1440 + mins(time); let u = at - zoneAt(from, at); u = at - zoneAt(from, u); const a = zoneAt(to, u), there = u + a; return { m: mod(there, 1440), day: Math.floor(there / 1440), ahead: a - zoneAt(from, u) }; };
 export const clock = (m) => { m = mod(Math.round(m), 1440); const h = Math.floor(m / 60); return `${String(h).padStart(2, "0")}:${String(m % 60).padStart(2, "0")} (${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "am" : "pm"})`; };
 
 /** Loan payment per period. */

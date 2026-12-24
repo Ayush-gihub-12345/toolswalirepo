@@ -1,0 +1,553 @@
+@sewing-and-knitting.sewing gift #be185d
+|Gathered skirt|Find fabric for a gathered skirt|gathered-skirt-calculator dirndl-skirt
+w Waist [cm] 72; l Skirt length [cm] 60; f Fullness {Double:2|Light:1.5|Full:3}; b Fabric width [cm] 140; h Hem and seams [cm] 8
+F Fabric to buy [m] = ceil(w*f/b)*(l+h)/100
+W Width to cut [cm] = w*f
+n Panels = ceil(w*f/b)
+? 1.36
+|A-line skirt|Find the pattern numbers of an A-line skirt|a-line-skirt-pattern
+w Waist [cm] 72; h Hips [cm] 98; l Length [cm] 60; f Wider at the hem by [cm] 24
+Q Quarter waist with a dart [cm] = w/4+2.5
+H Quarter hips with ease [cm] = (h+4)/4
+B Quarter hem [cm] = (h+4+f)/4
+? 20.5
+|Elastic length!|Find how long to cut elastic|elastic-waistband
+b Body measure [cm] 72; s Stretch {Waist, comfortable:0.92|Waist, snug:0.88|Wrist or ankle:0.95|Swimwear leg:0.85}; j Joining overlap [cm] 2
+E Cut elastic [cm] = b*s+j
+? 68.24
+|Bias tape|Find the bias strip a square of fabric gives|bias-binding continuous-bias-tape
+s Side of the square [cm] 50; w Strip width [cm] 5
+L Strip length [m] = s^2/w/100
+? 5
+|Square for bias tape!|Find the square to cut for a length of binding|bias-tape-square
+l Length needed [m] 6; w Strip width [cm] 5
+S Side of the square [cm] = sqrt(l*100*w)+2
+? 56.77
+|Ruffle|Find the strip length for a ruffle|ruffle-calculator frill
+l Finished length [cm] 120; r Fullness {Medium:2|Light:1.5|Full:3}; b Fabric width [cm] 140; h Ruffle height [cm] 8; s Seams and hem [cm] 3
+S Strip length [cm] = l*r
+n Strips to cut = ceil(l*r/b)
+F Fabric [cm] = ceil(l*r/b)*(h+s)
+? 240
+|Tiered skirt|Find each tier of a tiered skirt|tiered-skirt-calculator tiered-dress
+w Waist [cm] 72; l Length [cm] 75; t Tiers 3; r Fullness of each tier 1.5
+A First tier width [cm] = w*r
+H Height of each tier [cm] = l/t+2.5
+table Tiers = table(["Tier","Width to cut (cm)","Height with seams (cm)"],Array.from({length:min(8,t)},(_,i)=>[i+1,(w*r^(i+1)).toFixed(0),(l/t+2.5).toFixed(1)]))
+? 108
+|Tote bag|Find fabric for a tote bag|tote-bag-calculator bag-fabric
+w Finished width [cm] 38; h Finished height [cm] 40; d Depth of the base [cm] 10; s Seam [cm] 1.5; t Top hem [cm] 4
+W Cut two pieces, width [cm] = w+d+2*s
+H Cut height [cm] = h+d/2+s+t
+c Corner square to sew off [cm] = d/2
+? 51
+|Cushion cover!|Find fabric for an envelope cushion cover|pillow-cover throw-pillow-cover
+w Cushion width [cm] 45; h Cushion height [cm] 45; s Seam [cm] 1.5; o Overlap at the back [cm] 12
+F Front: width [cm] = w+2*s
+H Front: height [cm] = h+2*s
+B Each back piece: width [cm] = (w+o)/2+2*s
+? 48
+|Box cushion!|Find fabric for a seat cushion with sides|bench-cushion box-cushion-fabric
+l Length [cm] 120; w Depth [cm] 45; t Thickness [cm] 8; s Seam [cm] 1.5; b Fabric width [cm] 140
+T Top and bottom, each: length [cm] = l+2*s
+W Top and bottom, each: width [cm] = w+2*s
+S Side strip length [cm] = 2*(l+w)+2*s
+H Side strip width [cm] = t+2*s
+? 123
+|Bedding fabric!|Find fabric for a duvet cover|duvet-cover-fabric
+w Duvet width [cm] 200; l Duvet length [cm] 200; b Fabric width [cm] 240; s Seams and hem [cm] 8
+F Fabric [m] = 2*(l+s)/100*ceil((w+3)/b)
+? 4.16
+|Pattern scaling|Scale a sewing pattern to your size|resize-sewing-pattern grade-pattern
+p Pattern measure [cm] 92; y Your measure with ease [cm] 98; n Pieces it is spread over (whole body) 4
+A Add to each piece [cm] = (y-p)/n
+S Print scale instead [%] = y/p*100
+? 1.5
+|Thread needed!|Find the thread for a sewing job|sewing-thread-calculator
+l Seam length [m] 12; k Stitch {Straight:2.8|Zigzag:7|Overlock, 3 threads:13|Overlock, 4 threads:16|Cover stitch:18}; w Waste [%] 15; s Spool [m] 100
+T Thread [m] = l*k*(1+w/100)
+S Spools = ceil(l*k*(1+w/100)/s)
+? 38.64
+|Stitches an inch!|Turn stitch length into stitches an inch|stitches-per-inch stitch-length-to-spi
+m Stitch length [mm] 2.5
+S Stitches an inch = 25.4/m
+c Stitches in 1 cm = 10/m
+r Good for = m<2 ? "Fine fabric" : m<=3 ? "Most fabric" : "Heavy fabric or gathering"
+? 10.16
+|Fabric shrinkage|Find the extra fabric for shrinking|fabric-shrinkage-calculator
+f Fabric needed [m] 3; s Shrinks [%] {Cotton, 5%:5|Denim, 8%:8|Linen, 6%:6|Wool, 10%:10|Polyester, 1%:1|Flannel, 7%:7}
+B Buy [m] = f/(1-s/100)
+? 3.158
+|Fabric weight!|Turn fabric weight into metres and kilos|gsm-calculator fabric-gsm
+g Weight [g/m²] 180; w Width [cm] 150; l Length [m] 10
+W Weight of the roll [kg] = g*w/100*l/1000
+o Ounces a square yard = g/33.9057
+y Metres in a kilo = 1000/(g*w/100)
+? 2.7
+|Fabric width change!|Find the fabric when your cloth is another width|fabric-width-conversion yardage-conversion
+a Pattern asks for [m] 2.5; w At width [cm] 115; b Your width [cm] 150
+F You need, about [m] = ceil(a*w/b*1.05*10)/10
+? 2.1
+|Face mask fabric!|Find how many masks a piece of cloth gives|mask-sewing
+l Fabric length [cm] 100; b Fabric width [cm] 140; w Piece width [cm] 24; h Piece height [cm] 18; n Layers 2
+M Masks = floor(floor(l/h)*floor(b/w)/n)
+? 12
+|Table runner and napkins!|Find fabric for napkins and a runner|napkin-fabric table-runner
+n Napkins 8; s Napkin side [cm] 45; h Hem [cm] 3; b Fabric width [cm] 140
+F Fabric [cm] = ceil(n/floor(b/(s+h)))*(s+h)
+? 192
+|Zip and button spacing!|Space buttons evenly on a shirt|button-spacing buttonhole-spacing
+l Length between the first and last button [cm] 60; n Buttons 7
+S Space between [cm] = l/(n-1)
+table Places = table(["Button","From the top (cm)"],Array.from({length:min(20,n)},(_,i)=>[i+1,(i*l/(n-1)).toFixed(1)]))
+? 10
+|Quilt backing|Find backing and batting for a quilt|quilt-backing-calculator batting-size
+w Quilt width [cm] 150; l Quilt length [cm] 200; o Extra on each side [cm] 10; b Fabric width [cm] 110
+B Backing [m] = ceil((w+2*o)/b)*(l+2*o)/100
+W Batting width [cm] = w+2*o
+L Batting length [cm] = l+2*o
+? 4.4
+|Quilt blocks!|Find the blocks for a quilt|quilt-block-calculator quilt-size
+w Quilt width [cm] 150; l Quilt length [cm] 200; b Finished block [cm] 25; s Strip between blocks [cm] 0
+N Blocks = round((w-s)/(b+s))*round((l-s)/(b+s))
+a Across = round((w-s)/(b+s))
+d Down = round((l-s)/(b+s))
+? 48
+|Flying geese quilt block!|Find the squares for flying geese|flying-geese-calculator
+w Finished width [in] 6
+B Large square, makes four [in] = w+1.25
+S Small squares, four of them [in] = w/2+0.875
+? 7.25
+|Charm packs and jelly rolls!|Find what pre-cut fabric makes|jelly-roll charm-pack precut-fabric
+k Pack {Jelly roll, 40 strips:0|Charm pack, 42 squares:1|Layer cake, 42 squares:2}; s Seam [in] 0.25
+: q = [[40,2.5,42],[42,5,5],[42,10,10]][k]
+A Area when sewn [in²] = q[0]*(q[1]-2*s)*(q[2]-2*s)
+S Side of a square quilt [in] = sqrt(q[0]*(q[1]-2*s)*(q[2]-2*s))
+? 3320
+@sewing-and-knitting.knitting-and-crochet gift #7c3aed
+|Knitting gauge|Find the stitches to cast on|gauge-calculator knitting-gauge-calculator cast-on
+g Stitches in your sample 22; m Sample width [cm] 10; w Width wanted [cm] 50; r Pattern repeat 4; e Edge stitches 2
+S Cast on = round((g/m*w-e)/r)*r+e
+R Rows for each cm need your row gauge; stitches in 1 cm = g/m
+? 110
+|Gauge fix!|Turn pattern stitches into your own gauge|knitting-gauge-conversion
+p Pattern gauge, stitches in 10 cm 22; y Your gauge, stitches in 10 cm 20; s Stitches in the pattern 110
+N Stitches for you = round(s*y/p)
+w If you don't change it, the width is off by [%] = (p/y-1)*100
+? 100
+|Yarn needed!|Find the yarn for a project|yarn-calculator yarn-yardage
+k Project {Scarf:350|Hat:180|Socks:380|Mittens:180|Jumper, small:1000|Jumper, large:1500|Baby blanket:850|Throw:1800}; t Yarn {Medium (worsted):1|Fine (sock):1.55|Light (DK):1.2|Thick (chunky):0.7|Very thick:0.5}; b Metres in a ball 100
+B Balls = ceil(k*t/b)
+M Yarn [m] = k*t
+? 4
+|Yarn swap!|Find balls when you swap one yarn for another|yarn-substitution
+n Balls in the pattern 8; a Metres in each 120; b Metres in your ball 200
+B Balls of your yarn = ceil(n*a/b)
+? 5
+|Yarn left!|Find the metres left in a used ball|leftover-yarn
+w Weight left [g] 35; b Ball when new [g] 100; m Metres when new 220
+L Metres left = w/b*m
+? 77
+|Even increases!|Spread increases or decreases over a row|increase-evenly decrease-evenly knitting-increase
+s Stitches now 96; n Stitches to add 12
+: e = floor(s/n)
+: r = s-e*n
+A Increase after every [stitches] = e
+p Pattern = r===0 ? `(Knit ${e}, add 1) ${n} times` : `(Knit ${e}, add 1) ${n-r} times, (knit ${e+1}, add 1) ${r} times`
+t Stitches after = s+n
+? 8
+|Sleeve shaping!|Find how often to change a sleeve row|sleeve-decrease shaping-calculator
+a Stitches at the start 48; b Stitches at the end 80; r Rows to do it in 96; c Stitches changed each time 2
+E Every how many rows = floor(r/((abs(b-a))/c))
+n Times = abs(b-a)/c
+l Plain rows left = r-floor(r/((abs(b-a))/c))*abs(b-a)/c
+? 6
+|Raglan jumper!|Split the neck stitches of a top-down jumper|raglan-calculator
+n Neck stitches 96; r Stitches for the raglan lines 8
+: m = n-r
+B Back = round(m/3)
+F Front = round(m/3)
+S Each sleeve = (m-2*round(m/3))/2
+? 29
+|Knitting needle size!|Turn needle sizes between mm, US and UK|needle-size-converter crochet-hook-size
+m Size [mm] {2:0|2.25:1|2.75:2|3.25:3|3.5:4|3.75:5|4:6|4.5:7|5:8|5.5:9|6:10|6.5:11|8:12|9:13|10:14}
+: a = [["0","14","—"],["1","13","B-1 (2.25)"],["2","12","C-2"],["3","10","D-3"],["4","—","E-4"],["5","9","F-5"],["6","8","G-6"],["7","7","7"],["8","6","H-8"],["9","5","I-9"],["10","4","J-10"],["10½","3","K-10½"],["11","0","L-11"],["13","00","M/N-13"],["15","000","N/P-15"]][m]
+u US needle = a[0]
+k Old UK needle = a[1]
+c US crochet hook = a[2]
+|Crochet circle!|Find stitches for each round of a flat circle|crochet-circle-calculator amigurumi-circle
+f Stitches in round one 6; r Rounds 8
+S Stitches in the last round = f*r
+T Stitches in all = f*r*(r+1)/2
+table Rounds = table(["Round","Stitches","Pattern"],Array.from({length:min(30,r)},(_,i)=>[i+1,f*(i+1),i===0 ? `${f} into the ring` : i===1 ? "2 in each stitch" : `(${i-1} plain, 2 in the next) ${f} times`]))
+? 48
+|Amigurumi ball|Get the rounds of a crochet ball|crochet-sphere crochet-ball
+s Stitches at the widest round 36; f Stitches in round one 6
+: ok = need(s/f<=40, "The widest round is too large for that start.")
+: n = max(1,round(s/f))
+R Rounds in all = 2*n-1+n
+table Rounds = table(["Round","Stitches"],[...Array.from({length:n},(_,i)=>f*(i+1)),...Array(n).fill(s),...Array.from({length:n-1},(_,i)=>f*(n-1-i))].map((x,i)=>[i+1,x]))
+? 17
+|Granny square blanket!|Find the squares and yarn for a blanket|granny-square
+w Blanket width [cm] 120; l Blanket length [cm] 150; s Square [cm] 10; g Yarn in a square [g] 9
+N Squares = round(w/s)*round(l/s)
+Y Yarn [g] = round(w/s)*round(l/s)*g*1.15
+? 180
+|Sock knitting!|Find the stitches for socks|sock-calculator
+f Around the foot [cm] 23; g Stitches in 10 cm 30; l Foot length [cm] 25
+S Stitches = round(f*0.9*g/10/4)*4
+H Heel stitches = round(f*0.9*g/10/4)*2
+L Knit the foot to, before the toe [cm] = l*0.92-5
+? 64
+|Hat stitches!|Find the stitches and depth of a hat|beanie-calculator hat-knitting
+h Head [cm] 56; g Stitches in 10 cm 20; r Pattern repeat 4
+S Cast on = round(h*0.92*g/10/r)*r
+D Height before the crown [cm] = h*0.29
+? 104
+|Weaving warp!|Find the warp yarn for a loom|weaving-calculator warp-calculator
+w Cloth width [cm] 50; e Threads for each cm 6; l Cloth length [m] 2; o Loom waste [cm] 60; s Shrinks [%] 10
+T Warp yarn [m] = w*e*(l*(1+s/100)+o/100)
+n Warp threads = w*e
+? 840
+|Macramé cord!|Find the cord length for macramé|macrame-cord-calculator
+l Finished length [cm] 60; k Knots {Medium:4|Few:3|Dense:6}; n Cords, folded in half 12
+T Cord in all [m] = l*k*2*n/100
+C Cut each [cm] = l*k*2
+? 57.6
+|Bracelet thread length!|Find the thread for a bracelet|bracelet-string-length
+w Around the wrist [cm] 16; k Kind {Chevron or stripes:5|Simple braid:2.5|Wide pattern:7}; n Threads 8
+C Cut each thread [cm] = w*k
+T Thread in all [m] = w*k*n/100
+? 80
+|Diamond painting!|Find the drills for a picture|diamond-painting-calculator
+w Width [cm] 30; h Height [cm] 40; s Drill size [mm] {2.5:2.5|2.8:2.8}; r Drills placed an hour 700
+N Drills = floor(w*10/s)*floor(h*10/s)
+H Hours = floor(w*10/s)*floor(h*10/s)/r
+? 19200
+|Embroidery floss|Find skeins for embroidery|floss-calculator embroidery-thread
+s Stitches 5000; c Cloth count 14; n Strands 2
+K Skeins, all colours = ceil(s*(2*2.54/c*1.2+2*2.54/c*1.42)*n/(6*800)*1.2)
+L Thread length [m] = s*(2*2.54/c*2.62)/100
+? 3
+@woodworking.wood ruler #a16207
+|Wood movement|Find how much wood swells and shrinks|wood-movement-calculator wood-shrinkage
+w Board width [mm] 300; k Wood {Oak:0.00365|Maple:0.00353|Walnut:0.00274|Cherry:0.00248|Pine:0.00263|Beech:0.00431|Ash:0.00274}; a Water now [%] 8; b Water later [%] 12
+M Width changes by [mm] = w*k*(b-a)
+? 4.38
+|Kerf bending|Find the saw cuts to bend a board|kerf-bending-calculator
+r Outside radius [mm] 150; t Board thickness [mm] 18; g Blade width [mm] 3; a Bend [°] 90; l Wood left under the cut [mm] 3
+N Cuts = ceil(rad(a)*(t-l)/g)
+S Space between cuts [mm] = rad(a)*r/ceil(rad(a)*(t-l)/g)
+? 8
+|Dovetail|Find the slope and layout of dovetails|dovetail-angle dovetail-layout
+w Board width [mm] 150; n Tails 3; p Pin width [mm] 10; s Slope {1 to 8, hardwood:8|1 to 6, softwood:6|1 to 7:7}
+A Angle [°] = deg(atan2(1,s))
+T Tail width [mm] = (w-p*(n+1))/n
+? 7.125
+|Box joint|Find the fingers of a box joint|finger-joint-calculator
+w Board width [mm] 120; f Finger width [mm] 10
+N Fingers and gaps = floor(w/f)
+e Better finger width for even ends [mm] = w/(2*floor(w/f/2)+1)
+? 12
+|Shelf sag|Find how much a shelf bends|sagulator shelf-sag-calculator bookshelf-sag
+l Length [mm] 900; d Depth [mm] 250; t Thickness [mm] 18; w Load [kg] 30; k Material {Pine:9|Oak:12.3|Plywood:8|MDF:3|Chipboard:2.4|Glass:70}
+: I = d*t^3/12
+S Sag [mm] = 5*w*9.81*l^3/(384*k*1000*I)
+r Result = 5*w*9.81*l^3/(384*k*1000*I)<l/360 ? "Looks straight" : "Bends: use a thicker or shorter shelf"
+? 2.55
+|Shelf weight limit!|Find the books a shelf can hold|bookshelf-weight books-per-shelf
+l Shelf length [cm] 80; b Thickness of a book [cm] 2.5; w Weight of a book [kg] 0.5
+B Books = floor(l/b)
+W Weight [kg] = floor(l/b)*w
+? 32
+|Cut list|Find boards needed for your pieces|cut-list-calculator lumber-cutting
+b Board length [cm] 240; p Pieces to cut [cm] #100, 100, 80, 60, 60, 40; k Blade width [mm] 3
+: ok = need(max(...p)<=b, "A piece is longer than the board.")
+: o = (function(){ const g=[]; for(const x of [...p].sort((x,y)=>y-x)){ const h=g.find(q=>q.l>=x+(q.c.length ? k/10 : 0)); if(h){ h.l-=x+(h.c.length ? k/10 : 0); h.c.push(x); } else g.push({l:b-x,c:[x]}); } return g; })()
+B Boards = o.length
+W Waste [%] = sum(o.map(q=>q.l))/(b*o.length)*100
+table Cuts = table(["Board","Pieces (cm)","Left (cm)"],o.map((q,i)=>[i+1,q.c.join(" + "),q.l.toFixed(1)]))
+? 3
+|Plywood cuts!|Find how many panels a sheet gives|sheet-cutting plywood-cut-calculator
+w Sheet width [mm] 1220; l Sheet length [mm] 2440; a Panel width [mm] 400; b Panel length [mm] 600; k Blade width [mm] 3
+: x = floor((w+k)/(a+k))*floor((l+k)/(b+k))
+: y = floor((w+k)/(b+k))*floor((l+k)/(a+k))
+N Panels = max(x,y)
+W Waste [%] = (1-max(x,y)*a*b/(w*l))*100
+? 12
+|Drawer size!|Find the drawer box for an opening|drawer-calculator drawer-slides
+w Opening width [mm] 500; h Opening height [mm] 180; d Cabinet depth [mm] 560; t Side thickness [mm] 15; s Slide thickness on each side [mm] 12.7
+W Box width outside [mm] = w-2*s
+H Box height [mm] = h-20
+L Slide length [mm] = floor((d-10)/50)*50
+B Bottom panel width [mm] = w-2*s-2*t+12
+? 474.6
+|Cabinet door!|Find door sizes for a cabinet|cabinet-door-calculator cabinet-door-size
+w Opening width [mm] 600; h Opening height [mm] 720; o Overlap on each side [mm] 12; n Doors {One:1|Two:2}; g Gap between doors [mm] 3
+W Door width [mm] = (w+2*o-(n-1)*g)/n
+H Door height [mm] = h+2*o
+? 624
+|Shaker door parts!|Find rails, stiles and panel for a door|shaker-door cabinet-door-rails
+w Door width [mm] 450; h Door height [mm] 700; f Frame width [mm] 60; g Groove depth [mm] 10
+R Rails, two: length [mm] = w-2*f+2*g
+S Stiles, two: length [mm] = h
+P Panel width [mm] = w-2*f+2*g-3
+Q Panel height [mm] = h-2*f+2*g-3
+? 350
+|Picture frame moulding|Find the moulding for a frame|frame-moulding
+w Picture width [cm] 40; h Picture height [cm] 50; m Moulding width [cm] 3; x Extra for cuts [%] 10
+L Moulding [cm] = (2*(w+h)+8*m)*(1+x/100)
+O Outside width [cm] = w+2*m
+? 224.4
+|Tabletop thickness and legs!|Find legs and overhang for a table|table-leg-calculator table-overhang
+l Table length [cm] 180; w Table width [cm] 90
+O Overhang at the ends [cm] = min(35,l*0.17)
+S Seats = 2*floor(l/60)+2
+H Usual height [cm] = 75
+? 30.6
+|Chair and stool height!|Find the seat for a table or bar|bar-stool-height chair-height
+t Table or bar height [cm] 105
+S Seat height [cm] = t-28
+r Kind = t<82 ? "Dining chair" : t<98 ? "Counter stool" : "Bar stool"
+? 77
+|Wood glue|Find glue for a panel|glue-calculator wood-glue-coverage
+a Glued area [m²] 1; c Glue for a square metre [g] 180; b Bottle [g] 250
+G Glue [g] = a*c
+B Bottles = ceil(a*c/b)
+? 180
+|Wood stain and varnish!|Find the litres to finish wood|varnish-coverage wood-stain
+a Area [m²] 12; n Coats 3; c One litre covers [m²] 11
+L Litres [L] = a*n/c
+? 3.27
+|Sanding steps!|Find the grits to use one after another|sandpaper-grit sanding-grit
+s Start grit 80; e End grit 220
+: g = (function(){ const a=[60,80,100,120,150,180,220,240,320,400,600,800,1000,1500,2000]; const o=[s]; while(o[o.length-1]<e && o.length<12){ const c=o[o.length-1], n=[...a].reverse().find(x=>x>c && x<=c*1.5 && x<=e) || e; o.push(n); } return o; })()
+G Grits = g.join(", ")
+n Steps = g.length
+|Router and saw speed!|Find the speed of a router bit|router-speed router-bit-speed
+d Bit width [mm] 50; v Edge speed [m/s] 45
+R Speed [rpm] = min(24000,v*60000/(PI*d))
+? 17189
+|Table saw blade height and angle!|Find the cut of a compound mitre|compound-miter compound-miter-calculator
+n Sides of the box 4; s Slope of the sides from flat [°] 60
+M Mitre angle [°] = deg(atan2(cosd(s)*tand(180/n),1))
+B Blade tilt [°] = deg(asin(sind(s)*sind(180/n)))
+? 26.57
+|Birdhouse hole!|Find the hole and box for a bird|birdhouse-hole-size nest-box
+k Bird {Blue tit or chickadee:0|Great tit or nuthatch:1|Bluebird:2|Sparrow:3|Starling:4|Owl (small):5}
+: a = [[28,12,20,"2 to 4 m"],[32,13,22,"2 to 4 m"],[38,13,24,"1.5 to 2 m"],[32,14,22,"2 to 4 m"],[45,15,30,"3 to 6 m"],[76,20,35,"3 to 6 m"]][k]
+H Hole [mm] = a[0]
+F Floor side [cm] = a[1]
+T Height of the box [cm] = a[2]
+p Hang it at = a[3]
+? 28
+|Sheet nesting of circles!|Find how many circles fit a sheet|circles-in-a-rectangle circle-packing
+w Sheet width [mm] 600; l Sheet length [mm] 1200; d Circle width [mm] 100; g Gap [mm] 5
+: s = d+g
+: q = floor((w+g)/s)*floor((l+g)/s)
+: h = (function(){ const rows=1+floor((l-d)/(s*0.8660254)); const a=floor((w+g)/s), b=floor((w+g-s/2)/s); return ceil(rows/2)*a+floor(rows/2)*b; })()
+N Circles = max(q,h)
+r Better pattern = h>q ? "Shifted rows" : "Straight rows"
+W Waste [%] = (1-max(q,h)*PI/4*d^2/(w*l))*100
+@crafts.candles-and-soap flame #ea580c
+|Candle wax|Find the wax and scent for candles|candle-calculator candle-wax-calculator fragrance-oil-calculator
+n Candles 6; v Jar holds, water weight [g] 200; w Wax lighter than water {Soy:0.86|Paraffin:0.9|Beeswax:0.96|Coconut blend:0.92}; f Scent [%] 8
+W Wax [g] = n*v*w/(1+f/100)
+F Scent oil [g] = n*v*w*f/100/(1+f/100)
+? 955.6
+|Candle wick size!|Find the first wick to test|wick-size
+d Jar width inside [cm] 7
+r First wick to try = d<5 ? "ECO 4 or CD 5" : d<6.5 ? "ECO 6 or CD 8" : d<7.5 ? "ECO 10 or CD 12" : d<8.5 ? "ECO 14 or CD 18" : "Two wicks"
+m Melt pool wanted [cm] = d
+|Soap lye|Find the lye and water for soap|lye-calculator soap-calculator saponification
+o Olive oil [g] 500; c Coconut oil [g] 250; p Palm oil or lard [g] 200; s Shea butter [g] 50; b Castor oil [g] 0; f Extra oil left in [%] 5; l Lye water strength [%] 33
+: n = (o*0.1345+c*0.1833+p*0.1413+s*0.1282+b*0.1286)*(1-f/100)
+N Lye, NaOH [g] = n
+W Water [g] = n*(100-l)/l
+T Soap batter [g] = o+c+p+s+b+n+n*(100-l)/l
+! Always add lye to water, never water to lye. Wear gloves and goggles, and check the numbers with your oil supplier.
+? 140.4
+|Soap mould size!|Find the oils that fill a mould|soap-mold-calculator
+l Length [cm] 25; w Width [cm] 9; h Height [cm] 6.5
+O Oils [g] = l*w*h*0.69
+B Bars of 2.5 cm = floor(l/2.5)
+? 1009
+|Bath bomb!|Find the mix for bath bombs|bath-bomb-recipe
+n Bath bombs 6; w Weight of each [g] 100
+S Baking soda [g] = n*w*0.5
+C Citric acid [g] = n*w*0.25
+E Epsom salt or starch [g] = n*w*0.2
+O Oils [g] = n*w*0.05
+? 300
+|Essential oil dilution|Find the drops of essential oil to mix|essential-oil-calculator essential-oils
+v Carrier oil or lotion [mL] 30; p Strength {2%, body:2|1%, face:1|0.5%, sensitive skin:0.5|3%, small area:3}
+D Drops = round(v*p/100*20)
+m Essential oil [mL] = v*p/100
+! Keep oils away from eyes, babies and pets.
+? 12
+|Reed diffuser and room spray!|Mix a diffuser or spray|room-spray diffuser-recipe
+v Bottle [mL] 100; k Kind {Reed diffuser:25|Room spray:5}
+O Scent oil [mL] = v*k/100
+B Base or alcohol [mL] = v-v*k/100
+? 25
+|Lotion recipe!|Find the grams of each part of a lotion|lotion-calculator cosmetic-formula
+t Batch [g] 200; w Water [%] 70; o Oils and butters [%] 22; e Emulsifier [%] 6; p Preservative [%] 1
+W Water [g] = t*w/100
+O Oils and butters [g] = t*o/100
+E Emulsifier [g] = t*e/100
+P Preservative [g] = t*p/100
+r Left for scent and other [g] = t*(100-w-o-e-p)/100
+? 140
+@crafts.resin-and-clay droplet #0891b2
+|Resin mould|Find the resin for a mould|resin-calculator resin-mold
+l Length [cm] 20; w Width [cm] 10; h Height [cm] 2; r Mix {1 to 1:1|2 to 1:2|3 to 1:3}; x Extra [%] 5
+V Resin [mL] = l*w*h*(1+x/100)
+A Part A [mL] = l*w*h*(1+x/100)*r/(r+1)
+B Part B [mL] = l*w*h*(1+x/100)/(r+1)
+? 420
+|River table resin!|Find the epoxy for a river table|river-table
+l Table length [cm] 180; a River width at one end [cm] 15; b River width in the middle [cm] 25; c River width at the other end [cm] 20; t Thickness [cm] 4
+V Resin [L] = l*(a+4*b+c)/6*t/1000
+W Weight [kg] = l*(a+4*b+c)/6*t/1000*1.1
+? 16.2
+|Plaster mix!|Find plaster and water for a mould|plaster-of-paris plaster-calculator
+v Space to fill [mL] 1000; k Plaster for 100 parts of water {Pottery plaster:143|Plaster of Paris:167|Hard casting plaster:250}
+: d = k===143 ? 1.55 : k===167 ? 1.62 : 1.85
+W Water [g] = v*d/(1+k/100)
+P Plaster [g] = v*d*k/100/(1+k/100)
+? 637.9
+|Glaze recipe!|Scale a pottery glaze to your batch|glaze-calculator
+p Parts of each powder #40, 30, 20, 10; b Batch, dry [g] 1000; c Colour added [%] 5
+A First powder [g] = b*p[0]/sum(p)
+C Colour [g] = b*c/100
+W Water, about [g] = b*0.8
+table Batch = table(["Powder","Parts","Grams"],p.map((x,i)=>[i+1,x,(b*x/sum(p)).toFixed(1)]))
+? 400
+|Kiln cost!|Find the power cost of firing a kiln|kiln-firing-cost
+p Kiln [kW] 7; h Hours 9; d Share of time on [%] 60; e Price of a kWh [$] 0.15; n Pieces 25
+C Cost [$] = p*h*d/100*e
+P Cost for each piece [$] = p*h*d/100*e/n
+? 5.67
+|Pottery cone temperature!|Turn a kiln cone into degrees|cone-temperature-chart kiln-cone
+c Cone {06:999|05:1031|04:1063|03:1086|02:1102|1:1137|2:1142|3:1152|4:1162|5:1186|6:1222|7:1239|8:1249|9:1260|10:1285}
+T Temperature [°C] = c
+F In Fahrenheit [°F] = c*1.8+32
+k Ware = c<1110 ? "Earthenware" : c<1230 ? "Mid-range stoneware" : "Stoneware and porcelain"
+? 999
+@crafts.beads-and-paper gift #be185d
+|Bead|Find the beads for a necklace or bracelet|bead-calculator beads-per-strand
+l Length [cm] 45; b Bead size [mm] 6; s Spacer size [mm] 0; c Clasp [cm] 1.5
+N Beads = floor((l-c)*10/(b+s))
+? 72
+|Seed bead weight!|Find how many seed beads are in a gram|seed-beads
+k Size {11/0:110|15/0:290|8/0:38|6/0:15|Delica 11/0:200}; n Beads needed 2000
+G Weight [g] = n/k
+p Beads in a gram = k
+? 18.18
+|Jump ring and wire length!|Find the wire for rings and coils|jump-rings wire-jewelry
+d Inside width [mm] 6; w Wire [mm] 1; n Rings 50
+L Wire [cm] = PI*(d+w)*n/10
+a Aspect ratio = d/w
+? 109.96
+|Wire weight for jewellery!|Find the weight and price of silver or gold wire|silver-wire-weight jewelry-wire
+k Metal {Sterling silver:10.36|Fine silver:10.49|Gold 14 ct:13.1|Gold 18 ct:15.5|Copper:8.96|Brass:8.5}; d Wire [mm] 1; l Length [cm] 100; p Price of a gram [$] 1
+W Weight [g] = PI/4*(d/10)^2*l*k
+C Price [$] = PI/4*(d/10)^2*l*k*p
+? 8.137
+|Gold purity|Find the gold in a piece and mix alloys|karat-calculator gold-karat gold-alloy
+w Weight [g] 10; k Stamp {18 ct:18|24 ct:24|22 ct:22|14 ct:14|10 ct:10|9 ct:9}; t Wanted karat 14
+G Pure gold [g] = w*k/24
+p Purity [%] = k/24*100
+A Alloy to add to reach the wanted karat [g] = max(0,w*k/t-w)
+? 7.5
+|Ring blank length!|Find the metal strip for a ring|ring-blank-calculator
+d Inside width of the ring [mm] 17; t Metal thickness [mm] 1.5
+L Strip length [mm] = PI*(d+t)
+? 58.12
+|Scrap silver value!|Find what silver is worth by weight|silver-melt-value sterling-silver-value
+w Weight [g] 200; k Stamp {925:0.925|999:0.999|900 coin:0.9|800:0.8}; p Price of an ounce [$] 30
+V Worth [$] = w*k/31.1034768*p
+? 178.4
+|Leather belt!|Find the length to cut a belt|belt-length leather-belt
+w Waist where the belt sits [cm] 90; b Buckle [cm] 5; f Fold for the buckle [cm] 6; t Tip after the last hole [cm] 12
+L Cut the strip [cm] = w-b+f+t+5
+M Middle hole at, from the fold [cm] = w-b
+? 108
+|Leather price!|Turn square feet of leather into metres and cost|leather-square-feet
+f Size [ft²] 12; p Price of a square foot [$] 7; w Waste [%] 20
+C Cost [$] = f*p
+U You can use [m²] = f*0.092903*(1-w/100)
+? 84
+|Origami paper size!|Find the paper for an origami crane and more|origami-calculator
+k Model {Crane, wing to wing:1.41|Crane, height:0.5|Boat, length:0.7|Box, side:0.35|Star box, side:0.4}; s Finished size [cm] 10
+P Paper side [cm] = s/k
+? 7.09
+|Book spine width!|Find the spine of a book from its pages|spine-width spine-calculator book-spine
+p Pages 200; g Paper {White, 80 g:0.0572|Cream, 80 g:0.0635|Colour, 100 g:0.0596}; c Cover [mm] 0.6
+S Spine [mm] = p*g+c
+h Sheets = p/2
+? 12.04
+|Booklet pages!|Find sheets and page order for a stapled booklet|booklet-calculator saddle-stitch
+p Pages 14
+S Sheets = ceil(p/4)
+B Blank pages at the end = ceil(p/4)*4-p
+table Order = table(["Sheet","Front","Back"],Array.from({length:min(20,ceil(p/4))},(_,i)=>{ const n=ceil(p/4)*4; return [i+1,`${n-2*i} and ${2*i+1}`,`${2*i+2} and ${n-2*i-1}`]; }))
+? 4
+|Vinyl cutting!|Find the vinyl for stickers or shirts|vinyl-calculator sticker-sheet
+w Design width [cm] 10; h Design height [cm] 8; g Gap [cm] 0.5; r Roll width [cm] 30; n Designs 40
+L Vinyl length [cm] = ceil(n/floor((r+g)/(w+g)))*(h+g)
+a Designs in a row = floor((r+g)/(w+g))
+? 170
+|Wrapping paper|Find the paper to wrap a box|gift-wrap wrapping-paper-calculator
+l Box length [cm] 30; w Box width [cm] 20; h Box height [cm] 10
+A Paper length [cm] = 2*(w+h)+3
+B Paper width [cm] = l+1.5*h
+r Ribbon [cm] = 2*l+2*w+4*h+40
+? 63
+|Poster and mural grid!|Enlarge a drawing with squares|grid-method scale-drawing
+w Drawing width [cm] 20; h Drawing height [cm] 30; W Wall width [cm] 200; g Squares across 10
+S Square on the drawing [cm] = w/g
+B Square on the wall [cm] = W/g
+H Wall height [cm] = h*W/w
+? 2
+|Scale model|Find the size of a model|scale-model-calculator model-scale
+r Real size [m] 15; s Scale, 1 to 72; m? Model size [cm] 20
+M Model size [cm] = r*100/s
+R Real size of your model [m] = m*s/100
+? 20.83
+|Model railway scale!|Turn real sizes into railway scales|model-train-scale ho-scale
+r Real size [m] 10; k Scale {H0:87|N:160|Z:220|TT:120|OO:76|O:48|G:22.5}
+M Model size [cm] = r*100/k
+v Scale speed for 100 km/h [cm/s] = 100/3.6*100/k
+? 11.49
+|Doll and figure scale!|Find the scale of a doll or figure|figure-scale doll-scale
+h Figure height [cm] 15; r Real person [cm] 175
+S Scale: 1 to = r/h
+n Nearest usual scale = `1 to ${[4,6,8,9,10,12,18,24,32,35,48,56,64,72,87].reduce((a,b)=>abs(b-r/h)<abs(a-r/h) ? b : a)}`
+? 11.67
+|Paint mixing|Scale a paint recipe to the amount you need|paint-mixing-ratio paint-ratio
+t Paint wanted [mL] 500; r Parts #4, 1, 1
+A First part [mL] = t*r[0]/sum(r)
+table Mix = table(["Part","Ratio","Amount (mL)"],r.map((x,i)=>[i+1,x,(t*x/sum(r)).toFixed(1)]))
+? 333.3
+|Airbrush and spray paint cover!|Find the cans for a job|spray-paint-coverage
+a Area [m²] 3; c Coats 3; k One can covers [m²] 1.8
+C Cans = ceil(a*c/k)
+? 5
+|Canvas and stretcher bars!|Find the canvas for a painting|canvas-size stretcher-bars
+w Painting width [cm] 60; h Painting height [cm] 80; d Bar depth [cm] 2; f Fold at the back [cm] 4
+W Canvas width [cm] = w+2*(d+f)
+H Canvas height [cm] = h+2*(d+f)
+b Bars [cm] = 2*(w+h)
+? 72
+|String art!|Find nails and string for a circle pattern|string-art-calculator
+d Circle width [cm] 30; n Nails 48; k Step, nails to skip 17
+S String [m] = n*d*sind(180*k/n)/100
+g Gap between nails [cm] = PI*d/n
+? 12.91
+|Tie dye|Find dye and soda ash for tie dye|tie-dye-calculator
+w Dry fabric [g] 500; k Colour {Medium:2|Pale:0.5|Strong:4}
+D Dye powder [g] = w*k/100
+S Soda ash [g] = w*0.05
+W Water to soak [L] = w/1000*8
+? 10

@@ -186,12 +186,6 @@ const ALL = {
     out: [{"k":"T","l":"Render time","u":""},{"k":"n","l":"Frames","u":""}],
     calc: ({ t, l, r, m }) => { const T = hm(secs(t)*l*r/m/60); const n = l*r; return [T, n]; },
   },
-  "3d-printing-calculator": {
-    solve: ["w","p","h"],
-    in: [{"k":"w","l":"Print weight","t":"num","u":"g","d":"50"},{"k":"p","l":"Price of a 1 kg spool","t":"num","u":"$","d":"25"},{"k":"h","l":"Print time","t":"num","u":"h","d":"4"},{"k":"P","l":"Printer power","opt":1,"t":"num","u":"W","d":"120"},{"k":"e","l":"Electricity price per kWh","opt":1,"t":"num","u":"$","d":"0.2"},{"k":"f","l":"Failed prints","opt":1,"t":"num","u":"%","d":"5"},{"k":"m","l":"Wear for each hour","opt":1,"t":"num","u":"$","d":"0.1"}],
-    out: [{"k":"C","l":"Cost","u":"$"},{"k":"L","l":"Filament length for 1.75 mm PLA","u":"m"}],
-    calc: ({ w, p, h, P, e, f, m }) => { const C = (w/1000*p+h*P/1000*e+h*m)*(1+f/100); const L = w/1.24/(PI/4*0.175**2)/100; return [C, L]; },
-  },
   "cartography-vertical-exaggeration-calculator": {
     solve: ["h","v"],
     in: [{"k":"h","l":"Horizontal scale: 1 cm shows","t":"num","u":"m","d":"500"},{"k":"v","l":"Vertical scale: 1 cm shows","t":"num","u":"m","d":"50"}],

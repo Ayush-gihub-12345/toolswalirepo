@@ -1,0 +1,872 @@
+@lab-results.units droplet #0891b2
+|Blood sugar units!|Turn blood sugar from mg/dL into mmol/L and back|glucose-mg-dl-to-mmol-l blood-glucose-converter
+g Blood sugar [mg/dL] 100
+m Blood sugar in mmol/L [mmol/L] = g/18.0156
+f If you had not eaten = band(g,[70,"Low"],[100,"Normal"],[126,"Prediabetes range"],["Diabetes range"])
+? 5.551
+|Creatinine units!|Turn creatinine from mg/dL into µmol/L|creatinine-mg-dl-to-umol-l
+c Creatinine [mg/dL] 1
+u Creatinine in µmol/L [µmol/L] = c*88.42
+? 88.42
+|Urea and BUN converter!|Turn blood urea nitrogen into urea and mmol/L|bun-to-urea urea-to-bun
+b Blood urea nitrogen, BUN [mg/dL] 14
+u Urea [mg/dL] = b*2.1428
+m Urea in mmol/L [mmol/L] = b*0.357
+? 30
+|Triglyceride units!|Turn triglycerides from mg/dL into mmol/L|triglycerides-mg-dl-to-mmol-l
+t Triglycerides [mg/dL] 150
+m Triglycerides in mmol/L [mmol/L] = t/88.57
+r Fasting level = band(t,[150,"Normal"],[200,"Borderline"],[500,"High"],["Very high"])
+? 1.694
+|Bilirubin units!|Turn bilirubin from mg/dL into µmol/L|bilirubin-mg-dl-to-umol-l
+b Bilirubin [mg/dL] 1
+u Bilirubin in µmol/L [µmol/L] = b*17.104
+? 17.104
+|Uric acid units!|Turn uric acid from mg/dL into µmol/L|uric-acid-mg-dl-to-umol-l
+a Uric acid [mg/dL] 6
+u Uric acid in µmol/L [µmol/L] = a*59.48
+r Under the gout target of 6 mg/dL = a<6 ? "Yes" : "No"
+? 356.9
+|Calcium units!|Turn calcium from mg/dL into mmol/L and mEq/L|calcium-mg-dl-to-mmol-l
+c Calcium [mg/dL] 9.5
+m Calcium in mmol/L [mmol/L] = c/4.0078
+e Calcium in mEq/L [mEq/L] = c/2.0039
+? 2.37
+|Haemoglobin units!|Turn haemoglobin from g/dL into g/L and mmol/L|hemoglobin-g-dl-to-mmol-l
+h Haemoglobin [g/dL] 14
+l Haemoglobin in g/L [g/L] = h*10
+m Haemoglobin in mmol/L [mmol/L] = h*0.6206
+? 140
+|HbA1c units!|Turn HbA1c from percent into mmol/mol|a1c-to-mmol-mol hba1c-percent-to-mmol-mol
+a HbA1c [%] 6.5
+m HbA1c in mmol/mol [mmol/mol] = (a-2.15)*10.929
+g Average blood sugar [mg/dL] = 28.7*a-46.7
+r Result = band(a,[5.7,"Normal"],[6.5,"Prediabetes range"],["Diabetes range"])
+? 47.54
+|Vitamin D units!|Turn a vitamin D result from ng/mL into nmol/L|vitamin-d-ng-ml-to-nmol-l
+d Vitamin D [ng/mL] 30
+n Vitamin D in nmol/L [nmol/L] = d*2.496
+r Level = band(d,[12,"Too low"],[20,"Low"],[50.001,"Enough"],["High"])
+? 74.88
+|Vitamin B12 units!|Turn a vitamin B12 result from pg/mL into pmol/L|b12-pg-ml-to-pmol-l
+b Vitamin B12 [pg/mL] 400
+p Vitamin B12 in pmol/L [pmol/L] = b*0.7378
+? 295.1
+|Folate units!|Turn a folate result from ng/mL into nmol/L|folic-acid-ng-ml-to-nmol-l
+f Folate [ng/mL] 10
+n Folate in nmol/L [nmol/L] = f*2.266
+? 22.66
+|Iron units!|Turn an iron result from µg/dL into µmol/L|iron-ug-dl-to-umol-l
+i Iron [µg/dL] 100
+u Iron in µmol/L [µmol/L] = i*0.1791
+? 17.91
+|Ferritin units!|Turn ferritin from ng/mL into pmol/L|ferritin-ng-ml-to-pmol-l
+f Ferritin [ng/mL] 50
+p Ferritin in pmol/L [pmol/L] = f*2.247
+u Ferritin in µg/L = f
+? 112.4
+|Magnesium units!|Turn magnesium from mg/dL into mmol/L|magnesium-mg-dl-to-mmol-l
+m Magnesium [mg/dL] 2
+l Magnesium in mmol/L [mmol/L] = m/2.4305
+e Magnesium in mEq/L [mEq/L] = m/1.21525
+? 0.8229
+|Phosphate units!|Turn phosphate from mg/dL into mmol/L|phosphorus-mg-dl-to-mmol-l
+p Phosphate [mg/dL] 3.5
+l Phosphate in mmol/L [mmol/L] = p/3.0974
+? 1.13
+|Testosterone units!|Turn testosterone from ng/dL into nmol/L|testosterone-ng-dl-to-nmol-l
+t Testosterone [ng/dL] 500
+n Testosterone in nmol/L [nmol/L] = t*0.03467
+m Testosterone in ng/mL [ng/mL] = t/100
+? 17.34
+|Estradiol units!|Turn estradiol from pg/mL into pmol/L|estradiol-pg-ml-to-pmol-l estrogen-converter
+e Estradiol [pg/mL] 100
+p Estradiol in pmol/L [pmol/L] = e*3.671
+? 367.1
+|Progesterone units!|Turn progesterone from ng/mL into nmol/L|progesterone-ng-ml-to-nmol-l
+p Progesterone [ng/mL] 10
+n Progesterone in nmol/L [nmol/L] = p*3.18
+? 31.8
+|Cortisol units!|Turn cortisol from µg/dL into nmol/L|cortisol-ug-dl-to-nmol-l
+c Cortisol [µg/dL] 15
+n Cortisol in nmol/L [nmol/L] = c*27.59
+? 413.9
+|Thyroid hormone units!|Turn T4 and T3 results into other units|t4-converter t4-ng-dl-to-pmol-l
+k Test {Unbound T4, ng/dL to pmol/L:12.871|Unbound T3, pg/mL to pmol/L:1.536|Total T4, µg/dL to nmol/L:12.871|Total T3, ng/dL to nmol/L:0.01536}; v Your result 1.2
+r In the other unit = v*k
+? 15.45
+|Insulin units!|Turn insulin from µIU/mL into pmol/L|insulin-uiu-ml-to-pmol-l
+i Insulin [µIU/mL] 10
+p Insulin in pmol/L [pmol/L] = i*6
+? 60
+|AMH units!|Turn AMH from ng/mL into pmol/L|amh-ng-ml-to-pmol-l
+a AMH [ng/mL] 2.5
+p AMH in pmol/L [pmol/L] = a*7.14
+? 17.85
+|DHEA-S units!|Turn DHEA-S from µg/dL into µmol/L|dheas-ug-dl-to-umol-l
+d DHEA-S [µg/dL] 200
+u DHEA-S in µmol/L [µmol/L] = d*0.02714
+? 5.428
+|Prolactin units!|Turn prolactin from ng/mL into mIU/L|prolactin-ng-ml-to-miu-l
+p Prolactin [ng/mL] 15
+m Prolactin in mIU/L [mIU/L] = p*21.2
+? 318
+|Lp(a) units!|Turn lipoprotein(a) from mg/dL into nmol/L|lipoprotein-a-mg-dl-to-nmol-l
+l Lp(a) [mg/dL] 30
+n Lp(a) in nmol/L, about [nmol/L] = l*2.15
+r Risk = l<30 ? "Low" : l<=50 ? "In between" : "High"
+! There is no exact factor, as the size of this particle differs between people.
+? 64.5
+|CRP units!|Turn CRP from mg/L into mg/dL|crp-mg-l-to-mg-dl
+c CRP [mg/L] 8
+d CRP in mg/dL [mg/dL] = c/10
+r Result = band(c,[3,"Normal"],[10,"Slightly raised"],[100,"Raised"],["Very high"])
+? 0.8
+|Lactate units!|Turn lactate from mg/dL into mmol/L|lactic-acid-mg-dl-to-mmol-l
+l Lactate [mg/dL] 18
+m Lactate in mmol/L [mmol/L] = l*0.111
+? 1.998
+|Ammonia units!|Turn ammonia from µg/dL into µmol/L|ammonia-ug-dl-to-umol-l
+a Ammonia [µg/dL] 60
+u Ammonia in µmol/L [µmol/L] = a*0.5872
+? 35.23
+|Lead level units!|Turn blood lead from µg/dL into µmol/L|blood-lead-converter
+l Lead [µg/dL] 3.5
+u Lead in µmol/L [µmol/L] = l*0.04826
+r For a child = l>=3.5 ? "Over the action level" : "Under the action level"
+? 0.1689
+|Alcohol level units!|Turn blood alcohol from percent into mg/dL and mmol/L|bac-converter ethanol-mg-dl-to-percent
+b Blood alcohol [%] 0.08
+m In mg/dL [mg/dL] = b*1000
+p Per mille [‰] = b*10
+l In mmol/L [mmol/L] = b*1000*0.2171
+? 80
+|Milliequivalents converter!|Turn mg of a salt mineral into mEq and mmol|mg-to-meq meq-to-mg mmol-to-mg
+k Mineral {Sodium:0|Potassium:1|Calcium:2|Magnesium:3|Chloride:4|Phosphorus:5|Bicarbonate:6}; m Weight [mg] 1000
+: q = [[22.99,1],[39.098,1],[40.078,2],[24.305,2],[35.453,1],[30.974,1],[61.017,1]][k]
+e Milliequivalents [mEq] = m/q[0]*q[1]
+l Millimoles [mmol] = m/q[0]
+? 43.5
+@lab-results.blood heart #dc2626
+|Non-HDL cholesterol!|Find non-HDL and leftover cholesterol|non-hdl remnant-cholesterol
+t Total cholesterol [mg/dL] 200; h HDL [mg/dL] 50; l LDL [mg/dL] 120
+N Non-HDL [mg/dL] = t-h
+R Leftover cholesterol [mg/dL] = t-h-l
+r Non-HDL is = band(t-h,[130,"Good"],[160,"Near the goal"],[190,"Borderline high"],[220,"High"],["Very high"])
+? 150
+|LDL with high triglycerides!|Find LDL with the Sampson formula|sampson-ldl nih-ldl
+t Total cholesterol [mg/dL] 220; h HDL [mg/dL] 45; g Triglycerides [mg/dL] 300
+: n = t-h
+L LDL [mg/dL] = t/0.948-h/0.971-(g/8.56+g*n/2140-g^2/16100)-9.44
+F Friedewald LDL, for comparison [mg/dL] = t-h-g/5
+|White cell count correction!|Correct white cells for young red cells|nrbc-correction corrected-wbc
+w White cells [×10³/µL] 20; n Young red cells for 100 white cells 25
+C Corrected white cells [×10³/µL] = w*100/(100+n)
+? 16
+|Reticulocyte production index!|See if the bone marrow answers to low blood|rpi
+r Reticulocytes [%] 5; h Blood count (haematocrit) [%] 25; n Normal blood count [%] 45
+: m = band(h,[20,2.5],[30,2],[40,1.5],[1])
+R Index = r*h/n/m
+c Corrected count [%] = r*h/n
+t Meaning = r*h/n/m>=2 ? "The marrow works well: bleeding or broken cells" : "The marrow makes too little"
+? 1.389
+|Platelet response to a transfusion!|Find the corrected count increment|corrected-count-increment
+a Platelets before [×10³/µL] 10; b Platelets an hour after [×10³/µL] 40; s Body surface [m²] 1.8; n Platelets given [×10¹¹] 3.5
+C Increment = (b-a)*1000*s/n
+r Result = (b-a)*1000*s/n>=7500 ? "Good" : "Poor"
+? 15429
+|ESR limit for your age!|Find the highest normal blood settling rate|esr-normal-range
+a Age 60; s Sex {Male:0|Female:10}; e? Your ESR [mm/h] 25
+L Highest normal [mm/h] = (a+s)/2
+r Yours is = e>(a+s)/2 ? "Raised" : "Normal"
+? 30
+|Osmolal gap|Find the gap that hints at a poison|osmolar-gap
+m Measured osmolality [mOsm/kg] 300; n Sodium [mmol/L] 140; g Sugar [mg/dL] 90; b Urea nitrogen [mg/dL] 14; a? Alcohol [mg/dL] 0
+G Gap [mOsm/kg] = m-(2*n+g/18+b/2.8+a/3.7)
+c Worked out osmolality [mOsm/kg] = 2*n+g/18+b/2.8+a/3.7
+r Result = m-(2*n+g/18+b/2.8+a/3.7)>10 ? "Raised" : "Normal"
+? 10
+|Delta ratio|Find mixed acid problems in the blood|delta-gap
+n Sodium [mmol/L] 140; c Chloride [mmol/L] 100; h Bicarbonate [mmol/L] 14; a? Albumin [g/dL] 4
+: g = n-c-h+2.5*(4-a)
+D Delta ratio = (g-12)/(24-h)
+G Anion gap [mmol/L] = g
+r It points to = band((g-12)/(24-h),[0.4,"A normal-gap acid problem"],[1,"Both kinds of acid problem"],[2.0001,"A high-gap acid problem alone"],["Extra base as well"])
+? 1.4
+|Strong ion difference!|Find the strong ion difference of blood|sid stewart-approach
+n Sodium [mmol/L] 140; k Potassium [mmol/L] 4; c Chloride [mmol/L] 102; l Lactate [mmol/L] 1; a? Calcium, ionised [mmol/L] 1.2; m? Magnesium [mmol/L] 0.8
+S Strong ion difference [mmol/L] = n+k+2*a+2*m-c-l
+? 45
+|Base excess|Find base excess from pH and carbon dioxide|base-deficit
+p pH 7.3; c Carbon dioxide [mmHg] 40; h? Haemoglobin [g/dL] 15
+: b = 0.0307*c*10^(p-6.1)
+B Base excess [mmol/L] = (1-0.014*h)*(b-24.8+(1.43*h+7.7)*(p-7.4))
+H Bicarbonate [mmol/L] = b
+? -6.52
+|Stool osmolal gap!|Find the kind of diarrhoea|fecal-osmotic-gap
+n Stool sodium [mmol/L] 60; k Stool potassium [mmol/L] 30
+G Gap [mOsm/kg] = 290-2*(n+k)
+r Kind = 290-2*(n+k)>100 ? "Something not absorbed" : 290-2*(n+k)<50 ? "Water pushed out by the gut" : "In between"
+? 110
+|Calcium phosphate product!|Find the risk of calcium building up|ca-x-p
+c Calcium [mg/dL] 9.5; p Phosphate [mg/dL] 5.5
+P Product [mg²/dL²] = c*p
+r Result = c*p>55 ? "High" : "Under the usual limit of 55"
+? 52.25
+|Spinal fluid white cells!|Correct spinal fluid for blood in the sample|csf-wbc-correction traumatic-tap
+w White cells in the fluid [per µL] 50; r Red cells in the fluid [per µL] 20000; b White cells in the blood [×10³/µL] 8; c Red cells in the blood [×10⁶/µL] 4.5
+C White cells left after the correction [per µL] = max(0,w-b*1000*r/(c*1e6))
+? 14.44
+|Spinal fluid sugar ratio!|Compare sugar in spinal fluid and blood|csf-glucose-ratio
+c Sugar in the fluid [mg/dL] 45; b Sugar in the blood [mg/dL] 100
+R Ratio = c/b
+r Result = c/b<0.4 ? "Low: may be a bacterial infection" : c/b<0.6 ? "A little low" : "Normal"
+? 0.45
+|IgG index|Find if the brain makes its own antibodies|csf-igg-index
+a IgG in spinal fluid [mg/dL] 5; b IgG in blood [mg/dL] 1000; c Albumin in spinal fluid [mg/dL] 25; d Albumin in blood [mg/dL] 4000
+I IgG index = (a/b)/(c/d)
+r Result = (a/b)/(c/d)>0.7 ? "Raised" : "Normal"
+q Albumin ratio × 1000 = c/d*1000
+? 0.8
+|Urine density to osmolality!|Turn urine specific gravity into osmolality|urine-specific-gravity
+g Specific gravity 1.02
+O Osmolality, about [mOsm/kg] = (g-1)*1000*35
+r Urine is = band(g,[1.005,"Very thin"],[1.01,"Thin"],[1.0201,"Normal"],[1.03,"Strong: drink more"],["Very strong: drink water"])
+? 700
+|HOMA-B|Find how well the pancreas makes insulin|beta-cell-function
+i Fasting insulin [µIU/mL] 10; g Fasting sugar [mg/dL] 90
+B Beta cell work [%] = 360*i/(g-63)
+? 133.3
+|Fructosamine to A1c!|Turn fructosamine into HbA1c|fructosamine-converter
+f Fructosamine [µmol/L] 300
+A HbA1c [%] = 0.017*f+1.61
+g Average blood sugar [mg/dL] = 28.7*(0.017*f+1.61)-46.7
+? 6.71
+|Time in range|Read your glucose sensor report|cgm-time-in-range gmi glucose-management-indicator
+m Average glucose [mg/dL] 150; s Spread, SD [mg/dL] 45; t Time from 70 to 180 [%] 72
+G Estimated A1c, GMI [%] = 3.31+0.02392*m
+c Swings, CV [%] = s/m*100
+r Swings are = s/m<=0.36 ? "Steady" : "Large"
+g Time in range = t>=70 ? "Reaches the usual goal of 70%" : "Under the usual goal of 70%"
+? 6.898
+|Folate and B12 anaemia check!|Read the size of red cells|mcv-anemia
+m Red cell size, MCV [fL] 78; h Haemoglobin [g/dL] 11; s Sex {Male:13|Female:12}
+r Red cells are = band(m,[80,"Small"],[100.001,"Normal size"],["Large"])
+a Anaemia = h<s ? "Yes" : "No"
+c Usual causes = band(m,[80,"Low iron, or a thalassaemia trait"],[100.001,"Bleeding, long illness, kidneys"],["Low B12 or folate, alcohol, thyroid"])
+|Iron saturation index!|Tell low iron from the anaemia of illness|stfr-index stfr-ferritin
+s Soluble transferrin receptor [mg/L] 2; f Ferritin [µg/L] 30
+I Index = s/log10(f)
+r It points to = s/log10(f)>2 ? "Low iron" : s/log10(f)<1 ? "Anaemia of illness" : "In between"
+? 1.354
+|Adrenal hormone ratio!|Find the aldosterone to renin ratio|aldosterone-renin-ratio arr
+a Aldosterone [ng/dL] 18; r Renin activity [ng/mL/h] 0.5
+R Ratio = a/r
+s Screen = a/r>=30 && a>=10 ? "Positive: needs a further test" : a/r>=20 ? "Borderline" : "Negative"
+? 36
+|Sodium after sugar correction and water!|Find sodium and water when blood sugar is very high|effective-osmolality tonicity
+n Sodium [mmol/L] 130; g Blood sugar [mg/dL] 600
+E Effective osmolality [mOsm/kg] = 2*n+g/18
+C Corrected sodium, 1.6 rule [mmol/L] = n+1.6*(g-100)/100
+D Corrected sodium, 2.4 rule [mmol/L] = n+2.4*(g-100)/100
+? 293.3
+|Phenytoin level|Correct a phenytoin blood level for albumin|corrected-phenytoin sheiner-tozer
+p Measured level [mg/L] 8; a Albumin [g/dL] 2.5; k Kidneys {Working:0.2|Failing:0.1}
+C Corrected level [mg/L] = p/(k*a+0.1)
+r Range = p/(k*a+0.1)<10 ? "Under 10 to 20" : p/(k*a+0.1)>20 ? "Over 10 to 20" : "Inside 10 to 20"
+? 13.33
+|Protein gap|Find the gap between protein and albumin|gamma-gap
+p Total protein [g/dL] 8; a Albumin [g/dL] 4
+G Gap [g/dL] = p-a
+r Result = p-a>=4 ? "High: worth a test for extra antibodies" : "Normal"
+? 4
+|Kappa to lambda ratio!|Read the kappa to lambda ratio|kappa-lambda-ratio light-chain-ratio
+k Kappa [mg/L] 18; l Lambda [mg/L] 15; d Kidney disease {No:0|Yes:1}
+R Ratio = k/l
+r Result = k/l<(d ? 0.37 : 0.26) ? "Low" : k/l>(d ? 3.1 : 1.65) ? "High" : "Normal"
+? 1.2
+|Positive and negative test meaning!|Find how much you can trust a test result|test-accuracy-in-real-life positive-test-meaning
+p People who have the illness [%] 1; s Test finds it in [%] 90; c Test clears healthy people in [%] 95
+P Ill after a positive test [%] = p*s/(p*s+(100-p)*(100-c))*100
+N Healthy after a negative test [%] = (100-p)*c/((100-p)*c+p*(100-s))*100
+? 15.38
+@nursing.drips droplet #0369a1
+|Drip dose to pump rate!|Turn µg/kg/min into mL an hour|mcg-kg-min-to-ml-hr infusion-rate
+d Dose ordered [µg/kg/min] 5; w Weight [kg] 70; m Drug in the bag [mg] 400; v Bag size [mL] 250
+R Pump rate [mL/h] = d*w*60/1000/(m/v)
+c Strength [µg/mL] = m/v*1000
+! Always check with a second nurse and your ward's rules.
+? 13.125
+|Pump rate to dose!|Turn mL an hour into µg/kg/min|ml-hr-to-mcg-kg-min
+r Pump rate [mL/h] 13; w Weight [kg] 70; m Drug in the bag [mg] 400; v Bag size [mL] 250
+D Dose [µg/kg/min] = r*(m/v)*1000/60/w
+? 4.952
+|Units an hour to pump rate!|Find the pump rate for heparin or insulin|heparin-drip insulin-drip units-per-hour-to-ml-hr
+u Ordered [units/h] 1200; b Units in the bag 25000; v Bag size [mL] 250
+R Pump rate [mL/h] = u/(b/v)
+c Strength [units/mL] = b/v
+? 12
+|Drip in µg a minute!|Turn µg a minute into mL an hour|mcg-min-to-ml-hr
+d Ordered [µg/min] 10; m Drug in the bag [mg] 50; v Bag size [mL] 250
+R Pump rate [mL/h] = d*60/1000/(m/v)
+? 3
+|Drip in mg an hour!|Turn mg an hour into mL an hour|mg-hr-to-ml-hr
+d Ordered [mg/h] 10; m Drug in the bag [mg] 125; v Bag size [mL] 125
+R Pump rate [mL/h] = d/(m/v)
+? 10
+|Drip end time!|Find when a bag will be empty|iv-completion-time infusion-time
+v Fluid left [mL] 750; r Pump rate [mL/h] 125; s Started at @08:00
+e Ends at = clock(mins(s)+v/r*60)
+t Runs for = hm(v/r*60)
+|Count the drops!|Find drops in 15 seconds for a drip without a pump|drops-in-15-seconds gtt-min
+v Volume [mL] 1000; h Over [h] 8; f Drops in a mL {15:15|10:10|20:20|60:60}
+D Drops a minute = v*f/(h*60)
+q Drops in 15 seconds = v*f/(h*60)/4
+? 31.25
+|Fluid balance|Add up what goes in and what comes out|intake-and-output io-balance
+i Everything in [mL] #250, 1000, 200; o Everything out [mL] #800, 150; t Hours 24; w Weight [kg] 70; l Lost by skin and breath each day [mL/kg] 10
+B Balance [mL] = sum(i)-sum(o)-l*w*t/24
+I In [mL] = sum(i)
+O Out, with skin and breath [mL] = sum(o)+l*w*t/24
+? -200
+|Mixing a strong solution!|Find how much of a strong solution to dilute|percent-solution-nursing c1v1
+a Strong solution [%] 50; b Strength wanted [%] 5; v Volume wanted [mL] 1000
+S Strong solution to use [mL] = v*b/a
+W Fluid to add [mL] = v-v*b/a
+? 100
+|Percent to mg!|Find the drug in a percent solution|percent-to-mg-ml
+p Strength [%] 2; v Volume [mL] 5
+M Drug [mg] = p*10*v
+c Strength [mg/mL] = p*10
+? 100
+|Ratio strength|Turn 1 to 1000 into mg for each mL|ratio-to-mg-ml epinephrine-ratio
+r One part in 1000; v Volume [mL] 0.5
+c Strength [mg/mL] = 1000/r
+M Drug [mg] = 1000/r*v
+p Strength in percent [%] = 100/r
+? 1
+|Tablets to give!|Find the tablets for an ordered dose|tablet-dose
+o Dose ordered [mg] 750; t Strength of a tablet [mg] 500; n Times a day 3; d Days 7
+T Tablets each time = o/t
+N Tablets in all = o/t*n*d
+! Only split tablets that have a line and may be split.
+? 1.5
+|Liquid medicine to give!|Find the mL for an ordered dose|liquid-medication-dose suspension-dose
+o Dose ordered [mg] 240; m Strength: mg 160; v in this many mL 5; n Times a day 3; d Days 5
+V Give each time [mL] = o*v/m
+B Bottle needed [mL] = o*v/m*n*d
+? 7.5
+|Dose by weight check!|Find a dose from the mg for each kg your doctor gave|mg-per-kg weight-based-dose
+w Weight [kg] 18; d Ordered for each kg [mg/kg] 10; n Doses a day 3; x Highest single dose on the label [mg] 500
+D Each dose [mg] = min(x,w*d)
+T In a day [mg] = min(x,w*d)*n
+r Limit = w*d>x ? "The highest dose on the label was used" : "Under the highest dose"
+? 180
+|Dose by body surface!|Find a dose from the mg for each square metre|bsa-dose mg-per-m2
+h Height [cm] 165; w Weight [kg] 65; d Ordered for each m² [mg/m²] 75
+D Dose [mg] = sqrt(h*w/3600)*d
+S Body surface [m²] = sqrt(h*w/3600)
+? 129.5
+|Tube feeding|Find the rate and water of a tube feed|tube-feeding-rate enteral-nutrition
+k Calories a day [kcal] 1800; c Calories in a mL of feed {1.0:1|1.2:1.2|1.5:1.5|2.0:2}; h Hours a day 20; w Weight [kg] 65
+R Pump rate [mL/h] = k/c/h
+V Feed a day [mL] = k/c
+W Extra water a day [mL] = max(0,w*30-k/c*band(c,[1.1,0.84],[1.3,0.81],[1.6,0.76],[0.7]))
+? 90
+|Vein feeding calories!|Find the calories in a feeding bag|tpn-calories parenteral-nutrition
+a Protein [g] 90; d Sugar (dextrose) [g] 250; f Fat [g] 50; w Weight [kg] 70; h Hours 24
+K Calories [kcal] = a*4+d*3.4+f*10
+g Sugar for each kg a minute [mg/kg/min] = d*1000/w/(h*60)
+n Nitrogen [g] = a/6.25
+? 1710
+|Nitrogen balance|See if the body builds or breaks down protein|nitrogen-balance-nutrition
+p Protein eaten a day [g] 80; u Nitrogen in a day of urine [g] 9
+B Balance [g] = p/6.25-(u+4)
+r Result = p/6.25-(u+4)>=0 ? "Building up" : "Breaking down"
+? -0.2
+|Blood bag time!|Find the rate and end of a blood transfusion|transfusion-rate
+v Blood [mL] 300; h Over [h] 3; f Drops in a mL {10:10|15:15|20:20}; s Slow start for 15 minutes [mL/h] 60
+R Rate after the slow start [mL/h] = (v-s/4)/(h-0.25)
+d Drops a minute = (v-s/4)/(h-0.25)*f/60
+! A unit of red cells must be finished within 4 hours.
+? 103.6
+|Growth of a wound!|Find wound size and how fast it heals|wound-healing wound-area
+l Length then [cm] 5; w Width then [cm] 4; a Length now [cm] 4; b Width now [cm] 3; d Weeks between 2
+H Healed by [%] = (1-a*b/(l*w))*100
+A Area now [cm²] = a*b
+t Closed in about [weeks] = a*b<l*w ? d*a*b/(l*w-a*b) : undefined
+? 40
+@nursing.checks shieldCheck #15803d
+|Malnutrition check (MUST)!|Find the risk of poor nutrition|must-score malnutrition-universal-screening-tool
++ BMI {Over 20:0|18.5 to 20:1|Under 18.5:2} | Weight lost in 3 to 6 months {Under 5%:0|5 to 10%:1|Over 10%:2} | Very ill, and no food for 5 days:2
+s Score = T
+r Risk = T===0 ? "Low: weigh again later" : T===1 ? "Medium: write down food for 3 days" : "High: ask a dietitian"
+? 0
+|Pressure sore risk (Norton)!|Find the risk of pressure sores with five questions|norton-scale
++ Body {Good:4|Fair:3|Poor:2|Very bad:1} | Mind {Alert:4|Slow:3|Confused:2|Hard to wake:1} | Moves {Walks:4|Walks with help:3|Chair only:2|Bed only:1} | Can shift in bed {Fully:4|A little limited:3|Very limited:2|Not at all:1} | Wet or soiled {Never:4|At times:3|Mostly urine:2|Urine and stool:1}
+s Score = T
+r Risk = T>18 ? "Low" : T>=14 ? "Medium" : T>=10 ? "High" : "Very high"
+? 20
+|Pressure sore risk (Waterlow)!|Add up the risk points for pressure sores|waterlow-score
++ Build {Average:0|Above average:1|Obese:2|Below average:3} | Skin {Healthy:0|Thin, dry, swollen, clammy or feverish:1|Discoloured:2|Broken:3} | Sex {Male:1|Female:2} | Age {14 to 49:1|50 to 64:2|65 to 74:3|75 to 80:4|81 or more:5} | Wet or soiled {No:0|Urine:1|Stool:2|Both:3} | Moves {Fully:0|Restless:1|Listless:2|Held back:3|In bed:4|In a chair:5} | Poor blood flow or low blood count {None:0|Smoker:1|Low blood count:2|Leg arteries:5|Organ failure:8} | Surgery {None:0|Bones or spine:5|Over 6 hours:8} | Nerve trouble (diabetes, stroke, MS) {No:0|Mild:4|Medium:5|Severe:6}
+s Score = T
+r Risk = T<10 ? "Low" : T<15 ? "At risk" : T<20 ? "High" : "Very high"
+? 2
+|Pain with dementia (PAINAD)!|Score pain in a person who cannot say it|painad
++ Breathing {Normal:0|Hard at times:1|Loud and hard:2} | Sounds {None:0|Moans at times:1|Calls out or cries:2} | Face {Calm or smiling:0|Sad or scared:1|Grimaces:2} | Body {Relaxed:0|Tense, fidgets:1|Stiff, fists, strikes out:2} | Comfort {Not needed:0|Helps:1|Does not help:2}
+s Score = T
+r Pain = T===0 ? "None" : T<=3 ? "Mild" : T<=6 ? "Medium" : "Severe"
+? 0
+|Intensive care pain score (CPOT)!|Score pain in a person on a ventilator|cpot
++ Face {Relaxed:0|Tense:1|Grimaces:2} | Body {Still:0|Guards:1|Restless:2} | Muscles {Relaxed:0|Tense:1|Very tense:2} | Ventilator {Goes along:0|Coughs, but goes along:1|Fights it:2}
+s Score = T
+r Pain = T>=3 ? "Likely" : "Unlikely"
+? 0
+|Sleepy or restless scale (RASS)!|Grade how awake a patient is|rass richmond-agitation-sedation-scale
+k The patient is {Calm and awake:0|Restless:1|Fights the ventilator:2|Pulls at tubes:3|Violent:4|Sleepy, looks for over 10 s:-1|Looks for under 10 s:-2|Moves to voice, no look:-3|Moves only to touch:-4|No answer:-5}
+s RASS = k
+r Result = k>=2 ? "Too restless" : k>=-2 ? "Usual target range" : "Deeply asleep"
+? 0
+|Vein drip check (VIP score)!|Grade a drip site for inflammation|phlebitis-scale vip-score
++ Slight pain or redness:1 | Two of pain, redness, swelling:1 | Pain along the line, red and hard:1 | A hard cord under the skin:1 | Pus or a long cord, fever:1
+s Score = T
+r What to do = T===0 ? "Healthy: keep watching" : T===1 ? "Watch closely" : T===2 ? "Move the drip" : "Move the drip and treat it"
+? 0
+|Bed and nurse numbers!|Find the nurses a ward needs|nurse-staffing nurse-to-patient-ratio nursing-hours-per-patient-day
+p Patients 28; h Care hours for each patient a day 7; s Shift length [h] 12; r Patients for each nurse 5; x Days off, illness and training [%] 22
+N Nurses each shift = ceil(p/r)
+d Nurse shifts a day = ceil(p*h/s)
+f Full-time nurses needed = p*h*7/37.5/(1-x/100)
+? 6
+|Nursing test pass score!|Turn right answers into a percent and find what you still need|nursing-exam-grade
+r Right answers 42; q Questions 60; p Pass mark [%] 75
+S Score [%] = r/q*100
+n Right answers needed = ceil(q*p/100)
+m Still missing = max(0,ceil(q*p/100)-r)
+? 70
+|Body temperature by place!|Turn an armpit or ear reading into a mouth reading|axillary-to-oral rectal-to-oral
+t Reading [°C] 37; k Taken {Armpit:0.5|Ear:-0.3|Bottom:-0.4|Forehead:0.2}
+M Mouth reading, about [°C] = t+k
+? 37.5
+|Pulse from a short count!|Turn beats in 6, 10 or 15 seconds into beats a minute|pulse-rate count-pulse
+n Beats counted 18; s Seconds {15:15|6:6|10:10|30:30}
+P Pulse [bpm] = n*60/s
+r Adult at rest = band(n*60/s,[60,"Slow"],[100.001,"Normal"],["Fast"])
+? 72
+|Breathing rate|Find breaths a minute and see if they fit the age|respiratory-rate
+n Breaths counted 8; s Seconds {30:30|15:15|60:60}; a Age {Adult:0|School child:1|Toddler:2|Baby:3}
+: q = [[12,20],[18,25],[22,37],[30,60]][a]
+B Breaths a minute = n*60/s
+r Result = n*60/s<q[0] ? "Slow" : n*60/s>q[1] ? "Fast" : "Normal"
+? 16
+|Time off a tourniquet or drip!|Find when to change a line, dressing or catheter|catheter-change-date dressing-change
+d Put in on @today; n Change after [days] 7
+c Change on = longDate(day(d)+n)
+@eyes-and-teeth.eyes eye #7c3aed
+|Glasses number to one lens!|Find the average power of a glasses prescription|spherical-equivalent
+s Sphere [D] -2; c Cylinder [D] -1
+E Spherical equivalent [D] = s+c/2
+? -2.5
+|Glasses prescription flip!|Turn a plus cylinder into a minus cylinder|cylinder-transposition prescription-transposition
+s Sphere [D] -1; c Cylinder [D] 2; a Axis [°] 90
+S New sphere [D] = s+c
+C New cylinder [D] = -c
+A New axis [°] = a>90 ? a-90 : a+90
+? 1
+|Reading glasses strength!|Find the reading glasses for your age|reading-glasses reader-strength
+a Age 50; d Reading distance [cm] 40
+P Strength [D] = max(0,round((100/d-max(0,(18.5-0.3*a))/2)*4)/4)
+f Focus power left in the eye [D] = max(0,18.5-0.3*a)
+! An eye test gives the right number for each eye.
+? 0.75
+|Visual acuity units!|Turn 20/40 into 6/12, decimal and logMAR|logmar snellen-to-logmar 20-40-vision
+d Bottom number of 20/… 40
+M LogMAR = log10(d/20)
+c Decimal = 20/d
+m Metric = `6/${num(6*d/20,3)}`
+r Result = d<=25 ? "Normal" : d<=60 ? "A little low" : d<=200 ? "Low" : "Very low"
+? 0.301
+|Prism from a wrong centre!|Find the prism when a lens is off centre|prentice-rule lens-decentration
+p Lens power [D] -5; d Off centre by [mm] 4
+P Prism [Δ] = abs(p)*d/10
+? 2
+|Cornea curve|Turn the cornea's radius into dioptres|keratometry k-reading
+r Radius [mm] 7.8
+K Power [D] = 337.5/r
+? 43.27
+|Eye pressure correction!|Correct eye pressure for a thick or thin cornea|iop-correction corneal-thickness
+p Eye pressure [mmHg] 18; c Cornea thickness [µm] 500
+C Corrected pressure [mmHg] = p-(c-545)*0.05
+r Result = p-(c-545)*0.05>21 ? "High" : "Normal"
+? 20.25
+|Lens after cataract surgery!|Find the lens power with the SRK II formula|iol-power srk-ii
+L Eye length [mm] 23.5; K Cornea power [D] 43.5; A Lens constant 118.4; t Target [D] 0
+: a = A+(L<20 ? 3 : L<21 ? 2 : L<22 ? 1 : L<24.5 ? 0 : -0.5)
+: e = a-2.5*L-0.9*K
+P Lens power [D] = e-t*(e>14 ? 1.25 : 1)
+! For learning. Surgeons use newer formulas and a full measurement.
+? 20.5
+|Screen break|Find how far to sit from a screen and how often to rest|eye-strain screen-distance-eyes
+s Screen size [in] 24; h Hours a day at the screen 8
+D Sit this far away [cm] = s*2.54
+b Breaks of 20 seconds a day = floor(h*60/20)
+r Rule = "Every 20 minutes, look 6 m away for 20 seconds"
+? 60.96
+|Contact lens days!|Find how many boxes of lenses you need|contact-lens-supply
+k Lenses last {A day:1|2 weeks:14|A month:30}; b Lenses in a box 30; w Days a week you wear them 7; c Price of a box [$] 35
+: n = 2*(k===1 ? w*52 : 365/k*w/7)
+B Boxes a year = ceil(n/b)
+C Cost a year [$] = ceil(n/b)*c
+? 25
+|Magnifier strength|Find the magnifier for small print|low-vision-magnification
+c Letter size you can read [pt] 20; w Letter size you want to read [pt] 8; d Reading distance [cm] 40
+M Makes things larger, times = c/w
+P Lens power needed [D] = 100/d*c/w
+? 2.5
+|Frame size|Read the numbers on glasses and find the right width|glasses-size frame-size pupillary-distance
+l Lens width [mm] 52; b Bridge [mm] 18; p Eye to eye distance [mm] 63
+F Frame distance [mm] = l+b
+d Lenses move in by, each side [mm] = (l+b-p)/2
+m Smallest round lens needed [mm] = l+(l+b-p)+2
+w Frame width, about [mm] = 2*l+b+12
+? 70
+@eyes-and-teeth.teeth shieldCheck #0891b2
+|Tooth number converter!|Turn a tooth number between three systems|tooth-numbering fdi-to-universal dental-chart
+f World number (FDI) 16
+: q = floor(f/10)
+: t = f%10
+: ok = need((q>=1&&q<=4&&t>=1&&t<=8)||(q>=5&&q<=8&&t>=1&&t<=5), "Enter a number such as 11 to 48, or 51 to 85 for baby teeth.")
+u US number = q===1 ? String(9-t) : q===2 ? String(8+t) : q===3 ? String(25-t) : q===4 ? String(24+t) : String.fromCharCode(64+(q===5 ? 6-t : q===6 ? 5+t : q===7 ? 16-t : 15+t))
+n Name = `${["","Upper right","Upper left","Lower left","Lower right"][q>4 ? q-4 : q]} ${q<=4 ? ["","middle incisor","side incisor","canine","first premolar","second premolar","first molar","second molar","wisdom tooth"][t] : ["","baby middle incisor","baby side incisor","baby canine","baby first molar","baby second molar"][t]}`
+|Baby teeth age!|Find which baby teeth come at an age|baby-teeth-chart teething teeth-eruption
+a Age in months 12
+n Teeth to expect, about = clamp(a-6,0,20)
+t Now coming = band(a,[6,"None yet, for most babies"],[10,"Lower middle incisors"],[12,"Upper middle incisors"],[14,"Side incisors"],[17,"First molars"],[23,"Canines"],[33,"Second molars"],["All 20 baby teeth"])
+! Six months earlier or later is still normal.
+? 6
+|DMFT index!|Count decayed, missing and filled teeth|dmft
+d Decayed teeth 2; m Missing teeth 1; f Filled teeth 3; n Teeth counted {32:32|28:28|20 (baby teeth):20}
+D DMFT = d+m+f
+c Healthy teeth = n-d-m-f
+r For a 12-year-old = band(d+m+f,[1.2,"Very low"],[2.7,"Low"],[4.5,"Medium"],[6.6,"High"],["Very high"])
+? 6
+|Plaque score|Find how clean your teeth are|plaque-index o-leary-plaque
+p Tooth sides with plaque 24; t Teeth 28
+P Plaque [%] = p/(t*4)*100
+r Result = p/(t*4)<=0.1 ? "Very clean" : p/(t*4)<=0.2 ? "Good" : "Brush and floss better"
+? 21.43
+|Gum loss|Find how much hold a tooth has lost|clinical-attachment-loss gum-recession
+p Pocket depth [mm] 5; r Gum pulled back [mm] 2
+C Hold lost [mm] = p+r
+s Gum disease = band(p+r,[1,"None"],[3,"Early"],[5,"Medium"],["Severe"])
+? 7
+|Bolton ratio|Check if upper and lower teeth fit together|bolton-analysis
+a Lower 6 front teeth added up [mm] 37; b Upper 6 front teeth added up [mm] 48; c? Lower 12 teeth added up [mm] 85; d? Upper 12 teeth added up [mm] 93
+F Front ratio [%] = a/b*100
+O Whole ratio [%] = c/d*100
+r Front teeth = a/b>0.7885 ? "Lower teeth too wide" : a/b<0.7555 ? "Upper teeth too wide" : "They fit"
+? 77.08
+|Braces cost|Find the monthly cost of braces|orthodontic-cost invisalign-cost
+c Price of treatment [$] 5500; i Insurance pays [$] 1500; d Down payment [$] 800; m Months 22
+M Each month [$] = (c-i-d)/m
+T You pay in all [$] = c-i
+? 145.45
+|Toothpaste and fluoride!|Find the fluoride on a toothbrush|fluoride-toothpaste
+p Fluoride in the paste [ppm] 1450; a Amount {Rice grain, 0.1 g:0.1|Pea, 0.25 g:0.25|Full brush, 1 g:1}; n Times a day 2
+F Fluoride on the brush [mg] = p*a/1000
+d In a day [mg] = p*a/1000*n
+r Amount for = a<=0.1 ? "Children under 3" : a<=0.25 ? "Children from 3 to 6" : "Adults"
+? 0.145
+@fitness.strength trophy #dc2626
+|Squat max|Find your one-rep max for the squat|squat-one-rep-max squat-1rm
+w Weight [kg] 100; r Reps 5; b Body weight [kg] 80
+M One-rep max [kg] = r===1 ? w : w*(1+r/30)
+t Times your body weight = (r===1 ? w : w*(1+r/30))/b
+l Level for a man = band((r===1 ? w : w*(1+r/30))/b,[0.75,"Beginner"],[1.25,"Novice"],[1.5,"Some practice"],[2.25,"Advanced"],["Elite"])
+? 116.7
+|Deadlift max|Find your one-rep max for the deadlift|deadlift-one-rep-max deadlift-1rm
+w Weight [kg] 120; r Reps 5; b Body weight [kg] 80
+M One-rep max [kg] = r===1 ? w : w*(1+r/30)
+t Times your body weight = (r===1 ? w : w*(1+r/30))/b
+l Level for a man = band((r===1 ? w : w*(1+r/30))/b,[1,"Beginner"],[1.5,"Novice"],[2,"Some practice"],[2.75,"Advanced"],["Elite"])
+? 140
+|Overhead press max!|Find your one-rep max for the shoulder press|shoulder-press-max military-press
+w Weight [kg] 45; r Reps 6; b Body weight [kg] 80
+M One-rep max [kg] = r===1 ? w : w*(1+r/30)
+t Times your body weight = (r===1 ? w : w*(1+r/30))/b
+? 54
+|Barbell plates|Find the plates for each side of the bar|plate-calculator barbell-loading
+w Weight wanted [kg] 102.5; b Bar [kg] {20:20|15:15|10:10|25:25}; p Plates you have [kg] #25, 20, 15, 10, 5, 2.5, 1.25
+: s = (w-b)/2
+: ok = need(s>=0, "The bar alone is heavier than that.")
+: o = (function(){ let r=s; const a=[]; for(const x of [...p].sort((x,y)=>y-x)){ const n=Math.floor(r/x+1e-9); if(n){ a.push(`${n} × ${x} kg`); r-=n*x; } } return [a,r]; })()
+S On each side = o[0].join(" + ") || "Nothing"
+m Weight you get [kg] = w-2*o[1]
+|Rep max table!|See the weight for 1 to 12 reps|rep-max-chart percentage-of-1rm
+m One-rep max [kg] 100
+f Weight for 5 reps [kg] = m/(1+5/30)
+table Weights = table(["Reps","Weight (kg)","Of the max (%)"],[1,2,3,4,5,6,8,10,12,15].map(r=>{ const w=r===1 ? m : m/(1+r/30); return [r,w.toFixed(1),(w/m*100).toFixed(0)]; }))
+? 85.71
+|Training volume|Find the weight you moved in a workout|volume-load tonnage-lifting
+s Sets of each exercise #4, 3, 3; r Reps #8, 10, 12; w Weights [kg] #80, 60, 30
+: ok = need(s.length===r.length && r.length===w.length, "All three lists need the same number of values.")
+V Weight moved [kg] = sum(s.map((x,i)=>x*r[i]*w[i]))
+n Reps in all = sum(s.map((x,i)=>x*r[i]))
+? 5440
+|DOTS score!|Compare lifters of different body weight|dots-calculator powerlifting-score
+t Total lifted [kg] 500; b Body weight [kg] 80; s Sex {Male:0|Female:1}
+: c = s ? [-57.96288,13.6175032,-0.1126655495,0.0005158568,-0.0000010706390] : [-307.75076,24.0900756,-0.1918759221,0.0007391293,-0.000001093]
+D DOTS = t*500/(c[0]+c[1]*b+c[2]*b^2+c[3]*b^3+c[4]*b^4)
+|Sinclair total|Compare Olympic lifters of different body weight|sinclair
+t Total lifted [kg] 300; b Body weight [kg] 85; s Sex {Male:0|Female:1}
+: k = s ? [0.787004341,153.757] : [0.722762521,193.609]
+S Sinclair total [kg] = b>=k[1] ? t : t*10^(k[0]*log10(b/k[1])^2)
+|Strength balance|See if your lifts fit together|lift-ratio strength-ratios
+s Squat [kg] 140; b Bench press [kg] 100; d Deadlift [kg] 170; o Overhead press [kg] 60
+B Bench ÷ squat, goal 75% [%] = b/s*100
+D Deadlift ÷ squat, goal 120% [%] = d/s*100
+O Overhead ÷ bench, goal 60 to 65% [%] = o/b*100
+r Weakest lift = ["Squat","Bench press","Deadlift","Overhead press"][[s/1,b/0.75,d/1.2,o/0.47].indexOf(min(s/1,b/0.75,d/1.2,o/0.47))]
+? 71.43
+|Grip strength|Compare your grip with your age group|hand-grip-strength
+g Grip [kg] 42; a Age 35; s Sex {Male:0|Female:1}
+: m = s ? lerp(a,[[10,16],[20,29],[30,31],[40,31],[50,29],[60,26],[70,22],[80,18]]) : lerp(a,[[10,17],[20,47],[30,51],[40,50],[50,47],[60,42],[70,36],[80,29]])
+P Of the average [%] = g/m*100
+A Average for your age [kg] = m
+w Weak grip limit [kg] = s ? 16 : 27
+? 83.17
+|Push-up test|See how good your push-up number is for your age|push-ups pushup-test
+n Push-ups in a row 25; a Age 35; s Sex {Male:0|Female:1}
+: k = s ? lerp(a,[[20,21],[30,20],[40,15],[50,11],[60,12]]) : lerp(a,[[20,29],[30,22],[40,17],[50,13],[60,11]])
+G Good is from = round(k)
+r Result = n>=k*1.6 ? "Excellent" : n>=k ? "Good" : n>=k*0.7 ? "Average" : "Needs work"
+? 20
+|Plank time|Plan how to reach a longer plank|plank-challenge
+a Plank now [s] 45; g Goal [s] 120; p Add each day [s] 5; r Rest days a week 1
+D Days to the goal = ceil(ceil((g-a)/p)*7/(7-r))
+? 18
+|Pull-up strength|Find your one-rep max for pull-ups|pull-ups weighted-pull-up
+b Body weight [kg] 75; w Weight added [kg] 10; r Reps 5
+M Max with your body [kg] = (b+w)*(1+r/30)
+a Weight you could add for one [kg] = (b+w)*(1+r/30)-b
+n Reps without a weight, about = max(0,floor(((b+w)*(1+r/30)/b-1)*30))
+? 99.17
+|Kettlebell size|Find the kettlebell to start with|kettlebell-weight
+s Sex {Male:0|Female:1}; l Level {New:0|Some training:1|Strong:2}; m Move {Swing or squat:0|Press or snatch:1}
+W Kettlebell [kg] = [[[16,12],[20,16],[24,20]],[[8,6],[12,8],[16,12]]][s][l][m]
+? 16
+|Rest between sets!|Find how long to rest for your goal|rest-time-between-sets workout-duration
+g Goal {Muscle size:90|Strength:180|Endurance:45|Power:240}; s Sets 16; t Time for a set [s] 40
+W Workout time [min] = (s*(g+t)-g)/60
+R Rest [s] = g
+? 33.17
+|Muscle you could gain!|Find a realistic muscle gain for a month and a year|muscle-gain-potential natural-muscle-limit
+w Body weight [kg] 75; l Training {First year:1.25|Second year:0.75|Third year or more:0.35}; s Sex {Male:1|Female:0.5}
+M In a month [kg] = w*l/100*s
+Y In a year [kg] = w*l/100*s*12*0.8
+? 0.9375
+@fitness.running activity #0369a1
+|Treadmill pace|Turn treadmill speed into a pace|treadmill-pace-calculator treadmill-speed-to-pace
+v Speed [km/h] 10; i Incline [%] 1
+P Pace for a kilometre [min] = 60/v
+f Same effort as flat ground at [km/h] = v*(0.2+0.9*i/100)/0.2
+p Pace as time = hms(3600/v)
+|VDOT|Find VDOT and training speeds from a race|jack-daniels-vdot running-vdot
+d Race {5 km:5000|10 km:10000|Half marathon:21097.5|Marathon:42195|1 mile:1609.344}; t Time [min] 25
+: v = d/t
+: p = 0.8+0.1894393*exp(-0.012778*t)+0.2989558*exp(-0.1932605*t)
+: q = (-4.6+0.182258*v+0.000104*v^2)/p
+: s = (f)=>{ const c=-4.6-f*q; return (-0.182258+sqrt(0.182258^2-4*0.000104*c))/(2*0.000104); }
+V VDOT = q
+e Easy pace [min/km] = 1000/s(0.67)
+m Marathon pace [min/km] = 1000/s(0.8)
+T Threshold pace [min/km] = 1000/s(0.88)
+I Interval pace [min/km] = 1000/s(0.98)
+|Cooper test|Find your VO₂ max from a 12-minute run|12-minute-run
+d Distance in 12 minutes [m] 2400
+V VO₂ max [mL/kg/min] = (d-504.9)/44.73
+? 42.37
+|Beep test|Find your VO₂ max from the shuttle run|shuttle-run bleep-test multistage-fitness-test
+l Level 9; s Shuttles in that level 5
+: k = [7,8,8,9,9,10,10,11,11,11,12,12,13,13,13,14,14,15,15,16,16]
+: q = sum(k.slice(0,l-1))+s
+V VO₂ max [mL/kg/min] = 18.043461+0.3689295*q-0.000349*q^2
+d Distance [m] = q*20
+? 44.38
+|Rockport walk test!|Find your VO₂ max from a one-mile walk|rockport-walking-test one-mile-walk
+w Weight [kg] 75; a Age 40; s Sex {Male:1|Female:0}; t Time for a mile [min] 15; h Pulse at the end [bpm] 130
+V VO₂ max [mL/kg/min] = 132.853-0.0769*w*2.20462-0.3877*a+6.315*s-3.2649*t-0.1565*h
+? 41.6
+|Step test|Find your fitness from a three-minute step test|3-minute-step-test queens-college-step-test
+h Pulse after 3 minutes [bpm] 140; s Sex {Male:0|Female:1}
+V VO₂ max [mL/kg/min] = s ? 65.81-0.1847*h : 111.33-0.42*h
+? 52.53
+|Running shoe life!|Find when to buy new running shoes|running-shoe-mileage
+k Shoe lasts [km] 650; w You run a week [km] 30; u Already run [km] 200; p Price [$] 130
+W Weeks left = max(0,k-u)/w
+c Cost of a kilometre [$] = p/k
+? 15
+|Weekly running plan!|Build up your running safely|running-mileage-build-up 10-percent-rule
+a Distance a week now [km] 20; g Goal a week [km] 40; p More each week [%] 10
+W Weeks to the goal = ceil(log(g/a)/log(1+p/100))
+table Plan = table(["Week","Distance (km)"],Array.from({length:min(30,ceil(log(g/a)/log(1+p/100))+1)},(_,i)=>[i+1,min(g,a*(1+p/100)^i).toFixed(1)]))
+? 8
+|Hill running effort!|Find the flat pace that matches a hill|grade-adjusted-pace
+p Pace on the hill [min/km] 6; g Slope [%] 5
+: i = g/100
+: c = (155.4*i^5-30.4*i^4-43.3*i^3+46.3*i^2+19.5*i+3.6)/3.6
+F Same effort on flat ground [min/km] = p/c
+x Costs this much more energy [%] = (c-1)*100
+? 4.61
+|Race pace band!|Get the time at every kilometre of a race|pace-chart race-splits
+d Distance [km] 10; t Goal time [min] 55
+P Pace [min/km] = t/d
+table Times = table(["Kilometre","Time"],Array.from({length:min(100,ceil(d))},(_,i)=>{ const k=min(d,i+1); return [num(k),`${Math.floor(t/d*k/60) ? Math.floor(t/d*k/60)+":" : ""}${String(Math.floor(t/d*k%60)).padStart(2,"0")}:${String(Math.round(t/d*k*60)%60).padStart(2,"0")}`]; }))
+? 5.5
+|Sweat rate|Find how much you sweat in training|sweat-loss hydration-running
+a Weight before [kg] 70; b Weight after [kg] 69.2; d You drank [mL] 500; u? Urine [mL] 0; t Time [min] 60
+S Sweat an hour [L/h] = (a-b+d/1000-u/1000)/(t/60)
+l Weight lost [%] = (a-b)/a*100
+r Drink an hour, about [mL] = (a-b+d/1000-u/1000)/(t/60)*800
+? 1.3
+|Carbs for a long race!|Find the gels and drink for a race|race-fueling carb-loading energy-gels
+t Race time [h] 4; c Carbs an hour [g] 60; g Carbs in a gel [g] 25; d? Carbs from drinks an hour [g] 20; w Weight [kg] 70
+G Gels = ceil(max(0,c-d)*t/g)
+T Carbs in the race [g] = c*t
+L Carbs a day before the race [g] = w*10
+? 7
+|Training load|Find if you train too much|acute-chronic-workload-ratio session-rpe
+r How hard, 1 to 10 6; m Minutes 60; a Load of this week 1800; c Load of each of the last 4 weeks #1500, 1600, 1700, 1800
+L Load of this session = r*m
+R This week ÷ usual = a/mean(c)
+s Risk of injury = band(a/mean(c),[0.8,"You are losing fitness"],[1.3001,"Low"],[1.5,"Rising"],["High: slow down"])
+? 360
+@fitness.body heart #15803d
+|Waist to hip check for heart risk!|Read your waist size alone|waist-circumference waist-size-risk
+w Waist [cm] 92; s Sex {Male:94|Female:80}; o Table {Europe and Africa:0|Asia:4}
+: l = s===94 ? 94-o : 80
+r Risk = w>=(s===94 ? 102-(o ? 12 : 0) : 88-(o ? 8 : 0)) ? "High" : w>=l ? "Raised" : "Low"
+L Healthy waist is under [cm] = l
+|Neck size and sleep apnoea!|Find what your neck size says|neck-circumference
+n Neck [cm] 41; s Sex {Male:43|Female:40}
+r Result = n>=s ? "Large: a higher risk of sleep apnoea" : "Under the limit"
+l Limit [cm] = s
+|Body recomposition!|Find calories to lose fat and gain muscle|body-recomp
+t Calories you burn a day [kcal] 2500; w Weight [kg] 80; f Body fat [%] 25; d Training days a week 4
+P Protein a day [g] = w*(1-f/100)*2.6
+T Calories on training days [kcal] = t*1.05
+R Calories on rest days [kcal] = t*0.8
+W Average a day [kcal] = (t*1.05*d+t*0.8*(7-d))/7
+? 156
+|Diet break and plateau!|Find how your calorie need falls as you lose weight|weight-loss-plateau adaptive-calories
+w Start weight [kg] 90; n Weight now [kg] 80; t Calories you burned at the start [kcal] 2700
+T Calories you burn now [kcal] = t-(w-n)*22*1.2
+d To lose half a kilo a week, eat [kcal] = t-(w-n)*22*1.2-550
+? 2436
+|Weight loss date!|Find when you reach your goal weight|goal-weight-date
+w Weight now [kg] 85; g Goal [kg] 75; d Fewer calories a day [kcal] 500; s Start on @today
+W Weeks = (w-g)*7700/(d*7)
+D Goal reached on = longDate(day(s)+ceil((w-g)*7700/d))
+? 22
+|Reverse dieting|Plan how to eat more after a diet|reverse-diet
+a Calories now [kcal] 1600; g Goal [kcal] 2300; s More each week [kcal] 75
+W Weeks = ceil((g-a)/s)
+? 10
+|Intermittent fasting|Find your eating and fasting hours|fasting-calculator 16-8-fasting
+k Plan {16:8:16|18:6:18|20:4:20|14:10:14|12:12:12}; l Last meal ends at @20:00
+f First meal at = clock(mins(l)+k*60)
+e Eating time [h] = 24-k
+|Water weight from salt!|Find how salt and carbs change the scale|water-weight
+c More carbs than usual [g] 200; s More salt than usual [g] 5
+W Weight from water [kg] = c*4/1000*0.75+s/9*1
+! It goes away in a few days.
+? 1.156
+|Desk worker calories!|Find the calories of sitting, standing and walking at work|sitting-vs-standing-calories
+w Weight [kg] 75; h Hours of standing instead of sitting 3; k Hours of slow walking instead of sitting 1
+C More calories a day [kcal] = w*(h*0.15+k*1.7)
+Y In a year of 230 work days [kcal] = w*(h*0.15+k*1.7)*230
+? 161.3
+|Sauna and cold plunge time!|Plan rounds of heat and cold|cold-plunge ice-bath-time
+t Water temperature [°C] 10; l Level {New:0|Used to it:1}; n Rounds 2; s Sauna in each round [min] 12
+C Cold time each round [min] = max(0.5,min(10,(t-3)*0.4*(l ? 1.5 : 0.8)))
+T Time in all [min] = n*(s+max(0.5,min(10,(t-3)*0.4*(l ? 1.5 : 0.8)))+5)
+! Get out if you shiver hard. People with heart problems should ask a doctor first.
+? 2.24
+@vets.dose heart #0f766e
+|Dose for an animal!|Find mL from the dose your vet gave|vet-dose animal-dosage-calculator
+w Weight [kg] 12; d Dose your vet gave [mg/kg] 2; c Strength [mg/mL] 10; n Times a day 1; t Days 5
+V Each time [mL] = w*d/c
+m Each time in mg [mg] = w*d
+T For all days [mL] = w*d/c*n*t
+? 2.4
+|Animal fluids|Find the drip rate for a sick dog or cat|dog-fluid-rate cat-fluid-therapy
+w Weight [kg] 10; k Animal {Dog:132|Cat:80}; d Dried out by [%] 5; l Lost each day by vomiting [mL] 0; h Replace over [h] 12
+: m = k*w^0.75
+R Rate at the start [mL/h] = m/24+w*d*10/h+l/24
+M Daily need [mL] = m
+D Missing water [mL] = w*d*10
+? 72.6
+|Vet drip drops!|Find drops a minute for an animal's drip|vet-drip-rate
+r Rate [mL/h] 40; f Drops in a mL {60:60|20:20|15:15|10:10}
+D Drops a minute = r*f/60
+s One drop every [s] = 3600/(r*f)
+? 40
+|Steady drip for animals!|Find the mg to add to a bag|vet-cri constant-rate-infusion
+w Weight [kg] 20; d Dose [µg/kg/min] 30; b Bag [mL] 500; r Pump rate [mL/h] 40; c Strength of the drug [mg/mL] 20
+A Drug to add [mL] = d*w*60/1000*b/r/c
+m Drug to add in mg [mg] = d*w*60/1000*b/r
+? 22.5
+|Animal blood transfusion!|Find the blood a dog or cat needs|dog-blood-transfusion pcv-transfusion
+w Weight [kg] 25; k Animal {Dog:85|Cat:60}; n Blood count wanted [%] 25; a Blood count now [%] 12; d Blood count of the donor [%] 45
+V Blood [mL] = w*k*(n-a)/d
+? 613.9
+|Resting energy of a pet!|Find the calories a sick pet needs|rer pet-calorie-needs
+w Weight [kg] 10; k State {In hospital:1|Neutered adult:1.6|Not neutered:1.8|Puppy or kitten:2.5|Losing weight:1}
+C Calories a day [kcal] = 70*w^0.75*k
+r Resting calories [kcal] = 70*w^0.75
+? 393.6
+|Animal body surface!|Turn a pet's weight into square metres|dog-body-surface-area
+w Weight [kg] 20; k Animal {Dog:10.1|Cat:10}
+A Body surface [m²] = k*(w*1000)^(2/3)/10000
+? 0.744
+|Calf and lamb milk!|Find the milk for a young farm animal|calf-milk-replacer lamb-milk
+w Weight [kg] 40; k Animal {Calf:10|Lamb:20|Goat kid:18|Foal:22|Piglet:25}; n Meals a day 2; p Powder in a litre [g] 125
+M Milk a day [L] = w*k/100
+e Each meal [L] = w*k/100/n
+P Powder a day [g] = w*k/100*p
+? 4
+|Dairy cow feed!|Find how much a milking cow eats|dry-matter-intake dairy-cow
+w Weight [kg] 650; m Milk a day [kg] 30; f Milk fat [%] 4
+: x = m*(0.4+0.15*f)
+D Dry feed a day [kg] = 0.372*x+0.0968*w^0.75
+W Water a day [L] = 3*(0.372*x+0.0968*w^0.75)+m
+F Milk at 4% fat [kg] = x
+? 23.62
+|Cattle weight from a tape!|Find an animal's weight with a tape measure|cow-weight goat-weight sheep-weight pig-weight
+g Around the chest [cm] 180; l Body length [cm] 150; k Animal {Cattle:10840|Sheep or goat:10840|Pig:14400}
+W Weight [kg] = g^2*l/k
+? 448.3
+|Egg laying|Find how well your hens lay|hen-day-production laying-rate egg-production
+h Hens 12; e Eggs a day 9; f Feed a day for each hen [g] 115; p Feed price for a kilo [$] 0.6
+R Laying rate [%] = e/h*100
+c Feed cost of a dozen eggs [$] = h*f/1000*p/e*12
+k Feed for a dozen eggs [kg] = h*f/1000/e*12
+? 75
+|Dog breeding age and heat dates!|Find the next heat of a dog|next-dog-heat
+l Last heat began on @2026-06-01; c Months between heats 6.5
+n Next heat about = longDate(day(l)+round(c*30.44))
+b Best days to breed = `${longDate(day(l)+round(c*30.44)+9)} to ${longDate(day(l)+round(c*30.44)+14)}`
+|Dog walking distance!|Find how far your dog should walk|dog-exercise
+a Age in months 24; e Energy {Calm:30|Normal:60|High:100}
+T Walk a day [min] = a<12 ? min(e,a*5*2) : a>108 ? e*0.6 : e
+d Distance, about [km] = (a<12 ? min(e,a*5*2) : a>108 ? e*0.6 : e)/60*4.5
+? 30
+|Stable and pen size!|Find the space farm animals need|stall-size animal-pen-size
+k Animal {Horse:13.4|Pony:9.3|Dairy cow:6|Calf:2|Sheep:1.5|Goat:2|Pig:1.2|Hen:0.18}; n Animals 4; o Outdoor space, times 5
+A Inside space [m²] = k*n
+O Outdoor space [m²] = k*n*o
+? 53.6
+|Stocking rate|Find how many animals your grass can feed|grazing-calculator animal-unit-month
+A Grass land [ha] 10; g Grass grown a year [kg/ha] 5000; u Grass eaten [%] 50; w Animal weight [kg] 500; d Days on grass 200
+N Animals = floor(A*g*u/100/(w*0.026*d))
+? 9

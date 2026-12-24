@@ -1,0 +1,649 @@
+@civil-engineering.beams ruler #b45309
+|Bending moment of a simply supported beam!|Find the largest moment, support forces and sag of a beam with an even load|bending-moment simply-supported-beam
+w Even load [kN/m] 10; L Span [m] 6; E Stiffness of the material [GPa] 200; I Second moment of area [cm⁴] 8000
+M Largest bending moment [kN·m] = w*L^2/8
+V Force on each support [kN] = w*L/2
+d Sag in the middle [mm] = 5*w*1e3*L^4/(384*E*1e9*I*1e-8)*1000
+r Span ÷ sag = L*1000/d
+? 45
+|Cantilever beam with a load at the end!|Find the moment at the wall and the sag at the tip|cantilever-beam cantilever-deflection
+P Load at the tip [kN] 5; L Length [m] 2; E Stiffness of the material [GPa] 200; I Second moment of area [cm⁴] 2000
+M Moment at the wall [kN·m] = P*L
+d Sag at the tip [mm] = P*1e3*L^3/(3*E*1e9*I*1e-8)*1000
+a Slope at the tip [°] = deg(P*1e3*L^2/(2*E*1e9*I*1e-8))
+? 10
+|Cantilever beam with an even load!|Work out moment, shear and tip sag of a beam fixed at one end
+w Even load [kN/m] 4; L Length [m] 2; E Stiffness of the material [GPa] 200; I Second moment of area [cm⁴] 2000
+M Moment at the wall [kN·m] = w*L^2/2
+V Force at the wall [kN] = w*L
+d Sag at the tip [mm] = w*1e3*L^4/(8*E*1e9*I*1e-8)*1000
+? 8
+|Beam with a point load anywhere!|Find both support forces, the moment under the load and the sag|point-load-beam beam-reaction
+P Load [kN] 20; L Span [m] 5; a Distance from the left support [m] 2; E Stiffness of the material [GPa] 200; I Second moment of area [cm⁴] 5000
+: ok = need(a>=0 && a<=L, "The load must sit on the beam.")
+: b = L-a
+R Left support force [kN] = P*b/L
+Q Right support force [kN] = P*a/L
+M Moment under the load [kN·m] = P*a*b/L
+d Sag under the load [mm] = P*1e3*a^2*b^2/(3*E*1e9*I*1e-8*L)*1000
+? 12
+|Beam with both ends fixed!|Find end moments, middle moment and sag of a built-in beam with an even load|fixed-end-moment
+w Even load [kN/m] 12; L Span [m] 6; E Stiffness of the material [GPa] 200; I Second moment of area [cm⁴] 6000
+A Moment at each end [kN·m] = w*L^2/12
+M Moment in the middle [kN·m] = w*L^2/24
+d Sag in the middle [mm] = w*1e3*L^4/(384*E*1e9*I*1e-8)*1000
+? 36
+|Propped cantilever beam!|Find the prop force and the moment at the wall for an even load
+w Even load [kN/m] 8; L Span [m] 4
+R Prop force [kN] = 3*w*L/8
+W Force at the wall [kN] = 5*w*L/8
+M Moment at the wall [kN·m] = w*L^2/8
+m Largest moment in the span [kN·m] = 9*w*L^2/128
+? 12
+|Beam with a triangular load!|Find support forces and the largest moment when a load grows from zero to full
+w Load at the heavy end [kN/m] 12; L Span [m] 6
+R Support at the light end [kN] = w*L/6
+Q Support at the heavy end [kN] = w*L/3
+M Largest moment [kN·m] = w*L^2/(9*sqrt(3))
+x Distance of it from the light end [m] = L/sqrt(3)
+? 12
+|Beam shear stress!|Find the average and the largest shear stress in a rectangular beam|shear-stress-in-a-beam
+V Shear force [kN] 30; b Width [mm] 100; h Depth [mm] 200
+t Largest shear stress [MPa] = 1.5*V*1000/(b*h)
+a Average shear stress [MPa] = V*1000/(b*h)
+? 2.25
+|Second moment of area of a rectangle!|Find I, section modulus and radius of gyration of a solid or hollow rectangle|moment-of-inertia-rectangle hollow-rectangle-moment-of-inertia
+b Outside width [mm] 100; h Outside height [mm] 200; B? Inside width [mm] 0; H? Inside height [mm] 0
+: ok = need(B<b && H<h, "The hole must be smaller than the outside.")
+I Second moment of area [cm⁴] = (b*h^3-B*H^3)/12/1e4
+S Section modulus [cm³] = (b*h^3-B*H^3)/(6*h)/1000
+r Radius of gyration [mm] = sqrt((b*h^3-B*H^3)/12/(b*h-B*H))
+? 6666.7
+|I-beam section properties!|Find area, weight, stiffness and section modulus of an I or H shape|i-beam h-beam wide-flange-beam
+h Total height [mm] 300; b Flange width [mm] 150; f Flange thickness [mm] 10.7; w Web thickness [mm] 7.1
+: ok = need(2*f<h && w<b, "The flanges and the web must fit in the outside size.")
+: k = h-2*f
+I Second moment of area, strong way [cm⁴] = (b*h^3-(b-w)*k^3)/12/1e4
+J Second moment of area, weak way [cm⁴] = (2*f*b^3+k*w^3)/12/1e4
+S Section modulus [cm³] = (b*h^3-(b-w)*k^3)/(6*h)/1000
+A Area [cm²] = (2*b*f+k*w)/100
+m Weight in steel [kg/m] = (2*b*f+k*w)*7850/1e6
+! The rounded corners of a rolled beam add about 1 to 3%.
+|T-beam section properties!|Find the balance line, stiffness and area of a T shape|t-beam t-section
+b Flange width [mm] 150; f Flange thickness [mm] 12; d Web depth below the flange [mm] 138; w Web thickness [mm] 10
+: A = b*f+d*w
+: y = (b*f*f/2+d*w*(f+d/2))/A
+c Balance line from the top [mm] = y
+I Second moment of area [cm⁴] = (b*f^3/12+b*f*(y-f/2)^2+w*d^3/12+d*w*(f+d/2-y)^2)/1e4
+S Section modulus at the bottom [cm³] = (b*f^3/12+b*f*(y-f/2)^2+w*d^3/12+d*w*(f+d/2-y)^2)/(f+d-y)/1000
+a Area [cm²] = A/100
+|Channel section properties!|Find stiffness, area and weight of a C or U channel|c-channel u-channel
+h Height [mm] 200; b Flange width [mm] 75; f Flange thickness [mm] 11; w Web thickness [mm] 6
+: k = h-2*f
+I Second moment of area [cm⁴] = (b*h^3-(b-w)*k^3)/12/1e4
+S Section modulus [cm³] = (b*h^3-(b-w)*k^3)/(6*h)/1000
+A Area [cm²] = (2*b*f+k*w)/100
+m Weight in steel [kg/m] = (2*b*f+k*w)*7850/1e6
+|Parallel axis theorem|Move a second moment of area to another line|steiner-theorem
+I Second moment about its own centre [cm⁴] 500; A Area [cm²] 30; d Distance between the lines [cm] 8
+J Second moment about the new line [cm⁴] = I+A*d^2
+? 2420
+|Composite centroid|Find the balance point of a shape made of up to three rectangles
+a Area 1 [cm²] 40; y Height of its centre [cm] 5; b Area 2 [cm²] 20; z Height of its centre 2 [cm] 12; c? Area 3 [cm²] 0; x? Height of its centre 3 [cm] 0
+Y Height of the balance point [cm] = (a*y+b*z+c*x)/(a+b+c)
+A Total area [cm²] = a+b+c
+? 7.333
+|Beam span to depth ratio!|Get a first depth for a beam or slab from its span|beam-depth
+L Span [m] 6; k Kind {Simple beam:15|Continuous beam:20|Cantilever:7|Simple slab, one way:20|Continuous slab:26|Steel beam:20|Timber joist:18}
+d First depth to try [mm] = L*1000/k
+w Usual width [mm] = L*1000/k*0.5
+! A starting size only. The final size comes from a full design by an engineer.
+? 400
+|Allowable deflection|Find how much a beam may sag by the usual span limits|deflection-limit
+L Span [m] 6; k Limit {L/360, floors with plaster:360|L/240, total load:240|L/480, brittle finishes:480|L/180, roofs:180|L/600, crane beams:600}; d? Your sag [mm] 0
+A Largest sag allowed [mm] = L*1000/k
+r Your sag against the limit [%] = d/(L*1000/k)*100
+? 16.667
+|Moving load on a beam!|Find the largest moment from two wheels crossing a beam|crane-beam
+P Load of each wheel [kN] 40; a Distance between the wheels [m] 2; L Span [m] 8
+: one = P*L/4
+: two = P*(2*L-a)^2/(8*L)
+M Largest moment [kN·m] = max(one, a<0.586*L ? two : 0)
+V Largest support force [kN] = P*(2-a/L)
+? 122.5
+@civil-engineering.concrete building #57534e
+|Reinforced concrete beam strength!|Find the bending strength of a beam with steel at the bottom|rc-beam reinforced-concrete-beam
+b Width [mm] 300; d Depth to the steel [mm] 500; A Steel area [mm²] 1500; c Concrete strength [MPa] 30; f Steel strength [MPa] 420
+: a = A*f/(0.85*c*b)
+: e = 0.003*(d-a/(c>28 ? max(0.65,0.85-0.05*(c-28)/7) : 0.85))/(a/(c>28 ? max(0.65,0.85-0.05*(c-28)/7) : 0.85))
+M Design bending strength [kN·m] = 0.9*A*f*(d-a/2)/1e6
+N Strength before the safety factor [kN·m] = A*f*(d-a/2)/1e6
+s Depth of the pressed block [mm] = a
+r Steel ratio [%] = A/(b*d)*100
+t Steel stretch [%] = e*100
+! Uses the ACI 318 method with a factor of 0.9, which needs a steel stretch of at least 0.5%.
+|Steel area needed for a concrete beam!|Find the rebar area for a design moment|required-reinforcement
+M Design moment [kN·m] 250; b Width [mm] 300; d Depth to the steel [mm] 500; c Concrete strength [MPa] 30; f Steel strength [MPa] 420; D Bar size [mm] 20
+: R = M*1e6/(0.9*b*d^2)
+: ok = need(1-2*R/(0.85*c)>0, "The beam is too small for this moment. Make it deeper or wider.")
+A Steel area [mm²] = 0.85*c/f*(1-sqrt(1-2*R/(0.85*c)))*b*d
+n Bars needed = ceil(A/(PI*D^2/4))
+r Steel ratio [%] = A/(b*d)*100
+m Least steel by the code [mm²] = max(0.25*sqrt(c)/f,1.4/f)*b*d
+|Rebar area|Find the steel area and weight of a number of bars|steel-bar-area reinforcement-area
+n Number of bars 4; D Bar size [mm] 16; L? Length of each [m] 6
+A Steel area [mm²] = n*PI*D^2/4
+m Weight of a metre of one bar [kg/m] = D^2/162
+W Weight in all [kg] = n*L*D^2/162
+? 804.2
+|Rebar weight|Find how much reinforcing bars weigh by size and length|steel-bar-weight rebar-weight-per-metre
+D Bar size [mm] {6:6|8:8|10:10|12:12|16:16|20:20|25:25|28:28|32:32|40:40}; L Length of a bar [m] 12; n Number of bars 10
+W Weight in all [kg] = D^2/162*L*n
+m Weight of a metre [kg/m] = D^2/162
+b Bars in one tonne = floor(1000/(D^2/162*L))
+? 26.667
+|Rebar spacing|Find the spacing of bars in a slab for the steel area you need|slab-reinforcement-spacing
+A Steel needed for each metre [mm²] 500; D Bar size [mm] 10; h Slab thickness [mm] 150
+s Spacing [mm] = floor(min(1000*PI*D^2/4/A,3*h,450)/5)*5
+g Steel you get for each metre [mm²] = 1000*PI*D^2/4/s
+m Least steel for shrinkage [mm²] = 0.0018*1000*h
+? 155
+|Rebar lap length|Find how long two bars must overlap|lap-length development-length overlap-length
+D Bar size [mm] 16; f Steel strength [MPa] 500; c Concrete strength [MPa] 25; k Where {Pulled bars:1.3|Pressed bars:1}
+: t = 0.24*c^(2/3)*1.5
+L Overlap [mm] = max(k*D/4*(f/1.15)/t,15*D,200)
+n Overlap in bar sizes = max(k*D/4*(f/1.15)/t,15*D,200)/D
+! From a bond stress that grows with concrete strength. Your code and engineer set the final length.
+|Bar bending schedule|Find the cutting length of a stirrup or a bent bar|stirrup-length cutting-length-of-stirrups
+b Beam width [mm] 300; h Beam depth [mm] 500; c Cover [mm] 25; D Stirrup size [mm] 8; L Beam length [m] 5; s Spacing [mm] 150
+: x = b-2*c
+: y = h-2*c
+C Cutting length of one [mm] = 2*(x+y)+2*10*D-3*2*D-2*3*D
+n Stirrups = ceil(L*1000/s)+1
+W Weight in all [kg] = C/1000*n*D^2/162
+|Concrete mix ratio|Find cement, sand and stone for a volume of concrete by mix|concrete-mix cement-sand-aggregate m20-concrete
+V Volume of wet concrete [m³] 1; m Mix {M20, 1:1.5:3:5.5|M10, 1:3:6:10|M15, 1:2:4:7|M25, 1:1:2:4}; w Water for each kg of cement 0.5
+: d = V*1.54
+: s = m===10 ? 3 : m===7 ? 2 : m===5.5 ? 1.5 : 1
+C Cement bags of 50 kg = d/m*1440/50
+c Cement [kg] = d/m*1440
+S Sand [m³] = d*s/m
+G Stone [m³] = d*2*s/m
+W Water [L] = d/m*1440*w
+? 8.064
+|Water cement ratio|Find the water ratio of a mix and the strength to expect|w-c-ratio
+W Water [kg] 175; C Cement [kg] 350
+r Water ÷ cement = W/C
+f Strength to expect at 28 days [MPa] = 96.5/8.2^(1.5*W/C)*1.8
+t What it means = band(W/C,[0.4,"Strong and dense, needs a plasticiser to flow"],[0.5,"Good for outdoor work and frost"],[0.6,"Fine for indoor work"],["Weak and porous"])
+! The strength follows Abrams' rule and depends a lot on the cement and stone you use.
+? 0.5
+|Concrete strength at an age!|See how strong concrete is after some days|concrete-curing concrete-strength-gain
+f Strength at 28 days [MPa] 30; t Age [days] 7
+S Strength at that age [MPa] = f*t/(4+0.85*t)
+p Of the 28-day strength [%] = t/(4+0.85*t)*100
+table Day by day = table(["Days","Strength (MPa)"],[1,3,7,14,28,56,90].map(d=>[d,(f*d/(4+0.85*d)).toFixed(1)]))
+! For normal cement kept moist at about 20 °C (ACI 209).
+? 21.106
+|Concrete modulus of elasticity!|Find the stiffness of concrete from its strength|modulus-of-elasticity-of-concrete
+f Strength at 28 days [MPa] 30; w Density [kg/m³] 2400
+E Stiffness, ACI 318 [GPa] = 0.043*w^1.5*sqrt(f)/1000
+e Stiffness, Eurocode 2 [GPa] = 22*((f+8)/10)^0.3
+t Pulling strength [MPa] = 0.62*sqrt(f)
+? 27.69
+|Punching shear|Check if a column will punch through a flat slab
+V Column force [kN] 500; c Column side [mm] 400; d Slab depth to the steel [mm] 200; f Concrete strength [MPa] 30
+: b = 4*(c+d)
+r Used strength [%] = V*1000/(0.75*0.33*sqrt(f)*b*d)*100
+C Design strength [kN] = 0.75*0.33*sqrt(f)*b*d/1000
+u Length of the cut line [mm] = b
+t Result = V<0.75*0.33*sqrt(f)*b*d/1000 ? "It holds" : "Too weak: use a thicker slab, a bigger column or shear steel"
+! For an inside column with an even load, by the main ACI 318 rule.
+|Short concrete column strength!|Find the load a short concrete column can carry|rcc-column concrete-column-load
+b Width [mm] 300; h Depth [mm] 300; A Steel area [mm²] 1800; c Concrete strength [MPa] 30; f Steel strength [MPa] 420
+P Design load [kN] = 0.65*0.8*(0.85*c*(b*h-A)+f*A)/1000
+r Steel ratio [%] = A/(b*h)*100
+t Steel ratio check = band(A/(b*h)*100,[1,"Under the 1% minimum"],[8.0001,"Between 1% and 8%"],["Over the 8% maximum"])
+! For a tied column with little bending, by ACI 318.
+|Formwork area|Find the shuttering area for beams, columns, slabs or walls|shuttering-area
+k Part {Column|Beam|Slab|Wall}; b Width or thickness [m] 0.3; h Depth or height [m] 0.5; L Length or height of the part [m] 3; n How many 10
+: one = k==="Column" ? 2*(b+h)*L : k==="Beam" ? (b+2*h)*L : k==="Slab" ? b*L : 2*h*L
+A Formwork area [m²] = one*n
+a For one part [m²] = one
+V Concrete [m³] = b*h*L*n
+? 48
+|Concrete pour pressure!|Find the side pressure of wet concrete on formwork|formwork-pressure
+R Pour speed [m/h] 2; T Concrete temperature [°C] 20; h Height of the pour [m] 3
+: q = R<=2.1 ? 7.2+785*R/(T+17.8) : 7.2+1156/(T+17.8)+244*R/(T+17.8)
+P Largest side pressure [kPa] = min(24*h,max(30,q))
+H Full liquid pressure [kPa] = 24*h
+! For walls with normal concrete and a slump of up to 175 mm (ACI 347).
+|Plum concrete|Find the concrete and stones for a plum concrete base
+V Volume [m³] 20; p Share of large stones [%] 30
+C Concrete [m³] = V*(1-p/100)
+S Stones [m³] = V*p/100
+W Weight of stones [t] = V*p/100*2.6
+? 14
+@civil-engineering.steel layers #475569
+|Steel beam bending strength!|Find the moment a braced steel beam can carry|steel-beam-capacity
+Z Plastic section modulus [cm³] 600; f Steel strength [MPa] 250; w? Even load on the beam [kN/m] 15; L? Span [m] 6
+M Design strength [kN·m] = 0.9*f*Z/1000
+m Moment from your load [kN·m] = w*L^2/8
+r Used strength [%] = w*L^2/8/(0.9*f*Z/1000)*100
+! For a beam held against twisting along its length (AISC, factor 0.9).
+? 135
+|Steel column strength!|Find the load a steel column can carry with buckling|steel-column-buckling
+A Area [cm²] 60; r Smallest radius of gyration [mm] 50; L Length [m] 4; K End factor {Both ends pinned:1|One fixed, one pinned:0.7|Both ends fixed:0.5|Fixed at the foot only:2}; f Steel strength [MPa] 250
+: s = K*L*1000/r
+: e = PI^2*200000/s^2
+: c = s<=4.71*sqrt(200000/f) ? 0.658^(f/e)*f : 0.877*e
+P Design strength [kN] = 0.9*c*A*100/1000
+S Slenderness = s
+C Critical stress [MPa] = c
+! From the AISC column curve with a factor of 0.9. Slenderness should stay under 200.
+|Tension member strength!|Find the pull a steel bar or plate with bolt holes can take|net-section
+b Width [mm] 150; t Thickness [mm] 10; n Holes across 2; d Hole size [mm] 22; y Yield strength [MPa] 250; u Breaking strength [MPa] 400
+: A = b*t
+: a = (b-n*d)*t
+P Design strength [kN] = min(0.9*y*A,0.75*u*a)/1000
+Y By yielding [kN] = 0.9*y*A/1000
+U By breaking at the holes [kN] = 0.75*u*a/1000
+? 318
+|Bolt shear strength!|Find the load bolts can take in a steel joint|bolt-capacity bolt-shear
+D Bolt size [mm] 20; g Grade {4.6:400|8.8:800|10.9:1000|A325:830|A490:1040}; n Bolts 4; p Shear planes {One:1|Two:2}; t Plate thickness [mm] 10; u Plate breaking strength [MPa] 400
+: a = PI*D^2/4*0.78
+S Design strength of all bolts [kN] = 0.6*g*a/1.25*n*p/1000
+o For one bolt [kN] = 0.6*g*a/1.25*p/1000
+b Plate crushing for all bolts [kN] = 2.4*u*D*t*0.75*n/1000
+! Threads in the shear plane, factor 1.25 (Eurocode 3). The smaller of the two values rules.
+|Weld strength!|Find the load a fillet weld can take|fillet-weld-strength weld-size
+a Leg size [mm] 6; L Weld length [mm] 200; f Filler strength [MPa] 490
+P Design strength [kN] = 0.75*0.6*f*0.707*a*L/1000
+t Throat [mm] = 0.707*a
+q For each millimetre [kN/mm] = 0.75*0.6*f*0.707*a/1000
+? 187.1
+|Base plate size|Find the size and thickness of a steel column base plate
+P Column load [kN] 800; c Concrete strength [MPa] 25; h Column depth [mm] 250; b Column width [mm] 250; f Plate strength [MPa] 250
+: q = 0.65*0.85*c
+: s = max(sqrt(P*1000/q),h+100,b+100)
+S Square plate side [mm] = ceil(s/10)*10
+t Thickness [mm] = ceil(max((S-0.95*h)/2,(S-0.8*b)/2)*sqrt(2*P*1000/S^2/(0.9*f)))
+p Pressure on the concrete [MPa] = P*1000/S^2
+|Steel tonnage|Turn a list of steel members into a total weight|structural-steel-weight
+m Weights per metre [kg/m] #30.1, 41, 12.5; l Lengths of each kind [m] #48, 36, 120; w Extra for joints [%] 5
+: ok = need(m.length===l.length, "Both lists need the same number of values.")
+W Total weight [t] = sum(m.map((x,i)=>x*l[i]))*(1+w/100)/1000
+a Without joints [t] = sum(m.map((x,i)=>x*l[i]))/1000
+? 4.642
+|Paint for steelwork|Find the paint area and litres for steel members
+A Surface of a metre [m²/m] 1.16; L Length in all [m] 200; t Dry thickness of a coat [µm] 75; s Solids in the paint [%] 60; n Coats 2; w Loss [%] 20
+P Paint [L] = A*L*t/1000/(s/100)*n/(1-w/100)
+S Surface [m²] = A*L
+? 72.5
+@civil-engineering.soil layers #92400e
+|Soil bearing capacity!|Find the load soil can take under a footing|bearing-capacity terzaghi-bearing-capacity
+c Cohesion [kPa] 10; p Friction angle [°] 30; g Soil unit weight [kN/m³] 18; B Footing width [m] 2; D Depth [m] 1.5; s Shape {Strip:0|Square:1|Round:2}; F Safety factor 3
+: q = exp(PI*tand(p))*tand(45+p/2)^2
+: n = p===0 ? 5.14 : (q-1)/tand(p)
+: y = 2*(q+1)*tand(p)
+: u = (s ? 1.3 : 1)*c*n+g*D*q+(s===1 ? 0.4 : s===2 ? 0.3 : 0.5)*g*B*y
+a Safe bearing pressure [kPa] = u/F
+U Pressure at failure [kPa] = u
+N Nc = n
+Q Nq = q
+Y Nγ = y
+! Terzaghi's method with Vesić's factors. The safe value also depends on settlement.
+|Footing size|Find the size of a square footing for a column|foundation-size pad-footing
+P Column load [kN] 600; q Safe soil pressure [kPa] 150; o Extra for the footing itself [%] 10
+S Side of the footing [m] = ceil(sqrt(P*(1+o/100)/q)*20)/20
+A Area needed [m²] = P*(1+o/100)/q
+r Real soil pressure [kPa] = P*(1+o/100)/S^2
+? 2.1
+|Eccentric footing pressure!|Find the soil pressure at both edges when the load is off centre|footing-pressure
+P Load [kN] 500; M Moment [kN·m] 100; B Width across [m] 2; L Length along the moment [m] 3
+: e = M/P
+: full = e<=L/6
+m Largest pressure [kPa] = full ? P/(B*L)*(1+6*e/L) : 2*P/(3*B*(L/2-e))
+n Smallest pressure [kPa] = full ? P/(B*L)*(1-6*e/L) : 0
+x Off centre by [m] = e
+t Contact = full ? "The whole base presses on the soil" : "Part of the base lifts off"
+? 116.667
+|Active earth pressure!|Find the push of soil on a retaining wall|earth-pressure rankine-earth-pressure lateral-earth-pressure
+p Friction angle [°] 30; g Soil unit weight [kN/m³] 18; H Wall height [m] 4; q? Load on top [kPa] 0
+: k = tand(45-p/2)^2
+P Push on each metre of wall [kN/m] = 0.5*k*g*H^2+k*q*H
+a Active factor Ka = k
+b Passive factor Kp = 1/k
+o At-rest factor K0 = 1-sind(p)
+M Overturning moment [kN·m/m] = 0.5*k*g*H^2*H/3+k*q*H*H/2
+? 48
+|Retaining wall stability!|Check a gravity wall for tipping and sliding|gravity-wall
+H Height [m] 3; t Width at the top [m] 0.5; b Width at the base [m] 1.8; w Wall unit weight [kN/m³] 24; g Soil unit weight [kN/m³] 18; p Friction angle [°] 32; m Friction at the base 0.5
+: k = tand(45-p/2)^2
+: P = 0.5*k*g*H^2
+: a = t*H*w
+: c = (b-t)*H/2*w
+T Safety against tipping = (a*(b-t/2)+c*(b-t)*2/3)/(P*H/3)
+S Safety against sliding = m*(a+c)/P
+F Push of the soil [kN/m] = P
+W Weight of the wall [kN/m] = a+c
+r Result = (a*(b-t/2)+c*(b-t)*2/3)/(P*H/3)>=2 && m*(a+c)/P>=1.5 ? "Safe by the usual 2.0 and 1.5 limits" : "Under the usual limits: make the base wider"
+! The straight side faces the soil. Water behind the wall is not counted.
+|Slope stability|Find the safety factor of a long, even slope|infinite-slope factor-of-safety-slope
+c Cohesion [kPa] 5; p Friction angle [°] 28; g Soil unit weight [kN/m³] 19; b Slope angle [°] 25; z Depth to the slip plane [m] 2; m Part of that depth that is wet {Dry:0|Half:0.5|All of it:1}
+F Safety factor = (c+(g*z-9.81*m*z)*cosd(b)^2*tand(p))/(g*z*sind(b)*cosd(b))
+t What it means = band((c+(g*z-9.81*m*z)*cosd(b)^2*tand(p))/(g*z*sind(b)*cosd(b)),[1,"It slides"],[1.3,"Too close to sliding"],[1.5,"Fair for a short time"],["Stable by the usual 1.5 limit"])
+|Consolidation settlement!|Find how much clay sinks under a new load|settlement clay-settlement
+H Clay thickness [m] 4; c Compression index 0.3; e Void ratio at the start 0.9; s Pressure in the soil now [kPa] 80; d Extra pressure [kPa] 50
+S Settlement [mm] = H*c/(1+e)*log10((s+d)/s)*1000
+? 133.2
+|Consolidation time|Find how long clay takes to settle
+H Clay thickness [m] 4; w Water leaves at {Top and bottom:2|One side only:1}; c Consolidation speed cv [m²/year] 2; U Share settled [%] 90
+: T = U<60 ? PI/4*(U/100)^2 : 1.781-0.933*log10(100-U)
+t Time [years] = T*(H/w)^2/c
+f Time factor = T
+? 1.696
+|Immediate settlement|Find how much a footing sinks right away in sand or stiff clay|elastic-settlement
+q Pressure under the footing [kPa] 150; B Footing width [m] 2; E Soil stiffness [MPa] 20; v Poisson's ratio 0.3; I Shape factor {Square, stiff:0.82|Round, stiff:0.79|Square, bendy, middle:1.12|Strip, 10 to 1:2.1}
+S Settlement [mm] = q*B*(1-v^2)/(E*1000)*I*1000
+? 11.19
+|Boussinesq stress|Find the pressure a load causes deep in the soil
+P Load on the surface [kN] 500; z Depth [m] 2; r Distance to the side [m] 0
+s Extra pressure [kPa] = 3*P/(2*PI*z^2)*(1/(1+(r/z)^2))^2.5
+? 59.68
+|Load spread 2 to 1!|Find the pressure under a footing at a depth by the 2 to 1 rule|stress-distribution-in-soil
+P Load [kN] 600; B Footing width [m] 2; L Footing length [m] 3; z Depth under the footing [m] 2
+s Extra pressure [kPa] = P/((B+z)*(L+z))
+o Pressure right under it [kPa] = P/(B*L)
+? 30
+|Effective stress|Find the pressure between soil grains below the water table|pore-pressure
+z Depth [m] 6; w Depth of the water table [m] 2; g Unit weight above the water [kN/m³] 17; s Unit weight below the water [kN/m³] 20
+: a = min(z,w)
+: b = max(0,z-w)
+e Effective stress [kPa] = a*g+b*(s-9.81)
+t Total stress [kPa] = a*g+b*s
+u Water pressure [kPa] = b*9.81
+? 74.76
+|Void ratio and porosity!|Find empty space, porosity and saturation of soil|soil-void-ratio porosity degree-of-saturation
+r Dry density [g/cm³] 1.65; G Density of the grains 2.68; w Water content [%] 15
+: e = G/r-1
+v Void ratio = e
+n Porosity [%] = e/(1+e)*100
+S Pores filled with water [%] = min(100,w*G/e)
+W Wet density [g/cm³] = r*(1+w/100)
+? 0.6242
+|Relative density of soil!|See if sand is loose or dense|density-index
+e Void ratio now 0.6; M Loosest void ratio 0.9; m Densest void ratio 0.45
+D Relative density [%] = (M-e)/(M-m)*100
+t State = band((M-e)/(M-m)*100,[15,"Very loose"],[35,"Loose"],[65,"Medium dense"],[85,"Dense"],["Very dense"])
+? 66.67
+|Plasticity index|Class fine soil from its liquid and plastic limits|atterberg-limits liquid-limit
+L Liquid limit [%] 45; P Plastic limit [%] 22; w? Water content now [%] 30
+I Plasticity index = L-P
+A A-line at this liquid limit = 0.73*(L-20)
+c Kind of soil = (L-P>=0.73*(L-20) ? (L>=50 ? "Fat clay (CH)" : "Lean clay (CL)") : L>=50 ? "Elastic silt (MH)" : "Silt (ML)")
+l Liquidity index = (w-P)/(L-P)
+? 23
+|Soil gradation|Find the uniformity and curvature of soil from a sieve test|coefficient-of-uniformity sieve-analysis
+a D10: 10% is finer [mm] 0.15; b D30 [mm] 0.6; c D60 [mm] 2
+u Uniformity Cu = c/a
+v Curvature Cc = b^2/(a*c)
+k Water flow by Hazen's rule [cm/s] = a^2
+t Grading = c/a>=6 && b^2/(a*c)>=1 && b^2/(a*c)<=3 ? "Well graded" : "Poorly graded"
+? 13.33
+|Soil compaction|Find the relative compaction from a field density test|proctor-compaction relative-compaction
+m Weight of soil from the hole [g] 3200; V Volume of the hole [cm³] 1650; w Water content [%] 12; d Best dry density in the lab [g/cm³] 1.85
+C Relative compaction [%] = m/V/(1+w/100)/d*100
+D Dry density [g/cm³] = m/V/(1+w/100)
+t Result = m/V/(1+w/100)/d>=0.95 ? "Reaches the usual 95%" : "Under 95%: roll it again"
+? 93.6
+|Water content of soil!|Find the water content from wet and dry weights|soil-moisture
+w Wet weight with the tin [g] 152; d Dry weight with the tin [g] 134; t Weight of the tin [g] 24
+W Water content [%] = (w-d)/(d-t)*100
+? 16.364
+|Permeability test|Find how fast water moves through soil in a constant or falling head test|constant-head-test falling-head-test soil-permeability
+V Water collected [cm³] 500; L Sample length [cm] 12; A Sample area [cm²] 80; h Water height [cm] 40; t Time [s] 300
+k Permeability [cm/s] = V*L/(A*h*t)
+d In a day [m/days] = V*L/(A*h*t)*864
+c Kind of soil = band(V*L/(A*h*t),[1e-7,"Clay, almost no flow"],[1e-4,"Silt, slow"],[1e-1,"Sand"],["Gravel, very fast"])
+? 0.00625
+|SPT blow count correction!|Correct a standard penetration test for energy and depth|n60 spt-n-value
+N Blows counted 18; e Hammer energy [%] 60; s Effective stress at that depth [kPa] 80
+c Corrected N1,60 = N*e/60*min(1.7,sqrt(100/s))
+n N60 = N*e/60
+p Friction angle [°] = min(45,27.1+0.3*N*e/60-0.00054*(N*e/60)^2)
+t State of sand = band(N*e/60,[4,"Very loose"],[10,"Loose"],[30,"Medium dense"],[50,"Dense"],["Very dense"])
+? 20.12
+|Pile capacity|Find the load one pile can carry in clay|pile-foundation friction-pile
+D Pile width [m] 0.4; L Pile length [m] 12; c Clay strength along the pile [kPa] 50; b Clay strength at the tip [kPa] 80; a Grip on the side 0.55; F Safety factor 2.5
+Q Safe load [kN] = (a*c*PI*D*L+9*b*PI*D^2/4)/F
+s Side friction [kN] = a*c*PI*D*L
+e Tip [kN] = 9*b*PI*D^2/4
+|Pile group efficiency|Find how well a group of piles works together|converse-labarre
+m Rows 3; n Piles in a row 4; D Pile width [m] 0.4; s Spacing [m] 1.2; Q? Safe load of one pile [kN] 300
+: q = deg(atan(D/s))
+E Efficiency [%] = (1-q*((n-1)*m+(m-1)*n)/(90*m*n))*100
+G Load of the group [kN] = (1-q*((n-1)*m+(m-1)*n)/(90*m*n))*m*n*Q
+? 71
+|Excavation volume with sloped sides!|Find the soil from a pit with sloping sides|excavation pit-volume
+L Length at the bottom [m] 10; W Width at the bottom [m] 6; d Depth [m] 2.5; s Slope: side for each 1 down 1; b Soil swells by [%] 25
+: a = L+2*s*d
+: c = W+2*s*d
+V Soil in the ground [m³] = d/6*(L*W+a*c+(L+a)*(W+c))
+l Loose soil to move [m³] = d/6*(L*W+a*c+(L+a)*(W+c))*(1+b/100)
+t Truck loads of 10 m³ = ceil(d/6*(L*W+a*c+(L+a)*(W+c))*(1+b/100)/10)
+|Trench volume|Find the soil and backfill for a pipe trench|trenching pipe-bedding
+L Length [m] 50; w Width [m] 0.8; d Depth [m] 1.5; D Pipe outside size [mm] 300; b Bedding depth [mm] 150
+V Soil to dig [m³] = L*w*d
+P Taken by the pipe [m³] = PI*(D/1000)^2/4*L
+B Bedding [m³] = L*w*b/1000
+F Backfill [m³] = L*w*d-PI*(D/1000)^2/4*L-L*w*b/1000
+? 60
+|Cut and fill|Find earthwork between two cross sections|average-end-area earthwork
+a Area at the first section [m²] 24; b Area at the next section [m²] 36; m? Area half way [m²] 30; L Distance [m] 20
+V Volume by end areas [m³] = (a+b)/2*L
+P Volume with the middle section [m³] = L/6*(a+4*m+b)
+? 600
+|Soil swell and shrinkage!|Turn bank, loose and compacted soil volumes into each other|bank-loose-compacted
+B Soil in the ground [m³] 100; s Swells when dug [%] 25; c Shrinks when rolled [%] 10
+L Loose volume [m³] = B*(1+s/100)
+C Rolled volume [m³] = B*(1-c/100)
+r Loose soil for each m³ rolled [m³] = (1+s/100)/(1-c/100)
+? 125
+@civil-engineering.roads compass #166534
+|Stopping sight distance|Find how far a driver must see to stop in time|sight-distance
+v Design speed [km/h] 100; t Reaction time [s] 2.5; a Braking [m/s²] 3.4; g Uphill grade [%] 0
+S Stopping distance [m] = 0.278*v*t+v^2/(254*(a/9.81+g/100))
+r Part while reacting [m] = 0.278*v*t
+b Part while braking [m] = v^2/(254*(a/9.81+g/100))
+? 183.1
+|Horizontal curve|Find length, tangent and offsets of a road curve|road-curve curve-length
+R Radius [m] 300; d Turn angle [°] 40; P? Station of the crossing point [m] 1000
+L Curve length [m] = R*rad(d)
+T Tangent [m] = R*tand(d/2)
+E External distance [m] = R*(1/cosd(d/2)-1)
+M Middle offset [m] = R*(1-cosd(d/2))
+C Long chord [m] = 2*R*sind(d/2)
+a Station where it starts [m] = P-R*tand(d/2)
+b Station where it ends [m] = P-R*tand(d/2)+R*rad(d)
+? 209.44
+|Superelevation|Find how much a road curve must lean|road-banking
+v Speed [km/h] 80; R Radius [m] 250; f Side grip 0.14; w Lane width [m] 7
+: e = v^2/(127*R)-f
+E Lean needed [%] = max(0,e)*100
+h Height across the road [m] = max(0,e)*w
+m Smallest radius at 8% lean [m] = v^2/(127*(0.08+f))
+? 6.157
+|Smallest curve radius!|Find the sharpest curve that is safe at a speed|minimum-curve-radius
+v Speed [km/h] 90; e Lean [%] 6; f Side grip 0.13
+R Smallest radius [m] = v^2/(127*(e/100+f))
+? 335.7
+|Degree of curve|Turn a curve's radius into degrees of curve and back
+R Radius [m] 349.32
+D Degree of curve, 100 ft arc [°] = 5729.578/(R/0.3048)
+C Degree of curve, 100 ft chord [°] = 2*deg(asin(50/(R/0.3048)))
+? 5
+|Spiral curve|Find the easing curve between a straight road and a bend|transition-curve
+v Speed [km/h] 80; R Radius [m] 250; c Comfort: change of side push [m/s³] 0.6
+L Length of the easing [m] = 0.0215*v^3/(c*R)
+s Spiral angle [°] = deg(0.0215*v^3/(c*R)/(2*R))
+p Shift of the curve [m] = (0.0215*v^3/(c*R))^2/(24*R)
+? 73.39
+|Passing sight distance|Find the clear road needed to overtake|overtaking-sight-distance
+v Your speed [km/h] 80; s Speed of the slow car [km/h] 65; t Reaction time [s] 2; a Speeding up [m/s²] 0.99
+: b = s/3.6
+: g = 0.7*b+6
+: T = sqrt(4*g/a)
+D Clear distance [m] = b*t+b*T+2*g+v/3.6*T
+o Time to overtake [s] = T
+|Pavement thickness|Find the total thickness of a bendy road from soil strength and traffic|flexible-pavement cbr-pavement
+c Soil CBR [%] 6; P Wheel load [kg] 4100; p Tyre pressure [kg/cm²] 7
+t Total thickness [cm] = sqrt(P)*sqrt(1.75/c-1/(p*PI))
+! The CBR design formula, right for soils with a CBR under 12%.
+? 31.77
+|California bearing ratio|Find CBR from a soil test|cbr
+a Load at 2.5 mm [kg] 70; b Load at 5 mm [kg] 102
+C CBR [%] = max(a/1370,b/2055)*100
+x At 2.5 mm [%] = a/1370*100
+y At 5 mm [%] = b/2055*100
+? 5.109
+|Equivalent single axle load!|Find the traffic load a road gets in its life|esal
+n Trucks a day in the busiest lane 400; f Damage of one truck 2.5; g Growth a year [%] 4; y Years 15
+E Standard axles in all [million] = n*365*f*(g===0 ? y : ((1+g/100)^y-1)/(g/100))/1e6
+? 7.309
+|Axle load damage|See how much more a heavy axle hurts a road|fourth-power-law
+W Axle load [t] 12; S Standard axle [t] 8.16
+D Times the damage of a standard axle = (W/S)^4
+c Same as this many cars = (W/0.8)^4
+? 4.677
+|Road materials|Find the layers of a road in tonnes|road-construction
+L Length [m] 1000; w Width [m] 7; a Asphalt thickness [mm] 50; b Base thickness [mm] 200; s Sub-base thickness [mm] 250
+A Asphalt [t] = L*w*a/1000*2.4
+B Base stone [t] = L*w*b/1000*2.2
+S Sub-base [t] = L*w*s/1000*2
+? 840
+|Traffic flow|Find flow, density and spacing of cars on a road|traffic-volume level-of-service
+v Average speed [km/h] 60; k Cars on each km of lane 25
+q Cars an hour in the lane = v*k
+h Time between cars [s] = 3600/(v*k)
+s Distance between cars [m] = 1000/k
+L Level of service = band(k,[7,"A: open road"],[11,"B: easy"],[16,"C: steady"],[22,"D: busy"],[28,"E: full"],["F: queue"])
+? 1500
+|Peak hour factor|Find how uneven traffic is inside the busiest hour
+c Cars in each 15 minutes #250, 310, 290, 270
+P Peak hour factor = sum(c)/(c.length*max(...c))
+V Cars in the hour = sum(c)
+f Flow in the busiest part [cars/h] = max(...c)*60/(60/c.length)
+? 0.9032
+|Traffic signal timing!|Find the best cycle and green times of a junction|webster-signal-timing traffic-light-timing
+q Busiest flow, each phase [cars/h] #600, 450; s Flow of a full lane [cars/h] 1800; l Lost time in a phase [s] 4
+: Y = sum(q)/s
+: ok = need(Y<0.95, "The junction is over full. Add lanes.")
+C Best cycle [s] = (1.5*l*q.length+5)/(1-Y)
+g Green times [s] = q.map(x=>num((C-l*q.length)*x/sum(q),3)).join(", ")
+y Junction used [%] = Y*100
+? 40.8
+|Yellow light time|Find how long a traffic light should stay yellow
+v Speed [km/h] 50; t Reaction time [s] 1; a Braking [m/s²] 3; g Uphill grade [%] 0; w Junction width [m] 15
+Y Yellow time [s] = t+v/3.6/(2*(a+9.81*g/100))
+R All-red time [s] = (w+6)/(v/3.6)
+? 3.315
+|Road gradient|Turn a rise and a distance into percent, ratio and degrees|percent-grade slope-percentage
+h Height gained [m] 12; L Distance along the ground [m] 200
+G Grade [%] = h/L*100
+a Angle [°] = deg(atan(h/L))
+r One in = L/h
+? 6
+|Parking spaces|Find how many cars fit in a car park|parking-lot
+A Area [m²] 2000; k Layout {90 degrees:25|60 degrees:28|45 degrees:32|Along the kerb:36}
+n Cars that fit = floor(A/k)
+d Places for disabled drivers, 4% = ceil(floor(A/k)*0.04)
+! Lanes are included. Corners and pillars take some places away.
+? 80
+|Railway curve cant!|Find how much the outer rail must be raised|track-cant railway-superelevation
+v Speed [km/h] 100; R Radius [m] 800; G Rail spacing [mm] 1500
+C Cant for balance [mm] = G*v^2/(127*R)
+a With 75 mm less than balance [mm] = max(0,G*v^2/(127*R)-75)
+? 147.6
+@civil-engineering.loads scale #7c2d12
+|Dead load|Add up the weight of floor layers for a square metre
+c Concrete slab [mm] 150; s Screed [mm] 50; t Tiles or stone [mm] 10; p Ceiling and pipes [kPa] 0.5; w Light walls [kPa] 1
+D Dead load [kPa] = c*0.025+s*0.022+t*0.023+p+w
+? 6.58
+|Live load|Look up the load to design a floor for|imposed-load
+k Room {Home:1.92|Office:2.4|Classroom:1.92|Shop, ground floor:4.79|Stairs:4.79|Library stacks:7.18|Balcony:2.88|Light storage:6|Heavy storage:11.97|Garage for cars:1.92}; A Floor area on the beam or column [m²] 60; f Kind {Beam:2|Inside column:4|Edge column:3}
+: r = k>4.79 || A*f<37.16 ? 1 : max(f===2 ? 0.5 : 0.4,0.25+4.57/sqrt(f*A))
+L Load to use [kPa] = k*r
+o Load before the area cut [kPa] = k
+T In all [kN] = k*r*A
+! From ASCE 7. Your own code may ask for other values.
+|Load combinations|Find the design load from dead, live, wind and snow loads|factored-load lrfd-load-combinations
+D Dead load [kN] 100; L? Live load [kN] 80; W? Wind load [kN] 40; S? Snow load [kN] 20
+: a = [1.4*D,1.2*D+1.6*L+0.5*S,1.2*D+1.6*S+max(L,0.5*W),1.2*D+W+L+0.5*S,1.2*D+L+0.2*S]
+U Largest design load [kN] = max(...a)
+M Least load with wind [kN] = 0.9*D-W
+r Which rule = ["1.4D","1.2D + 1.6L + 0.5S","1.2D + 1.6S + (L or 0.5W)","1.2D + W + L + 0.5S","1.2D + L + 0.2S"][a.indexOf(max(...a))]
+! The strength rules of ASCE 7.
+? 258
+|Tributary area|Find the floor area and load a column carries|column-load
+a Bay one way [m] 6; b Bay the other way [m] 5; p Column {Inside:1|Edge:0.5|Corner:0.25}; n Floors above 3; q Load on each floor [kPa] 10
+P Column load [kN] = a*b*p*n*q
+A Area on each floor [m²] = a*b*p
+? 900
+|Wind pressure on a building!|Find wind pressure from speed, height and place|building-wind-load
+v Wind speed [m/s] 45; h Height [m] 15; e Place {Open country:1|Suburbs or woods:0.75|Flat open coast:1.2}; c Shape factor 1.3; A? Wall area [m²] 100
+: k = 2.01*(max(h,4.6)/274)^(2/9.5)
+q Wind pressure [kPa] = 0.613*k*e*0.85*v^2/1000
+P Pressure on the building [kPa] = 0.613*k*e*0.85*v^2/1000*c
+F Push on the wall [kN] = 0.613*k*e*0.85*v^2/1000*c*A
+! From the ASCE 7 formula with a direction factor of 0.85. The place factor is rounded.
+|Seismic base shear|Find the sideways earthquake force on a building|earthquake-load
+W Building weight [kN] 10000; S Design shaking SDS [g] 0.8; R Kind of frame {Special moment frame:8|Ordinary moment frame:3.5|Concrete shear wall:5|Braced steel frame:6|Plain masonry:1.5}; I Importance {Normal:1|Schools and halls:1.25|Hospitals:1.5}
+: c = max(S/(R/I),0.044*S*I,0.01)
+V Sideways force [kN] = c*W
+p Of the weight [%] = c*100
+! The short-period value of ASCE 7. Tall buildings get less.
+? 1000
+|Building period|Find how slowly a building sways|fundamental-period
+h Height [m] 30; k Frame {Steel moment frame:0.0724|Concrete moment frame:0.0466|Braced steel frame:0.0731|Other:0.0488}
+: x = k===0.0724 ? 0.8 : k===0.0466 ? 0.9 : 0.75
+T Sway time [s] = k*h^x
+f Sways a second [Hz] = 1/(k*h^x)
+? 1.1
+|Crane load|Find the pull on the slings of a crane|sling-angle rigging sling-tension
+W Load [kg] 2000; n Sling legs 2; a Angle from flat [°] 60
+T Pull in each leg [kg] = W/(n*sind(a))
+f Load factor = 1/sind(a)
+k Pull in each leg [kN] = W*9.80665/1000/(n*sind(a))
+! With 3 or 4 legs, count only 2 of them as carrying unless the load is balanced.
+? 1154.7
+|Scaffold load|Find the load on each leg of a scaffold
+a Bay length [m] 2.4; b Bay width [m] 1.2; q Work load [kPa] 2; n Work levels 1; w Weight of the scaffold on a leg [kN] 2
+P Load on a leg [kN] = a*b*q*n/4+w
+t In all on a bay [kN] = a*b*q*n+4*w
+? 3.44
+|Truss force by the moment method!|Find the top and bottom forces in a flat truss|truss
+w Even load [kN/m] 10; L Span [m] 20; h Truss depth [m] 2; p Panel length [m] 2.5
+: M = w*L^2/8
+: V = w*L/2-w*p/2
+F Force in the middle of the top and bottom [kN] = M/h
+D Force in the end diagonal [kN] = V*sqrt(h^2+p^2)/h
+R Force on each support [kN] = w*L/2
+? 250
+|Cable sag|Find the pull and length of a hanging cable|suspension-cable cable-tension
+w Even load [kN/m] 2; L Span [m] 50; s Sag [m] 4
+H Pull in the middle [kN] = w*L^2/(8*s)
+T Pull at the ends [kN] = sqrt((w*L^2/(8*s))^2+(w*L/2)^2)
+l Cable length [m] = L*(1+8/3*(s/L)^2)
+? 156.25
+|Cost of a building!|Get a first cost from floor area and price|construction-cost building-cost
+A Floor area [m²] 150; p Price for a square metre [$] 1500; x Design, permits and fees [%] 12; r Reserve for surprises [%] 10
+C Total cost [$] = A*p*(1+x/100)*(1+r/100)
+b Building only [$] = A*p
+? 277200
+|Construction crew days|Find how long a job takes from output and crew size|labour-productivity man-hours
+Q Work to do 500; o Output of one worker a day 12; n Workers 4; w Cost of a worker a day [$] 200
+d Days = Q/(o*n)
+c Labour cost [$] = Q/o*w
+u Labour cost of one unit [$] = w/o
+? 10.42

@@ -143,8 +143,8 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
         <nav data-qt-menu aria-label="Kinds of tools" className="ms-3 hidden h-full items-stretch xl:flex">
           {CAT_GROUPS.map((g) => (
             <button key={g.id} id={`qt-group-${g.id}`} type="button" onClick={() => { setApps(false); setGroup(group === g.id ? "" : g.id); }}
-              aria-expanded={group === g.id} aria-controls={group === g.id ? "qt-group-panel" : undefined} data-here={(!group && hereGroup === g.id) || undefined} className="qt-tab">
-              {g.label}
+              aria-expanded={group === g.id} aria-controls={group === g.id ? "qt-group-panel" : undefined} data-here={(!group && hereGroup === g.id) || undefined} aria-label={g.tab && g.label} className="qt-tab">
+              {g.tab || g.label}
             </button>
           ))}
         </nav>

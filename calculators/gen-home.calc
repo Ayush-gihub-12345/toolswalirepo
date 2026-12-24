@@ -1,0 +1,383 @@
+@home-repair.rooms-and-walls home #b45309
+|Ceiling paint!|Find the paint for a ceiling|ceiling-paint-calculator
+l Room length [m] 5; w Room width [m] 4; n Coats 2; c One litre covers [m²] 11
+P Paint [L] = l*w*n/c
+? 3.64
+|Door and trim paint!|Find the paint for doors, frames and skirting|trim-paint door-paint
+d Doors, both sides painted 5; t Trim length [m] 60; h Trim height [cm] 10; n Coats 2; c One litre covers [m²] 12
+P Paint [L] = (d*4+t*h/100)*n/c
+? 4.33
+|Primer|Find the primer for new or dark walls|primer-calculator
+a Wall area [m²] 50; k Surface {New plasterboard:9|Bare wood:8|Painted wall:11|Brick:5}
+P Primer [L] = a/k
+? 5.56
+|Exterior paint|Find the paint for the outside of a house|house-exterior-paint
+p Around the house [m] 40; h Wall height [m] 5.5; g Windows and doors [m²] 30; n Coats 2; k Surface {Smooth wood:9|Render:6|Brick:5|Metal:11}
+P Paint [L] = max(0,p*h-g)*n/k
+A Wall area [m²] = max(0,p*h-g)
+? 42.2
+|Skirting board|Find the skirting for a room|baseboard-calculator skirting-board-calculator trim-calculator
+l Room length [m] 5; w Room width [m] 4; d Doors 1; o Door width with frame [m] 0.95; s Board length [m] 2.4; x Waste [%] 10
+L Skirting [m] = (2*(l+w)-d*o)*(1+x/100)
+B Boards = ceil((2*(l+w)-d*o)*(1+x/100)/s)
+? 18.76
+|Crown moulding|Find ceiling moulding and its mitre angles|crown-molding-calculator crown-molding-angles
+c Wall corner [°] 90; s Spring angle [°] {38:38|45:45|52:52}; p Room edge [m] 18; x Waste [%] 10
+M Saw turn, mitre [°] = deg(atan2(sind(s),tand(c/2)))
+B Saw tilt, bevel [°] = deg(asin(cosd(s)*cosd(c/2)))
+L Moulding [m] = p*(1+x/100)
+? 31.62
+|Suspended ceiling|Find tiles and rails for a drop ceiling|drop-ceiling-calculator ceiling-tiles
+l Room length [m] 6; w Room width [m] 5; t Tile {60 × 60 cm:0.36|60 × 120 cm:0.72}; x Waste [%] 5
+T Tiles = ceil(l*w/t*(1+x/100))
+M Main rails [m] = ceil(w/1.2)*l
+E Wall edge [m] = 2*(l+w)
+? 88
+|Plastering|Find the plaster for walls|plaster-calculator-walls gypsum-plaster
+a Wall area [m²] 40; t Thickness [mm] 10; k Plaster {Gypsum:0.85|Cement and sand:1.8|Lime:1.5}; b Bag [kg] 25
+W Plaster [kg] = a*t*k
+B Bags = ceil(a*t*k/b)
+? 340
+|Floor levelling|Find the levelling compound for a floor|self-leveling-compound floor-leveler
+a Floor area [m²] 20; t Average thickness [mm] 5; b Bag [kg] 25
+W Compound [kg] = a*t*1.7
+B Bags = ceil(a*t*1.7/b)
+? 170
+|Floor heating|Find the pipe and heat of underfloor heating|underfloor-heating
+a Room area [m²] 20; s Pipe spacing [mm] 150; q Heat for each m² [W] 60; m Longest loop [m] 100
+L Pipe [m] = a*1000/s
+n Loops = ceil(a*1000/s/m)
+H Heat [W] = a*q
+? 133.3
+|Window film and glass!|Find film for windows|window-film-calculator
+w Window width [cm] 100; h Window height [cm] 120; n Windows 4; r Film roll width [cm] 90
+L Film length [m] = ceil((w+3)/r)*(h+5)*n/100
+A Glass area [m²] = w*h*n/10000
+? 10
+|Weather strip and caulk!|Find the sealing tape for doors and windows|weatherstripping caulk-calculator
+w Width [cm] 90; h Height [cm] 210; n How many 3; b Bead width [mm] 6
+S Strip [m] = 2*(w+h)*n/100
+C Caulk tubes of 300 mL = ceil(2*(w+h)*n*b*b/100/300)
+? 18
+|Bathroom tile layout!|Centre tiles so cut pieces are even|tile-layout centering-tiles
+w Wall length [cm] 250; t Tile [cm] 30; g Joint [mm] 3
+: s = t+g/10
+: n = floor((w+g/10)/s)
+: r = (w-n*s+g/10)/2
+C Cut tile at each end [cm] = r<t/3 ? r+s/2-0.05 : r-g/10
+N Whole tiles in the row = r<t/3 ? n-1 : n
+|Tile spacer count!|Find tile spacers and adhesive|tile-spacers tile-adhesive
+a Area [m²] 15; t Tile side [cm] 30; k Adhesive for each m² [kg] 4.5; b Bag [kg] 20
+S Spacers = ceil(a/(t/100)^2*4)
+G Adhesive bags = ceil(a*k/b)
+? 667
+|Damp and mould check!|Find when a wall gets mould from room air|mold-risk surface-condensation
+t Room temperature [°C] 20; h Humidity [%] 60; s Wall surface [°C] 13
+: e = 6.112*exp(17.62*t/(243.12+t))*h/100
+: w = e/(6.112*exp(17.62*s/(243.12+s)))*100
+H Humidity at the wall [%] = min(100,w)
+r Risk = w>=100 ? "Water forms on the wall" : w>=80 ? "Mould can grow" : "Low"
+|Humidifier output!|Find the water a humidifier must give|humidifier-size
+v Room volume [m³] 50; t Room temperature [°C] 21; a Humidity now [%] 30; b Humidity wanted [%] 45; n Air changes an hour 0.5
+: s = 216.7*6.112*exp(17.62*t/(243.12+t))/(273.15+t)
+W Water an hour [g] = v*n*s*(b-a)/100
+f Water to fill the room once [g] = v*s*(b-a)/100
+? 68.8
+@home-repair.fixing penSquare #57534e
+|Drill bit for a screw!|Find the pilot hole for a wood screw|pilot-hole screw-pilot-hole
+s Screw [mm] {3:3|3.5:3.5|4:4|4.5:4.5|5:5|6:6|8:8}; k Wood {Softwood:0.6|Hardwood:0.7}
+P Pilot hole [mm] = round(s*k*2)/2
+C Hole in the top piece [mm] = s+0.5
+? 2
+|Screw length|Find the length of screw to join two boards|screw-length-calculator
+t Board you screw through [mm] 18; b Board behind it [mm] 40
+L Screw [mm] = min(t*2.5,t+b-5)
+? 45
+|Wall anchor load!|Find how many fixings a shelf or TV needs|drywall-anchor wall-plug-weight
+w Load [kg] 25; d Distance from the wall [cm] 25; h Height of the bracket [cm] 15; k Fixing {Plastic plug in plasterboard:5|Toggle bolt:20|Plug in brick:30|Screw in a stud:35}
+F Pull on the top fixings [kg] = w*d/h
+N Fixings, with safety = max(2,ceil((w+w*d/h)/k*1.5))
+? 41.67
+|Picture hanging|Find the nail height for a picture|picture-hanging-calculator hang-a-picture
+h Picture height [cm] 60; d Wire below the top edge [cm] 6; e Eye level [cm] 145
+N Nail height [cm] = e+h/2-d
+? 169
+|Picture row!|Space pictures evenly along a wall|gallery-wall-calculator space-pictures-evenly
+w Wall width [cm] 300; n Pictures 4; p Picture width [cm] 40
+G Gap [cm] = (w-n*p)/(n+1)
+table Places = table(["Picture","Left edge (cm)","Middle (cm)"],Array.from({length:min(30,n)},(_,i)=>{ const g=(w-n*p)/(n+1); const x=g+i*(p+g); return [i+1,x.toFixed(1),(x+p/2).toFixed(1)]; }))
+? 28
+|Tap or toilet leak!|Find the water and money a leak wastes|toilet-leak water-leak-cost running-toilet
+l Leak [L/h] 10; p Price of a m³ of water [$] 4
+W Water a month [L] = l*24*30.4
+C Cost a year [$] = l*24*365/1000*p
+? 7296
+|Water meter leak test!|Find a leak from two meter readings|leak-test
+a First reading [m³] 1532.41; b Second reading [m³] 1532.44; h Hours between, with all taps shut 8
+L Leak [L/h] = (b-a)*1000/h
+Y Lost a year [m³] = (b-a)/h*8760
+? 3.75
+|Water heater wait!|Find how long a tank heats and how many showers it gives|how-many-showers
+v Tank [L] 150; p Heater [kW] 3; c Cold water [°C] 12; h Hot water [°C] 60; s Shower water [L/min] 9; m Shower time [min] 7
+T Heating time [h] = v*4.186*(h-c)/3600/p
+S Showers at 38 °C = floor(v*0.8*(h-c)/(38-c)/(s*m))
+? 2.79
+|Bleeding and balancing radiators!|Find the water flow of a radiator|radiator-flow
+p Radiator [W] 1500; d Water cools by [°C] 15
+F Flow [L/min] = p/(4186*d)*60
+? 1.433
+|Extractor fan|Find the fan for a kitchen or bathroom|bathroom-fan-size kitchen-extractor
+l Room length [m] 3; w Room width [m] 2; h Ceiling [m] 2.4; k Room {Bathroom:8|Kitchen:12|Toilet:5|Laundry:10}
+F Fan [m³/h] = l*w*h*k
+c In CFM = l*w*h*k*0.5886
+? 115.2
+|Extension lead!|Find the wire for a long lead|extension-cord-size
+p Tool power [W] 1500; v Mains [V] {230:230|120:120}; l Length [m] 30
+A Current [A] = p/v
+W Wire for a 3% loss [mm²] = 2*0.0175*l*p/v/(0.03*v)
+? 6.52
+|Smart plug saving!|Find what standby power costs|standby-power
+w Standby power, all devices [W] 45; h Hours a day on standby 18; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*365/1000*p
+? 53.2
+|Double glazing savings!|Find what better windows save|window-replacement-savings
+a Window area [m²] 15; u Old glass {Single:5.7|Old double:2.8}; n New glass {Double:1.3|Triple:0.8}; d Degree days a year 2500; p Price of a kWh of heat [$] 0.1; c Cost of the windows [$] 8000
+S Saved a year [$] = a*(u-n)*d*24/1000*p
+Y Years to pay back = c/(a*(u-n)*d*24/1000*p)
+? 396
+|Loft insulation savings!|Find what insulating a loft saves|attic-insulation-savings
+a Loft area [m²] 60; n Insulation now [mm] 50; m Insulation later [mm] 300; d Degree days a year 2500; p Price of a kWh of heat [$] 0.1
+: f = (t)=>1/(0.3+t/1000/0.04)
+S Saved a year [$] = a*(f(n)-f(m))*d*24/1000*p
+? 185.8
+|Fridge size!|Find the fridge for your family|refrigerator-size
+p People 4; c Cooking {Normal:1|A lot at home:1.3|Mostly eat out:0.7}
+F Fridge [L] = (120+p*60)*c
+Z Freezer [L] = p*30*c
+? 360
+|Washing machine size!|Find the drum size and cost of washing|washer-size laundry-cost
+p People 4; l Loads a week 5; k Price of a kWh [$] 0.18; w Price of a m³ of water [$] 4; d Detergent for a load [$] 0.25
+C Cost of a load [$] = 0.8*k+0.05*w+d
+Y Cost a year [$] = (0.8*k+0.05*w+d)*l*52
+S Drum [kg] = min(12,5+p)
+? 0.594
+|Dishwasher or by hand!|Compare a dishwasher with washing up|dishwasher-vs-hand-washing
+n Loads a week 5; k Price of a kWh [$] 0.18; w Price of a m³ of water [$] 4; t Tap water by hand for a load [L] 50
+D Dishwasher a year [$] = n*52*(0.9*k+0.011*w+0.15)
+H By hand a year [$] = n*52*(t*0.035*k+t/1000*w+0.05)
+S Time saved a year [h] = n*52*20/60
+? 92.6
+|Vacuum and floor time!|Find how long cleaning a home takes|house-cleaning-time cleaning-time
+r Bedrooms 3; b Bathrooms 2; k Cleaning {Normal:1|Deep:2.2|Moving out:2.8}; p People cleaning 1
+T Time [h] = (0.75+r*0.4+b*0.6)*k/p
+? 3.15
+|Robot vacuum!|Find the runs a robot needs for your home|robot-vacuum-coverage
+a Floor area [m²] 90; s Speed [m²/min] 1.2; b Battery [min] 100; c Charging [min] 180
+T Time to finish [min] = a/s+max(0,ceil(a/s/b)-1)*c
+r Charges between = max(0,ceil(a/s/b)-1)
+? 75
+|Septic tank|Find the size and pumping time of a septic tank|septic-tank-size septic-tank-pumping
+p People 4; u Water used by each a day [L] 180; v Your tank [L] 3000
+S Tank needed [L] = max(2700,p*u*2+2000)
+Y Empty it every [years] = v/3/(p*220)
+? 3440
+|Sump pump!|Find the pump for a wet cellar|sump-pump-size
+r Water rises in a minute [cm] 3; d Pit width [cm] 45; h Lift [m] 3
+Q Water coming in [L/min] = PI/4*d^2*r/1000
+P Pump, with safety [L/min] = PI/4*d^2*r/1000*1.5
+? 4.77
+|Pool pump time!|Find how long to run a pool pump|pool-pump-run-time pool-turnover
+v Pool [m³] 50; q Pump flow [m³/h] 10; p Pump [W] 750; e Price of a kWh [$] 0.18; n Times to move all the water 1.5
+H Hours a day = v*n/q
+C Cost a month [$] = v*n/q*p/1000*30.4*e
+? 7.5
+|Pool heater|Find the heat and time to warm a pool|pool-heater-size pool-heating-cost
+v Pool [m³] 50; a Water now [°C] 18; b Water wanted [°C] 27; p Heater [kW] 15; k Heater gives heat for each kWh {Heat pump:5|Electric:1|Gas:0.9}; e Price of a kWh [$] 0.18
+T Time [h] = v*1.163*(b-a)/p
+C Cost [$] = v*1.163*(b-a)/k*e
+? 34.9
+|Pool pH!|Find the acid or soda to fix a pool|pool-ph-calculator pool-acid
+v Pool [m³] 50; p pH now 7.8; t pH wanted 7.4
+A Dry acid to lower it [g] = p>t ? (p-t)/0.1*v*10 : 0
+S Soda ash to raise it [g] = p<t ? (t-p)/0.1*v*5 : 0
+! Add half, wait six hours and test again.
+? 2000
+|Hot tub chemicals!|Find the chlorine for a hot tub|hot-tub-chlorine spa-chlorine
+v Hot tub [L] 1200; c Chlorine now [ppm] 1; w Chlorine wanted [ppm] 4; k Granules hold {56%:56|65%:65}
+G Granules [g] = v*(w-c)/1000/(k/100)
+? 6.43
+@home-repair.furniture-and-space building #7c3aed
+|Rug under a table!|Find the rug for a dining table|dining-table-rug
+l Table length [cm] 180; w Table width [cm] 90; c Space for chairs [cm] 60
+L Rug length [cm] = l+2*c
+W Rug width [cm] = w+2*c
+? 300
+|Chandelier|Find the size and height of a lamp|chandelier-size light-fixture-size
+l Room length [m] 5; w Room width [m] 4; h Ceiling [m] 2.7
+D Lamp width [cm] = (l+w)/0.3048*2.54
+H Bottom of the lamp above a table [cm] = 75+max(0,(h-2.44)*25)
+? 75
+|Pendant lights!|Space lamps over a kitchen island|kitchen-island-lights pendant-light-spacing
+l Island length [cm] 240; n Lamps 3; d Lamp width [cm] 25
+G From middle to middle [cm] = l/n
+E First lamp from the end [cm] = l/n/2
+r Gap between lamps [cm] = l/n-d
+? 80
+|Table for a room!|Find the largest table for a room|dining-room-size table-size-for-room
+l Room length [m] 4; w Room width [m] 3.2; c Space around [cm] 90
+L Table length [cm] = l*100-2*c
+W Table width [cm] = min(110,w*100-2*c)
+S Seats = 2*floor((l*100-2*c)/60)+(w*100-2*c>=80 ? 2 : 0)
+? 220
+|Wardrobe space!|Find the rail and shelves for your clothes|closet-calculator wardrobe-size
+s Shirts and tops on hangers 40; d Dresses and coats 15; t Trousers 15; j Folded jumpers 12; p Pairs of shoes 14
+R Rail [cm] = s*2.5+d*5+t*2.5
+F Shelves for folded clothes [cm] = ceil(j/6)*35
+S Shoe shelf [cm] = p*20
+? 212.5
+|Storage unit size!|Find the storage unit for your things|storage-unit-calculator self-storage
+r Rooms 3; f Large furniture 8; b Boxes 30; h Unit height [m] 2.4
+V Volume [m³] = r*4+f*1.2+b*0.06
+A Floor area [m²] = (r*4+f*1.2+b*0.06)/(h*0.8)
+? 23.4
+|Moving boxes|Find the boxes for a move|moving-box-calculator packing-boxes
+r Rooms, without bath 4; p People 3; k Things {Normal:1|Few:0.7|Many:1.4}
+B Boxes = ceil((r*10+p*5)*k)
+T Rolls of tape = ceil(ceil((r*10+p*5)*k)/15)
+V Van [m³] = r*7*k
+? 55
+|Van size|Find the van and trips for a move|moving-truck-size
+v Your things [m³] 28; k Van {Small van, 8 m³:8|Large van, 15 m³:15|Truck, 30 m³:30|Lorry, 45 m³:45}
+T Trips = ceil(v/k)
+? 4
+|Mattress weight and size!|Find the space and weight of a mattress|mattress-size-calculator
+w Width [cm] 160; l Length [cm] 200; h Height [cm] 25; k Kind {Foam:40|Springs:55|Latex:75}
+W Weight [kg] = w*l*h/1e6*k
+r Smallest room [m²] = (w+120)*(l+70)/10000
+? 32
+|Will it fit through the door?!|Check if a sofa goes through a door|sofa-door-fit furniture-fit
+h Sofa height [cm] 85; d Sofa depth [cm] 95; w Door width [cm] 80; t Door height [cm] 200; l Sofa length [cm] 190
+: g = h*d/sqrt(h^2+d^2)*1
+: m = min(h,d)
+r Result = m<=w ? "It fits straight" : h*d/sqrt(h^2+d^2)*1.12<=w && l<=t*1.6 ? "It fits if you tip and turn it" : "Too large: take off the legs or measure again"
+s Smallest side [cm] = m
+|Home gym space!|Find the floor and mats for a home gym|home-gym-size gym-flooring
+k Equipment {Rack and bench:7.5|Treadmill:4|Mat and dumbbells:4|Bike:2.5|Rowing machine:5}; n How many 1; m Mat tile [m²] 0.37
+A Floor [m²] = k*n
+T Mat tiles = ceil(k*n/m)
+? 7.5
+|Fire extinguisher and alarm count!|Find smoke alarms and extinguishers for a home|smoke-detector-count
+b Bedrooms 3; f Floors 2; a Floor area [m²] 140
+S Smoke alarms = b+f
+E Extinguishers = max(f,ceil(a/100))
+? 5
+|Laundry detergent!|Find the detergent for a load|detergent-dosage
+w Laundry [kg] 5; h Water {Medium:1|Soft:0.8|Hard:1.3}; d Dirt {Normal:1|Light:0.7|Heavy:1.4}
+L Liquid [mL] = 10*w*h*d
+P Powder [g] = 15*w*h*d
+? 50
+@clothing-sizes.clothes user #be185d
+|Shirt size|Find a shirt size from neck and chest|shirt-size-calculator dress-shirt-size
+n Neck [cm] 39; c Chest [cm] 100; a Arm from the middle of the neck to the wrist [cm] 86
+S Collar [cm] = round(n+1)
+I Collar in inches [in] = (n+1)/2.54
+A Sleeve [in] = a/2.54
+l Letter size = band(c,[90,"S"],[98,"M"],[106,"L"],[114,"XL"],["XXL"])
+? 40
+|T-shirt size|Find a T-shirt size from your chest|tshirt-size-calculator t-shirt-size
+c Chest [cm] 100; k For {Men:0|Women:1}
+S Size = k ? band(c,[82,"XS"],[88,"S"],[96,"M"],[104,"L"],[112,"XL"],["XXL"]) : band(c,[88,"XS"],[96,"S"],[104,"M"],[112,"L"],[120,"XL"],["XXL"])
+W Shirt width laid flat [cm] = (c+8)/2
+|Suit size|Find a suit size and length|suit-size-calculator blazer-size
+c Chest [cm] 102; w Waist [cm] 88; h Height [cm] 180
+E EU size = round(c/2/2)*2
+U US and UK size = round(c/2.54/2)*2
+l Length = h<170 ? "Short" : h<183 ? "Regular" : "Long"
+d Drop, US [in] = (c-w)/2.54
+? 52
+|Trouser size|Find a trouser size in inches and EU|pants-size-calculator trouser-size
+w Waist [cm] 84; i Inside leg [cm] 81
+W Waist [in] = w/2.54
+L Length [in] = i/2.54
+e EU size, men = round((w/2+8)/2)*2
+? 33.07
+|Coat size!|Find a coat size from your chest|coat-size
+c Chest over clothes [cm] 104; k For {Men:0|Women:1}
+E EU size = k ? round((c/2-6)/2)*2 : round(c/2/2)*2
+U US size = k ? round((c/2-6)/2)*2-30 : round(c/2.54/2)*2
+? 52
+|Kids' clothes size!|Find a child's size from height or age|kids-size-chart children-clothing-size
+h Child's height [cm] 116
+E EU size = round((h-2)/6)*6+2
+u US and UK size = band(h,[62,"0 to 3 months"],[68,"3 to 6 months"],[74,"6 to 9 months"],[80,"9 to 12 months"],[86,"12 to 18 months"],[92,"2T"],[98,"3T"],[104,"4T"],[110,"5"],[116.001,"6"],[122.001,"7"],[128.001,"8"],[140.001,"10"],[152.001,"12"],["14 or more"])
+? 116
+|Baby clothes size!|Find the size for a baby's age|baby-clothes-size newborn-size
+a Age in months 5; w Weight [kg] 7
+E EU size = w<4 ? 50 : w<5.5 ? 56 : w<6.5 ? 62 : w<8 ? 68 : w<9.5 ? 74 : w<11 ? 80 : 86
+u By age = band(a,[1,"Newborn"],[3,"0 to 3 months"],[6,"3 to 6 months"],[9,"6 to 9 months"],[12,"9 to 12 months"],[18,"12 to 18 months"],["18 to 24 months"])
+? 68
+|Kids' shoe size!|Find a child's shoe size from the foot|kids-shoe-size child-shoe-size
+f Foot length [cm] 17
+E EU size = round((f+1)*1.5)
+K UK size = round(((f+1)/0.847-12)*2)/2 > 13.5 ? round(((f+1)/0.847-25)*2)/2 : round(((f+1)/0.847-12)*2)/2
+U US size = round(((f+1)/0.847-12)*2)/2+1
+? 27
+|Shoe size from foot length!|Find your shoe size with a ruler|foot-length-to-shoe-size shoe-size-cm
+f Foot length [cm] 26; k For {Men:0|Women:1}
+E EU size = round((f+1.5)*1.5*2)/2
+K UK size = round(((f+1.5)/0.846667-25)*2)/2+0.5
+U US size = round(((f+1.5)/0.846667-25)*2)/2+(k ? 2.5 : 1.5)
+? 41.5
+|Shoe width!|Find your shoe width letter|shoe-width-calculator foot-width
+w Foot width [cm] 10; l Foot length [cm] 26; k For {Men:0|Women:1}
+R Width ÷ length [%] = w/l*100
+r Width = k ? band(w/l*100,[34.5,"Narrow, AA"],[37,"Medium, B"],[39.5,"Wide, D"],["Extra wide, 2E"]) : band(w/l*100,[35.5,"Narrow, B"],[38.5,"Medium, D"],[41,"Wide, 2E"],["Extra wide, 4E"])
+? 38.46
+|Bikini and underwear size!|Find underwear size from hips|underwear-size panty-size
+w Waist [cm] 74; h Hips [cm] 98
+E EU size = round((h/2-10)/2)*2
+S Letter size = band(h,[90,"XS"],[95,"S"],[100,"M"],[106,"L"],[112,"XL"],["XXL"])
+? 40
+|Tights size!|Find tights from height and weight|tights-size pantyhose-size
+h Height [cm] 168; w Weight [kg] 65
+S Size = band(h/10+w/2.2,[41,"S"],[46.5,"M"],[52,"L"],["XL"])
+|Waistcoat and vest length!|Find the size of a waistcoat|vest-size
+c Chest [cm] 100; h Height [cm] 178
+E EU size = round(c/2/2)*2
+L Back length [cm] = h*0.3
+? 50
+|Kimono and robe length!|Find the size of a robe or kimono|kimono-size karate-gi-size
+h Height [cm] 175
+G Judo or karate suit size = `${round((h-5)/10)*10} cm (size ${clamp(round((h-110)/10),0,8)})`
+R Robe length to the calf [cm] = h*0.68
+|Bike helmet size!|Find a helmet size from your head|helmet-size motorcycle-helmet-size
+h Head [cm] 57
+S Size = band(h,[53,"XS"],[55,"S"],[57.001,"M"],[59.001,"L"],[61.001,"XL"],["XXL"])
+I Head [in] = h/2.54
+U US hat size = h/2.54/PI
+|Watch size!|Find a watch that fits your wrist|watch-size-calculator wrist-size
+w Wrist [cm] 17
+C Case width [mm] = w<15 ? 36 : w<16.5 ? 38 : w<18 ? 41 : w<19.5 ? 44 : 46
+B Strap width [mm] = round((w<15 ? 36 : w<16.5 ? 38 : w<18 ? 41 : w<19.5 ? 44 : 46)/2)
+L Largest lug to lug [mm] = w/PI*10*0.9
+? 41
+|Bracelet size|Find the length of a bracelet|bracelet-size-calculator
+w Wrist [cm] 16; f Fit {Comfortable:1.8|Snug:1|Loose:2.5}
+L Bracelet [cm] = w+f
+I Bracelet [in] = (w+f)/2.54
+? 17.8
+|Necklace length!|Find where a necklace sits|necklace-length-calculator
+n Neck [cm] 34; l Necklace [cm] 45
+D Hangs below the neck by, about [cm] = max(0,(l-n)/2*1.1)
+r Style = band(l,[38,"Choker or collar"],[43,"Close to the neck"],[50,"Princess, on the collarbone"],[62,"Matinee, on the chest"],[90,"Opera"],["Rope"])
+? 6.05
+|Saree and dupatta!|Find the cloth for a saree set|saree-blouse-fabric dupatta
+b Bust [cm] 92; s Sleeve {Short:0|Elbow:1|Full:2}; w Cloth width [cm] 100
+B Blouse cloth [m] = (b>=w ? 1 : 0.8)+[0,0.2,0.4][s]
+P Petticoat cloth [m] = 2.25
+S Saree [m] = 5.5
+? 0.8
+|Kurta fabric!|Find the cloth for a kurta|kurta-cloth kameez-fabric
+l Kurta length [cm] 100; s Sleeve length [cm] 58; w Cloth width [cm] {110:110|90:90|140:140}; c Chest [cm] 100
+F Cloth [m] = ((w>=c+20 ? 1 : 2)*(l+8)+(w>=140 ? 0 : s+8))/100
+? 2.82

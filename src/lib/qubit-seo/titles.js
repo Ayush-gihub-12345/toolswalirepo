@@ -75,7 +75,46 @@ palmistry | Free palm reading: what do the lines on your hand say? | Heart, head
 calendars | Free calendars: Hijri, Hindu and date converters | What is today in another calendar? Free Hijri dates, Hindu festivals, date converters and countdowns.
 islamic | Free Islamic tools: prayer times, Qibla, Ramadan and zakat | Prayer times for any place, the Qibla direction, a Ramadan timetable, a zakat calculator and a tasbih counter, all free.
 love | Free love calculator, FLAMES and days together counter | Is it fate or just spelling? Test two names with the free love calculator and FLAMES, then count your days together.
-pets | Free pet calculators: dog years, cat years and dinner size | How old is your dog, really? Free calculators for pet ages in human years and how much should go in the bowl.
+pets | Free pet calculators: dogs, cats, fish tanks and horses | How big will that puppy get? Free calculators for bowls, beds, cages, fish tanks, stables and vet dates. No fur on the keyboard.
+civil-engineering | Free civil engineering calculators: beams, soil and roads | Will it hold? Free calculators for beams, concrete, foundations, slopes and road curves, with the steps shown.
+electrical-engineering | Free electrical engineering calculators: wire, motor, solar | Watt could go wrong? Free calculators for cable size, voltage drop, motors, transformers and solar power.
+radio-and-telecom | Free radio calculators: antennas, range and signal strength | Can you hear me now? Free calculators for antenna length, link budgets, path loss and signal strength.
+heating-and-cooling | Free heating and cooling calculators: BTU, ducts and air | Too hot, too cold, just right. Free calculators for room BTU, duct size, air changes and running costs.
+water-and-plumbing | Free plumbing and water calculators: pipes, pumps, flow | Go with the flow. Free calculators for pipe size, pump power, pressure loss, tanks and water treatment.
+mechanical-engineering | Free mechanical engineering calculators: gears and springs | Shift your homework up a gear. Free calculators for gears, shafts, springs, bearings, bolts and vibration.
+manufacturing | Free manufacturing calculators: speeds, feeds and welding | Make it once, make it right. Free calculators for cutting speed, feeds, casting, sheet metal and welding.
+quality-and-logistics | Free quality and logistics calculators: stock and output | Right thing, right place, right time. Free calculators for quality, stock, pallets and factory output.
+chemical-engineering | Free chemical engineering calculators: reactors and mixing | Big pots, big questions. Free calculators for reactors, mixing, heat exchangers and separation.
+aviation | Free aviation calculators: crosswind, fuel and altitude | Seat belts on. Free calculators for crosswind, density altitude, fuel, descent and weight and balance.
+boating-and-marine | Free boating calculators: hull speed, fuel and anchors | Ship shape sums. Free calculators for hull speed, boat fuel, anchor chain, propellers and sails.
+surveying-and-maps | Free surveying calculators: distance, bearing and map scale | Know where you stand. Free calculators for distances, bearings, levels, land areas and map scales.
+sewing-and-knitting | Free sewing and knitting calculators: fabric and yarn | Measure twice, cut once. Free calculators for fabric, quilts, curtains, knitting gauge and yarn.
+woodworking | Free woodworking calculators: boards, cuts and joints | Less sawdust, fewer sighs. Free calculators for board feet, cuts, joints, shelves and finishes.
+crafts | Free craft calculators: candles, soap, resin and beads | Glue gun ready? Free calculators for candle wax, soap lye, resin, clay, beads and paper crafts.
+home-repair | Free home repair calculators: paint, walls and furniture | Fix it like a pro. Free calculators for paint, wallpaper, repairs, furniture and what fits in a room.
+clothing-sizes | Free clothing size calculators: find the size that fits | No more changing room drama. Free calculators for clothes, hats, rings and gloves in any country's sizes.
+gardening | Free gardening calculators: soil, seeds, lawns and water | Grow more, guess less. Free calculators for soil, compost, watering, lawns, hedges and trees.
+farming | Free farming calculators: seed, fertiliser and harvest | Outstanding in your field. Free calculators for seed rate, fertiliser, spray, yield and farm machines.
+kitchen-measures | Free kitchen converters: cups to grams for any recipe | A cup of flour is not a cup of honey. Free converters from cups and spoons to grams, by ingredient.
+lab-results | Free lab result calculators: blood test units made clear | Free calculators and unit converters for cholesterol, glucose, iron, hormones and other blood tests.
+medical-scores | Free medical score calculators, by part of the body | Free calculators for the clinical scores used for the heart, lungs, brain, kidneys, bones and children.
+nursing | Free nursing calculators: drip rates, infusions and checks | Free calculators for drip rates, pump rates, infusion times, fluid balance and patient checks.
+eyes-and-teeth | Free eye and dental calculators: glasses, lenses and teeth | Free calculators for glasses and contact lens numbers, vision scores, tooth measures and gum checks.
+fitness | Free fitness calculators: lifting, running and training | Sweat now, sums later. Free calculators for lifting, running, training zones and body measurements.
+vets | Free vet calculators: volumes, fluids and animal checks | Free calculators for vets and vet nurses: volumes from a dose you enter, fluids, energy and checks.
+property-investing | Free property calculators: rental yield and cash flow | Is that house a gold mine or a money pit? Free calculators for rent, yield, cash flow and flips.
+insurance | Free insurance calculators: cover, premiums and claims | Read the small print faster. Free calculators for cover, premiums, excess and what a claim would pay.
+small-business | Free small business calculators: prices, profit and cash | Be your own boss, not your own accountant. Free calculators for costs, prices, profit and cash flow.
+hr-and-payroll | Free HR and payroll calculators: pay, leave and overtime | Make payday easy. Free calculators for wages, overtime, leave, staff turnover and hiring costs.
+personal-money | Free personal money calculators: budgets, bills and goals | Where did it all go? Free calculators for budgets, bills, debt and saving for the fun stuff.
+trading | Free trading calculators: position size, profit and risk | Do the sums before the trade. Free calculators for position size, profit, margin and risk to reward.
+sales-tax-and-vat | Free sales tax and VAT calculators for any place | The price on the tag is never the end. Free calculators to add or remove sales tax and VAT by place.
+time-zones | Free time zone converters: what time is it over there? | Never call at 3 am again. Free converters between time zones, with daylight saving sorted for you.
+science-units | Free science unit converters: motion, heat, light, flow | From pascal seconds to poise in a blink. Free converters for the units science class forgot to explain.
+3d-printing | Free 3D printing calculators: filament, cost and time | No more spaghetti prints. Free calculators for filament length, print cost, print time, resin and printer settings.
+astronomy | Free astronomy calculators: telescopes, stars and rockets | Look up. Free calculators for telescopes, star brightness, the Sun, the Moon, planets and rockets.
+weather | Free weather calculators: feels like, rain, snow and wind | Small talk, but with numbers. Free calculators for wind chill, rain, snow, storms and how far lightning is.
+earth-science | Free earth science calculators: quakes, rocks and oceans | Rock solid answers. Free calculators for earthquakes, rock ages, slopes, waves and sea water.
 automation | Free automation tools: scripts, cron, macros, workflows | Let the machine do Mondays. Free scripts, schedules, macros, Dockerfiles and workflows, written from a few boxes you fill in.
 personality | Free personality tests: Big Five, 16 types, Enneagram | Who are you before coffee? Free personality, career, love and money tests with honest results, and a few just for fun.
 vehicles | Free vehicle tools: VIN decoder, fault codes, road signs | What is that light on the dash? Free VIN and fault code lookup, road signs, fuel costs, service plans and a mileage log.
@@ -217,14 +256,15 @@ const SHORT = ["free and quick", "free and easy", "free, in a tap"];
 
 const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const turn = (list, n) => list.map((_, i) => list[(i + n) % list.length]);
-const calm = (t) => CALM.test(`${t.id} ${t.name} ${t.about}`) || t.cat === "islamic" || t.cat === "health";
+const calm = (t) => CALM.test(`${t.id} ${t.name} ${t.about}`) || ["islamic", "health", "medical-scores", "lab-results", "nursing", "eyes-and-teeth", "vets"].includes(t.cat);
 const FITS = 60;
 
 export function toolTitle(t) {
   if (OWN[t.id]) return OWN[t.id];
   const n = hash(t.id), lines = [...turn(calm(t) ? CALM_LINES : LINES[t.cat] || LINES[""], n), ...turn(SHORT, n)];
   const line = lines.find((x) => t.name.length + 2 + x.length <= FITS);
-  return line ? `${t.name}: ${line}` : `${t.name}, free`;
+  // Two long unit names leave no room for "converter".
+  return line ? `${t.name}: ${line}` : `${t.name.length > 62 ? t.name.replace(/ converter$/, "") : t.name}, free`;
 }
 
 const NOUN = /\b(calculator|converter|generator|checker|finder|counter|maker|planner|roller|extractor|formatter|editor|viewer|solver|timer|tracker|analyzer|translator|picker|builder|cleaner|tester)\b(?!')/gi;

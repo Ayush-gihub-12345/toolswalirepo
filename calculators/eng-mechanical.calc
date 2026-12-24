@@ -1,0 +1,619 @@
+@mechanical-engineering.gears gauge #0369a1
+|Spur gear|Find all the sizes of a spur gear from its module and teeth|gear-dimensions gear-size
+m Module [mm] 2; z Teeth 30; a Pressure angle [°] 20
+d Pitch diameter [mm] = m*z
+D Outside diameter [mm] = m*(z+2)
+r Root diameter [mm] = m*(z-2.5)
+b Base diameter [mm] = m*z*cosd(a)
+p Tooth to tooth on the pitch line [mm] = PI*m
+t Tooth thickness [mm] = PI*m/2
+h Tooth height [mm] = 2.25*m
+? 60
+|Helical gear|Find the sizes of a gear with slanted teeth
+m Normal module [mm] 3; z Teeth 24; b Helix angle [°] 20; a Pressure angle [°] 20
+d Pitch diameter [mm] = m*z/cosd(b)
+D Outside diameter [mm] = m*z/cosd(b)+2*m
+r Root diameter [mm] = m*z/cosd(b)-2.5*m
+t Module across the gear [mm] = m/cosd(b)
+A Pressure angle across the gear [°] = deg(atan(tand(a)/cosd(b)))
+v Teeth to pick a cutter for = z/cosd(b)^3
+? 76.62
+|Bevel gear|Find cone angles and sizes of a pair of right-angle bevel gears
+m Module [mm] 4; a Teeth of the small gear 18; b Teeth of the large gear 36
+p Cone angle, small gear [°] = deg(atan(a/b))
+q Cone angle, large gear [°] = 90-deg(atan(a/b))
+R Cone distance [mm] = m/2*sqrt(a^2+b^2)
+c Pitch diameter, small gear [mm] = m*a
+d Pitch diameter, large gear [mm] = m*b
+w Widest face [mm] = m/2*sqrt(a^2+b^2)/3
+? 26.565
+|Worm gear|Find ratio, lead angle and efficiency of a worm drive
+s Starts on the worm 2; z Teeth on the wheel 40; m Module [mm] 4; d Worm pitch diameter [mm] 40; f Friction 0.05
+i Ratio = z/s
+l Lead angle [°] = deg(atan(m*s/d))
+e Efficiency [%] = tan(atan(m*s/d))*(1-f*tan(atan(m*s/d)))/(tan(atan(m*s/d))+f)*100
+C Centre distance [mm] = (d+m*z)/2
+k Holds by itself = tan(atan(m*s/d))<f ? "Yes, the wheel cannot turn the worm" : "No"
+? 20
+|Planetary gear|Find the ratio of a planetary gear set|epicyclic-gear sun-planet-ring
+s Teeth on the sun 24; r Teeth on the ring 72; k Held still {Ring|Sun|Planet carrier}; n Input speed [rpm] 1000
+i Ratio = k==="Ring" ? 1+r/s : k==="Sun" ? 1+s/r : -r/s
+o Output speed [rpm] = n/(k==="Ring" ? 1+r/s : k==="Sun" ? 1+s/r : -r/s)
+p Teeth on each planet = (r-s)/2
+t How it runs = k==="Ring" ? "Sun in, carrier out" : k==="Sun" ? "Ring in, carrier out" : "Sun in, ring out, turning the other way"
+? 4
+|Gear train|Find the ratio and output speed of gears in a row|compound-gear-train
+a Driving gears, teeth #20, 18; b Driven gears, teeth #60, 54; n Input speed [rpm] 1500; T? Input torque [N·m] 10
+: ok = need(a.length===b.length, "Give one driven gear for each driving gear.")
+i Ratio in all = b.reduce((x,y)=>x*y,1)/a.reduce((x,y)=>x*y,1)
+o Output speed [rpm] = n/i
+t Output torque without losses [N·m] = T*i
+d Direction = a.length%2 ? "Opposite to the input" : "Same as the input"
+? 9
+|Gear centre distance!|Find how far apart two gears must sit|gear-center-distance
+m Module [mm] 2; a Teeth on gear 1 20; b Teeth on gear 2 50; h Helix angle [°] 0
+C Centre distance [mm] = m*(a+b)/(2*cosd(h))
+i Ratio = b/a
+? 70
+|Gear module|Find the module of a gear you can measure|find-gear-module
+D Outside diameter [mm] 64; z Teeth 30
+m Module [mm] = D/(z+2)
+P Diametral pitch [per inch] = 25.4*(z+2)/D
+n Closest standard module [mm] = [0.5,0.6,0.8,1,1.25,1.5,2,2.5,3,4,5,6,8,10,12,16,20].reduce((x,y)=>abs(y-D/(z+2))<abs(x-D/(z+2)) ? y : x)
+? 2
+|Gear tooth strength!|Find the bending stress in a gear tooth|lewis-formula gear-stress
+P Power [kW] 5; n Speed [rpm] 1000; m Module [mm] 3; z Teeth 25; b Face width [mm] 30
+: v = PI*m*z*n/60000
+: F = P*1000/v
+s Bending stress [MPa] = F*(6.1+v)/6.1/(b*m*(0.484-2.87/z))
+W Push on the tooth [N] = F
+V Speed at the pitch line [m/s] = v
+! Lewis formula with a speed factor for cut teeth. For final sizes use AGMA or ISO 6336.
+|Contact ratio of gears!|Find how many teeth share the load
+m Module [mm] 2; a Teeth on gear 1 20; b Teeth on gear 2 40; p Pressure angle [°] 20
+: r = m*a/2
+: R = m*b/2
+C Contact ratio = (sqrt((r+m)^2-(r*cosd(p))^2)+sqrt((R+m)^2-(R*cosd(p))^2)-(r+R)*sind(p))/(PI*m*cosd(p))
+? 1.635
+|Smallest gear without undercut!|Find the fewest teeth a gear can have|minimum-number-of-teeth
+p Pressure angle [°] 20; h Tooth height factor 1
+z Fewest teeth = ceil(2*h/sind(p)^2-1e-9)
+e Exact value = 2*h/sind(p)^2
+? 18
+|Rack and pinion|Find how far and how hard a rack moves
+m Module [mm] 2; z Teeth on the pinion 20; n Pinion speed [rpm] 60; T Pinion torque [N·m] 10
+s Travel for each turn [mm] = PI*m*z
+v Speed [mm/s] = PI*m*z*n/60
+F Push [N] = T*2000/(m*z)
+? 125.66
+|Bicycle gear inches!|Find gear inches, ratio and speed for a chainring and cog|gear-inches
+f Teeth in front 50; r Teeth behind 17; D Wheel size [mm] 670; c Pedalling [rpm] 90
+G Gear inches = f/r*D/25.4
+i Ratio = f/r
+m Metres for each turn = PI*D/1000*f/r
+v Speed [km/h] = PI*D/1000*f/r*c*0.06
+? 77.58
+@mechanical-engineering.drives rewind #7c3aed
+|Belt length|Find the belt length for two pulleys|pulley-belt-length v-belt-length
+D Large pulley [mm] 300; d Small pulley [mm] 150; C Distance between centres [mm] 600; k Belt {Open:0|Crossed:1}
+L Belt length [mm] = 2*C+PI/2*(D+d)+(k ? (D+d)^2 : (D-d)^2)/(4*C)
+w Wrap on the small pulley [°] = 180+(k ? 2 : -2)*deg(asin((k ? D+d : D-d)/(2*C)))
+? 1916.2
+|Belt tension|Find tight side and slack side pull of a belt|belt-drive
+P Power [kW] 5; v Belt speed [m/s] 15; f Friction 0.3; w Wrap on the small pulley [°] 165; k Belt {Flat:1|V-belt, 38°:3.07}
+: q = exp(f*k*rad(w))
+T Tight side pull [N] = P*1000/v*q/(q-1)
+t Slack side pull [N] = P*1000/v/(q-1)
+e Useful pull [N] = P*1000/v
+r Tight ÷ slack = q
+|Belt speed|Find how fast a belt moves
+D Pulley size [mm] 200; n Pulley speed [rpm] 1450
+v Belt speed [m/s] = PI*D*n/60000
+f In feet a minute [ft/min] = PI*D*n/60000*196.85
+? 15.18
+|Timing belt|Find belt teeth and centre distance for toothed pulleys|synchronous-belt timing-belt-length
+p Tooth pitch [mm] 5; a Teeth on pulley 1 20; b Teeth on pulley 2 40; C Distance between centres [mm] 150
+: n = 2*C/p+(a+b)/2+((b-a)*p/(2*PI))^2/(C*p)
+N Teeth on the belt = ceil(n)
+L Belt length [mm] = ceil(n)*p
+i Ratio = b/a
+? 91
+|Roller chain length!|Find the links of a chain for two sprockets|chain-length
+p Chain pitch [mm] 12.7; a Teeth on the small sprocket 17; b Teeth on the large sprocket 42; C Distance between centres [mm] 500
+: n = 2*C/p+(a+b)/2+((b-a)/(2*PI))^2*p/C
+N Links, rounded up to even = 2*ceil(n/2-1e-9)
+L Chain length [mm] = 2*ceil(n/2-1e-9)*p
+x Exact links = n
+? 110
+|Sprocket size|Find the diameter of a chain sprocket|sprocket-pitch-diameter
+p Chain pitch [mm] 12.7; z Teeth 18; r? Roller size [mm] 8.51
+d Pitch diameter [mm] = p/sind(180/z)
+D Outside diameter [mm] = p*(0.6+1/tand(180/z))
+b Root diameter [mm] = p/sind(180/z)-r
+? 73.14
+|Chain speed|Find the speed and pull of a chain drive
+p Chain pitch [mm] 12.7; z Teeth on the driving sprocket 17; n Speed [rpm] 500; P Power [kW] 3
+v Chain speed [m/s] = p*z*n/60000
+F Pull [N] = P*1000/(p*z*n/60000)
+? 1.799
+|Clutch torque|Find the torque a plate clutch can pass on|friction-clutch
+F Pressing force [N] 3000; f Friction 0.35; D Outside size [mm] 220; d Inside size [mm] 150; n Rubbing faces 2
+T Torque, worn plates [N·m] = n*f*F*(D+d)/4/1000
+U Torque, new plates [N·m] = n*f*F*(D^3-d^3)/(3*(D^2-d^2))/1000
+p Average pressure [kPa] = F/(PI/4*(D^2-d^2))*1000
+? 194.25
+|Disc brake torque!|Find the braking torque of a disc brake|disc-brake-force
+p Pressure in the lines [bar] 60; d Piston size [mm] 54; n Pistons on one side 1; f Friction 0.4; r Average disc radius [mm] 110
+T Braking torque [N·m] = 2*f*p*0.1*PI*d^2/4*n*r/1000
+F Clamping force [N] = p*0.1*PI*d^2/4*n
+? 1209.2
+|Band brake|Find the braking torque of a band round a drum|capstan-equation
+T Pull on the tight side [N] 2000; f Friction 0.3; w Wrap [°] 270; r Drum radius [mm] 150
+B Braking torque [N·m] = T*(1-exp(-f*rad(w)))*r/1000
+t Pull on the slack side [N] = T*exp(-f*rad(w))
+k Tight ÷ slack = exp(f*rad(w))
+? 227
+|Capstan rope pull!|Find how a rope round a post holds a big load|rope-friction
+L Load [N] 5000; f Friction 0.25; n Turns round the post 3
+H Pull needed to hold it [N] = L*exp(-f*2*PI*n)
+g Holding power, times = exp(f*2*PI*n)
+? 44.95
+|Conveyor belt|Find how much a belt conveyor carries and the power it needs|conveyor-capacity conveyor-power
+A Load area across the belt [m²] 0.06; v Belt speed [m/s] 1.5; r Bulk density [t/m³] 1.2; L Length [m] 50; h Lift [m] 8; f Friction 0.03
+Q Capacity [t/h] = 3600*A*v*r
+P Power on the drum [kW] = Q*(L*f*1.5+h)/367
+m Motor, with 20% to spare [kW] = Q*(L*f*1.5+h)/367*1.2
+? 388.8
+|Bucket elevator|Find the capacity of a bucket elevator
+V Bucket size [L] 3; s Bucket spacing [mm] 300; v Speed [m/s] 1.6; f Bucket fill [%] 75; r Bulk density [t/m³] 0.75; h Lift [m] 20
+Q Capacity [t/h] = 3.6*V/(s/1000)*v*f/100*r
+P Power [kW] = 3.6*V/(s/1000)*v*f/100*r*h/367*1.3
+? 32.4
+|Screw conveyor|Find the capacity of an auger|auger-capacity
+D Screw size [mm] 200; d Shaft size [mm] 60; p Pitch [mm] 200; n Speed [rpm] 60; f Fill [%] 30; r Bulk density [t/m³] 0.75
+Q Capacity [t/h] = PI/4*((D/1000)^2-(d/1000)^2)*p/1000*n*60*f/100*r
+V Volume [m³/h] = PI/4*((D/1000)^2-(d/1000)^2)*p/1000*n*60*f/100
+? 4.632
+@mechanical-engineering.bearings target #0f766e
+|Bearing life|Find how long a rolling bearing lasts|l10-bearing-life bearing-life-hours
+C Dynamic load rating [kN] 30; P Load on the bearing [kN] 5; n Speed [rpm] 1500; k Kind {Ball:3|Roller:3.3333333333}
+h Life [h] = (C/P)^k*1e6/(60*n)
+L Life in million turns = (C/P)^k
+y Years at 8 hours a day = (C/P)^k*1e6/(60*n)/2920
+! 90 of 100 bearings last at least this long.
+? 2400
+|Bearing load|Turn side and end loads into one bearing load|equivalent-bearing-load
+R Side load [kN] 4; A End load [kN] 2; X Side factor 0.56; Y End factor 1.6; e Limit e 0.27
+P Equal load [kN] = A/R<=e ? R : X*R+Y*A
+r End ÷ side load = A/R
+? 5.44
+|Bearing load rating needed!|Find the bearing strength for a life you want
+P Load on the bearing [kN] 5; h Life you want [h] 20000; n Speed [rpm] 1500; k Kind {Ball:3|Roller:3.3333333333}
+C Dynamic load rating needed [kN] = P*(60*n*h/1e6)^(1/k)
+? 60.82
+|Bearing grease|Find how much grease a bearing needs and how often|relubrication-interval
+D Outside size [mm] 100; B Width [mm] 25; d Inside size [mm] 50; n Speed [rpm] 1500
+G Grease each time [g] = 0.005*D*B
+t Hours between greasing [h] = max(0,1.4e7/(n*sqrt(d))-4*d)
+! For ball bearings that run level at up to 70 °C. Halve the time for every 15 °C more.
+? 12.5
+|Journal bearing|Find the Sommerfeld number and heat of a plain bearing|sommerfeld-number plain-bearing
+W Load [N] 5000; D Shaft size [mm] 50; L Length [mm] 50; n Speed [rpm] 1800; c Gap on the radius [mm] 0.05; v Oil thickness [mPa·s] 20
+: p = W/(D*L)*1e6
+S Sommerfeld number = (D/2/c)^2*v/1000*n/60/p
+P Pressure [MPa] = p/1e6
+f Friction, by Petroff = 2*PI^2*v/1000*n/60/p*(D/2/c)
+H Heat made [W] = 2*PI^2*v/1000*n/60/p*(D/2/c)*W*PI*D/1000*n/60
+? 0.075
+|Bearing DN value!|Find the speed value of a bearing to choose a grease|dn-value
+d Inside size [mm] 50; D Outside size [mm] 90; n Speed [rpm] 3000
+v n × dm value = n*(d+D)/2
+b Bore × speed = n*d
+g Grease to choose = band(n*(d+D)/2,[100000,"Thick base oil, ISO VG 460"],[300000,"General grease, ISO VG 220"],[600000,"Lighter oil, ISO VG 100"],["Special high-speed grease"])
+? 210000
+@mechanical-engineering.springs activity #b45309
+|Compression spring|Find the stiffness, stress and length of a coil spring|coil-spring helical-spring spring-design
+d Wire size [mm] 3; D Average coil size [mm] 24; n Working coils 8; G Shear stiffness [GPa] 79; F Force [N] 100
+k Stiffness [N/mm] = G*1000*d^4/(8*D^3*n)
+s Squeezed by [mm] = F/k
+t Stress in the wire [MPa] = 8*F*D/(PI*d^3)*((4*D/d-1)/(4*D/d-4)+0.615/(D/d))
+c Coil ratio = D/d
+b Length when closed, flat ends [mm] = d*(n+2)
+? 7.233
+|Extension spring|Find the stretch and force of a pull spring|tension-spring
+d Wire size [mm] 2; D Average coil size [mm] 16; n Working coils 20; G Shear stiffness [GPa] 79; i Starting pull [N] 10; F Force [N] 50
+s Stretch [mm] = max(0,F-i)/(G*1000*d^4/(8*D^3*n))
+k Stiffness [N/mm] = G*1000*d^4/(8*D^3*n)
+t Stress in the wire [MPa] = 8*F*D/(PI*d^3)*(1+0.5/(D/d))
+? 20.74
+|Leaf spring|Find the sag and stress of a leaf spring
+F Load in the middle [N] 6000; L Distance between the ends [mm] 1000; b Leaf width [mm] 60; t Leaf thickness [mm] 8; n Leaves 6; E Stiffness [GPa] 206
+d Sag [mm] = 3*F*L^3/(8*E*1000*n*b*t^3)
+s Stress [MPa] = 3*F*L/(2*n*b*t^2)
+k Stiffness [N/mm] = 8*E*1000*n*b*t^3/(3*L^3)
+? 59.26
+|Disc spring|Find the force of a Belleville washer|belleville-washer conical-spring-washer
+D Outside size [mm] 50; d Inside size [mm] 25.4; t Thickness [mm] 2; h Cone height [mm] 1.4; s Pressed by [mm] 1; E Stiffness [GPa] 206
+: C = D/d
+: K = 6/(PI*log(C))*((C-1)/C)^2
+F Force [N] = 4*E*1000/(1-0.3^2)*s/(K*D^2)*((h-s)*(h-s/2)*t+t^3)
+f Force when flat [N] = 4*E*1000/(1-0.3^2)*h/(K*D^2)*t^3
+|Springs in series and parallel!|Find the stiffness of springs that work together|spring-combination
+k Stiffness of each [N/mm] #10, 20, 30; w How {Side by side|One after another}
+K Stiffness together [N/mm] = w==="Side by side" ? sum(k) : 1/sum(k.map(x=>1/x))
+? 60
+|Spring natural frequency!|Find the surge frequency of a coil spring|spring-surge
+k Stiffness [N/mm] 7.2; d Wire size [mm] 3; D Average coil size [mm] 24; n Working coils 8; r Density [kg/m³] 7850
+: m = PI*d^2/4*PI*D*n*r*1e-9
+f Frequency [Hz] = 0.5*sqrt(k*1000/m)
+M Mass of the working coils [g] = m*1000
+? 231.9
+|Gas spring|Find the gas strut force to lift a lid|gas-strut
+m Lid weight [kg] 20; L Hinge to the balance point [mm] 400; a Hinge to the strut [mm] 200; b Strut angle to the lid [°] 60; n Struts 2; s Safety [%] 15
+F Force of each strut [N] = m*9.80665*L/(a*sind(b)*n)*(1+s/100)
+M Turning force of the lid [N·m] = m*9.80665*L/1000
+? 260.4
+@mechanical-engineering.shafts rewind #be185d
+|Shaft diameter|Find the shaft size for power and speed|shaft-design
+P Power [kW] 10; n Speed [rpm] 500; M? Bending moment [N·m] 100; t Allowed shear stress [MPa] 40; s Shock factor {Steady:1|Light shock:1.5|Heavy shock:2}
+: T = 9550*P/n
+d Shaft size [mm] = (16*1000/(PI*t)*sqrt((s*M)^2+(s*T)^2))^(1/3)
+T1 Torque [N·m] = T
+? 30.17
+|Hollow shaft|Compare a hollow shaft with a solid one
+D Outside size [mm] 60; d Inside size [mm] 40; T Torque [N·m] 1000
+t Stress in the hollow shaft [MPa] = 16*T*1000*D/(PI*(D^4-d^4))
+S Solid shaft just as strong [mm] = ((D^4-d^4)/D)^(1/3)
+w Weight saved [%] = (1-(D^2-d^2)/((D^4-d^4)/D)^(2/3))*100
+? 29.38
+|Critical speed of a shaft!|Find the speed at which a shaft starts to whip|shaft-critical-speed whirling-speed
+d Shaft size [mm] 40; L Distance between bearings [m] 1; m? Weight in the middle [kg] 20; E Stiffness [GPa] 206
+: I = PI*(d/1000)^4/64
+: k = 48*E*1e9*I/L^3
+: w = PI*(d/1000)^2/4*L*7850
+n Critical speed [rpm] = 60/(2*PI)*sqrt(k/(m+0.4857*w))
+s Safe up to about [rpm] = 60/(2*PI)*sqrt(k/(m+0.4857*w))*0.75
+|Shaft key size!|Find the key for a shaft and check its stress|keyway key-stress
+d Shaft size [mm] 40; T Torque [N·m] 300; L Key length [mm] 50; a Allowed shear stress [MPa] 60
+: t = [[10,3,3],[12,4,4],[17,5,5],[22,6,6],[30,8,7],[38,10,8],[44,12,8],[50,14,9],[58,16,10],[65,18,11],[75,20,12],[85,22,14],[95,25,14],[110,28,16],[130,32,18]]
+: r = t.find(x=>d<=x[0])||t[t.length-1]
+s Shear stress [MPa] = 2*T*1000/(d*r[1]*L)
+b Key width [mm] = r[1]
+h Key height [mm] = r[2]
+c Crushing stress [MPa] = 4*T*1000/(d*r[2]*L)
+m Shortest key [mm] = 2*T*1000/(d*r[1]*a)
+? 25
+|Torque to power!|Turn torque and speed into power|torque-to-kw
+T Torque [N·m] 200; n Speed [rpm] 3000
+P Power [kW] = T*n/9549.3
+H Horsepower [hp] = T*n/9549.3/0.745699872
+w Turning speed [rad/s] = n*PI/30
+? 62.83
+|Splined shaft|Find the torque a splined shaft can carry|spline
+N Splines 8; D Outside size [mm] 42; d Root size [mm] 36; L Length in contact [mm] 50; p Allowed pressure [MPa] 40
+T Torque [N·m] = 0.75*N*p*(D-d)/2*L*(D+d)/4/1000
+? 702
+|Press fit|Find the pressure and force of a press fit|interference-fit shrink-fit
+d Shaft size [mm] 50; D Hub outside size [mm] 100; L Length [mm] 60; i Tight by [µm] 40; E Stiffness [GPa] 206; f Friction 0.12
+: p = E*1000*(i/1000)/(2*d)*(D^2-d^2)/D^2
+P Pressure [MPa] = p
+F Force to press it [kN] = PI*d*L*p*f/1000
+T Torque it holds [N·m] = PI*d*L*p*f*d/2000
+H Heat the hub by [°C change] = (i/1000+0.05)/(11.5e-6*d)
+! For a full steel shaft in a steel hub. The heat leaves a gap of 0.05 mm.
+? 61.8
+|Moment of inertia seen by a motor!|Find the load a motor feels through a gearbox|reflected-inertia
+J Load inertia [kg·m²] 0.5; i Gear ratio 10; m Motor inertia [kg·m²] 0.002
+R Load inertia at the motor [kg·m²] = J/i^2
+r Load ÷ motor inertia = J/i^2/m
+b Best gear ratio = sqrt(J/m)
+? 0.005
+|Lead screw|Find the torque to lift a load with a lead screw|leadscrew-torque power-screw
+F Load [N] 2000; d Average thread size [mm] 14; l Lead: travel for each turn [mm] 4; f Friction 0.15; n Speed [rpm] 300
+: q = l/(PI*d)
+T Torque to lift [N·m] = F*d/2000*(q+f/cosd(15))/(1-q*f/cosd(15))
+e Efficiency [%] = F*l/(2*PI*1000)/(F*d/2000*(q+f/cosd(15))/(1-q*f/cosd(15)))*100
+v Travel speed [mm/s] = l*n/60
+h Holds by itself = f/cosd(15)>q ? "Yes" : "No, it needs a brake"
+! For a thread with a 30° angle, such as trapezoidal or ACME (about the same).
+? 3.488
+|Ball screw|Find torque, speed and life of a ball screw
+F Load [N] 3000; l Lead: travel for each turn [mm] 5; C Dynamic load rating [kN] 15; n Speed [rpm] 1000; e Efficiency [%] 90
+T Driving torque [N·m] = F*l/(2000*PI*e/100)
+h Life [h] = (C*1000/F)^3*1e6/(60*n)
+v Travel speed [m/min] = l*n/1000
+? 2.653
+|Stepper motor steps!|Find steps for each millimetre of a machine axis|steps-per-mm
+s Motor step [°] 1.8; m Microsteps 16; k Drive {Lead screw|Belt}; l Lead of the screw, or belt pitch [mm] 8; z? Teeth on the belt pulley 20; g Gear ratio 1
+N Steps for each mm = 360/s*m*g/(k==="Belt" ? l*z : l)
+r Smallest move [µm] = 1000/(360/s*m*g/(k==="Belt" ? l*z : l))
+? 400
+|Servo motor size!|Find the torque and speed a motor needs for a moving load|motor-sizing
+J Inertia at the motor [kg·m²] 0.004; n Speed [rpm] 3000; t Time to speed up [s] 0.2; T Steady torque [N·m] 1; s Safety [%] 30
+M Torque while speeding up [N·m] = (J*n*PI/30/t+T)*(1+s/100)
+P Peak power [kW] = (J*n*PI/30/t+T)*(1+s/100)*n/9549.3
+? 9.468
+@mechanical-engineering.fasteners hash #475569
+|Bolt preload|Find how tight a bolt should be and the torque for it|bolt-tension
+D Bolt size [mm] 12; p Thread pitch [mm] 1.75; g Grade {8.8:640|10.9:940|12.9:1100|4.6:240|5.8:420|A2-70:450}; u Share of the yield strength [%] 75; K Nut factor {Dry steel:0.2|Zinc plated:0.18|Oiled:0.15|Waxed or moly:0.12}
+: A = PI/4*(D-0.9382*p)^2
+F Preload [kN] = A*g*u/100/1000
+T Torque [N·m] = K*F*D
+a Stress area [mm²] = A
+? 40.45
+|Thread stripping|Find how deep a bolt must go into its hole|thread-engagement
+D Bolt size [mm] 10; p Thread pitch [mm] 1.5; b Bolt strength [MPa] 800; h Hole material strength [MPa] 300
+: A = PI/4*(D-0.9382*p)^2
+L Depth needed [mm] = max(0.8*D,b*A/(0.5774*h*PI*D*0.75*0.875))
+r In bolt sizes = max(0.8*D,b*A/(0.5774*h*PI*D*0.75*0.875))/D
+! Deep enough for the bolt to break before the threads do.
+|Tap drill size|Find the hole to drill before cutting a thread|tap-drill drill-size-for-tapping
+D Thread size [mm] 8; p Pitch [mm] 1.25; e Thread depth [%] 77
+d Drill size [mm] = D-1.299*p*e/100
+s Simple rule: size minus pitch [mm] = D-p
+? 6.75
+|Unified thread tap drill!|Find the drill for an inch thread|tap-drill-inch
+D Thread size [in] 0.25; n Threads per inch 20; e Thread depth [%] 75
+d Drill size [in] = D-1.299/n*e/100
+m Drill size in mm [mm] = (D-1.299/n*e/100)*25.4
+? 0.2013
+|Bolted joint load share!|See how much of an outside pull a tight bolt feels|joint-stiffness
+b Bolt stiffness [kN/mm] 300; m Stiffness of the parts [kN/mm] 1200; F Preload [kN] 40; P Outside pull [kN] 20
+B Pull in the bolt [kN] = F+P*b/(b+m)
+c Share the bolt feels [%] = b/(b+m)*100
+s Pull at which the joint opens [kN] = F*(b+m)/m
+? 44
+|Bolt weight|Find how much bolts weigh
+D Bolt size [mm] 12; L Length [mm] 60; n How many 100; k Metal {Steel:7.85|Stainless:7.95|Brass:8.5|Titanium:4.5|Aluminium:2.7}
+W Weight in all [kg] = (PI/4*D^2*L+0.866*(1.5*D)^2*0.65*D)*k/1e6*n
+o One bolt [g] = (PI/4*D^2*L+0.866*(1.5*D)^2*0.65*D)*k/1000
+? 7.041
+|Bolt pattern under a moment!|Find the pull on the worst bolt of a bracket|bolt-group
+M Moment [N·m] 2000; V Side load [N] 5000; x Distance of each bolt from the turning edge [mm] #40, 140, 240
+F Pull in the furthest bolt [N] = M*1000*max(...x)/sum(x.map(a=>a^2))
+S Side load on each bolt [N] = V/x.length
+? 6091
+|Pin and clevis|Find the stress in a pin in double shear|clevis-pin pin-shear
+F Load [N] 10000; d Pin size [mm] 12; t Middle plate thickness [mm] 15; f Side plates thickness [mm] 8
+s Shear stress [MPa] = F/(2*PI*d^2/4)
+b Bending stress [MPa] = F*(t/4+f/3)/2*32/(PI*d^3)
+c Crushing stress in the middle plate [MPa] = F/(d*t)
+? 44.21
+|Glue joint strength!|Find the load a glued overlap can hold|lap-joint adhesive-joint
+w Width [mm] 25; L Overlap [mm] 12.5; t Glue shear strength [MPa] 20; F Safety factor 3
+P Safe load [N] = w*L*t/F
+A Glued area [mm²] = w*L
+B Load at breaking [N] = w*L*t
+? 2083
+|O-ring groove|Find the groove for an O-ring|o-ring gland
+c O-ring thickness [mm] 3.53; d O-ring inside size [mm] 50; s Squeeze [%] 20; f Fill [%] 75; G Shaft or groove floor size [mm] 51
+D Groove depth [mm] = c*(1-s/100)
+W Groove width [mm] = PI*c^2/4/(f/100)/(c*(1-s/100))
+e Stretch [%] = (G-d)/d*100
+! Keep the stretch under 5% and leave room for the ring to swell.
+? 2.824
+@mechanical-engineering.vibration activity #dc2626
+|Vibration isolation|Find how much shaking rubber feet let through|transmissibility isolator
+n Machine speed [rpm] 1500; f Natural frequency of the feet [Hz] 8; z Damping ratio 0.05
+: r = n/60/f
+T Shaking let through [%] = sqrt((1+(2*z*r)^2)/((1-r^2)^2+(2*z*r)^2))*100
+i Shaking stopped [%] = 100-T
+R Speed ratio = r
+s Sag of the feet under the weight [mm] = 9806.65/(2*PI*f)^2
+? 11.94
+|Natural frequency from sag!|Find the natural frequency of a machine from how far it sinks
+s Sag under its own weight [mm] 5
+f Natural frequency [Hz] = sqrt(9806.65/s)/(2*PI)
+n As a speed [rpm] = sqrt(9806.65/s)/(2*PI)*60
+? 7.048
+|Vibration level|Turn shaking travel, speed and acceleration into each other|vibration-severity displacement-velocity-acceleration
+f Frequency [Hz] 50; k You know {Speed [mm/s]:1|Travel [mm]:2|Acceleration [g]:3}; x Peak value 5
+: w = 2*PI*f
+: v = k===1 ? x : k===2 ? x/2*w : x*9806.65/w
+V Peak speed [mm/s] = v
+d Travel, side to side [mm] = 2*v/w
+a Peak acceleration [g] = v*w/9806.65
+r RMS speed [mm/s] = v/sqrt(2)
+? 5
+|Balancing weight|Find the weight that balances a spinning wheel or rotor|rotor-balancing
+m Rotor weight [kg] 50; G Balance grade {Fans, pumps: G6.3:6.3|Turbines, tools: G2.5:2.5|Car wheels: G40:40|Grinders: G1:1}; n Speed [rpm] 3000; r Radius for the weight [mm] 150
+U Unbalance allowed [g·mm] = 9549.3*G*m/n
+w Weight at that radius [g] = 9549.3*G*m/n/r
+e Off-centre allowed [µm] = 9549.3*G/n
+F Force on the bearings at that limit [N] = 9549.3*G*m/n/1e6*(n*PI/30)^2
+? 1002.7
+|Logarithmic decrement|Find the damping from two swings that die away|damping-from-decay
+a First peak 10; b Later peak 4; n Swings between them 3
+z Damping ratio = log(a/b)/n/sqrt((2*PI)^2+(log(a/b)/n)^2)
+d Decrement = log(a/b)/n
+Q Quality factor = 1/(2*(log(a/b)/n/sqrt((2*PI)^2+(log(a/b)/n)^2)))
+? 0.04855
+|Beam natural frequency!|Find the first vibration frequency of a beam|beam-vibration
+L Length [m] 2; E Stiffness [GPa] 206; I Second moment of area [cm⁴] 100; m Weight of a metre [kg/m] 10; k Ends {Both rest:9.8696|Both fixed:22.373|One fixed, one loose:3.516|One fixed, one rests:15.418}
+f Frequency [Hz] = k/(2*PI*L^2)*sqrt(E*1e9*I*1e-8/m)
+? 56.36
+|Torsional vibration|Find the twisting frequency of two wheels on a shaft
+a Inertia of wheel 1 [kg·m²] 0.2; b Inertia of wheel 2 [kg·m²] 0.5; d Shaft size [mm] 30; L Shaft length [mm] 500; G Shear stiffness [GPa] 80
+: k = G*1e9*PI*(d/1000)^4/32/(L/1000)
+f Frequency [Hz] = sqrt(k*(a+b)/(a*b))/(2*PI)
+K Shaft twist stiffness [N·m/rad] = k
+? 47.55
+@mechanical-engineering.strength shield #57534e
+|Fatigue life|Find how many load cycles a part lasts|s-n-curve basquin
+a Stress swing [MPa] 300; u Breaking strength [MPa] 600; e Endurance limit [MPa] 250
+: s = 0.9*u
+: b = log10(s/e)/3
+N Cycles = a<=e ? "No end: under the endurance limit" : Math.round(1000*(s/a)^(1/b)).toLocaleString("en-US")
+S Stress it takes for 100,000 cycles [MPa] = s*(1e5/1000)^(-b)
+! For steel parts. The curve runs from 90% of the breaking strength at 1,000 cycles to the endurance limit at a million.
+|Goodman fatigue safety!|Find the safety factor for a stress that goes up and down|goodman-diagram
+M Highest stress [MPa] 250; m Lowest stress [MPa] 50; u Breaking strength [MPa] 600; e Endurance limit [MPa] 200; y Yield strength [MPa] 400
+: a = (M-m)/2
+: q = (M+m)/2
+n Safety factor, Goodman = 1/(a/e+q/u)
+s Safety factor, Soderberg = 1/(a/e+q/y)
+Y Safety against yielding = y/M
+A Stress swing [MPa] = a
+q1 Middle stress [MPa] = q
+? 1.333
+|Endurance limit|Find the endurance limit of a real steel part|marin-factors
+u Breaking strength [MPa] 600; f Surface {Ground:1.58|Machined:4.51|Hot rolled:57.7|Forged:272}; d Size [mm] 30; r Reliability {50%:1|90%:0.897|95%:0.868|99%:0.814|99.9%:0.753}
+: x = f===1.58 ? -0.085 : f===4.51 ? -0.265 : f===57.7 ? -0.718 : -0.995
+: ka = min(1,f*u^x)
+: kb = d<=51 ? 1.24*d^-0.107 : 1.51*d^-0.157
+e Endurance limit [MPa] = ka*kb*r*min(700,0.5*u)
+a Surface factor = ka
+b Size factor = min(1,kb)
+|Miner's rule|Add up the fatigue damage of several loads|cumulative-damage
+n Cycles at each load #10000, 5000, 1000; N Cycles to failure at each load #100000, 20000, 5000
+: ok = need(n.length===N.length, "Both lists need the same number of values.")
+D Life used [%] = sum(n.map((x,i)=>x/N[i]))*100
+r Times it can be repeated = 1/sum(n.map((x,i)=>x/N[i]))
+? 55
+|Thick cylinder stress!|Find the stresses in a thick pipe or cylinder|lame-equation thick-wall-pipe
+p Pressure inside [MPa] 50; d Inside size [mm] 50; D Outside size [mm] 100
+h Hoop stress inside [MPa] = p*(D^2+d^2)/(D^2-d^2)
+o Hoop stress outside [MPa] = 2*p*d^2/(D^2-d^2)
+l Stress along the pipe [MPa] = p*d^2/(D^2-d^2)
+v Combined stress inside [MPa] = sqrt(3)*p*D^2/(D^2-d^2)
+? 83.33
+|Pipe wall thickness|Find the wall a pipe needs for its pressure|barlow-formula pipe-pressure-rating
+p Pressure [MPa] 10; D Outside size [mm] 168.3; s Allowed stress [MPa] 138; e Weld quality 1; c Extra for rust [mm] 1.5
+t Wall needed [mm] = p*D/(2*(s*e+0.4*p))+c
+T With 12.5% mill tolerance [mm] = (p*D/(2*(s*e+0.4*p))+c)/0.875
+? 7.426
+|Burst pressure|Find the pressure that bursts a pipe
+D Outside size [mm] 60; t Wall [mm] 3; u Breaking strength [MPa] 415; F Safety factor 4
+B Bursting pressure [bar] = 2*u*t/D*10
+W Safe working pressure [bar] = 2*u*t/D*10/F
+? 415
+|Pressure vessel thickness!|Find the wall and head of a pressure tank|pressure-vessel
+p Pressure [MPa] 1; D Inside size [mm] 1000; S Allowed stress [MPa] 138; E Weld quality 0.85; c Extra for rust [mm] 1.5
+t Wall of the shell [mm] = p*D/2/(S*E-0.6*p)+c
+h Wall of a 2 to 1 oval head [mm] = p*D/(2*S*E-0.2*p)+c
+! The main formulas of ASME VIII, division 1. Vessels need a qualified designer and tests.
+? 5.784
+|Hertz contact stress!|Find the pressure where a ball or roller touches|contact-stress
+k Shape {Ball on a flat|Roller on a flat}; F Force [N] 100; R Radius [mm] 10; L? Roller length [mm] 20; E Stiffness of both [GPa] 206
+: Q = E*1000/(2*(1-0.3^2))
+: a = k==="Ball on a flat" ? cbrt(3*F*R/(4*Q)) : sqrt(4*F*R/(PI*L*Q))
+p Highest pressure [MPa] = k==="Ball on a flat" ? 3*F/(2*PI*a^2) : 2*F/(PI*a*L)
+w Half width of the contact [mm] = a
+|Flat plate bending!|Find stress and sag of a round plate under pressure|circular-plate
+p Pressure [kPa] 100; D Plate size [mm] 400; t Thickness [mm] 8; E Stiffness [GPa] 206; k Edge {Held tight|Just resting}
+: r = D/2
+: q = p/1000
+: B = E*1000*t^3/(12*(1-0.09))
+s Largest stress [MPa] = k==="Held tight" ? 0.75*q*r^2/t^2 : 1.2375*q*r^2/t^2
+d Sag [mm] = k==="Held tight" ? q*r^4/(64*B) : 5.3*q*r^4/(1.3*64*B)
+? 46.875
+|Rectangular plate bending!|Find stress and sag of a plate held on four sides
+p Pressure [kPa] 10; a Long side [mm] 1000; b Short side [mm] 500; t Thickness [mm] 6; E Stiffness [GPa] 206
+: x = b/a
+s Largest stress [MPa] = 0.75*p/1000*b^2/(t^2*(1.61*x^3+1))
+d Sag [mm] = 0.142*p/1000*b^4/(E*1000*t^3*(2.21*x^3+1))
+? 43.36
+|Crane hook and lifting eye!|Find the stress in a lifting lug|lifting-lug pad-eye
+F Load [kN] 50; w Lug width [mm] 100; d Hole size [mm] 30; t Thickness [mm] 20; e Hole centre to the edge [mm] 50; y Yield strength [MPa] 250
+p Pull stress beside the hole [MPa] = F*1000/((w-d)*t)
+s Shear tear-out stress [MPa] = F*1000/(2*(e-d/2)*t)
+c Crushing stress [MPa] = F*1000/(d*t)
+n Safety factor = min(y/(F*1000/((w-d)*t)),0.577*y/(F*1000/(2*(e-d/2)*t)),y/(F*1000/(d*t)))
+? 35.71
+|Wire rope strength!|Find the breaking load and safe load of a wire rope|wire-rope safe-working-load
+d Rope size [mm] 12; g Wire grade [MPa] {1770:1770|1960:1960|2160:2160}; k Rope {6x19 steel core:0.356|6x19 fibre core:0.33|6x36 steel core:0.356|7x7:0.359|1x19:0.525}; F Safety factor {Lifting:5|Lifting people:10|Fixed guy ropes:3}
+S Safe load [kg] = k*d^2*g/9.80665/F
+B Breaking load [kN] = k*d^2*g/1000
+? 1850.6
+|Chain strength|Find the safe load of a lifting chain
+d Link wire size [mm] 10; g Grade {80:800|100:1000|30:300|43:430|70:700}; F Safety factor 4
+W Safe load [kg] = 2*PI*d^2/4*g/F/9.80665
+B Breaking load [kN] = 2*PI*d^2/4*g/1000
+? 3203.5
+@mechanical-engineering.power flame #ea580c
+|Hydraulic cylinder|Find the push, pull and speed of a hydraulic cylinder|hydraulic-cylinder-force
+D Bore [mm] 80; d Rod [mm] 45; p Pressure [bar] 160; Q Oil flow [L/min] 40; s Stroke [mm] 500
+F Push [kN] = PI/4*D^2*p*0.1/1000
+G Pull [kN] = PI/4*(D^2-d^2)*p*0.1/1000
+v Speed out [mm/s] = Q*1e6/60/(PI/4*D^2)
+u Speed in [mm/s] = Q*1e6/60/(PI/4*(D^2-d^2))
+t Time to go out [s] = s/(Q*1e6/60/(PI/4*D^2))
+? 80.42
+|Hydraulic pump|Find the flow and power of a hydraulic pump|hydraulic-pump-flow
+V Oil for each turn [cm³] 25; n Speed [rpm] 1450; p Pressure [bar] 200; v Volume efficiency [%] 95; e Total efficiency [%] 85
+Q Flow [L/min] = V*n/1000*v/100
+P Power needed [kW] = V*n/1000*v/100*p/(600*e/100)
+T Torque [N·m] = V*p/(20*PI)/(e/v)
+? 34.44
+|Hydraulic motor|Find the torque and speed of a hydraulic motor
+V Oil for each turn [cm³] 100; p Pressure drop [bar] 180; Q Oil flow [L/min] 50; m Mechanical efficiency [%] 92; v Volume efficiency [%] 95
+T Torque [N·m] = V*p/(20*PI)*m/100
+n Speed [rpm] = Q*1000/V*v/100
+P Power [kW] = V*p/(20*PI)*m/100*Q*1000/V*v/100/9549.3
+? 263.6
+|Hydraulic hose size!|Find the hose size for an oil flow|hose-size
+Q Oil flow [L/min] 60; v Oil speed {Pressure line:5|Return line:2.5|Suction line:1}
+d Inside size [mm] = sqrt(21.22*Q/v)
+i In inches [in] = sqrt(21.22*Q/v)/25.4
+? 15.96
+|Hydraulic accumulator|Find the size of an accumulator
+V Oil you need from it [L] 3; h Highest pressure [bar] 200; l Lowest pressure [bar] 120; k Speed {Slow:1|Fast:1.4}
+: p = 0.9*l
+S Accumulator size [L] = V/(((p+1)/(l+1))^(1/k)-((p+1)/(h+1))^(1/k))
+g Gas filling pressure [bar] = p
+? 8.351
+|Air cylinder consumption!|Find the air a pneumatic cylinder uses|pneumatic-cylinder-air-consumption
+D Bore [mm] 50; d Rod [mm] 20; s Stroke [mm] 200; p Pressure [bar] 6; n Cycles a minute 20
+Q Air at room pressure [L/min] = PI/4*(2*D^2-d^2)*s/1e6*(p+1.013)/1.013*n
+F Push [N] = PI/4*D^2*p*0.1
+? 100.1
+|Air compressor size!|Find the compressor for your air tools|compressor-size air-compressor
+q Air use of each tool [L/min] #250, 180, 90; u Tools run this share of the time [%] 60; r Room to grow [%] 25
+Q Compressor output [L/min] = sum(q)*u/100*(1+r/100)
+c In CFM [ft³/min] = sum(q)*u/100*(1+r/100)/28.3168
+P Motor, about [kW] = sum(q)*u/100*(1+r/100)/1000*6.5
+? 390
+|Compressor tank fill time!|Find how long an air tank takes to fill|air-tank-fill-time
+V Tank [L] 100; a Start pressure [bar] 6; b End pressure [bar] 10; Q Air output of the compressor [L/min] 200
+t Time [min] = V*(b-a)/1.013/Q
+s Time in seconds [s] = V*(b-a)/1.013/Q*60
+? 1.974
+|Air leak cost|Find what a hole in an air line costs|compressed-air-leak
+d Hole size [mm] 3; p Pressure [bar] 7; h Hours a year 6000; c Price of power for a kWh [$] 0.15
+: q = 0.65*PI/4*(d/1000)^2*(p+1.013)*1e5*0.0404/sqrt(293)/1.204*60000
+C Cost a year [$] = q/1000*6.5*h*c
+Q Air lost [L/min] = q
+E Energy a year [kWh] = q/1000*6.5*h
+|Compressor power|Find the power to compress air|adiabatic-compression
+Q Air at room pressure [m³/min] 5; a Pressure in [bar] 1.013; b Pressure out, absolute [bar] 8; e Efficiency [%] 75; k Heat ratio 1.4
+P Power [kW] = k/(k-1)*a*100*Q/60*((b/a)^((k-1)/k)-1)/(e/100)
+T Air heats up to, from 20 °C [°C] = 293.15*(1+((b/a)^((k-1)/k)-1)/(e/100))-273.15
+? 31.62
+|Steam pipe size!|Find the pipe for a steam flow|steam-pipe
+m Steam [kg/h] 1000; r Steam density [kg/m³] 4.16; v Steam speed [m/s] 25
+d Inside size [mm] = sqrt(4*m/3600/(r*v*PI))*1000
+? 58.32
+|Boiler efficiency|Find how well a boiler turns fuel into steam|boiler-horsepower
+m Steam made [kg/h] 2000; h Heat in the steam [kJ/kg] 2780; w Heat in the feed water [kJ/kg] 420; f Fuel burned [kg/h] 130; c Heat in the fuel [MJ/kg] 42
+e Efficiency [%] = m*(h-w)/(f*c*1000)*100
+P Output [kW] = m*(h-w)/3600
+B Boiler horsepower = m*(h-w)/35300
+? 86.45
+|Engine volumetric efficiency!|Find how well an engine breathes|volumetric-efficiency
+V Engine size [L] 2; n Speed [rpm] 5000; Q Air used [m³/h] 255
+e Volumetric efficiency [%] = Q/(V/1000*n/2*60)*100
+t Air at 100% [m³/h] = V/1000*n/2*60
+? 85
+|Otto cycle efficiency!|Find the best efficiency of a petrol engine|otto-cycle
+r Compression ratio 10; k Heat ratio 1.4
+e Efficiency [%] = (1-r^(1-k))*100
+T Air heats up to, from 20 °C [°C] = 293.15*r^(k-1)-273.15
+? 60.19
+|Diesel cycle efficiency!|Find the best efficiency of a diesel engine|diesel-cycle
+r Compression ratio 18; c Cut-off ratio 2; k Heat ratio 1.4
+e Efficiency [%] = (1-r^(1-k)*(c^k-1)/(k*(c-1)))*100
+? 63.16
+|Brayton cycle efficiency!|Find the best efficiency of a gas turbine|brayton-cycle gas-turbine
+r Pressure ratio 12; k Heat ratio 1.4
+e Efficiency [%] = (1-r^((1-k)/k))*100
+? 50.83

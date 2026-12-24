@@ -172,11 +172,6 @@ t Time for each frame "2:30"; l Animation length [s] 30; r Frames a second 24; m
 T Render time = hm(secs(t)*l*r/m/60)
 n Frames = l*r
 ? 30 h 0 min
-|3D printing|Find the cost of a 3D print|3d-printing
-w Print weight [g] 50; p Price of a 1 kg spool [$] 25; h Print time [h] 4; P? Printer power [W] 120; e? Electricity price per kWh [$] 0.2; f? Failed prints [%] 5; m? Wear for each hour [$] 0.1
-C Cost [$] = (w/1000*p+h*P/1000*e+h*m)*(1+f/100)
-L Filament length for 1.75 mm PLA [m] = w/1.24/(PI/4*0.175^2)/100
-? 1.834
 |Cartography: vertical exaggeration|Find how much a map profile stretches height|vertical-exaggeration
 h Horizontal scale: 1 cm shows [m] 500; v Vertical scale: 1 cm shows [m] 50
 e Vertical exaggeration = h/v

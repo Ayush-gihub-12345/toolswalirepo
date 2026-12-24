@@ -1,0 +1,590 @@
+@astronomy.telescopes eye #4338ca
+|Telescope resolving power|Find the smallest detail a telescope shows|dawes-limit telescope-resolution rayleigh-limit
+d Telescope width [mm] 150
+D Smallest detail, stars ["] = 116/d
+M Smallest crater on the Moon [km] = 116/d/206265*384400
+? 0.773
+|Limiting magnitude|Find the faintest star a telescope shows|limiting-magnitude-calculator faintest-star
+d Telescope width [mm] 150; s Sky {Dark:6.5|Village:5.5|Suburb:4.5|City:3.5}; p Your pupil [mm] 7
+M Faintest star = s+5*log10(d/p)
+? 13.15
+|Light gathering power|Compare the light two telescopes collect|light-gathering-calculator
+a First telescope [mm] 200; b Second telescope or eye [mm] 7
+R Collects more light [times] = (a/b)^2
+m Fainter by magnitudes = 5*log10(a/b)
+? 816
+|Exit pupil|Find the light beam from an eyepiece|exit-pupil-calculator
+d Telescope width [mm] 150; f Telescope focal length [mm] 750; e Eyepiece [mm] 25
+P Exit pupil [mm] = d/(f/e)
+r Good for = band(d/(f/e),[0.5,"Too dim"],[2,"Planets and double stars"],[4,"Galaxies and nebulae"],[7,"Wide views in dark skies"],["Light is wasted"])
+? 5
+|Telescope focal ratio!|Find the f-number and its best use|telescope-f-ratio
+f Focal length [mm] 750; d Telescope width [mm] 150
+F Focal ratio = f/d
+r Good for = f/d<6 ? "Wide, faint objects" : f/d<=9 ? "Everything" : "Moon and planets"
+? 5
+|Barlow lens and focal reducer!|Find the new focal length|barlow-calculator
+f Focal length [mm] 750; b Barlow or reducer [×] 2; e Eyepiece [mm] 10; d Telescope width [mm] 150
+F New focal length [mm] = f*b
+M Magnification [×] = f*b/e
+R New focal ratio = f*b/d
+? 1500
+|Astrophotography pixel scale!|Find the sky each pixel covers|image-scale pixel-scale-calculator plate-scale
+p Pixel size [µm] 4.3; f Focal length [mm] 750; w Pixels across 5184; h Pixels down 3456
+S Each pixel covers ["] = 206.265*p/f
+W Picture width [°] = 206.265*p/f*w/3600
+H Picture height [°] = 206.265*p/f*h/3600
+? 1.183
+|Star trail exposure!|Find the longest photo without star trails|500-rule npf-rule star-trails
+f Lens [mm] 24; c Crop factor 1.5; a Aperture, f/ 2.8; p Pixel size [µm] 4
+S 500 rule [s] = 500/(f*c)
+N Sharper, NPF rule [s] = (35*a+30*p)/f
+? 13.89
+|Star trail length!|Find how far stars turn in a photo|star-trail-angle
+t Exposure [min] 60
+A Stars turn by [°] = t*0.2507
+? 15.04
+|Polar alignment error!|Find the drift of a badly set mount|field-rotation polar-alignment
+e Error of the mount ['] 5; t Exposure [min] 5
+D Drift ["] = e*60*t*0.00437
+? 6.56
+|Stacking photos!|Find how much noise stacking removes|image-stacking signal-to-noise-stacking
+n Photos 50; t Each [s] 60
+S Cleaner by [times] = sqrt(n)
+T Total light [min] = n*t/60
+? 7.07
+|Galaxy size in the eyepiece!|Check if an object fits your view|object-size-in-eyepiece
+o Object ['] {Moon:31|Andromeda galaxy:178|Orion nebula:65|Pleiades:110|Ring nebula:1.4|Jupiter:0.75|Saturn's rings:0.7}; f Telescope focal length [mm] 750; e Eyepiece [mm] 25; a Eyepiece view [°] 52
+V Your view ['] = a/(f/e)*60
+S Looks as wide as [°] = o*f/e/60
+r Result = o<a/(f/e)*60 ? "It fits" : "Too large: use a longer eyepiece"
+? 104
+@astronomy.stars star #7c3aed
+|Star magnitude and distance!|Find the true brightness of a star|absolute-magnitude distance-modulus
+m Seen brightness, magnitude 1.25; d Distance [pc] 8
+M Absolute magnitude = m-5*log10(d/10)
+? 1.735
+|Distance from brightness!|Find how far a star is from its magnitudes|distance-modulus-to-parsecs
+m Seen magnitude 10; a Absolute magnitude 0
+D Distance [pc] = 10^((m-a+5)/5)
+L Distance [ly] = 10^((m-a+5)/5)*3.26156
+? 1000
+|Star brightness ratio!|Find how much brighter one star is|magnitude-difference
+a First star magnitude 1; b Second star magnitude 6
+R First is brighter [times] = 10^((b-a)/2.5)
+? 100
+|Star lifetime|Find how long a star shines|star-lifetime-calculator main-sequence
+m Mass in Suns 2
+T Shines for [billion years] = 10*m^-2.5
+L Brightness in Suns = m^3.5
+e Ends as = m<0.5 ? "Helium white dwarf" : m<8 ? "White dwarf" : m<25 ? "Neutron star" : "Black hole"
+? 1.768
+|Star type!|Find the class and colour of a star|star-classification spectral-type
+t Surface temperature [K] 5778
+C Class = t>=30000 ? "O, blue" : t>=10000 ? "B, blue-white" : t>=7500 ? "A, white" : t>=6000 ? "F, yellow-white" : t>=5200 ? "G, yellow" : t>=3700 ? "K, orange" : "M, red"
+P Brightest at [nm] = 2.897771955e6/t
+|Star radius|Find the size of a star from brightness and heat|star-radius-calculator
+l Brightness in Suns 25; t Surface temperature [K] 9940
+R Radius in Suns = sqrt(l)*(5772/t)^2
+? 1.686
+|Star temperature from colour!|Find the heat of a star from B and V light|b-v-color-index
+b B − V colour 0.65
+T Temperature [K] = 4600*(1/(0.92*b+1.7)+1/(0.92*b+0.62))
+? 5777
+|Habitable zone|Find where water stays liquid around a star|habitable-zone-calculator goldilocks-zone
+l Star brightness in Suns 1
+I Inner edge [AU] = 0.95*sqrt(l)
+O Outer edge [AU] = 1.37*sqrt(l)
+? 0.95
+|Planet temperature|Find the heat of a planet from its star|planet-temperature-calculator equilibrium-temperature
+l Star brightness in Suns 1; d Distance [AU] 1; a Light it reflects [%] 30
+T Without air [°C] = 278.5*(l*(1-a/100))^0.25/sqrt(d)-273.15
+K In kelvin [K] = 278.5*(l*(1-a/100))^0.25/sqrt(d)
+? -18.4
+|Exoplanet transit!|Find the size of a planet from a dip in light|transit-depth transit-method
+d Dip in light [%] 1; r Star radius in Suns 1
+R Planet radius in Earths = sqrt(d/100)*r*109.1
+J Planet radius in Jupiters = sqrt(d/100)*r*9.731
+? 10.91
+|Star wobble!|Find how fast a planet pulls its star|radial-velocity-method
+m Planet mass in Jupiters 1; p Orbit [days] 4332.6; s Star mass in Suns 1
+V Star wobbles at [m/s] = 28.43*m*s^(-2/3)*(p/365.25)^(-1/3)
+? 12.46
+|Binary star|Find the masses of two stars|binary-star-mass
+a Distance between them [AU] 20; p Time for one orbit [years] 80
+M Both masses in Suns = a^3/p^2
+? 1.25
+|Roche limit|Find how close a moon can come|roche-limit-calculator
+r Planet radius [km] 6371; a Planet density [g/cm³] 5.51; b Moon density [g/cm³] 3.34
+F Loose moon breaks up at [km] = 2.44*r*(a/b)^(1/3)
+R Solid moon breaks up at [km] = 1.26*r*(a/b)^(1/3)
+? 18368
+|Hill sphere|Find how far a planet holds its moons|hill-sphere-calculator
+a Planet's distance to its star [million km] 149.6; m Planet mass in Earths 1; s Star mass in Suns 1
+R Radius [million km] = a*(m*3.003e-6/(3*s))^(1/3)
+? 1.496
+|Gravitational lens|Find the ring of light around a heavy object|einstein-ring einstein-ring-calculator
+m Mass [×10¹² Suns] 1; l Distance to the lens [Mpc] 1000; s Distance to the source [Mpc] 2000
+R Ring radius ["] = sqrt(4*Grav*m*1e12*1.98847e30/cLight^2*(s-l)/(l*s*3.0857e22))*206265
+? 2.02
+|Neutron star and white dwarf!|Find the density and gravity of a dead star|neutron-star-calculator
+m Mass in Suns 1.4; r Radius [km] 12
+G Gravity [billion g] = Grav*m*1.98847e30/(r*1000)^2/g0/1e9
+E Escape speed, share of light speed [%] = sqrt(2*Grav*m*1.98847e30/(r*1000))/cLight*100
+? 131.6
+|Galaxy rotation!|Find the mass inside a galaxy's orbit|galaxy-mass dark-matter
+v Star speed [km/s] 220; r Distance from the centre [ly] 26000
+M Mass inside [billion Suns] = (v*1000)^2*r*9.4607e15/Grav/1.98847e30/1e9
+T Time for one turn [million years] = 2*PI*r*9.4607e15/(v*1000)/31557600/1e6
+? 89.7
+@astronomy.sun-and-moon moon #475569
+|Solstice and equinox dates!|Find when the seasons start in any year|equinox-calculator solstice-calculator season-dates
+y Year 2027
+: Y = (y-2000)/1000
+: f = (a,b,c)=>{ const j=a+b*Y+c*Y*Y; return longDate(floor(j-2440587.5)); }
+S March equinox = f(2451623.80984,365242.37404,0.05169)
+J June solstice = f(2451716.56767,365241.62603,0.00325)
+E September equinox = f(2451810.21715,365242.01767,-0.11575)
+D December solstice = f(2451900.05952,365242.74049,-0.06223)
+|Day length|Find the hours of daylight at any place|hours-of-daylight day-length-calculator
+l Latitude [°] 51.5; d Date @2027-06-21
+: n = day(d)-day(d.slice(0,4)+"-01-01")+1
+: e = 23.44*sind(360/365.24*(n-81))
+: c = clamp((sind(-0.833)-sind(l)*sind(e))/(cosd(l)*cosd(e)),-1,1)
+H Daylight [h] = 2*deg(acos(c))/15
+t In hours and minutes = hm(round(2*deg(acos(c))/15*60))
+|Sun height at noon!|Find how high the sun stands at noon|solar-noon-altitude sun-altitude solar-declination
+l Latitude [°] 40; d Date @2027-12-21
+: n = day(d)-day(d.slice(0,4)+"-01-01")+1
+: e = 23.44*sind(360/365.24*(n-81))
+H Sun at noon [°] = 90-abs(l-e)
+D Sun is overhead at latitude [°] = e
+s Shadow of a 1 m stick [m] = 90-abs(l-e)>0 ? tand(abs(l-e)) : undefined
+|Shadow length|Find the length of a shadow|shadow-calculator shadow-length-calculator height-from-shadow
+h Object height [m] 1.8; a Sun height [°] 30
+S Shadow [m] = h/tand(a)
+? 3.118
+|Eratosthenes experiment!|Measure the Earth with two sticks|size-of-the-earth earth-circumference
+d Distance between the sticks [km] 800; a Difference between the shadow angles [°] 7.2
+C Around the Earth [km] = d*360/a
+E Off by [%] = (d*360/a/40008-1)*100
+? 40000
+|Sundial|Find the hour lines of a sundial|sundial-calculator sundial-angles
+l Latitude [°] 45
+A Gnomon angle [°] = l
+table Lines = table(["Hours from noon","Angle (°)"],[1,2,3,4,5,6].map(h=>[h,h===6 ? "90.0" : deg(atan2(sind(l)*tand(15*h),1)).toFixed(1)]))
+? 45
+|Equation of time|Find how far a sundial is from your clock|equation-of-time-calculator solar-time
+d Date @2027-11-03; g Longitude, east + [°] -0.13; z Time zone from GMT [h] 0
+: n = day(d)-day(d.slice(0,4)+"-01-01")+1
+: b = 360*(n-81)/365
+: e = 9.87*sind(2*b)-7.53*cosd(b)-1.5*sind(b)
+E Sundial is ahead by [min] = e
+N Sun is highest at = clock(round(720-e-4*(g-15*z)))
+|Solar eclipse size!|Find if an eclipse is total or a ring|solar-eclipse-calculator angular-diameter
+m Moon distance [km] 360000; s Sun distance [million km] 149.6
+: a = 3474.8/m*57.2958*60
+: b = 1.3927/s*57.2958*60
+r Eclipse = a>=b ? "Total: the Moon covers the Sun" : "Ring: the Moon is too small"
+M Moon looks = a
+S Sun looks = b
+|Angular size|Find how large something looks in the sky|angular-size-calculator
+d Real size [km] 3474.8; r Distance [km] 384400
+A Looks [°] = 2*deg(atan2(d/2,r))
+M In arc minutes ['] = 2*deg(atan2(d/2,r))*60
+? 0.518
+|Solar power in space!|Find the sunlight at any distance|solar-irradiance solar-constant
+d Distance from the Sun [AU] 1.52
+S Sunlight [W/m²] = 1361/d^2
+? 589
+@astronomy.spaceflight zap #0369a1
+|Satellite height|Find the orbit height for a period|geostationary-orbit satellite-altitude
+t Time for one orbit [min] 1436.07; m Planet {Earth:0|Mars:1|Moon:2}
+: q = [[398600.44,6378.1],[42828.4,3396.2],[4902.8,1737.4]][m]
+: r = (q[0]*(t*60/(2*PI))^2)^(1/3)
+H Height [km] = r-q[1]
+V Speed [km/s] = sqrt(q[0]/r)
+? 35786
+|Satellite pass!|Find how long a satellite stays in view|satellite-visibility iss-pass
+h Height [km] 420
+: r = 6371+h
+: a = acos(6371/r)
+T Longest pass [min] = 2*a/(2*PI/(2*PI*sqrt(r^3/398600.44)))/60
+D Seen from up to [km] = 6371*a
+? 10.45
+|Rocket stages!|Find the speed of a two-stage rocket|multistage-rocket staging
+a Stage 1, full [t] 420; b Stage 1, empty [t] 26; i Stage 1 specific impulse [s] 300; c Stage 2, full [t] 111; d Stage 2, empty [t] 4; j Stage 2 specific impulse [s] 348; p Payload [t] 15
+A First stage gives [m/s] = i*g0*log((a+c+p)/(b+c+p))
+B Second stage gives [m/s] = j*g0*log((c+p)/(d+p))
+S Both [m/s] = i*g0*log((a+c+p)/(b+c+p))+j*g0*log((c+p)/(d+p))
+|Radio delay in space!|Find how long a signal takes to a planet|light-travel-time communication-delay
+d Distance [million km] {Moon:0.3844|Mars, closest:54.6|Mars, farthest:401|Venus, closest:38|Jupiter, average:778|Saturn, average:1430|Pluto, average:5906|Sun:149.6}
+O One way [s] = d*1e9/cLight
+R There and back [min] = 2*d*1e9/cLight/60
+? 1.282
+|Space elevator and jump on other worlds!|Find how high you would jump on another world|jump-on-the-moon
+h Your jump on Earth [cm] 40; k World {Moon:1.62|Mars:3.71|Mercury:3.7|Venus:8.87|Titan:1.35|Pluto:0.62|Ceres:0.28}
+J Jump there [cm] = h*9.81/k
+T Time in the air [s] = 2*sqrt(2*h*9.81/k/100/k)
+? 242
+|Asteroid impact|Find the energy and crater of an asteroid|asteroid-impact-calculator crater-size meteor-impact
+d Asteroid width [m] 50; r Made of {Stone:3000|Iron:7800|Comet ice:1000}; v Speed [km/s] 20
+: e = 0.5*PI/6*d^3*r*(v*1000)^2
+E Energy [Mt TNT] = e/4.184e15
+C Crater, about [km] = 1.8*(e/4.184e15)^0.3*0.35
+h Like Hiroshima [times] = e/6.3e13
+? 9.386
+|Solar sail|Find the push of sunlight on a sail|solar-sail-calculator
+a Sail [m²] 196; m Spacecraft [kg] 5; d Distance from the Sun [AU] 1
+F Push [mN] = 2*1361/cLight/d^2*a*0.9*1000
+V Speed gained in a day [m/s] = 2*1361/cLight/d^2*a*0.9/m*86400
+? 1.602
+|Constant thrust trip!|Find the time to a planet with steady push|constant-acceleration-space-travel
+d Distance [million km] 78; a Push [g] 0.01
+T Time [days] = 2*sqrt(d*1e9/(a*g0))/86400
+V Top speed [km/s] = sqrt(d*1e9*a*g0)/1000
+? 20.6
+@weather.how-it-feels heart #ea580c
+|Humidex|Find how hot it feels with moist air|humidex-calculator
+t Temperature [°C] 30; d Dew point [°C] 23
+H Humidex = t+5/9*(6.112*exp(5417.753*(1/273.16-1/(273.15+d)))-10)
+r Feels = band(t+5/9*(6.112*exp(5417.753*(1/273.16-1/(273.15+d)))-10),[30,"Comfortable"],[40,"Some discomfort"],[46,"Great discomfort: avoid effort"],["Dangerous"])
+? 40.2
+|Apparent temperature|Find how warm it feels with wind and moisture|feels-like-temperature apparent-temperature-calculator
+t Temperature [°C] 28; h Humidity [%] 60; v Wind [km/h] 15
+: e = h/100*6.105*exp(17.27*t/(237.7+t))
+A Feels like [°C] = t+0.33*e-0.7*v/3.6-4
+? 28.6
+|Wet bulb globe temperature|Find the heat risk for work and sport|wbgt wbgt-calculator
+t Temperature [°C] 32; h Humidity [%] 50; s Sun {In the sun:1|In the shade:0}
+: e = h/100*6.105*exp(17.27*t/(237.7+t))
+: w = 0.567*t+0.393*e+3.94*(s ? 1 : 0.5)
+W WBGT, about [°C] = w
+r Risk = band(w,[25,"Low"],[28,"Medium: take breaks"],[30,"High: short efforts"],[32,"Very high: only light work"],["Extreme: stop"])
+? 31.5
+|Discomfort index!|Find the discomfort index of a day|temperature-humidity-index thi
+t Temperature [°C] 29; h Humidity [%] 65
+D Discomfort index [°C] = t-0.55*(1-0.01*h)*(t-14.5)
+r Feels = band(t-0.55*(1-0.01*h)*(t-14.5),[21,"Comfortable"],[24,"Fewer than half are uncomfortable"],[27,"More than half are uncomfortable"],[29,"Most people suffer"],["Medical emergency"])
+? 26.2
+|Heat stress in cows!|Find if cattle are too hot|cattle-thi
+t Temperature [°C] 30; h Humidity [%] 60
+T Index = 1.8*t+32-(0.55-0.0055*h)*(1.8*t-26)
+r Stress = band(1.8*t+32-(0.55-0.0055*h)*(1.8*t-26),[68,"None"],[72,"Mild"],[80,"Medium: give shade and fans"],[90,"Severe"],["Deadly"])
+? 79.8
+|Clothing for the weather!|Find the layers for the temperature|what-to-wear clothing-layers
+t Temperature [°C] 8; v Wind [km/h] 20; a You are {Standing:1|Walking:2|Running:5}
+: f = t<10&&v>5 ? 13.12+0.6215*t-11.37*v^0.16+0.3965*t*v^0.16 : t
+F Feels like [°C] = f
+C Clothing needed [clo] = max(0.3,(31-f)/(0.155*58*a*0.8)-0.5)
+w Wear = band(f+(a-1)*5,[-5,"Thermal layer, jumper, winter coat, hat and gloves"],[5,"Jumper, winter coat and gloves"],[12,"Jumper and jacket"],[18,"Long sleeves and a light jacket"],[24,"T-shirt and trousers"],["Shorts and T-shirt"])
+|Frostbite time|Find how fast skin freezes|frostbite-calculator
+t Temperature [°C] -25; v Wind [km/h] 40
+: w = 13.12+0.6215*t-11.37*v^0.16+0.3965*t*v^0.16
+F Feels like [°C] = w
+r Skin can freeze in = band(-w,[27,"More than 30 minutes"],[39,"10 to 30 minutes"],[47,"5 to 10 minutes"],[54,"2 to 5 minutes"],["Less than 2 minutes"])
+? -40.8
+|Cold water survival!|Find how long you last in cold water|cold-water-survival hypothermia
+t Water [°C] 10
+S Tired or passed out after = band(t,[0.3,"Under 15 minutes"],[4.5,"15 to 30 minutes"],[10.001,"30 to 60 minutes"],[15.5,"1 to 2 hours"],[21,"2 to 7 hours"],[26.5,"3 to 12 hours"],["No set limit"])
+L Survival time = band(t,[0.3,"Under 45 minutes"],[4.5,"30 to 90 minutes"],[10.001,"1 to 3 hours"],[15.5,"1 to 6 hours"],[21,"2 to 40 hours"],[26.5,"3 hours or more"],["No set limit"])
+|UV burn time!|Find how long until skin burns|uv-index-burn-time sunburn-time
+u UV index 7; s Skin {Very fair:67|Fair:100|Light brown:200|Olive:300|Brown:400|Black:500}; f Sun cream SPF 1
+T Skin burns after [min] = s/u*f
+? 9.57
+@weather.rain-and-snow droplet #0284c7
+|Rain intensity|Find how hard it rains|rain-intensity-calculator rainfall-rate
+m Rain [mm] 12; t Time [min] 40
+I Rate [mm/h] = m/t*60
+r Rain is = band(m/t*60,[2.5,"Light"],[7.6,"Medium"],[50,"Heavy"],["Violent"])
+? 18
+|Average rain over an area!|Find the average of several rain gauges|areal-rainfall thiessen-method
+r Rain at each gauge [mm] #22, 30, 18; a Area each gauge stands for [km²] #10, 15, 5
+: ok = need(r.length===a.length, "Give one area for each gauge.")
+A Average, by area [mm] = sum(r.map((x,i)=>x*a[i]))/sum(a)
+S Simple average [mm] = mean(r)
+? 25.33
+|Dew point spread and fog!|Find if fog will form|fog-calculator fog-prediction
+t Temperature [°C] 8; d Dew point [°C] 7; w Wind [km/h] 4
+S Spread [°C] = t-d
+r Fog = t-d<=2.5&&w<=8 ? "Likely" : t-d<=4 ? "Possible" : "Unlikely"
+? 1
+|Snow weight|Find the weight of snow to shovel|snow-weight-calculator snow-shovel-weight
+l Length [m] 10; w Width [m] 3; d Snow depth [cm] 15; k Snow {Fresh and dry:70|Settled:200|Wet:400|Ice:900}
+W Weight [kg] = l*w*d/100*k
+s Shovels = ceil(l*w*d/100*k/7)
+? 315
+|Snow line height!|Find the height where rain turns to snow|snow-level freezing-level
+t Temperature where you are [°C] 6; h Your height [m] 300
+F Freezing height [m] = h+t/6.5*1000
+S Snow falls down to, about [m] = h+t/6.5*1000-300
+? 1223
+|Snow melt|Find the water from melting snow|snowmelt-calculator degree-day-snowmelt
+t Average temperature [°C] 5; k Melt for each degree a day [mm] {Open field:4|Forest:2.5|Glacier:7}; d Days 3; a Area [ha] 1
+M Melt [mm] = max(0,t)*k*d
+V Water [m³] = max(0,t)*k*d*a*10
+? 60
+|Ice thickness safety!|Find if ice holds you|ice-thickness-calculator safe-ice
+t Ice [cm] 12; k Ice {Clear:1|White:0.5}
+W Holds about [kg] = 3.5*(t)^2*k
+r Safe for = band(t*(k===1 ? 1 : 0.5),[10,"Nobody: stay off"],[13,"Walking"],[20,"A snowmobile"],[30,"A small car"],["A truck"])
+? 504
+|Ice growth on a lake!|Find how fast a lake freezes|lake-ice-growth freezing-degree-days
+t Average temperature [°C] -10; d Days 14; k Lake {Windy, no snow:2.7|Average with snow:2|River:1.5}
+I Ice [cm] = k*sqrt(max(0,-t)*d)
+? 31.9
+|Hail size!|Compare hail with coins and balls|hail-size-chart
+d Hail width [cm] 4.4
+C Like = band(d,[0.9,"A pea"],[1.5,"A marble"],[2.2,"A penny"],[2.8,"A quarter or a euro"],[4,"A walnut"],[4.8,"A golf ball"],[6.8,"A hen's egg"],[8,"A tennis ball"],[10,"A baseball"],["A grapefruit"])
+V Falls at, about [km/h] = 3.6*sqrt(4*g0*d/100*900/(3*0.6*1.1))
+@weather.wind-and-storms activity #475569
+|Beaufort scale|Turn wind speed into the Beaufort number|beaufort-calculator wind-force-scale
+v Wind [km/h] 45
+B Beaufort number = min(12,round((v/3.6/0.836)^(2/3)))
+r Wind = ["Calm","Light air","Light breeze","Gentle breeze","Moderate breeze","Fresh breeze","Strong breeze","Near gale","Gale","Strong gale","Storm","Violent storm","Hurricane"][min(12,round((v/3.6/0.836)^(2/3)))]
+s You see = ["Smoke goes straight up","Smoke drifts","Leaves rustle","Flags wave","Paper blows about","Small trees sway","Large branches move","Whole trees move","Twigs break","Roof tiles fall","Trees are uprooted","Widespread damage","Devastation"][min(12,round((v/3.6/0.836)^(2/3)))]
+? 6
+|Hurricane category|Find the category of a hurricane|hurricane-category-calculator saffir-simpson
+v Steady wind [km/h] 190
+C Category = v<63 ? "Tropical depression" : v<119 ? "Tropical storm" : v<154 ? "Category 1" : v<178 ? "Category 2" : v<209 ? "Category 3" : v<252 ? "Category 4" : "Category 5"
+P Wind push on a wall [kg/m²] = 0.613*(v/3.6)^2*1.3/g0
+|Tornado scale|Find the EF number of a tornado|enhanced-fujita-scale ef-scale
+v Wind gust [km/h] 230
+C Scale = v<105 ? "Below EF0" : v<138 ? "EF0: light damage" : v<178 ? "EF1: moderate damage" : v<218 ? "EF2: considerable damage" : v<267 ? "EF3: severe damage" : v<322 ? "EF4: devastating damage" : "EF5: incredible damage"
+|Wind at another height!|Find the wind higher up|wind-shear wind-profile wind-speed-at-height
+v Wind [km/h] 20; h Measured at [m] 10; n Wanted at [m] 80; k Ground {Open fields:0.14|Sea:0.1|Suburbs:0.22|City:0.33}
+V Wind there [km/h] = v*(n/h)^k
+? 26.8
+|Wind energy in the air!|Find the power in wind|wind-power-density
+v Wind [m/s] 8; r Air density [kg/m³] 1.225
+P Power [W/m²] = 0.5*r*v^3
+M A turbine can take at most [W/m²] = 0.5*r*v^3*0.593
+? 313.6
+|Average wind direction!|Average several wind directions|wind-direction-average mean-wind-direction
+d Directions [°] #350, 10, 30
+: s = sum(d.map(x=>sind(x)))
+: c = sum(d.map(x=>cosd(x)))
+A Average [°] = mod(deg(atan2(s,c)),360)
+T Steadiness [%] = sqrt(s^2+c^2)/d.length*100
+? 10
+|Wind direction in letters!|Turn degrees into N, NE, E and back|degrees-to-compass compass-direction cardinal-direction
+d Direction [°] 247
+C Compass point = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][round(mod(d,360)/22.5)%16]
+B Blows towards [°] = mod(d+180,360)
+|Sea level pressure|Turn station pressure into sea level pressure|sea-level-pressure-calculator barometric-pressure altimeter-setting
+p Pressure at your place [hPa] 950; h Your height [m] 540; t Temperature [°C] 15
+S At sea level [hPa] = p*(1-0.0065*h/(t+0.0065*h+273.15))^-5.257
+? 1012.6
+|Pressure change and weather!|Read a barometer|barometer-forecast weather-forecast-from-pressure
+a Pressure 3 hours ago [hPa] 1012; b Pressure now [hPa] 1008
+C Change [hPa] = b-a
+r Expect = band(b-a,[-3.5,"Storm or strong wind soon"],[-1.5,"Rain and wind"],[1.5,"Little change"],[3.5,"Clearing up"],["Wind, then fine weather"])
+? -4
+|Thunderstorm index!|Find the storm risk from the K index and lifted index|k-index lifted-index
+a Temperature at 850 hPa [°C] 16; b Temperature at 500 hPa [°C] -12; c Dew point at 850 hPa [°C] 12; d Temperature at 700 hPa [°C] 6; e Dew point at 700 hPa [°C] 2
+K K index = a-b+c-(d-e)
+r Chance of storms = band(a-b+c-(d-e),[20,"Close to none"],[26,"20 to 40%"],[31,"40 to 60%"],[36,"60 to 80%"],[40,"80 to 90%"],["Almost certain"])
+? 36
+|Hurricane wind and pressure!|Guess the wind of a storm from its pressure|central-pressure-wind
+p Lowest pressure [hPa] 950; n Pressure around it [hPa] 1012
+V Strongest wind, about [km/h] = 3.92*(max(0,n-p))^0.644*3.6
+? 201
+|Lapse rate and mountain air!|Find the temperature up a mountain|temperature-at-altitude mountain-temperature
+t Temperature below [°C] 20; a Lower height [m] 200; b Upper height [m] 2500; k Air {Average:6.5|Dry:9.8|In cloud:5}
+T Temperature there [°C] = t-(b-a)/1000*k
+? 5.05
+|Foehn wind!|Find how warm air gets after crossing a mountain|foehn chinook
+t Temperature before [°C] 15; h Mountain [m] 2500; c Clouds start at [m] 1000
+T After, back at sea level [°C] = t-c/1000*9.8-(h-c)/1000*5.5+h/1000*9.8
+? 21.45
+|Climate type|Find the Köppen climate of a place|koppen-climate climate-classification
+t Average of each month [°C], January first #5, 5, 7, 9, 13, 16, 18, 18, 15, 11, 8, 5; r Rain of each month [mm] #55, 40, 41, 43, 49, 45, 44, 49, 49, 68, 59, 55
+: ok = need(t.length===12&&r.length===12, "Give 12 temperatures and 12 rain amounts.")
+: A = mean(t)
+: P = sum(r)
+: hot = max(...t)
+: cold = min(...t)
+: s = (cold===min(t[0],t[1],t[11])||hot===max(t[5],t[6],t[7])) ? r[3]+r[4]+r[5]+r[6]+r[7]+r[8] : P-(r[3]+r[4]+r[5]+r[6]+r[7]+r[8])
+: d = 20*A+(s/P>=0.7 ? 280 : s/P>=0.3 ? 140 : 0)
+C Climate = hot<0 ? "EF: ice cap" : hot<10 ? "ET: tundra" : P<d/2 ? (A>=18 ? "BWh: hot desert" : "BWk: cold desert") : P<d ? (A>=18 ? "BSh: hot steppe" : "BSk: cold steppe") : cold>=18 ? (min(...r)>=60 ? "Af: tropical rainforest" : min(...r)>=100-P/25 ? "Am: tropical monsoon" : "Aw: tropical savanna") : (cold>-3 ? "C" : "D")+(min(...r)<40&&s/P<0.3 ? "s" : min(...r)<40&&s/P>0.7 ? "w" : "f")+(hot>=22 ? "a: " : t.filter(x=>x>=10).length>=4 ? "b: " : "c: ")+(cold>-3 ? "mild" : "snowy")+(hot>=22 ? " with a hot summer" : t.filter(x=>x>=10).length>=4 ? " with a warm summer" : " with a cool summer")
+Y Yearly average [°C] = A
+R Yearly rain [mm] = P
+|Drought index!|Compare rain with normal|drought-calculator rainfall-anomaly
+r Rain so far [mm] 320; n Normal rain [mm] 520
+D Below normal [%] = (1-r/n)*100
+c Dryness = band(r/n*100,[40,"Extreme drought"],[60,"Severe drought"],[75,"Drought"],[90,"Drier than normal"],[110.001,"Normal"],["Wetter than normal"])
+? 38.46
+|Air quality index|Turn PM2.5 into the AQI|aqi-calculator pm25-to-aqi pm2-5-aqi
+p PM2.5 [µg/m³] 40
+: b = [[0,9,0,50],[9,35.4,50,100],[35.4,55.4,100,150],[55.4,125.4,150,200],[125.4,225.4,200,300],[225.4,325.4,300,500]].find(x=>p<=x[1]) || [225.4,325.4,300,500]
+: q = min(500,b[2]+(p-b[0])/(b[1]-b[0])*(b[3]-b[2]))
+A AQI = round(q)
+r Air is = band(q,[50.001,"Good"],[100.001,"Moderate"],[150.001,"Unhealthy for sensitive people"],[200.001,"Unhealthy"],[300.001,"Very unhealthy"],["Hazardous"])
+c Like cigarettes a day = p/22
+? 112
+|Rainbow, halo and sky colour!|Find the visibility from moisture in the air|visibility-calculator atmospheric-visibility
+b Extinction [1/km] 0.2
+V Visibility [km] = 3.912/b
+? 19.56
+@earth-science.earthquakes activity #b91c1c
+|Earthquake energy|Compare the energy of two earthquakes|earthquake-magnitude-comparison richter-scale
+a First magnitude 7; b Second magnitude 5
+S Shaking is stronger [times] = 10^(a-b)
+E Energy is larger [times] = 10^(1.5*(a-b))
+? 100
+|Moment magnitude|Find the magnitude from a fault|moment-magnitude-calculator seismic-moment
+l Fault length [km] 50; w Fault width [km] 15; d Slip [m] 2; r Rock stiffness [GPa] 32
+: m = r*1e9*l*w*1e6*d
+M Magnitude = (log10(m)-9.1)/1.5
+N Seismic moment [×10¹⁸ N·m] = m/1e18
+? 7.05
+|Epicentre distance!|Find how far an earthquake was|epicenter-distance s-p-time s-minus-p
+t Time between P and S waves [s] 25; p P wave speed [km/s] 6; s S wave speed [km/s] 3.5
+D Distance [km] = t*p*s/(p-s)
+? 210
+|Earthquake warning time!|Find the seconds before the shaking|earthquake-early-warning
+d Distance [km] 100; a Alert is sent after [s] 8
+W Warning [s] = max(0,d/3.5-a)
+? 20.6
+|Shaking strength!|Find the Mercalli number from ground motion|pga-to-mmi mercalli-intensity
+a Peak ground acceleration [% of g] 15
+: m = a*9.80665<=10^1.57*1 ? 1.78+1.55*log10(a*9.80665) : -1.6+3.7*log10(a*9.80665)
+M Mercalli intensity = clamp(m,1,12)
+r Feels = band(m,[3.5,"Weak"],[4.5,"Light: dishes rattle"],[5.5,"Moderate: things fall"],[6.5,"Strong: slight damage"],[7.5,"Very strong"],[8.5,"Severe: heavy damage"],["Violent"])
+? 6.42
+|Aftershocks|Find how many aftershocks to expect|aftershock-calculator omori-law
+m Main shock magnitude 7; n Count aftershocks above magnitude 5; d Days after 7
+L Largest aftershock, about = m-1.2
+N Aftershocks in that time, about = round(10^(0.9*(m-1.2-n))*8*log((d+0.05)/0.05)/log(7.05/0.05))
+? 5.8
+|Tsunami|Find the speed and height of a tsunami|tsunami-calculator tsunami-speed
+d Ocean depth [m] 4000; h Height in the deep [m] 1; s Depth near the shore [m] 10; k Distance to the coast [km] 1000
+V Speed in the deep [km/h] = sqrt(g0*d)*3.6
+H Height near the shore [m] = h*(d/s)^0.25
+T Arrives after [min] = k*1000/sqrt(g0*d)/60
+? 713
+@earth-science.rocks-and-land layers #92400e
+|Plate movement!|Find how far continents drift|plate-tectonics continental-drift
+v Speed [cm/year] 2.5; t Time [million years] 100
+D Moved [km] = v*t*10
+? 2500
+|Geothermal gradient|Find how hot it is deep underground|geothermal-gradient-calculator temperature-underground
+d Depth [km] 3; g Warmer for each km [°C] 25; s Surface [°C] 15
+T Temperature [°C] = s+d*g
+P Rock pressure [MPa] = 2700*g0*d*1000/1e6
+? 90
+|Rock layers dip!|Find the true thickness of a rock layer|true-thickness strike-and-dip
+w Width at the surface [m] 50; d Dip [°] 30
+T True thickness [m] = w*sind(d)
+D Depth at 100 m away [m] = 100*tand(d)
+? 25
+|Apparent dip|Find the dip seen in a slanted cut|apparent-dip-calculator
+d True dip [°] 40; a Angle between the cut and the strike [°] 50
+A Apparent dip [°] = deg(atan2(tand(d)*sind(a),1))
+? 32.7
+|Radiometric dating|Find the age of a rock|radiometric-dating-calculator potassium-argon uranium-lead rock-dating
+p Parent atoms left 25; d Daughter atoms 75; h Isotope {Potassium-40:1250|Uranium-238:4468|Uranium-235:704|Rubidium-87:49700|Thorium-232:14050}
+A Age [million years] = h*log2(1+d/p)
+? 2500
+|Sediment settling and grain size!|Find the name of a grain|grain-size-chart wentworth-scale phi-scale
+d Grain [mm] 0.3
+N Name = d>256 ? "Boulder" : d>64 ? "Cobble" : d>4 ? "Pebble" : d>2 ? "Granule" : d>1 ? "Very coarse sand" : d>0.5 ? "Coarse sand" : d>0.25 ? "Medium sand" : d>0.125 ? "Fine sand" : d>0.0625 ? "Very fine sand" : d>0.0039 ? "Silt" : "Clay"
+P Phi = -log2(d)
+|Sedimentation rate|Find how long a layer took to form|sedimentation-rate-calculator
+h Layer [m] 5; r Settles [mm/year] 0.2
+T Years = h*1000/r
+? 25000
+|Erosion|Find the soil a field loses|usle soil-erosion soil-loss
+r Rain factor 1200; k Soil factor 0.03; l Slope length and steepness 1.2; c Cover {Maize:0.38|Wheat:0.2|Grass:0.01|Bare soil:1|Forest:0.001}; p Practice {None:1|Contour ploughing:0.6|Terraces:0.15}
+A Soil lost [t/ha/year] = r*k*l*c*p
+m Depth lost [mm/year] = r*k*l*c*p/13
+? 16.4
+|Mineral hardness!|Find what scratches a mineral|mohs-hardness mohs-scale scratch-test
+m Mineral {Talc:1|Gypsum:2|Calcite:3|Fluorite:4|Apatite:5|Orthoclase:6|Quartz:7|Topaz:8|Corundum:9|Diamond:10}
+H Mohs hardness = m
+s Scratched by = m<=2 ? "A fingernail" : m<=3 ? "A copper coin" : m<=5 ? "A steel knife" : m<=6 ? "A steel file" : m<10 ? "Harder minerals only" : "Only another diamond"
+k Real hardness, talc is 1 = [1,2,14,21,48,72,100,200,400,1500][m-1]
+? 1
+|Rock and mineral density!|Find a mineral from its weight in air and water|mineral-identification mineral-density
+a Weight in air [g] 53; w Weight in water [g] 33
+D Density [g/cm³] = a/(a-w)
+r Could be = band(a/(a-w),[2.4,"Gypsum, halite or graphite"],[2.72,"Quartz, feldspar or calcite"],[3.1,"Mica, dolomite or tourmaline"],[3.8,"Topaz, olivine or garnet"],[4.6,"Barite, corundum or copper pyrite"],[5.5,"Pyrite, magnetite or hematite"],[8,"Galena or cassiterite"],["Native metal: copper, silver or gold"])
+? 2.65
+|Ore grade|Find the metal in an ore body|ore-grade-calculator gold-ore
+t Ore [t] 100000; g Grade [g/t] 2.5; r Metal you can take out [%] 90; p Price of a gram [$] 80
+M Metal [kg] = t*g*r/100/1000
+V Worth [$ million] = t*g*r/100*p/1e6
+z In ounces = t*g*r/100/31.1035
+? 225
+|Volcano|Find the size of an eruption|volcanic-explosivity-index vei volcano-calculator
+v Ash and rock thrown out [km³] 1
+V VEI = clamp(floor(log10(v*1e9))-4,0,8)
+r Like = ["Hawaii","Stromboli","Small","Nevado del Ruiz","Eyjafjallajökull","Mount St Helens","Pinatubo","Tambora","Yellowstone"][clamp(floor(log10(v*1e9))-4,0,8)]
+? 5
+|Glacier flow!|Find how fast a glacier moves|glacier-speed
+h Ice thickness [m] 200; s Slope [°] 5
+V Surface speed [m/year] = 2*2.4e-24/4*(917*g0*sind(s))^3*h^4*31557600
+? 29.2
+|Cave and karst age!|Find how old a stalactite is|stalactite-age stalagmite-growth
+l Length [cm] 50; g Grows a year [mm] 0.13
+A Age [years] = l*10/g
+? 3846
+@earth-science.oceans droplet #0369a1
+|Seawater density|Find the density of sea water|seawater-density-calculator
+s Salt [g/kg] 35; t Temperature [°C] 15
+D Density [kg/m³] = 999.842594+0.06793952*t-0.00909529*t^2+0.0001001685*t^3-1.120083e-6*t^4+(0.824493-0.0040899*t+7.6438e-5*t^2)*s+(-0.00572466+1.0227e-4*t)*s^1.5+4.8314e-4*s^2
+? 1025.97
+|Speed of sound in the sea!|Find how fast sound goes under water|speed-of-sound-in-seawater
+t Temperature [°C] 10; s Salt [g/kg] 35; d Depth [m] 100
+C Speed [m/s] = 1449.2+4.6*t-0.055*t^2+0.00029*t^3+(1.34-0.01*t)*(s-35)+0.016*d
+? 1491.6
+|Freezing point of sea water!|Find when salt water freezes|seawater-freezing-point
+s Salt [g/kg] 35
+T Freezes at [°C] = -0.0575*s+0.001710523*s^1.5-0.0002154996*s^2
+? -1.92
+|Salt in the sea!|Find the salt in any amount of sea water|salinity-calculator
+v Sea water [L] 100; s Salt [g/kg] 35
+S Salt [kg] = v*1.025*s/1000
+? 3.59
+|Wave height from wind!|Find the waves a wind makes|wave-height-calculator fetch
+v Wind [m/s] 15; f Open water in front of the wind [km] 200
+: x = g0*f*1000/v^2
+H Wave height [m] = min(0.243,0.0016*sqrt(x))*v^2/g0
+T Wave period [s] = min(8.134,0.2857*x^(1/3))*v/g0
+? 3.427
+|Wave energy|Find the power in ocean waves|wave-power wave-power-calculator
+h Wave height [m] 2; t Period [s] 8
+P Power for each metre [kW] = 1025*g0^2*h^2*t/(64*PI)/1000
+? 15.7
+|Rule of twelfths!|Find the tide between high and low|tide-height
+l Low tide [m] 0.8; h High tide [m] 5.6; t Hours after low tide 3
+H Water level [m] = l+(h-l)*(1-cos(PI*min(6.2,t)/6.2))/2
+R By the rule of twelfths [m] = l+(h-l)*lerp(t,[[0,0],[1,1/12],[2,3/12],[3,6/12],[4,9/12],[5,11/12],[6,1]])
+? 3.08
+|Light under water!|Find how much light is left at depth|light-attenuation-in-water secchi-depth
+d Depth [m] 20; s White disc seen down to [m] 15
+L Light left [%] = exp(-1.7/s*d)*100
+E Plants can grow down to [m] = 4.605/(1.7/s)
+? 10.4
+|Sea level rise!|Find the rise from melting ice|sea-level-calculator melting-ice
+i Ice melted [km³] 2900000
+R Sea rises by [m] = i*0.917/361800
+? 7.35
+|Beach slope and surf!|Find how waves break|breaker-type iribarren-number surf-similarity
+s Beach slope [°] 3; h Wave height [m] 1.5; t Period [s] 10
+: x = tand(s)/sqrt(h/(g0*t^2/(2*PI)))
+I Surf number = x
+r Waves = x<0.5 ? "Spill gently" : x<3.3 ? "Plunge into a tube" : "Surge up the beach"
+? 0.534
+|Stream flow with a float!|Measure a stream with a stick|stream-flow float-method
+w Stream width [m] 3; d Average depth [m] 0.4; l Distance the stick floats [m] 10; t Time [s] 20
+Q Flow [m³/s] = w*d*l/t*0.85
+? 0.51
+|River basin runoff!|Find the peak flow after rain|rational-method
+c Ground {City:0.8|Suburbs:0.45|Fields:0.3|Forest:0.15}; i Rain [mm/h] 40; a Area [ha] 20
+Q Peak flow [m³/s] = c*i*a/360
+? 1.778
+|Lake volume!|Find the water in a lake|lake-volume-calculator pond-water-volume
+a Area [ha] 5; d Deepest point [m] 6; k Shape {Bowl:0.5|Cone:0.33|Flat bottom:0.8}
+V Water [m³] = a*10000*d*k
+? 150000
