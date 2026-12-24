@@ -15,7 +15,7 @@ import {
 // Files are read and written in the browser; nothing is uploaded.
 
 let xlLib = null;
-function loadXlsx() {
+export function loadXlsx() {
   xlLib ||= (async () => {
     if (!window.XLSX) await loadScript("/vendor/qubit/xlsx.full.min.js");
     return window.XLSX;
@@ -26,13 +26,13 @@ function loadXlsx() {
 const MAX_BYTES = 60 * 1024 * 1024;
 const isCsv = (f) => /\.(csv|tsv|txt)$/i.test(f.name) || /^text\/(csv|plain|tab-separated-values)$/.test(f.type);
 const isBook = (f) => /\.(xlsx|xlsm|xlsb|xls|ods)$/i.test(f.name);
-const isSheetFile = (f) => isBook(f) || isCsv(f);
+export const isSheetFile = (f) => isBook(f) || isCsv(f);
 const BOOK_ACCEPT = ".xlsx,.xlsm,.xlsb,.xls,.ods";
-const ANY_ACCEPT = `${BOOK_ACCEPT},.csv,.tsv,.txt`;
+export const ANY_ACCEPT = `${BOOK_ACCEPT},.csv,.tsv,.txt`;
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 /** One file -> { sheets: [{ name, rows }], wb, XLSX }. Excel files go through SheetJS; CSV text is parsed here so accents survive. */
-async function readSheets(file) {
+export async function readSheets(file) {
   if (file.size > MAX_BYTES) throw new Error(`"${file.name}" is larger than ${formatBytes(MAX_BYTES)}, which is too big to open in a browser tab.`);
   if (isCsv(file) && !isBook(file)) {
     const text = await file.text();
@@ -54,12 +54,12 @@ const autoWidths = (rows) => {
   const n = Math.max(0, ...rows.slice(0, 200).map((r) => r.length));
   return Array.from({ length: n }, (_, c) => ({ wch: Math.min(50, Math.max(8, ...rows.slice(0, 200).map((r) => cellText(r[c]).length + 2))) }));
 };
-const sheetFromRows = (XLSX, rows) => {
+export const sheetFromRows = (XLSX, rows) => {
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws["!cols"] = autoWidths(rows);
   return ws;
 };
-const bookBlob = (XLSX, wb) => new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true })], { type: XLSX_MIME });
+export const bookBlob = (XLSX, wb) => new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array", compression: true })], { type: XLSX_MIME });
 const unique = (name, used) => {
   const dot = name.lastIndexOf(".");
   const [base, ext] = dot > 0 ? [name.slice(0, dot), name.slice(dot)] : [name, ""];

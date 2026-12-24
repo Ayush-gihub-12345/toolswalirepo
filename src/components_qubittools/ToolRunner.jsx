@@ -56,6 +56,9 @@ const dis = () => import("./statistics_tools/dist-tools.jsx");
 const sim = () => import("./simulator_tools/sim-tools.jsx");
 const astro = () => import("./astrology_tools/astro-pages.jsx");
 const csv = () => import("./csv_tools/csv-tools.jsx");
+const cln = () => import("./csv_tools/table-cleaner.jsx");
+const ped = () => import("./editor_tools/pdf-editor.jsx");
+const ied = () => import("./editor_tools/image-editor.jsx");
 const dat = () => import("./data_tools/data-tools.jsx");
 const fav = () => import("./image_tools/favicon-tools.jsx");
 const col = () => import("./image_tools/collage-tools.jsx");
@@ -326,6 +329,9 @@ const TOOLS = {
   "csv-formatter": pick(csv, "CsvFormatter"),
   "csv-validator": pick(csv, "CsvValidator"),
   "csv-editor": pick(csv, "CsvEditor"),
+  "csv-excel-cleaner": pick(cln, "TableCleaner"),
+  "pdf-editor": pick(ped, "PdfEditor"),
+  "image-editor": pick(ied, "ImageEditor"),
   "csv-to-json": pick(csv, "CsvToJson"),
   "json-to-csv": pick(csv, "JsonToCsv"),
   "csv-to-xml": pick(csv, "CsvToXml"),

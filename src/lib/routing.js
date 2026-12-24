@@ -3,7 +3,7 @@ import { CALC_IDS } from "./qubit-tools-ids.js";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "./qubit-tools.js";
 
 export const MAIN = "https://www.bookqubit.com";
-const PAGES = new Set(["about", ...TOOL_CATEGORIES.map((c) => c.id), ...QUBIT_TOOLS.map((t) => t.id), ...CALC_IDS]);
+const PAGES = new Set(["about", "account", "history", "login", ...TOOL_CATEGORIES.map((c) => c.id), ...QUBIT_TOOLS.map((t) => t.id), ...CALC_IDS]);
 
 /**
  * What to do with a page address: { lang, rewrite?, redirect?, redirectPath? }. Pure, so it is tested without Next.

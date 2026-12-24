@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon";
 import AppMenu from "@/components/AppMenu";
-import AuthButton from "@/components/AuthButton";
+import AccountButton from "@/components/account/AccountButton";
 import PrefsMenu from "@/components/layout/PrefsMenu";
 import ToolSearch from "@/components_qubittools/ToolSearch";
 import { catLook } from "@/components_qubittools/look";
@@ -39,7 +39,7 @@ function Sheet({ open, onClose, label, className, children }) {
   );
 }
 
-export default function ToolsHeader({ section, lang, home, mainHref, labels, canSignIn, prefs }) {
+export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
   const pathname = usePathname() || "";
   const query = useSearchParams()?.toString() || "";
   const atHome = (pathname === "/" || pathname === `/${lang}/${section.segment}`) && !query;
@@ -152,7 +152,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, labels, can
         <div className="ms-auto flex shrink-0 items-center gap-1">
           <button type="button" onClick={() => setFinding(true)} aria-haspopup="dialog" aria-label="Search tools" title={atHome ? "Search" : "Search ( / )"} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-2)] ${atHome ? "xl:hidden" : ""}`}><Icon name="search" size={18} /></button>
           {prefs && <PrefsMenu lang={lang} theme={prefs.theme} themes={prefs.themes} appPath={`/${section.segment}`} />}
-          <AuthButton labels={labels} mainHref={mainHref} canSignIn={canSignIn} />
+          <AccountButton />
         </div>
       </div>
 

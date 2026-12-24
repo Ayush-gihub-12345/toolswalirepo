@@ -8,7 +8,7 @@ import { saveBlob } from "../utils.js";
 
 function Stat({ label, value }) {
   return (
-    <div className="card px-4 py-3 text-center">
+    <div data-stat className="card px-4 py-3 text-center">
       <p className="text-2xl font-extrabold tabular-nums" style={{ color: "var(--tool)" }}>{value}</p>
       <p className="text-muted text-xs font-medium">{label}</p>
     </div>

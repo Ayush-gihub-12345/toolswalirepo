@@ -6,6 +6,8 @@ import CopyLink from "@/components_qubittools/CopyLink";
 import ExampleButton from "@/components_qubittools/ExampleButton";
 import FavButtons from "@/components/fav/FavButtons";
 import { RecordRecent } from "@/components/qubittools/Workbench";
+import RecordHistory from "@/components/account/RecordHistory";
+import ShareResult, { SharedNote } from "@/components/account/ShareResult";
 import { THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { aliasOf, allToolsIn, anyTool } from "@/lib/qubit-tools-all";
 import ToolCard from "@/components_qubittools/ToolCard";
@@ -85,6 +87,7 @@ export default async function ToolPage({ params }) {
   return (
     <div className="container-bq max-w-6xl py-6 sm:py-8">
       {!maintenance.on && <RecordRecent id={t.id} />}
+      {!maintenance.on && <RecordHistory key={t.id} id={t.id} name={t.name} cat={t.cat} />}
       <JsonLd data={toolJsonLd(t, faq)} />
       <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
         <Link href="/" prefetch={false} className="qt-link">All tools</Link>
@@ -103,9 +106,11 @@ export default async function ToolPage({ params }) {
           {!maintenance.on && <ExampleButton key={t.id} id={t.id} />}
           <FavButtons item={{ kind: "tool", href: `/qubittools/${t.id}`, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
           <CopyLink />
+          {!maintenance.on && <ShareResult key={`share-${t.id}`} id={t.id} name={t.name} />}
         </div>
       </header>
 
+      {!maintenance.on && <SharedNote key={`shared-${t.id}`} id={t.id} />}
       <div className="qt-panel mt-6 sm:p-6" data-tool-cat={t.cat}>{maintenance.on ? <Paused text={maintenance.text} /> : <ToolRunner id={t.id} tone={t.tone} file={t.file} like={t.like} start={t.start} />}</div>
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem]">

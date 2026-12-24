@@ -26,6 +26,16 @@ export const CSV_SEO = {
       ["What does the row number mean?", "It counts records, so a value with a line break inside quotes counts as one row. The header is row 1."],
     ],
   },
+  "csv-excel-cleaner": {
+    title: "CSV and Excel cleaner: fix names, case, phones and dates",
+    steps: ["Open a CSV or Excel file, or paste the rows.", "Press the columns, rows or cells to change, then choose a rule.", "Look at the old and new values, press Apply, and download CSV or Excel."],
+    faq: [
+      ["How do I change the case of one column in Excel?", "Open the file, press the column name, then choose UPPER CASE, lower case, Title Case, Sentence case or Proper name. The table shows every change before you apply it."],
+      ["What does Make everything standard do?", "It works out what each column holds, such as names, emails, phones, dates or amounts, and offers one form for each. You can change or switch off any column first."],
+      ["Can I undo a change?", "Yes. Undo and Redo step through everything you did."],
+      ["Does the Excel file keep its colours and formulas?", "The cleaned sheet is saved with its values only. The other sheets go along with their values and formulas, but without cell colours."],
+    ],
+  },
   "csv-editor": {
     title: "CSV editor: edit cells, rows and columns online",
     steps: ["Paste your CSV, open a file, or start a blank sheet.", "Edit cells, add or delete rows and columns, sort, or find and replace.", "Copy the CSV or download it."],

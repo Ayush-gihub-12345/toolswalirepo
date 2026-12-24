@@ -3,6 +3,16 @@
 // structured data, so every line must stay true of the tool.
 export const DOC_SEO = {
   // ─── PDF ───
+  "pdf-editor": {
+    title: "PDF editor: edit text, sign, draw and add pictures online",
+    steps: ["Open your PDF.", "Choose a tool: edit or add text, sign, draw, highlight, or add a picture.", "Turn, move or delete pages if you need to, then download the PDF."],
+    faq: [
+      ["Can I change the text that is already in a PDF?", "Yes. Choose Edit text and press a line. The new words cover the old line in the nearest of three fonts: Helvetica, Times or Courier."],
+      ["Can I edit a scanned PDF?", "A scan is a picture, so its words cannot be typed over. Cover them, then add your own text on top."],
+      ["How do I sign a PDF?", "Choose Signature, write with a mouse, pen or finger, then drag it into place."],
+      ["Does Cover remove private words?", "No. The words stay inside the file. Use the Redact PDF tool to take them out for good."],
+    ],
+  },
   "merge-pdf": {
     title: "Merge PDF files online: combine PDFs in any order",
     steps: ["Add the PDF files you want to join.", "Move them up or down into the order you want.", "Merge, then download the single PDF."],
@@ -76,6 +86,15 @@ export const DOC_SEO = {
     ],
   },
   // ─── Image ───
+  "image-editor": {
+    title: "Image editor: add text, arrows and blur, crop and resize",
+    steps: ["Open a picture.", "Crop it, change its colours, or add text, arrows, drawings and other pictures.", "Choose JPG, PNG or WebP and download it."],
+    faq: [
+      ["Can I move something after I add it?", "Yes. Choose Select and press it, then drag it, pull a corner, or change its colour and size."],
+      ["How do I hide a face or a number?", "Choose Hide a part and drag over it. It turns into large flat squares that cannot be read back."],
+      ["What is the largest picture I can edit?", "Pictures are opened at up to 5,000 pixels on the longer side. Larger ones are made to fit that."],
+    ],
+  },
   "compress-image": {
     title: "Compress images online: smaller JPG, PNG and WebP",
     steps: ["Add one picture or many.", "Pick the quality you want.", "Download the smaller files."],

@@ -8,14 +8,14 @@ import { targetSize, formatBytes, swapExt } from "@/lib/qubit/image-math.js";
 import { QUBIT_TOOLS, TOOL_CATEGORIES, SUB_CATEGORIES, subsIn, toolById, toolsIn, searchTools } from "@/lib/qubit-tools.js";
 
 describe("registry", () => {
-  it("has 2351 tools with unique ids in known categories", () => {
-    expect(QUBIT_TOOLS).toHaveLength(2351);
-    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(2351);
+  it("has 2354 tools with unique ids in known categories", () => {
+    expect(QUBIT_TOOLS).toHaveLength(2354);
+    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(2354);
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     for (const t of QUBIT_TOOLS) expect(cats.has(t.cat)).toBe(true);
-    expect(toolsIn("pdf")).toHaveLength(24);
+    expect(toolsIn("pdf")).toHaveLength(25);
     expect(toolsIn("statistics")).toHaveLength(79);
-    expect(toolsIn("csv")).toHaveLength(17);
+    expect(toolsIn("csv")).toHaveLength(18);
     expect(toolsIn("network")).toHaveLength(17);
     expect(toolsIn("code")).toHaveLength(1);
     expect(toolsIn("finance")).toHaveLength(76);
@@ -35,7 +35,7 @@ describe("registry", () => {
     expect(toolsIn("word")).toHaveLength(6);
     expect(toolsIn("data")).toHaveLength(14);
     expect(toolsIn("video")).toHaveLength(24);
-    expect(toolsIn("image")).toHaveLength(32);
+    expect(toolsIn("image")).toHaveLength(33);
     expect(toolsIn("simulators")).toHaveLength(14);
     expect(toolById("merge-pdf").name).toBe("Merge PDF");
     expect(toolById("nope")).toBeNull();
@@ -43,7 +43,7 @@ describe("registry", () => {
   it("searches names, text and keywords", () => {
     expect(searchTools("merge").map((t) => t.id)).toContain("merge-pdf");
     expect(searchTools("jpeg").map((t) => t.id)).toContain("convert-image");
-    expect(searchTools("")).toHaveLength(2351);
+    expect(searchTools("")).toHaveLength(2354);
     expect(searchTools("fast.com").map((t) => t.id)).toContain("speed-test");
     expect(searchTools("nslookup").map((t) => t.id)).toContain("dns-lookup");
     expect(searchTools("zzzz")).toHaveLength(0);
