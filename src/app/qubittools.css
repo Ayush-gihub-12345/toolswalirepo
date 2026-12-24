@@ -60,10 +60,10 @@
 .qt-jump .qt-chip { flex: none; }
 @media (min-width: 640px) { .qt-jump { flex-wrap: wrap; overflow: visible; } }
 
-/* The header: a group's button. The bar marks the open group, or the one this page belongs to. */
-.qt-tab { position: relative; padding-inline: .36rem; color: var(--muted); font-size: .84rem; font-weight: 600; white-space: nowrap; }
+/* The header: a group's button. The groups share the free width evenly, so the gaps between them stay clear. The bar marks the open group, or the one this page belongs to. */
+.qt-tab { position: relative; padding-inline: .3rem; color: var(--muted); font-size: .92rem; font-weight: 600; white-space: nowrap; }
 .qt-tab:hover, .qt-tab[data-here], .qt-tab[aria-expanded="true"] { color: var(--fg); }
-.qt-tab::after { content: ""; position: absolute; inset-inline: .36rem; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--qt-accent); transform: scaleX(0); transition: transform .18s var(--ease-out); }
+.qt-tab::after { content: ""; position: absolute; inset-inline: .3rem; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--qt-accent); transform: scaleX(0); transition: transform .18s var(--ease-out); }
 .qt-tab[data-here]::after, .qt-tab[aria-expanded="true"]::after { transform: scaleX(1); }
 .qt-tab:focus-visible { outline-offset: -4px; }
 
