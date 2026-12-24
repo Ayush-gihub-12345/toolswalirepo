@@ -1,0 +1,494 @@
+// Written by a script from a table of published values, one tool a line.
+@ecology.food-carbon treePine #0f766e
+beef-carbon-footprint|Beef carbon footprint|Find the greenhouse gas behind the beef you eat or drink|carbon-footprint-of-beef beef-co2
+g Amount each time [g] 100; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*60
+E Each time [kg CO₂e] = g/1000*60
+D The same as driving [km] = g/1000*n*52*60/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*60*c/100
+~ Footprint = weight × 60 kg CO₂e per kg
+! About 60 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 936
+lamb-carbon-footprint|Lamb carbon footprint|Find the greenhouse gas behind the lamb you eat or drink|carbon-footprint-of-lamb lamb-co2
+g Amount each time [g] 100; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*24.5
+E Each time [kg CO₂e] = g/1000*24.5
+D The same as driving [km] = g/1000*n*52*24.5/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*24.5*c/100
+~ Footprint = weight × 24.5 kg CO₂e per kg
+! About 24.5 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 382.2
+cheese-carbon-footprint|Cheese carbon footprint|Find the greenhouse gas behind the cheese you eat or drink|carbon-footprint-of-cheese cheese-co2
+g Amount each time [g] 30; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*21
+E Each time [kg CO₂e] = g/1000*21
+D The same as driving [km] = g/1000*n*52*21/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*21*c/100
+~ Footprint = weight × 21 kg CO₂e per kg
+! About 21 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 98.28
+chocolate-carbon-footprint|Chocolate carbon footprint|Find the greenhouse gas behind the chocolate you eat or drink|carbon-footprint-of-chocolate chocolate-co2
+g Amount each time [g] 40; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*19
+E Each time [kg CO₂e] = g/1000*19
+D The same as driving [km] = g/1000*n*52*19/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*19*c/100
+~ Footprint = weight × 19 kg CO₂e per kg
+! About 19 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 118.56
+coffee-carbon-footprint|Coffee carbon footprint|Find the greenhouse gas behind the coffee you eat or drink|carbon-footprint-of-coffee coffee-co2
+g Amount each time [g] 15; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*17
+E Each time [kg CO₂e] = g/1000*17
+D The same as driving [km] = g/1000*n*52*17/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*17*c/100
+~ Footprint = weight × 17 kg CO₂e per kg
+! About 17 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 39.78
+prawns-carbon-footprint|Prawns carbon footprint|Find the greenhouse gas behind the prawns you eat or drink|carbon-footprint-of-prawns prawns-co2
+g Amount each time [g] 100; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*12
+E Each time [kg CO₂e] = g/1000*12
+D The same as driving [km] = g/1000*n*52*12/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*12*c/100
+~ Footprint = weight × 12 kg CO₂e per kg
+! About 12 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 187.2
+palm-oil-carbon-footprint|Palm oil carbon footprint|Find the greenhouse gas behind the palm oil you eat or drink|carbon-footprint-of-palm-oil palm-oil-co2
+g Amount each time [g] 15; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*7.6
+E Each time [kg CO₂e] = g/1000*7.6
+D The same as driving [km] = g/1000*n*52*7.6/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*7.6*c/100
+~ Footprint = weight × 7.6 kg CO₂e per kg
+! About 7.6 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 17.784
+pork-carbon-footprint|Pork carbon footprint|Find the greenhouse gas behind the pork you eat or drink|carbon-footprint-of-pork pork-co2
+g Amount each time [g] 100; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*7.2
+E Each time [kg CO₂e] = g/1000*7.2
+D The same as driving [km] = g/1000*n*52*7.2/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*7.2*c/100
+~ Footprint = weight × 7.2 kg CO₂e per kg
+! About 7.2 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 112.32
+chicken-carbon-footprint|Chicken carbon footprint|Find the greenhouse gas behind the chicken you eat or drink|carbon-footprint-of-chicken chicken-co2
+g Amount each time [g] 100; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*6.1
+E Each time [kg CO₂e] = g/1000*6.1
+D The same as driving [km] = g/1000*n*52*6.1/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*6.1*c/100
+~ Footprint = weight × 6.1 kg CO₂e per kg
+! About 6.1 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 95.16
+olive-oil-carbon-footprint|Olive oil carbon footprint|Find the greenhouse gas behind the olive oil you eat or drink|carbon-footprint-of-olive-oil olive-oil-co2
+g Amount each time [g] 15; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*6
+E Each time [kg CO₂e] = g/1000*6
+D The same as driving [km] = g/1000*n*52*6/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*6*c/100
+~ Footprint = weight × 6 kg CO₂e per kg
+! About 6 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 14.04
+farmed-fish-carbon-footprint|Farmed fish carbon footprint|Find the greenhouse gas behind the farmed fish you eat or drink|carbon-footprint-of-farmed-fish farmed-fish-co2
+g Amount each time [g] 120; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*5.1
+E Each time [kg CO₂e] = g/1000*5.1
+D The same as driving [km] = g/1000*n*52*5.1/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*5.1*c/100
+~ Footprint = weight × 5.1 kg CO₂e per kg
+! About 5.1 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 95.472
+eggs-carbon-footprint|Eggs carbon footprint|Find the greenhouse gas behind the eggs you eat or drink|carbon-footprint-of-eggs eggs-co2
+g Amount each time [g] 60; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*4.5
+E Each time [kg CO₂e] = g/1000*4.5
+D The same as driving [km] = g/1000*n*52*4.5/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*4.5*c/100
+~ Footprint = weight × 4.5 kg CO₂e per kg
+! About 4.5 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 42.12
+rice-carbon-footprint|Rice carbon footprint|Find the greenhouse gas behind the rice you eat or drink|carbon-footprint-of-rice rice-co2
+g Amount each time [g] 75; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*4
+E Each time [kg CO₂e] = g/1000*4
+D The same as driving [km] = g/1000*n*52*4/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*4*c/100
+~ Footprint = weight × 4 kg CO₂e per kg
+! About 4 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 46.8
+milk-carbon-footprint|Milk carbon footprint|Find the greenhouse gas behind the milk you eat or drink|carbon-footprint-of-milk milk-co2
+g Amount each time [g] 250; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*3
+E Each time [kg CO₂e] = g/1000*3
+D The same as driving [km] = g/1000*n*52*3/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*3*c/100
+~ Footprint = weight × 3 kg CO₂e per kg
+! About 3 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 117
+cane-sugar-carbon-footprint|Cane sugar carbon footprint|Find the greenhouse gas behind the cane sugar you eat or drink|carbon-footprint-of-cane-sugar cane-sugar-co2
+g Amount each time [g] 10; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*3
+E Each time [kg CO₂e] = g/1000*3
+D The same as driving [km] = g/1000*n*52*3/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*3*c/100
+~ Footprint = weight × 3 kg CO₂e per kg
+! About 3 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 4.68
+peanuts-carbon-footprint|Peanuts carbon footprint|Find the greenhouse gas behind the peanuts you eat or drink|carbon-footprint-of-peanuts peanuts-co2
+g Amount each time [g] 30; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*2.5
+E Each time [kg CO₂e] = g/1000*2.5
+D The same as driving [km] = g/1000*n*52*2.5/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*2.5*c/100
+~ Footprint = weight × 2.5 kg CO₂e per kg
+! About 2.5 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 11.7
+wheat-bread-carbon-footprint|Wheat bread carbon footprint|Find the greenhouse gas behind the wheat bread you eat or drink|carbon-footprint-of-wheat-bread wheat-bread-co2
+g Amount each time [g] 50; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*1.4
+E Each time [kg CO₂e] = g/1000*1.4
+D The same as driving [km] = g/1000*n*52*1.4/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*1.4*c/100
+~ Footprint = weight × 1.4 kg CO₂e per kg
+! About 1.4 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 10.92
+tomatoes-carbon-footprint|Tomatoes carbon footprint|Find the greenhouse gas behind the tomatoes you eat or drink|carbon-footprint-of-tomatoes tomatoes-co2
+g Amount each time [g] 120; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*1.4
+E Each time [kg CO₂e] = g/1000*1.4
+D The same as driving [km] = g/1000*n*52*1.4/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*1.4*c/100
+~ Footprint = weight × 1.4 kg CO₂e per kg
+! About 1.4 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 26.208
+oats-carbon-footprint|Oats carbon footprint|Find the greenhouse gas behind the oats you eat or drink|carbon-footprint-of-oats oats-co2
+g Amount each time [g] 40; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*1.6
+E Each time [kg CO₂e] = g/1000*1.6
+D The same as driving [km] = g/1000*n*52*1.6/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*1.6*c/100
+~ Footprint = weight × 1.6 kg CO₂e per kg
+! About 1.6 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 9.984
+tofu-carbon-footprint|Tofu carbon footprint|Find the greenhouse gas behind the tofu you eat or drink|carbon-footprint-of-tofu tofu-co2
+g Amount each time [g] 100; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*3
+E Each time [kg CO₂e] = g/1000*3
+D The same as driving [km] = g/1000*n*52*3/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*3*c/100
+~ Footprint = weight × 3 kg CO₂e per kg
+! About 3 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 46.8
+bananas-carbon-footprint|Bananas carbon footprint|Find the greenhouse gas behind the bananas you eat or drink|carbon-footprint-of-bananas bananas-co2
+g Amount each time [g] 120; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*0.7
+E Each time [kg CO₂e] = g/1000*0.7
+D The same as driving [km] = g/1000*n*52*0.7/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*0.7*c/100
+~ Footprint = weight × 0.7 kg CO₂e per kg
+! About 0.7 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 13.104
+potatoes-carbon-footprint|Potatoes carbon footprint|Find the greenhouse gas behind the potatoes you eat or drink|carbon-footprint-of-potatoes potatoes-co2
+g Amount each time [g] 200; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*0.4
+E Each time [kg CO₂e] = g/1000*0.4
+D The same as driving [km] = g/1000*n*52*0.4/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*0.4*c/100
+~ Footprint = weight × 0.4 kg CO₂e per kg
+! About 0.4 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 12.48
+apples-carbon-footprint|Apples carbon footprint|Find the greenhouse gas behind the apples you eat or drink|carbon-footprint-of-apples apples-co2
+g Amount each time [g] 180; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*0.4
+E Each time [kg CO₂e] = g/1000*0.4
+D The same as driving [km] = g/1000*n*52*0.4/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*0.4*c/100
+~ Footprint = weight × 0.4 kg CO₂e per kg
+! About 0.4 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 11.232
+oranges-carbon-footprint|Oranges carbon footprint|Find the greenhouse gas behind the oranges you eat or drink|carbon-footprint-of-oranges oranges-co2
+g Amount each time [g] 130; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*0.3
+E Each time [kg CO₂e] = g/1000*0.3
+D The same as driving [km] = g/1000*n*52*0.3/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*0.3*c/100
+~ Footprint = weight × 0.3 kg CO₂e per kg
+! About 0.3 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 6.084
+peas-carbon-footprint|Peas carbon footprint|Find the greenhouse gas behind the peas you eat or drink|carbon-footprint-of-peas peas-co2
+g Amount each time [g] 80; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*0.9
+E Each time [kg CO₂e] = g/1000*0.9
+D The same as driving [km] = g/1000*n*52*0.9/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*0.9*c/100
+~ Footprint = weight × 0.9 kg CO₂e per kg
+! About 0.9 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 11.232
+nuts-carbon-footprint|Nuts carbon footprint|Find the greenhouse gas behind the nuts you eat or drink|carbon-footprint-of-nuts nuts-co2
+g Amount each time [g] 30; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*0.3
+E Each time [kg CO₂e] = g/1000*0.3
+D The same as driving [km] = g/1000*n*52*0.3/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*0.3*c/100
+~ Footprint = weight × 0.3 kg CO₂e per kg
+! About 0.3 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 1.404
+root-vegetables-carbon-footprint|Root vegetables carbon footprint|Find the greenhouse gas behind the root vegetables you eat or drink|carbon-footprint-of-root-vegetables root-vegetables-co2
+g Amount each time [g] 100; n Times a week 3; c Cut it by [%] 50
+Y In a year [kg CO₂e] = g/1000*n*52*0.4
+E Each time [kg CO₂e] = g/1000*0.4
+D The same as driving [km] = g/1000*n*52*0.4/0.17
+S Saved a year by cutting down [kg CO₂e] = g/1000*n*52*0.4*c/100
+~ Footprint = weight × 0.4 kg CO₂e per kg
+! About 0.4 kg CO₂e a kilo is a world average, from farm to shop. Farms differ a lot.
+? 6.24
+@ecology.water-footprint treePine #0284c7
+beef-water-footprint|Beef water footprint|Find the water it takes to make beef|water-footprint-of-beef water-to-make-beef
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*15415
+Y Water in a year [L] = g/1000*n*52*15415
+B The same as baths of 150 L, a year = g/1000*n*52*15415/150
+~ Water = weight × 15415 litres per kg
+! About 15,415 litres a kilo is a world average, and most of it is rain on fields.
+? 1541.5
+lamb-water-footprint|Lamb water footprint|Find the water it takes to make lamb|water-footprint-of-lamb water-to-make-lamb
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*10412
+Y Water in a year [L] = g/1000*n*52*10412
+B The same as baths of 150 L, a year = g/1000*n*52*10412/150
+~ Water = weight × 10412 litres per kg
+! About 10,412 litres a kilo is a world average, and most of it is rain on fields.
+? 1041.2
+pork-water-footprint|Pork water footprint|Find the water it takes to make pork|water-footprint-of-pork water-to-make-pork
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*5988
+Y Water in a year [L] = g/1000*n*52*5988
+B The same as baths of 150 L, a year = g/1000*n*52*5988/150
+~ Water = weight × 5988 litres per kg
+! About 5,988 litres a kilo is a world average, and most of it is rain on fields.
+? 598.8
+chicken-water-footprint|Chicken water footprint|Find the water it takes to make chicken|water-footprint-of-chicken water-to-make-chicken
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*4325
+Y Water in a year [L] = g/1000*n*52*4325
+B The same as baths of 150 L, a year = g/1000*n*52*4325/150
+~ Water = weight × 4325 litres per kg
+! About 4,325 litres a kilo is a world average, and most of it is rain on fields.
+? 432.5
+eggs-water-footprint|Eggs water footprint|Find the water it takes to make eggs|water-footprint-of-eggs water-to-make-eggs
+g Amount each time [g] 60; n Times a week 3
+W Water each time [L] = g/1000*3265
+Y Water in a year [L] = g/1000*n*52*3265
+B The same as baths of 150 L, a year = g/1000*n*52*3265/150
+~ Water = weight × 3265 litres per kg
+! About 3,265 litres a kilo is a world average, and most of it is rain on fields.
+? 195.9
+butter-water-footprint|Butter water footprint|Find the water it takes to make butter|water-footprint-of-butter water-to-make-butter
+g Amount each time [g] 10; n Times a week 3
+W Water each time [L] = g/1000*5553
+Y Water in a year [L] = g/1000*n*52*5553
+B The same as baths of 150 L, a year = g/1000*n*52*5553/150
+~ Water = weight × 5553 litres per kg
+! About 5,553 litres a kilo is a world average, and most of it is rain on fields.
+? 55.53
+cheese-water-footprint|Cheese water footprint|Find the water it takes to make cheese|water-footprint-of-cheese water-to-make-cheese
+g Amount each time [g] 30; n Times a week 3
+W Water each time [L] = g/1000*5060
+Y Water in a year [L] = g/1000*n*52*5060
+B The same as baths of 150 L, a year = g/1000*n*52*5060/150
+~ Water = weight × 5060 litres per kg
+! About 5,060 litres a kilo is a world average, and most of it is rain on fields.
+? 151.8
+milk-water-footprint|Milk water footprint|Find the water it takes to make milk|water-footprint-of-milk water-to-make-milk
+g Amount each time [g] 250; n Times a week 3
+W Water each time [L] = g/1000*1020
+Y Water in a year [L] = g/1000*n*52*1020
+B The same as baths of 150 L, a year = g/1000*n*52*1020/150
+~ Water = weight × 1020 litres per kg
+! About 1,020 litres a kilo is a world average, and most of it is rain on fields.
+? 255
+chocolate-water-footprint|Chocolate water footprint|Find the water it takes to make chocolate|water-footprint-of-chocolate water-to-make-chocolate
+g Amount each time [g] 40; n Times a week 3
+W Water each time [L] = g/1000*17196
+Y Water in a year [L] = g/1000*n*52*17196
+B The same as baths of 150 L, a year = g/1000*n*52*17196/150
+~ Water = weight × 17196 litres per kg
+! About 17,196 litres a kilo is a world average, and most of it is rain on fields.
+? 687.84
+coffee-beans-water-footprint|Coffee beans water footprint|Find the water it takes to make coffee beans|water-footprint-of-coffee-beans water-to-make-coffee-beans
+g Amount each time [g] 15; n Times a week 3
+W Water each time [L] = g/1000*18925
+Y Water in a year [L] = g/1000*n*52*18925
+B The same as baths of 150 L, a year = g/1000*n*52*18925/150
+~ Water = weight × 18925 litres per kg
+! About 18,925 litres a kilo is a world average, and most of it is rain on fields.
+? 283.875
+tea-leaves-water-footprint|Tea leaves water footprint|Find the water it takes to make tea leaves|water-footprint-of-tea-leaves water-to-make-tea-leaves
+g Amount each time [g] 3; n Times a week 3
+W Water each time [L] = g/1000*8856
+Y Water in a year [L] = g/1000*n*52*8856
+B The same as baths of 150 L, a year = g/1000*n*52*8856/150
+~ Water = weight × 8856 litres per kg
+! About 8,856 litres a kilo is a world average, and most of it is rain on fields.
+? 26.568
+rice-water-footprint|Rice water footprint|Find the water it takes to make rice|water-footprint-of-rice water-to-make-rice
+g Amount each time [g] 75; n Times a week 3
+W Water each time [L] = g/1000*2497
+Y Water in a year [L] = g/1000*n*52*2497
+B The same as baths of 150 L, a year = g/1000*n*52*2497/150
+~ Water = weight × 2497 litres per kg
+! About 2,497 litres a kilo is a world average, and most of it is rain on fields.
+? 187.275
+wheat-bread-water-footprint|Wheat bread water footprint|Find the water it takes to make wheat bread|water-footprint-of-wheat-bread water-to-make-wheat-bread
+g Amount each time [g] 50; n Times a week 3
+W Water each time [L] = g/1000*1608
+Y Water in a year [L] = g/1000*n*52*1608
+B The same as baths of 150 L, a year = g/1000*n*52*1608/150
+~ Water = weight × 1608 litres per kg
+! About 1,608 litres a kilo is a world average, and most of it is rain on fields.
+? 80.4
+pasta-water-footprint|Pasta water footprint|Find the water it takes to make pasta|water-footprint-of-pasta water-to-make-pasta
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*1849
+Y Water in a year [L] = g/1000*n*52*1849
+B The same as baths of 150 L, a year = g/1000*n*52*1849/150
+~ Water = weight × 1849 litres per kg
+! About 1,849 litres a kilo is a world average, and most of it is rain on fields.
+? 184.9
+maize-water-footprint|Maize water footprint|Find the water it takes to make maize|water-footprint-of-maize water-to-make-maize
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*1222
+Y Water in a year [L] = g/1000*n*52*1222
+B The same as baths of 150 L, a year = g/1000*n*52*1222/150
+~ Water = weight × 1222 litres per kg
+! About 1,222 litres a kilo is a world average, and most of it is rain on fields.
+? 122.2
+potatoes-water-footprint|Potatoes water footprint|Find the water it takes to make potatoes|water-footprint-of-potatoes water-to-make-potatoes
+g Amount each time [g] 200; n Times a week 3
+W Water each time [L] = g/1000*287
+Y Water in a year [L] = g/1000*n*52*287
+B The same as baths of 150 L, a year = g/1000*n*52*287/150
+~ Water = weight × 287 litres per kg
+! About 287 litres a kilo is a world average, and most of it is rain on fields.
+? 57.4
+tomatoes-water-footprint|Tomatoes water footprint|Find the water it takes to make tomatoes|water-footprint-of-tomatoes water-to-make-tomatoes
+g Amount each time [g] 120; n Times a week 3
+W Water each time [L] = g/1000*214
+Y Water in a year [L] = g/1000*n*52*214
+B The same as baths of 150 L, a year = g/1000*n*52*214/150
+~ Water = weight × 214 litres per kg
+! About 214 litres a kilo is a world average, and most of it is rain on fields.
+? 25.68
+lettuce-water-footprint|Lettuce water footprint|Find the water it takes to make lettuce|water-footprint-of-lettuce water-to-make-lettuce
+g Amount each time [g] 80; n Times a week 3
+W Water each time [L] = g/1000*237
+Y Water in a year [L] = g/1000*n*52*237
+B The same as baths of 150 L, a year = g/1000*n*52*237/150
+~ Water = weight × 237 litres per kg
+! About 237 litres a kilo is a world average, and most of it is rain on fields.
+? 18.96
+cucumbers-water-footprint|Cucumbers water footprint|Find the water it takes to make cucumbers|water-footprint-of-cucumbers water-to-make-cucumbers
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*353
+Y Water in a year [L] = g/1000*n*52*353
+B The same as baths of 150 L, a year = g/1000*n*52*353/150
+~ Water = weight × 353 litres per kg
+! About 353 litres a kilo is a world average, and most of it is rain on fields.
+? 35.3
+cabbage-water-footprint|Cabbage water footprint|Find the water it takes to make cabbage|water-footprint-of-cabbage water-to-make-cabbage
+g Amount each time [g] 100; n Times a week 3
+W Water each time [L] = g/1000*237
+Y Water in a year [L] = g/1000*n*52*237
+B The same as baths of 150 L, a year = g/1000*n*52*237/150
+~ Water = weight × 237 litres per kg
+! About 237 litres a kilo is a world average, and most of it is rain on fields.
+? 23.7
+apples-water-footprint|Apples water footprint|Find the water it takes to make apples|water-footprint-of-apples water-to-make-apples
+g Amount each time [g] 180; n Times a week 3
+W Water each time [L] = g/1000*822
+Y Water in a year [L] = g/1000*n*52*822
+B The same as baths of 150 L, a year = g/1000*n*52*822/150
+~ Water = weight × 822 litres per kg
+! About 822 litres a kilo is a world average, and most of it is rain on fields.
+? 147.96
+bananas-water-footprint|Bananas water footprint|Find the water it takes to make bananas|water-footprint-of-bananas water-to-make-bananas
+g Amount each time [g] 120; n Times a week 3
+W Water each time [L] = g/1000*790
+Y Water in a year [L] = g/1000*n*52*790
+B The same as baths of 150 L, a year = g/1000*n*52*790/150
+~ Water = weight × 790 litres per kg
+! About 790 litres a kilo is a world average, and most of it is rain on fields.
+? 94.8
+oranges-water-footprint|Oranges water footprint|Find the water it takes to make oranges|water-footprint-of-oranges water-to-make-oranges
+g Amount each time [g] 130; n Times a week 3
+W Water each time [L] = g/1000*560
+Y Water in a year [L] = g/1000*n*52*560
+B The same as baths of 150 L, a year = g/1000*n*52*560/150
+~ Water = weight × 560 litres per kg
+! About 560 litres a kilo is a world average, and most of it is rain on fields.
+? 72.8
+peaches-water-footprint|Peaches water footprint|Find the water it takes to make peaches|water-footprint-of-peaches water-to-make-peaches
+g Amount each time [g] 150; n Times a week 3
+W Water each time [L] = g/1000*910
+Y Water in a year [L] = g/1000*n*52*910
+B The same as baths of 150 L, a year = g/1000*n*52*910/150
+~ Water = weight × 910 litres per kg
+! About 910 litres a kilo is a world average, and most of it is rain on fields.
+? 136.5
+mangoes-water-footprint|Mangoes water footprint|Find the water it takes to make mangoes|water-footprint-of-mangoes water-to-make-mangoes
+g Amount each time [g] 200; n Times a week 3
+W Water each time [L] = g/1000*1800
+Y Water in a year [L] = g/1000*n*52*1800
+B The same as baths of 150 L, a year = g/1000*n*52*1800/150
+~ Water = weight × 1800 litres per kg
+! About 1,800 litres a kilo is a world average, and most of it is rain on fields.
+? 360
+dates-water-footprint|Dates water footprint|Find the water it takes to make dates|water-footprint-of-dates water-to-make-dates
+g Amount each time [g] 24; n Times a week 3
+W Water each time [L] = g/1000*2277
+Y Water in a year [L] = g/1000*n*52*2277
+B The same as baths of 150 L, a year = g/1000*n*52*2277/150
+~ Water = weight × 2277 litres per kg
+! About 2,277 litres a kilo is a world average, and most of it is rain on fields.
+? 54.648
+olives-water-footprint|Olives water footprint|Find the water it takes to make olives|water-footprint-of-olives water-to-make-olives
+g Amount each time [g] 30; n Times a week 3
+W Water each time [L] = g/1000*3015
+Y Water in a year [L] = g/1000*n*52*3015
+B The same as baths of 150 L, a year = g/1000*n*52*3015/150
+~ Water = weight × 3015 litres per kg
+! About 3,015 litres a kilo is a world average, and most of it is rain on fields.
+? 90.45
+almonds-water-footprint|Almonds water footprint|Find the water it takes to make almonds|water-footprint-of-almonds water-to-make-almonds
+g Amount each time [g] 30; n Times a week 3
+W Water each time [L] = g/1000*16095
+Y Water in a year [L] = g/1000*n*52*16095
+B The same as baths of 150 L, a year = g/1000*n*52*16095/150
+~ Water = weight × 16095 litres per kg
+! About 16,095 litres a kilo is a world average, and most of it is rain on fields.
+? 482.85
+cotton-cloth-water-footprint|Cotton cloth water footprint|Find the water it takes to make cotton cloth|water-footprint-of-cotton-cloth water-to-make-cotton-cloth
+g Amount each time [g] 250; n Times a week 1
+W Water each time [L] = g/1000*9982
+Y Water in a year [L] = g/1000*n*52*9982
+B The same as baths of 150 L, a year = g/1000*n*52*9982/150
+~ Water = weight × 9982 litres per kg
+! About 9,982 litres a kilo is a world average, and most of it is rain on fields.
+? 2495.5
+leather-water-footprint|Leather water footprint|Find the water it takes to make leather|water-footprint-of-leather water-to-make-leather
+g Amount each time [g] 300; n Times a week 1
+W Water each time [L] = g/1000*17093
+Y Water in a year [L] = g/1000*n*52*17093
+B The same as baths of 150 L, a year = g/1000*n*52*17093/150
+~ Water = weight × 17093 litres per kg
+! About 17,093 litres a kilo is a world average, and most of it is rain on fields.
+? 5127.9
+sugar-water-footprint|Sugar water footprint|Find the water it takes to make sugar|water-footprint-of-sugar water-to-make-sugar
+g Amount each time [g] 10; n Times a week 3
+W Water each time [L] = g/1000*1782
+Y Water in a year [L] = g/1000*n*52*1782
+B The same as baths of 150 L, a year = g/1000*n*52*1782/150
+~ Water = weight × 1782 litres per kg
+! About 1,782 litres a kilo is a world average, and most of it is rain on fields.
+? 17.82

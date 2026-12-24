@@ -1,0 +1,1231 @@
+// Written by a script from a table of published values, one tool a line.
+@material-weights.metals scale #4338ca
+copper-weight-calculator|Copper weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of copper|weight-of-copper copper-density copper-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*8960/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*8960/1e6*p : undefined
+~ Weight = volume × 8960 kg/m³
+! Copper weighs about 8960 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.96
+brass-weight-calculator|Brass weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of brass|weight-of-brass brass-density brass-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*8500/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*8500/1e6*p : undefined
+~ Weight = volume × 8500 kg/m³
+! Brass weighs about 8500 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.5
+bronze-weight-calculator|Bronze weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of bronze|weight-of-bronze bronze-density bronze-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*8800/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*8800/1e6*p : undefined
+~ Weight = volume × 8800 kg/m³
+! Bronze weighs about 8800 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.8
+stainless-steel-weight-calculator|Stainless steel weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of stainless steel|weight-of-stainless-steel stainless-steel-density stainless-steel-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*8000/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*8000/1e6*p : undefined
+~ Weight = volume × 8000 kg/m³
+! Stainless steel weighs about 8000 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8
+cast-iron-weight-calculator|Cast iron weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of cast iron|weight-of-cast-iron cast-iron-density cast-iron-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*7200/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*7200/1e6*p : undefined
+~ Weight = volume × 7200 kg/m³
+! Cast iron weighs about 7200 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 7.2
+titanium-weight-calculator|Titanium weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of titanium|weight-of-titanium titanium-density titanium-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*4506/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*4506/1e6*p : undefined
+~ Weight = volume × 4506 kg/m³
+! Titanium weighs about 4506 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.506
+silver-weight-calculator|Silver weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of silver|weight-of-silver silver-density silver-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*10490/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*10490/1e6*p : undefined
+~ Weight = volume × 10490 kg/m³
+! Silver weighs about 10490 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 10.49
+platinum-weight-calculator|Platinum weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of platinum|weight-of-platinum platinum-density platinum-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 5; w Width, or outside width if round [cm] 3; t Thickness, or pipe wall [cm] 0.5; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*21450/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*21450/1e6*p : undefined
+~ Weight = volume × 21450 kg/m³
+! Platinum weighs about 21450 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 0.160875
+lead-weight-calculator|Lead weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of lead|weight-of-lead lead-density lead-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*11340/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*11340/1e6*p : undefined
+~ Weight = volume × 11340 kg/m³
+! Lead weighs about 11340 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 11.34
+zinc-weight-calculator|Zinc weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of zinc|weight-of-zinc zinc-density zinc-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*7140/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*7140/1e6*p : undefined
+~ Weight = volume × 7140 kg/m³
+! Zinc weighs about 7140 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 7.14
+tin-weight-calculator|Tin weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of tin|weight-of-tin tin-density tin-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*7290/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*7290/1e6*p : undefined
+~ Weight = volume × 7290 kg/m³
+! Tin weighs about 7290 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 7.29
+nickel-weight-calculator|Nickel weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of nickel|weight-of-nickel nickel-density nickel-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*8908/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*8908/1e6*p : undefined
+~ Weight = volume × 8908 kg/m³
+! Nickel weighs about 8908 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.908
+magnesium-weight-calculator|Magnesium weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of magnesium|weight-of-magnesium magnesium-density magnesium-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1738/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1738/1e6*p : undefined
+~ Weight = volume × 1738 kg/m³
+! Magnesium weighs about 1738 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 1.738
+tungsten-weight-calculator|Tungsten weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of tungsten|weight-of-tungsten tungsten-density tungsten-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*19300/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*19300/1e6*p : undefined
+~ Weight = volume × 19300 kg/m³
+! Tungsten weighs about 19300 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 19.3
+chromium-weight-calculator|Chromium weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of chromium|weight-of-chromium chromium-density chromium-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*7190/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*7190/1e6*p : undefined
+~ Weight = volume × 7190 kg/m³
+! Chromium weighs about 7190 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 7.19
+cobalt-weight-calculator|Cobalt weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of cobalt|weight-of-cobalt cobalt-density cobalt-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*8900/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*8900/1e6*p : undefined
+~ Weight = volume × 8900 kg/m³
+! Cobalt weighs about 8900 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.9
+palladium-weight-calculator|Palladium weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of palladium|weight-of-palladium palladium-density palladium-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 5; w Width, or outside width if round [cm] 3; t Thickness, or pipe wall [cm] 0.5; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*12020/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*12020/1e6*p : undefined
+~ Weight = volume × 12020 kg/m³
+! Palladium weighs about 12020 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 0.09015
+tantalum-weight-calculator|Tantalum weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of tantalum|weight-of-tantalum tantalum-density tantalum-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*16650/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*16650/1e6*p : undefined
+~ Weight = volume × 16650 kg/m³
+! Tantalum weighs about 16650 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 16.65
+pewter-weight-calculator|Pewter weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of pewter|weight-of-pewter pewter-density pewter-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*7300/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*7300/1e6*p : undefined
+~ Weight = volume × 7300 kg/m³
+! Pewter weighs about 7300 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 7.3
+solder-weight-calculator|Solder weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of solder|weight-of-solder solder-density solder-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 10; t Thickness, or pipe wall [cm] 1; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*8500/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*8500/1e6*p : undefined
+~ Weight = volume × 8500 kg/m³
+! Solder weighs about 8500 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.5
+@material-weights.woods scale #65a30d
+oak-wood-weight-calculator|Oak wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of oak wood|weight-of-oak-wood oak-wood-density oak-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*750/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*750/1e6*p : undefined
+~ Weight = volume × 750 kg/m³
+! Oak wood weighs about 750 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 3
+pine-wood-weight-calculator|Pine wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of pine wood|weight-of-pine-wood pine-wood-density pine-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*500/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*500/1e6*p : undefined
+~ Weight = volume × 500 kg/m³
+! Pine wood weighs about 500 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2
+maple-wood-weight-calculator|Maple wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of maple wood|weight-of-maple-wood maple-wood-density maple-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*700/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*700/1e6*p : undefined
+~ Weight = volume × 700 kg/m³
+! Maple wood weighs about 700 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.8
+walnut-wood-weight-calculator|Walnut wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of walnut wood|weight-of-walnut-wood walnut-wood-density walnut-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*640/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*640/1e6*p : undefined
+~ Weight = volume × 640 kg/m³
+! Walnut wood weighs about 640 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.56
+cherry-wood-weight-calculator|Cherry wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of cherry wood|weight-of-cherry-wood cherry-wood-density cherry-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*580/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*580/1e6*p : undefined
+~ Weight = volume × 580 kg/m³
+! Cherry wood weighs about 580 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.32
+birch-wood-weight-calculator|Birch wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of birch wood|weight-of-birch-wood birch-wood-density birch-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*670/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*670/1e6*p : undefined
+~ Weight = volume × 670 kg/m³
+! Birch wood weighs about 670 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.68
+ash-wood-weight-calculator|Ash wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of ash wood|weight-of-ash-wood ash-wood-density ash-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*680/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*680/1e6*p : undefined
+~ Weight = volume × 680 kg/m³
+! Ash wood weighs about 680 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.72
+beech-wood-weight-calculator|Beech wood weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of beech wood|weight-of-beech-wood beech-wood-density beech-wood-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*720/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*720/1e6*p : undefined
+~ Weight = volume × 720 kg/m³
+! Beech wood weighs about 720 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.88
+mahogany-weight-calculator|Mahogany weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of mahogany|weight-of-mahogany mahogany-density mahogany-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*600/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*600/1e6*p : undefined
+~ Weight = volume × 600 kg/m³
+! Mahogany weighs about 600 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.4
+teak-weight-calculator|Teak weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of teak|weight-of-teak teak-density teak-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*660/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*660/1e6*p : undefined
+~ Weight = volume × 660 kg/m³
+! Teak weighs about 660 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.64
+cedar-weight-calculator|Cedar weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of cedar|weight-of-cedar cedar-density cedar-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*380/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*380/1e6*p : undefined
+~ Weight = volume × 380 kg/m³
+! Cedar weighs about 380 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 1.52
+douglas-fir-weight-calculator|Douglas fir weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of Douglas fir|weight-of-douglas-fir douglas-fir-density douglas-fir-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*530/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*530/1e6*p : undefined
+~ Weight = volume × 530 kg/m³
+! Douglas fir weighs about 530 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.12
+spruce-weight-calculator|Spruce weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of spruce|weight-of-spruce spruce-density spruce-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*450/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*450/1e6*p : undefined
+~ Weight = volume × 450 kg/m³
+! Spruce weighs about 450 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 1.8
+poplar-weight-calculator|Poplar weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of poplar|weight-of-poplar poplar-density poplar-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*455/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*455/1e6*p : undefined
+~ Weight = volume × 455 kg/m³
+! Poplar weighs about 455 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 1.82
+balsa-weight-calculator|Balsa weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of balsa|weight-of-balsa balsa-density balsa-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*160/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*160/1e6*p : undefined
+~ Weight = volume × 160 kg/m³
+! Balsa weighs about 160 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 0.64
+ebony-weight-calculator|Ebony weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of ebony|weight-of-ebony ebony-density ebony-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1120/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1120/1e6*p : undefined
+~ Weight = volume × 1120 kg/m³
+! Ebony weighs about 1120 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.48
+bamboo-weight-calculator|Bamboo weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of bamboo|weight-of-bamboo bamboo-density bamboo-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*700/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*700/1e6*p : undefined
+~ Weight = volume × 700 kg/m³
+! Bamboo weighs about 700 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.8
+mdf-board-weight-calculator|MDF board weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of MDF board|weight-of-mdf-board mdf-board-density mdf-board-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*750/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*750/1e6*p : undefined
+~ Weight = volume × 750 kg/m³
+! MDF board weighs about 750 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 3
+particle-board-weight-calculator|Particle board weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of particle board|weight-of-particle-board particle-board-density particle-board-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*650/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*650/1e6*p : undefined
+~ Weight = volume × 650 kg/m³
+! Particle board weighs about 650 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.6
+osb-board-weight-calculator|OSB board weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of OSB board|weight-of-osb-board osb-board-density osb-board-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*640/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*640/1e6*p : undefined
+~ Weight = volume × 640 kg/m³
+! OSB board weighs about 640 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.56
+cork-weight-calculator|Cork weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of cork|weight-of-cork cork-density cork-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*240/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*240/1e6*p : undefined
+~ Weight = volume × 240 kg/m³
+! Cork weighs about 240 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 0.96
+@material-weights.stone-and-glass scale #d97706
+granite-weight-calculator|Granite weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of granite|weight-of-granite granite-density granite-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2700/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2700/1e6*p : undefined
+~ Weight = volume × 2700 kg/m³
+! Granite weighs about 2700 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 10.8
+marble-weight-calculator|Marble weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of marble|weight-of-marble marble-density marble-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2710/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2710/1e6*p : undefined
+~ Weight = volume × 2710 kg/m³
+! Marble weighs about 2710 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 10.84
+sandstone-weight-calculator|Sandstone weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of sandstone|weight-of-sandstone sandstone-density sandstone-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2320/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2320/1e6*p : undefined
+~ Weight = volume × 2320 kg/m³
+! Sandstone weighs about 2320 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 9.28
+slate-weight-calculator|Slate weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of slate|weight-of-slate slate-density slate-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2750/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2750/1e6*p : undefined
+~ Weight = volume × 2750 kg/m³
+! Slate weighs about 2750 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 11
+basalt-weight-calculator|Basalt weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of basalt|weight-of-basalt basalt-density basalt-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*3000/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*3000/1e6*p : undefined
+~ Weight = volume × 3000 kg/m³
+! Basalt weighs about 3000 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 12
+quartz-worktop-weight-calculator|Quartz worktop weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of quartz worktop|weight-of-quartz-worktop quartz-worktop-density quartz-worktop-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2400/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2400/1e6*p : undefined
+~ Weight = volume × 2400 kg/m³
+! Quartz worktop weighs about 2400 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 9.6
+soapstone-weight-calculator|Soapstone weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of soapstone|weight-of-soapstone soapstone-density soapstone-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2850/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2850/1e6*p : undefined
+~ Weight = volume × 2850 kg/m³
+! Soapstone weighs about 2850 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 11.4
+travertine-weight-calculator|Travertine weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of travertine|weight-of-travertine travertine-density travertine-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2500/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2500/1e6*p : undefined
+~ Weight = volume × 2500 kg/m³
+! Travertine weighs about 2500 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 10
+porcelain-weight-calculator|Porcelain weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of porcelain|weight-of-porcelain porcelain-density porcelain-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2400/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2400/1e6*p : undefined
+~ Weight = volume × 2400 kg/m³
+! Porcelain weighs about 2400 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 9.6
+window-glass-weight-calculator|Window glass weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of window glass|weight-of-window-glass window-glass-density window-glass-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2500/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2500/1e6*p : undefined
+~ Weight = volume × 2500 kg/m³
+! Window glass weighs about 2500 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 10
+pyrex-glass-weight-calculator|Pyrex glass weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of Pyrex glass|weight-of-pyrex-glass pyrex-glass-density pyrex-glass-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2230/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2230/1e6*p : undefined
+~ Weight = volume × 2230 kg/m³
+! Pyrex glass weighs about 2230 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.92
+clay-brick-weight-calculator|Clay brick weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of clay brick|weight-of-clay-brick clay-brick-density clay-brick-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1920/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1920/1e6*p : undefined
+~ Weight = volume × 1920 kg/m³
+! Clay brick weighs about 1920 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 7.68
+aerated-concrete-block-weight-calculator|Aerated concrete block weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of aerated concrete block|weight-of-aerated-concrete-block aerated-concrete-block-density aerated-concrete-block-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*600/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*600/1e6*p : undefined
+~ Weight = volume × 600 kg/m³
+! Aerated concrete block weighs about 600 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.4
+plaster-weight-calculator|Plaster weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of plaster|weight-of-plaster plaster-density plaster-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1200/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1200/1e6*p : undefined
+~ Weight = volume × 1200 kg/m³
+! Plaster weighs about 1200 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.8
+@material-weights.plastics-and-more scale #16a34a
+acrylic-sheet-weight-calculator|Acrylic sheet weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of acrylic sheet|weight-of-acrylic-sheet acrylic-sheet-density acrylic-sheet-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1180/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1180/1e6*p : undefined
+~ Weight = volume × 1180 kg/m³
+! Acrylic sheet weighs about 1180 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.72
+polycarbonate-sheet-weight-calculator|Polycarbonate sheet weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of polycarbonate sheet|weight-of-polycarbonate-sheet polycarbonate-sheet-density polycarbonate-sheet-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1200/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1200/1e6*p : undefined
+~ Weight = volume × 1200 kg/m³
+! Polycarbonate sheet weighs about 1200 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.8
+pvc-weight-calculator|PVC weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of PVC|weight-of-pvc pvc-density pvc-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1400/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1400/1e6*p : undefined
+~ Weight = volume × 1400 kg/m³
+! PVC weighs about 1400 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 5.6
+hdpe-plastic-weight-calculator|HDPE plastic weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of HDPE plastic|weight-of-hdpe-plastic hdpe-plastic-density hdpe-plastic-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*955/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*955/1e6*p : undefined
+~ Weight = volume × 955 kg/m³
+! HDPE plastic weighs about 955 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 3.82
+polypropylene-weight-calculator|Polypropylene weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of polypropylene|weight-of-polypropylene polypropylene-density polypropylene-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*905/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*905/1e6*p : undefined
+~ Weight = volume × 905 kg/m³
+! Polypropylene weighs about 905 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 3.62
+nylon-weight-calculator|Nylon weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of nylon|weight-of-nylon nylon-density nylon-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1140/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1140/1e6*p : undefined
+~ Weight = volume × 1140 kg/m³
+! Nylon weighs about 1140 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.56
+ptfe-teflon-weight-calculator|PTFE (Teflon) weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of PTFE (Teflon)|weight-of-ptfe ptfe-density ptfe-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*2200/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*2200/1e6*p : undefined
+~ Weight = volume × 2200 kg/m³
+! PTFE (Teflon) weighs about 2200 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 8.8
+abs-plastic-weight-calculator|ABS plastic weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of ABS plastic|weight-of-abs-plastic abs-plastic-density abs-plastic-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1050/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1050/1e6*p : undefined
+~ Weight = volume × 1050 kg/m³
+! ABS plastic weighs about 1050 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.2
+pla-plastic-weight-calculator|PLA plastic weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of PLA plastic|weight-of-pla-plastic pla-plastic-density pla-plastic-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1240/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1240/1e6*p : undefined
+~ Weight = volume × 1240 kg/m³
+! PLA plastic weighs about 1240 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.96
+petg-plastic-weight-calculator|PETG plastic weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of PETG plastic|weight-of-petg-plastic petg-plastic-density petg-plastic-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1270/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1270/1e6*p : undefined
+~ Weight = volume × 1270 kg/m³
+! PETG plastic weighs about 1270 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 5.08
+epoxy-resin-weight-calculator|Epoxy resin weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of epoxy resin|weight-of-epoxy-resin epoxy-resin-density epoxy-resin-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1150/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1150/1e6*p : undefined
+~ Weight = volume × 1150 kg/m³
+! Epoxy resin weighs about 1150 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.6
+fibreglass-weight-calculator|Fibreglass weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of fibreglass|weight-of-fibreglass fibreglass-density fibreglass-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1850/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1850/1e6*p : undefined
+~ Weight = volume × 1850 kg/m³
+! Fibreglass weighs about 1850 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 7.4
+carbon-fibre-sheet-weight-calculator|Carbon fibre sheet weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of carbon fibre sheet|weight-of-carbon-fibre-sheet carbon-fibre-sheet-density carbon-fibre-sheet-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1600/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1600/1e6*p : undefined
+~ Weight = volume × 1600 kg/m³
+! Carbon fibre sheet weighs about 1600 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 6.4
+kevlar-sheet-weight-calculator|Kevlar sheet weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of Kevlar sheet|weight-of-kevlar-sheet kevlar-sheet-density kevlar-sheet-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1380/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1380/1e6*p : undefined
+~ Weight = volume × 1380 kg/m³
+! Kevlar sheet weighs about 1380 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 5.52
+rubber-weight-calculator|Rubber weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of rubber|weight-of-rubber rubber-density rubber-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1100/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1100/1e6*p : undefined
+~ Weight = volume × 1100 kg/m³
+! Rubber weighs about 1100 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.4
+silicone-rubber-weight-calculator|Silicone rubber weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of silicone rubber|weight-of-silicone-rubber silicone-rubber-density silicone-rubber-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*1150/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*1150/1e6*p : undefined
+~ Weight = volume × 1150 kg/m³
+! Silicone rubber weighs about 1150 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 4.6
+styrofoam-weight-calculator|Styrofoam weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of Styrofoam|weight-of-styrofoam styrofoam-density styrofoam-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*30/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*30/1e6*p : undefined
+~ Weight = volume × 30 kg/m³
+! Styrofoam weighs about 30 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 0.12
+memory-foam-weight-calculator|Memory foam weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of memory foam|weight-of-memory-foam memory-foam-density memory-foam-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*64/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*64/1e6*p : undefined
+~ Weight = volume × 64 kg/m³
+! Memory foam weighs about 64 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 0.256
+beeswax-weight-calculator|Beeswax weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of beeswax|weight-of-beeswax beeswax-density beeswax-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*960/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*960/1e6*p : undefined
+~ Weight = volume × 960 kg/m³
+! Beeswax weighs about 960 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 3.84
+ice-weight-calculator|Ice weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of ice|weight-of-ice ice-density ice-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*917/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*917/1e6*p : undefined
+~ Weight = volume × 917 kg/m³
+! Ice weighs about 917 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 3.668
+leather-weight-calculator|Leather weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of leather|weight-of-leather leather-density leather-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*860/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*860/1e6*p : undefined
+~ Weight = volume × 860 kg/m³
+! Leather weighs about 860 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 3.44
+cardboard-weight-calculator|Cardboard weight calculator|Find the weight of a sheet, block, bar, pipe or ball made of cardboard|weight-of-cardboard cardboard-density cardboard-weight
+k Shape {Sheet or block:0|Round bar:1|Pipe:2|Ball:3}; l Length [cm] 100; w Width, or outside width if round [cm] 20; t Thickness, or pipe wall [cm] 2; n Pieces 1; p? Price of a kilo [$] 5
+: v = [l*w*t, PI/4*w^2*l, PI*max(0,w-t)*t*l, PI/6*w^3][k]
+W Weight [kg] = v*n*690/1e6
+V Volume [cm³] = v*n
+c Price [$] = p>0 ? v*n*690/1e6*p : undefined
+~ Weight = volume × 690 kg/m³
+! Cardboard weighs about 690 kg a cubic metre. Mixes and moisture change this a little. A ball only needs its width.
+? 2.76
+@material-weights.liquids scale #dc2626
+water-weight-calculator|Water weight calculator|Turn litres of water into kilograms, or kilograms into litres|weight-of-water water-density water-weight water-liters-to-kg water-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.998
+G Weight of a US gallon [kg] = 3.778
+L Your weight in litres [L] = w>0 ? w/0.998 : undefined
+f Next to water = "The same"
+~ Weight = litres × 0.998
+! Water weighs about 0.998 kg a litre near room temperature.
+? 9.98
+sea-water-weight-calculator|Sea water weight calculator|Turn litres of sea water into kilograms, or kilograms into litres|weight-of-sea-water sea-water-density sea-water-weight sea-water-liters-to-kg sea-water-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.025
+G Weight of a US gallon [kg] = 3.88
+L Your weight in litres [L] = w>0 ? w/1.025 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.025
+! Sea water weighs about 1.025 kg a litre near room temperature.
+? 10.25
+milk-weight-calculator|Milk weight calculator|Turn litres of milk into kilograms, or kilograms into litres|weight-of-milk milk-density milk-weight milk-liters-to-kg milk-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.03
+G Weight of a US gallon [kg] = 3.899
+L Your weight in litres [L] = w>0 ? w/1.03 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.03
+! Milk weighs about 1.03 kg a litre near room temperature.
+? 10.3
+honey-weight-calculator|Honey weight calculator|Turn litres of honey into kilograms, or kilograms into litres|weight-of-honey honey-density honey-weight honey-liters-to-kg honey-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.42
+G Weight of a US gallon [kg] = 5.375
+L Your weight in litres [L] = w>0 ? w/1.42 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.42
+! Honey weighs about 1.42 kg a litre near room temperature.
+? 14.2
+olive-oil-weight-calculator|Olive oil weight calculator|Turn litres of olive oil into kilograms, or kilograms into litres|weight-of-olive-oil olive-oil-density olive-oil-weight olive-oil-liters-to-kg olive-oil-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.915
+G Weight of a US gallon [kg] = 3.464
+L Your weight in litres [L] = w>0 ? w/0.915 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.915
+! Olive oil weighs about 0.915 kg a litre near room temperature.
+? 9.15
+vegetable-oil-weight-calculator|Vegetable oil weight calculator|Turn litres of vegetable oil into kilograms, or kilograms into litres|weight-of-vegetable-oil vegetable-oil-density vegetable-oil-weight vegetable-oil-liters-to-kg vegetable-oil-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.92
+G Weight of a US gallon [kg] = 3.483
+L Your weight in litres [L] = w>0 ? w/0.92 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.92
+! Vegetable oil weighs about 0.92 kg a litre near room temperature.
+? 9.2
+motor-oil-weight-calculator|Motor oil weight calculator|Turn litres of motor oil into kilograms, or kilograms into litres|weight-of-motor-oil motor-oil-density motor-oil-weight motor-oil-liters-to-kg motor-oil-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.87
+G Weight of a US gallon [kg] = 3.293
+L Your weight in litres [L] = w>0 ? w/0.87 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.87
+! Motor oil weighs about 0.87 kg a litre near room temperature.
+? 8.7
+petrol-weight-calculator|Petrol weight calculator|Turn litres of petrol into kilograms, or kilograms into litres|weight-of-petrol petrol-density petrol-weight petrol-liters-to-kg petrol-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.745
+G Weight of a US gallon [kg] = 2.82
+L Your weight in litres [L] = w>0 ? w/0.745 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.745
+! Petrol weighs about 0.745 kg a litre near room temperature.
+? 7.45
+diesel-weight-calculator|Diesel weight calculator|Turn litres of diesel into kilograms, or kilograms into litres|weight-of-diesel diesel-density diesel-weight diesel-liters-to-kg diesel-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.835
+G Weight of a US gallon [kg] = 3.161
+L Your weight in litres [L] = w>0 ? w/0.835 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.835
+! Diesel weighs about 0.835 kg a litre near room temperature.
+? 8.35
+kerosene-weight-calculator|Kerosene weight calculator|Turn litres of kerosene into kilograms, or kilograms into litres|weight-of-kerosene kerosene-density kerosene-weight kerosene-liters-to-kg kerosene-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.81
+G Weight of a US gallon [kg] = 3.066
+L Your weight in litres [L] = w>0 ? w/0.81 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.81
+! Kerosene weighs about 0.81 kg a litre near room temperature.
+? 8.1
+jet-fuel-weight-calculator|Jet fuel weight calculator|Turn litres of jet fuel into kilograms, or kilograms into litres|weight-of-jet-fuel jet-fuel-density jet-fuel-weight jet-fuel-liters-to-kg jet-fuel-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.804
+G Weight of a US gallon [kg] = 3.043
+L Your weight in litres [L] = w>0 ? w/0.804 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.804
+! Jet fuel weighs about 0.804 kg a litre near room temperature.
+? 8.04
+heating-oil-weight-calculator|Heating oil weight calculator|Turn litres of heating oil into kilograms, or kilograms into litres|weight-of-heating-oil heating-oil-density heating-oil-weight heating-oil-liters-to-kg heating-oil-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.85
+G Weight of a US gallon [kg] = 3.218
+L Your weight in litres [L] = w>0 ? w/0.85 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.85
+! Heating oil weighs about 0.85 kg a litre near room temperature.
+? 8.5
+liquid-propane-weight-calculator|Liquid propane weight calculator|Turn litres of liquid propane into kilograms, or kilograms into litres|weight-of-liquid-propane liquid-propane-density liquid-propane-weight liquid-propane-liters-to-kg liquid-propane-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.493
+G Weight of a US gallon [kg] = 1.866
+L Your weight in litres [L] = w>0 ? w/0.493 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.493
+! Liquid propane weighs about 0.493 kg a litre near room temperature (kept cold as a liquid).
+? 4.93
+ethanol-weight-calculator|Ethanol weight calculator|Turn litres of ethanol into kilograms, or kilograms into litres|weight-of-ethanol ethanol-density ethanol-weight ethanol-liters-to-kg ethanol-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.789
+G Weight of a US gallon [kg] = 2.987
+L Your weight in litres [L] = w>0 ? w/0.789 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.789
+! Ethanol weighs about 0.789 kg a litre near room temperature.
+? 7.89
+methanol-weight-calculator|Methanol weight calculator|Turn litres of methanol into kilograms, or kilograms into litres|weight-of-methanol methanol-density methanol-weight methanol-liters-to-kg methanol-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.792
+G Weight of a US gallon [kg] = 2.998
+L Your weight in litres [L] = w>0 ? w/0.792 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.792
+! Methanol weighs about 0.792 kg a litre near room temperature.
+? 7.92
+isopropyl-alcohol-weight-calculator|Isopropyl alcohol weight calculator|Turn litres of isopropyl alcohol into kilograms, or kilograms into litres|weight-of-isopropyl-alcohol isopropyl-alcohol-density isopropyl-alcohol-weight isopropyl-alcohol-liters-to-kg isopropyl-alcohol-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.786
+G Weight of a US gallon [kg] = 2.975
+L Your weight in litres [L] = w>0 ? w/0.786 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.786
+! Isopropyl alcohol weighs about 0.786 kg a litre near room temperature.
+? 7.86
+acetone-weight-calculator|Acetone weight calculator|Turn litres of acetone into kilograms, or kilograms into litres|weight-of-acetone acetone-density acetone-weight acetone-liters-to-kg acetone-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.784
+G Weight of a US gallon [kg] = 2.968
+L Your weight in litres [L] = w>0 ? w/0.784 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.784
+! Acetone weighs about 0.784 kg a litre near room temperature.
+? 7.84
+glycerine-weight-calculator|Glycerine weight calculator|Turn litres of glycerine into kilograms, or kilograms into litres|weight-of-glycerine glycerine-density glycerine-weight glycerine-liters-to-kg glycerine-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.261
+G Weight of a US gallon [kg] = 4.773
+L Your weight in litres [L] = w>0 ? w/1.261 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.261
+! Glycerine weighs about 1.261 kg a litre near room temperature.
+? 12.61
+antifreeze-ethylene-glycol-weight-calculator|Antifreeze (ethylene glycol) weight calculator|Turn litres of antifreeze (ethylene glycol) into kilograms, or kilograms into litres|weight-of-antifreeze antifreeze-density antifreeze-weight antifreeze-liters-to-kg antifreeze-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.113
+G Weight of a US gallon [kg] = 4.213
+L Your weight in litres [L] = w>0 ? w/1.113 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.113
+! Antifreeze (ethylene glycol) weighs about 1.113 kg a litre near room temperature.
+? 11.13
+mercury-weight-calculator|Mercury weight calculator|Turn litres of mercury into kilograms, or kilograms into litres|weight-of-mercury mercury-density mercury-weight mercury-liters-to-kg mercury-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*13.534
+G Weight of a US gallon [kg] = 51.23
+L Your weight in litres [L] = w>0 ? w/13.534 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 13.534
+! Mercury weighs about 13.534 kg a litre near room temperature.
+? 135.34
+beer-weight-calculator|Beer weight calculator|Turn litres of beer into kilograms, or kilograms into litres|weight-of-beer beer-density beer-weight beer-liters-to-kg beer-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.01
+G Weight of a US gallon [kg] = 3.823
+L Your weight in litres [L] = w>0 ? w/1.01 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.01
+! Beer weighs about 1.01 kg a litre near room temperature.
+? 10.1
+wine-weight-calculator|Wine weight calculator|Turn litres of wine into kilograms, or kilograms into litres|weight-of-wine wine-density wine-weight wine-liters-to-kg wine-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.99
+G Weight of a US gallon [kg] = 3.748
+L Your weight in litres [L] = w>0 ? w/0.99 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.99
+! Wine weighs about 0.99 kg a litre near room temperature.
+? 9.9
+crude-oil-weight-calculator|Crude oil weight calculator|Turn litres of crude oil into kilograms, or kilograms into litres|weight-of-crude-oil crude-oil-density crude-oil-weight crude-oil-liters-to-kg crude-oil-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.87
+G Weight of a US gallon [kg] = 3.293
+L Your weight in litres [L] = w>0 ? w/0.87 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.87
+! Crude oil weighs about 0.87 kg a litre near room temperature.
+? 8.7
+liquid-nitrogen-weight-calculator|Liquid nitrogen weight calculator|Turn litres of liquid nitrogen into kilograms, or kilograms into litres|weight-of-liquid-nitrogen liquid-nitrogen-density liquid-nitrogen-weight liquid-nitrogen-liters-to-kg liquid-nitrogen-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.807
+G Weight of a US gallon [kg] = 3.055
+L Your weight in litres [L] = w>0 ? w/0.807 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.807
+! Liquid nitrogen weighs about 0.807 kg a litre near room temperature (kept cold as a liquid).
+? 8.07
+liquid-oxygen-weight-calculator|Liquid oxygen weight calculator|Turn litres of liquid oxygen into kilograms, or kilograms into litres|weight-of-liquid-oxygen liquid-oxygen-density liquid-oxygen-weight liquid-oxygen-liters-to-kg liquid-oxygen-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.141
+G Weight of a US gallon [kg] = 4.319
+L Your weight in litres [L] = w>0 ? w/1.141 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.141
+! Liquid oxygen weighs about 1.141 kg a litre near room temperature (kept cold as a liquid).
+? 11.41
+liquid-hydrogen-weight-calculator|Liquid hydrogen weight calculator|Turn litres of liquid hydrogen into kilograms, or kilograms into litres|weight-of-liquid-hydrogen liquid-hydrogen-density liquid-hydrogen-weight liquid-hydrogen-liters-to-kg liquid-hydrogen-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*0.0708
+G Weight of a US gallon [kg] = 0.268
+L Your weight in litres [L] = w>0 ? w/0.0708 : undefined
+f Next to water = "Floats on water"
+~ Weight = litres × 0.0708
+! Liquid hydrogen weighs about 0.0708 kg a litre near room temperature (kept cold as a liquid).
+? 0.708
+wall-paint-weight-calculator|Wall paint weight calculator|Turn litres of wall paint into kilograms, or kilograms into litres|weight-of-wall-paint wall-paint-density wall-paint-weight wall-paint-liters-to-kg wall-paint-kg-to-liters
+v Amount [L] 10; w? Or a weight you have [kg] 10
+W Weight [kg] = v*1.3
+G Weight of a US gallon [kg] = 4.921
+L Your weight in litres [L] = w>0 ? w/1.3 : undefined
+f Next to water = "Sinks in water"
+~ Weight = litres × 1.3
+! Wall paint weighs about 1.3 kg a litre near room temperature.
+? 13
+@material-weights.loose-materials scale #7c3aed
+topsoil-weight-calculator|Topsoil weight calculator|Find the weight of a pile or bed of topsoil, or the space it takes|weight-of-topsoil topsoil-density topsoil-weight topsoil-tonnage topsoil-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1200
+V Volume [m³] = v
+B Bags = ceil(v*1200/b)
+~ Weight = volume × 1200 kg/m³
+! Loose topsoil weighs about 1200 kg a cubic metre. Water and packing change this.
+? 756
+compost-weight-calculator|Compost weight calculator|Find the weight of a pile or bed of compost, or the space it takes|weight-of-compost compost-density compost-weight compost-tonnage
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*600
+V Volume [m³] = v
+B Bags = ceil(v*600/b)
+~ Weight = volume × 600 kg/m³
+! Loose compost weighs about 600 kg a cubic metre. Water and packing change this.
+? 378
+wet-clay-weight-calculator|Wet clay weight calculator|Find the weight of a pile or bed of wet clay, or the space it takes|weight-of-wet-clay wet-clay-density wet-clay-weight wet-clay-tonnage wet-clay-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1760
+V Volume [m³] = v
+B Bags = ceil(v*1760/b)
+~ Weight = volume × 1760 kg/m³
+! Loose wet clay weighs about 1760 kg a cubic metre. Water and packing change this.
+? 1108.8
+dry-sand-weight-calculator|Dry sand weight calculator|Find the weight of a pile or bed of dry sand, or the space it takes|weight-of-dry-sand dry-sand-density dry-sand-weight dry-sand-tonnage dry-sand-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1600
+V Volume [m³] = v
+B Bags = ceil(v*1600/b)
+~ Weight = volume × 1600 kg/m³
+! Loose dry sand weighs about 1600 kg a cubic metre. Water and packing change this.
+? 1008
+wet-sand-weight-calculator|Wet sand weight calculator|Find the weight of a pile or bed of wet sand, or the space it takes|weight-of-wet-sand wet-sand-density wet-sand-weight wet-sand-tonnage wet-sand-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1920
+V Volume [m³] = v
+B Bags = ceil(v*1920/b)
+~ Weight = volume × 1920 kg/m³
+! Loose wet sand weighs about 1920 kg a cubic metre. Water and packing change this.
+? 1209.6
+cement-powder-weight-calculator|Cement powder weight calculator|Find the weight of a pile or bed of cement powder, or the space it takes|weight-of-cement-powder cement-powder-density cement-powder-weight cement-powder-tonnage cement-powder-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1440
+V Volume [m³] = v
+B Bags = ceil(v*1440/b)
+~ Weight = volume × 1440 kg/m³
+! Loose cement powder weighs about 1440 kg a cubic metre. Water and packing change this.
+? 907.2
+wood-chips-weight-calculator|Wood chips weight calculator|Find the weight of a pile or bed of wood chips, or the space it takes|weight-of-wood-chips wood-chips-density wood-chips-weight wood-chips-tonnage wood-chips-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*350
+V Volume [m³] = v
+B Bags = ceil(v*350/b)
+~ Weight = volume × 350 kg/m³
+! Loose wood chips weighs about 350 kg a cubic metre. Water and packing change this.
+? 220.5
+sawdust-weight-calculator|Sawdust weight calculator|Find the weight of a pile or bed of sawdust, or the space it takes|weight-of-sawdust sawdust-density sawdust-weight sawdust-tonnage sawdust-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*210
+V Volume [m³] = v
+B Bags = ceil(v*210/b)
+~ Weight = volume × 210 kg/m³
+! Loose sawdust weighs about 210 kg a cubic metre. Water and packing change this.
+? 132.3
+bark-mulch-weight-calculator|Bark mulch weight calculator|Find the weight of a pile or bed of bark mulch, or the space it takes|weight-of-bark-mulch bark-mulch-density bark-mulch-weight bark-mulch-tonnage bark-mulch-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*400
+V Volume [m³] = v
+B Bags = ceil(v*400/b)
+~ Weight = volume × 400 kg/m³
+! Loose bark mulch weighs about 400 kg a cubic metre. Water and packing change this.
+? 252
+fresh-snow-weight-calculator|Fresh snow weight calculator|Find the weight of a pile or bed of fresh snow, or the space it takes|weight-of-fresh-snow fresh-snow-density fresh-snow-weight fresh-snow-tonnage fresh-snow-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*100
+V Volume [m³] = v
+B Bags = ceil(v*100/b)
+~ Weight = volume × 100 kg/m³
+! Loose fresh snow weighs about 100 kg a cubic metre. Water and packing change this.
+? 63
+packed-snow-weight-calculator|Packed snow weight calculator|Find the weight of a pile or bed of packed snow, or the space it takes|weight-of-packed-snow packed-snow-density packed-snow-weight packed-snow-tonnage packed-snow-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*400
+V Volume [m³] = v
+B Bags = ceil(v*400/b)
+~ Weight = volume × 400 kg/m³
+! Loose packed snow weighs about 400 kg a cubic metre. Water and packing change this.
+? 252
+coal-weight-calculator|Coal weight calculator|Find the weight of a pile or bed of coal, or the space it takes|weight-of-coal coal-density coal-weight coal-tonnage coal-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*830
+V Volume [m³] = v
+B Bags = ceil(v*830/b)
+~ Weight = volume × 830 kg/m³
+! Loose coal weighs about 830 kg a cubic metre. Water and packing change this.
+? 522.9
+charcoal-weight-calculator|Charcoal weight calculator|Find the weight of a pile or bed of charcoal, or the space it takes|weight-of-charcoal charcoal-density charcoal-weight charcoal-tonnage charcoal-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*250
+V Volume [m³] = v
+B Bags = ceil(v*250/b)
+~ Weight = volume × 250 kg/m³
+! Loose charcoal weighs about 250 kg a cubic metre. Water and packing change this.
+? 157.5
+wood-pellets-weight-calculator|Wood pellets weight calculator|Find the weight of a pile or bed of wood pellets, or the space it takes|weight-of-wood-pellets wood-pellets-density wood-pellets-weight wood-pellets-tonnage wood-pellets-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*650
+V Volume [m³] = v
+B Bags = ceil(v*650/b)
+~ Weight = volume × 650 kg/m³
+! Loose wood pellets weighs about 650 kg a cubic metre. Water and packing change this.
+? 409.5
+ash-weight-calculator|Ash weight calculator|Find the weight of a pile or bed of ash, or the space it takes|weight-of-ash ash-density ash-weight ash-tonnage ash-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*600
+V Volume [m³] = v
+B Bags = ceil(v*600/b)
+~ Weight = volume × 600 kg/m³
+! Loose ash weighs about 600 kg a cubic metre. Water and packing change this.
+? 378
+road-salt-weight-calculator|Road salt weight calculator|Find the weight of a pile or bed of road salt, or the space it takes|weight-of-road-salt road-salt-density road-salt-weight road-salt-tonnage road-salt-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1200
+V Volume [m³] = v
+B Bags = ceil(v*1200/b)
+~ Weight = volume × 1200 kg/m³
+! Loose road salt weighs about 1200 kg a cubic metre. Water and packing change this.
+? 756
+table-salt-weight-calculator|Table salt weight calculator|Find the weight of a pile or bed of table salt, or the space it takes|weight-of-table-salt table-salt-density table-salt-weight table-salt-tonnage table-salt-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1217
+V Volume [m³] = v
+B Bags = ceil(v*1217/b)
+~ Weight = volume × 1217 kg/m³
+! Loose table salt weighs about 1217 kg a cubic metre. Water and packing change this.
+? 766.71
+sugar-weight-calculator|Sugar weight calculator|Find the weight of a pile or bed of sugar, or the space it takes|weight-of-sugar sugar-density sugar-weight sugar-tonnage sugar-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*850
+V Volume [m³] = v
+B Bags = ceil(v*850/b)
+~ Weight = volume × 850 kg/m³
+! Loose sugar weighs about 850 kg a cubic metre. Water and packing change this.
+? 535.5
+flour-weight-calculator|Flour weight calculator|Find the weight of a pile or bed of flour, or the space it takes|weight-of-flour flour-density flour-weight flour-tonnage flour-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*593
+V Volume [m³] = v
+B Bags = ceil(v*593/b)
+~ Weight = volume × 593 kg/m³
+! Loose flour weighs about 593 kg a cubic metre. Water and packing change this.
+? 373.59
+wheat-grain-weight-calculator|Wheat grain weight calculator|Find the weight of a pile or bed of wheat grain, or the space it takes|weight-of-wheat-grain wheat-grain-density wheat-grain-weight wheat-grain-tonnage wheat-grain-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*770
+V Volume [m³] = v
+B Bags = ceil(v*770/b)
+~ Weight = volume × 770 kg/m³
+! Loose wheat grain weighs about 770 kg a cubic metre. Water and packing change this.
+? 485.1
+maize-grain-weight-calculator|Maize grain weight calculator|Find the weight of a pile or bed of maize grain, or the space it takes|weight-of-maize-grain maize-grain-density maize-grain-weight maize-grain-tonnage maize-grain-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*720
+V Volume [m³] = v
+B Bags = ceil(v*720/b)
+~ Weight = volume × 720 kg/m³
+! Loose maize grain weighs about 720 kg a cubic metre. Water and packing change this.
+? 453.6
+rice-weight-calculator|Rice weight calculator|Find the weight of a pile or bed of rice, or the space it takes|weight-of-rice rice-density rice-weight rice-tonnage rice-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*850
+V Volume [m³] = v
+B Bags = ceil(v*850/b)
+~ Weight = volume × 850 kg/m³
+! Loose rice weighs about 850 kg a cubic metre. Water and packing change this.
+? 535.5
+coffee-beans-weight-calculator|Coffee beans weight calculator|Find the weight of a pile or bed of coffee beans, or the space it takes|weight-of-coffee-beans coffee-beans-density coffee-beans-weight coffee-beans-tonnage coffee-beans-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*430
+V Volume [m³] = v
+B Bags = ceil(v*430/b)
+~ Weight = volume × 430 kg/m³
+! Loose coffee beans weighs about 430 kg a cubic metre. Water and packing change this.
+? 270.9
+potatoes-weight-calculator|Potatoes weight calculator|Find the weight of a pile or bed of potatoes, or the space it takes|weight-of-potatoes potatoes-density potatoes-weight potatoes-tonnage potatoes-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*670
+V Volume [m³] = v
+B Bags = ceil(v*670/b)
+~ Weight = volume × 670 kg/m³
+! Loose potatoes weighs about 670 kg a cubic metre. Water and packing change this.
+? 422.1
+demolition-rubble-weight-calculator|Demolition rubble weight calculator|Find the weight of a pile or bed of demolition rubble, or the space it takes|weight-of-demolition-rubble demolition-rubble-density demolition-rubble-weight demolition-rubble-tonnage demolition-rubble-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*1400
+V Volume [m³] = v
+B Bags = ceil(v*1400/b)
+~ Weight = volume × 1400 kg/m³
+! Loose demolition rubble weighs about 1400 kg a cubic metre. Water and packing change this.
+? 882
+hay-bales-weight-calculator|Hay bales weight calculator|Find the weight of a pile or bed of hay bales, or the space it takes|weight-of-hay-bales hay-bales-density hay-bales-weight hay-bales-tonnage hay-bales-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*150
+V Volume [m³] = v
+B Bags = ceil(v*150/b)
+~ Weight = volume × 150 kg/m³
+! Loose hay bales weighs about 150 kg a cubic metre. Water and packing change this.
+? 94.5
+straw-bales-weight-calculator|Straw bales weight calculator|Find the weight of a pile or bed of straw bales, or the space it takes|weight-of-straw-bales straw-bales-density straw-bales-weight straw-bales-tonnage straw-bales-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*100
+V Volume [m³] = v
+B Bags = ceil(v*100/b)
+~ Weight = volume × 100 kg/m³
+! Loose straw bales weighs about 100 kg a cubic metre. Water and packing change this.
+? 63
+perlite-weight-calculator|Perlite weight calculator|Find the weight of a pile or bed of perlite, or the space it takes|weight-of-perlite perlite-density perlite-weight perlite-tonnage perlite-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*100
+V Volume [m³] = v
+B Bags = ceil(v*100/b)
+~ Weight = volume × 100 kg/m³
+! Loose perlite weighs about 100 kg a cubic metre. Water and packing change this.
+? 63
+vermiculite-weight-calculator|Vermiculite weight calculator|Find the weight of a pile or bed of vermiculite, or the space it takes|weight-of-vermiculite vermiculite-density vermiculite-weight vermiculite-tonnage vermiculite-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*120
+V Volume [m³] = v
+B Bags = ceil(v*120/b)
+~ Weight = volume × 120 kg/m³
+! Loose vermiculite weighs about 120 kg a cubic metre. Water and packing change this.
+? 75.6
+peat-moss-weight-calculator|Peat moss weight calculator|Find the weight of a pile or bed of peat moss, or the space it takes|weight-of-peat-moss peat-moss-density peat-moss-weight peat-moss-tonnage peat-moss-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*200
+V Volume [m³] = v
+B Bags = ceil(v*200/b)
+~ Weight = volume × 200 kg/m³
+! Loose peat moss weighs about 200 kg a cubic metre. Water and packing change this.
+? 126
+lava-rock-weight-calculator|Lava rock weight calculator|Find the weight of a pile or bed of lava rock, or the space it takes|weight-of-lava-rock lava-rock-density lava-rock-weight lava-rock-tonnage lava-rock-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*800
+V Volume [m³] = v
+B Bags = ceil(v*800/b)
+~ Weight = volume × 800 kg/m³
+! Loose lava rock weighs about 800 kg a cubic metre. Water and packing change this.
+? 504
+lime-powder-weight-calculator|Lime powder weight calculator|Find the weight of a pile or bed of lime powder, or the space it takes|weight-of-lime-powder lime-powder-density lime-powder-weight lime-powder-tonnage lime-powder-calculator
+l Length [m] 3; w Width [m] 2; h Depth [cm] 10; g Extra for loss [%] 5; b Bag size [kg] 20
+: v = l*w*h/100*(1+g/100)
+W Weight [kg] = v*560
+V Volume [m³] = v
+B Bags = ceil(v*560/b)
+~ Weight = volume × 560 kg/m³
+! Loose lime powder weighs about 560 kg a cubic metre. Water and packing change this.
+? 352.8

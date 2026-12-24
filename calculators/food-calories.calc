@@ -1,0 +1,2765 @@
+// Written by a script from a table of published values, one tool a line.
+@food-calories.fruit heart #d97706
+apple-calories|Apple calories|Find the calories, protein, carbs and fat in apple|calories-in-apple apple-nutrition how-many-calories-in-apple
+n How many 1; m Measure {Medium apple, 182 g:182|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*52/100
+P Protein [g] = g*0.3/100
+C Carbs [g] = g*13.8/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*2.4/100
+w Walking that burns it, at 70 kg [min] = g*52/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium apple, 182 g",182],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.52),num(r[1]*0.003,3)]))
+~ Calories = grams × 52 ÷ 100
+! Apple has about 52 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 94.64
+banana-calories|Banana calories|Find the calories, protein, carbs and fat in banana|calories-in-banana banana-nutrition how-many-calories-in-banana
+n How many 1; m Measure {Medium banana, 118 g:118|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*89/100
+P Protein [g] = g*1.1/100
+C Carbs [g] = g*22.8/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*2.6/100
+w Walking that burns it, at 70 kg [min] = g*89/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium banana, 118 g",118],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.89),num(r[1]*0.011,3)]))
+~ Calories = grams × 89 ÷ 100
+! Banana has about 89 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 105.02
+orange-calories|Orange calories|Find the calories, protein, carbs and fat in orange|calories-in-orange orange-nutrition how-many-calories-in-orange
+n How many 1; m Measure {Medium orange, 131 g:131|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*47/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*11.8/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*2.4/100
+w Walking that burns it, at 70 kg [min] = g*47/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium orange, 131 g",131],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.47),num(r[1]*0.009,3)]))
+~ Calories = grams × 47 ÷ 100
+! Orange has about 47 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 61.57
+mango-calories|Mango calories|Find the calories, protein, carbs and fat in mango|calories-in-mango mango-nutrition how-many-calories-in-mango
+n How many 1; m Measure {Mango without the stone, 336 g:336|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*60/100
+P Protein [g] = g*0.8/100
+C Carbs [g] = g*15/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*1.6/100
+w Walking that burns it, at 70 kg [min] = g*60/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Mango without the stone, 336 g",336],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.6),num(r[1]*0.008,3)]))
+~ Calories = grams × 60 ÷ 100
+! Mango has about 60 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 201.6
+grape-calories|Grape calories|Find the calories, protein, carbs and fat in grape|calories-in-grape grape-nutrition how-many-calories-in-grape
+n How many 1; m Measure {Cup, 151 g:151|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*69/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*18.1/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*0.9/100
+w Walking that burns it, at 70 kg [min] = g*69/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 151 g",151],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.69),num(r[1]*0.007,3)]))
+~ Calories = grams × 69 ÷ 100
+! Grape has about 69 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 104.19
+strawberry-calories|Strawberry calories|Find the calories, protein, carbs and fat in strawberry|calories-in-strawberry strawberry-nutrition how-many-calories-in-strawberry
+n How many 1; m Measure {Medium strawberry, 12 g:12|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*32/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*7.7/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*2/100
+w Walking that burns it, at 70 kg [min] = g*32/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium strawberry, 12 g",12],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.32),num(r[1]*0.007,3)]))
+~ Calories = grams × 32 ÷ 100
+! Strawberry has about 32 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 3.84
+blueberry-calories|Blueberry calories|Find the calories, protein, carbs and fat in blueberry|calories-in-blueberry blueberry-nutrition how-many-calories-in-blueberry
+n How many 1; m Measure {Cup, 148 g:148|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*57/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*14.5/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*2.4/100
+w Walking that burns it, at 70 kg [min] = g*57/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 148 g",148],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.57),num(r[1]*0.007,3)]))
+~ Calories = grams × 57 ÷ 100
+! Blueberry has about 57 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 84.36
+raspberry-calories|Raspberry calories|Find the calories, protein, carbs and fat in raspberry|calories-in-raspberry raspberry-nutrition how-many-calories-in-raspberry
+n How many 1; m Measure {Cup, 123 g:123|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*52/100
+P Protein [g] = g*1.2/100
+C Carbs [g] = g*11.9/100
+F Fat [g] = g*0.7/100
+f Fibre [g] = g*6.5/100
+w Walking that burns it, at 70 kg [min] = g*52/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 123 g",123],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.52),num(r[1]*0.012,3)]))
+~ Calories = grams × 52 ÷ 100
+! Raspberry has about 52 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 63.96
+blackberry-calories|Blackberry calories|Find the calories, protein, carbs and fat in blackberry|calories-in-blackberry blackberry-nutrition how-many-calories-in-blackberry
+n How many 1; m Measure {Cup, 144 g:144|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*43/100
+P Protein [g] = g*1.4/100
+C Carbs [g] = g*9.6/100
+F Fat [g] = g*0.5/100
+f Fibre [g] = g*5.3/100
+w Walking that burns it, at 70 kg [min] = g*43/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 144 g",144],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.43),num(r[1]*0.014,3)]))
+~ Calories = grams × 43 ÷ 100
+! Blackberry has about 43 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 61.92
+cherry-calories|Cherry calories|Find the calories, protein, carbs and fat in cherry|calories-in-cherry cherry-nutrition how-many-calories-in-cherry
+n How many 1; m Measure {Cherry, 8.2 g:8.2|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*63/100
+P Protein [g] = g*1.1/100
+C Carbs [g] = g*16/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*2.1/100
+w Walking that burns it, at 70 kg [min] = g*63/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cherry, 8.2 g",8.2],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.63),num(r[1]*0.011,3)]))
+~ Calories = grams × 63 ÷ 100
+! Cherry has about 63 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 5.166
+pineapple-calories|Pineapple calories|Find the calories, protein, carbs and fat in pineapple|calories-in-pineapple pineapple-nutrition how-many-calories-in-pineapple
+n How many 1; m Measure {Cup of chunks, 165 g:165|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*50/100
+P Protein [g] = g*0.5/100
+C Carbs [g] = g*13.1/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.4/100
+w Walking that burns it, at 70 kg [min] = g*50/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of chunks, 165 g",165],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.5),num(r[1]*0.005,3)]))
+~ Calories = grams × 50 ÷ 100
+! Pineapple has about 50 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 82.5
+watermelon-calories|Watermelon calories|Find the calories, protein, carbs and fat in watermelon|calories-in-watermelon watermelon-nutrition how-many-calories-in-watermelon
+n How many 1; m Measure {Wedge, 286 g:286|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*30/100
+P Protein [g] = g*0.6/100
+C Carbs [g] = g*7.6/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*0.4/100
+w Walking that burns it, at 70 kg [min] = g*30/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Wedge, 286 g",286],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.3),num(r[1]*0.006,3)]))
+~ Calories = grams × 30 ÷ 100
+! Watermelon has about 30 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 85.8
+cantaloupe-melon-calories|Cantaloupe melon calories|Find the calories, protein, carbs and fat in cantaloupe melon|calories-in-cantaloupe-melon cantaloupe-melon-nutrition how-many-calories-in-cantaloupe-melon
+n How many 1; m Measure {Cup of cubes, 160 g:160|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*34/100
+P Protein [g] = g*0.8/100
+C Carbs [g] = g*8.2/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*0.9/100
+w Walking that burns it, at 70 kg [min] = g*34/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of cubes, 160 g",160],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.34),num(r[1]*0.008,3)]))
+~ Calories = grams × 34 ÷ 100
+! Cantaloupe melon has about 34 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 54.4
+honeydew-melon-calories|Honeydew melon calories|Find the calories, protein, carbs and fat in honeydew melon|calories-in-honeydew-melon honeydew-melon-nutrition how-many-calories-in-honeydew-melon
+n How many 1; m Measure {Cup of cubes, 170 g:170|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*36/100
+P Protein [g] = g*0.5/100
+C Carbs [g] = g*9.1/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0.8/100
+w Walking that burns it, at 70 kg [min] = g*36/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of cubes, 170 g",170],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.36),num(r[1]*0.005,3)]))
+~ Calories = grams × 36 ÷ 100
+! Honeydew melon has about 36 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 61.2
+peach-calories|Peach calories|Find the calories, protein, carbs and fat in peach|calories-in-peach peach-nutrition how-many-calories-in-peach
+n How many 1; m Measure {Medium peach, 150 g:150|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*39/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*9.5/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.5/100
+w Walking that burns it, at 70 kg [min] = g*39/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium peach, 150 g",150],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.39),num(r[1]*0.009,3)]))
+~ Calories = grams × 39 ÷ 100
+! Peach has about 39 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 58.5
+nectarine-calories|Nectarine calories|Find the calories, protein, carbs and fat in nectarine|calories-in-nectarine nectarine-nutrition how-many-calories-in-nectarine
+n How many 1; m Measure {Medium nectarine, 142 g:142|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*44/100
+P Protein [g] = g*1.1/100
+C Carbs [g] = g*10.6/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.7/100
+w Walking that burns it, at 70 kg [min] = g*44/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium nectarine, 142 g",142],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.44),num(r[1]*0.011,3)]))
+~ Calories = grams × 44 ÷ 100
+! Nectarine has about 44 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 62.48
+plum-calories|Plum calories|Find the calories, protein, carbs and fat in plum|calories-in-plum plum-nutrition how-many-calories-in-plum
+n How many 1; m Measure {Plum, 66 g:66|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*46/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*11.4/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.4/100
+w Walking that burns it, at 70 kg [min] = g*46/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Plum, 66 g",66],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.46),num(r[1]*0.007,3)]))
+~ Calories = grams × 46 ÷ 100
+! Plum has about 46 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 30.36
+pear-calories|Pear calories|Find the calories, protein, carbs and fat in pear|calories-in-pear pear-nutrition how-many-calories-in-pear
+n How many 1; m Measure {Medium pear, 178 g:178|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*57/100
+P Protein [g] = g*0.4/100
+C Carbs [g] = g*15.2/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*3.1/100
+w Walking that burns it, at 70 kg [min] = g*57/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium pear, 178 g",178],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.57),num(r[1]*0.004,3)]))
+~ Calories = grams × 57 ÷ 100
+! Pear has about 57 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 101.46
+kiwi-calories|Kiwi calories|Find the calories, protein, carbs and fat in kiwi|calories-in-kiwi kiwi-nutrition how-many-calories-in-kiwi
+n How many 1; m Measure {Kiwi, 69 g:69|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*61/100
+P Protein [g] = g*1.1/100
+C Carbs [g] = g*14.7/100
+F Fat [g] = g*0.5/100
+f Fibre [g] = g*3/100
+w Walking that burns it, at 70 kg [min] = g*61/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Kiwi, 69 g",69],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.61),num(r[1]*0.011,3)]))
+~ Calories = grams × 61 ÷ 100
+! Kiwi has about 61 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 42.09
+papaya-calories|Papaya calories|Find the calories, protein, carbs and fat in papaya|calories-in-papaya papaya-nutrition how-many-calories-in-papaya
+n How many 1; m Measure {Cup of pieces, 145 g:145|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*43/100
+P Protein [g] = g*0.5/100
+C Carbs [g] = g*10.8/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.7/100
+w Walking that burns it, at 70 kg [min] = g*43/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of pieces, 145 g",145],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.43),num(r[1]*0.005,3)]))
+~ Calories = grams × 43 ÷ 100
+! Papaya has about 43 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 62.35
+guava-calories|Guava calories|Find the calories, protein, carbs and fat in guava|calories-in-guava guava-nutrition how-many-calories-in-guava
+n How many 1; m Measure {Guava, 55 g:55|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*68/100
+P Protein [g] = g*2.6/100
+C Carbs [g] = g*14.3/100
+F Fat [g] = g*1/100
+f Fibre [g] = g*5.4/100
+w Walking that burns it, at 70 kg [min] = g*68/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Guava, 55 g",55],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.68),num(r[1]*0.026,3)]))
+~ Calories = grams × 68 ÷ 100
+! Guava has about 68 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 37.4
+pomegranate-calories|Pomegranate calories|Find the calories, protein, carbs and fat in pomegranate|calories-in-pomegranate pomegranate-nutrition how-many-calories-in-pomegranate
+n How many 1; m Measure {Half cup of seeds, 87 g:87|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*83/100
+P Protein [g] = g*1.7/100
+C Carbs [g] = g*18.7/100
+F Fat [g] = g*1.2/100
+f Fibre [g] = g*4/100
+w Walking that burns it, at 70 kg [min] = g*83/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half cup of seeds, 87 g",87],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.83),num(r[1]*0.017,3)]))
+~ Calories = grams × 83 ÷ 100
+! Pomegranate has about 83 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 72.21
+grapefruit-calories|Grapefruit calories|Find the calories, protein, carbs and fat in grapefruit|calories-in-grapefruit grapefruit-nutrition how-many-calories-in-grapefruit
+n How many 1; m Measure {Half grapefruit, 123 g:123|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*42/100
+P Protein [g] = g*0.8/100
+C Carbs [g] = g*10.7/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.6/100
+w Walking that burns it, at 70 kg [min] = g*42/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half grapefruit, 123 g",123],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.42),num(r[1]*0.008,3)]))
+~ Calories = grams × 42 ÷ 100
+! Grapefruit has about 42 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 51.66
+lemon-calories|Lemon calories|Find the calories, protein, carbs and fat in lemon|calories-in-lemon lemon-nutrition how-many-calories-in-lemon
+n How many 1; m Measure {Lemon, 58 g:58|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*29/100
+P Protein [g] = g*1.1/100
+C Carbs [g] = g*9.3/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*2.8/100
+w Walking that burns it, at 70 kg [min] = g*29/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Lemon, 58 g",58],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.29),num(r[1]*0.011,3)]))
+~ Calories = grams × 29 ÷ 100
+! Lemon has about 29 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 16.82
+lime-calories|Lime calories|Find the calories, protein, carbs and fat in lime|calories-in-lime lime-nutrition how-many-calories-in-lime
+n How many 1; m Measure {Lime, 67 g:67|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*30/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*10.5/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*2.8/100
+w Walking that burns it, at 70 kg [min] = g*30/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Lime, 67 g",67],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.3),num(r[1]*0.007,3)]))
+~ Calories = grams × 30 ÷ 100
+! Lime has about 30 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 20.1
+mandarin-calories|Mandarin calories|Find the calories, protein, carbs and fat in mandarin|calories-in-mandarin mandarin-nutrition how-many-calories-in-mandarin
+n How many 1; m Measure {Medium mandarin, 88 g:88|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*53/100
+P Protein [g] = g*0.8/100
+C Carbs [g] = g*13.3/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.8/100
+w Walking that burns it, at 70 kg [min] = g*53/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium mandarin, 88 g",88],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.53),num(r[1]*0.008,3)]))
+~ Calories = grams × 53 ÷ 100
+! Mandarin has about 53 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 46.64
+apricot-calories|Apricot calories|Find the calories, protein, carbs and fat in apricot|calories-in-apricot apricot-nutrition how-many-calories-in-apricot
+n How many 1; m Measure {Apricot, 35 g:35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*48/100
+P Protein [g] = g*1.4/100
+C Carbs [g] = g*11.1/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*2/100
+w Walking that burns it, at 70 kg [min] = g*48/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Apricot, 35 g",35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.48),num(r[1]*0.014,3)]))
+~ Calories = grams × 48 ÷ 100
+! Apricot has about 48 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 16.8
+fig-calories|Fig calories|Find the calories, protein, carbs and fat in fig|calories-in-fig fig-nutrition how-many-calories-in-fig
+n How many 1; m Measure {Medium fig, 50 g:50|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*74/100
+P Protein [g] = g*0.8/100
+C Carbs [g] = g*19.2/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*2.9/100
+w Walking that burns it, at 70 kg [min] = g*74/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium fig, 50 g",50],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.74),num(r[1]*0.008,3)]))
+~ Calories = grams × 74 ÷ 100
+! Fig has about 74 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 37
+lychee-calories|Lychee calories|Find the calories, protein, carbs and fat in lychee|calories-in-lychee lychee-nutrition how-many-calories-in-lychee
+n How many 1; m Measure {Lychee, 9.6 g:9.6|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*66/100
+P Protein [g] = g*0.8/100
+C Carbs [g] = g*16.5/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*1.3/100
+w Walking that burns it, at 70 kg [min] = g*66/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Lychee, 9.6 g",9.6],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.66),num(r[1]*0.008,3)]))
+~ Calories = grams × 66 ÷ 100
+! Lychee has about 66 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 6.336
+passion-fruit-calories|Passion fruit calories|Find the calories, protein, carbs and fat in passion fruit|calories-in-passion-fruit passion-fruit-nutrition how-many-calories-in-passion-fruit
+n How many 1; m Measure {Passion fruit, 18 g:18|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*97/100
+P Protein [g] = g*2.2/100
+C Carbs [g] = g*23.4/100
+F Fat [g] = g*0.7/100
+f Fibre [g] = g*10.4/100
+w Walking that burns it, at 70 kg [min] = g*97/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Passion fruit, 18 g",18],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.97),num(r[1]*0.022,3)]))
+~ Calories = grams × 97 ÷ 100
+! Passion fruit has about 97 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 17.46
+persimmon-calories|Persimmon calories|Find the calories, protein, carbs and fat in persimmon|calories-in-persimmon persimmon-nutrition how-many-calories-in-persimmon
+n How many 1; m Measure {Persimmon, 168 g:168|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*70/100
+P Protein [g] = g*0.6/100
+C Carbs [g] = g*18.6/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*3.6/100
+w Walking that burns it, at 70 kg [min] = g*70/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Persimmon, 168 g",168],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.7),num(r[1]*0.006,3)]))
+~ Calories = grams × 70 ÷ 100
+! Persimmon has about 70 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 117.6
+avocado-calories|Avocado calories|Find the calories, protein, carbs and fat in avocado|calories-in-avocado avocado-nutrition how-many-calories-in-avocado
+n How many 1; m Measure {Avocado, 201 g:201|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*160/100
+P Protein [g] = g*2/100
+C Carbs [g] = g*8.5/100
+F Fat [g] = g*14.7/100
+f Fibre [g] = g*6.7/100
+w Walking that burns it, at 70 kg [min] = g*160/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Avocado, 201 g",201],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.6),num(r[1]*0.02,3)]))
+~ Calories = grams × 160 ÷ 100
+! Avocado has about 160 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 321.6
+coconut-meat-calories|Coconut meat calories|Find the calories, protein, carbs and fat in coconut meat|calories-in-coconut-meat coconut-meat-nutrition how-many-calories-in-coconut-meat
+n How many 1; m Measure {Piece, 45 g:45|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*354/100
+P Protein [g] = g*3.3/100
+C Carbs [g] = g*15.2/100
+F Fat [g] = g*33.5/100
+f Fibre [g] = g*9/100
+w Walking that burns it, at 70 kg [min] = g*354/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Piece, 45 g",45],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.54),num(r[1]*0.033,3)]))
+~ Calories = grams × 354 ÷ 100
+! Coconut meat has about 354 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 159.3
+dates-calories|Dates calories|Find the calories, protein, carbs and fat in dates|calories-in-dates dates-nutrition how-many-calories-in-dates
+n How many 1; m Measure {Medjool date, 24 g:24|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*277/100
+P Protein [g] = g*1.8/100
+C Carbs [g] = g*75/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*6.7/100
+w Walking that burns it, at 70 kg [min] = g*277/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medjool date, 24 g",24],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.77),num(r[1]*0.018,3)]))
+~ Calories = grams × 277 ÷ 100
+! Dates has about 277 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 66.48
+raisin-calories|Raisin calories|Find the calories, protein, carbs and fat in raisin|calories-in-raisin raisin-nutrition how-many-calories-in-raisin
+n How many 1; m Measure {Small box, 43 g:43|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*299/100
+P Protein [g] = g*3.1/100
+C Carbs [g] = g*79.2/100
+F Fat [g] = g*0.5/100
+f Fibre [g] = g*3.7/100
+w Walking that burns it, at 70 kg [min] = g*299/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Small box, 43 g",43],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.99),num(r[1]*0.031,3)]))
+~ Calories = grams × 299 ÷ 100
+! Raisin has about 299 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 128.57
+prune-calories|Prune calories|Find the calories, protein, carbs and fat in prune|calories-in-prune prune-nutrition how-many-calories-in-prune
+n How many 1; m Measure {Prune, 9.5 g:9.5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*240/100
+P Protein [g] = g*2.2/100
+C Carbs [g] = g*63.9/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*7.1/100
+w Walking that burns it, at 70 kg [min] = g*240/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Prune, 9.5 g",9.5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.4),num(r[1]*0.022,3)]))
+~ Calories = grams × 240 ÷ 100
+! Prune has about 240 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 22.8
+dried-apricot-calories|Dried apricot calories|Find the calories, protein, carbs and fat in dried apricot|calories-in-dried-apricot dried-apricot-nutrition how-many-calories-in-dried-apricot
+n How many 1; m Measure {Half, 3.5 g:3.5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*241/100
+P Protein [g] = g*3.4/100
+C Carbs [g] = g*62.6/100
+F Fat [g] = g*0.5/100
+f Fibre [g] = g*7.3/100
+w Walking that burns it, at 70 kg [min] = g*241/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half, 3.5 g",3.5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.41),num(r[1]*0.034,3)]))
+~ Calories = grams × 241 ÷ 100
+! Dried apricot has about 241 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 8.435
+dried-cranberry-calories|Dried cranberry calories|Find the calories, protein, carbs and fat in dried cranberry|calories-in-dried-cranberry dried-cranberry-nutrition how-many-calories-in-dried-cranberry
+n How many 1; m Measure {Quarter cup, 40 g:40|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*308/100
+P Protein [g] = g*0.2/100
+C Carbs [g] = g*82.8/100
+F Fat [g] = g*1.1/100
+f Fibre [g] = g*5.3/100
+w Walking that burns it, at 70 kg [min] = g*308/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Quarter cup, 40 g",40],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.08),num(r[1]*0.002,3)]))
+~ Calories = grams × 308 ÷ 100
+! Dried cranberry has about 308 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 123.2
+jackfruit-calories|Jackfruit calories|Find the calories, protein, carbs and fat in jackfruit|calories-in-jackfruit jackfruit-nutrition how-many-calories-in-jackfruit
+n How many 1; m Measure {Cup of slices, 165 g:165|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*95/100
+P Protein [g] = g*1.7/100
+C Carbs [g] = g*23.3/100
+F Fat [g] = g*0.6/100
+f Fibre [g] = g*1.5/100
+w Walking that burns it, at 70 kg [min] = g*95/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of slices, 165 g",165],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.95),num(r[1]*0.017,3)]))
+~ Calories = grams × 95 ÷ 100
+! Jackfruit has about 95 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 156.75
+dragon-fruit-calories|Dragon fruit calories|Find the calories, protein, carbs and fat in dragon fruit|calories-in-dragon-fruit dragon-fruit-nutrition how-many-calories-in-dragon-fruit
+n How many 1; m Measure {Cup of cubes, 180 g:180|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*57/100
+P Protein [g] = g*0.4/100
+C Carbs [g] = g*15.2/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*3.1/100
+w Walking that burns it, at 70 kg [min] = g*57/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of cubes, 180 g",180],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.57),num(r[1]*0.004,3)]))
+~ Calories = grams × 57 ÷ 100
+! Dragon fruit has about 57 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 102.6
+@food-calories.vegetables heart #16a34a
+potato-boiled-calories|Potato (boiled) calories|Find the calories, protein, carbs and fat in potato (boiled)|calories-in-potato potato-nutrition how-many-calories-in-potato
+n How many 1; m Measure {Medium potato, 136 g:136|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*87/100
+P Protein [g] = g*1.9/100
+C Carbs [g] = g*20.1/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.8/100
+w Walking that burns it, at 70 kg [min] = g*87/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium potato, 136 g",136],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.87),num(r[1]*0.019,3)]))
+~ Calories = grams × 87 ÷ 100
+! Potato (boiled) has about 87 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 118.32
+baked-potato-calories|Baked potato calories|Find the calories, protein, carbs and fat in baked potato|calories-in-baked-potato baked-potato-nutrition how-many-calories-in-baked-potato
+n How many 1; m Measure {Medium potato, 173 g:173|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*93/100
+P Protein [g] = g*2.5/100
+C Carbs [g] = g*21.2/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*2.2/100
+w Walking that burns it, at 70 kg [min] = g*93/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium potato, 173 g",173],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.93),num(r[1]*0.025,3)]))
+~ Calories = grams × 93 ÷ 100
+! Baked potato has about 93 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 160.89
+sweet-potato-baked-calories|Sweet potato (baked) calories|Find the calories, protein, carbs and fat in sweet potato (baked)|calories-in-sweet-potato sweet-potato-nutrition how-many-calories-in-sweet-potato
+n How many 1; m Measure {Medium sweet potato, 114 g:114|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*90/100
+P Protein [g] = g*2/100
+C Carbs [g] = g*20.7/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*3.3/100
+w Walking that burns it, at 70 kg [min] = g*90/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium sweet potato, 114 g",114],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.9),num(r[1]*0.02,3)]))
+~ Calories = grams × 90 ÷ 100
+! Sweet potato (baked) has about 90 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 102.6
+mashed-potato-calories|Mashed potato calories|Find the calories, protein, carbs and fat in mashed potato|calories-in-mashed-potato mashed-potato-nutrition how-many-calories-in-mashed-potato
+n How many 1; m Measure {Cup, 210 g:210|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*113/100
+P Protein [g] = g*1.9/100
+C Carbs [g] = g*16.9/100
+F Fat [g] = g*4.2/100
+f Fibre [g] = g*1.5/100
+w Walking that burns it, at 70 kg [min] = g*113/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 210 g",210],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.13),num(r[1]*0.019,3)]))
+~ Calories = grams × 113 ÷ 100
+! Mashed potato has about 113 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 237.3
+tomato-calories|Tomato calories|Find the calories, protein, carbs and fat in tomato|calories-in-tomato tomato-nutrition how-many-calories-in-tomato
+n How many 1; m Measure {Medium tomato, 123 g:123|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*18/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*3.9/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*1.2/100
+w Walking that burns it, at 70 kg [min] = g*18/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium tomato, 123 g",123],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.18),num(r[1]*0.009,3)]))
+~ Calories = grams × 18 ÷ 100
+! Tomato has about 18 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 22.14
+cucumber-calories|Cucumber calories|Find the calories, protein, carbs and fat in cucumber|calories-in-cucumber cucumber-nutrition how-many-calories-in-cucumber
+n How many 1; m Measure {Cucumber, 301 g:301|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*15/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*3.6/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0.5/100
+w Walking that burns it, at 70 kg [min] = g*15/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cucumber, 301 g",301],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.15),num(r[1]*0.007,3)]))
+~ Calories = grams × 15 ÷ 100
+! Cucumber has about 15 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 45.15
+carrot-calories|Carrot calories|Find the calories, protein, carbs and fat in carrot|calories-in-carrot carrot-nutrition how-many-calories-in-carrot
+n How many 1; m Measure {Medium carrot, 61 g:61|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*41/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*9.6/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*2.8/100
+w Walking that burns it, at 70 kg [min] = g*41/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium carrot, 61 g",61],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.41),num(r[1]*0.009,3)]))
+~ Calories = grams × 41 ÷ 100
+! Carrot has about 41 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 25.01
+onion-calories|Onion calories|Find the calories, protein, carbs and fat in onion|calories-in-onion onion-nutrition how-many-calories-in-onion
+n How many 1; m Measure {Medium onion, 110 g:110|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*40/100
+P Protein [g] = g*1.1/100
+C Carbs [g] = g*9.3/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.7/100
+w Walking that burns it, at 70 kg [min] = g*40/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium onion, 110 g",110],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.4),num(r[1]*0.011,3)]))
+~ Calories = grams × 40 ÷ 100
+! Onion has about 40 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 44
+broccoli-calories|Broccoli calories|Find the calories, protein, carbs and fat in broccoli|calories-in-broccoli broccoli-nutrition how-many-calories-in-broccoli
+n How many 1; m Measure {Cup, chopped, 91 g:91|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*34/100
+P Protein [g] = g*2.8/100
+C Carbs [g] = g*6.6/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*2.6/100
+w Walking that burns it, at 70 kg [min] = g*34/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, chopped, 91 g",91],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.34),num(r[1]*0.028,3)]))
+~ Calories = grams × 34 ÷ 100
+! Broccoli has about 34 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 30.94
+cauliflower-calories|Cauliflower calories|Find the calories, protein, carbs and fat in cauliflower|calories-in-cauliflower cauliflower-nutrition how-many-calories-in-cauliflower
+n How many 1; m Measure {Cup, chopped, 107 g:107|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*25/100
+P Protein [g] = g*1.9/100
+C Carbs [g] = g*5/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*2/100
+w Walking that burns it, at 70 kg [min] = g*25/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, chopped, 107 g",107],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.25),num(r[1]*0.019,3)]))
+~ Calories = grams × 25 ÷ 100
+! Cauliflower has about 25 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 26.75
+spinach-calories|Spinach calories|Find the calories, protein, carbs and fat in spinach|calories-in-spinach spinach-nutrition how-many-calories-in-spinach
+n How many 1; m Measure {Cup, 30 g:30|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*23/100
+P Protein [g] = g*2.9/100
+C Carbs [g] = g*3.6/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*2.2/100
+w Walking that burns it, at 70 kg [min] = g*23/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 30 g",30],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.23),num(r[1]*0.029,3)]))
+~ Calories = grams × 23 ÷ 100
+! Spinach has about 23 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 6.9
+kale-calories|Kale calories|Find the calories, protein, carbs and fat in kale|calories-in-kale kale-nutrition how-many-calories-in-kale
+n How many 1; m Measure {Cup, 21 g:21|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*35/100
+P Protein [g] = g*2.9/100
+C Carbs [g] = g*4.4/100
+F Fat [g] = g*1.5/100
+f Fibre [g] = g*4.1/100
+w Walking that burns it, at 70 kg [min] = g*35/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 21 g",21],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.35),num(r[1]*0.029,3)]))
+~ Calories = grams × 35 ÷ 100
+! Kale has about 35 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 7.35
+cabbage-calories|Cabbage calories|Find the calories, protein, carbs and fat in cabbage|calories-in-cabbage cabbage-nutrition how-many-calories-in-cabbage
+n How many 1; m Measure {Cup, chopped, 89 g:89|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*25/100
+P Protein [g] = g*1.3/100
+C Carbs [g] = g*5.8/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*2.5/100
+w Walking that burns it, at 70 kg [min] = g*25/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, chopped, 89 g",89],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.25),num(r[1]*0.013,3)]))
+~ Calories = grams × 25 ÷ 100
+! Cabbage has about 25 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 22.25
+iceberg-lettuce-calories|Iceberg lettuce calories|Find the calories, protein, carbs and fat in iceberg lettuce|calories-in-iceberg-lettuce iceberg-lettuce-nutrition how-many-calories-in-iceberg-lettuce
+n How many 1; m Measure {Cup, shredded, 72 g:72|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*14/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*3/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.2/100
+w Walking that burns it, at 70 kg [min] = g*14/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, shredded, 72 g",72],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.14),num(r[1]*0.009,3)]))
+~ Calories = grams × 14 ÷ 100
+! Iceberg lettuce has about 14 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 10.08
+red-bell-pepper-calories|Red bell pepper calories|Find the calories, protein, carbs and fat in red bell pepper|calories-in-red-bell-pepper red-bell-pepper-nutrition how-many-calories-in-red-bell-pepper
+n How many 1; m Measure {Medium pepper, 119 g:119|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*31/100
+P Protein [g] = g*1/100
+C Carbs [g] = g*6/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*2.1/100
+w Walking that burns it, at 70 kg [min] = g*31/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium pepper, 119 g",119],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.31),num(r[1]*0.01,3)]))
+~ Calories = grams × 31 ÷ 100
+! Red bell pepper has about 31 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 36.89
+green-bell-pepper-calories|Green bell pepper calories|Find the calories, protein, carbs and fat in green bell pepper|calories-in-green-bell-pepper green-bell-pepper-nutrition how-many-calories-in-green-bell-pepper
+n How many 1; m Measure {Medium pepper, 119 g:119|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*20/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*4.6/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*1.7/100
+w Walking that burns it, at 70 kg [min] = g*20/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium pepper, 119 g",119],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.2),num(r[1]*0.009,3)]))
+~ Calories = grams × 20 ÷ 100
+! Green bell pepper has about 20 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 23.8
+mushroom-calories|Mushroom calories|Find the calories, protein, carbs and fat in mushroom|calories-in-mushroom mushroom-nutrition how-many-calories-in-mushroom
+n How many 1; m Measure {Cup, sliced, 70 g:70|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*22/100
+P Protein [g] = g*3.1/100
+C Carbs [g] = g*3.3/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1/100
+w Walking that burns it, at 70 kg [min] = g*22/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, sliced, 70 g",70],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.22),num(r[1]*0.031,3)]))
+~ Calories = grams × 22 ÷ 100
+! Mushroom has about 22 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 15.4
+zucchini-calories|Zucchini calories|Find the calories, protein, carbs and fat in zucchini|calories-in-zucchini zucchini-nutrition how-many-calories-in-zucchini
+n How many 1; m Measure {Medium zucchini, 196 g:196|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*17/100
+P Protein [g] = g*1.2/100
+C Carbs [g] = g*3.1/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1/100
+w Walking that burns it, at 70 kg [min] = g*17/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium zucchini, 196 g",196],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.17),num(r[1]*0.012,3)]))
+~ Calories = grams × 17 ÷ 100
+! Zucchini has about 17 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 33.32
+aubergine-calories|Aubergine calories|Find the calories, protein, carbs and fat in aubergine|calories-in-aubergine aubergine-nutrition how-many-calories-in-aubergine
+n How many 1; m Measure {Cup of cubes, 82 g:82|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*25/100
+P Protein [g] = g*1/100
+C Carbs [g] = g*5.9/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*3/100
+w Walking that burns it, at 70 kg [min] = g*25/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of cubes, 82 g",82],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.25),num(r[1]*0.01,3)]))
+~ Calories = grams × 25 ÷ 100
+! Aubergine has about 25 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 20.5
+asparagus-calories|Asparagus calories|Find the calories, protein, carbs and fat in asparagus|calories-in-asparagus asparagus-nutrition how-many-calories-in-asparagus
+n How many 1; m Measure {Medium spear, 16 g:16|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*20/100
+P Protein [g] = g*2.2/100
+C Carbs [g] = g*3.9/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*2.1/100
+w Walking that burns it, at 70 kg [min] = g*20/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium spear, 16 g",16],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.2),num(r[1]*0.022,3)]))
+~ Calories = grams × 20 ÷ 100
+! Asparagus has about 20 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 3.2
+green-beans-calories|Green beans calories|Find the calories, protein, carbs and fat in green beans|calories-in-green-beans green-beans-nutrition how-many-calories-in-green-beans
+n How many 1; m Measure {Cup, 100 g:100|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*31/100
+P Protein [g] = g*1.8/100
+C Carbs [g] = g*7/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*2.7/100
+w Walking that burns it, at 70 kg [min] = g*31/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 100 g",100],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.31),num(r[1]*0.018,3)]))
+~ Calories = grams × 31 ÷ 100
+! Green beans has about 31 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 31
+green-peas-calories|Green peas calories|Find the calories, protein, carbs and fat in green peas|calories-in-green-peas green-peas-nutrition how-many-calories-in-green-peas
+n How many 1; m Measure {Cup, 145 g:145|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*81/100
+P Protein [g] = g*5.4/100
+C Carbs [g] = g*14.5/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*5.7/100
+w Walking that burns it, at 70 kg [min] = g*81/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 145 g",145],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.81),num(r[1]*0.054,3)]))
+~ Calories = grams × 81 ÷ 100
+! Green peas has about 81 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 117.45
+sweetcorn-calories|Sweetcorn calories|Find the calories, protein, carbs and fat in sweetcorn|calories-in-sweetcorn sweetcorn-nutrition how-many-calories-in-sweetcorn
+n How many 1; m Measure {Medium ear, 102 g:102|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*86/100
+P Protein [g] = g*3.3/100
+C Carbs [g] = g*18.7/100
+F Fat [g] = g*1.4/100
+f Fibre [g] = g*2/100
+w Walking that burns it, at 70 kg [min] = g*86/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium ear, 102 g",102],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.86),num(r[1]*0.033,3)]))
+~ Calories = grams × 86 ÷ 100
+! Sweetcorn has about 86 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 87.72
+beetroot-calories|Beetroot calories|Find the calories, protein, carbs and fat in beetroot|calories-in-beetroot beetroot-nutrition how-many-calories-in-beetroot
+n How many 1; m Measure {Beetroot, 82 g:82|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*43/100
+P Protein [g] = g*1.6/100
+C Carbs [g] = g*9.6/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*2.8/100
+w Walking that burns it, at 70 kg [min] = g*43/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Beetroot, 82 g",82],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.43),num(r[1]*0.016,3)]))
+~ Calories = grams × 43 ÷ 100
+! Beetroot has about 43 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 35.26
+celery-calories|Celery calories|Find the calories, protein, carbs and fat in celery|calories-in-celery celery-nutrition how-many-calories-in-celery
+n How many 1; m Measure {Medium stalk, 40 g:40|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*14/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*3/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*1.6/100
+w Walking that burns it, at 70 kg [min] = g*14/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium stalk, 40 g",40],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.14),num(r[1]*0.007,3)]))
+~ Calories = grams × 14 ÷ 100
+! Celery has about 14 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 5.6
+radish-calories|Radish calories|Find the calories, protein, carbs and fat in radish|calories-in-radish radish-nutrition how-many-calories-in-radish
+n How many 1; m Measure {Medium radish, 4.5 g:4.5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*16/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*3.4/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.6/100
+w Walking that burns it, at 70 kg [min] = g*16/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium radish, 4.5 g",4.5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.16),num(r[1]*0.007,3)]))
+~ Calories = grams × 16 ÷ 100
+! Radish has about 16 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 0.72
+turnip-calories|Turnip calories|Find the calories, protein, carbs and fat in turnip|calories-in-turnip turnip-nutrition how-many-calories-in-turnip
+n How many 1; m Measure {Medium turnip, 122 g:122|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*28/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*6.4/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.8/100
+w Walking that burns it, at 70 kg [min] = g*28/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium turnip, 122 g",122],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.28),num(r[1]*0.009,3)]))
+~ Calories = grams × 28 ÷ 100
+! Turnip has about 28 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 34.16
+pumpkin-calories|Pumpkin calories|Find the calories, protein, carbs and fat in pumpkin|calories-in-pumpkin pumpkin-nutrition how-many-calories-in-pumpkin
+n How many 1; m Measure {Cup of cubes, 116 g:116|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*26/100
+P Protein [g] = g*1/100
+C Carbs [g] = g*6.5/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0.5/100
+w Walking that burns it, at 70 kg [min] = g*26/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of cubes, 116 g",116],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.26),num(r[1]*0.01,3)]))
+~ Calories = grams × 26 ÷ 100
+! Pumpkin has about 26 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 30.16
+butternut-squash-calories|Butternut squash calories|Find the calories, protein, carbs and fat in butternut squash|calories-in-butternut-squash butternut-squash-nutrition how-many-calories-in-butternut-squash
+n How many 1; m Measure {Cup of cubes, 140 g:140|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*45/100
+P Protein [g] = g*1/100
+C Carbs [g] = g*11.7/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*2/100
+w Walking that burns it, at 70 kg [min] = g*45/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup of cubes, 140 g",140],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.45),num(r[1]*0.01,3)]))
+~ Calories = grams × 45 ÷ 100
+! Butternut squash has about 45 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 63
+okra-calories|Okra calories|Find the calories, protein, carbs and fat in okra|calories-in-okra okra-nutrition how-many-calories-in-okra
+n How many 1; m Measure {Cup, 100 g:100|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*33/100
+P Protein [g] = g*1.9/100
+C Carbs [g] = g*7.5/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*3.2/100
+w Walking that burns it, at 70 kg [min] = g*33/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 100 g",100],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.33),num(r[1]*0.019,3)]))
+~ Calories = grams × 33 ÷ 100
+! Okra has about 33 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 33
+garlic-calories|Garlic calories|Find the calories, protein, carbs and fat in garlic|calories-in-garlic garlic-nutrition how-many-calories-in-garlic
+n How many 1; m Measure {Clove, 3 g:3|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*149/100
+P Protein [g] = g*6.4/100
+C Carbs [g] = g*33.1/100
+F Fat [g] = g*0.5/100
+f Fibre [g] = g*2.1/100
+w Walking that burns it, at 70 kg [min] = g*149/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Clove, 3 g",3],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.49),num(r[1]*0.064,3)]))
+~ Calories = grams × 149 ÷ 100
+! Garlic has about 149 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 4.47
+ginger-root-calories|Ginger root calories|Find the calories, protein, carbs and fat in ginger root|calories-in-ginger-root ginger-root-nutrition how-many-calories-in-ginger-root
+n How many 1; m Measure {Tablespoon, sliced, 6 g:6|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*80/100
+P Protein [g] = g*1.8/100
+C Carbs [g] = g*17.8/100
+F Fat [g] = g*0.8/100
+f Fibre [g] = g*2/100
+w Walking that burns it, at 70 kg [min] = g*80/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, sliced, 6 g",6],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.8),num(r[1]*0.018,3)]))
+~ Calories = grams × 80 ÷ 100
+! Ginger root has about 80 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 4.8
+brussels-sprouts-calories|Brussels sprouts calories|Find the calories, protein, carbs and fat in Brussels sprouts|calories-in-brussels-sprouts brussels-sprouts-nutrition how-many-calories-in-brussels-sprouts
+n How many 1; m Measure {Sprout, 19 g:19|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*43/100
+P Protein [g] = g*3.4/100
+C Carbs [g] = g*9/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*3.8/100
+w Walking that burns it, at 70 kg [min] = g*43/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Sprout, 19 g",19],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.43),num(r[1]*0.034,3)]))
+~ Calories = grams × 43 ÷ 100
+! Brussels sprouts has about 43 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 8.17
+leek-calories|Leek calories|Find the calories, protein, carbs and fat in leek|calories-in-leek leek-nutrition how-many-calories-in-leek
+n How many 1; m Measure {Leek, 89 g:89|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*61/100
+P Protein [g] = g*1.5/100
+C Carbs [g] = g*14.2/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.8/100
+w Walking that burns it, at 70 kg [min] = g*61/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Leek, 89 g",89],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.61),num(r[1]*0.015,3)]))
+~ Calories = grams × 61 ÷ 100
+! Leek has about 61 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 54.29
+artichoke-cooked-calories|Artichoke (cooked) calories|Find the calories, protein, carbs and fat in artichoke (cooked)|calories-in-artichoke artichoke-nutrition how-many-calories-in-artichoke
+n How many 1; m Measure {Medium artichoke, 120 g:120|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*53/100
+P Protein [g] = g*2.9/100
+C Carbs [g] = g*12/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*5.7/100
+w Walking that burns it, at 70 kg [min] = g*53/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium artichoke, 120 g",120],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.53),num(r[1]*0.029,3)]))
+~ Calories = grams × 53 ÷ 100
+! Artichoke (cooked) has about 53 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 63.6
+parsnip-calories|Parsnip calories|Find the calories, protein, carbs and fat in parsnip|calories-in-parsnip parsnip-nutrition how-many-calories-in-parsnip
+n How many 1; m Measure {Cup, sliced, 133 g:133|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*75/100
+P Protein [g] = g*1.2/100
+C Carbs [g] = g*18/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*4.9/100
+w Walking that burns it, at 70 kg [min] = g*75/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, sliced, 133 g",133],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.75),num(r[1]*0.012,3)]))
+~ Calories = grams × 75 ÷ 100
+! Parsnip has about 75 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 99.75
+cassava-calories|Cassava calories|Find the calories, protein, carbs and fat in cassava|calories-in-cassava cassava-nutrition how-many-calories-in-cassava
+n How many 1; m Measure {Cup, 206 g:206|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*160/100
+P Protein [g] = g*1.4/100
+C Carbs [g] = g*38.1/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.8/100
+w Walking that burns it, at 70 kg [min] = g*160/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 206 g",206],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.6),num(r[1]*0.014,3)]))
+~ Calories = grams × 160 ÷ 100
+! Cassava has about 160 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 329.6
+seaweed-kelp-calories|Seaweed (kelp) calories|Find the calories, protein, carbs and fat in seaweed (kelp)|calories-in-seaweed seaweed-nutrition how-many-calories-in-seaweed
+n How many 1; m Measure {Cup, 80 g:80|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*43/100
+P Protein [g] = g*1.7/100
+C Carbs [g] = g*9.6/100
+F Fat [g] = g*0.6/100
+f Fibre [g] = g*1.3/100
+w Walking that burns it, at 70 kg [min] = g*43/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 80 g",80],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.43),num(r[1]*0.017,3)]))
+~ Calories = grams × 43 ÷ 100
+! Seaweed (kelp) has about 43 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 34.4
+green-olives-calories|Green olives calories|Find the calories, protein, carbs and fat in green olives|calories-in-green-olives green-olives-nutrition how-many-calories-in-green-olives
+n How many 1; m Measure {Olive, 3.4 g:3.4|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*145/100
+P Protein [g] = g*1/100
+C Carbs [g] = g*3.8/100
+F Fat [g] = g*15.3/100
+f Fibre [g] = g*3.3/100
+w Walking that burns it, at 70 kg [min] = g*145/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Olive, 3.4 g",3.4],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.45),num(r[1]*0.01,3)]))
+~ Calories = grams × 145 ÷ 100
+! Green olives has about 145 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 4.93
+pickled-gherkin-calories|Pickled gherkin calories|Find the calories, protein, carbs and fat in pickled gherkin|calories-in-pickled-gherkin pickled-gherkin-nutrition how-many-calories-in-pickled-gherkin
+n How many 1; m Measure {Medium gherkin, 65 g:65|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*12/100
+P Protein [g] = g*0.5/100
+C Carbs [g] = g*2.4/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1/100
+w Walking that burns it, at 70 kg [min] = g*12/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium gherkin, 65 g",65],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.12),num(r[1]*0.005,3)]))
+~ Calories = grams × 12 ÷ 100
+! Pickled gherkin has about 12 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 7.8
+sauerkraut-calories|Sauerkraut calories|Find the calories, protein, carbs and fat in sauerkraut|calories-in-sauerkraut sauerkraut-nutrition how-many-calories-in-sauerkraut
+n How many 1; m Measure {Cup, 142 g:142|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*19/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*4.3/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*2.9/100
+w Walking that burns it, at 70 kg [min] = g*19/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 142 g",142],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.19),num(r[1]*0.009,3)]))
+~ Calories = grams × 19 ÷ 100
+! Sauerkraut has about 19 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 26.98
+@food-calories.bread-rice-and-pasta heart #dc2626
+white-rice-cooked-calories|White rice (cooked) calories|Find the calories, protein, carbs and fat in white rice (cooked)|calories-in-white-rice white-rice-nutrition how-many-calories-in-white-rice
+n How many 1; m Measure {Cup, 158 g:158|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*130/100
+P Protein [g] = g*2.7/100
+C Carbs [g] = g*28.2/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*0.4/100
+w Walking that burns it, at 70 kg [min] = g*130/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 158 g",158],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.3),num(r[1]*0.027,3)]))
+~ Calories = grams × 130 ÷ 100
+! White rice (cooked) has about 130 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 205.4
+brown-rice-cooked-calories|Brown rice (cooked) calories|Find the calories, protein, carbs and fat in brown rice (cooked)|calories-in-brown-rice brown-rice-nutrition how-many-calories-in-brown-rice
+n How many 1; m Measure {Cup, 202 g:202|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*123/100
+P Protein [g] = g*2.7/100
+C Carbs [g] = g*25.6/100
+F Fat [g] = g*1/100
+f Fibre [g] = g*1.6/100
+w Walking that burns it, at 70 kg [min] = g*123/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 202 g",202],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.23),num(r[1]*0.027,3)]))
+~ Calories = grams × 123 ÷ 100
+! Brown rice (cooked) has about 123 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 248.46
+wild-rice-cooked-calories|Wild rice (cooked) calories|Find the calories, protein, carbs and fat in wild rice (cooked)|calories-in-wild-rice wild-rice-nutrition how-many-calories-in-wild-rice
+n How many 1; m Measure {Cup, 164 g:164|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*101/100
+P Protein [g] = g*4/100
+C Carbs [g] = g*21.3/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*1.8/100
+w Walking that burns it, at 70 kg [min] = g*101/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 164 g",164],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.01),num(r[1]*0.04,3)]))
+~ Calories = grams × 101 ÷ 100
+! Wild rice (cooked) has about 101 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 165.64
+pasta-cooked-calories|Pasta (cooked) calories|Find the calories, protein, carbs and fat in pasta (cooked)|calories-in-pasta pasta-nutrition how-many-calories-in-pasta
+n How many 1; m Measure {Cup, 140 g:140|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*158/100
+P Protein [g] = g*5.8/100
+C Carbs [g] = g*30.9/100
+F Fat [g] = g*0.9/100
+f Fibre [g] = g*1.8/100
+w Walking that burns it, at 70 kg [min] = g*158/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 140 g",140],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.58),num(r[1]*0.058,3)]))
+~ Calories = grams × 158 ÷ 100
+! Pasta (cooked) has about 158 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 221.2
+egg-noodles-cooked-calories|Egg noodles (cooked) calories|Find the calories, protein, carbs and fat in egg noodles (cooked)|calories-in-egg-noodles egg-noodles-nutrition how-many-calories-in-egg-noodles
+n How many 1; m Measure {Cup, 160 g:160|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*138/100
+P Protein [g] = g*4.5/100
+C Carbs [g] = g*25.2/100
+F Fat [g] = g*2.1/100
+f Fibre [g] = g*1.2/100
+w Walking that burns it, at 70 kg [min] = g*138/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 160 g",160],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.38),num(r[1]*0.045,3)]))
+~ Calories = grams × 138 ÷ 100
+! Egg noodles (cooked) has about 138 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 220.8
+quinoa-cooked-calories|Quinoa (cooked) calories|Find the calories, protein, carbs and fat in quinoa (cooked)|calories-in-quinoa quinoa-nutrition how-many-calories-in-quinoa
+n How many 1; m Measure {Cup, 185 g:185|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*120/100
+P Protein [g] = g*4.4/100
+C Carbs [g] = g*21.3/100
+F Fat [g] = g*1.9/100
+f Fibre [g] = g*2.8/100
+w Walking that burns it, at 70 kg [min] = g*120/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 185 g",185],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.2),num(r[1]*0.044,3)]))
+~ Calories = grams × 120 ÷ 100
+! Quinoa (cooked) has about 120 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 222
+couscous-cooked-calories|Couscous (cooked) calories|Find the calories, protein, carbs and fat in couscous (cooked)|calories-in-couscous couscous-nutrition how-many-calories-in-couscous
+n How many 1; m Measure {Cup, 157 g:157|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*112/100
+P Protein [g] = g*3.8/100
+C Carbs [g] = g*23.2/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*1.4/100
+w Walking that burns it, at 70 kg [min] = g*112/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 157 g",157],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.12),num(r[1]*0.038,3)]))
+~ Calories = grams × 112 ÷ 100
+! Couscous (cooked) has about 112 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 175.84
+bulgur-cooked-calories|Bulgur (cooked) calories|Find the calories, protein, carbs and fat in bulgur (cooked)|calories-in-bulgur bulgur-nutrition how-many-calories-in-bulgur
+n How many 1; m Measure {Cup, 182 g:182|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*83/100
+P Protein [g] = g*3.1/100
+C Carbs [g] = g*18.6/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*4.5/100
+w Walking that burns it, at 70 kg [min] = g*83/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 182 g",182],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.83),num(r[1]*0.031,3)]))
+~ Calories = grams × 83 ÷ 100
+! Bulgur (cooked) has about 83 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 151.06
+buckwheat-cooked-calories|Buckwheat (cooked) calories|Find the calories, protein, carbs and fat in buckwheat (cooked)|calories-in-buckwheat buckwheat-nutrition how-many-calories-in-buckwheat
+n How many 1; m Measure {Cup, 168 g:168|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*92/100
+P Protein [g] = g*3.4/100
+C Carbs [g] = g*19.9/100
+F Fat [g] = g*0.6/100
+f Fibre [g] = g*2.7/100
+w Walking that burns it, at 70 kg [min] = g*92/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 168 g",168],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.92),num(r[1]*0.034,3)]))
+~ Calories = grams × 92 ÷ 100
+! Buckwheat (cooked) has about 92 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 154.56
+barley-cooked-calories|Barley (cooked) calories|Find the calories, protein, carbs and fat in barley (cooked)|calories-in-barley barley-nutrition how-many-calories-in-barley
+n How many 1; m Measure {Cup, 157 g:157|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*123/100
+P Protein [g] = g*2.3/100
+C Carbs [g] = g*28.2/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*3.8/100
+w Walking that burns it, at 70 kg [min] = g*123/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 157 g",157],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.23),num(r[1]*0.023,3)]))
+~ Calories = grams × 123 ÷ 100
+! Barley (cooked) has about 123 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 193.11
+porridge-calories|Porridge calories|Find the calories, protein, carbs and fat in porridge|calories-in-porridge porridge-nutrition how-many-calories-in-porridge
+n How many 1; m Measure {Cup, 234 g:234|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*71/100
+P Protein [g] = g*2.5/100
+C Carbs [g] = g*12/100
+F Fat [g] = g*1.5/100
+f Fibre [g] = g*1.7/100
+w Walking that burns it, at 70 kg [min] = g*71/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 234 g",234],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.71),num(r[1]*0.025,3)]))
+~ Calories = grams × 71 ÷ 100
+! Porridge has about 71 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 166.14
+rolled-oats-calories|Rolled oats calories|Find the calories, protein, carbs and fat in rolled oats|calories-in-rolled-oats rolled-oats-nutrition how-many-calories-in-rolled-oats
+n How many 1; m Measure {Half cup, dry, 40 g:40|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*379/100
+P Protein [g] = g*13.2/100
+C Carbs [g] = g*67.7/100
+F Fat [g] = g*6.5/100
+f Fibre [g] = g*10.1/100
+w Walking that burns it, at 70 kg [min] = g*379/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half cup, dry, 40 g",40],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.79),num(r[1]*0.132,3)]))
+~ Calories = grams × 379 ÷ 100
+! Rolled oats has about 379 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 151.6
+granola-calories|Granola calories|Find the calories, protein, carbs and fat in granola|calories-in-granola granola-nutrition how-many-calories-in-granola
+n How many 1; m Measure {Half cup, 61 g:61|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*489/100
+P Protein [g] = g*13.7/100
+C Carbs [g] = g*53.9/100
+F Fat [g] = g*24.3/100
+f Fibre [g] = g*8.9/100
+w Walking that burns it, at 70 kg [min] = g*489/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half cup, 61 g",61],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*4.89),num(r[1]*0.137,3)]))
+~ Calories = grams × 489 ÷ 100
+! Granola has about 489 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 298.29
+cornflakes-calories|Cornflakes calories|Find the calories, protein, carbs and fat in cornflakes|calories-in-cornflakes cornflakes-nutrition how-many-calories-in-cornflakes
+n How many 1; m Measure {Cup, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*357/100
+P Protein [g] = g*7.5/100
+C Carbs [g] = g*84.1/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*3.3/100
+w Walking that burns it, at 70 kg [min] = g*357/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.57),num(r[1]*0.075,3)]))
+~ Calories = grams × 357 ÷ 100
+! Cornflakes has about 357 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 99.96
+white-bread-calories|White bread calories|Find the calories, protein, carbs and fat in white bread|calories-in-white-bread white-bread-nutrition how-many-calories-in-white-bread
+n How many 1; m Measure {Slice, 25 g:25|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*266/100
+P Protein [g] = g*8.9/100
+C Carbs [g] = g*49.4/100
+F Fat [g] = g*3.3/100
+f Fibre [g] = g*2.7/100
+w Walking that burns it, at 70 kg [min] = g*266/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 25 g",25],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.66),num(r[1]*0.089,3)]))
+~ Calories = grams × 266 ÷ 100
+! White bread has about 266 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 66.5
+wholemeal-bread-calories|Wholemeal bread calories|Find the calories, protein, carbs and fat in wholemeal bread|calories-in-wholemeal-bread wholemeal-bread-nutrition how-many-calories-in-wholemeal-bread
+n How many 1; m Measure {Slice, 32 g:32|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*252/100
+P Protein [g] = g*12.5/100
+C Carbs [g] = g*42.7/100
+F Fat [g] = g*3.5/100
+f Fibre [g] = g*6/100
+w Walking that burns it, at 70 kg [min] = g*252/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 32 g",32],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.52),num(r[1]*0.125,3)]))
+~ Calories = grams × 252 ÷ 100
+! Wholemeal bread has about 252 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 80.64
+rye-bread-calories|Rye bread calories|Find the calories, protein, carbs and fat in rye bread|calories-in-rye-bread rye-bread-nutrition how-many-calories-in-rye-bread
+n How many 1; m Measure {Slice, 32 g:32|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*259/100
+P Protein [g] = g*8.5/100
+C Carbs [g] = g*48.3/100
+F Fat [g] = g*3.3/100
+f Fibre [g] = g*5.8/100
+w Walking that burns it, at 70 kg [min] = g*259/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 32 g",32],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.59),num(r[1]*0.085,3)]))
+~ Calories = grams × 259 ÷ 100
+! Rye bread has about 259 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 82.88
+sourdough-bread-calories|Sourdough bread calories|Find the calories, protein, carbs and fat in sourdough bread|calories-in-sourdough-bread sourdough-bread-nutrition how-many-calories-in-sourdough-bread
+n How many 1; m Measure {Slice, 64 g:64|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*272/100
+P Protein [g] = g*10.8/100
+C Carbs [g] = g*51.9/100
+F Fat [g] = g*2.4/100
+f Fibre [g] = g*2.2/100
+w Walking that burns it, at 70 kg [min] = g*272/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 64 g",64],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.72),num(r[1]*0.108,3)]))
+~ Calories = grams × 272 ÷ 100
+! Sourdough bread has about 272 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 174.08
+bagel-calories|Bagel calories|Find the calories, protein, carbs and fat in bagel|calories-in-bagel bagel-nutrition how-many-calories-in-bagel
+n How many 1; m Measure {Bagel, 105 g:105|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*264/100
+P Protein [g] = g*10.6/100
+C Carbs [g] = g*52.4/100
+F Fat [g] = g*1.3/100
+f Fibre [g] = g*1.6/100
+w Walking that burns it, at 70 kg [min] = g*264/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Bagel, 105 g",105],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.64),num(r[1]*0.106,3)]))
+~ Calories = grams × 264 ÷ 100
+! Bagel has about 264 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 277.2
+pita-bread-calories|Pita bread calories|Find the calories, protein, carbs and fat in pita bread|calories-in-pita-bread pita-bread-nutrition how-many-calories-in-pita-bread
+n How many 1; m Measure {Large pita, 60 g:60|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*275/100
+P Protein [g] = g*9.1/100
+C Carbs [g] = g*55.7/100
+F Fat [g] = g*1.2/100
+f Fibre [g] = g*2.2/100
+w Walking that burns it, at 70 kg [min] = g*275/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Large pita, 60 g",60],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.75),num(r[1]*0.091,3)]))
+~ Calories = grams × 275 ÷ 100
+! Pita bread has about 275 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 165
+naan-bread-calories|Naan bread calories|Find the calories, protein, carbs and fat in naan bread|calories-in-naan-bread naan-bread-nutrition how-many-calories-in-naan-bread
+n How many 1; m Measure {Naan, 90 g:90|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*291/100
+P Protein [g] = g*9.6/100
+C Carbs [g] = g*50.4/100
+F Fat [g] = g*5.7/100
+f Fibre [g] = g*2.2/100
+w Walking that burns it, at 70 kg [min] = g*291/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Naan, 90 g",90],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.91),num(r[1]*0.096,3)]))
+~ Calories = grams × 291 ÷ 100
+! Naan bread has about 291 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 261.9
+flour-tortilla-calories|Flour tortilla calories|Find the calories, protein, carbs and fat in flour tortilla|calories-in-flour-tortilla flour-tortilla-nutrition how-many-calories-in-flour-tortilla
+n How many 1; m Measure {Tortilla, 49 g:49|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*312/100
+P Protein [g] = g*8.3/100
+C Carbs [g] = g*51.6/100
+F Fat [g] = g*7.9/100
+f Fibre [g] = g*3.1/100
+w Walking that burns it, at 70 kg [min] = g*312/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tortilla, 49 g",49],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.12),num(r[1]*0.083,3)]))
+~ Calories = grams × 312 ÷ 100
+! Flour tortilla has about 312 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 152.88
+corn-tortilla-calories|Corn tortilla calories|Find the calories, protein, carbs and fat in corn tortilla|calories-in-corn-tortilla corn-tortilla-nutrition how-many-calories-in-corn-tortilla
+n How many 1; m Measure {Tortilla, 26 g:26|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*218/100
+P Protein [g] = g*5.7/100
+C Carbs [g] = g*44.6/100
+F Fat [g] = g*2.9/100
+f Fibre [g] = g*6.3/100
+w Walking that burns it, at 70 kg [min] = g*218/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tortilla, 26 g",26],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.18),num(r[1]*0.057,3)]))
+~ Calories = grams × 218 ÷ 100
+! Corn tortilla has about 218 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 56.68
+croissant-calories|Croissant calories|Find the calories, protein, carbs and fat in croissant|calories-in-croissant croissant-nutrition how-many-calories-in-croissant
+n How many 1; m Measure {Medium croissant, 57 g:57|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*406/100
+P Protein [g] = g*8.2/100
+C Carbs [g] = g*45.8/100
+F Fat [g] = g*21/100
+f Fibre [g] = g*2.6/100
+w Walking that burns it, at 70 kg [min] = g*406/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium croissant, 57 g",57],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*4.06),num(r[1]*0.082,3)]))
+~ Calories = grams × 406 ÷ 100
+! Croissant has about 406 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 231.42
+english-muffin-calories|English muffin calories|Find the calories, protein, carbs and fat in English muffin|calories-in-english-muffin english-muffin-nutrition how-many-calories-in-english-muffin
+n How many 1; m Measure {Muffin, 57 g:57|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*227/100
+P Protein [g] = g*8.9/100
+C Carbs [g] = g*44.2/100
+F Fat [g] = g*1.7/100
+f Fibre [g] = g*3.5/100
+w Walking that burns it, at 70 kg [min] = g*227/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Muffin, 57 g",57],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.27),num(r[1]*0.089,3)]))
+~ Calories = grams × 227 ÷ 100
+! English muffin has about 227 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 129.39
+pancake-calories|Pancake calories|Find the calories, protein, carbs and fat in pancake|calories-in-pancake pancake-nutrition how-many-calories-in-pancake
+n How many 1; m Measure {Pancake, 38 g:38|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*227/100
+P Protein [g] = g*6.4/100
+C Carbs [g] = g*28.3/100
+F Fat [g] = g*9.7/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*227/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Pancake, 38 g",38],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.27),num(r[1]*0.064,3)]))
+~ Calories = grams × 227 ÷ 100
+! Pancake has about 227 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 86.26
+waffle-calories|Waffle calories|Find the calories, protein, carbs and fat in waffle|calories-in-waffle waffle-nutrition how-many-calories-in-waffle
+n How many 1; m Measure {Waffle, 75 g:75|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*291/100
+P Protein [g] = g*7.9/100
+C Carbs [g] = g*32.9/100
+F Fat [g] = g*14.1/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*291/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Waffle, 75 g",75],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.91),num(r[1]*0.079,3)]))
+~ Calories = grams × 291 ÷ 100
+! Waffle has about 291 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 218.25
+@food-calories.meat-fish-and-eggs heart #7c3aed
+boiled-egg-calories|Boiled egg calories|Find the calories, protein, carbs and fat in boiled egg|calories-in-boiled-egg boiled-egg-nutrition how-many-calories-in-boiled-egg
+n How many 1; m Measure {Large egg, 50 g:50|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*155/100
+P Protein [g] = g*12.6/100
+C Carbs [g] = g*1.1/100
+F Fat [g] = g*10.6/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*155/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Large egg, 50 g",50],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.55),num(r[1]*0.126,3)]))
+~ Calories = grams × 155 ÷ 100
+! Boiled egg has about 155 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 77.5
+fried-egg-calories|Fried egg calories|Find the calories, protein, carbs and fat in fried egg|calories-in-fried-egg fried-egg-nutrition how-many-calories-in-fried-egg
+n How many 1; m Measure {Large egg, 46 g:46|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*196/100
+P Protein [g] = g*13.6/100
+C Carbs [g] = g*0.8/100
+F Fat [g] = g*14.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*196/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Large egg, 46 g",46],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.96),num(r[1]*0.136,3)]))
+~ Calories = grams × 196 ÷ 100
+! Fried egg has about 196 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 90.16
+scrambled-eggs-calories|Scrambled eggs calories|Find the calories, protein, carbs and fat in scrambled eggs|calories-in-scrambled-eggs scrambled-eggs-nutrition how-many-calories-in-scrambled-eggs
+n How many 1; m Measure {Large egg, 61 g:61|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*149/100
+P Protein [g] = g*10/100
+C Carbs [g] = g*1.6/100
+F Fat [g] = g*11/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*149/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Large egg, 61 g",61],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.49),num(r[1]*0.1,3)]))
+~ Calories = grams × 149 ÷ 100
+! Scrambled eggs has about 149 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 90.89
+egg-white-calories|Egg white calories|Find the calories, protein, carbs and fat in egg white|calories-in-egg-white egg-white-nutrition how-many-calories-in-egg-white
+n How many 1; m Measure {Egg white, 33 g:33|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*52/100
+P Protein [g] = g*10.9/100
+C Carbs [g] = g*0.7/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*52/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Egg white, 33 g",33],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.52),num(r[1]*0.109,3)]))
+~ Calories = grams × 52 ÷ 100
+! Egg white has about 52 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 17.16
+egg-yolk-calories|Egg yolk calories|Find the calories, protein, carbs and fat in egg yolk|calories-in-egg-yolk egg-yolk-nutrition how-many-calories-in-egg-yolk
+n How many 1; m Measure {Egg yolk, 17 g:17|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*322/100
+P Protein [g] = g*15.9/100
+C Carbs [g] = g*3.6/100
+F Fat [g] = g*26.5/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*322/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Egg yolk, 17 g",17],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.22),num(r[1]*0.159,3)]))
+~ Calories = grams × 322 ÷ 100
+! Egg yolk has about 322 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 54.74
+chicken-breast-cooked-calories|Chicken breast (cooked) calories|Find the calories, protein, carbs and fat in chicken breast (cooked)|calories-in-chicken-breast chicken-breast-nutrition how-many-calories-in-chicken-breast
+n How many 1; m Measure {Breast half, 172 g:172|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*165/100
+P Protein [g] = g*31/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*3.6/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*165/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Breast half, 172 g",172],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.65),num(r[1]*0.31,3)]))
+~ Calories = grams × 165 ÷ 100
+! Chicken breast (cooked) has about 165 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 283.8
+chicken-thigh-cooked-no-skin-calories|Chicken thigh (cooked, no skin) calories|Find the calories, protein, carbs and fat in chicken thigh (cooked, no skin)|calories-in-chicken-thigh chicken-thigh-nutrition how-many-calories-in-chicken-thigh
+n How many 1; m Measure {Thigh, 52 g:52|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*209/100
+P Protein [g] = g*25.9/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*10.9/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*209/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Thigh, 52 g",52],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.09),num(r[1]*0.259,3)]))
+~ Calories = grams × 209 ÷ 100
+! Chicken thigh (cooked, no skin) has about 209 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 108.68
+chicken-wing-cooked-with-skin-calories|Chicken wing (cooked, with skin) calories|Find the calories, protein, carbs and fat in chicken wing (cooked, with skin)|calories-in-chicken-wing chicken-wing-nutrition how-many-calories-in-chicken-wing
+n How many 1; m Measure {Wing, 34 g:34|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*290/100
+P Protein [g] = g*26.9/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*19.5/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*290/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Wing, 34 g",34],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.9),num(r[1]*0.269,3)]))
+~ Calories = grams × 290 ÷ 100
+! Chicken wing (cooked, with skin) has about 290 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 98.6
+turkey-breast-cooked-calories|Turkey breast (cooked) calories|Find the calories, protein, carbs and fat in turkey breast (cooked)|calories-in-turkey-breast turkey-breast-nutrition how-many-calories-in-turkey-breast
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*135/100
+P Protein [g] = g*30.1/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*0.7/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*135/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.35),num(r[1]*0.301,3)]))
+~ Calories = grams × 135 ÷ 100
+! Turkey breast (cooked) has about 135 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 114.75
+roast-duck-with-skin-calories|Roast duck (with skin) calories|Find the calories, protein, carbs and fat in roast duck (with skin)|calories-in-roast-duck roast-duck-nutrition how-many-calories-in-roast-duck
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*337/100
+P Protein [g] = g*19/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*28.4/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*337/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.37),num(r[1]*0.19,3)]))
+~ Calories = grams × 337 ÷ 100
+! Roast duck (with skin) has about 337 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 286.45
+minced-beef-80-lean-cooked-calories|Minced beef (80% lean, cooked) calories|Find the calories, protein, carbs and fat in minced beef (80% lean, cooked)|calories-in-minced-beef minced-beef-nutrition how-many-calories-in-minced-beef
+n How many 1; m Measure {Burger patty, 77 g:77|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*254/100
+P Protein [g] = g*25.8/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*15.9/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*254/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Burger patty, 77 g",77],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.54),num(r[1]*0.258,3)]))
+~ Calories = grams × 254 ÷ 100
+! Minced beef (80% lean, cooked) has about 254 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 195.58
+sirloin-steak-cooked-calories|Sirloin steak (cooked) calories|Find the calories, protein, carbs and fat in sirloin steak (cooked)|calories-in-sirloin-steak sirloin-steak-nutrition how-many-calories-in-sirloin-steak
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*243/100
+P Protein [g] = g*27/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*14.2/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*243/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.43),num(r[1]*0.27,3)]))
+~ Calories = grams × 243 ÷ 100
+! Sirloin steak (cooked) has about 243 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 206.55
+pork-chop-cooked-calories|Pork chop (cooked) calories|Find the calories, protein, carbs and fat in pork chop (cooked)|calories-in-pork-chop pork-chop-nutrition how-many-calories-in-pork-chop
+n How many 1; m Measure {Chop, 145 g:145|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*231/100
+P Protein [g] = g*25.7/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*13.9/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*231/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Chop, 145 g",145],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.31),num(r[1]*0.257,3)]))
+~ Calories = grams × 231 ÷ 100
+! Pork chop (cooked) has about 231 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 334.95
+bacon-cooked-calories|Bacon (cooked) calories|Find the calories, protein, carbs and fat in bacon (cooked)|calories-in-bacon bacon-nutrition how-many-calories-in-bacon
+n How many 1; m Measure {Slice, 8 g:8|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*541/100
+P Protein [g] = g*37/100
+C Carbs [g] = g*1.4/100
+F Fat [g] = g*41.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*541/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 8 g",8],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.41),num(r[1]*0.37,3)]))
+~ Calories = grams × 541 ÷ 100
+! Bacon (cooked) has about 541 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 43.28
+ham-calories|Ham calories|Find the calories, protein, carbs and fat in ham|calories-in-ham ham-nutrition how-many-calories-in-ham
+n How many 1; m Measure {Slice, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*145/100
+P Protein [g] = g*20.9/100
+C Carbs [g] = g*1.5/100
+F Fat [g] = g*5.5/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*145/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.45),num(r[1]*0.209,3)]))
+~ Calories = grams × 145 ÷ 100
+! Ham has about 145 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 40.6
+lamb-leg-roast-calories|Lamb leg (roast) calories|Find the calories, protein, carbs and fat in lamb leg (roast)|calories-in-lamb-leg lamb-leg-nutrition how-many-calories-in-lamb-leg
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*258/100
+P Protein [g] = g*25.6/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*16.5/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*258/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.58),num(r[1]*0.256,3)]))
+~ Calories = grams × 258 ÷ 100
+! Lamb leg (roast) has about 258 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 219.3
+beef-hot-dog-sausage-calories|Beef hot dog sausage calories|Find the calories, protein, carbs and fat in beef hot dog sausage|calories-in-beef-hot-dog-sausage beef-hot-dog-sausage-nutrition how-many-calories-in-beef-hot-dog-sausage
+n How many 1; m Measure {Sausage, 45 g:45|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*322/100
+P Protein [g] = g*11.7/100
+C Carbs [g] = g*3/100
+F Fat [g] = g*29.4/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*322/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Sausage, 45 g",45],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.22),num(r[1]*0.117,3)]))
+~ Calories = grams × 322 ÷ 100
+! Beef hot dog sausage has about 322 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 144.9
+salami-calories|Salami calories|Find the calories, protein, carbs and fat in salami|calories-in-salami salami-nutrition how-many-calories-in-salami
+n How many 1; m Measure {Slice, 10 g:10|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*336/100
+P Protein [g] = g*21.9/100
+C Carbs [g] = g*1.9/100
+F Fat [g] = g*26.4/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*336/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 10 g",10],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.36),num(r[1]*0.219,3)]))
+~ Calories = grams × 336 ÷ 100
+! Salami has about 336 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 33.6
+salmon-cooked-calories|Salmon (cooked) calories|Find the calories, protein, carbs and fat in salmon (cooked)|calories-in-salmon salmon-nutrition how-many-calories-in-salmon
+n How many 1; m Measure {Half fillet, 178 g:178|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*206/100
+P Protein [g] = g*22.1/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*12.4/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*206/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half fillet, 178 g",178],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.06),num(r[1]*0.221,3)]))
+~ Calories = grams × 206 ÷ 100
+! Salmon (cooked) has about 206 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 366.68
+tuna-canned-in-water-calories|Tuna (canned in water) calories|Find the calories, protein, carbs and fat in tuna (canned in water)|calories-in-tuna tuna-nutrition how-many-calories-in-tuna
+n How many 1; m Measure {Can, 165 g:165|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*116/100
+P Protein [g] = g*25.5/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*0.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*116/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Can, 165 g",165],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.16),num(r[1]*0.255,3)]))
+~ Calories = grams × 116 ÷ 100
+! Tuna (canned in water) has about 116 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 191.4
+cod-cooked-calories|Cod (cooked) calories|Find the calories, protein, carbs and fat in cod (cooked)|calories-in-cod cod-nutrition how-many-calories-in-cod
+n How many 1; m Measure {Fillet, 180 g:180|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*105/100
+P Protein [g] = g*22.8/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*0.9/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*105/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Fillet, 180 g",180],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.05),num(r[1]*0.228,3)]))
+~ Calories = grams × 105 ÷ 100
+! Cod (cooked) has about 105 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 189
+shrimp-cooked-calories|Shrimp (cooked) calories|Find the calories, protein, carbs and fat in shrimp (cooked)|calories-in-shrimp shrimp-nutrition how-many-calories-in-shrimp
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*99/100
+P Protein [g] = g*24/100
+C Carbs [g] = g*0.2/100
+F Fat [g] = g*0.3/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*99/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.99),num(r[1]*0.24,3)]))
+~ Calories = grams × 99 ÷ 100
+! Shrimp (cooked) has about 99 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 84.15
+crab-cooked-calories|Crab (cooked) calories|Find the calories, protein, carbs and fat in crab (cooked)|calories-in-crab crab-nutrition how-many-calories-in-crab
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*97/100
+P Protein [g] = g*19.4/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*1.5/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*97/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.97),num(r[1]*0.194,3)]))
+~ Calories = grams × 97 ÷ 100
+! Crab (cooked) has about 97 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 82.45
+lobster-cooked-calories|Lobster (cooked) calories|Find the calories, protein, carbs and fat in lobster (cooked)|calories-in-lobster lobster-nutrition how-many-calories-in-lobster
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*89/100
+P Protein [g] = g*19/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*0.9/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*89/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.89),num(r[1]*0.19,3)]))
+~ Calories = grams × 89 ÷ 100
+! Lobster (cooked) has about 89 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 75.65
+sardines-in-oil-calories|Sardines (in oil) calories|Find the calories, protein, carbs and fat in sardines (in oil)|calories-in-sardines sardines-nutrition how-many-calories-in-sardines
+n How many 1; m Measure {Sardine, 12 g:12|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*208/100
+P Protein [g] = g*24.6/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*11.5/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*208/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Sardine, 12 g",12],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.08),num(r[1]*0.246,3)]))
+~ Calories = grams × 208 ÷ 100
+! Sardines (in oil) has about 208 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 24.96
+mackerel-cooked-calories|Mackerel (cooked) calories|Find the calories, protein, carbs and fat in mackerel (cooked)|calories-in-mackerel mackerel-nutrition how-many-calories-in-mackerel
+n How many 1; m Measure {Fillet, 88 g:88|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*262/100
+P Protein [g] = g*23.9/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*17.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*262/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Fillet, 88 g",88],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.62),num(r[1]*0.239,3)]))
+~ Calories = grams × 262 ÷ 100
+! Mackerel (cooked) has about 262 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 230.56
+mussels-cooked-calories|Mussels (cooked) calories|Find the calories, protein, carbs and fat in mussels (cooked)|calories-in-mussels mussels-nutrition how-many-calories-in-mussels
+n How many 1; m Measure {Serving, 85 g:85|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*172/100
+P Protein [g] = g*23.8/100
+C Carbs [g] = g*7.4/100
+F Fat [g] = g*4.5/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*172/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 85 g",85],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.72),num(r[1]*0.238,3)]))
+~ Calories = grams × 172 ÷ 100
+! Mussels (cooked) has about 172 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 146.2
+tilapia-cooked-calories|Tilapia (cooked) calories|Find the calories, protein, carbs and fat in tilapia (cooked)|calories-in-tilapia tilapia-nutrition how-many-calories-in-tilapia
+n How many 1; m Measure {Fillet, 87 g:87|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*128/100
+P Protein [g] = g*26.2/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*2.7/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*128/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Fillet, 87 g",87],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.28),num(r[1]*0.262,3)]))
+~ Calories = grams × 128 ÷ 100
+! Tilapia (cooked) has about 128 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 111.36
+@food-calories.beans-nuts-and-seeds heart #0891b2
+lentils-cooked-calories|Lentils (cooked) calories|Find the calories, protein, carbs and fat in lentils (cooked)|calories-in-lentils lentils-nutrition how-many-calories-in-lentils
+n How many 1; m Measure {Cup, 198 g:198|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*116/100
+P Protein [g] = g*9/100
+C Carbs [g] = g*20.1/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*7.9/100
+w Walking that burns it, at 70 kg [min] = g*116/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 198 g",198],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.16),num(r[1]*0.09,3)]))
+~ Calories = grams × 116 ÷ 100
+! Lentils (cooked) has about 116 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 229.68
+chickpeas-cooked-calories|Chickpeas (cooked) calories|Find the calories, protein, carbs and fat in chickpeas (cooked)|calories-in-chickpeas chickpeas-nutrition how-many-calories-in-chickpeas
+n How many 1; m Measure {Cup, 164 g:164|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*164/100
+P Protein [g] = g*8.9/100
+C Carbs [g] = g*27.4/100
+F Fat [g] = g*2.6/100
+f Fibre [g] = g*7.6/100
+w Walking that burns it, at 70 kg [min] = g*164/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 164 g",164],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.64),num(r[1]*0.089,3)]))
+~ Calories = grams × 164 ÷ 100
+! Chickpeas (cooked) has about 164 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 268.96
+black-beans-cooked-calories|Black beans (cooked) calories|Find the calories, protein, carbs and fat in black beans (cooked)|calories-in-black-beans black-beans-nutrition how-many-calories-in-black-beans
+n How many 1; m Measure {Cup, 172 g:172|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*132/100
+P Protein [g] = g*8.9/100
+C Carbs [g] = g*23.7/100
+F Fat [g] = g*0.5/100
+f Fibre [g] = g*8.7/100
+w Walking that burns it, at 70 kg [min] = g*132/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 172 g",172],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.32),num(r[1]*0.089,3)]))
+~ Calories = grams × 132 ÷ 100
+! Black beans (cooked) has about 132 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 227.04
+kidney-beans-cooked-calories|Kidney beans (cooked) calories|Find the calories, protein, carbs and fat in kidney beans (cooked)|calories-in-kidney-beans kidney-beans-nutrition how-many-calories-in-kidney-beans
+n How many 1; m Measure {Cup, 177 g:177|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*127/100
+P Protein [g] = g*8.7/100
+C Carbs [g] = g*22.8/100
+F Fat [g] = g*0.5/100
+f Fibre [g] = g*6.4/100
+w Walking that burns it, at 70 kg [min] = g*127/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 177 g",177],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.27),num(r[1]*0.087,3)]))
+~ Calories = grams × 127 ÷ 100
+! Kidney beans (cooked) has about 127 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 224.79
+edamame-calories|Edamame calories|Find the calories, protein, carbs and fat in edamame|calories-in-edamame edamame-nutrition how-many-calories-in-edamame
+n How many 1; m Measure {Cup, 155 g:155|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*121/100
+P Protein [g] = g*11.9/100
+C Carbs [g] = g*8.9/100
+F Fat [g] = g*5.2/100
+f Fibre [g] = g*5.2/100
+w Walking that burns it, at 70 kg [min] = g*121/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 155 g",155],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.21),num(r[1]*0.119,3)]))
+~ Calories = grams × 121 ÷ 100
+! Edamame has about 121 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 187.55
+firm-tofu-calories|Firm tofu calories|Find the calories, protein, carbs and fat in firm tofu|calories-in-firm-tofu firm-tofu-nutrition how-many-calories-in-firm-tofu
+n How many 1; m Measure {Half cup, 126 g:126|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*144/100
+P Protein [g] = g*17.3/100
+C Carbs [g] = g*2.8/100
+F Fat [g] = g*8.7/100
+f Fibre [g] = g*2.3/100
+w Walking that burns it, at 70 kg [min] = g*144/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half cup, 126 g",126],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.44),num(r[1]*0.173,3)]))
+~ Calories = grams × 144 ÷ 100
+! Firm tofu has about 144 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 181.44
+tempeh-calories|Tempeh calories|Find the calories, protein, carbs and fat in tempeh|calories-in-tempeh tempeh-nutrition how-many-calories-in-tempeh
+n How many 1; m Measure {Cup, 166 g:166|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*192/100
+P Protein [g] = g*20.3/100
+C Carbs [g] = g*7.6/100
+F Fat [g] = g*10.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*192/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 166 g",166],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.92),num(r[1]*0.203,3)]))
+~ Calories = grams × 192 ÷ 100
+! Tempeh has about 192 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 318.72
+hummus-calories|Hummus calories|Find the calories, protein, carbs and fat in hummus|calories-in-hummus hummus-nutrition how-many-calories-in-hummus
+n How many 1; m Measure {Tablespoon, 15 g:15|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*166/100
+P Protein [g] = g*7.9/100
+C Carbs [g] = g*14.3/100
+F Fat [g] = g*9.6/100
+f Fibre [g] = g*6/100
+w Walking that burns it, at 70 kg [min] = g*166/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 15 g",15],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.66),num(r[1]*0.079,3)]))
+~ Calories = grams × 166 ÷ 100
+! Hummus has about 166 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 24.9
+falafel-calories|Falafel calories|Find the calories, protein, carbs and fat in falafel|calories-in-falafel falafel-nutrition how-many-calories-in-falafel
+n How many 1; m Measure {Patty, 17 g:17|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*333/100
+P Protein [g] = g*13.3/100
+C Carbs [g] = g*31.8/100
+F Fat [g] = g*17.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*333/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Patty, 17 g",17],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.33),num(r[1]*0.133,3)]))
+~ Calories = grams × 333 ÷ 100
+! Falafel has about 333 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 56.61
+almond-calories|Almond calories|Find the calories, protein, carbs and fat in almond|calories-in-almond almond-nutrition how-many-calories-in-almond
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*579/100
+P Protein [g] = g*21.2/100
+C Carbs [g] = g*21.6/100
+F Fat [g] = g*49.9/100
+f Fibre [g] = g*12.5/100
+w Walking that burns it, at 70 kg [min] = g*579/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.79),num(r[1]*0.212,3)]))
+~ Calories = grams × 579 ÷ 100
+! Almond has about 579 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 164.147
+walnut-calories|Walnut calories|Find the calories, protein, carbs and fat in walnut|calories-in-walnut walnut-nutrition how-many-calories-in-walnut
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*654/100
+P Protein [g] = g*15.2/100
+C Carbs [g] = g*13.7/100
+F Fat [g] = g*65.2/100
+f Fibre [g] = g*6.7/100
+w Walking that burns it, at 70 kg [min] = g*654/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*6.54),num(r[1]*0.152,3)]))
+~ Calories = grams × 654 ÷ 100
+! Walnut has about 654 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 185.409
+cashew-calories|Cashew calories|Find the calories, protein, carbs and fat in cashew|calories-in-cashew cashew-nutrition how-many-calories-in-cashew
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*553/100
+P Protein [g] = g*18.2/100
+C Carbs [g] = g*30.2/100
+F Fat [g] = g*43.9/100
+f Fibre [g] = g*3.3/100
+w Walking that burns it, at 70 kg [min] = g*553/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.53),num(r[1]*0.182,3)]))
+~ Calories = grams × 553 ÷ 100
+! Cashew has about 553 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 156.776
+peanut-calories|Peanut calories|Find the calories, protein, carbs and fat in peanut|calories-in-peanut peanut-nutrition how-many-calories-in-peanut
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*567/100
+P Protein [g] = g*25.8/100
+C Carbs [g] = g*16.1/100
+F Fat [g] = g*49.2/100
+f Fibre [g] = g*8.5/100
+w Walking that burns it, at 70 kg [min] = g*567/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.67),num(r[1]*0.258,3)]))
+~ Calories = grams × 567 ÷ 100
+! Peanut has about 567 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 160.745
+pistachio-calories|Pistachio calories|Find the calories, protein, carbs and fat in pistachio|calories-in-pistachio pistachio-nutrition how-many-calories-in-pistachio
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*560/100
+P Protein [g] = g*20.2/100
+C Carbs [g] = g*27.2/100
+F Fat [g] = g*45.3/100
+f Fibre [g] = g*10.6/100
+w Walking that burns it, at 70 kg [min] = g*560/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.6),num(r[1]*0.202,3)]))
+~ Calories = grams × 560 ÷ 100
+! Pistachio has about 560 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 158.76
+hazelnut-calories|Hazelnut calories|Find the calories, protein, carbs and fat in hazelnut|calories-in-hazelnut hazelnut-nutrition how-many-calories-in-hazelnut
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*628/100
+P Protein [g] = g*15/100
+C Carbs [g] = g*16.7/100
+F Fat [g] = g*60.8/100
+f Fibre [g] = g*9.7/100
+w Walking that burns it, at 70 kg [min] = g*628/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*6.28),num(r[1]*0.15,3)]))
+~ Calories = grams × 628 ÷ 100
+! Hazelnut has about 628 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 178.038
+pecan-calories|Pecan calories|Find the calories, protein, carbs and fat in pecan|calories-in-pecan pecan-nutrition how-many-calories-in-pecan
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*691/100
+P Protein [g] = g*9.2/100
+C Carbs [g] = g*13.9/100
+F Fat [g] = g*72/100
+f Fibre [g] = g*9.6/100
+w Walking that burns it, at 70 kg [min] = g*691/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*6.91),num(r[1]*0.092,3)]))
+~ Calories = grams × 691 ÷ 100
+! Pecan has about 691 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 195.899
+macadamia-nut-calories|Macadamia nut calories|Find the calories, protein, carbs and fat in macadamia nut|calories-in-macadamia-nut macadamia-nut-nutrition how-many-calories-in-macadamia-nut
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*718/100
+P Protein [g] = g*7.9/100
+C Carbs [g] = g*13.8/100
+F Fat [g] = g*75.8/100
+f Fibre [g] = g*8.6/100
+w Walking that burns it, at 70 kg [min] = g*718/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*7.18),num(r[1]*0.079,3)]))
+~ Calories = grams × 718 ÷ 100
+! Macadamia nut has about 718 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 203.553
+brazil-nut-calories|Brazil nut calories|Find the calories, protein, carbs and fat in Brazil nut|calories-in-brazil-nut brazil-nut-nutrition how-many-calories-in-brazil-nut
+n How many 1; m Measure {Nut, 5 g:5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*659/100
+P Protein [g] = g*14.3/100
+C Carbs [g] = g*11.7/100
+F Fat [g] = g*67.1/100
+f Fibre [g] = g*7.5/100
+w Walking that burns it, at 70 kg [min] = g*659/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Nut, 5 g",5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*6.59),num(r[1]*0.143,3)]))
+~ Calories = grams × 659 ÷ 100
+! Brazil nut has about 659 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 32.95
+peanut-butter-calories|Peanut butter calories|Find the calories, protein, carbs and fat in peanut butter|calories-in-peanut-butter peanut-butter-nutrition how-many-calories-in-peanut-butter
+n How many 1; m Measure {Tablespoon, 16 g:16|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*588/100
+P Protein [g] = g*25.1/100
+C Carbs [g] = g*20/100
+F Fat [g] = g*50.4/100
+f Fibre [g] = g*6/100
+w Walking that burns it, at 70 kg [min] = g*588/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 16 g",16],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.88),num(r[1]*0.251,3)]))
+~ Calories = grams × 588 ÷ 100
+! Peanut butter has about 588 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 94.08
+chia-seeds-calories|Chia seeds calories|Find the calories, protein, carbs and fat in chia seeds|calories-in-chia-seeds chia-seeds-nutrition how-many-calories-in-chia-seeds
+n How many 1; m Measure {Tablespoon, 12 g:12|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*486/100
+P Protein [g] = g*16.5/100
+C Carbs [g] = g*42.1/100
+F Fat [g] = g*30.7/100
+f Fibre [g] = g*34.4/100
+w Walking that burns it, at 70 kg [min] = g*486/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 12 g",12],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*4.86),num(r[1]*0.165,3)]))
+~ Calories = grams × 486 ÷ 100
+! Chia seeds has about 486 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 58.32
+flax-seeds-calories|Flax seeds calories|Find the calories, protein, carbs and fat in flax seeds|calories-in-flax-seeds flax-seeds-nutrition how-many-calories-in-flax-seeds
+n How many 1; m Measure {Tablespoon, 10.3 g:10.3|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*534/100
+P Protein [g] = g*18.3/100
+C Carbs [g] = g*28.9/100
+F Fat [g] = g*42.2/100
+f Fibre [g] = g*27.3/100
+w Walking that burns it, at 70 kg [min] = g*534/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 10.3 g",10.3],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.34),num(r[1]*0.183,3)]))
+~ Calories = grams × 534 ÷ 100
+! Flax seeds has about 534 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 55.002
+sunflower-seeds-calories|Sunflower seeds calories|Find the calories, protein, carbs and fat in sunflower seeds|calories-in-sunflower-seeds sunflower-seeds-nutrition how-many-calories-in-sunflower-seeds
+n How many 1; m Measure {Quarter cup, 35 g:35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*584/100
+P Protein [g] = g*20.8/100
+C Carbs [g] = g*20/100
+F Fat [g] = g*51.5/100
+f Fibre [g] = g*8.6/100
+w Walking that burns it, at 70 kg [min] = g*584/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Quarter cup, 35 g",35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.84),num(r[1]*0.208,3)]))
+~ Calories = grams × 584 ÷ 100
+! Sunflower seeds has about 584 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 204.4
+pumpkin-seeds-calories|Pumpkin seeds calories|Find the calories, protein, carbs and fat in pumpkin seeds|calories-in-pumpkin-seeds pumpkin-seeds-nutrition how-many-calories-in-pumpkin-seeds
+n How many 1; m Measure {Handful, 28.35 g:28.35|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*559/100
+P Protein [g] = g*30.2/100
+C Carbs [g] = g*10.7/100
+F Fat [g] = g*49.1/100
+f Fibre [g] = g*6/100
+w Walking that burns it, at 70 kg [min] = g*559/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28.35 g",28.35],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.59),num(r[1]*0.302,3)]))
+~ Calories = grams × 559 ÷ 100
+! Pumpkin seeds has about 559 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 158.477
+sesame-seeds-calories|Sesame seeds calories|Find the calories, protein, carbs and fat in sesame seeds|calories-in-sesame-seeds sesame-seeds-nutrition how-many-calories-in-sesame-seeds
+n How many 1; m Measure {Tablespoon, 9 g:9|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*573/100
+P Protein [g] = g*17.7/100
+C Carbs [g] = g*23.5/100
+F Fat [g] = g*49.7/100
+f Fibre [g] = g*11.8/100
+w Walking that burns it, at 70 kg [min] = g*573/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 9 g",9],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.73),num(r[1]*0.177,3)]))
+~ Calories = grams × 573 ÷ 100
+! Sesame seeds has about 573 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 51.57
+@food-calories.milk-and-cheese heart #be185d
+whole-milk-calories|Whole milk calories|Find the calories, protein, carbs and fat in whole milk|calories-in-whole-milk whole-milk-nutrition how-many-calories-in-whole-milk
+n How many 1; m Measure {Cup, 244 g:244|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*61/100
+P Protein [g] = g*3.2/100
+C Carbs [g] = g*4.8/100
+F Fat [g] = g*3.3/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*61/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 244 g",244],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.61),num(r[1]*0.032,3)]))
+~ Calories = grams × 61 ÷ 100
+! Whole milk has about 61 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 148.84
+skimmed-milk-calories|Skimmed milk calories|Find the calories, protein, carbs and fat in skimmed milk|calories-in-skimmed-milk skimmed-milk-nutrition how-many-calories-in-skimmed-milk
+n How many 1; m Measure {Cup, 245 g:245|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*34/100
+P Protein [g] = g*3.4/100
+C Carbs [g] = g*5/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*34/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 245 g",245],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.34),num(r[1]*0.034,3)]))
+~ Calories = grams × 34 ÷ 100
+! Skimmed milk has about 34 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 83.3
+plain-yogurt-calories|Plain yogurt calories|Find the calories, protein, carbs and fat in plain yogurt|calories-in-plain-yogurt plain-yogurt-nutrition how-many-calories-in-plain-yogurt
+n How many 1; m Measure {Cup, 245 g:245|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*61/100
+P Protein [g] = g*3.5/100
+C Carbs [g] = g*4.7/100
+F Fat [g] = g*3.3/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*61/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 245 g",245],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.61),num(r[1]*0.035,3)]))
+~ Calories = grams × 61 ÷ 100
+! Plain yogurt has about 61 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 149.45
+greek-yogurt-fat-free-calories|Greek yogurt (fat-free) calories|Find the calories, protein, carbs and fat in Greek yogurt (fat-free)|calories-in-greek-yogurt greek-yogurt-nutrition how-many-calories-in-greek-yogurt
+n How many 1; m Measure {Pot, 170 g:170|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*59/100
+P Protein [g] = g*10.2/100
+C Carbs [g] = g*3.6/100
+F Fat [g] = g*0.4/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*59/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Pot, 170 g",170],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.59),num(r[1]*0.102,3)]))
+~ Calories = grams × 59 ÷ 100
+! Greek yogurt (fat-free) has about 59 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 100.3
+cheddar-cheese-calories|Cheddar cheese calories|Find the calories, protein, carbs and fat in Cheddar cheese|calories-in-cheddar-cheese cheddar-cheese-nutrition how-many-calories-in-cheddar-cheese
+n How many 1; m Measure {Slice, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*403/100
+P Protein [g] = g*22.9/100
+C Carbs [g] = g*3.1/100
+F Fat [g] = g*33.3/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*403/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*4.03),num(r[1]*0.229,3)]))
+~ Calories = grams × 403 ÷ 100
+! Cheddar cheese has about 403 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 112.84
+mozzarella-calories|Mozzarella calories|Find the calories, protein, carbs and fat in mozzarella|calories-in-mozzarella mozzarella-nutrition how-many-calories-in-mozzarella
+n How many 1; m Measure {Slice, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*300/100
+P Protein [g] = g*22.2/100
+C Carbs [g] = g*2.2/100
+F Fat [g] = g*22.4/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*300/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3),num(r[1]*0.222,3)]))
+~ Calories = grams × 300 ÷ 100
+! Mozzarella has about 300 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 84
+feta-cheese-calories|Feta cheese calories|Find the calories, protein, carbs and fat in Feta cheese|calories-in-feta-cheese feta-cheese-nutrition how-many-calories-in-feta-cheese
+n How many 1; m Measure {Serving, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*264/100
+P Protein [g] = g*14.2/100
+C Carbs [g] = g*4.1/100
+F Fat [g] = g*21.3/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*264/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.64),num(r[1]*0.142,3)]))
+~ Calories = grams × 264 ÷ 100
+! Feta cheese has about 264 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 73.92
+parmesan-calories|Parmesan calories|Find the calories, protein, carbs and fat in Parmesan|calories-in-parmesan parmesan-nutrition how-many-calories-in-parmesan
+n How many 1; m Measure {Tablespoon, grated, 5 g:5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*392/100
+P Protein [g] = g*35.8/100
+C Carbs [g] = g*3.2/100
+F Fat [g] = g*25.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*392/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, grated, 5 g",5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.92),num(r[1]*0.358,3)]))
+~ Calories = grams × 392 ÷ 100
+! Parmesan has about 392 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 19.6
+cream-cheese-calories|Cream cheese calories|Find the calories, protein, carbs and fat in cream cheese|calories-in-cream-cheese cream-cheese-nutrition how-many-calories-in-cream-cheese
+n How many 1; m Measure {Tablespoon, 14.5 g:14.5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*342/100
+P Protein [g] = g*5.9/100
+C Carbs [g] = g*4.1/100
+F Fat [g] = g*34.2/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*342/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 14.5 g",14.5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.42),num(r[1]*0.059,3)]))
+~ Calories = grams × 342 ÷ 100
+! Cream cheese has about 342 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 49.59
+cottage-cheese-calories|Cottage cheese calories|Find the calories, protein, carbs and fat in cottage cheese|calories-in-cottage-cheese cottage-cheese-nutrition how-many-calories-in-cottage-cheese
+n How many 1; m Measure {Cup, 225 g:225|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*98/100
+P Protein [g] = g*11.1/100
+C Carbs [g] = g*3.4/100
+F Fat [g] = g*4.3/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*98/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 225 g",225],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.98),num(r[1]*0.111,3)]))
+~ Calories = grams × 98 ÷ 100
+! Cottage cheese has about 98 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 220.5
+brie-calories|Brie calories|Find the calories, protein, carbs and fat in Brie|calories-in-brie brie-nutrition how-many-calories-in-brie
+n How many 1; m Measure {Serving, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*334/100
+P Protein [g] = g*20.8/100
+C Carbs [g] = g*0.5/100
+F Fat [g] = g*27.7/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*334/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Serving, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.34),num(r[1]*0.208,3)]))
+~ Calories = grams × 334 ÷ 100
+! Brie has about 334 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 93.52
+swiss-cheese-calories|Swiss cheese calories|Find the calories, protein, carbs and fat in Swiss cheese|calories-in-swiss-cheese swiss-cheese-nutrition how-many-calories-in-swiss-cheese
+n How many 1; m Measure {Slice, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*380/100
+P Protein [g] = g*26.9/100
+C Carbs [g] = g*5.4/100
+F Fat [g] = g*27.8/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*380/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.8),num(r[1]*0.269,3)]))
+~ Calories = grams × 380 ÷ 100
+! Swiss cheese has about 380 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 106.4
+butter-pat-calories|Butter pat calories|Find the calories, protein, carbs and fat in butter pat|calories-in-butter-pat butter-pat-nutrition how-many-calories-in-butter-pat
+n How many 1; m Measure {Tablespoon, 14.2 g:14.2|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*717/100
+P Protein [g] = g*0.9/100
+C Carbs [g] = g*0.1/100
+F Fat [g] = g*81.1/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*717/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 14.2 g",14.2],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*7.17),num(r[1]*0.009,3)]))
+~ Calories = grams × 717 ÷ 100
+! Butter pat has about 717 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 101.814
+vanilla-ice-cream-calories|Vanilla ice cream calories|Find the calories, protein, carbs and fat in vanilla ice cream|calories-in-vanilla-ice-cream vanilla-ice-cream-nutrition how-many-calories-in-vanilla-ice-cream
+n How many 1; m Measure {Half cup, 66 g:66|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*207/100
+P Protein [g] = g*3.5/100
+C Carbs [g] = g*23.6/100
+F Fat [g] = g*11/100
+f Fibre [g] = g*0.7/100
+w Walking that burns it, at 70 kg [min] = g*207/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Half cup, 66 g",66],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.07),num(r[1]*0.035,3)]))
+~ Calories = grams × 207 ÷ 100
+! Vanilla ice cream has about 207 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 136.62
+whipped-cream-calories|Whipped cream calories|Find the calories, protein, carbs and fat in whipped cream|calories-in-whipped-cream whipped-cream-nutrition how-many-calories-in-whipped-cream
+n How many 1; m Measure {Tablespoon, 3 g:3|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*257/100
+P Protein [g] = g*3.2/100
+C Carbs [g] = g*12.5/100
+F Fat [g] = g*22.2/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*257/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 3 g",3],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.57),num(r[1]*0.032,3)]))
+~ Calories = grams × 257 ÷ 100
+! Whipped cream has about 257 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 7.71
+@food-calories.snacks-and-sweets heart #4338ca
+potato-crisps-calories|Potato crisps calories|Find the calories, protein, carbs and fat in potato crisps|calories-in-potato-crisps potato-crisps-nutrition how-many-calories-in-potato-crisps
+n How many 1; m Measure {Small bag, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*536/100
+P Protein [g] = g*7/100
+C Carbs [g] = g*53/100
+F Fat [g] = g*34.6/100
+f Fibre [g] = g*4.8/100
+w Walking that burns it, at 70 kg [min] = g*536/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Small bag, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.36),num(r[1]*0.07,3)]))
+~ Calories = grams × 536 ÷ 100
+! Potato crisps has about 536 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 150.08
+french-fries-calories|French fries calories|Find the calories, protein, carbs and fat in french fries|calories-in-french-fries french-fries-nutrition how-many-calories-in-french-fries
+n How many 1; m Measure {Medium portion, 117 g:117|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*312/100
+P Protein [g] = g*3.4/100
+C Carbs [g] = g*41.4/100
+F Fat [g] = g*14.7/100
+f Fibre [g] = g*3.8/100
+w Walking that burns it, at 70 kg [min] = g*312/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Medium portion, 117 g",117],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.12),num(r[1]*0.034,3)]))
+~ Calories = grams × 312 ÷ 100
+! French fries has about 312 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 365.04
+air-popped-popcorn-calories|Air-popped popcorn calories|Find the calories, protein, carbs and fat in air-popped popcorn|calories-in-air-popped-popcorn air-popped-popcorn-nutrition how-many-calories-in-air-popped-popcorn
+n How many 1; m Measure {Cup, 8 g:8|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*387/100
+P Protein [g] = g*12.9/100
+C Carbs [g] = g*77.8/100
+F Fat [g] = g*4.5/100
+f Fibre [g] = g*14.5/100
+w Walking that burns it, at 70 kg [min] = g*387/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 8 g",8],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.87),num(r[1]*0.129,3)]))
+~ Calories = grams × 387 ÷ 100
+! Air-popped popcorn has about 387 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 30.96
+pretzels-calories|Pretzels calories|Find the calories, protein, carbs and fat in pretzels|calories-in-pretzels pretzels-nutrition how-many-calories-in-pretzels
+n How many 1; m Measure {Handful, 28 g:28|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*381/100
+P Protein [g] = g*9.1/100
+C Carbs [g] = g*80.4/100
+F Fat [g] = g*2.6/100
+f Fibre [g] = g*2.8/100
+w Walking that burns it, at 70 kg [min] = g*381/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Handful, 28 g",28],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.81),num(r[1]*0.091,3)]))
+~ Calories = grams × 381 ÷ 100
+! Pretzels has about 381 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 106.68
+milk-chocolate-calories|Milk chocolate calories|Find the calories, protein, carbs and fat in milk chocolate|calories-in-milk-chocolate milk-chocolate-nutrition how-many-calories-in-milk-chocolate
+n How many 1; m Measure {Bar, 44 g:44|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*535/100
+P Protein [g] = g*7.7/100
+C Carbs [g] = g*59.4/100
+F Fat [g] = g*29.7/100
+f Fibre [g] = g*3.4/100
+w Walking that burns it, at 70 kg [min] = g*535/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Bar, 44 g",44],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.35),num(r[1]*0.077,3)]))
+~ Calories = grams × 535 ÷ 100
+! Milk chocolate has about 535 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 235.4
+dark-chocolate-70-to-85-calories|Dark chocolate (70 to 85%) calories|Find the calories, protein, carbs and fat in dark chocolate (70 to 85%)|calories-in-dark-chocolate dark-chocolate-nutrition how-many-calories-in-dark-chocolate
+n How many 1; m Measure {Square, 10 g:10|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*598/100
+P Protein [g] = g*7.8/100
+C Carbs [g] = g*45.9/100
+F Fat [g] = g*42.6/100
+f Fibre [g] = g*10.9/100
+w Walking that burns it, at 70 kg [min] = g*598/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Square, 10 g",10],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*5.98),num(r[1]*0.078,3)]))
+~ Calories = grams × 598 ÷ 100
+! Dark chocolate (70 to 85%) has about 598 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 59.8
+sugar-doughnut-calories|Sugar doughnut calories|Find the calories, protein, carbs and fat in sugar doughnut|calories-in-sugar-doughnut sugar-doughnut-nutrition how-many-calories-in-sugar-doughnut
+n How many 1; m Measure {Doughnut, 45 g:45|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*426/100
+P Protein [g] = g*5.2/100
+C Carbs [g] = g*50.8/100
+F Fat [g] = g*22.9/100
+f Fibre [g] = g*1.5/100
+w Walking that burns it, at 70 kg [min] = g*426/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Doughnut, 45 g",45],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*4.26),num(r[1]*0.052,3)]))
+~ Calories = grams × 426 ÷ 100
+! Sugar doughnut has about 426 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 191.7
+chocolate-chip-cookie-calories|Chocolate chip cookie calories|Find the calories, protein, carbs and fat in chocolate chip cookie|calories-in-chocolate-chip-cookie chocolate-chip-cookie-nutrition how-many-calories-in-chocolate-chip-cookie
+n How many 1; m Measure {Cookie, 16 g:16|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*488/100
+P Protein [g] = g*5.1/100
+C Carbs [g] = g*63.9/100
+F Fat [g] = g*24.3/100
+f Fibre [g] = g*2.4/100
+w Walking that burns it, at 70 kg [min] = g*488/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cookie, 16 g",16],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*4.88),num(r[1]*0.051,3)]))
+~ Calories = grams × 488 ÷ 100
+! Chocolate chip cookie has about 488 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 78.08
+brownie-calories|Brownie calories|Find the calories, protein, carbs and fat in brownie|calories-in-brownie brownie-nutrition how-many-calories-in-brownie
+n How many 1; m Measure {Square, 56 g:56|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*405/100
+P Protein [g] = g*4.8/100
+C Carbs [g] = g*63.9/100
+F Fat [g] = g*16.3/100
+f Fibre [g] = g*2.1/100
+w Walking that burns it, at 70 kg [min] = g*405/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Square, 56 g",56],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*4.05),num(r[1]*0.048,3)]))
+~ Calories = grams × 405 ÷ 100
+! Brownie has about 405 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 226.8
+cheesecake-calories|Cheesecake calories|Find the calories, protein, carbs and fat in cheesecake|calories-in-cheesecake cheesecake-nutrition how-many-calories-in-cheesecake
+n How many 1; m Measure {Slice, 125 g:125|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*321/100
+P Protein [g] = g*5.5/100
+C Carbs [g] = g*25.5/100
+F Fat [g] = g*22.5/100
+f Fibre [g] = g*0.4/100
+w Walking that burns it, at 70 kg [min] = g*321/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 125 g",125],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.21),num(r[1]*0.055,3)]))
+~ Calories = grams × 321 ÷ 100
+! Cheesecake has about 321 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 401.25
+apple-pie-calories|Apple pie calories|Find the calories, protein, carbs and fat in apple pie|calories-in-apple-pie apple-pie-nutrition how-many-calories-in-apple-pie
+n How many 1; m Measure {Slice, 125 g:125|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*237/100
+P Protein [g] = g*1.9/100
+C Carbs [g] = g*34/100
+F Fat [g] = g*11/100
+f Fibre [g] = g*1.6/100
+w Walking that burns it, at 70 kg [min] = g*237/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 125 g",125],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.37),num(r[1]*0.019,3)]))
+~ Calories = grams × 237 ÷ 100
+! Apple pie has about 237 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 296.25
+marshmallow-calories|Marshmallow calories|Find the calories, protein, carbs and fat in marshmallow|calories-in-marshmallow marshmallow-nutrition how-many-calories-in-marshmallow
+n How many 1; m Measure {Marshmallow, 7 g:7|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*318/100
+P Protein [g] = g*1.8/100
+C Carbs [g] = g*81.3/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*0.1/100
+w Walking that burns it, at 70 kg [min] = g*318/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Marshmallow, 7 g",7],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.18),num(r[1]*0.018,3)]))
+~ Calories = grams × 318 ÷ 100
+! Marshmallow has about 318 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 22.26
+jelly-beans-calories|Jelly beans calories|Find the calories, protein, carbs and fat in jelly beans|calories-in-jelly-beans jelly-beans-nutrition how-many-calories-in-jelly-beans
+n How many 1; m Measure {Jelly bean, 2.8 g:2.8|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*375/100
+P Protein [g] = g*0/100
+C Carbs [g] = g*93.6/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0.2/100
+w Walking that burns it, at 70 kg [min] = g*375/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Jelly bean, 2.8 g",2.8],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.75),num(r[1]*0,3)]))
+~ Calories = grams × 375 ÷ 100
+! Jelly beans has about 375 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 10.5
+honey-calories|Honey calories|Find the calories, protein, carbs and fat in honey|calories-in-honey honey-nutrition how-many-calories-in-honey
+n How many 1; m Measure {Tablespoon, 21 g:21|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*304/100
+P Protein [g] = g*0.3/100
+C Carbs [g] = g*82.4/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0.2/100
+w Walking that burns it, at 70 kg [min] = g*304/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 21 g",21],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.04),num(r[1]*0.003,3)]))
+~ Calories = grams × 304 ÷ 100
+! Honey has about 304 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 63.84
+maple-syrup-calories|Maple syrup calories|Find the calories, protein, carbs and fat in maple syrup|calories-in-maple-syrup maple-syrup-nutrition how-many-calories-in-maple-syrup
+n How many 1; m Measure {Tablespoon, 20 g:20|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*260/100
+P Protein [g] = g*0/100
+C Carbs [g] = g*67/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*260/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 20 g",20],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.6),num(r[1]*0,3)]))
+~ Calories = grams × 260 ÷ 100
+! Maple syrup has about 260 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 52
+strawberry-jam-calories|Strawberry jam calories|Find the calories, protein, carbs and fat in strawberry jam|calories-in-strawberry-jam strawberry-jam-nutrition how-many-calories-in-strawberry-jam
+n How many 1; m Measure {Tablespoon, 20 g:20|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*278/100
+P Protein [g] = g*0.4/100
+C Carbs [g] = g*68.9/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*1.1/100
+w Walking that burns it, at 70 kg [min] = g*278/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 20 g",20],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.78),num(r[1]*0.004,3)]))
+~ Calories = grams × 278 ÷ 100
+! Strawberry jam has about 278 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 55.6
+white-sugar-calories|White sugar calories|Find the calories, protein, carbs and fat in white sugar|calories-in-white-sugar white-sugar-nutrition how-many-calories-in-white-sugar
+n How many 1; m Measure {Teaspoon, 4.2 g:4.2|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*387/100
+P Protein [g] = g*0/100
+C Carbs [g] = g*100/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*387/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Teaspoon, 4.2 g",4.2],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*3.87),num(r[1]*0,3)]))
+~ Calories = grams × 387 ÷ 100
+! White sugar has about 387 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 16.254
+cheese-pizza-calories|Cheese pizza calories|Find the calories, protein, carbs and fat in cheese pizza|calories-in-cheese-pizza cheese-pizza-nutrition how-many-calories-in-cheese-pizza
+n How many 1; m Measure {Slice, 107 g:107|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*266/100
+P Protein [g] = g*11.4/100
+C Carbs [g] = g*33.3/100
+F Fat [g] = g*9.7/100
+f Fibre [g] = g*2.3/100
+w Walking that burns it, at 70 kg [min] = g*266/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 107 g",107],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.66),num(r[1]*0.114,3)]))
+~ Calories = grams × 266 ÷ 100
+! Cheese pizza has about 266 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 284.62
+pepperoni-pizza-calories|Pepperoni pizza calories|Find the calories, protein, carbs and fat in pepperoni pizza|calories-in-pepperoni-pizza pepperoni-pizza-nutrition how-many-calories-in-pepperoni-pizza
+n How many 1; m Measure {Slice, 111 g:111|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*282/100
+P Protein [g] = g*12.2/100
+C Carbs [g] = g*31.3/100
+F Fat [g] = g*12.1/100
+f Fibre [g] = g*2.2/100
+w Walking that burns it, at 70 kg [min] = g*282/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Slice, 111 g",111],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.82),num(r[1]*0.122,3)]))
+~ Calories = grams × 282 ÷ 100
+! Pepperoni pizza has about 282 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 313.02
+hamburger-calories|Hamburger calories|Find the calories, protein, carbs and fat in hamburger|calories-in-hamburger hamburger-nutrition how-many-calories-in-hamburger
+n How many 1; m Measure {Burger, 105 g:105|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*254/100
+P Protein [g] = g*13/100
+C Carbs [g] = g*30/100
+F Fat [g] = g*9/100
+f Fibre [g] = g*1.3/100
+w Walking that burns it, at 70 kg [min] = g*254/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Burger, 105 g",105],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.54),num(r[1]*0.13,3)]))
+~ Calories = grams × 254 ÷ 100
+! Hamburger has about 254 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 266.7
+sushi-roll-california-calories|Sushi roll (California) calories|Find the calories, protein, carbs and fat in sushi roll (California)|calories-in-sushi-roll sushi-roll-nutrition how-many-calories-in-sushi-roll
+n How many 1; m Measure {Piece, 30 g:30|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*93/100
+P Protein [g] = g*2.9/100
+C Carbs [g] = g*18.4/100
+F Fat [g] = g*0.7/100
+f Fibre [g] = g*1/100
+w Walking that burns it, at 70 kg [min] = g*93/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Piece, 30 g",30],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.93),num(r[1]*0.029,3)]))
+~ Calories = grams × 93 ÷ 100
+! Sushi roll (California) has about 93 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 27.9
+@food-calories.drinks-and-sauces heart #65a30d
+cola-calories|Cola calories|Find the calories, protein, carbs and fat in cola|calories-in-cola cola-nutrition how-many-calories-in-cola
+n How many 1; m Measure {Can, 368 g:368|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*42/100
+P Protein [g] = g*0/100
+C Carbs [g] = g*10.6/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*42/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Can, 368 g",368],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.42),num(r[1]*0,3)]))
+~ Calories = grams × 42 ÷ 100
+! Cola has about 42 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 154.56
+orange-juice-calories|Orange juice calories|Find the calories, protein, carbs and fat in orange juice|calories-in-orange-juice orange-juice-nutrition how-many-calories-in-orange-juice
+n How many 1; m Measure {Cup, 248 g:248|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*45/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*10.4/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*0.2/100
+w Walking that burns it, at 70 kg [min] = g*45/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 248 g",248],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.45),num(r[1]*0.007,3)]))
+~ Calories = grams × 45 ÷ 100
+! Orange juice has about 45 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 111.6
+apple-juice-calories|Apple juice calories|Find the calories, protein, carbs and fat in apple juice|calories-in-apple-juice apple-juice-nutrition how-many-calories-in-apple-juice
+n How many 1; m Measure {Cup, 248 g:248|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*46/100
+P Protein [g] = g*0.1/100
+C Carbs [g] = g*11.3/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0.2/100
+w Walking that burns it, at 70 kg [min] = g*46/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 248 g",248],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.46),num(r[1]*0.001,3)]))
+~ Calories = grams × 46 ÷ 100
+! Apple juice has about 46 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 114.08
+beer-calories|Beer calories|Find the calories, protein, carbs and fat in beer|calories-in-beer beer-nutrition how-many-calories-in-beer
+n How many 1; m Measure {Can, 356 g:356|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*43/100
+P Protein [g] = g*0.5/100
+C Carbs [g] = g*3.6/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*43/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Can, 356 g",356],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.43),num(r[1]*0.005,3)]))
+~ Calories = grams × 43 ÷ 100
+! Beer has about 43 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 153.08
+red-wine-calories|Red wine calories|Find the calories, protein, carbs and fat in red wine|calories-in-red-wine red-wine-nutrition how-many-calories-in-red-wine
+n How many 1; m Measure {Glass, 147 g:147|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*85/100
+P Protein [g] = g*0.1/100
+C Carbs [g] = g*2.6/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*85/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Glass, 147 g",147],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.85),num(r[1]*0.001,3)]))
+~ Calories = grams × 85 ÷ 100
+! Red wine has about 85 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 124.95
+white-wine-calories|White wine calories|Find the calories, protein, carbs and fat in white wine|calories-in-white-wine white-wine-nutrition how-many-calories-in-white-wine
+n How many 1; m Measure {Glass, 147 g:147|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*82/100
+P Protein [g] = g*0.1/100
+C Carbs [g] = g*2.6/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*82/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Glass, 147 g",147],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.82),num(r[1]*0.001,3)]))
+~ Calories = grams × 82 ÷ 100
+! White wine has about 82 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 120.54
+vodka-calories|Vodka calories|Find the calories, protein, carbs and fat in vodka|calories-in-vodka vodka-nutrition how-many-calories-in-vodka
+n How many 1; m Measure {Shot, 42 g:42|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*231/100
+P Protein [g] = g*0/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*231/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Shot, 42 g",42],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*2.31),num(r[1]*0,3)]))
+~ Calories = grams × 231 ÷ 100
+! Vodka has about 231 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 97.02
+coconut-water-calories|Coconut water calories|Find the calories, protein, carbs and fat in coconut water|calories-in-coconut-water coconut-water-nutrition how-many-calories-in-coconut-water
+n How many 1; m Measure {Cup, 240 g:240|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*19/100
+P Protein [g] = g*0.7/100
+C Carbs [g] = g*3.7/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*1.1/100
+w Walking that burns it, at 70 kg [min] = g*19/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 240 g",240],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.19),num(r[1]*0.007,3)]))
+~ Calories = grams × 19 ÷ 100
+! Coconut water has about 19 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 45.6
+lemonade-calories|Lemonade calories|Find the calories, protein, carbs and fat in lemonade|calories-in-lemonade lemonade-nutrition how-many-calories-in-lemonade
+n How many 1; m Measure {Cup, 248 g:248|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*40/100
+P Protein [g] = g*0.1/100
+C Carbs [g] = g*10.4/100
+F Fat [g] = g*0/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*40/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Cup, 248 g",248],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.4),num(r[1]*0.001,3)]))
+~ Calories = grams × 40 ÷ 100
+! Lemonade has about 40 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 99.2
+ketchup-calories|Ketchup calories|Find the calories, protein, carbs and fat in ketchup|calories-in-ketchup ketchup-nutrition how-many-calories-in-ketchup
+n How many 1; m Measure {Tablespoon, 17 g:17|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*101/100
+P Protein [g] = g*1/100
+C Carbs [g] = g*27.4/100
+F Fat [g] = g*0.1/100
+f Fibre [g] = g*0.3/100
+w Walking that burns it, at 70 kg [min] = g*101/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 17 g",17],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.01),num(r[1]*0.01,3)]))
+~ Calories = grams × 101 ÷ 100
+! Ketchup has about 101 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 17.17
+mayonnaise-calories|Mayonnaise calories|Find the calories, protein, carbs and fat in mayonnaise|calories-in-mayonnaise mayonnaise-nutrition how-many-calories-in-mayonnaise
+n How many 1; m Measure {Tablespoon, 13.8 g:13.8|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*680/100
+P Protein [g] = g*1/100
+C Carbs [g] = g*0.6/100
+F Fat [g] = g*74.9/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*680/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 13.8 g",13.8],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*6.8),num(r[1]*0.01,3)]))
+~ Calories = grams × 680 ÷ 100
+! Mayonnaise has about 680 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 93.84
+yellow-mustard-calories|Yellow mustard calories|Find the calories, protein, carbs and fat in yellow mustard|calories-in-yellow-mustard yellow-mustard-nutrition how-many-calories-in-yellow-mustard
+n How many 1; m Measure {Teaspoon, 5 g:5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*60/100
+P Protein [g] = g*3.7/100
+C Carbs [g] = g*5.8/100
+F Fat [g] = g*3.3/100
+f Fibre [g] = g*4/100
+w Walking that burns it, at 70 kg [min] = g*60/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Teaspoon, 5 g",5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.6),num(r[1]*0.037,3)]))
+~ Calories = grams × 60 ÷ 100
+! Yellow mustard has about 60 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 3
+soy-sauce-calories|Soy sauce calories|Find the calories, protein, carbs and fat in soy sauce|calories-in-soy-sauce soy-sauce-nutrition how-many-calories-in-soy-sauce
+n How many 1; m Measure {Tablespoon, 16 g:16|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*53/100
+P Protein [g] = g*8.1/100
+C Carbs [g] = g*4.9/100
+F Fat [g] = g*0.6/100
+f Fibre [g] = g*0.8/100
+w Walking that burns it, at 70 kg [min] = g*53/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 16 g",16],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.53),num(r[1]*0.081,3)]))
+~ Calories = grams × 53 ÷ 100
+! Soy sauce has about 53 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 8.48
+olive-oil-calories|Olive oil calories|Find the calories, protein, carbs and fat in olive oil|calories-in-olive-oil olive-oil-nutrition how-many-calories-in-olive-oil
+n How many 1; m Measure {Tablespoon, 13.5 g:13.5|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*884/100
+P Protein [g] = g*0/100
+C Carbs [g] = g*0/100
+F Fat [g] = g*100/100
+f Fibre [g] = g*0/100
+w Walking that burns it, at 70 kg [min] = g*884/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 13.5 g",13.5],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*8.84),num(r[1]*0,3)]))
+~ Calories = grams × 884 ÷ 100
+! Olive oil has about 884 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 119.34
+salsa-calories|Salsa calories|Find the calories, protein, carbs and fat in salsa|calories-in-salsa salsa-nutrition how-many-calories-in-salsa
+n How many 1; m Measure {Tablespoon, 16 g:16|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*29/100
+P Protein [g] = g*1.5/100
+C Carbs [g] = g*6.7/100
+F Fat [g] = g*0.2/100
+f Fibre [g] = g*1.9/100
+w Walking that burns it, at 70 kg [min] = g*29/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 16 g",16],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*0.29),num(r[1]*0.015,3)]))
+~ Calories = grams × 29 ÷ 100
+! Salsa has about 29 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 4.64
+guacamole-calories|Guacamole calories|Find the calories, protein, carbs and fat in guacamole|calories-in-guacamole guacamole-nutrition how-many-calories-in-guacamole
+n How many 1; m Measure {Tablespoon, 15 g:15|100 grams:100|Ounce:28.35|Gram:1}
+: g = n*m
+E Calories [kcal] = g*155/100
+P Protein [g] = g*2/100
+C Carbs [g] = g*8.5/100
+F Fat [g] = g*14.2/100
+f Fibre [g] = g*6.3/100
+w Walking that burns it, at 70 kg [min] = g*155/100/4.2875
+table Amounts = table(["Amount","Calories","Protein (g)"],[["Tablespoon, 15 g",15],["50 g",50],["100 g",100],["200 g",200]].map(r=>[r[0],round(r[1]*1.55),num(r[1]*0.02,3)]))
+~ Calories = grams × 155 ÷ 100
+! Guacamole has about 155 kcal in 100 g. Brands, size and cooking change this, so check the packet when there is one.
+? 23.25

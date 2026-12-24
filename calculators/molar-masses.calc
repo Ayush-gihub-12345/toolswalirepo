@@ -1,0 +1,1916 @@
+// Written by a script from a table of published values, one tool a line.
+@molar-masses.acids-and-bases droplet #0891b2
+hydrochloric-acid-molar-mass|Hydrochloric acid molar mass|Turn grams of hydrochloric acid into moles, and see what it is made of|molar-mass-of-hydrochloric-acid molecular-weight-of-hydrochloric-acid hydrochloric-acid-molecular-weight grams-to-moles-hydrochloric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/36.458
+M Molar mass [g/mol] = 36.458
+Q Particles = m/36.458*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/36.458/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",1,1.008],["Chlorine",1,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/36.458*100,4)]))
+~ Moles = grams ÷ 36.458
+! The formula of hydrochloric acid is HCl, with a molar mass of 36.458 g/mol.
+? 0.274288
+sulfuric-acid-molar-mass|Sulfuric acid molar mass|Turn grams of sulfuric acid into moles, and see what it is made of|molar-mass-of-sulfuric-acid molecular-weight-of-sulfuric-acid sulfuric-acid-molecular-weight grams-to-moles-sulfuric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/98.072
+M Molar mass [g/mol] = 98.072
+Q Particles = m/98.072*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/98.072/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",2,1.008],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/98.072*100,4)]))
+~ Moles = grams ÷ 98.072
+! The formula of sulfuric acid is H₂SO₄, with a molar mass of 98.072 g/mol.
+? 0.101966
+nitric-acid-molar-mass|Nitric acid molar mass|Turn grams of nitric acid into moles, and see what it is made of|molar-mass-of-nitric-acid molecular-weight-of-nitric-acid nitric-acid-molecular-weight grams-to-moles-nitric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/63.012
+M Molar mass [g/mol] = 63.012
+Q Particles = m/63.012*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/63.012/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",1,1.008],["Nitrogen",1,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/63.012*100,4)]))
+~ Moles = grams ÷ 63.012
+! The formula of nitric acid is HNO₃, with a molar mass of 63.012 g/mol.
+? 0.1587
+phosphoric-acid-molar-mass|Phosphoric acid molar mass|Turn grams of phosphoric acid into moles, and see what it is made of|molar-mass-of-phosphoric-acid molecular-weight-of-phosphoric-acid phosphoric-acid-molecular-weight grams-to-moles-phosphoric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/97.994
+M Molar mass [g/mol] = 97.994
+Q Particles = m/97.994*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/97.994/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",3,1.008],["Phosphorus",1,30.974],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/97.994*100,4)]))
+~ Moles = grams ÷ 97.994
+! The formula of phosphoric acid is H₃PO₄, with a molar mass of 97.994 g/mol.
+? 0.102047
+acetic-acid-molar-mass|Acetic acid molar mass|Turn grams of acetic acid into moles, and see what it is made of|molar-mass-of-acetic-acid molecular-weight-of-acetic-acid acetic-acid-molecular-weight grams-to-moles-acetic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/60.052
+M Molar mass [g/mol] = 60.052
+Q Particles = m/60.052*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/60.052/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",4,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/60.052*100,4)]))
+~ Moles = grams ÷ 60.052
+! The formula of acetic acid is C₂H₄O₂, with a molar mass of 60.052 g/mol.
+? 0.166522
+citric-acid-molar-mass|Citric acid molar mass|Turn grams of citric acid into moles, and see what it is made of|molar-mass-of-citric-acid molecular-weight-of-citric-acid citric-acid-molecular-weight grams-to-moles-citric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/192.12
+M Molar mass [g/mol] = 192.12
+Q Particles = m/192.12*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/192.12/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",8,1.008],["Oxygen",7,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/192.12*100,4)]))
+~ Moles = grams ÷ 192.12
+! The formula of citric acid is C₆H₈O₇, with a molar mass of 192.12 g/mol.
+? 0.0520508
+carbonic-acid-molar-mass|Carbonic acid molar mass|Turn grams of carbonic acid into moles, and see what it is made of|molar-mass-of-carbonic-acid molecular-weight-of-carbonic-acid carbonic-acid-molecular-weight grams-to-moles-carbonic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/62.024
+M Molar mass [g/mol] = 62.024
+Q Particles = m/62.024*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/62.024/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",2,1.008],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/62.024*100,4)]))
+~ Moles = grams ÷ 62.024
+! The formula of carbonic acid is H₂CO₃, with a molar mass of 62.024 g/mol.
+? 0.161228
+formic-acid-molar-mass|Formic acid molar mass|Turn grams of formic acid into moles, and see what it is made of|molar-mass-of-formic-acid molecular-weight-of-formic-acid formic-acid-molecular-weight grams-to-moles-formic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/46.025
+M Molar mass [g/mol] = 46.025
+Q Particles = m/46.025*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/46.025/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Hydrogen",2,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/46.025*100,4)]))
+~ Moles = grams ÷ 46.025
+! The formula of formic acid is CH₂O₂, with a molar mass of 46.025 g/mol.
+? 0.217273
+oxalic-acid-molar-mass|Oxalic acid molar mass|Turn grams of oxalic acid into moles, and see what it is made of|molar-mass-of-oxalic-acid molecular-weight-of-oxalic-acid oxalic-acid-molecular-weight grams-to-moles-oxalic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/90.034
+M Molar mass [g/mol] = 90.034
+Q Particles = m/90.034*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/90.034/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",2,1.008],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/90.034*100,4)]))
+~ Moles = grams ÷ 90.034
+! The formula of oxalic acid is C₂H₂O₄, with a molar mass of 90.034 g/mol.
+? 0.111069
+lactic-acid-molar-mass|Lactic acid molar mass|Turn grams of lactic acid into moles, and see what it is made of|molar-mass-of-lactic-acid molecular-weight-of-lactic-acid lactic-acid-molecular-weight grams-to-moles-lactic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/90.078
+M Molar mass [g/mol] = 90.078
+Q Particles = m/90.078*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/90.078/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",6,1.008],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/90.078*100,4)]))
+~ Moles = grams ÷ 90.078
+! The formula of lactic acid is C₃H₆O₃, with a molar mass of 90.078 g/mol.
+? 0.111015
+boric-acid-molar-mass|Boric acid molar mass|Turn grams of boric acid into moles, and see what it is made of|molar-mass-of-boric-acid molecular-weight-of-boric-acid boric-acid-molecular-weight grams-to-moles-boric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/61.831
+M Molar mass [g/mol] = 61.831
+Q Particles = m/61.831*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/61.831/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",3,1.008],["Boron",1,10.81],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/61.831*100,4)]))
+~ Moles = grams ÷ 61.831
+! The formula of boric acid is H₃BO₃, with a molar mass of 61.831 g/mol.
+? 0.161731
+hydrofluoric-acid-molar-mass|Hydrofluoric acid molar mass|Turn grams of hydrofluoric acid into moles, and see what it is made of|molar-mass-of-hydrofluoric-acid molecular-weight-of-hydrofluoric-acid hydrofluoric-acid-molecular-weight grams-to-moles-hydrofluoric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/20.006
+M Molar mass [g/mol] = 20.006
+Q Particles = m/20.006*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/20.006/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",1,1.008],["Fluorine",1,18.998]].map(r=>[r[0],r[1],num(r[1]*r[2]/20.006*100,4)]))
+~ Moles = grams ÷ 20.006
+! The formula of hydrofluoric acid is HF, with a molar mass of 20.006 g/mol.
+? 0.49985
+hydrobromic-acid-molar-mass|Hydrobromic acid molar mass|Turn grams of hydrobromic acid into moles, and see what it is made of|molar-mass-of-hydrobromic-acid molecular-weight-of-hydrobromic-acid hydrobromic-acid-molecular-weight grams-to-moles-hydrobromic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/80.912
+M Molar mass [g/mol] = 80.912
+Q Particles = m/80.912*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/80.912/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",1,1.008],["Bromine",1,79.904]].map(r=>[r[0],r[1],num(r[1]*r[2]/80.912*100,4)]))
+~ Moles = grams ÷ 80.912
+! The formula of hydrobromic acid is HBr, with a molar mass of 80.912 g/mol.
+? 0.123591
+perchloric-acid-molar-mass|Perchloric acid molar mass|Turn grams of perchloric acid into moles, and see what it is made of|molar-mass-of-perchloric-acid molecular-weight-of-perchloric-acid perchloric-acid-molecular-weight grams-to-moles-perchloric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/100.45
+M Molar mass [g/mol] = 100.45
+Q Particles = m/100.45*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/100.45/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",1,1.008],["Chlorine",1,35.45],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/100.45*100,4)]))
+~ Moles = grams ÷ 100.45
+! The formula of perchloric acid is HClO₄, with a molar mass of 100.45 g/mol.
+? 0.099552
+tartaric-acid-molar-mass|Tartaric acid molar mass|Turn grams of tartaric acid into moles, and see what it is made of|molar-mass-of-tartaric-acid molecular-weight-of-tartaric-acid tartaric-acid-molecular-weight grams-to-moles-tartaric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/150.09
+M Molar mass [g/mol] = 150.09
+Q Particles = m/150.09*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/150.09/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",6,1.008],["Oxygen",6,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/150.09*100,4)]))
+~ Moles = grams ÷ 150.09
+! The formula of tartaric acid is C₄H₆O₆, with a molar mass of 150.09 g/mol.
+? 0.0666267
+benzoic-acid-molar-mass|Benzoic acid molar mass|Turn grams of benzoic acid into moles, and see what it is made of|molar-mass-of-benzoic-acid molecular-weight-of-benzoic-acid benzoic-acid-molecular-weight grams-to-moles-benzoic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/122.12
+M Molar mass [g/mol] = 122.12
+Q Particles = m/122.12*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/122.12/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",7,12.011],["Hydrogen",6,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/122.12*100,4)]))
+~ Moles = grams ÷ 122.12
+! The formula of benzoic acid is C₇H₆O₂, with a molar mass of 122.12 g/mol.
+? 0.0818867
+ascorbic-acid-molar-mass|Ascorbic acid molar mass|Turn grams of ascorbic acid into moles, and see what it is made of|molar-mass-of-ascorbic-acid molecular-weight-of-ascorbic-acid ascorbic-acid-molecular-weight grams-to-moles-ascorbic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/176.12
+M Molar mass [g/mol] = 176.12
+Q Particles = m/176.12*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/176.12/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",8,1.008],["Oxygen",6,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/176.12*100,4)]))
+~ Moles = grams ÷ 176.12
+! The formula of ascorbic acid is C₆H₈O₆, with a molar mass of 176.12 g/mol.
+? 0.0567795
+sodium-hydroxide-molar-mass|Sodium hydroxide molar mass|Turn grams of sodium hydroxide into moles, and see what it is made of|molar-mass-of-sodium-hydroxide molecular-weight-of-sodium-hydroxide sodium-hydroxide-molecular-weight grams-to-moles-sodium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/39.997
+M Molar mass [g/mol] = 39.997
+Q Particles = m/39.997*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/39.997/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Oxygen",1,15.999],["Hydrogen",1,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/39.997*100,4)]))
+~ Moles = grams ÷ 39.997
+! The formula of sodium hydroxide is NaOH, with a molar mass of 39.997 g/mol.
+? 0.250019
+potassium-hydroxide-molar-mass|Potassium hydroxide molar mass|Turn grams of potassium hydroxide into moles, and see what it is made of|molar-mass-of-potassium-hydroxide molecular-weight-of-potassium-hydroxide potassium-hydroxide-molecular-weight grams-to-moles-potassium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/56.105
+M Molar mass [g/mol] = 56.105
+Q Particles = m/56.105*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/56.105/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",1,39.098],["Oxygen",1,15.999],["Hydrogen",1,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/56.105*100,4)]))
+~ Moles = grams ÷ 56.105
+! The formula of potassium hydroxide is KOH, with a molar mass of 56.105 g/mol.
+? 0.178237
+calcium-hydroxide-molar-mass|Calcium hydroxide molar mass|Turn grams of calcium hydroxide into moles, and see what it is made of|molar-mass-of-calcium-hydroxide molecular-weight-of-calcium-hydroxide calcium-hydroxide-molecular-weight grams-to-moles-calcium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/74.092
+M Molar mass [g/mol] = 74.092
+Q Particles = m/74.092*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/74.092/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Oxygen",2,15.999],["Hydrogen",2,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/74.092*100,4)]))
+~ Moles = grams ÷ 74.092
+! The formula of calcium hydroxide is Ca(OH)₂, with a molar mass of 74.092 g/mol.
+? 0.134967
+magnesium-hydroxide-molar-mass|Magnesium hydroxide molar mass|Turn grams of magnesium hydroxide into moles, and see what it is made of|molar-mass-of-magnesium-hydroxide molecular-weight-of-magnesium-hydroxide magnesium-hydroxide-molecular-weight grams-to-moles-magnesium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/58.319
+M Molar mass [g/mol] = 58.319
+Q Particles = m/58.319*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/58.319/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Magnesium",1,24.305],["Oxygen",2,15.999],["Hydrogen",2,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/58.319*100,4)]))
+~ Moles = grams ÷ 58.319
+! The formula of magnesium hydroxide is Mg(OH)₂, with a molar mass of 58.319 g/mol.
+? 0.171471
+barium-hydroxide-molar-mass|Barium hydroxide molar mass|Turn grams of barium hydroxide into moles, and see what it is made of|molar-mass-of-barium-hydroxide molecular-weight-of-barium-hydroxide barium-hydroxide-molecular-weight grams-to-moles-barium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/171.34
+M Molar mass [g/mol] = 171.34
+Q Particles = m/171.34*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/171.34/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Barium",1,137.33],["Oxygen",2,15.999],["Hydrogen",2,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/171.34*100,4)]))
+~ Moles = grams ÷ 171.34
+! The formula of barium hydroxide is Ba(OH)₂, with a molar mass of 171.34 g/mol.
+? 0.0583635
+aluminium-hydroxide-molar-mass|Aluminium hydroxide molar mass|Turn grams of aluminium hydroxide into moles, and see what it is made of|molar-mass-of-aluminium-hydroxide molecular-weight-of-aluminium-hydroxide aluminium-hydroxide-molecular-weight grams-to-moles-aluminium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/78.003
+M Molar mass [g/mol] = 78.003
+Q Particles = m/78.003*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/78.003/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Aluminium",1,26.982],["Oxygen",3,15.999],["Hydrogen",3,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/78.003*100,4)]))
+~ Moles = grams ÷ 78.003
+! The formula of aluminium hydroxide is Al(OH)₃, with a molar mass of 78.003 g/mol.
+? 0.1282
+ammonium-hydroxide-molar-mass|Ammonium hydroxide molar mass|Turn grams of ammonium hydroxide into moles, and see what it is made of|molar-mass-of-ammonium-hydroxide molecular-weight-of-ammonium-hydroxide ammonium-hydroxide-molecular-weight grams-to-moles-ammonium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/35.046
+M Molar mass [g/mol] = 35.046
+Q Particles = m/35.046*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/35.046/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",1,14.007],["Hydrogen",5,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/35.046*100,4)]))
+~ Moles = grams ÷ 35.046
+! The formula of ammonium hydroxide is NH₄OH, with a molar mass of 35.046 g/mol.
+? 0.285339
+lithium-hydroxide-molar-mass|Lithium hydroxide molar mass|Turn grams of lithium hydroxide into moles, and see what it is made of|molar-mass-of-lithium-hydroxide molecular-weight-of-lithium-hydroxide lithium-hydroxide-molecular-weight grams-to-moles-lithium-hydroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/23.947
+M Molar mass [g/mol] = 23.947
+Q Particles = m/23.947*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/23.947/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Lithium",1,6.94],["Oxygen",1,15.999],["Hydrogen",1,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/23.947*100,4)]))
+~ Moles = grams ÷ 23.947
+! The formula of lithium hydroxide is LiOH, with a molar mass of 23.947 g/mol.
+? 0.417589
+@molar-masses.salts droplet #be185d
+sodium-chloride-molar-mass|Sodium chloride molar mass|Turn grams of sodium chloride into moles, and see what it is made of|molar-mass-of-sodium-chloride molecular-weight-of-sodium-chloride sodium-chloride-molecular-weight grams-to-moles-sodium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/58.44
+M Molar mass [g/mol] = 58.44
+Q Particles = m/58.44*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/58.44/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Chlorine",1,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/58.44*100,4)]))
+~ Moles = grams ÷ 58.44
+! The formula of sodium chloride is NaCl, with a molar mass of 58.44 g/mol.
+? 0.171116
+potassium-chloride-molar-mass|Potassium chloride molar mass|Turn grams of potassium chloride into moles, and see what it is made of|molar-mass-of-potassium-chloride molecular-weight-of-potassium-chloride potassium-chloride-molecular-weight grams-to-moles-potassium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/74.548
+M Molar mass [g/mol] = 74.548
+Q Particles = m/74.548*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/74.548/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",1,39.098],["Chlorine",1,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/74.548*100,4)]))
+~ Moles = grams ÷ 74.548
+! The formula of potassium chloride is KCl, with a molar mass of 74.548 g/mol.
+? 0.134142
+calcium-chloride-molar-mass|Calcium chloride molar mass|Turn grams of calcium chloride into moles, and see what it is made of|molar-mass-of-calcium-chloride molecular-weight-of-calcium-chloride calcium-chloride-molecular-weight grams-to-moles-calcium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/110.98
+M Molar mass [g/mol] = 110.98
+Q Particles = m/110.98*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/110.98/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/110.98*100,4)]))
+~ Moles = grams ÷ 110.98
+! The formula of calcium chloride is CaCl₂, with a molar mass of 110.98 g/mol.
+? 0.0901063
+magnesium-chloride-molar-mass|Magnesium chloride molar mass|Turn grams of magnesium chloride into moles, and see what it is made of|molar-mass-of-magnesium-chloride molecular-weight-of-magnesium-chloride magnesium-chloride-molecular-weight grams-to-moles-magnesium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/95.205
+M Molar mass [g/mol] = 95.205
+Q Particles = m/95.205*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/95.205/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Magnesium",1,24.305],["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/95.205*100,4)]))
+~ Moles = grams ÷ 95.205
+! The formula of magnesium chloride is MgCl₂, with a molar mass of 95.205 g/mol.
+? 0.105037
+ammonium-chloride-molar-mass|Ammonium chloride molar mass|Turn grams of ammonium chloride into moles, and see what it is made of|molar-mass-of-ammonium-chloride molecular-weight-of-ammonium-chloride ammonium-chloride-molecular-weight grams-to-moles-ammonium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/53.489
+M Molar mass [g/mol] = 53.489
+Q Particles = m/53.489*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/53.489/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",1,14.007],["Hydrogen",4,1.008],["Chlorine",1,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/53.489*100,4)]))
+~ Moles = grams ÷ 53.489
+! The formula of ammonium chloride is NH₄Cl, with a molar mass of 53.489 g/mol.
+? 0.186954
+iron-iii-chloride-molar-mass|Iron(III) chloride molar mass|Turn grams of iron(III) chloride into moles, and see what it is made of|molar-mass-of-iron-iii-chloride molecular-weight-of-iron-iii-chloride iron-iii-chloride-molecular-weight grams-to-moles-iron-iii-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/162.19
+M Molar mass [g/mol] = 162.19
+Q Particles = m/162.19*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/162.19/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Iron",1,55.845],["Chlorine",3,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/162.19*100,4)]))
+~ Moles = grams ÷ 162.19
+! The formula of iron(III) chloride is FeCl₃, with a molar mass of 162.19 g/mol.
+? 0.0616561
+iron-ii-chloride-molar-mass|Iron(II) chloride molar mass|Turn grams of iron(II) chloride into moles, and see what it is made of|molar-mass-of-iron-ii-chloride molecular-weight-of-iron-ii-chloride iron-ii-chloride-molecular-weight grams-to-moles-iron-ii-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/126.75
+M Molar mass [g/mol] = 126.75
+Q Particles = m/126.75*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/126.75/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Iron",1,55.845],["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/126.75*100,4)]))
+~ Moles = grams ÷ 126.75
+! The formula of iron(II) chloride is FeCl₂, with a molar mass of 126.75 g/mol.
+? 0.0788955
+copper-ii-chloride-molar-mass|Copper(II) chloride molar mass|Turn grams of copper(II) chloride into moles, and see what it is made of|molar-mass-of-copper-ii-chloride molecular-weight-of-copper-ii-chloride copper-ii-chloride-molecular-weight grams-to-moles-copper-ii-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/134.45
+M Molar mass [g/mol] = 134.45
+Q Particles = m/134.45*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/134.45/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Copper",1,63.546],["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/134.45*100,4)]))
+~ Moles = grams ÷ 134.45
+! The formula of copper(II) chloride is CuCl₂, with a molar mass of 134.45 g/mol.
+? 0.0743771
+zinc-chloride-molar-mass|Zinc chloride molar mass|Turn grams of zinc chloride into moles, and see what it is made of|molar-mass-of-zinc-chloride molecular-weight-of-zinc-chloride zinc-chloride-molecular-weight grams-to-moles-zinc-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/136.28
+M Molar mass [g/mol] = 136.28
+Q Particles = m/136.28*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/136.28/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Zinc",1,65.38],["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/136.28*100,4)]))
+~ Moles = grams ÷ 136.28
+! The formula of zinc chloride is ZnCl₂, with a molar mass of 136.28 g/mol.
+? 0.0733783
+barium-chloride-molar-mass|Barium chloride molar mass|Turn grams of barium chloride into moles, and see what it is made of|molar-mass-of-barium-chloride molecular-weight-of-barium-chloride barium-chloride-molecular-weight grams-to-moles-barium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/208.23
+M Molar mass [g/mol] = 208.23
+Q Particles = m/208.23*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/208.23/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Barium",1,137.33],["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/208.23*100,4)]))
+~ Moles = grams ÷ 208.23
+! The formula of barium chloride is BaCl₂, with a molar mass of 208.23 g/mol.
+? 0.0480238
+aluminium-chloride-molar-mass|Aluminium chloride molar mass|Turn grams of aluminium chloride into moles, and see what it is made of|molar-mass-of-aluminium-chloride molecular-weight-of-aluminium-chloride aluminium-chloride-molecular-weight grams-to-moles-aluminium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/133.33
+M Molar mass [g/mol] = 133.33
+Q Particles = m/133.33*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/133.33/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Aluminium",1,26.982],["Chlorine",3,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/133.33*100,4)]))
+~ Moles = grams ÷ 133.33
+! The formula of aluminium chloride is AlCl₃, with a molar mass of 133.33 g/mol.
+? 0.0750019
+silver-chloride-molar-mass|Silver chloride molar mass|Turn grams of silver chloride into moles, and see what it is made of|molar-mass-of-silver-chloride molecular-weight-of-silver-chloride silver-chloride-molecular-weight grams-to-moles-silver-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/143.32
+M Molar mass [g/mol] = 143.32
+Q Particles = m/143.32*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/143.32/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Silver",1,107.87],["Chlorine",1,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/143.32*100,4)]))
+~ Moles = grams ÷ 143.32
+! The formula of silver chloride is AgCl, with a molar mass of 143.32 g/mol.
+? 0.0697739
+lithium-chloride-molar-mass|Lithium chloride molar mass|Turn grams of lithium chloride into moles, and see what it is made of|molar-mass-of-lithium-chloride molecular-weight-of-lithium-chloride lithium-chloride-molecular-weight grams-to-moles-lithium-chloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/42.39
+M Molar mass [g/mol] = 42.39
+Q Particles = m/42.39*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/42.39/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Lithium",1,6.94],["Chlorine",1,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/42.39*100,4)]))
+~ Moles = grams ÷ 42.39
+! The formula of lithium chloride is LiCl, with a molar mass of 42.39 g/mol.
+? 0.235905
+sodium-carbonate-molar-mass|Sodium carbonate molar mass|Turn grams of sodium carbonate into moles, and see what it is made of|molar-mass-of-sodium-carbonate molecular-weight-of-sodium-carbonate sodium-carbonate-molecular-weight grams-to-moles-sodium-carbonate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/105.99
+M Molar mass [g/mol] = 105.99
+Q Particles = m/105.99*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/105.99/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",2,22.99],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/105.99*100,4)]))
+~ Moles = grams ÷ 105.99
+! The formula of sodium carbonate is Na₂CO₃, with a molar mass of 105.99 g/mol.
+? 0.0943485
+sodium-bicarbonate-molar-mass|Sodium bicarbonate molar mass|Turn grams of sodium bicarbonate into moles, and see what it is made of|molar-mass-of-sodium-bicarbonate molecular-weight-of-sodium-bicarbonate sodium-bicarbonate-molecular-weight grams-to-moles-sodium-bicarbonate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/84.006
+M Molar mass [g/mol] = 84.006
+Q Particles = m/84.006*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/84.006/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Hydrogen",1,1.008],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/84.006*100,4)]))
+~ Moles = grams ÷ 84.006
+! The formula of sodium bicarbonate is NaHCO₃, with a molar mass of 84.006 g/mol.
+? 0.119039
+calcium-carbonate-molar-mass|Calcium carbonate molar mass|Turn grams of calcium carbonate into moles, and see what it is made of|molar-mass-of-calcium-carbonate molecular-weight-of-calcium-carbonate calcium-carbonate-molecular-weight grams-to-moles-calcium-carbonate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/100.09
+M Molar mass [g/mol] = 100.09
+Q Particles = m/100.09*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/100.09/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/100.09*100,4)]))
+~ Moles = grams ÷ 100.09
+! The formula of calcium carbonate is CaCO₃, with a molar mass of 100.09 g/mol.
+? 0.0999101
+potassium-carbonate-molar-mass|Potassium carbonate molar mass|Turn grams of potassium carbonate into moles, and see what it is made of|molar-mass-of-potassium-carbonate molecular-weight-of-potassium-carbonate potassium-carbonate-molecular-weight grams-to-moles-potassium-carbonate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/138.2
+M Molar mass [g/mol] = 138.2
+Q Particles = m/138.2*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/138.2/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",2,39.098],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/138.2*100,4)]))
+~ Moles = grams ÷ 138.2
+! The formula of potassium carbonate is K₂CO₃, with a molar mass of 138.2 g/mol.
+? 0.0723589
+magnesium-carbonate-molar-mass|Magnesium carbonate molar mass|Turn grams of magnesium carbonate into moles, and see what it is made of|molar-mass-of-magnesium-carbonate molecular-weight-of-magnesium-carbonate magnesium-carbonate-molecular-weight grams-to-moles-magnesium-carbonate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/84.313
+M Molar mass [g/mol] = 84.313
+Q Particles = m/84.313*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/84.313/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Magnesium",1,24.305],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/84.313*100,4)]))
+~ Moles = grams ÷ 84.313
+! The formula of magnesium carbonate is MgCO₃, with a molar mass of 84.313 g/mol.
+? 0.118606
+lithium-carbonate-molar-mass|Lithium carbonate molar mass|Turn grams of lithium carbonate into moles, and see what it is made of|molar-mass-of-lithium-carbonate molecular-weight-of-lithium-carbonate lithium-carbonate-molecular-weight grams-to-moles-lithium-carbonate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/73.888
+M Molar mass [g/mol] = 73.888
+Q Particles = m/73.888*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/73.888/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Lithium",2,6.94],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/73.888*100,4)]))
+~ Moles = grams ÷ 73.888
+! The formula of lithium carbonate is Li₂CO₃, with a molar mass of 73.888 g/mol.
+? 0.13534
+ammonium-carbonate-molar-mass|Ammonium carbonate molar mass|Turn grams of ammonium carbonate into moles, and see what it is made of|molar-mass-of-ammonium-carbonate molecular-weight-of-ammonium-carbonate ammonium-carbonate-molecular-weight grams-to-moles-ammonium-carbonate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/96.086
+M Molar mass [g/mol] = 96.086
+Q Particles = m/96.086*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/96.086/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",2,14.007],["Hydrogen",8,1.008],["Carbon",1,12.011],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/96.086*100,4)]))
+~ Moles = grams ÷ 96.086
+! The formula of ammonium carbonate is (NH₄)₂CO₃, with a molar mass of 96.086 g/mol.
+? 0.104073
+sodium-sulfate-molar-mass|Sodium sulfate molar mass|Turn grams of sodium sulfate into moles, and see what it is made of|molar-mass-of-sodium-sulfate molecular-weight-of-sodium-sulfate sodium-sulfate-molecular-weight grams-to-moles-sodium-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/142.04
+M Molar mass [g/mol] = 142.04
+Q Particles = m/142.04*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/142.04/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",2,22.99],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/142.04*100,4)]))
+~ Moles = grams ÷ 142.04
+! The formula of sodium sulfate is Na₂SO₄, with a molar mass of 142.04 g/mol.
+? 0.0704027
+magnesium-sulfate-molar-mass|Magnesium sulfate molar mass|Turn grams of magnesium sulfate into moles, and see what it is made of|molar-mass-of-magnesium-sulfate molecular-weight-of-magnesium-sulfate magnesium-sulfate-molecular-weight grams-to-moles-magnesium-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/120.36
+M Molar mass [g/mol] = 120.36
+Q Particles = m/120.36*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/120.36/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Magnesium",1,24.305],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/120.36*100,4)]))
+~ Moles = grams ÷ 120.36
+! The formula of magnesium sulfate is MgSO₄, with a molar mass of 120.36 g/mol.
+? 0.0830841
+copper-ii-sulfate-molar-mass|Copper(II) sulfate molar mass|Turn grams of copper(II) sulfate into moles, and see what it is made of|molar-mass-of-copper-ii-sulfate molecular-weight-of-copper-ii-sulfate copper-ii-sulfate-molecular-weight grams-to-moles-copper-ii-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/159.6
+M Molar mass [g/mol] = 159.6
+Q Particles = m/159.6*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/159.6/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Copper",1,63.546],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/159.6*100,4)]))
+~ Moles = grams ÷ 159.6
+! The formula of copper(II) sulfate is CuSO₄, with a molar mass of 159.6 g/mol.
+? 0.0626566
+copper-ii-sulfate-pentahydrate-molar-mass|Copper(II) sulfate pentahydrate molar mass|Turn grams of copper(II) sulfate pentahydrate into moles, and see what it is made of|molar-mass-of-copper-ii-sulfate-pentahydrate molecular-weight-of-copper-ii-sulfate-pentahydrate copper-ii-sulfate-pentahydrate-molecular-weight grams-to-moles-copper-ii-sulfate-pentahydrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/249.68
+M Molar mass [g/mol] = 249.68
+Q Particles = m/249.68*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/249.68/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Copper",1,63.546],["Sulphur",1,32.06],["Oxygen",9,15.999],["Hydrogen",10,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/249.68*100,4)]))
+~ Moles = grams ÷ 249.68
+! The formula of copper(II) sulfate pentahydrate is CuSO₄(H₂O)₅, with a molar mass of 249.68 g/mol.
+? 0.0400513
+calcium-sulfate-molar-mass|Calcium sulfate molar mass|Turn grams of calcium sulfate into moles, and see what it is made of|molar-mass-of-calcium-sulfate molecular-weight-of-calcium-sulfate calcium-sulfate-molecular-weight grams-to-moles-calcium-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/136.13
+M Molar mass [g/mol] = 136.13
+Q Particles = m/136.13*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/136.13/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/136.13*100,4)]))
+~ Moles = grams ÷ 136.13
+! The formula of calcium sulfate is CaSO₄, with a molar mass of 136.13 g/mol.
+? 0.0734592
+gypsum-molar-mass|Gypsum molar mass|Turn grams of gypsum into moles, and see what it is made of|molar-mass-of-gypsum molecular-weight-of-gypsum gypsum-molecular-weight grams-to-moles-gypsum
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/172.16
+M Molar mass [g/mol] = 172.16
+Q Particles = m/172.16*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/172.16/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Sulphur",1,32.06],["Oxygen",6,15.999],["Hydrogen",4,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/172.16*100,4)]))
+~ Moles = grams ÷ 172.16
+! The formula of gypsum is CaSO₄(H₂O)₂, with a molar mass of 172.16 g/mol.
+? 0.0580855
+barium-sulfate-molar-mass|Barium sulfate molar mass|Turn grams of barium sulfate into moles, and see what it is made of|molar-mass-of-barium-sulfate molecular-weight-of-barium-sulfate barium-sulfate-molecular-weight grams-to-moles-barium-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/233.39
+M Molar mass [g/mol] = 233.39
+Q Particles = m/233.39*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/233.39/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Barium",1,137.33],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/233.39*100,4)]))
+~ Moles = grams ÷ 233.39
+! The formula of barium sulfate is BaSO₄, with a molar mass of 233.39 g/mol.
+? 0.0428467
+iron-ii-sulfate-molar-mass|Iron(II) sulfate molar mass|Turn grams of iron(II) sulfate into moles, and see what it is made of|molar-mass-of-iron-ii-sulfate molecular-weight-of-iron-ii-sulfate iron-ii-sulfate-molecular-weight grams-to-moles-iron-ii-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/151.9
+M Molar mass [g/mol] = 151.9
+Q Particles = m/151.9*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/151.9/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Iron",1,55.845],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/151.9*100,4)]))
+~ Moles = grams ÷ 151.9
+! The formula of iron(II) sulfate is FeSO₄, with a molar mass of 151.9 g/mol.
+? 0.0658328
+zinc-sulfate-molar-mass|Zinc sulfate molar mass|Turn grams of zinc sulfate into moles, and see what it is made of|molar-mass-of-zinc-sulfate molecular-weight-of-zinc-sulfate zinc-sulfate-molecular-weight grams-to-moles-zinc-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/161.44
+M Molar mass [g/mol] = 161.44
+Q Particles = m/161.44*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/161.44/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Zinc",1,65.38],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/161.44*100,4)]))
+~ Moles = grams ÷ 161.44
+! The formula of zinc sulfate is ZnSO₄, with a molar mass of 161.44 g/mol.
+? 0.0619425
+aluminium-sulfate-molar-mass|Aluminium sulfate molar mass|Turn grams of aluminium sulfate into moles, and see what it is made of|molar-mass-of-aluminium-sulfate molecular-weight-of-aluminium-sulfate aluminium-sulfate-molecular-weight grams-to-moles-aluminium-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/342.13
+M Molar mass [g/mol] = 342.13
+Q Particles = m/342.13*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/342.13/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Aluminium",2,26.982],["Sulphur",3,32.06],["Oxygen",12,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/342.13*100,4)]))
+~ Moles = grams ÷ 342.13
+! The formula of aluminium sulfate is Al₂(SO₄)₃, with a molar mass of 342.13 g/mol.
+? 0.0292287
+ammonium-sulfate-molar-mass|Ammonium sulfate molar mass|Turn grams of ammonium sulfate into moles, and see what it is made of|molar-mass-of-ammonium-sulfate molecular-weight-of-ammonium-sulfate ammonium-sulfate-molecular-weight grams-to-moles-ammonium-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/132.13
+M Molar mass [g/mol] = 132.13
+Q Particles = m/132.13*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/132.13/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",2,14.007],["Hydrogen",8,1.008],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/132.13*100,4)]))
+~ Moles = grams ÷ 132.13
+! The formula of ammonium sulfate is (NH₄)₂SO₄, with a molar mass of 132.13 g/mol.
+? 0.075683
+potassium-sulfate-molar-mass|Potassium sulfate molar mass|Turn grams of potassium sulfate into moles, and see what it is made of|molar-mass-of-potassium-sulfate molecular-weight-of-potassium-sulfate potassium-sulfate-molecular-weight grams-to-moles-potassium-sulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/174.25
+M Molar mass [g/mol] = 174.25
+Q Particles = m/174.25*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/174.25/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",2,39.098],["Sulphur",1,32.06],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/174.25*100,4)]))
+~ Moles = grams ÷ 174.25
+! The formula of potassium sulfate is K₂SO₄, with a molar mass of 174.25 g/mol.
+? 0.0573888
+sodium-nitrate-molar-mass|Sodium nitrate molar mass|Turn grams of sodium nitrate into moles, and see what it is made of|molar-mass-of-sodium-nitrate molecular-weight-of-sodium-nitrate sodium-nitrate-molecular-weight grams-to-moles-sodium-nitrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/84.994
+M Molar mass [g/mol] = 84.994
+Q Particles = m/84.994*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/84.994/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Nitrogen",1,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/84.994*100,4)]))
+~ Moles = grams ÷ 84.994
+! The formula of sodium nitrate is NaNO₃, with a molar mass of 84.994 g/mol.
+? 0.117655
+potassium-nitrate-molar-mass|Potassium nitrate molar mass|Turn grams of potassium nitrate into moles, and see what it is made of|molar-mass-of-potassium-nitrate molecular-weight-of-potassium-nitrate potassium-nitrate-molecular-weight grams-to-moles-potassium-nitrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/101.1
+M Molar mass [g/mol] = 101.1
+Q Particles = m/101.1*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/101.1/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",1,39.098],["Nitrogen",1,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/101.1*100,4)]))
+~ Moles = grams ÷ 101.1
+! The formula of potassium nitrate is KNO₃, with a molar mass of 101.1 g/mol.
+? 0.098912
+ammonium-nitrate-molar-mass|Ammonium nitrate molar mass|Turn grams of ammonium nitrate into moles, and see what it is made of|molar-mass-of-ammonium-nitrate molecular-weight-of-ammonium-nitrate ammonium-nitrate-molecular-weight grams-to-moles-ammonium-nitrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/80.043
+M Molar mass [g/mol] = 80.043
+Q Particles = m/80.043*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/80.043/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",2,14.007],["Hydrogen",4,1.008],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/80.043*100,4)]))
+~ Moles = grams ÷ 80.043
+! The formula of ammonium nitrate is NH₄NO₃, with a molar mass of 80.043 g/mol.
+? 0.124933
+silver-nitrate-molar-mass|Silver nitrate molar mass|Turn grams of silver nitrate into moles, and see what it is made of|molar-mass-of-silver-nitrate molecular-weight-of-silver-nitrate silver-nitrate-molecular-weight grams-to-moles-silver-nitrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/169.87
+M Molar mass [g/mol] = 169.87
+Q Particles = m/169.87*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/169.87/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Silver",1,107.87],["Nitrogen",1,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/169.87*100,4)]))
+~ Moles = grams ÷ 169.87
+! The formula of silver nitrate is AgNO₃, with a molar mass of 169.87 g/mol.
+? 0.0588685
+calcium-nitrate-molar-mass|Calcium nitrate molar mass|Turn grams of calcium nitrate into moles, and see what it is made of|molar-mass-of-calcium-nitrate molecular-weight-of-calcium-nitrate calcium-nitrate-molecular-weight grams-to-moles-calcium-nitrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/164.09
+M Molar mass [g/mol] = 164.09
+Q Particles = m/164.09*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/164.09/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Nitrogen",2,14.007],["Oxygen",6,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/164.09*100,4)]))
+~ Moles = grams ÷ 164.09
+! The formula of calcium nitrate is Ca(NO₃)₂, with a molar mass of 164.09 g/mol.
+? 0.0609422
+lead-ii-nitrate-molar-mass|Lead(II) nitrate molar mass|Turn grams of lead(II) nitrate into moles, and see what it is made of|molar-mass-of-lead-ii-nitrate molecular-weight-of-lead-ii-nitrate lead-ii-nitrate-molecular-weight grams-to-moles-lead-ii-nitrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/331.21
+M Molar mass [g/mol] = 331.21
+Q Particles = m/331.21*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/331.21/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Lead",1,207.2],["Nitrogen",2,14.007],["Oxygen",6,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/331.21*100,4)]))
+~ Moles = grams ÷ 331.21
+! The formula of lead(II) nitrate is Pb(NO₃)₂, with a molar mass of 331.21 g/mol.
+? 0.0301923
+magnesium-nitrate-molar-mass|Magnesium nitrate molar mass|Turn grams of magnesium nitrate into moles, and see what it is made of|molar-mass-of-magnesium-nitrate molecular-weight-of-magnesium-nitrate magnesium-nitrate-molecular-weight grams-to-moles-magnesium-nitrate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/148.31
+M Molar mass [g/mol] = 148.31
+Q Particles = m/148.31*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/148.31/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Magnesium",1,24.305],["Nitrogen",2,14.007],["Oxygen",6,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/148.31*100,4)]))
+~ Moles = grams ÷ 148.31
+! The formula of magnesium nitrate is Mg(NO₃)₂, with a molar mass of 148.31 g/mol.
+? 0.0674263
+sodium-phosphate-molar-mass|Sodium phosphate molar mass|Turn grams of sodium phosphate into moles, and see what it is made of|molar-mass-of-sodium-phosphate molecular-weight-of-sodium-phosphate sodium-phosphate-molecular-weight grams-to-moles-sodium-phosphate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/163.94
+M Molar mass [g/mol] = 163.94
+Q Particles = m/163.94*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/163.94/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",3,22.99],["Phosphorus",1,30.974],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/163.94*100,4)]))
+~ Moles = grams ÷ 163.94
+! The formula of sodium phosphate is Na₃PO₄, with a molar mass of 163.94 g/mol.
+? 0.0609979
+calcium-phosphate-molar-mass|Calcium phosphate molar mass|Turn grams of calcium phosphate into moles, and see what it is made of|molar-mass-of-calcium-phosphate molecular-weight-of-calcium-phosphate calcium-phosphate-molecular-weight grams-to-moles-calcium-phosphate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/310.17
+M Molar mass [g/mol] = 310.17
+Q Particles = m/310.17*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/310.17/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",3,40.078],["Phosphorus",2,30.974],["Oxygen",8,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/310.17*100,4)]))
+~ Moles = grams ÷ 310.17
+! The formula of calcium phosphate is Ca₃(PO₄)₂, with a molar mass of 310.17 g/mol.
+? 0.0322404
+potassium-permanganate-molar-mass|Potassium permanganate molar mass|Turn grams of potassium permanganate into moles, and see what it is made of|molar-mass-of-potassium-permanganate molecular-weight-of-potassium-permanganate potassium-permanganate-molecular-weight grams-to-moles-potassium-permanganate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/158.03
+M Molar mass [g/mol] = 158.03
+Q Particles = m/158.03*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/158.03/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",1,39.098],["Manganese",1,54.938],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/158.03*100,4)]))
+~ Moles = grams ÷ 158.03
+! The formula of potassium permanganate is KMnO₄, with a molar mass of 158.03 g/mol.
+? 0.0632791
+potassium-dichromate-molar-mass|Potassium dichromate molar mass|Turn grams of potassium dichromate into moles, and see what it is made of|molar-mass-of-potassium-dichromate molecular-weight-of-potassium-dichromate potassium-dichromate-molecular-weight grams-to-moles-potassium-dichromate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/294.18
+M Molar mass [g/mol] = 294.18
+Q Particles = m/294.18*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/294.18/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",2,39.098],["Chromium",2,51.996],["Oxygen",7,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/294.18*100,4)]))
+~ Moles = grams ÷ 294.18
+! The formula of potassium dichromate is K₂Cr₂O₇, with a molar mass of 294.18 g/mol.
+? 0.0339928
+sodium-hypochlorite-molar-mass|Sodium hypochlorite molar mass|Turn grams of sodium hypochlorite into moles, and see what it is made of|molar-mass-of-sodium-hypochlorite molecular-weight-of-sodium-hypochlorite sodium-hypochlorite-molecular-weight grams-to-moles-sodium-hypochlorite
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/74.439
+M Molar mass [g/mol] = 74.439
+Q Particles = m/74.439*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/74.439/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Chlorine",1,35.45],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/74.439*100,4)]))
+~ Moles = grams ÷ 74.439
+! The formula of sodium hypochlorite is NaClO, with a molar mass of 74.439 g/mol.
+? 0.134338
+sodium-fluoride-molar-mass|Sodium fluoride molar mass|Turn grams of sodium fluoride into moles, and see what it is made of|molar-mass-of-sodium-fluoride molecular-weight-of-sodium-fluoride sodium-fluoride-molecular-weight grams-to-moles-sodium-fluoride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/41.988
+M Molar mass [g/mol] = 41.988
+Q Particles = m/41.988*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/41.988/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Fluorine",1,18.998]].map(r=>[r[0],r[1],num(r[1]*r[2]/41.988*100,4)]))
+~ Moles = grams ÷ 41.988
+! The formula of sodium fluoride is NaF, with a molar mass of 41.988 g/mol.
+? 0.238163
+potassium-iodide-molar-mass|Potassium iodide molar mass|Turn grams of potassium iodide into moles, and see what it is made of|molar-mass-of-potassium-iodide molecular-weight-of-potassium-iodide potassium-iodide-molecular-weight grams-to-moles-potassium-iodide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/166
+M Molar mass [g/mol] = 166
+Q Particles = m/166*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/166/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",1,39.098],["Iodine",1,126.9]].map(r=>[r[0],r[1],num(r[1]*r[2]/166*100,4)]))
+~ Moles = grams ÷ 166
+! The formula of potassium iodide is KI, with a molar mass of 166 g/mol.
+? 0.060241
+potassium-bromide-molar-mass|Potassium bromide molar mass|Turn grams of potassium bromide into moles, and see what it is made of|molar-mass-of-potassium-bromide molecular-weight-of-potassium-bromide potassium-bromide-molecular-weight grams-to-moles-potassium-bromide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/119
+M Molar mass [g/mol] = 119
+Q Particles = m/119*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/119/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",1,39.098],["Bromine",1,79.904]].map(r=>[r[0],r[1],num(r[1]*r[2]/119*100,4)]))
+~ Moles = grams ÷ 119
+! The formula of potassium bromide is KBr, with a molar mass of 119 g/mol.
+? 0.0840336
+sodium-iodide-molar-mass|Sodium iodide molar mass|Turn grams of sodium iodide into moles, and see what it is made of|molar-mass-of-sodium-iodide molecular-weight-of-sodium-iodide sodium-iodide-molecular-weight grams-to-moles-sodium-iodide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/149.89
+M Molar mass [g/mol] = 149.89
+Q Particles = m/149.89*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/149.89/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Iodine",1,126.9]].map(r=>[r[0],r[1],num(r[1]*r[2]/149.89*100,4)]))
+~ Moles = grams ÷ 149.89
+! The formula of sodium iodide is NaI, with a molar mass of 149.89 g/mol.
+? 0.0667156
+sodium-bromide-molar-mass|Sodium bromide molar mass|Turn grams of sodium bromide into moles, and see what it is made of|molar-mass-of-sodium-bromide molecular-weight-of-sodium-bromide sodium-bromide-molecular-weight grams-to-moles-sodium-bromide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/102.89
+M Molar mass [g/mol] = 102.89
+Q Particles = m/102.89*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/102.89/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",1,22.99],["Bromine",1,79.904]].map(r=>[r[0],r[1],num(r[1]*r[2]/102.89*100,4)]))
+~ Moles = grams ÷ 102.89
+! The formula of sodium bromide is NaBr, with a molar mass of 102.89 g/mol.
+? 0.0971912
+lead-ii-iodide-molar-mass|Lead(II) iodide molar mass|Turn grams of lead(II) iodide into moles, and see what it is made of|molar-mass-of-lead-ii-iodide molecular-weight-of-lead-ii-iodide lead-ii-iodide-molecular-weight grams-to-moles-lead-ii-iodide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/461
+M Molar mass [g/mol] = 461
+Q Particles = m/461*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/461/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Lead",1,207.2],["Iodine",2,126.9]].map(r=>[r[0],r[1],num(r[1]*r[2]/461*100,4)]))
+~ Moles = grams ÷ 461
+! The formula of lead(II) iodide is PbI₂, with a molar mass of 461 g/mol.
+? 0.021692
+sodium-thiosulfate-molar-mass|Sodium thiosulfate molar mass|Turn grams of sodium thiosulfate into moles, and see what it is made of|molar-mass-of-sodium-thiosulfate molecular-weight-of-sodium-thiosulfate sodium-thiosulfate-molecular-weight grams-to-moles-sodium-thiosulfate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/158.1
+M Molar mass [g/mol] = 158.1
+Q Particles = m/158.1*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/158.1/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",2,22.99],["Sulphur",2,32.06],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/158.1*100,4)]))
+~ Moles = grams ÷ 158.1
+! The formula of sodium thiosulfate is Na₂S₂O₃, with a molar mass of 158.1 g/mol.
+? 0.0632511
+sodium-acetate-molar-mass|Sodium acetate molar mass|Turn grams of sodium acetate into moles, and see what it is made of|molar-mass-of-sodium-acetate molecular-weight-of-sodium-acetate sodium-acetate-molecular-weight grams-to-moles-sodium-acetate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/82.034
+M Molar mass [g/mol] = 82.034
+Q Particles = m/82.034*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/82.034/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",3,1.008],["Sodium",1,22.99],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/82.034*100,4)]))
+~ Moles = grams ÷ 82.034
+! The formula of sodium acetate is C₂H₃NaO₂, with a molar mass of 82.034 g/mol.
+? 0.121901
+potassium-chlorate-molar-mass|Potassium chlorate molar mass|Turn grams of potassium chlorate into moles, and see what it is made of|molar-mass-of-potassium-chlorate molecular-weight-of-potassium-chlorate potassium-chlorate-molecular-weight grams-to-moles-potassium-chlorate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/122.55
+M Molar mass [g/mol] = 122.55
+Q Particles = m/122.55*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/122.55/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Potassium",1,39.098],["Chlorine",1,35.45],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/122.55*100,4)]))
+~ Moles = grams ÷ 122.55
+! The formula of potassium chlorate is KClO₃, with a molar mass of 122.55 g/mol.
+? 0.0815993
+sodium-sulfite-molar-mass|Sodium sulfite molar mass|Turn grams of sodium sulfite into moles, and see what it is made of|molar-mass-of-sodium-sulfite molecular-weight-of-sodium-sulfite sodium-sulfite-molecular-weight grams-to-moles-sodium-sulfite
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/126.04
+M Molar mass [g/mol] = 126.04
+Q Particles = m/126.04*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/126.04/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sodium",2,22.99],["Sulphur",1,32.06],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/126.04*100,4)]))
+~ Moles = grams ÷ 126.04
+! The formula of sodium sulfite is Na₂SO₃, with a molar mass of 126.04 g/mol.
+? 0.0793399
+calcium-fluoride-molar-mass|Calcium fluoride molar mass|Turn grams of calcium fluoride into moles, and see what it is made of|molar-mass-of-calcium-fluoride molecular-weight-of-calcium-fluoride calcium-fluoride-molecular-weight grams-to-moles-calcium-fluoride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/78.074
+M Molar mass [g/mol] = 78.074
+Q Particles = m/78.074*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/78.074/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Fluorine",2,18.998]].map(r=>[r[0],r[1],num(r[1]*r[2]/78.074*100,4)]))
+~ Moles = grams ÷ 78.074
+! The formula of calcium fluoride is CaF₂, with a molar mass of 78.074 g/mol.
+? 0.128084
+iron-ii-sulfide-molar-mass|Iron(II) sulfide molar mass|Turn grams of iron(II) sulfide into moles, and see what it is made of|molar-mass-of-iron-ii-sulfide molecular-weight-of-iron-ii-sulfide iron-ii-sulfide-molecular-weight grams-to-moles-iron-ii-sulfide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/87.905
+M Molar mass [g/mol] = 87.905
+Q Particles = m/87.905*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/87.905/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Iron",1,55.845],["Sulphur",1,32.06]].map(r=>[r[0],r[1],num(r[1]*r[2]/87.905*100,4)]))
+~ Moles = grams ÷ 87.905
+! The formula of iron(II) sulfide is FeS, with a molar mass of 87.905 g/mol.
+? 0.113759
+@molar-masses.gases-and-oxides droplet #4338ca
+water-molar-mass|Water molar mass|Turn grams of water into moles, and see what it is made of|molar-mass-of-water molecular-weight-of-water water-molecular-weight grams-to-moles-water
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/18.015
+M Molar mass [g/mol] = 18.015
+Q Particles = m/18.015*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/18.015/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",2,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/18.015*100,4)]))
+~ Moles = grams ÷ 18.015
+! The formula of water is H₂O, with a molar mass of 18.015 g/mol.
+? 0.555093
+hydrogen-peroxide-molar-mass|Hydrogen peroxide molar mass|Turn grams of hydrogen peroxide into moles, and see what it is made of|molar-mass-of-hydrogen-peroxide molecular-weight-of-hydrogen-peroxide hydrogen-peroxide-molecular-weight grams-to-moles-hydrogen-peroxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/34.014
+M Molar mass [g/mol] = 34.014
+Q Particles = m/34.014*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/34.014/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",2,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/34.014*100,4)]))
+~ Moles = grams ÷ 34.014
+! The formula of hydrogen peroxide is H₂O₂, with a molar mass of 34.014 g/mol.
+? 0.293997
+oxygen-gas-molar-mass|Oxygen gas molar mass|Turn grams of oxygen gas into moles, and see what it is made of|molar-mass-of-oxygen-gas molecular-weight-of-oxygen-gas oxygen-gas-molecular-weight grams-to-moles-oxygen-gas
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/31.998
+M Molar mass [g/mol] = 31.998
+Q Particles = m/31.998*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/31.998/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/31.998*100,4)]))
+~ Moles = grams ÷ 31.998
+! The formula of oxygen gas is O₂, with a molar mass of 31.998 g/mol.
+? 0.31252
+ozone-molar-mass|Ozone molar mass|Turn grams of ozone into moles, and see what it is made of|molar-mass-of-ozone molecular-weight-of-ozone ozone-molecular-weight grams-to-moles-ozone
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/47.997
+M Molar mass [g/mol] = 47.997
+Q Particles = m/47.997*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/47.997/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/47.997*100,4)]))
+~ Moles = grams ÷ 47.997
+! The formula of ozone is O₃, with a molar mass of 47.997 g/mol.
+? 0.208346
+hydrogen-gas-molar-mass|Hydrogen gas molar mass|Turn grams of hydrogen gas into moles, and see what it is made of|molar-mass-of-hydrogen-gas molecular-weight-of-hydrogen-gas hydrogen-gas-molecular-weight grams-to-moles-hydrogen-gas
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/2.016
+M Molar mass [g/mol] = 2.016
+Q Particles = m/2.016*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/2.016/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",2,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/2.016*100,4)]))
+~ Moles = grams ÷ 2.016
+! The formula of hydrogen gas is H₂, with a molar mass of 2.016 g/mol.
+? 4.96032
+nitrogen-gas-molar-mass|Nitrogen gas molar mass|Turn grams of nitrogen gas into moles, and see what it is made of|molar-mass-of-nitrogen-gas molecular-weight-of-nitrogen-gas nitrogen-gas-molecular-weight grams-to-moles-nitrogen-gas
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/28.014
+M Molar mass [g/mol] = 28.014
+Q Particles = m/28.014*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/28.014/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",2,14.007]].map(r=>[r[0],r[1],num(r[1]*r[2]/28.014*100,4)]))
+~ Moles = grams ÷ 28.014
+! The formula of nitrogen gas is N₂, with a molar mass of 28.014 g/mol.
+? 0.356964
+chlorine-gas-molar-mass|Chlorine gas molar mass|Turn grams of chlorine gas into moles, and see what it is made of|molar-mass-of-chlorine-gas molecular-weight-of-chlorine-gas chlorine-gas-molecular-weight grams-to-moles-chlorine-gas
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/70.9
+M Molar mass [g/mol] = 70.9
+Q Particles = m/70.9*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/70.9/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/70.9*100,4)]))
+~ Moles = grams ÷ 70.9
+! The formula of chlorine gas is Cl₂, with a molar mass of 70.9 g/mol.
+? 0.141044
+fluorine-gas-molar-mass|Fluorine gas molar mass|Turn grams of fluorine gas into moles, and see what it is made of|molar-mass-of-fluorine-gas molecular-weight-of-fluorine-gas fluorine-gas-molecular-weight grams-to-moles-fluorine-gas
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/37.996
+M Molar mass [g/mol] = 37.996
+Q Particles = m/37.996*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/37.996/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Fluorine",2,18.998]].map(r=>[r[0],r[1],num(r[1]*r[2]/37.996*100,4)]))
+~ Moles = grams ÷ 37.996
+! The formula of fluorine gas is F₂, with a molar mass of 37.996 g/mol.
+? 0.263186
+carbon-dioxide-molar-mass|Carbon dioxide molar mass|Turn grams of carbon dioxide into moles, and see what it is made of|molar-mass-of-carbon-dioxide molecular-weight-of-carbon-dioxide carbon-dioxide-molecular-weight grams-to-moles-carbon-dioxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/44.009
+M Molar mass [g/mol] = 44.009
+Q Particles = m/44.009*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/44.009/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/44.009*100,4)]))
+~ Moles = grams ÷ 44.009
+! The formula of carbon dioxide is CO₂, with a molar mass of 44.009 g/mol.
+? 0.227226
+carbon-monoxide-molar-mass|Carbon monoxide molar mass|Turn grams of carbon monoxide into moles, and see what it is made of|molar-mass-of-carbon-monoxide molecular-weight-of-carbon-monoxide carbon-monoxide-molecular-weight grams-to-moles-carbon-monoxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/28.01
+M Molar mass [g/mol] = 28.01
+Q Particles = m/28.01*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/28.01/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/28.01*100,4)]))
+~ Moles = grams ÷ 28.01
+! The formula of carbon monoxide is CO, with a molar mass of 28.01 g/mol.
+? 0.357015
+ammonia-molar-mass|Ammonia molar mass|Turn grams of ammonia into moles, and see what it is made of|molar-mass-of-ammonia molecular-weight-of-ammonia ammonia-molecular-weight grams-to-moles-ammonia
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/17.031
+M Molar mass [g/mol] = 17.031
+Q Particles = m/17.031*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/17.031/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",1,14.007],["Hydrogen",3,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/17.031*100,4)]))
+~ Moles = grams ÷ 17.031
+! The formula of ammonia is NH₃, with a molar mass of 17.031 g/mol.
+? 0.587165
+hydrogen-sulfide-molar-mass|Hydrogen sulfide molar mass|Turn grams of hydrogen sulfide into moles, and see what it is made of|molar-mass-of-hydrogen-sulfide molecular-weight-of-hydrogen-sulfide hydrogen-sulfide-molecular-weight grams-to-moles-hydrogen-sulfide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/34.076
+M Molar mass [g/mol] = 34.076
+Q Particles = m/34.076*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/34.076/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Hydrogen",2,1.008],["Sulphur",1,32.06]].map(r=>[r[0],r[1],num(r[1]*r[2]/34.076*100,4)]))
+~ Moles = grams ÷ 34.076
+! The formula of hydrogen sulfide is H₂S, with a molar mass of 34.076 g/mol.
+? 0.293462
+sulfur-dioxide-molar-mass|Sulfur dioxide molar mass|Turn grams of sulfur dioxide into moles, and see what it is made of|molar-mass-of-sulfur-dioxide molecular-weight-of-sulfur-dioxide sulfur-dioxide-molecular-weight grams-to-moles-sulfur-dioxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/64.058
+M Molar mass [g/mol] = 64.058
+Q Particles = m/64.058*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/64.058/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sulphur",1,32.06],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/64.058*100,4)]))
+~ Moles = grams ÷ 64.058
+! The formula of sulfur dioxide is SO₂, with a molar mass of 64.058 g/mol.
+? 0.156109
+sulfur-trioxide-molar-mass|Sulfur trioxide molar mass|Turn grams of sulfur trioxide into moles, and see what it is made of|molar-mass-of-sulfur-trioxide molecular-weight-of-sulfur-trioxide sulfur-trioxide-molecular-weight grams-to-moles-sulfur-trioxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/80.057
+M Molar mass [g/mol] = 80.057
+Q Particles = m/80.057*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/80.057/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sulphur",1,32.06],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/80.057*100,4)]))
+~ Moles = grams ÷ 80.057
+! The formula of sulfur trioxide is SO₃, with a molar mass of 80.057 g/mol.
+? 0.124911
+nitric-oxide-molar-mass|Nitric oxide molar mass|Turn grams of nitric oxide into moles, and see what it is made of|molar-mass-of-nitric-oxide molecular-weight-of-nitric-oxide nitric-oxide-molecular-weight grams-to-moles-nitric-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/30.006
+M Molar mass [g/mol] = 30.006
+Q Particles = m/30.006*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/30.006/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",1,14.007],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/30.006*100,4)]))
+~ Moles = grams ÷ 30.006
+! The formula of nitric oxide is NO, with a molar mass of 30.006 g/mol.
+? 0.333267
+nitrogen-dioxide-molar-mass|Nitrogen dioxide molar mass|Turn grams of nitrogen dioxide into moles, and see what it is made of|molar-mass-of-nitrogen-dioxide molecular-weight-of-nitrogen-dioxide nitrogen-dioxide-molecular-weight grams-to-moles-nitrogen-dioxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/46.005
+M Molar mass [g/mol] = 46.005
+Q Particles = m/46.005*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/46.005/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",1,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/46.005*100,4)]))
+~ Moles = grams ÷ 46.005
+! The formula of nitrogen dioxide is NO₂, with a molar mass of 46.005 g/mol.
+? 0.217368
+nitrous-oxide-molar-mass|Nitrous oxide molar mass|Turn grams of nitrous oxide into moles, and see what it is made of|molar-mass-of-nitrous-oxide molecular-weight-of-nitrous-oxide nitrous-oxide-molecular-weight grams-to-moles-nitrous-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/44.013
+M Molar mass [g/mol] = 44.013
+Q Particles = m/44.013*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/44.013/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Nitrogen",2,14.007],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/44.013*100,4)]))
+~ Moles = grams ÷ 44.013
+! The formula of nitrous oxide is N₂O, with a molar mass of 44.013 g/mol.
+? 0.227206
+sulfur-hexafluoride-molar-mass|Sulfur hexafluoride molar mass|Turn grams of sulfur hexafluoride into moles, and see what it is made of|molar-mass-of-sulfur-hexafluoride molecular-weight-of-sulfur-hexafluoride sulfur-hexafluoride-molecular-weight grams-to-moles-sulfur-hexafluoride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/146.05
+M Molar mass [g/mol] = 146.05
+Q Particles = m/146.05*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/146.05/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Sulphur",1,32.06],["Fluorine",6,18.998]].map(r=>[r[0],r[1],num(r[1]*r[2]/146.05*100,4)]))
+~ Moles = grams ÷ 146.05
+! The formula of sulfur hexafluoride is SF₆, with a molar mass of 146.05 g/mol.
+? 0.0684697
+phosphine-molar-mass|Phosphine molar mass|Turn grams of phosphine into moles, and see what it is made of|molar-mass-of-phosphine molecular-weight-of-phosphine phosphine-molecular-weight grams-to-moles-phosphine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/33.998
+M Molar mass [g/mol] = 33.998
+Q Particles = m/33.998*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/33.998/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Phosphorus",1,30.974],["Hydrogen",3,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/33.998*100,4)]))
+~ Moles = grams ÷ 33.998
+! The formula of phosphine is PH₃, with a molar mass of 33.998 g/mol.
+? 0.294135
+calcium-oxide-molar-mass|Calcium oxide molar mass|Turn grams of calcium oxide into moles, and see what it is made of|molar-mass-of-calcium-oxide molecular-weight-of-calcium-oxide calcium-oxide-molecular-weight grams-to-moles-calcium-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/56.077
+M Molar mass [g/mol] = 56.077
+Q Particles = m/56.077*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/56.077/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Calcium",1,40.078],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/56.077*100,4)]))
+~ Moles = grams ÷ 56.077
+! The formula of calcium oxide is CaO, with a molar mass of 56.077 g/mol.
+? 0.178326
+magnesium-oxide-molar-mass|Magnesium oxide molar mass|Turn grams of magnesium oxide into moles, and see what it is made of|molar-mass-of-magnesium-oxide molecular-weight-of-magnesium-oxide magnesium-oxide-molecular-weight grams-to-moles-magnesium-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/40.304
+M Molar mass [g/mol] = 40.304
+Q Particles = m/40.304*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/40.304/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Magnesium",1,24.305],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/40.304*100,4)]))
+~ Moles = grams ÷ 40.304
+! The formula of magnesium oxide is MgO, with a molar mass of 40.304 g/mol.
+? 0.248114
+aluminium-oxide-molar-mass|Aluminium oxide molar mass|Turn grams of aluminium oxide into moles, and see what it is made of|molar-mass-of-aluminium-oxide molecular-weight-of-aluminium-oxide aluminium-oxide-molecular-weight grams-to-moles-aluminium-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/101.96
+M Molar mass [g/mol] = 101.96
+Q Particles = m/101.96*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/101.96/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Aluminium",2,26.982],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/101.96*100,4)]))
+~ Moles = grams ÷ 101.96
+! The formula of aluminium oxide is Al₂O₃, with a molar mass of 101.96 g/mol.
+? 0.0980777
+silicon-dioxide-molar-mass|Silicon dioxide molar mass|Turn grams of silicon dioxide into moles, and see what it is made of|molar-mass-of-silicon-dioxide molecular-weight-of-silicon-dioxide silicon-dioxide-molecular-weight grams-to-moles-silicon-dioxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/60.083
+M Molar mass [g/mol] = 60.083
+Q Particles = m/60.083*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/60.083/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Silicon",1,28.085],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/60.083*100,4)]))
+~ Moles = grams ÷ 60.083
+! The formula of silicon dioxide is SiO₂, with a molar mass of 60.083 g/mol.
+? 0.166436
+iron-iii-oxide-molar-mass|Iron(III) oxide molar mass|Turn grams of iron(III) oxide into moles, and see what it is made of|molar-mass-of-iron-iii-oxide molecular-weight-of-iron-iii-oxide iron-iii-oxide-molecular-weight grams-to-moles-iron-iii-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/159.69
+M Molar mass [g/mol] = 159.69
+Q Particles = m/159.69*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/159.69/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Iron",2,55.845],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/159.69*100,4)]))
+~ Moles = grams ÷ 159.69
+! The formula of iron(III) oxide is Fe₂O₃, with a molar mass of 159.69 g/mol.
+? 0.0626213
+iron-ii-iii-oxide-molar-mass|Iron(II,III) oxide molar mass|Turn grams of iron(II,III) oxide into moles, and see what it is made of|molar-mass-of-iron-ii-iii-oxide molecular-weight-of-iron-ii-iii-oxide iron-ii-iii-oxide-molecular-weight grams-to-moles-iron-ii-iii-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/231.53
+M Molar mass [g/mol] = 231.53
+Q Particles = m/231.53*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/231.53/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Iron",3,55.845],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/231.53*100,4)]))
+~ Moles = grams ÷ 231.53
+! The formula of iron(II,III) oxide is Fe₃O₄, with a molar mass of 231.53 g/mol.
+? 0.0431909
+copper-ii-oxide-molar-mass|Copper(II) oxide molar mass|Turn grams of copper(II) oxide into moles, and see what it is made of|molar-mass-of-copper-ii-oxide molecular-weight-of-copper-ii-oxide copper-ii-oxide-molecular-weight grams-to-moles-copper-ii-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/79.545
+M Molar mass [g/mol] = 79.545
+Q Particles = m/79.545*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/79.545/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Copper",1,63.546],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/79.545*100,4)]))
+~ Moles = grams ÷ 79.545
+! The formula of copper(II) oxide is CuO, with a molar mass of 79.545 g/mol.
+? 0.125715
+copper-i-oxide-molar-mass|Copper(I) oxide molar mass|Turn grams of copper(I) oxide into moles, and see what it is made of|molar-mass-of-copper-i-oxide molecular-weight-of-copper-i-oxide copper-i-oxide-molecular-weight grams-to-moles-copper-i-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/143.09
+M Molar mass [g/mol] = 143.09
+Q Particles = m/143.09*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/143.09/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Copper",2,63.546],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/143.09*100,4)]))
+~ Moles = grams ÷ 143.09
+! The formula of copper(I) oxide is Cu₂O, with a molar mass of 143.09 g/mol.
+? 0.0698861
+zinc-oxide-molar-mass|Zinc oxide molar mass|Turn grams of zinc oxide into moles, and see what it is made of|molar-mass-of-zinc-oxide molecular-weight-of-zinc-oxide zinc-oxide-molecular-weight grams-to-moles-zinc-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/81.379
+M Molar mass [g/mol] = 81.379
+Q Particles = m/81.379*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/81.379/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Zinc",1,65.38],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/81.379*100,4)]))
+~ Moles = grams ÷ 81.379
+! The formula of zinc oxide is ZnO, with a molar mass of 81.379 g/mol.
+? 0.122882
+titanium-dioxide-molar-mass|Titanium dioxide molar mass|Turn grams of titanium dioxide into moles, and see what it is made of|molar-mass-of-titanium-dioxide molecular-weight-of-titanium-dioxide titanium-dioxide-molecular-weight grams-to-moles-titanium-dioxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/79.865
+M Molar mass [g/mol] = 79.865
+Q Particles = m/79.865*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/79.865/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Titanium",1,47.867],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/79.865*100,4)]))
+~ Moles = grams ÷ 79.865
+! The formula of titanium dioxide is TiO₂, with a molar mass of 79.865 g/mol.
+? 0.125211
+manganese-dioxide-molar-mass|Manganese dioxide molar mass|Turn grams of manganese dioxide into moles, and see what it is made of|molar-mass-of-manganese-dioxide molecular-weight-of-manganese-dioxide manganese-dioxide-molecular-weight grams-to-moles-manganese-dioxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/86.936
+M Molar mass [g/mol] = 86.936
+Q Particles = m/86.936*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/86.936/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Manganese",1,54.938],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/86.936*100,4)]))
+~ Moles = grams ÷ 86.936
+! The formula of manganese dioxide is MnO₂, with a molar mass of 86.936 g/mol.
+? 0.115027
+lead-ii-oxide-molar-mass|Lead(II) oxide molar mass|Turn grams of lead(II) oxide into moles, and see what it is made of|molar-mass-of-lead-ii-oxide molecular-weight-of-lead-ii-oxide lead-ii-oxide-molecular-weight grams-to-moles-lead-ii-oxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/223.2
+M Molar mass [g/mol] = 223.2
+Q Particles = m/223.2*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/223.2/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Lead",1,207.2],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/223.2*100,4)]))
+~ Moles = grams ÷ 223.2
+! The formula of lead(II) oxide is PbO, with a molar mass of 223.2 g/mol.
+? 0.0448029
+phosphorus-pentoxide-molar-mass|Phosphorus pentoxide molar mass|Turn grams of phosphorus pentoxide into moles, and see what it is made of|molar-mass-of-phosphorus-pentoxide molecular-weight-of-phosphorus-pentoxide phosphorus-pentoxide-molecular-weight grams-to-moles-phosphorus-pentoxide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/283.89
+M Molar mass [g/mol] = 283.89
+Q Particles = m/283.89*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/283.89/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Phosphorus",4,30.974],["Oxygen",10,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/283.89*100,4)]))
+~ Moles = grams ÷ 283.89
+! The formula of phosphorus pentoxide is P₄O₁₀, with a molar mass of 283.89 g/mol.
+? 0.0352249
+iodine-molar-mass|Iodine molar mass|Turn grams of iodine into moles, and see what it is made of|molar-mass-of-iodine molecular-weight-of-iodine iodine-molecular-weight grams-to-moles-iodine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/253.8
+M Molar mass [g/mol] = 253.8
+Q Particles = m/253.8*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/253.8/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Iodine",2,126.9]].map(r=>[r[0],r[1],num(r[1]*r[2]/253.8*100,4)]))
+~ Moles = grams ÷ 253.8
+! The formula of iodine is I₂, with a molar mass of 253.8 g/mol.
+? 0.0394011
+bromine-molar-mass|Bromine molar mass|Turn grams of bromine into moles, and see what it is made of|molar-mass-of-bromine molecular-weight-of-bromine bromine-molecular-weight grams-to-moles-bromine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/159.81
+M Molar mass [g/mol] = 159.81
+Q Particles = m/159.81*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/159.81/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Bromine",2,79.904]].map(r=>[r[0],r[1],num(r[1]*r[2]/159.81*100,4)]))
+~ Moles = grams ÷ 159.81
+! The formula of bromine is Br₂, with a molar mass of 159.81 g/mol.
+? 0.0625743
+@molar-masses.fuels-and-solvents droplet #65a30d
+methane-molar-mass|Methane molar mass|Turn grams of methane into moles, and see what it is made of|molar-mass-of-methane molecular-weight-of-methane methane-molecular-weight grams-to-moles-methane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/16.043
+M Molar mass [g/mol] = 16.043
+Q Particles = m/16.043*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/16.043/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Hydrogen",4,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/16.043*100,4)]))
+~ Moles = grams ÷ 16.043
+! The formula of methane is CH₄, with a molar mass of 16.043 g/mol.
+? 0.623325
+ethane-molar-mass|Ethane molar mass|Turn grams of ethane into moles, and see what it is made of|molar-mass-of-ethane molecular-weight-of-ethane ethane-molecular-weight grams-to-moles-ethane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/30.07
+M Molar mass [g/mol] = 30.07
+Q Particles = m/30.07*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/30.07/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",6,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/30.07*100,4)]))
+~ Moles = grams ÷ 30.07
+! The formula of ethane is C₂H₆, with a molar mass of 30.07 g/mol.
+? 0.332557
+propane-molar-mass|Propane molar mass|Turn grams of propane into moles, and see what it is made of|molar-mass-of-propane molecular-weight-of-propane propane-molecular-weight grams-to-moles-propane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/44.097
+M Molar mass [g/mol] = 44.097
+Q Particles = m/44.097*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/44.097/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",8,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/44.097*100,4)]))
+~ Moles = grams ÷ 44.097
+! The formula of propane is C₃H₈, with a molar mass of 44.097 g/mol.
+? 0.226773
+butane-molar-mass|Butane molar mass|Turn grams of butane into moles, and see what it is made of|molar-mass-of-butane molecular-weight-of-butane butane-molecular-weight grams-to-moles-butane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/58.124
+M Molar mass [g/mol] = 58.124
+Q Particles = m/58.124*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/58.124/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",10,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/58.124*100,4)]))
+~ Moles = grams ÷ 58.124
+! The formula of butane is C₄H₁₀, with a molar mass of 58.124 g/mol.
+? 0.172046
+pentane-molar-mass|Pentane molar mass|Turn grams of pentane into moles, and see what it is made of|molar-mass-of-pentane molecular-weight-of-pentane pentane-molecular-weight grams-to-moles-pentane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/72.151
+M Molar mass [g/mol] = 72.151
+Q Particles = m/72.151*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/72.151/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",5,12.011],["Hydrogen",12,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/72.151*100,4)]))
+~ Moles = grams ÷ 72.151
+! The formula of pentane is C₅H₁₂, with a molar mass of 72.151 g/mol.
+? 0.138598
+hexane-molar-mass|Hexane molar mass|Turn grams of hexane into moles, and see what it is made of|molar-mass-of-hexane molecular-weight-of-hexane hexane-molecular-weight grams-to-moles-hexane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/86.178
+M Molar mass [g/mol] = 86.178
+Q Particles = m/86.178*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/86.178/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",14,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/86.178*100,4)]))
+~ Moles = grams ÷ 86.178
+! The formula of hexane is C₆H₁₄, with a molar mass of 86.178 g/mol.
+? 0.116039
+heptane-molar-mass|Heptane molar mass|Turn grams of heptane into moles, and see what it is made of|molar-mass-of-heptane molecular-weight-of-heptane heptane-molecular-weight grams-to-moles-heptane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/100.2
+M Molar mass [g/mol] = 100.2
+Q Particles = m/100.2*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/100.2/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",7,12.011],["Hydrogen",16,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/100.2*100,4)]))
+~ Moles = grams ÷ 100.2
+! The formula of heptane is C₇H₁₆, with a molar mass of 100.2 g/mol.
+? 0.0998004
+octane-molar-mass|Octane molar mass|Turn grams of octane into moles, and see what it is made of|molar-mass-of-octane molecular-weight-of-octane octane-molecular-weight grams-to-moles-octane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/114.23
+M Molar mass [g/mol] = 114.23
+Q Particles = m/114.23*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/114.23/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",18,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/114.23*100,4)]))
+~ Moles = grams ÷ 114.23
+! The formula of octane is C₈H₁₈, with a molar mass of 114.23 g/mol.
+? 0.0875427
+ethylene-molar-mass|Ethylene molar mass|Turn grams of ethylene into moles, and see what it is made of|molar-mass-of-ethylene molecular-weight-of-ethylene ethylene-molecular-weight grams-to-moles-ethylene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/28.054
+M Molar mass [g/mol] = 28.054
+Q Particles = m/28.054*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/28.054/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",4,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/28.054*100,4)]))
+~ Moles = grams ÷ 28.054
+! The formula of ethylene is C₂H₄, with a molar mass of 28.054 g/mol.
+? 0.356455
+propylene-molar-mass|Propylene molar mass|Turn grams of propylene into moles, and see what it is made of|molar-mass-of-propylene molecular-weight-of-propylene propylene-molecular-weight grams-to-moles-propylene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/42.081
+M Molar mass [g/mol] = 42.081
+Q Particles = m/42.081*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/42.081/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",6,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/42.081*100,4)]))
+~ Moles = grams ÷ 42.081
+! The formula of propylene is C₃H₆, with a molar mass of 42.081 g/mol.
+? 0.237637
+acetylene-molar-mass|Acetylene molar mass|Turn grams of acetylene into moles, and see what it is made of|molar-mass-of-acetylene molecular-weight-of-acetylene acetylene-molecular-weight grams-to-moles-acetylene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/26.038
+M Molar mass [g/mol] = 26.038
+Q Particles = m/26.038*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/26.038/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",2,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/26.038*100,4)]))
+~ Moles = grams ÷ 26.038
+! The formula of acetylene is C₂H₂, with a molar mass of 26.038 g/mol.
+? 0.384054
+benzene-molar-mass|Benzene molar mass|Turn grams of benzene into moles, and see what it is made of|molar-mass-of-benzene molecular-weight-of-benzene benzene-molecular-weight grams-to-moles-benzene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/78.114
+M Molar mass [g/mol] = 78.114
+Q Particles = m/78.114*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/78.114/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",6,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/78.114*100,4)]))
+~ Moles = grams ÷ 78.114
+! The formula of benzene is C₆H₆, with a molar mass of 78.114 g/mol.
+? 0.128018
+toluene-molar-mass|Toluene molar mass|Turn grams of toluene into moles, and see what it is made of|molar-mass-of-toluene molecular-weight-of-toluene toluene-molecular-weight grams-to-moles-toluene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/92.141
+M Molar mass [g/mol] = 92.141
+Q Particles = m/92.141*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/92.141/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",7,12.011],["Hydrogen",8,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/92.141*100,4)]))
+~ Moles = grams ÷ 92.141
+! The formula of toluene is C₇H₈, with a molar mass of 92.141 g/mol.
+? 0.108529
+xylene-molar-mass|Xylene molar mass|Turn grams of xylene into moles, and see what it is made of|molar-mass-of-xylene molecular-weight-of-xylene xylene-molecular-weight grams-to-moles-xylene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/106.17
+M Molar mass [g/mol] = 106.17
+Q Particles = m/106.17*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/106.17/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",10,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/106.17*100,4)]))
+~ Moles = grams ÷ 106.17
+! The formula of xylene is C₈H₁₀, with a molar mass of 106.17 g/mol.
+? 0.0941886
+naphthalene-molar-mass|Naphthalene molar mass|Turn grams of naphthalene into moles, and see what it is made of|molar-mass-of-naphthalene molecular-weight-of-naphthalene naphthalene-molecular-weight grams-to-moles-naphthalene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/128.17
+M Molar mass [g/mol] = 128.17
+Q Particles = m/128.17*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/128.17/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",10,12.011],["Hydrogen",8,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/128.17*100,4)]))
+~ Moles = grams ÷ 128.17
+! The formula of naphthalene is C₁₀H₈, with a molar mass of 128.17 g/mol.
+? 0.0780214
+styrene-molar-mass|Styrene molar mass|Turn grams of styrene into moles, and see what it is made of|molar-mass-of-styrene molecular-weight-of-styrene styrene-molecular-weight grams-to-moles-styrene
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/104.15
+M Molar mass [g/mol] = 104.15
+Q Particles = m/104.15*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/104.15/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",8,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/104.15*100,4)]))
+~ Moles = grams ÷ 104.15
+! The formula of styrene is C₈H₈, with a molar mass of 104.15 g/mol.
+? 0.0960154
+cyclohexane-molar-mass|Cyclohexane molar mass|Turn grams of cyclohexane into moles, and see what it is made of|molar-mass-of-cyclohexane molecular-weight-of-cyclohexane cyclohexane-molecular-weight grams-to-moles-cyclohexane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/84.162
+M Molar mass [g/mol] = 84.162
+Q Particles = m/84.162*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/84.162/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",12,1.008]].map(r=>[r[0],r[1],num(r[1]*r[2]/84.162*100,4)]))
+~ Moles = grams ÷ 84.162
+! The formula of cyclohexane is C₆H₁₂, with a molar mass of 84.162 g/mol.
+? 0.118818
+methanol-molar-mass|Methanol molar mass|Turn grams of methanol into moles, and see what it is made of|molar-mass-of-methanol molecular-weight-of-methanol methanol-molecular-weight grams-to-moles-methanol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/32.042
+M Molar mass [g/mol] = 32.042
+Q Particles = m/32.042*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/32.042/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Hydrogen",4,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/32.042*100,4)]))
+~ Moles = grams ÷ 32.042
+! The formula of methanol is CH₄O, with a molar mass of 32.042 g/mol.
+? 0.31209
+ethanol-molar-mass|Ethanol molar mass|Turn grams of ethanol into moles, and see what it is made of|molar-mass-of-ethanol molecular-weight-of-ethanol ethanol-molecular-weight grams-to-moles-ethanol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/46.069
+M Molar mass [g/mol] = 46.069
+Q Particles = m/46.069*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/46.069/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",6,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/46.069*100,4)]))
+~ Moles = grams ÷ 46.069
+! The formula of ethanol is C₂H₆O, with a molar mass of 46.069 g/mol.
+? 0.217066
+isopropyl-alcohol-molar-mass|Isopropyl alcohol molar mass|Turn grams of isopropyl alcohol into moles, and see what it is made of|molar-mass-of-isopropyl-alcohol molecular-weight-of-isopropyl-alcohol isopropyl-alcohol-molecular-weight grams-to-moles-isopropyl-alcohol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/60.096
+M Molar mass [g/mol] = 60.096
+Q Particles = m/60.096*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/60.096/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",8,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/60.096*100,4)]))
+~ Moles = grams ÷ 60.096
+! The formula of isopropyl alcohol is C₃H₈O, with a molar mass of 60.096 g/mol.
+? 0.1664
+butanol-molar-mass|Butanol molar mass|Turn grams of butanol into moles, and see what it is made of|molar-mass-of-butanol molecular-weight-of-butanol butanol-molecular-weight grams-to-moles-butanol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/74.123
+M Molar mass [g/mol] = 74.123
+Q Particles = m/74.123*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/74.123/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",10,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/74.123*100,4)]))
+~ Moles = grams ÷ 74.123
+! The formula of butanol is C₄H₁₀O, with a molar mass of 74.123 g/mol.
+? 0.134911
+ethylene-glycol-molar-mass|Ethylene glycol molar mass|Turn grams of ethylene glycol into moles, and see what it is made of|molar-mass-of-ethylene-glycol molecular-weight-of-ethylene-glycol ethylene-glycol-molecular-weight grams-to-moles-ethylene-glycol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/62.068
+M Molar mass [g/mol] = 62.068
+Q Particles = m/62.068*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/62.068/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",6,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/62.068*100,4)]))
+~ Moles = grams ÷ 62.068
+! The formula of ethylene glycol is C₂H₆O₂, with a molar mass of 62.068 g/mol.
+? 0.161114
+glycerol-molar-mass|Glycerol molar mass|Turn grams of glycerol into moles, and see what it is made of|molar-mass-of-glycerol molecular-weight-of-glycerol glycerol-molecular-weight grams-to-moles-glycerol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/92.094
+M Molar mass [g/mol] = 92.094
+Q Particles = m/92.094*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/92.094/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",8,1.008],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/92.094*100,4)]))
+~ Moles = grams ÷ 92.094
+! The formula of glycerol is C₃H₈O₃, with a molar mass of 92.094 g/mol.
+? 0.108585
+acetone-molar-mass|Acetone molar mass|Turn grams of acetone into moles, and see what it is made of|molar-mass-of-acetone molecular-weight-of-acetone acetone-molecular-weight grams-to-moles-acetone
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/58.08
+M Molar mass [g/mol] = 58.08
+Q Particles = m/58.08*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/58.08/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",6,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/58.08*100,4)]))
+~ Moles = grams ÷ 58.08
+! The formula of acetone is C₃H₆O, with a molar mass of 58.08 g/mol.
+? 0.172176
+formaldehyde-molar-mass|Formaldehyde molar mass|Turn grams of formaldehyde into moles, and see what it is made of|molar-mass-of-formaldehyde molecular-weight-of-formaldehyde formaldehyde-molecular-weight grams-to-moles-formaldehyde
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/30.026
+M Molar mass [g/mol] = 30.026
+Q Particles = m/30.026*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/30.026/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Hydrogen",2,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/30.026*100,4)]))
+~ Moles = grams ÷ 30.026
+! The formula of formaldehyde is CH₂O, with a molar mass of 30.026 g/mol.
+? 0.333045
+acetaldehyde-molar-mass|Acetaldehyde molar mass|Turn grams of acetaldehyde into moles, and see what it is made of|molar-mass-of-acetaldehyde molecular-weight-of-acetaldehyde acetaldehyde-molecular-weight grams-to-moles-acetaldehyde
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/44.053
+M Molar mass [g/mol] = 44.053
+Q Particles = m/44.053*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/44.053/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",4,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/44.053*100,4)]))
+~ Moles = grams ÷ 44.053
+! The formula of acetaldehyde is C₂H₄O, with a molar mass of 44.053 g/mol.
+? 0.226999
+diethyl-ether-molar-mass|Diethyl ether molar mass|Turn grams of diethyl ether into moles, and see what it is made of|molar-mass-of-diethyl-ether molecular-weight-of-diethyl-ether diethyl-ether-molecular-weight grams-to-moles-diethyl-ether
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/74.123
+M Molar mass [g/mol] = 74.123
+Q Particles = m/74.123*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/74.123/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",10,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/74.123*100,4)]))
+~ Moles = grams ÷ 74.123
+! The formula of diethyl ether is C₄H₁₀O, with a molar mass of 74.123 g/mol.
+? 0.134911
+chloroform-molar-mass|Chloroform molar mass|Turn grams of chloroform into moles, and see what it is made of|molar-mass-of-chloroform molecular-weight-of-chloroform chloroform-molecular-weight grams-to-moles-chloroform
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/119.37
+M Molar mass [g/mol] = 119.37
+Q Particles = m/119.37*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/119.37/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Hydrogen",1,1.008],["Chlorine",3,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/119.37*100,4)]))
+~ Moles = grams ÷ 119.37
+! The formula of chloroform is CHCl₃, with a molar mass of 119.37 g/mol.
+? 0.0837731
+dichloromethane-molar-mass|Dichloromethane molar mass|Turn grams of dichloromethane into moles, and see what it is made of|molar-mass-of-dichloromethane molecular-weight-of-dichloromethane dichloromethane-molecular-weight grams-to-moles-dichloromethane
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/84.927
+M Molar mass [g/mol] = 84.927
+Q Particles = m/84.927*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/84.927/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Hydrogen",2,1.008],["Chlorine",2,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/84.927*100,4)]))
+~ Moles = grams ÷ 84.927
+! The formula of dichloromethane is CH₂Cl₂, with a molar mass of 84.927 g/mol.
+? 0.117748
+carbon-tetrachloride-molar-mass|Carbon tetrachloride molar mass|Turn grams of carbon tetrachloride into moles, and see what it is made of|molar-mass-of-carbon-tetrachloride molecular-weight-of-carbon-tetrachloride carbon-tetrachloride-molecular-weight grams-to-moles-carbon-tetrachloride
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/153.81
+M Molar mass [g/mol] = 153.81
+Q Particles = m/153.81*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/153.81/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Chlorine",4,35.45]].map(r=>[r[0],r[1],num(r[1]*r[2]/153.81*100,4)]))
+~ Moles = grams ÷ 153.81
+! The formula of carbon tetrachloride is CCl₄, with a molar mass of 153.81 g/mol.
+? 0.0650153
+ethyl-acetate-molar-mass|Ethyl acetate molar mass|Turn grams of ethyl acetate into moles, and see what it is made of|molar-mass-of-ethyl-acetate molecular-weight-of-ethyl-acetate ethyl-acetate-molecular-weight grams-to-moles-ethyl-acetate
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/88.106
+M Molar mass [g/mol] = 88.106
+Q Particles = m/88.106*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/88.106/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",8,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/88.106*100,4)]))
+~ Moles = grams ÷ 88.106
+! The formula of ethyl acetate is C₄H₈O₂, with a molar mass of 88.106 g/mol.
+? 0.1135
+acetonitrile-molar-mass|Acetonitrile molar mass|Turn grams of acetonitrile into moles, and see what it is made of|molar-mass-of-acetonitrile molecular-weight-of-acetonitrile acetonitrile-molecular-weight grams-to-moles-acetonitrile
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/41.053
+M Molar mass [g/mol] = 41.053
+Q Particles = m/41.053*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/41.053/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",3,1.008],["Nitrogen",1,14.007]].map(r=>[r[0],r[1],num(r[1]*r[2]/41.053*100,4)]))
+~ Moles = grams ÷ 41.053
+! The formula of acetonitrile is C₂H₃N, with a molar mass of 41.053 g/mol.
+? 0.243588
+dmso-molar-mass|DMSO molar mass|Turn grams of DMSO into moles, and see what it is made of|molar-mass-of-dmso molecular-weight-of-dmso dmso-molecular-weight grams-to-moles-dmso
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/78.129
+M Molar mass [g/mol] = 78.129
+Q Particles = m/78.129*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/78.129/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",6,1.008],["Oxygen",1,15.999],["Sulphur",1,32.06]].map(r=>[r[0],r[1],num(r[1]*r[2]/78.129*100,4)]))
+~ Moles = grams ÷ 78.129
+! The formula of DMSO is C₂H₆OS, with a molar mass of 78.129 g/mol.
+? 0.127993
+dimethylformamide-molar-mass|Dimethylformamide molar mass|Turn grams of dimethylformamide into moles, and see what it is made of|molar-mass-of-dimethylformamide molecular-weight-of-dimethylformamide dimethylformamide-molecular-weight grams-to-moles-dimethylformamide
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/73.095
+M Molar mass [g/mol] = 73.095
+Q Particles = m/73.095*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/73.095/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",7,1.008],["Nitrogen",1,14.007],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/73.095*100,4)]))
+~ Moles = grams ÷ 73.095
+! The formula of dimethylformamide is C₃H₇NO, with a molar mass of 73.095 g/mol.
+? 0.136808
+tetrahydrofuran-molar-mass|Tetrahydrofuran molar mass|Turn grams of tetrahydrofuran into moles, and see what it is made of|molar-mass-of-tetrahydrofuran molecular-weight-of-tetrahydrofuran tetrahydrofuran-molecular-weight grams-to-moles-tetrahydrofuran
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/72.107
+M Molar mass [g/mol] = 72.107
+Q Particles = m/72.107*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/72.107/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",8,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/72.107*100,4)]))
+~ Moles = grams ÷ 72.107
+! The formula of tetrahydrofuran is C₄H₈O, with a molar mass of 72.107 g/mol.
+? 0.138683
+phenol-molar-mass|Phenol molar mass|Turn grams of phenol into moles, and see what it is made of|molar-mass-of-phenol molecular-weight-of-phenol phenol-molecular-weight grams-to-moles-phenol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/94.113
+M Molar mass [g/mol] = 94.113
+Q Particles = m/94.113*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/94.113/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",6,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/94.113*100,4)]))
+~ Moles = grams ÷ 94.113
+! The formula of phenol is C₆H₆O, with a molar mass of 94.113 g/mol.
+? 0.106255
+aniline-molar-mass|Aniline molar mass|Turn grams of aniline into moles, and see what it is made of|molar-mass-of-aniline molecular-weight-of-aniline aniline-molecular-weight grams-to-moles-aniline
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/93.129
+M Molar mass [g/mol] = 93.129
+Q Particles = m/93.129*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/93.129/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",7,1.008],["Nitrogen",1,14.007]].map(r=>[r[0],r[1],num(r[1]*r[2]/93.129*100,4)]))
+~ Moles = grams ÷ 93.129
+! The formula of aniline is C₆H₇N, with a molar mass of 93.129 g/mol.
+? 0.107378
+pyridine-molar-mass|Pyridine molar mass|Turn grams of pyridine into moles, and see what it is made of|molar-mass-of-pyridine molecular-weight-of-pyridine pyridine-molecular-weight grams-to-moles-pyridine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/79.102
+M Molar mass [g/mol] = 79.102
+Q Particles = m/79.102*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/79.102/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",5,12.011],["Hydrogen",5,1.008],["Nitrogen",1,14.007]].map(r=>[r[0],r[1],num(r[1]*r[2]/79.102*100,4)]))
+~ Moles = grams ÷ 79.102
+! The formula of pyridine is C₅H₅N, with a molar mass of 79.102 g/mol.
+? 0.126419
+@molar-masses.food-body-and-medicine droplet #d97706
+glucose-molar-mass|Glucose molar mass|Turn grams of glucose into moles, and see what it is made of|molar-mass-of-glucose molecular-weight-of-glucose glucose-molecular-weight grams-to-moles-glucose
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/180.16
+M Molar mass [g/mol] = 180.16
+Q Particles = m/180.16*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/180.16/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",12,1.008],["Oxygen",6,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/180.16*100,4)]))
+~ Moles = grams ÷ 180.16
+! The formula of glucose is C₆H₁₂O₆, with a molar mass of 180.16 g/mol.
+? 0.0555062
+fructose-molar-mass|Fructose molar mass|Turn grams of fructose into moles, and see what it is made of|molar-mass-of-fructose molecular-weight-of-fructose fructose-molecular-weight grams-to-moles-fructose
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/180.16
+M Molar mass [g/mol] = 180.16
+Q Particles = m/180.16*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/180.16/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",12,1.008],["Oxygen",6,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/180.16*100,4)]))
+~ Moles = grams ÷ 180.16
+! The formula of fructose is C₆H₁₂O₆, with a molar mass of 180.16 g/mol.
+? 0.0555062
+sucrose-molar-mass|Sucrose molar mass|Turn grams of sucrose into moles, and see what it is made of|molar-mass-of-sucrose molecular-weight-of-sucrose sucrose-molecular-weight grams-to-moles-sucrose
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/342.3
+M Molar mass [g/mol] = 342.3
+Q Particles = m/342.3*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/342.3/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",12,12.011],["Hydrogen",22,1.008],["Oxygen",11,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/342.3*100,4)]))
+~ Moles = grams ÷ 342.3
+! The formula of sucrose is C₁₂H₂₂O₁₁, with a molar mass of 342.3 g/mol.
+? 0.0292141
+lactose-molar-mass|Lactose molar mass|Turn grams of lactose into moles, and see what it is made of|molar-mass-of-lactose molecular-weight-of-lactose lactose-molecular-weight grams-to-moles-lactose
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/342.3
+M Molar mass [g/mol] = 342.3
+Q Particles = m/342.3*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/342.3/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",12,12.011],["Hydrogen",22,1.008],["Oxygen",11,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/342.3*100,4)]))
+~ Moles = grams ÷ 342.3
+! The formula of lactose is C₁₂H₂₂O₁₁, with a molar mass of 342.3 g/mol.
+? 0.0292141
+caffeine-molar-mass|Caffeine molar mass|Turn grams of caffeine into moles, and see what it is made of|molar-mass-of-caffeine molecular-weight-of-caffeine caffeine-molecular-weight grams-to-moles-caffeine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/194.19
+M Molar mass [g/mol] = 194.19
+Q Particles = m/194.19*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/194.19/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",10,1.008],["Nitrogen",4,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/194.19*100,4)]))
+~ Moles = grams ÷ 194.19
+! The formula of caffeine is C₈H₁₀N₄O₂, with a molar mass of 194.19 g/mol.
+? 0.051496
+aspirin-molar-mass|Aspirin molar mass|Turn grams of aspirin into moles, and see what it is made of|molar-mass-of-aspirin molecular-weight-of-aspirin aspirin-molecular-weight grams-to-moles-aspirin
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/180.16
+M Molar mass [g/mol] = 180.16
+Q Particles = m/180.16*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/180.16/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",9,12.011],["Hydrogen",8,1.008],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/180.16*100,4)]))
+~ Moles = grams ÷ 180.16
+! The formula of aspirin is C₉H₈O₄, with a molar mass of 180.16 g/mol.
+? 0.0555062
+paracetamol-molar-mass|Paracetamol molar mass|Turn grams of paracetamol into moles, and see what it is made of|molar-mass-of-paracetamol molecular-weight-of-paracetamol paracetamol-molecular-weight grams-to-moles-paracetamol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/151.16
+M Molar mass [g/mol] = 151.16
+Q Particles = m/151.16*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/151.16/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",9,1.008],["Nitrogen",1,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/151.16*100,4)]))
+~ Moles = grams ÷ 151.16
+! The formula of paracetamol is C₈H₉NO₂, with a molar mass of 151.16 g/mol.
+? 0.0661551
+ibuprofen-molar-mass|Ibuprofen molar mass|Turn grams of ibuprofen into moles, and see what it is made of|molar-mass-of-ibuprofen molecular-weight-of-ibuprofen ibuprofen-molecular-weight grams-to-moles-ibuprofen
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/206.28
+M Molar mass [g/mol] = 206.28
+Q Particles = m/206.28*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/206.28/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",13,12.011],["Hydrogen",18,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/206.28*100,4)]))
+~ Moles = grams ÷ 206.28
+! The formula of ibuprofen is C₁₃H₁₈O₂, with a molar mass of 206.28 g/mol.
+? 0.0484778
+urea-molar-mass|Urea molar mass|Turn grams of urea into moles, and see what it is made of|molar-mass-of-urea molecular-weight-of-urea urea-molecular-weight grams-to-moles-urea
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/60.056
+M Molar mass [g/mol] = 60.056
+Q Particles = m/60.056*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/60.056/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",1,12.011],["Hydrogen",4,1.008],["Nitrogen",2,14.007],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/60.056*100,4)]))
+~ Moles = grams ÷ 60.056
+! The formula of urea is CH₄N₂O, with a molar mass of 60.056 g/mol.
+? 0.166511
+cholesterol-molar-mass|Cholesterol molar mass|Turn grams of cholesterol into moles, and see what it is made of|molar-mass-of-cholesterol molecular-weight-of-cholesterol cholesterol-molecular-weight grams-to-moles-cholesterol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/386.66
+M Molar mass [g/mol] = 386.66
+Q Particles = m/386.66*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/386.66/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",27,12.011],["Hydrogen",46,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/386.66*100,4)]))
+~ Moles = grams ÷ 386.66
+! The formula of cholesterol is C₂₇H₄₆O, with a molar mass of 386.66 g/mol.
+? 0.0258625
+creatine-molar-mass|Creatine molar mass|Turn grams of creatine into moles, and see what it is made of|molar-mass-of-creatine molecular-weight-of-creatine creatine-molecular-weight grams-to-moles-creatine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/131.13
+M Molar mass [g/mol] = 131.13
+Q Particles = m/131.13*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/131.13/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",9,1.008],["Nitrogen",3,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/131.13*100,4)]))
+~ Moles = grams ÷ 131.13
+! The formula of creatine is C₄H₉N₃O₂, with a molar mass of 131.13 g/mol.
+? 0.0762602
+creatinine-molar-mass|Creatinine molar mass|Turn grams of creatinine into moles, and see what it is made of|molar-mass-of-creatinine molecular-weight-of-creatinine creatinine-molecular-weight grams-to-moles-creatinine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/113.12
+M Molar mass [g/mol] = 113.12
+Q Particles = m/113.12*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/113.12/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",7,1.008],["Nitrogen",3,14.007],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/113.12*100,4)]))
+~ Moles = grams ÷ 113.12
+! The formula of creatinine is C₄H₇N₃O, with a molar mass of 113.12 g/mol.
+? 0.0884017
+uric-acid-molar-mass|Uric acid molar mass|Turn grams of uric acid into moles, and see what it is made of|molar-mass-of-uric-acid molecular-weight-of-uric-acid uric-acid-molecular-weight grams-to-moles-uric-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/168.11
+M Molar mass [g/mol] = 168.11
+Q Particles = m/168.11*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/168.11/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",5,12.011],["Hydrogen",4,1.008],["Nitrogen",4,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/168.11*100,4)]))
+~ Moles = grams ÷ 168.11
+! The formula of uric acid is C₅H₄N₄O₃, with a molar mass of 168.11 g/mol.
+? 0.0594849
+glycine-molar-mass|Glycine molar mass|Turn grams of glycine into moles, and see what it is made of|molar-mass-of-glycine molecular-weight-of-glycine glycine-molecular-weight grams-to-moles-glycine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/75.067
+M Molar mass [g/mol] = 75.067
+Q Particles = m/75.067*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/75.067/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",5,1.008],["Nitrogen",1,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/75.067*100,4)]))
+~ Moles = grams ÷ 75.067
+! The formula of glycine is C₂H₅NO₂, with a molar mass of 75.067 g/mol.
+? 0.133214
+alanine-molar-mass|Alanine molar mass|Turn grams of alanine into moles, and see what it is made of|molar-mass-of-alanine molecular-weight-of-alanine alanine-molecular-weight grams-to-moles-alanine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/89.094
+M Molar mass [g/mol] = 89.094
+Q Particles = m/89.094*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/89.094/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",3,12.011],["Hydrogen",7,1.008],["Nitrogen",1,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/89.094*100,4)]))
+~ Moles = grams ÷ 89.094
+! The formula of alanine is C₃H₇NO₂, with a molar mass of 89.094 g/mol.
+? 0.112241
+glutamic-acid-molar-mass|Glutamic acid molar mass|Turn grams of glutamic acid into moles, and see what it is made of|molar-mass-of-glutamic-acid molecular-weight-of-glutamic-acid glutamic-acid-molecular-weight grams-to-moles-glutamic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/147.13
+M Molar mass [g/mol] = 147.13
+Q Particles = m/147.13*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/147.13/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",5,12.011],["Hydrogen",9,1.008],["Nitrogen",1,14.007],["Oxygen",4,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/147.13*100,4)]))
+~ Moles = grams ÷ 147.13
+! The formula of glutamic acid is C₅H₉NO₄, with a molar mass of 147.13 g/mol.
+? 0.0679671
+tryptophan-molar-mass|Tryptophan molar mass|Turn grams of tryptophan into moles, and see what it is made of|molar-mass-of-tryptophan molecular-weight-of-tryptophan tryptophan-molecular-weight grams-to-moles-tryptophan
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/204.23
+M Molar mass [g/mol] = 204.23
+Q Particles = m/204.23*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/204.23/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",11,12.011],["Hydrogen",12,1.008],["Nitrogen",2,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/204.23*100,4)]))
+~ Moles = grams ÷ 204.23
+! The formula of tryptophan is C₁₁H₁₂N₂O₂, with a molar mass of 204.23 g/mol.
+? 0.0489644
+lysine-molar-mass|Lysine molar mass|Turn grams of lysine into moles, and see what it is made of|molar-mass-of-lysine molecular-weight-of-lysine lysine-molecular-weight grams-to-moles-lysine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/146.19
+M Molar mass [g/mol] = 146.19
+Q Particles = m/146.19*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/146.19/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",6,12.011],["Hydrogen",14,1.008],["Nitrogen",2,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/146.19*100,4)]))
+~ Moles = grams ÷ 146.19
+! The formula of lysine is C₆H₁₄N₂O₂, with a molar mass of 146.19 g/mol.
+? 0.0684041
+taurine-molar-mass|Taurine molar mass|Turn grams of taurine into moles, and see what it is made of|molar-mass-of-taurine molecular-weight-of-taurine taurine-molecular-weight grams-to-moles-taurine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/125.14
+M Molar mass [g/mol] = 125.14
+Q Particles = m/125.14*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/125.14/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",2,12.011],["Hydrogen",7,1.008],["Nitrogen",1,14.007],["Oxygen",3,15.999],["Sulphur",1,32.06]].map(r=>[r[0],r[1],num(r[1]*r[2]/125.14*100,4)]))
+~ Moles = grams ÷ 125.14
+! The formula of taurine is C₂H₇NO₃S, with a molar mass of 125.14 g/mol.
+? 0.0799105
+dopamine-molar-mass|Dopamine molar mass|Turn grams of dopamine into moles, and see what it is made of|molar-mass-of-dopamine molecular-weight-of-dopamine dopamine-molecular-weight grams-to-moles-dopamine
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/153.18
+M Molar mass [g/mol] = 153.18
+Q Particles = m/153.18*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/153.18/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",11,1.008],["Nitrogen",1,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/153.18*100,4)]))
+~ Moles = grams ÷ 153.18
+! The formula of dopamine is C₈H₁₁NO₂, with a molar mass of 153.18 g/mol.
+? 0.0652827
+serotonin-molar-mass|Serotonin molar mass|Turn grams of serotonin into moles, and see what it is made of|molar-mass-of-serotonin molecular-weight-of-serotonin serotonin-molecular-weight grams-to-moles-serotonin
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/176.22
+M Molar mass [g/mol] = 176.22
+Q Particles = m/176.22*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/176.22/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",10,12.011],["Hydrogen",12,1.008],["Nitrogen",2,14.007],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/176.22*100,4)]))
+~ Moles = grams ÷ 176.22
+! The formula of serotonin is C₁₀H₁₂N₂O, with a molar mass of 176.22 g/mol.
+? 0.0567472
+adrenaline-molar-mass|Adrenaline molar mass|Turn grams of adrenaline into moles, and see what it is made of|molar-mass-of-adrenaline molecular-weight-of-adrenaline adrenaline-molecular-weight grams-to-moles-adrenaline
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/183.21
+M Molar mass [g/mol] = 183.21
+Q Particles = m/183.21*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/183.21/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",9,12.011],["Hydrogen",13,1.008],["Nitrogen",1,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/183.21*100,4)]))
+~ Moles = grams ÷ 183.21
+! The formula of adrenaline is C₉H₁₃NO₃, with a molar mass of 183.21 g/mol.
+? 0.0545822
+testosterone-molar-mass|Testosterone molar mass|Turn grams of testosterone into moles, and see what it is made of|molar-mass-of-testosterone molecular-weight-of-testosterone testosterone-molecular-weight grams-to-moles-testosterone
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/288.43
+M Molar mass [g/mol] = 288.43
+Q Particles = m/288.43*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/288.43/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",19,12.011],["Hydrogen",28,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/288.43*100,4)]))
+~ Moles = grams ÷ 288.43
+! The formula of testosterone is C₁₉H₂₈O₂, with a molar mass of 288.43 g/mol.
+? 0.0346705
+estradiol-molar-mass|Estradiol molar mass|Turn grams of estradiol into moles, and see what it is made of|molar-mass-of-estradiol molecular-weight-of-estradiol estradiol-molecular-weight grams-to-moles-estradiol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/272.39
+M Molar mass [g/mol] = 272.39
+Q Particles = m/272.39*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/272.39/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",18,12.011],["Hydrogen",24,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/272.39*100,4)]))
+~ Moles = grams ÷ 272.39
+! The formula of estradiol is C₁₈H₂₄O₂, with a molar mass of 272.39 g/mol.
+? 0.0367121
+cortisol-molar-mass|Cortisol molar mass|Turn grams of cortisol into moles, and see what it is made of|molar-mass-of-cortisol molecular-weight-of-cortisol cortisol-molecular-weight grams-to-moles-cortisol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/362.47
+M Molar mass [g/mol] = 362.47
+Q Particles = m/362.47*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/362.47/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",21,12.011],["Hydrogen",30,1.008],["Oxygen",5,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/362.47*100,4)]))
+~ Moles = grams ÷ 362.47
+! The formula of cortisol is C₂₁H₃₀O₅, with a molar mass of 362.47 g/mol.
+? 0.0275885
+melatonin-molar-mass|Melatonin molar mass|Turn grams of melatonin into moles, and see what it is made of|molar-mass-of-melatonin molecular-weight-of-melatonin melatonin-molecular-weight grams-to-moles-melatonin
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/232.28
+M Molar mass [g/mol] = 232.28
+Q Particles = m/232.28*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/232.28/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",13,12.011],["Hydrogen",16,1.008],["Nitrogen",2,14.007],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/232.28*100,4)]))
+~ Moles = grams ÷ 232.28
+! The formula of melatonin is C₁₃H₁₆N₂O₂, with a molar mass of 232.28 g/mol.
+? 0.0430515
+atp-molar-mass|ATP molar mass|Turn grams of ATP into moles, and see what it is made of|molar-mass-of-atp molecular-weight-of-atp atp-molecular-weight grams-to-moles-atp
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/507.18
+M Molar mass [g/mol] = 507.18
+Q Particles = m/507.18*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/507.18/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",10,12.011],["Hydrogen",16,1.008],["Nitrogen",5,14.007],["Oxygen",13,15.999],["Phosphorus",3,30.974]].map(r=>[r[0],r[1],num(r[1]*r[2]/507.18*100,4)]))
+~ Moles = grams ÷ 507.18
+! The formula of ATP is C₁₀H₁₆N₅O₁₃P₃, with a molar mass of 507.18 g/mol.
+? 0.0197169
+stearic-acid-molar-mass|Stearic acid molar mass|Turn grams of stearic acid into moles, and see what it is made of|molar-mass-of-stearic-acid molecular-weight-of-stearic-acid stearic-acid-molecular-weight grams-to-moles-stearic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/284.48
+M Molar mass [g/mol] = 284.48
+Q Particles = m/284.48*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/284.48/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",18,12.011],["Hydrogen",36,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/284.48*100,4)]))
+~ Moles = grams ÷ 284.48
+! The formula of stearic acid is C₁₈H₃₆O₂, with a molar mass of 284.48 g/mol.
+? 0.0351519
+oleic-acid-molar-mass|Oleic acid molar mass|Turn grams of oleic acid into moles, and see what it is made of|molar-mass-of-oleic-acid molecular-weight-of-oleic-acid oleic-acid-molecular-weight grams-to-moles-oleic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/282.47
+M Molar mass [g/mol] = 282.47
+Q Particles = m/282.47*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/282.47/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",18,12.011],["Hydrogen",34,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/282.47*100,4)]))
+~ Moles = grams ÷ 282.47
+! The formula of oleic acid is C₁₈H₃₄O₂, with a molar mass of 282.47 g/mol.
+? 0.035402
+palmitic-acid-molar-mass|Palmitic acid molar mass|Turn grams of palmitic acid into moles, and see what it is made of|molar-mass-of-palmitic-acid molecular-weight-of-palmitic-acid palmitic-acid-molecular-weight grams-to-moles-palmitic-acid
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/256.43
+M Molar mass [g/mol] = 256.43
+Q Particles = m/256.43*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/256.43/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",16,12.011],["Hydrogen",32,1.008],["Oxygen",2,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/256.43*100,4)]))
+~ Moles = grams ÷ 256.43
+! The formula of palmitic acid is C₁₆H₃₂O₂, with a molar mass of 256.43 g/mol.
+? 0.038997
+vanillin-molar-mass|Vanillin molar mass|Turn grams of vanillin into moles, and see what it is made of|molar-mass-of-vanillin molecular-weight-of-vanillin vanillin-molecular-weight grams-to-moles-vanillin
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/152.15
+M Molar mass [g/mol] = 152.15
+Q Particles = m/152.15*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/152.15/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",8,1.008],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/152.15*100,4)]))
+~ Moles = grams ÷ 152.15
+! The formula of vanillin is C₈H₈O₃, with a molar mass of 152.15 g/mol.
+? 0.0657246
+capsaicin-molar-mass|Capsaicin molar mass|Turn grams of capsaicin into moles, and see what it is made of|molar-mass-of-capsaicin molecular-weight-of-capsaicin capsaicin-molecular-weight grams-to-moles-capsaicin
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/305.42
+M Molar mass [g/mol] = 305.42
+Q Particles = m/305.42*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/305.42/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",18,12.011],["Hydrogen",27,1.008],["Nitrogen",1,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/305.42*100,4)]))
+~ Moles = grams ÷ 305.42
+! The formula of capsaicin is C₁₈H₂₇NO₃, with a molar mass of 305.42 g/mol.
+? 0.0327418
+menthol-molar-mass|Menthol molar mass|Turn grams of menthol into moles, and see what it is made of|molar-mass-of-menthol molecular-weight-of-menthol menthol-molecular-weight grams-to-moles-menthol
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/156.27
+M Molar mass [g/mol] = 156.27
+Q Particles = m/156.27*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/156.27/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",10,12.011],["Hydrogen",20,1.008],["Oxygen",1,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/156.27*100,4)]))
+~ Moles = grams ÷ 156.27
+! The formula of menthol is C₁₀H₂₀O, with a molar mass of 156.27 g/mol.
+? 0.0639918
+aspartame-molar-mass|Aspartame molar mass|Turn grams of aspartame into moles, and see what it is made of|molar-mass-of-aspartame molecular-weight-of-aspartame aspartame-molecular-weight grams-to-moles-aspartame
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/294.31
+M Molar mass [g/mol] = 294.31
+Q Particles = m/294.31*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/294.31/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",14,12.011],["Hydrogen",18,1.008],["Nitrogen",2,14.007],["Oxygen",5,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/294.31*100,4)]))
+~ Moles = grams ÷ 294.31
+! The formula of aspartame is C₁₄H₁₈N₂O₅, with a molar mass of 294.31 g/mol.
+? 0.0339778
+saccharin-molar-mass|Saccharin molar mass|Turn grams of saccharin into moles, and see what it is made of|molar-mass-of-saccharin molecular-weight-of-saccharin saccharin-molecular-weight grams-to-moles-saccharin
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/183.18
+M Molar mass [g/mol] = 183.18
+Q Particles = m/183.18*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/183.18/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",7,12.011],["Hydrogen",5,1.008],["Nitrogen",1,14.007],["Oxygen",3,15.999],["Sulphur",1,32.06]].map(r=>[r[0],r[1],num(r[1]*r[2]/183.18*100,4)]))
+~ Moles = grams ÷ 183.18
+! The formula of saccharin is C₇H₅NO₃S, with a molar mass of 183.18 g/mol.
+? 0.0545911
+tris-buffer-molar-mass|Tris buffer molar mass|Turn grams of Tris buffer into moles, and see what it is made of|molar-mass-of-tris-buffer molecular-weight-of-tris-buffer tris-buffer-molecular-weight grams-to-moles-tris-buffer
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/121.14
+M Molar mass [g/mol] = 121.14
+Q Particles = m/121.14*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/121.14/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",4,12.011],["Hydrogen",11,1.008],["Nitrogen",1,14.007],["Oxygen",3,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/121.14*100,4)]))
+~ Moles = grams ÷ 121.14
+! The formula of Tris buffer is C₄H₁₁NO₃, with a molar mass of 121.14 g/mol.
+? 0.0825491
+edta-molar-mass|EDTA molar mass|Turn grams of EDTA into moles, and see what it is made of|molar-mass-of-edta molecular-weight-of-edta edta-molecular-weight grams-to-moles-edta
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/292.24
+M Molar mass [g/mol] = 292.24
+Q Particles = m/292.24*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/292.24/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",10,12.011],["Hydrogen",16,1.008],["Nitrogen",2,14.007],["Oxygen",8,15.999]].map(r=>[r[0],r[1],num(r[1]*r[2]/292.24*100,4)]))
+~ Moles = grams ÷ 292.24
+! The formula of EDTA is C₁₀H₁₆N₂O₈, with a molar mass of 292.24 g/mol.
+? 0.0342185
+hepes-molar-mass|HEPES molar mass|Turn grams of HEPES into moles, and see what it is made of|molar-mass-of-hepes molecular-weight-of-hepes hepes-molecular-weight grams-to-moles-hepes
+m Mass [g] 10; v? Volume of solution [L] 1
+N Moles = m/238.3
+M Molar mass [g/mol] = 238.3
+Q Particles = m/238.3*6.02214076e23
+c Concentration [mol/L] = v>0 ? m/238.3/v : undefined
+table Made of = table(["Element","Atoms","Share of mass (%)"],[["Carbon",8,12.011],["Hydrogen",18,1.008],["Nitrogen",2,14.007],["Oxygen",4,15.999],["Sulphur",1,32.06]].map(r=>[r[0],r[1],num(r[1]*r[2]/238.3*100,4)]))
+~ Moles = grams ÷ 238.3
+! The formula of HEPES is C₈H₁₈N₂O₄S, with a molar mass of 238.3 g/mol.
+? 0.0419639

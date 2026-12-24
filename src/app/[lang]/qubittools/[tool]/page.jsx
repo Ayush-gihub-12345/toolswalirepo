@@ -110,6 +110,12 @@ export default async function ToolPage({ params }) {
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <section aria-labelledby="faq-h" className="max-w-2xl">
+          {seo.answer && (
+            <section aria-labelledby="answer-h" className="mb-12">
+              <h2 id="answer-h" className="text-xl font-extrabold tracking-tight">Quick answer</h2>
+              <p className="mt-3 leading-relaxed">{seo.answer}</p>
+            </section>
+          )}
           <section aria-labelledby="how-h" className="mb-12">
             <h2 id="how-h" className="text-xl font-extrabold tracking-tight">How to use {t.name}</h2>
             <ol className="mt-4 grid gap-3">

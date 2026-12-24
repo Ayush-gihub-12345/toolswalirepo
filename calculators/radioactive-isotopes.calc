@@ -1,0 +1,834 @@
+// Written by a script from a table of published values, one tool a line.
+@radioactive-isotopes.used-in-medicine activity #16a34a
+technetium-99m-decay-calculator|Technetium-99m decay calculator|Find how much technetium-99m is left after some time|technetium-99m-half-life half-life-of-technetium-99m technetium-99m-activity
+a Amount at the start 100; t Time 6; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/21624.12)
+S Share left [%] = 100*0.5^(t*u/21624.12)
+H Half-lives passed = t*u/21624.12
+W Time until your share is left [hours] = log(100/p)/log(2)*6.0067
+B Activity of one gram [Bq] = 1.95e+17
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of technetium-99m is 6.0067 hours. The amount can be in grams, becquerels or curies.
+? 50.0387
+fluorine-18-decay-calculator|Fluorine-18 decay calculator|Find how much fluorine-18 is left after some time|fluorine-18-half-life half-life-of-fluorine-18 fluorine-18-activity
+a Amount at the start 100; t Time 100; u Counted in {Minutes:60|Seconds:1|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/6586.2)
+S Share left [%] = 100*0.5^(t*u/6586.2)
+H Half-lives passed = t*u/6586.2
+W Time until your share is left [minutes] = log(100/p)/log(2)*109.77
+B Activity of one gram [Bq] = 3.521e+18
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of fluorine-18 is 109.77 minutes. The amount can be in grams, becquerels or curies.
+? 53.1818
+iodine-131-decay-calculator|Iodine-131 decay calculator|Find how much iodine-131 is left after some time|iodine-131-half-life half-life-of-iodine-131 iodine-131-activity
+a Amount at the start 100; t Time 8; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/693377.28)
+S Share left [%] = 100*0.5^(t*u/693377.28)
+H Half-lives passed = t*u/693377.28
+W Time until your share is left [days] = log(100/p)/log(2)*8.0252
+B Activity of one gram [Bq] = 4.596e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of iodine-131 is 8.0252 days. The amount can be in grams, becquerels or curies.
+? 50.1089
+iodine-123-decay-calculator|Iodine-123 decay calculator|Find how much iodine-123 is left after some time|iodine-123-half-life half-life-of-iodine-123 iodine-123-activity
+a Amount at the start 100; t Time 10; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/47602.8)
+S Share left [%] = 100*0.5^(t*u/47602.8)
+H Half-lives passed = t*u/47602.8
+W Time until your share is left [hours] = log(100/p)/log(2)*13.223
+B Activity of one gram [Bq] = 7.129e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of iodine-123 is 13.223 hours. The amount can be in grams, becquerels or curies.
+? 59.203
+iodine-125-decay-calculator|Iodine-125 decay calculator|Find how much iodine-125 is left after some time|iodine-125-half-life half-life-of-iodine-125 iodine-125-activity
+a Amount at the start 100; t Time 60; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/5132160)
+S Share left [%] = 100*0.5^(t*u/5132160)
+H Half-lives passed = t*u/5132160
+W Time until your share is left [days] = log(100/p)/log(2)*59.4
+B Activity of one gram [Bq] = 6.507e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of iodine-125 is 59.4 days. The amount can be in grams, becquerels or curies.
+? 49.6511
+gallium-67-decay-calculator|Gallium-67 decay calculator|Find how much gallium-67 is left after some time|gallium-67-half-life half-life-of-gallium-67 gallium-67-activity
+a Amount at the start 100; t Time 3; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/281810.88)
+S Share left [%] = 100*0.5^(t*u/281810.88)
+H Half-lives passed = t*u/281810.88
+W Time until your share is left [days] = log(100/p)/log(2)*3.2617
+B Activity of one gram [Bq] = 2.211e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of gallium-67 is 3.2617 days. The amount can be in grams, becquerels or curies.
+? 52.8595
+gallium-68-decay-calculator|Gallium-68 decay calculator|Find how much gallium-68 is left after some time|gallium-68-half-life half-life-of-gallium-68 gallium-68-activity
+a Amount at the start 100; t Time 70; u Counted in {Minutes:60|Seconds:1|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4062.6)
+S Share left [%] = 100*0.5^(t*u/4062.6)
+H Half-lives passed = t*u/4062.6
+W Time until your share is left [minutes] = log(100/p)/log(2)*67.71
+B Activity of one gram [Bq] = 1.511e+18
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of gallium-68 is 67.71 minutes. The amount can be in grams, becquerels or curies.
+? 48.8415
+indium-111-decay-calculator|Indium-111 decay calculator|Find how much indium-111 is left after some time|indium-111-half-life half-life-of-indium-111 indium-111-activity
+a Amount at the start 100; t Time 3; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/242326.08)
+S Share left [%] = 100*0.5^(t*u/242326.08)
+H Half-lives passed = t*u/242326.08
+W Time until your share is left [days] = log(100/p)/log(2)*2.8047
+B Activity of one gram [Bq] = 1.552e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of indium-111 is 2.8047 days. The amount can be in grams, becquerels or curies.
+? 47.644
+thallium-201-decay-calculator|Thallium-201 decay calculator|Find how much thallium-201 is left after some time|thallium-201-half-life half-life-of-thallium-201 thallium-201-activity
+a Amount at the start 100; t Time 3; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/262837.44)
+S Share left [%] = 100*0.5^(t*u/262837.44)
+H Half-lives passed = t*u/262837.44
+W Time until your share is left [days] = log(100/p)/log(2)*3.0421
+B Activity of one gram [Bq] = 7.901e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of thallium-201 is 3.0421 days. The amount can be in grams, becquerels or curies.
+? 50.4819
+lutetium-177-decay-calculator|Lutetium-177 decay calculator|Find how much lutetium-177 is left after some time|lutetium-177-half-life half-life-of-lutetium-177 lutetium-177-activity
+a Amount at the start 100; t Time 7; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/574300.8)
+S Share left [%] = 100*0.5^(t*u/574300.8)
+H Half-lives passed = t*u/574300.8
+W Time until your share is left [days] = log(100/p)/log(2)*6.647
+B Activity of one gram [Bq] = 4.106e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of lutetium-177 is 6.647 days. The amount can be in grams, becquerels or curies.
+? 48.1929
+yttrium-90-decay-calculator|Yttrium-90 decay calculator|Find how much yttrium-90 is left after some time|yttrium-90-half-life half-life-of-yttrium-90 yttrium-90-activity
+a Amount at the start 100; t Time 60; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/230760)
+S Share left [%] = 100*0.5^(t*u/230760)
+H Half-lives passed = t*u/230760
+W Time until your share is left [hours] = log(100/p)/log(2)*64.1
+B Activity of one gram [Bq] = 2.01e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of yttrium-90 is 64.1 hours. The amount can be in grams, becquerels or curies.
+? 52.2666
+radium-223-decay-calculator|Radium-223 decay calculator|Find how much radium-223 is left after some time|radium-223-half-life half-life-of-radium-223 radium-223-activity
+a Amount at the start 100; t Time 10; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/987552)
+S Share left [%] = 100*0.5^(t*u/987552)
+H Half-lives passed = t*u/987552
+W Time until your share is left [days] = log(100/p)/log(2)*11.43
+B Activity of one gram [Bq] = 1.895e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of radium-223 is 11.43 days. The amount can be in grams, becquerels or curies.
+? 54.5295
+strontium-89-decay-calculator|Strontium-89 decay calculator|Find how much strontium-89 is left after some time|strontium-89-half-life half-life-of-strontium-89 strontium-89-activity
+a Amount at the start 100; t Time 50; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4365792)
+S Share left [%] = 100*0.5^(t*u/4365792)
+H Half-lives passed = t*u/4365792
+W Time until your share is left [days] = log(100/p)/log(2)*50.53
+B Activity of one gram [Bq] = 1.074e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of strontium-89 is 50.53 days. The amount can be in grams, becquerels or curies.
+? 50.3648
+samarium-153-decay-calculator|Samarium-153 decay calculator|Find how much samarium-153 is left after some time|samarium-153-half-life half-life-of-samarium-153 samarium-153-activity
+a Amount at the start 100; t Time 50; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/167400)
+S Share left [%] = 100*0.5^(t*u/167400)
+H Half-lives passed = t*u/167400
+W Time until your share is left [hours] = log(100/p)/log(2)*46.5
+B Activity of one gram [Bq] = 1.63e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of samarium-153 is 46.5 hours. The amount can be in grams, becquerels or curies.
+? 47.4583
+rhenium-186-decay-calculator|Rhenium-186 decay calculator|Find how much rhenium-186 is left after some time|rhenium-186-half-life half-life-of-rhenium-186 rhenium-186-activity
+a Amount at the start 100; t Time 4; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/321261.12)
+S Share left [%] = 100*0.5^(t*u/321261.12)
+H Half-lives passed = t*u/321261.12
+W Time until your share is left [days] = log(100/p)/log(2)*3.7183
+B Activity of one gram [Bq] = 6.986e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of rhenium-186 is 3.7183 days. The amount can be in grams, becquerels or curies.
+? 47.4421
+rhenium-188-decay-calculator|Rhenium-188 decay calculator|Find how much rhenium-188 is left after some time|rhenium-188-half-life half-life-of-rhenium-188 rhenium-188-activity
+a Amount at the start 100; t Time 20; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/61214.4)
+S Share left [%] = 100*0.5^(t*u/61214.4)
+H Half-lives passed = t*u/61214.4
+W Time until your share is left [hours] = log(100/p)/log(2)*17.004
+B Activity of one gram [Bq] = 3.627e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of rhenium-188 is 17.004 hours. The amount can be in grams, becquerels or curies.
+? 44.2517
+molybdenum-99-decay-calculator|Molybdenum-99 decay calculator|Find how much molybdenum-99 is left after some time|molybdenum-99-half-life half-life-of-molybdenum-99 molybdenum-99-activity
+a Amount at the start 100; t Time 70; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/237384)
+S Share left [%] = 100*0.5^(t*u/237384)
+H Half-lives passed = t*u/237384
+W Time until your share is left [hours] = log(100/p)/log(2)*65.94
+B Activity of one gram [Bq] = 1.776e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of molybdenum-99 is 65.94 hours. The amount can be in grams, becquerels or curies.
+? 47.911
+carbon-11-decay-calculator|Carbon-11 decay calculator|Find how much carbon-11 is left after some time|carbon-11-half-life half-life-of-carbon-11 carbon-11-activity
+a Amount at the start 100; t Time 20; u Counted in {Minutes:60|Seconds:1|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1221.6)
+S Share left [%] = 100*0.5^(t*u/1221.6)
+H Half-lives passed = t*u/1221.6
+W Time until your share is left [minutes] = log(100/p)/log(2)*20.36
+B Activity of one gram [Bq] = 3.106e+19
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of carbon-11 is 20.36 minutes. The amount can be in grams, becquerels or curies.
+? 50.6166
+nitrogen-13-decay-calculator|Nitrogen-13 decay calculator|Find how much nitrogen-13 is left after some time|nitrogen-13-half-life half-life-of-nitrogen-13 nitrogen-13-activity
+a Amount at the start 100; t Time 10; u Counted in {Minutes:60|Seconds:1|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/597.9)
+S Share left [%] = 100*0.5^(t*u/597.9)
+H Half-lives passed = t*u/597.9
+W Time until your share is left [minutes] = log(100/p)/log(2)*9.965
+B Activity of one gram [Bq] = 5.37e+19
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of nitrogen-13 is 9.965 minutes. The amount can be in grams, becquerels or curies.
+? 49.8784
+oxygen-15-decay-calculator|Oxygen-15 decay calculator|Find how much oxygen-15 is left after some time|oxygen-15-half-life half-life-of-oxygen-15 oxygen-15-activity
+a Amount at the start 100; t Time 100; u Counted in {Seconds:1|Minutes:60|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/122.24)
+S Share left [%] = 100*0.5^(t*u/122.24)
+H Half-lives passed = t*u/122.24
+W Time until your share is left [seconds] = log(100/p)/log(2)*122.24
+B Activity of one gram [Bq] = 2.277e+20
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of oxygen-15 is 122.24 seconds. The amount can be in grams, becquerels or curies.
+? 56.7203
+rubidium-82-decay-calculator|Rubidium-82 decay calculator|Find how much rubidium-82 is left after some time|rubidium-82-half-life half-life-of-rubidium-82 rubidium-82-activity
+a Amount at the start 100; t Time 1; u Counted in {Minutes:60|Seconds:1|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/76.38)
+S Share left [%] = 100*0.5^(t*u/76.38)
+H Half-lives passed = t*u/76.38
+W Time until your share is left [minutes] = log(100/p)/log(2)*1.273
+B Activity of one gram [Bq] = 6.665e+19
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of rubidium-82 is 1.273 minutes. The amount can be in grams, becquerels or curies.
+? 58.0132
+copper-64-decay-calculator|Copper-64 decay calculator|Find how much copper-64 is left after some time|copper-64-half-life half-life-of-copper-64 copper-64-activity
+a Amount at the start 100; t Time 10; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/45723.6)
+S Share left [%] = 100*0.5^(t*u/45723.6)
+H Half-lives passed = t*u/45723.6
+W Time until your share is left [hours] = log(100/p)/log(2)*12.701
+B Activity of one gram [Bq] = 1.426e+17
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of copper-64 is 12.701 hours. The amount can be in grams, becquerels or curies.
+? 57.9412
+zirconium-89-decay-calculator|Zirconium-89 decay calculator|Find how much zirconium-89 is left after some time|zirconium-89-half-life half-life-of-zirconium-89 zirconium-89-activity
+a Amount at the start 100; t Time 80; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/282276)
+S Share left [%] = 100*0.5^(t*u/282276)
+H Half-lives passed = t*u/282276
+W Time until your share is left [hours] = log(100/p)/log(2)*78.41
+B Activity of one gram [Bq] = 1.662e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of zirconium-89 is 78.41 hours. The amount can be in grams, becquerels or curies.
+? 49.3021
+xenon-133-decay-calculator|Xenon-133 decay calculator|Find how much xenon-133 is left after some time|xenon-133-half-life half-life-of-xenon-133 xenon-133-activity
+a Amount at the start 100; t Time 5; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/453384)
+S Share left [%] = 100*0.5^(t*u/453384)
+H Half-lives passed = t*u/453384
+W Time until your share is left [days] = log(100/p)/log(2)*5.2475
+B Activity of one gram [Bq] = 6.922e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of xenon-133 is 5.2475 days. The amount can be in grams, becquerels or curies.
+? 51.6616
+phosphorus-32-decay-calculator|Phosphorus-32 decay calculator|Find how much phosphorus-32 is left after some time|phosphorus-32-half-life half-life-of-phosphorus-32 phosphorus-32-activity
+a Amount at the start 100; t Time 10; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1232755.2)
+S Share left [%] = 100*0.5^(t*u/1232755.2)
+H Half-lives passed = t*u/1232755.2
+W Time until your share is left [days] = log(100/p)/log(2)*14.268
+B Activity of one gram [Bq] = 1.058e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of phosphorus-32 is 14.268 days. The amount can be in grams, becquerels or curies.
+? 61.5201
+chromium-51-decay-calculator|Chromium-51 decay calculator|Find how much chromium-51 is left after some time|chromium-51-half-life half-life-of-chromium-51 chromium-51-activity
+a Amount at the start 100; t Time 30; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/2393280)
+S Share left [%] = 100*0.5^(t*u/2393280)
+H Half-lives passed = t*u/2393280
+W Time until your share is left [days] = log(100/p)/log(2)*27.7
+B Activity of one gram [Bq] = 3.42e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of chromium-51 is 27.7 days. The amount can be in grams, becquerels or curies.
+? 47.2036
+palladium-103-decay-calculator|Palladium-103 decay calculator|Find how much palladium-103 is left after some time|palladium-103-half-life half-life-of-palladium-103 palladium-103-activity
+a Amount at the start 100; t Time 20; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1468022.4)
+S Share left [%] = 100*0.5^(t*u/1468022.4)
+H Half-lives passed = t*u/1468022.4
+W Time until your share is left [days] = log(100/p)/log(2)*16.991
+B Activity of one gram [Bq] = 2.761e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of palladium-103 is 16.991 days. The amount can be in grams, becquerels or curies.
+? 44.2241
+iridium-192-decay-calculator|Iridium-192 decay calculator|Find how much iridium-192 is left after some time|iridium-192-half-life half-life-of-iridium-192 iridium-192-activity
+a Amount at the start 100; t Time 70; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/6378912)
+S Share left [%] = 100*0.5^(t*u/6378912)
+H Half-lives passed = t*u/6378912
+W Time until your share is left [days] = log(100/p)/log(2)*73.83
+B Activity of one gram [Bq] = 3.408e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of iridium-192 is 73.83 days. The amount can be in grams, becquerels or curies.
+? 51.8306
+actinium-225-decay-calculator|Actinium-225 decay calculator|Find how much actinium-225 is left after some time|actinium-225-half-life half-life-of-actinium-225 actinium-225-activity
+a Amount at the start 100; t Time 10; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/857088)
+S Share left [%] = 100*0.5^(t*u/857088)
+H Half-lives passed = t*u/857088
+W Time until your share is left [days] = log(100/p)/log(2)*9.92
+B Activity of one gram [Bq] = 2.165e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of actinium-225 is 9.92 days. The amount can be in grams, becquerels or curies.
+? 49.7213
+@radioactive-isotopes.found-in-nature activity #dc2626
+carbon-14-decay-calculator|Carbon-14 decay calculator|Find how much carbon-14 is left after some time|carbon-14-half-life half-life-of-carbon-14 carbon-14-activity
+a Amount at the start 100; t Time 6000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.7987832e+11)
+S Share left [%] = 100*0.5^(t*u/1.7987832e+11)
+H Half-lives passed = t*u/1.7987832e+11
+W Time until your share is left [years] = log(100/p)/log(2)*5700
+B Activity of one gram [Bq] = 1.658e+11
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of carbon-14 is 5,700 years. The amount can be in grams, becquerels or curies.
+? 48.2088
+tritium-decay-calculator|Tritium decay calculator|Find how much tritium is left after some time|tritium-half-life half-life-of-tritium tritium-activity
+a Amount at the start 100; t Time 10; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/3.8878963e+08)
+S Share left [%] = 100*0.5^(t*u/3.8878963e+08)
+H Half-lives passed = t*u/3.8878963e+08
+W Time until your share is left [years] = log(100/p)/log(2)*12.32
+B Activity of one gram [Bq] = 3.579e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of tritium is 12.32 years. The amount can be in grams, becquerels or curies.
+? 56.9715
+potassium-40-decay-calculator|Potassium-40 decay calculator|Find how much potassium-40 is left after some time|potassium-40-half-life half-life-of-potassium-40 potassium-40-activity
+a Amount at the start 100; t Time 1000000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/3.9383885e+16)
+S Share left [%] = 100*0.5^(t*u/3.9383885e+16)
+H Half-lives passed = t*u/3.9383885e+16
+W Time until your share is left [years] = log(100/p)/log(2)*1.248e+09
+B Activity of one gram [Bq] = 2.65e+05
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of potassium-40 is 1.248 billion years. The amount can be in grams, becquerels or curies.
+? 57.3839
+uranium-238-decay-calculator|Uranium-238 decay calculator|Find how much uranium-238 is left after some time|uranium-238-half-life half-life-of-uranium-238 uranium-238-activity
+a Amount at the start 100; t Time 4000000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.4099936e+17)
+S Share left [%] = 100*0.5^(t*u/1.4099936e+17)
+H Half-lives passed = t*u/1.4099936e+17
+W Time until your share is left [years] = log(100/p)/log(2)*4.468e+09
+B Activity of one gram [Bq] = 1.244e+04
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of uranium-238 is 4.468 billion years. The amount can be in grams, becquerels or curies.
+? 53.7652
+uranium-235-decay-calculator|Uranium-235 decay calculator|Find how much uranium-235 is left after some time|uranium-235-half-life half-life-of-uranium-235 uranium-235-activity
+a Amount at the start 100; t Time 700000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/2.221655e+16)
+S Share left [%] = 100*0.5^(t*u/2.221655e+16)
+H Half-lives passed = t*u/2.221655e+16
+W Time until your share is left [years] = log(100/p)/log(2)*7.04e+08
+B Activity of one gram [Bq] = 7.995e+04
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of uranium-235 is 704 million years. The amount can be in grams, becquerels or curies.
+? 50.1973
+uranium-234-decay-calculator|Uranium-234 decay calculator|Find how much uranium-234 is left after some time|uranium-234-half-life half-life-of-uranium-234 uranium-234-activity
+a Amount at the start 100; t Time 200000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/7.7473908e+12)
+S Share left [%] = 100*0.5^(t*u/7.7473908e+12)
+H Half-lives passed = t*u/7.7473908e+12
+W Time until your share is left [years] = log(100/p)/log(2)*245500
+B Activity of one gram [Bq] = 2.303e+08
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of uranium-234 is 245,500 years. The amount can be in grams, becquerels or curies.
+? 56.8541
+thorium-232-decay-calculator|Thorium-232 decay calculator|Find how much thorium-232 is left after some time|thorium-232-half-life half-life-of-thorium-232 thorium-232-activity
+a Amount at the start 100; t Time 10000000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4.4338428e+17)
+S Share left [%] = 100*0.5^(t*u/4.4338428e+17)
+H Half-lives passed = t*u/4.4338428e+17
+W Time until your share is left [years] = log(100/p)/log(2)*1.405e+10
+B Activity of one gram [Bq] = 4058
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of thorium-232 is 14.05 billion years. The amount can be in grams, becquerels or curies.
+? 61.0582
+thorium-230-decay-calculator|Thorium-230 decay calculator|Find how much thorium-230 is left after some time|thorium-230-half-life half-life-of-thorium-230 thorium-230-activity
+a Amount at the start 100; t Time 80000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/2.379443e+12)
+S Share left [%] = 100*0.5^(t*u/2.379443e+12)
+H Half-lives passed = t*u/2.379443e+12
+W Time until your share is left [years] = log(100/p)/log(2)*75400
+B Activity of one gram [Bq] = 7.627e+08
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of thorium-230 is 75,400 years. The amount can be in grams, becquerels or curies.
+? 47.9297
+radium-226-decay-calculator|Radium-226 decay calculator|Find how much radium-226 is left after some time|radium-226-half-life half-life-of-radium-226 radium-226-activity
+a Amount at the start 100; t Time 2000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/5.049216e+10)
+S Share left [%] = 100*0.5^(t*u/5.049216e+10)
+H Half-lives passed = t*u/5.049216e+10
+W Time until your share is left [years] = log(100/p)/log(2)*1600
+B Activity of one gram [Bq] = 3.658e+10
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of radium-226 is 1,600 years. The amount can be in grams, becquerels or curies.
+? 42.0448
+radium-228-decay-calculator|Radium-228 decay calculator|Find how much radium-228 is left after some time|radium-228-half-life half-life-of-radium-228 radium-228-activity
+a Amount at the start 100; t Time 6; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.814562e+08)
+S Share left [%] = 100*0.5^(t*u/1.814562e+08)
+H Half-lives passed = t*u/1.814562e+08
+W Time until your share is left [years] = log(100/p)/log(2)*5.75
+B Activity of one gram [Bq] = 1.009e+13
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of radium-228 is 5.75 years. The amount can be in grams, becquerels or curies.
+? 48.5156
+radon-222-decay-calculator|Radon-222 decay calculator|Find how much radon-222 is left after some time|radon-222-half-life half-life-of-radon-222 radon-222-activity
+a Amount at the start 100; t Time 4; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/330350.4)
+S Share left [%] = 100*0.5^(t*u/330350.4)
+H Half-lives passed = t*u/330350.4
+W Time until your share is left [days] = log(100/p)/log(2)*3.8235
+B Activity of one gram [Bq] = 5.692e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of radon-222 is 3.8235 days. The amount can be in grams, becquerels or curies.
+? 48.4255
+radon-220-decay-calculator|Radon-220 decay calculator|Find how much radon-220 is left after some time|radon-220-half-life half-life-of-radon-220 radon-220-activity
+a Amount at the start 100; t Time 60; u Counted in {Seconds:1|Minutes:60|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/55.6)
+S Share left [%] = 100*0.5^(t*u/55.6)
+H Half-lives passed = t*u/55.6
+W Time until your share is left [seconds] = log(100/p)/log(2)*55.6
+B Activity of one gram [Bq] = 3.413e+19
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of radon-220 is 55.6 seconds. The amount can be in grams, becquerels or curies.
+? 47.3312
+polonium-210-decay-calculator|Polonium-210 decay calculator|Find how much polonium-210 is left after some time|polonium-210-half-life half-life-of-polonium-210 polonium-210-activity
+a Amount at the start 100; t Time 100; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/11955686)
+S Share left [%] = 100*0.5^(t*u/11955686)
+H Half-lives passed = t*u/11955686
+W Time until your share is left [days] = log(100/p)/log(2)*138.376
+B Activity of one gram [Bq] = 1.663e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of polonium-210 is 138.376 days. The amount can be in grams, becquerels or curies.
+? 60.5975
+polonium-214-decay-calculator|Polonium-214 decay calculator|Find how much polonium-214 is left after some time|polonium-214-half-life half-life-of-polonium-214 polonium-214-activity
+a Amount at the start 100; t Time 0.0002; u Counted in {Seconds:1|Minutes:60|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/0.0001636)
+S Share left [%] = 100*0.5^(t*u/0.0001636)
+H Half-lives passed = t*u/0.0001636
+W Time until your share is left [seconds] = log(100/p)/log(2)*0.0001636
+B Activity of one gram [Bq] = 1.192e+25
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of polonium-214 is 163.6 millionths of a second. The amount can be in grams, becquerels or curies.
+? 42.8541
+lead-210-decay-calculator|Lead-210 decay calculator|Find how much lead-210 is left after some time|lead-210-half-life half-life-of-lead-210 lead-210-activity
+a Amount at the start 100; t Time 20; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/7.0057872e+08)
+S Share left [%] = 100*0.5^(t*u/7.0057872e+08)
+H Half-lives passed = t*u/7.0057872e+08
+W Time until your share is left [years] = log(100/p)/log(2)*22.2
+B Activity of one gram [Bq] = 2.837e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of lead-210 is 22.2 years. The amount can be in grams, becquerels or curies.
+? 53.5552
+lead-214-decay-calculator|Lead-214 decay calculator|Find how much lead-214 is left after some time|lead-214-half-life half-life-of-lead-214 lead-214-activity
+a Amount at the start 100; t Time 30; u Counted in {Minutes:60|Seconds:1|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1623.6)
+S Share left [%] = 100*0.5^(t*u/1623.6)
+H Half-lives passed = t*u/1623.6
+W Time until your share is left [minutes] = log(100/p)/log(2)*27.06
+B Activity of one gram [Bq] = 1.201e+18
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of lead-214 is 27.06 minutes. The amount can be in grams, becquerels or curies.
+? 46.3729
+bismuth-214-decay-calculator|Bismuth-214 decay calculator|Find how much bismuth-214 is left after some time|bismuth-214-half-life half-life-of-bismuth-214 bismuth-214-activity
+a Amount at the start 100; t Time 20; u Counted in {Minutes:60|Seconds:1|Hours:3600|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1182.6)
+S Share left [%] = 100*0.5^(t*u/1182.6)
+H Half-lives passed = t*u/1182.6
+W Time until your share is left [minutes] = log(100/p)/log(2)*19.71
+B Activity of one gram [Bq] = 1.649e+18
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of bismuth-214 is 19.71 minutes. The amount can be in grams, becquerels or curies.
+? 49.4927
+rubidium-87-decay-calculator|Rubidium-87 decay calculator|Find how much rubidium-87 is left after some time|rubidium-87-half-life half-life-of-rubidium-87 rubidium-87-activity
+a Amount at the start 100; t Time 50000000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.5684127e+18)
+S Share left [%] = 100*0.5^(t*u/1.5684127e+18)
+H Half-lives passed = t*u/1.5684127e+18
+W Time until your share is left [years] = log(100/p)/log(2)*4.97e+10
+B Activity of one gram [Bq] = 3059
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of rubidium-87 is 49.7 billion years. The amount can be in grams, becquerels or curies.
+? 49.7912
+beryllium-7-decay-calculator|Beryllium-7 decay calculator|Find how much beryllium-7 is left after some time|beryllium-7-half-life half-life-of-beryllium-7 beryllium-7-activity
+a Amount at the start 100; t Time 50; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4598208)
+S Share left [%] = 100*0.5^(t*u/4598208)
+H Half-lives passed = t*u/4598208
+W Time until your share is left [days] = log(100/p)/log(2)*53.22
+B Activity of one gram [Bq] = 1.297e+16
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of beryllium-7 is 53.22 days. The amount can be in grams, becquerels or curies.
+? 52.1415
+beryllium-10-decay-calculator|Beryllium-10 decay calculator|Find how much beryllium-10 is left after some time|beryllium-10-half-life half-life-of-beryllium-10 beryllium-10-activity
+a Amount at the start 100; t Time 1000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4.3770391e+13)
+S Share left [%] = 100*0.5^(t*u/4.3770391e+13)
+H Half-lives passed = t*u/4.3770391e+13
+W Time until your share is left [years] = log(100/p)/log(2)*1.387e+06
+B Activity of one gram [Bq] = 9.537e+08
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of beryllium-10 is 1.387 million years. The amount can be in grams, becquerels or curies.
+? 60.6685
+aluminium-26-decay-calculator|Aluminium-26 decay calculator|Find how much aluminium-26 is left after some time|aluminium-26-half-life half-life-of-aluminium-26 aluminium-26-activity
+a Amount at the start 100; t Time 700000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/2.2626799e+13)
+S Share left [%] = 100*0.5^(t*u/2.2626799e+13)
+H Half-lives passed = t*u/2.2626799e+13
+W Time until your share is left [years] = log(100/p)/log(2)*717000
+B Activity of one gram [Bq] = 7.095e+08
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of aluminium-26 is 717,000 years. The amount can be in grams, becquerels or curies.
+? 50.8285
+chlorine-36-decay-calculator|Chlorine-36 decay calculator|Find how much chlorine-36 is left after some time|chlorine-36-half-life half-life-of-chlorine-36 chlorine-36-activity
+a Amount at the start 100; t Time 300000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/9.5083049e+12)
+S Share left [%] = 100*0.5^(t*u/9.5083049e+12)
+H Half-lives passed = t*u/9.5083049e+12
+W Time until your share is left [years] = log(100/p)/log(2)*301300
+B Activity of one gram [Bq] = 1.219e+09
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of chlorine-36 is 301,300 years. The amount can be in grams, becquerels or curies.
+? 50.1498
+samarium-147-decay-calculator|Samarium-147 decay calculator|Find how much samarium-147 is left after some time|samarium-147-half-life half-life-of-samarium-147 samarium-147-activity
+a Amount at the start 100; t Time 100000000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/3.3640402e+18)
+S Share left [%] = 100*0.5^(t*u/3.3640402e+18)
+H Half-lives passed = t*u/3.3640402e+18
+W Time until your share is left [years] = log(100/p)/log(2)*1.066e+11
+B Activity of one gram [Bq] = 844.1
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of samarium-147 is 106.6 billion years. The amount can be in grams, becquerels or curies.
+? 52.1925
+lutetium-176-decay-calculator|Lutetium-176 decay calculator|Find how much lutetium-176 is left after some time|lutetium-176-half-life half-life-of-lutetium-176 lutetium-176-activity
+a Amount at the start 100; t Time 40000000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.1865658e+18)
+S Share left [%] = 100*0.5^(t*u/1.1865658e+18)
+H Half-lives passed = t*u/1.1865658e+18
+W Time until your share is left [years] = log(100/p)/log(2)*3.76e+10
+B Activity of one gram [Bq] = 1999
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of lutetium-176 is 37.6 billion years. The amount can be in grams, becquerels or curies.
+? 47.8361
+rhenium-187-decay-calculator|Rhenium-187 decay calculator|Find how much rhenium-187 is left after some time|rhenium-187-half-life half-life-of-rhenium-187 rhenium-187-activity
+a Amount at the start 100; t Time 40000000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.3127962e+18)
+S Share left [%] = 100*0.5^(t*u/1.3127962e+18)
+H Half-lives passed = t*u/1.3127962e+18
+W Time until your share is left [years] = log(100/p)/log(2)*4.16e+10
+B Activity of one gram [Bq] = 1700
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of rhenium-187 is 41.6 billion years. The amount can be in grams, becquerels or curies.
+? 51.3509
+@radioactive-isotopes.made-in-reactors activity #7c3aed
+caesium-137-decay-calculator|Caesium-137 decay calculator|Find how much caesium-137 is left after some time|caesium-137-half-life half-life-of-caesium-137 caesium-137-activity
+a Amount at the start 100; t Time 30; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/9.4925261e+08)
+S Share left [%] = 100*0.5^(t*u/9.4925261e+08)
+H Half-lives passed = t*u/9.4925261e+08
+W Time until your share is left [years] = log(100/p)/log(2)*30.08
+B Activity of one gram [Bq] = 3.21e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of caesium-137 is 30.08 years. The amount can be in grams, becquerels or curies.
+? 50.0923
+caesium-134-decay-calculator|Caesium-134 decay calculator|Find how much caesium-134 is left after some time|caesium-134-half-life half-life-of-caesium-134 caesium-134-activity
+a Amount at the start 100; t Time 2; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/65172756)
+S Share left [%] = 100*0.5^(t*u/65172756)
+H Half-lives passed = t*u/65172756
+W Time until your share is left [years] = log(100/p)/log(2)*2.0652
+B Activity of one gram [Bq] = 4.78e+13
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of caesium-134 is 2.0652 years. The amount can be in grams, becquerels or curies.
+? 51.1062
+strontium-90-decay-calculator|Strontium-90 decay calculator|Find how much strontium-90 is left after some time|strontium-90-half-life half-life-of-strontium-90 strontium-90-activity
+a Amount at the start 100; t Time 30; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/9.085433e+08)
+S Share left [%] = 100*0.5^(t*u/9.085433e+08)
+H Half-lives passed = t*u/9.085433e+08
+W Time until your share is left [years] = log(100/p)/log(2)*28.79
+B Activity of one gram [Bq] = 5.105e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of strontium-90 is 28.79 years. The amount can be in grams, becquerels or curies.
+? 48.5644
+cobalt-60-decay-calculator|Cobalt-60 decay calculator|Find how much cobalt-60 is left after some time|cobalt-60-half-life half-life-of-cobalt-60 cobalt-60-activity
+a Amount at the start 100; t Time 5; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.6634327e+08)
+S Share left [%] = 100*0.5^(t*u/1.6634327e+08)
+H Half-lives passed = t*u/1.6634327e+08
+W Time until your share is left [years] = log(100/p)/log(2)*5.2711
+B Activity of one gram [Bq] = 4.182e+13
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of cobalt-60 is 5.2711 years. The amount can be in grams, becquerels or curies.
+? 51.8146
+cobalt-57-decay-calculator|Cobalt-57 decay calculator|Find how much cobalt-57 is left after some time|cobalt-57-half-life half-life-of-cobalt-57 cobalt-57-activity
+a Amount at the start 100; t Time 300; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/23478336)
+S Share left [%] = 100*0.5^(t*u/23478336)
+H Half-lives passed = t*u/23478336
+W Time until your share is left [days] = log(100/p)/log(2)*271.74
+B Activity of one gram [Bq] = 3.119e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of cobalt-57 is 271.74 days. The amount can be in grams, becquerels or curies.
+? 46.5226
+plutonium-239-decay-calculator|Plutonium-239 decay calculator|Find how much plutonium-239 is left after some time|plutonium-239-half-life half-life-of-plutonium-239 plutonium-239-activity
+a Amount at the start 100; t Time 20000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/7.6085374e+11)
+S Share left [%] = 100*0.5^(t*u/7.6085374e+11)
+H Half-lives passed = t*u/7.6085374e+11
+W Time until your share is left [years] = log(100/p)/log(2)*24110
+B Activity of one gram [Bq] = 2.295e+09
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of plutonium-239 is 24,110 years. The amount can be in grams, becquerels or curies.
+? 56.2712
+plutonium-238-decay-calculator|Plutonium-238 decay calculator|Find how much plutonium-238 is left after some time|plutonium-238-half-life half-life-of-plutonium-238 plutonium-238-activity
+a Amount at the start 100; t Time 90; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/2.7676015e+09)
+S Share left [%] = 100*0.5^(t*u/2.7676015e+09)
+H Half-lives passed = t*u/2.7676015e+09
+W Time until your share is left [years] = log(100/p)/log(2)*87.7
+B Activity of one gram [Bq] = 6.337e+11
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of plutonium-238 is 87.7 years. The amount can be in grams, becquerels or curies.
+? 49.0993
+plutonium-240-decay-calculator|Plutonium-240 decay calculator|Find how much plutonium-240 is left after some time|plutonium-240-half-life half-life-of-plutonium-240 plutonium-240-activity
+a Amount at the start 100; t Time 7000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/2.0704941e+11)
+S Share left [%] = 100*0.5^(t*u/2.0704941e+11)
+H Half-lives passed = t*u/2.0704941e+11
+W Time until your share is left [years] = log(100/p)/log(2)*6561
+B Activity of one gram [Bq] = 8.4e+09
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of plutonium-240 is 6,561 years. The amount can be in grams, becquerels or curies.
+? 47.734
+plutonium-241-decay-calculator|Plutonium-241 decay calculator|Find how much plutonium-241 is left after some time|plutonium-241-half-life half-life-of-plutonium-241 plutonium-241-activity
+a Amount at the start 100; t Time 10; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4.5222041e+08)
+S Share left [%] = 100*0.5^(t*u/4.5222041e+08)
+H Half-lives passed = t*u/4.5222041e+08
+W Time until your share is left [years] = log(100/p)/log(2)*14.33
+B Activity of one gram [Bq] = 3.83e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of plutonium-241 is 14.33 years. The amount can be in grams, becquerels or curies.
+? 61.6496
+americium-241-decay-calculator|Americium-241 decay calculator|Find how much americium-241 is left after some time|americium-241-half-life half-life-of-americium-241 americium-241-activity
+a Amount at the start 100; t Time 400; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/1.3651818e+10)
+S Share left [%] = 100*0.5^(t*u/1.3651818e+10)
+H Half-lives passed = t*u/1.3651818e+10
+W Time until your share is left [years] = log(100/p)/log(2)*432.6
+B Activity of one gram [Bq] = 1.269e+11
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of americium-241 is 432.6 years. The amount can be in grams, becquerels or curies.
+? 52.6811
+californium-252-decay-calculator|Californium-252 decay calculator|Find how much californium-252 is left after some time|californium-252-half-life half-life-of-californium-252 californium-252-activity
+a Amount at the start 100; t Time 3; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/83469852)
+S Share left [%] = 100*0.5^(t*u/83469852)
+H Half-lives passed = t*u/83469852
+W Time until your share is left [years] = log(100/p)/log(2)*2.645
+B Activity of one gram [Bq] = 1.984e+13
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of californium-252 is 2.645 years. The amount can be in grams, becquerels or curies.
+? 45.5583
+curium-244-decay-calculator|Curium-244 decay calculator|Find how much curium-244 is left after some time|curium-244-half-life half-life-of-curium-244 curium-244-activity
+a Amount at the start 100; t Time 20; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/5.7150814e+08)
+S Share left [%] = 100*0.5^(t*u/5.7150814e+08)
+H Half-lives passed = t*u/5.7150814e+08
+W Time until your share is left [years] = log(100/p)/log(2)*18.11
+B Activity of one gram [Bq] = 2.993e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of curium-244 is 18.11 years. The amount can be in grams, becquerels or curies.
+? 46.5108
+neptunium-237-decay-calculator|Neptunium-237 decay calculator|Find how much neptunium-237 is left after some time|neptunium-237-half-life half-life-of-neptunium-237 neptunium-237-activity
+a Amount at the start 100; t Time 2000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/6.7659494e+13)
+S Share left [%] = 100*0.5^(t*u/6.7659494e+13)
+H Half-lives passed = t*u/6.7659494e+13
+W Time until your share is left [years] = log(100/p)/log(2)*2.144e+06
+B Activity of one gram [Bq] = 2.603e+07
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of neptunium-237 is 2.144 million years. The amount can be in grams, becquerels or curies.
+? 52.3828
+uranium-233-decay-calculator|Uranium-233 decay calculator|Find how much uranium-233 is left after some time|uranium-233-half-life half-life-of-uranium-233 uranium-233-activity
+a Amount at the start 100; t Time 200000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/5.0239699e+12)
+S Share left [%] = 100*0.5^(t*u/5.0239699e+12)
+H Half-lives passed = t*u/5.0239699e+12
+W Time until your share is left [years] = log(100/p)/log(2)*159200
+B Activity of one gram [Bq] = 3.566e+08
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of uranium-233 is 159,200 years. The amount can be in grams, becquerels or curies.
+? 41.8622
+krypton-85-decay-calculator|Krypton-85 decay calculator|Find how much krypton-85 is left after some time|krypton-85-half-life half-life-of-krypton-85 krypton-85-activity
+a Amount at the start 100; t Time 10; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/3.3889707e+08)
+S Share left [%] = 100*0.5^(t*u/3.3889707e+08)
+H Half-lives passed = t*u/3.3889707e+08
+W Time until your share is left [years] = log(100/p)/log(2)*10.739
+B Activity of one gram [Bq] = 1.449e+13
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of krypton-85 is 10.739 years. The amount can be in grams, becquerels or curies.
+? 52.4427
+ruthenium-106-decay-calculator|Ruthenium-106 decay calculator|Find how much ruthenium-106 is left after some time|ruthenium-106-half-life half-life-of-ruthenium-106 ruthenium-106-activity
+a Amount at the start 100; t Time 400; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/32123520)
+S Share left [%] = 100*0.5^(t*u/32123520)
+H Half-lives passed = t*u/32123520
+W Time until your share is left [days] = log(100/p)/log(2)*371.8
+B Activity of one gram [Bq] = 1.226e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of ruthenium-106 is 371.8 days. The amount can be in grams, becquerels or curies.
+? 47.4392
+technetium-99-decay-calculator|Technetium-99 decay calculator|Find how much technetium-99 is left after some time|technetium-99-half-life half-life-of-technetium-99 technetium-99-activity
+a Amount at the start 100; t Time 200000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/6.6618094e+12)
+S Share left [%] = 100*0.5^(t*u/6.6618094e+12)
+H Half-lives passed = t*u/6.6618094e+12
+W Time until your share is left [years] = log(100/p)/log(2)*211100
+B Activity of one gram [Bq] = 6.329e+08
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of technetium-99 is 211,100 years. The amount can be in grams, becquerels or curies.
+? 51.856
+iodine-129-decay-calculator|Iodine-129 decay calculator|Find how much iodine-129 is left after some time|iodine-129-half-life half-life-of-iodine-129 iodine-129-activity
+a Amount at the start 100; t Time 20000000; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4.9545432e+14)
+S Share left [%] = 100*0.5^(t*u/4.9545432e+14)
+H Half-lives passed = t*u/4.9545432e+14
+W Time until your share is left [years] = log(100/p)/log(2)*1.57e+07
+B Activity of one gram [Bq] = 6.531e+06
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of iodine-129 is 15.7 million years. The amount can be in grams, becquerels or curies.
+? 41.3545
+sodium-22-decay-calculator|Sodium-22 decay calculator|Find how much sodium-22 is left after some time|sodium-22-half-life half-life-of-sodium-22 sodium-22-activity
+a Amount at the start 100; t Time 3; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/82106564)
+S Share left [%] = 100*0.5^(t*u/82106564)
+H Half-lives passed = t*u/82106564
+W Time until your share is left [years] = log(100/p)/log(2)*2.6018
+B Activity of one gram [Bq] = 2.311e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of sodium-22 is 2.6018 years. The amount can be in grams, becquerels or curies.
+? 44.9674
+sodium-24-decay-calculator|Sodium-24 decay calculator|Find how much sodium-24 is left after some time|sodium-24-half-life half-life-of-sodium-24 sodium-24-activity
+a Amount at the start 100; t Time 10; u Counted in {Hours:3600|Seconds:1|Minutes:60|Days:86400|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/53841.6)
+S Share left [%] = 100*0.5^(t*u/53841.6)
+H Half-lives passed = t*u/53841.6
+W Time until your share is left [hours] = log(100/p)/log(2)*14.956
+B Activity of one gram [Bq] = 3.23e+17
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of sodium-24 is 14.956 hours. The amount can be in grams, becquerels or curies.
+? 62.9105
+manganese-54-decay-calculator|Manganese-54 decay calculator|Find how much manganese-54 is left after some time|manganese-54-half-life half-life-of-manganese-54 manganese-54-activity
+a Amount at the start 100; t Time 300; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/26974080)
+S Share left [%] = 100*0.5^(t*u/26974080)
+H Half-lives passed = t*u/26974080
+W Time until your share is left [days] = log(100/p)/log(2)*312.2
+B Activity of one gram [Bq] = 2.866e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of manganese-54 is 312.2 days. The amount can be in grams, becquerels or curies.
+? 51.3728
+iron-55-decay-calculator|Iron-55 decay calculator|Find how much iron-55 is left after some time|iron-55-half-life half-life-of-iron-55 iron-55-activity
+a Amount at the start 100; t Time 3; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/86594054)
+S Share left [%] = 100*0.5^(t*u/86594054)
+H Half-lives passed = t*u/86594054
+W Time until your share is left [years] = log(100/p)/log(2)*2.744
+B Activity of one gram [Bq] = 8.764e+13
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of iron-55 is 2.744 years. The amount can be in grams, becquerels or curies.
+? 46.869
+iron-59-decay-calculator|Iron-59 decay calculator|Find how much iron-59 is left after some time|iron-59-half-life half-life-of-iron-59 iron-59-activity
+a Amount at the start 100; t Time 40; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/3843936)
+S Share left [%] = 100*0.5^(t*u/3843936)
+H Half-lives passed = t*u/3843936
+W Time until your share is left [days] = log(100/p)/log(2)*44.49
+B Activity of one gram [Bq] = 1.841e+15
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of iron-59 is 44.49 days. The amount can be in grams, becquerels or curies.
+? 53.6229
+zinc-65-decay-calculator|Zinc-65 decay calculator|Find how much zinc-65 is left after some time|zinc-65-half-life half-life-of-zinc-65 zinc-65-activity
+a Amount at the start 100; t Time 200; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/21075552)
+S Share left [%] = 100*0.5^(t*u/21075552)
+H Half-lives passed = t*u/21075552
+W Time until your share is left [days] = log(100/p)/log(2)*243.93
+B Activity of one gram [Bq] = 3.047e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of zinc-65 is 243.93 days. The amount can be in grams, becquerels or curies.
+? 56.6478
+selenium-75-decay-calculator|Selenium-75 decay calculator|Find how much selenium-75 is left after some time|selenium-75-half-life half-life-of-selenium-75 selenium-75-activity
+a Amount at the start 100; t Time 100; u Counted in {Days:86400|Seconds:1|Minutes:60|Hours:3600|Years:31557600}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/10348992)
+S Share left [%] = 100*0.5^(t*u/10348992)
+H Half-lives passed = t*u/10348992
+W Time until your share is left [days] = log(100/p)/log(2)*119.78
+B Activity of one gram [Bq] = 5.378e+14
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of selenium-75 is 119.78 days. The amount can be in grams, becquerels or curies.
+? 56.0636
+nickel-63-decay-calculator|Nickel-63 decay calculator|Find how much nickel-63 is left after some time|nickel-63-half-life half-life-of-nickel-63 nickel-63-activity
+a Amount at the start 100; t Time 100; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/3.1936291e+09)
+S Share left [%] = 100*0.5^(t*u/3.1936291e+09)
+H Half-lives passed = t*u/3.1936291e+09
+W Time until your share is left [years] = log(100/p)/log(2)*101.2
+B Activity of one gram [Bq] = 2.075e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of nickel-63 is 101.2 years. The amount can be in grams, becquerels or curies.
+? 50.4127
+barium-133-decay-calculator|Barium-133 decay calculator|Find how much barium-133 is left after some time|barium-133-half-life half-life-of-barium-133 barium-133-activity
+a Amount at the start 100; t Time 10; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/3.3296424e+08)
+S Share left [%] = 100*0.5^(t*u/3.3296424e+08)
+H Half-lives passed = t*u/3.3296424e+08
+W Time until your share is left [years] = log(100/p)/log(2)*10.551
+B Activity of one gram [Bq] = 9.426e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of barium-133 is 10.551 years. The amount can be in grams, becquerels or curies.
+? 51.8431
+promethium-147-decay-calculator|Promethium-147 decay calculator|Find how much promethium-147 is left after some time|promethium-147-half-life half-life-of-promethium-147 promethium-147-activity
+a Amount at the start 100; t Time 3; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/82788208)
+S Share left [%] = 100*0.5^(t*u/82788208)
+H Half-lives passed = t*u/82788208
+W Time until your share is left [years] = log(100/p)/log(2)*2.6234
+B Activity of one gram [Bq] = 3.43e+13
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of promethium-147 is 2.6234 years. The amount can be in grams, becquerels or curies.
+? 45.2643
+europium-152-decay-calculator|Europium-152 decay calculator|Find how much europium-152 is left after some time|europium-152-half-life half-life-of-europium-152 europium-152-activity
+a Amount at the start 100; t Time 10; u Counted in {Years:31557600|Seconds:1|Minutes:60|Hours:3600|Days:86400}; p Wait until this share is left [%] 1
+R Left = a*0.5^(t*u/4.2656408e+08)
+S Share left [%] = 100*0.5^(t*u/4.2656408e+08)
+H Half-lives passed = t*u/4.2656408e+08
+W Time until your share is left [years] = log(100/p)/log(2)*13.517
+B Activity of one gram [Bq] = 6.438e+12
+~ Left = start × 0.5^(time ÷ half-life)
+! The half-life of europium-152 is 13.517 years. The amount can be in grams, becquerels or curies.
+? 59.8819

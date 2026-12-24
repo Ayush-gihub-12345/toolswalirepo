@@ -1,0 +1,445 @@
+// Written by a script from a table of published values, one tool a line.
+@countdowns.holidays calendar #be185d
+days-until-halloween|Days until Halloween|Count the days left until Halloween|halloween-countdown how-many-days-until-halloween
+d From @today
+: z = nextDate(day(d),10,31)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-christmas-eve|Days until Christmas Eve|Count the days left until Christmas Eve|christmas-eve-countdown how-many-days-until-christmas-eve
+d From @today
+: z = nextDate(day(d),12,24)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-boxing-day|Days until Boxing Day|Count the days left until Boxing Day|boxing-day-countdown how-many-days-until-boxing-day
+d From @today
+: z = nextDate(day(d),12,26)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-new-years-eve|Days until New Year's Eve|Count the days left until New Year's Eve|new-years-eve-countdown how-many-days-until-new-years-eve
+d From @today
+: z = nextDate(day(d),12,31)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-st-patricks-day|Days until St Patrick's Day|Count the days left until St Patrick's Day|st-patricks-day-countdown how-many-days-until-st-patricks-day
+d From @today
+: z = nextDate(day(d),3,17)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-april-fools-day|Days until April Fools' Day|Count the days left until April Fools' Day|april-fools-day-countdown how-many-days-until-april-fools-day
+d From @today
+: z = nextDate(day(d),4,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-independence-day-4-july|Days until Independence Day (4 July)|Count the days left until Independence Day (4 July)|independence-day-countdown how-many-days-until-independence-day days-until-independence-day
+d From @today
+: z = nextDate(day(d),7,4)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-bonfire-night|Days until Bonfire Night|Count the days left until Bonfire Night|bonfire-night-countdown how-many-days-until-bonfire-night
+d From @today
+: z = nextDate(day(d),11,5)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-veterans-day|Days until Veterans Day|Count the days left until Veterans Day|veterans-day-countdown how-many-days-until-veterans-day
+d From @today
+: z = nextDate(day(d),11,11)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-juneteenth|Days until Juneteenth|Count the days left until Juneteenth|juneteenth-countdown how-many-days-until-juneteenth
+d From @today
+: z = nextDate(day(d),6,19)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-cinco-de-mayo|Days until Cinco de Mayo|Count the days left until Cinco de Mayo|cinco-de-mayo-countdown how-many-days-until-cinco-de-mayo
+d From @today
+: z = nextDate(day(d),5,5)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-earth-day|Days until Earth Day|Count the days left until Earth Day|earth-day-countdown how-many-days-until-earth-day
+d From @today
+: z = nextDate(day(d),4,22)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-groundhog-day|Days until Groundhog Day|Count the days left until Groundhog Day|groundhog-day-countdown how-many-days-until-groundhog-day
+d From @today
+: z = nextDate(day(d),2,2)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-pi-day|Days until Pi Day|Count the days left until Pi Day|pi-day-countdown how-many-days-until-pi-day
+d From @today
+: z = nextDate(day(d),3,14)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-star-wars-day|Days until Star Wars Day|Count the days left until Star Wars Day|star-wars-day-countdown how-many-days-until-star-wars-day
+d From @today
+: z = nextDate(day(d),5,4)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-international-womens-day|Days until International Women's Day|Count the days left until International Women's Day|international-womens-day-countdown how-many-days-until-international-womens-day
+d From @today
+: z = nextDate(day(d),3,8)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-world-book-day-unesco|Days until World Book Day (UNESCO)|Count the days left until World Book Day (UNESCO)|world-book-day-countdown how-many-days-until-world-book-day days-until-world-book-day
+d From @today
+: z = nextDate(day(d),4,23)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-labour-day-1-may|Days until Labour Day (1 May)|Count the days left until Labour Day (1 May)|labour-day-countdown how-many-days-until-labour-day days-until-labour-day
+d From @today
+: z = nextDate(day(d),5,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-bastille-day|Days until Bastille Day|Count the days left until Bastille Day|bastille-day-countdown how-many-days-until-bastille-day
+d From @today
+: z = nextDate(day(d),7,14)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-canada-day|Days until Canada Day|Count the days left until Canada Day|canada-day-countdown how-many-days-until-canada-day
+d From @today
+: z = nextDate(day(d),7,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-australia-day|Days until Australia Day|Count the days left until Australia Day|australia-day-countdown how-many-days-until-australia-day
+d From @today
+: z = nextDate(day(d),1,26)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-republic-day-india|Days until Republic Day (India)|Count the days left until Republic Day (India)|republic-day-india-countdown how-many-days-until-republic-day-india
+d From @today
+: z = nextDate(day(d),1,26)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-independence-day-india|Days until Independence Day (India)|Count the days left until Independence Day (India)|independence-day-india-countdown how-many-days-until-independence-day-india
+d From @today
+: z = nextDate(day(d),8,15)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-gandhi-jayanti|Days until Gandhi Jayanti|Count the days left until Gandhi Jayanti|gandhi-jayanti-countdown how-many-days-until-gandhi-jayanti
+d From @today
+: z = nextDate(day(d),10,2)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-childrens-day-india|Days until Children's Day (India)|Count the days left until Children's Day (India)|childrens-day-india-countdown how-many-days-until-childrens-day-india
+d From @today
+: z = nextDate(day(d),11,14)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-teachers-day-india|Days until Teachers' Day (India)|Count the days left until Teachers' Day (India)|teachers-day-india-countdown how-many-days-until-teachers-day-india
+d From @today
+: z = nextDate(day(d),9,5)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-burns-night|Days until Burns Night|Count the days left until Burns Night|burns-night-countdown how-many-days-until-burns-night
+d From @today
+: z = nextDate(day(d),1,25)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-st-georges-day|Days until St George's Day|Count the days left until St George's Day|st-georges-day-countdown how-many-days-until-st-georges-day
+d From @today
+: z = nextDate(day(d),4,23)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-st-andrews-day|Days until St Andrew's Day|Count the days left until St Andrew's Day|st-andrews-day-countdown how-many-days-until-st-andrews-day
+d From @today
+: z = nextDate(day(d),11,30)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-day-of-the-dead|Days until Day of the Dead|Count the days left until Day of the Dead|day-of-the-dead-countdown how-many-days-until-day-of-the-dead
+d From @today
+: z = nextDate(day(d),11,2)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-epiphany|Days until Epiphany|Count the days left until Epiphany|epiphany-countdown how-many-days-until-epiphany
+d From @today
+: z = nextDate(day(d),1,6)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-leap-day|Days until Leap day|Count the days left until Leap day|leap-day-countdown how-many-days-until-leap-day
+d From @today
+: z = (()=>{ let y=+String(d).slice(0,4); for(let i=0;i<13;i++,y++){ if((y%4===0&&y%100!==0||y%400===0)&&day(`${y}-02-29`)>=day(d)) return day(`${y}-02-29`); } return day(d); })()
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-thanksgiving-us|Days until Thanksgiving (US)|Count the days left until Thanksgiving (US)|thanksgiving-countdown how-many-days-until-thanksgiving days-until-thanksgiving
+d From @today
+: at = (y)=>{ const s=day(`${y}-11-01`); return s+mod(4-dateOf(s).getUTCDay(),7)+21; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-thanksgiving-canada|Days until Thanksgiving (Canada)|Count the days left until Thanksgiving (Canada)|thanksgiving-canada-countdown how-many-days-until-thanksgiving-canada
+d From @today
+: at = (y)=>{ const s=day(`${y}-10-01`); return s+mod(1-dateOf(s).getUTCDay(),7)+7; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-black-friday|Days until Black Friday|Count the days left until Black Friday|black-friday-countdown how-many-days-until-black-friday
+d From @today
+: at = (y)=>{ const s=day(`${y}-11-01`); return s+mod(4-dateOf(s).getUTCDay(),7)+22; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-cyber-monday|Days until Cyber Monday|Count the days left until Cyber Monday|cyber-monday-countdown how-many-days-until-cyber-monday
+d From @today
+: at = (y)=>{ const s=day(`${y}-11-01`); return s+mod(4-dateOf(s).getUTCDay(),7)+25; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-mothers-day-us|Days until Mother's Day (US)|Count the days left until Mother's Day (US)|mothers-day-countdown how-many-days-until-mothers-day days-until-mothers-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-05-01`); return s+mod(0-dateOf(s).getUTCDay(),7)+7; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-fathers-day|Days until Father's Day|Count the days left until Father's Day|fathers-day-countdown how-many-days-until-fathers-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-06-01`); return s+mod(0-dateOf(s).getUTCDay(),7)+14; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-martin-luther-king-jr-day|Days until Martin Luther King Jr Day|Count the days left until Martin Luther King Jr Day|martin-luther-king-jr-day-countdown how-many-days-until-martin-luther-king-jr-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-01-01`); return s+mod(1-dateOf(s).getUTCDay(),7)+14; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-presidents-day|Days until Presidents' Day|Count the days left until Presidents' Day|presidents-day-countdown how-many-days-until-presidents-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-02-01`); return s+mod(1-dateOf(s).getUTCDay(),7)+14; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-memorial-day|Days until Memorial Day|Count the days left until Memorial Day|memorial-day-countdown how-many-days-until-memorial-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-05-31`); return s-mod(dateOf(s).getUTCDay()-1,7); }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-labor-day-us|Days until Labor Day (US)|Count the days left until Labor Day (US)|labor-day-countdown how-many-days-until-labor-day days-until-labor-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-09-01`); return s+mod(1-dateOf(s).getUTCDay(),7)+0; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-columbus-day|Days until Columbus Day|Count the days left until Columbus Day|columbus-day-countdown how-many-days-until-columbus-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-10-01`); return s+mod(1-dateOf(s).getUTCDay(),7)+7; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-super-bowl-sunday|Days until Super Bowl Sunday|Count the days left until Super Bowl Sunday|super-bowl-sunday-countdown how-many-days-until-super-bowl-sunday
+d From @today
+: at = (y)=>{ const s=day(`${y}-02-01`); return s+mod(0-dateOf(s).getUTCDay(),7)+7; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-election-day-us|Days until Election Day (US)|Count the days left until Election Day (US)|election-day-countdown how-many-days-until-election-day days-until-election-day
+d From @today
+: at = (y)=>{ const s=day(`${y}-11-01`); return s+mod(1-dateOf(s).getUTCDay(),7)+1; }
+: y = +String(d).slice(0,4)
+: z = (at(y)>=day(d) ? at(y) : at(y+1))
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-friday-the-13th|Days until Friday the 13th|Count the days left until Friday the 13th|friday-the-13th-countdown how-many-days-until-friday-the-13th
+d From @today
+: z = (()=>{ for(let n=day(d),i=0;i<500;i++,n++) if(dateOf(n).getUTCDate()===13&&dateOf(n).getUTCDay()===5) return n; return day(d); })()
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+@countdowns.months-and-seasons calendar #4338ca
+days-until-january|Days until January|Count the days left until January|january-countdown how-many-days-until-january
+d From @today
+: z = nextDate(day(d),1,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-february|Days until February|Count the days left until February|february-countdown how-many-days-until-february
+d From @today
+: z = nextDate(day(d),2,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-march|Days until March|Count the days left until March|march-countdown how-many-days-until-march
+d From @today
+: z = nextDate(day(d),3,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-april|Days until April|Count the days left until April|april-countdown how-many-days-until-april
+d From @today
+: z = nextDate(day(d),4,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-may|Days until May|Count the days left until May|may-countdown how-many-days-until-may
+d From @today
+: z = nextDate(day(d),5,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-july|Days until July|Count the days left until July|july-countdown how-many-days-until-july
+d From @today
+: z = nextDate(day(d),7,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-august|Days until August|Count the days left until August|august-countdown how-many-days-until-august
+d From @today
+: z = nextDate(day(d),8,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-september|Days until September|Count the days left until September|september-countdown how-many-days-until-september
+d From @today
+: z = nextDate(day(d),9,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-october|Days until October|Count the days left until October|october-countdown how-many-days-until-october
+d From @today
+: z = nextDate(day(d),10,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-november|Days until November|Count the days left until November|november-countdown how-many-days-until-november
+d From @today
+: z = nextDate(day(d),11,1)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+days-until-spring|Days until Spring|Count the days left until Spring|spring-countdown how-many-days-until-spring
+d From @today
+: z = nextDate(day(d),3,20)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+! Dates of seasons are for the northern half of the world and move by a day in some years.
+days-until-summer|Days until Summer|Count the days left until Summer|summer-countdown how-many-days-until-summer
+d From @today
+: z = nextDate(day(d),6,21)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+! Dates of seasons are for the northern half of the world and move by a day in some years.
+days-until-winter|Days until Winter|Count the days left until Winter|winter-countdown how-many-days-until-winter
+d From @today
+: z = nextDate(day(d),12,21)
+n Days left = z-day(d)
+w Weeks and days = `${plural(floor((z-day(d))/7),"week")}, ${plural(mod(z-day(d),7),"day")}`
+k Weekends left = floor((z-day(d)+mod(dateOf(day(d)).getUTCDay(),7))/7)
+f It falls on = longDate(z)
+! Dates of seasons are for the northern half of the world and move by a day in some years.

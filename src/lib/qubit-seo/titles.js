@@ -76,6 +76,14 @@ calendars | Free calendars: Hijri, Hindu and date converters | What is today in 
 islamic | Free Islamic tools: prayer times, Qibla, Ramadan and zakat | Prayer times for any place, the Qibla direction, a Ramadan timetable, a zakat calculator and a tasbih counter, all free.
 love | Free love calculator, FLAMES and days together counter | Is it fate or just spelling? Test two names with the free love calculator and FLAMES, then count your days together.
 pets | Free pet calculators: dogs, cats, fish tanks and horses | How big will that puppy get? Free calculators for bowls, beds, cages, fish tanks, stables and vet dates. No fur on the keyboard.
+food-calories | Free food calorie calculators: fruit, bread, meat, snacks | One banana or the whole bunch? Free calculators for calories, protein, carbs and fat in 200 everyday foods.
+calories-burned | Free calories burned calculators: chores, gym, sports | Yes, vacuuming counts. Free calculators for the calories you burn at home, at the gym, in the pool and on the dance floor.
+molar-masses | Free molar mass calculators for 190 common chemicals | Salt, sugar, caffeine or something that fizzes. Free calculators that turn grams into moles, one chemical at a time.
+material-weights | Free material weight calculators: metal, wood and stone | Can the van take it? Free weight calculators for metals, woods, stone, plastics, liquids and loose loads.
+material-properties | Free material property calculators: heat, light and sound | Metal grows, glass bends light, wires get warm. Free calculators that show by how much, for 80 materials.
+appliance-costs | Free appliance running cost calculators for every room | Which one is eating your electricity bill? Free calculators for fridges, heaters, dryers, screens and chargers.
+radioactive-isotopes | Free radioactive decay calculators for 80 isotopes | Half gone, then half again. Free decay and half-life calculators for the isotopes of medicine, nature and reactors.
+countdowns | Free countdowns: how many days until the next holiday? | Are we there yet? Free day counters for Halloween, Thanksgiving, summer and plenty of other days worth waiting for.
 civil-engineering | Free civil engineering calculators: beams, soil and roads | Will it hold? Free calculators for beams, concrete, foundations, slopes and road curves, with the steps shown.
 electrical-engineering | Free electrical engineering calculators: wire, motor, solar | Watt could go wrong? Free calculators for cable size, voltage drop, motors, transformers and solar power.
 radio-and-telecom | Free radio calculators: antennas, range and signal strength | Can you hear me now? Free calculators for antenna length, link budgets, path loss and signal strength.
