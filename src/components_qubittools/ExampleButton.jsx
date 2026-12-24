@@ -7,12 +7,14 @@ import { useEffect, useState } from "react";
 const OWN = /\b(example|sample)\b/i, BOX = "input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=search]):not([readonly]):not(:disabled),textarea:not([readonly]):not(:disabled),select:not(:disabled)";
 // In a typing test or a quiz the answers are for the visitor to give.
 const NONE = /typing-(speed-)?(test|lessons|game)|quiz|flashcard/;
+// The Excel, Word, PowerPoint and file tools have their own button, beside the file it loads.
+const HAS_OWN = /excel|^xls-|^word-(viewer|to-|stats|find|compare|merge|case|extract|template)|^(text|markdown|html)-to-word$|powerpoint|^(zip|gzip|tar|file)-|^duplicate-file|^bulk-file|^7z-|^rar-|^archive-|^(text-share|local-chat|video-call|screen-share)$/;
 const panelOf = () => document.querySelector(".qt-panel");
 
 export default function ExampleButton({ id }) {
   const [on, setOn] = useState(false), [busy, setBusy] = useState(false);
   useEffect(() => {
-    const p = panelOf(); if (!p || NONE.test(id)) return undefined;
+    const p = panelOf(); if (!p || NONE.test(id) || HAS_OWN.test(id)) return undefined;
     const first = new WeakMap(); let frame = 0; p.qtFirst = first;
     const look = () => {
       frame = 0; const boxes = [...p.querySelectorAll(BOX)];

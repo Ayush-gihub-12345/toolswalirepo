@@ -234,15 +234,681 @@ export const DOC_SEO = {
       ["Do the columns need to match?", "For stacking, the same column order works best. Keeping separate sheets works with any columns."],
     ],
   },
+  "excel-to-markdown": {
+    title: "Excel to Markdown table converter",
+    steps: ["Open a spreadsheet, or press Load example.", "Choose the sheet.", "Copy the Markdown, or download the .md file."],
+    faq: [
+      ["Where does a Markdown table work?", "On GitHub, in many note apps and in many documentation tools."],
+      ["What happens to line breaks in a cell?", "They become spaces."],
+    ],
+  },
+  "excel-pivot-table": {
+    title: "Pivot table maker: summarise an Excel sheet online",
+    steps: ["Open your file, or press Load example.", "Choose the columns and settings.", "Check the result and download it as Excel or CSV."],
+    faq: [
+      ["Is it a live Excel pivot table?", "No. You get the worked out table as values. It does not refresh when the data changes."],
+      ["Can I use DAX or a data model?", "No. Join two tables first with Excel Merge Tables, then make the pivot."],
+    ],
+  },
+  "excel-append": {
+    title: "Append Excel tables: stack files by column name",
+    steps: ["Add two or more files, or press Load example.", "Columns with the same name are joined.", "Download the result."],
+    faq: [
+      ["What if a file has an extra column?", "It is added, and left empty for the other files."],
+      ["Is it Power Query?", "It does the same job as Append in Power Query, but saves values, not a query."],
+    ],
+  },
+  "excel-merge-tables": {
+    title: "Merge two Excel tables without VLOOKUP",
+    steps: ["Add two tables, or press Load example.", "Choose the column that matches in each.", "Download the joined table."],
+    faq: [
+      ["What if there are two matches?", "The first one in the second table is used."],
+      ["Do capitals matter?", "No. Capitals and spaces at the ends are ignored."],
+    ],
+  },
+  "excel-unpivot": {
+    title: "Unpivot Excel columns into rows",
+    steps: ["Open your file, or press Load example.", "Choose the columns and settings.", "Check the result and download it as Excel or CSV."],
+    faq: [
+      ["What does unpivot mean?", "Columns such as Jan, Feb and Mar become rows with an Attribute and a Value."],
+      ["What about empty cells?", "They are left out."],
+    ],
+  },
+  "excel-group-by": {
+    title: "Group by and total in Excel online",
+    steps: ["Open your file, or press Load example.", "Choose the columns and settings.", "Check the result and download it as Excel or CSV."],
+    faq: [
+      ["What does Count count?", "Cells in the value column that are not empty."],
+      ["Can I group by two columns?", "Use the Pivot Table Maker for rows and columns."],
+    ],
+  },
+  "excel-filter-clean": {
+    title: "Filter rows and remove duplicates from Excel",
+    steps: ["Open your file, or press Load example.", "Choose the columns and settings.", "Check the result and download it as Excel or CSV."],
+    faq: [
+      ["Is my file changed?", "No. You download a new file."],
+      ["How are repeated rows found?", "Rows with the same values in the columns you keep, ignoring capitals."],
+    ],
+  },
+  "excel-template-invoice": {
+    title: "Invoice Excel template: download the .xlsx",
+    steps: ["Look at the preview.", "Download it with the example, or blank.", "Open it in Excel and type over the entries."],
+    faq: [
+      ["Are the formulas in the file?", "Yes. Totals are worked out by Excel formulas you can change."],
+      ["Can I change the colours?", "Yes. It is a normal Excel file."],
+    ],
+  },
+  "excel-template-budget": {
+    title: "Monthly Budget Excel template: download the .xlsx",
+    steps: ["Look at the preview.", "Download it with the example, or blank.", "Open it in Excel and type over the entries."],
+    faq: [
+      ["Are the formulas in the file?", "Yes. Totals are worked out by Excel formulas you can change."],
+      ["Can I change the colours?", "Yes. It is a normal Excel file."],
+    ],
+  },
+  "excel-template-attendance": {
+    title: "Attendance Sheet Excel template: download the .xlsx",
+    steps: ["Look at the preview.", "Download it with the example, or blank.", "Open it in Excel and type over the entries."],
+    faq: [
+      ["Are the formulas in the file?", "Yes. Totals are worked out by Excel formulas you can change."],
+      ["Can I change the colours?", "Yes. It is a normal Excel file."],
+    ],
+  },
+  "excel-template-salary-slip": {
+    title: "Salary Slip Excel template: download the .xlsx",
+    steps: ["Look at the preview.", "Download it with the example, or blank.", "Open it in Excel and type over the entries."],
+    faq: [
+      ["Are the formulas in the file?", "Yes. Totals are worked out by Excel formulas you can change."],
+      ["Can I change the colours?", "Yes. It is a normal Excel file."],
+    ],
+  },
+  "excel-template-stock-list": {
+    title: "Stock List Excel template: download the .xlsx",
+    steps: ["Look at the preview.", "Download it with the example, or blank.", "Open it in Excel and type over the entries."],
+    faq: [
+      ["Are the formulas in the file?", "Yes. Totals are worked out by Excel formulas you can change."],
+      ["Can I change the colours?", "Yes. It is a normal Excel file."],
+    ],
+  },
+  "excel-template-sales-report": {
+    title: "Sales Report Excel template: download the .xlsx",
+    steps: ["Look at the preview.", "Download it with the example, or blank.", "Open it in Excel and type over the entries."],
+    faq: [
+      ["Are the formulas in the file?", "Yes. Totals are worked out by Excel formulas you can change."],
+      ["Can I change the colours?", "Yes. It is a normal Excel file."],
+    ],
+  },
+  "excel-template-todo-list": {
+    title: "To-Do List Excel template: download the .xlsx",
+    steps: ["Look at the preview.", "Download it with the example, or blank.", "Open it in Excel and type over the entries."],
+    faq: [
+      ["Are the formulas in the file?", "Yes. Totals are worked out by Excel formulas you can change."],
+      ["Can I change the colours?", "Yes. It is a normal Excel file."],
+    ],
+  },
+  "excel-fit-to-a4": {
+    title: "Fit an Excel sheet to one A4 page wide for printing",
+    steps: ["Open a spreadsheet, or press Load example.", "Choose portrait or landscape and the margins.", "Download the file, open it in Excel and print."],
+    faq: [
+      ["How do I print all columns on one page?", "Open the file here, press Fit to A4 and download it. The page setup is then saved in the file as one page wide."],
+      ["Are colours and borders kept?", "Yes, for .xlsx and .xlsm files. Older .xls, .ods and CSV files are written anew and lose their formatting."],
+    ],
+  },
+  "excel-editor": {
+    title: "Excel editor online: edit XLSX without Excel",
+    steps: ["Open a file, or press Load example.", "Click a cell and type. Undo steps back.", "Download the Excel or CSV file."],
+    faq: [
+      ["Are colours and borders kept?", "Yes, when you only type in cells of an .xlsx or .xlsm file. Adding or deleting rows or columns writes that sheet anew and loses them."],
+      ["Can I type a formula?", "No. What you type is saved as text or as a number."],
+    ],
+  },
+  "excel-data-cleaner": {
+    title: "Clean up Excel data: names, phones, dates and more",
+    steps: ["Open a spreadsheet, or press Load example.", "Choose columns or rows and a rule.", "Check the changes, apply and download."],
+    faq: [
+      ["Can I remove repeated rows?", "Yes. Choose Rows and columns, then Remove repeated rows."],
+      ["Are colours kept?", "No. The cleaned sheet is saved with its values only."],
+    ],
+  },
+  "excel-to-pdf": {
+    title: "Excel to PDF converter: a sheet as a PDF table",
+    steps: ["Open a spreadsheet, or press Load example.", "Choose the sheet and the text size.", "Download the PDF."],
+    faq: [
+      ["Does the PDF look like my Excel sheet?", "It is a plain table with the same values. Colours and fonts are not copied."],
+      ["Which languages work?", "English and other Latin letters. Other scripts show as question marks."],
+    ],
+  },
+  "excel-to-html": {
+    title: "Excel to HTML table converter",
+    steps: ["Open a spreadsheet, or press Load example.", "Choose the sheet.", "Download the HTML file."],
+    faq: [
+      ["Is the first row a heading?", "Yes. The first row becomes the table head."],
+      ["Are colours kept?", "No. The table has its own simple look."],
+    ],
+  },
+  "excel-to-xml": {
+    title: "Excel to XML converter",
+    steps: ["Open a spreadsheet, or press Load example.", "Choose the sheet.", "Download the XML file."],
+    faq: [
+      ["Where do the field names come from?", "From the first row of the sheet."],
+      ["What happens to spaces in a name?", "They become underscores, because XML names cannot hold spaces."],
+    ],
+  },
+  "excel-to-sql": {
+    title: "Excel to SQL: make INSERT statements from a sheet",
+    steps: ["Open a spreadsheet, or press Load example.", "Choose the sheet.", "Download the SQL file."],
+    faq: [
+      ["What is the table called?", "It takes the name of the sheet."],
+      ["How are empty cells written?", "As NULL."],
+    ],
+  },
+  "xls-to-xlsx": {
+    title: "XLS to XLSX converter for old Excel and ODS files",
+    steps: ["Open an old spreadsheet, or press Load example.", "Check the preview.", "Download the XLSX file."],
+    faq: [
+      ["Are formulas kept?", "Yes, along with the values and every sheet."],
+      ["Are colours kept?", "No. Colours, borders and fonts are not carried over."],
+    ],
+  },
+  "excel-case-changer": {
+    title: "Change text case in Excel: upper, lower, title and proper",
+    steps: ["Open an Excel or CSV file, or press Load example.", "Choose the columns, the rows and the case.", "Check the highlighted cells and download the Excel file."],
+    faq: [
+      ["How do I make a column UPPER CASE in Excel without a formula?", "Open the file, press the column name, choose UPPER CASE and download. No helper column is needed."],
+      ["Are numbers and formulas changed?", "No. Only typed text changes. Numbers, dates, formulas and the column names stay as they are."],
+      ["Are colours and fonts kept?", "Yes, for .xlsx and .xlsm files. Older .xls, .ods and CSV files have their formatting left behind."],
+    ],
+  },
   "split-excel": {
     title: "Split an Excel workbook into one file per sheet",
     steps: ["Open the workbook.", "Check the list of sheets.", "Download every sheet as its own file."],
     faq: [
       ["Do I get one file per sheet?", "Yes. Each sheet is saved as its own workbook, named after the sheet."],
-      ["Is the data changed?", "No. Each new file holds that sheet's cells as they were."],
+      ["Are colours and borders kept?", "Yes, for .xlsx and .xlsm files: colours, borders, fonts, merged cells, column widths and formulas stay. Older .xls, .xlsb and .ods files lose their formatting."],
+      ["What happens to a formula that reads another sheet?", "That sheet is not in the new file, so the formula is replaced by the value it last showed."],
     ],
   },
   // ─── Word ───
+  "word-find-replace": {
+    title: "Find and replace in a Word file online",
+    steps: ["Open your file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Does the formatting stay?", "Yes. A word split over two styles takes the style it starts in."],
+      ["Are headers and footers changed?", "Yes, along with the body and footnotes."],
+    ],
+  },
+  "word-compare": {
+    title: "Compare two Word documents online",
+    steps: ["Add the old file, then the new one, or press Load example.", "Press Compare.", "Read the added and removed paragraphs."],
+    faq: [
+      ["Is formatting compared?", "No. Only the text is compared, paragraph by paragraph."],
+      ["Are my files changed?", "No."],
+    ],
+  },
+  "word-to-pdf": {
+    title: "Word to PDF converter in your browser",
+    steps: ["Open your file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Will it look like Word?", "The layout is simpler. Fonts, headers and columns are not copied."],
+      ["Which languages work?", "English and other Latin letters. Other scripts show as question marks."],
+    ],
+  },
+  "markdown-to-word": {
+    title: "Markdown to Word converter",
+    steps: ["Paste Markdown, open a file or press Load example.", "Press Make Word file.", "Download the .docx."],
+    faq: [
+      ["Are tables kept?", "Yes."],
+      ["What about links and images?", "Links stay as typed text and images are not included."],
+    ],
+  },
+  "html-to-word": {
+    title: "HTML to Word converter",
+    steps: ["Paste HTML, open a file or press Load example.", "Press Make Word file.", "Download the .docx."],
+    faq: [
+      ["Is the design of the page kept?", "No. Headings, paragraphs, lists, bold, italic and tables are kept."],
+      ["Are pictures kept?", "No."],
+    ],
+  },
+  "word-merge": {
+    title: "Merge Word documents online",
+    steps: ["Add two or more files, or press Load example.", "Put them in order.", "Merge and download."],
+    faq: [
+      ["Whose headers and page setup are used?", "Those of the first file."],
+      ["Are pictures kept?", "Yes. Charts from later files are left out."],
+    ],
+  },
+  "word-case-changer": {
+    title: "Change text case in a Word file",
+    steps: ["Open your file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Does the formatting stay?", "Yes. Fonts, styles, tables and pictures stay."],
+      ["Can I change only part of it?", "No. The whole document is changed."],
+    ],
+  },
+  "word-extract-images": {
+    title: "Extract images from a Word document",
+    steps: ["Open a .docx file, or press Load example.", "See the pictures it holds.", "Download them."],
+    faq: [
+      ["Is the quality reduced?", "No. You get the files as they are inside the document."],
+      ["What are EMF files?", "A Windows drawing format that Word sometimes uses."],
+    ],
+  },
+  "word-template-resume": {
+    title: "Resume Word template: download the .docx",
+    steps: ["Look at the preview.", "Download the Word file.", "Open it in Word and type over the entries."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal Word file."],
+      ["Is the text in it real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "word-template-cover-letter": {
+    title: "Cover Letter Word template: download the .docx",
+    steps: ["Look at the preview.", "Download the Word file.", "Open it in Word and type over the entries."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal Word file."],
+      ["Is the text in it real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "word-template-letter": {
+    title: "Formal Letter Word template: download the .docx",
+    steps: ["Look at the preview.", "Download the Word file.", "Open it in Word and type over the entries."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal Word file."],
+      ["Is the text in it real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "word-template-invoice": {
+    title: "Invoice Word template: download the .docx",
+    steps: ["Look at the preview.", "Download the Word file.", "Open it in Word and type over the entries."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal Word file."],
+      ["Is the text in it real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "word-template-meeting-minutes": {
+    title: "Meeting Minutes Word template: download the .docx",
+    steps: ["Look at the preview.", "Download the Word file.", "Open it in Word and type over the entries."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal Word file."],
+      ["Is the text in it real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "word-template-report": {
+    title: "Report Word template: download the .docx",
+    steps: ["Look at the preview.", "Download the Word file.", "Open it in Word and type over the entries."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal Word file."],
+      ["Is the text in it real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "powerpoint-presenter": {
+    title: "Present PowerPoint full screen in your browser",
+    steps: ["Open your .pptx or PDF, or press Load example.", "Press Start presentation.", "Move with the arrow keys, a click, a swipe or a clicker. Press Esc to end."],
+    faq: [
+      ["Will it look like PowerPoint?", "Text, pictures, tables and backgrounds keep their places and colours. Charts, SmartArt and animations are not shown. A PDF of your slides looks exactly the same."],
+      ["Does a presentation clicker work?", "Yes. Its next and back buttons move between slides."],
+    ],
+  },
+  "powerpoint-viewer": {
+    title: "Open a PowerPoint file online",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Does it show the design?", "No. It shows each slide's words and pictures."],
+      ["Do .ppt files work?", "No. Save them as .pptx first."],
+    ],
+  },
+  "powerpoint-stats": {
+    title: "PowerPoint word count and speaking time",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["How is the time worked out?", "About 130 words a minute, at least 20 seconds a slide."],
+      ["Are notes counted?", "Yes, on their own line."],
+    ],
+  },
+  "powerpoint-find-replace": {
+    title: "Find and replace in a PowerPoint file",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Does the design stay?", "Yes."],
+      ["Are charts changed?", "No. Only text on slides and notes."],
+    ],
+  },
+  "powerpoint-to-text": {
+    title: "Extract text from PowerPoint",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Are speaker notes included?", "Yes."],
+      ["Is text inside pictures read?", "No."],
+    ],
+  },
+  "powerpoint-to-markdown": {
+    title: "PowerPoint to Markdown converter",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["What becomes a heading?", "Each slide's title."],
+      ["Are pictures included?", "No."],
+    ],
+  },
+  "powerpoint-to-pdf": {
+    title: "PowerPoint to PDF in your browser",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Will it look like the slides?", "No. The pages are plain, without the slide design."],
+      ["Which languages work?", "English and other Latin letters."],
+    ],
+  },
+  "text-to-powerpoint": {
+    title: "Text to PowerPoint maker",
+    steps: ["Type an outline or press Load example.", "Choose the colours.", "Make and download the .pptx."],
+    faq: [
+      ["How do I start a new slide?", "With a # or ## heading, or ---."],
+      ["What if a list is long?", "It carries on to another slide."],
+    ],
+  },
+  "images-to-powerpoint": {
+    title: "Images to PowerPoint converter",
+    steps: ["Add pictures, or press Load example.", "Put them in order.", "Make and download the .pptx."],
+    faq: [
+      ["Are pictures stretched?", "No. They keep their shape."],
+      ["Which formats work?", "PNG, JPG, WEBP and GIF. A moving GIF gives its first frame."],
+    ],
+  },
+  "powerpoint-merge": {
+    title: "Merge PowerPoint files online",
+    steps: ["Add two or more files, or press Load example.", "Put them in order.", "Merge and download."],
+    faq: [
+      ["Whose design is used?", "The first file's."],
+      ["Are pictures kept?", "Yes."],
+    ],
+  },
+  "powerpoint-split": {
+    title: "Split a PowerPoint or extract slides",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Do the slides change?", "No. They keep their design and pictures."],
+      ["How do I choose slides?", "Type numbers such as 1-3, 5."],
+    ],
+  },
+  "powerpoint-slide-organiser": {
+    title: "Reorder or delete PowerPoint slides",
+    steps: ["Open your file, or press Load example.", "Move or delete slides.", "Save and download."],
+    faq: [
+      ["Is my file changed?", "No. You download a new one."],
+      ["Does the design stay?", "Yes."],
+    ],
+  },
+  "powerpoint-extract-images": {
+    title: "Extract images from PowerPoint",
+    steps: ["Open a .pptx file, or press Load example.", "See the pictures it holds.", "Download them."],
+    faq: [
+      ["Is quality reduced?", "No."],
+      ["Are videos included?", "No. Pictures only."],
+    ],
+  },
+  "powerpoint-case-changer": {
+    title: "Change text case in PowerPoint",
+    steps: ["Open your .pptx file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Does the design stay?", "Yes."],
+      ["Are notes changed?", "Yes."],
+    ],
+  },
+  "powerpoint-template-business-pitch": {
+    title: "Business Pitch PowerPoint template: download the .pptx",
+    steps: ["Look at the slides.", "Choose the colours and download.", "Open it in PowerPoint and type over the text."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal PowerPoint file."],
+      ["Is the text real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "powerpoint-template-project-report": {
+    title: "Project Report PowerPoint template: download the .pptx",
+    steps: ["Look at the slides.", "Choose the colours and download.", "Open it in PowerPoint and type over the text."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal PowerPoint file."],
+      ["Is the text real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "powerpoint-template-lesson-plan": {
+    title: "Lesson Plan PowerPoint template: download the .pptx",
+    steps: ["Look at the slides.", "Choose the colours and download.", "Open it in PowerPoint and type over the text."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal PowerPoint file."],
+      ["Is the text real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "powerpoint-template-portfolio": {
+    title: "Portfolio PowerPoint template: download the .pptx",
+    steps: ["Look at the slides.", "Choose the colours and download.", "Open it in PowerPoint and type over the text."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal PowerPoint file."],
+      ["Is the text real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "powerpoint-template-meeting-agenda": {
+    title: "Meeting Agenda PowerPoint template: download the .pptx",
+    steps: ["Look at the slides.", "Choose the colours and download.", "Open it in PowerPoint and type over the text."],
+    faq: [
+      ["Can I edit it?", "Yes. It is a normal PowerPoint file."],
+      ["Is the text real?", "It is sample text. Type your own over it."],
+    ],
+  },
+  "zip-creator": {
+    title: "Create a ZIP file online",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Can I add a password?", "No. Use File Encryptor on the finished ZIP."],
+      ["Which files can I add?", "Any kind."],
+    ],
+  },
+  "zip-extractor": {
+    title: "Unzip a ZIP file online",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Do RAR or 7z files work?", "No. Only ZIP based files."],
+      ["What about password-protected ZIPs?", "They are not supported."],
+    ],
+  },
+  "zip-viewer": {
+    title: "See inside a ZIP file",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Which files can be previewed?", "Text and common pictures up to 5 MB."],
+      ["Is the ZIP changed?", "No."],
+    ],
+  },
+  "zip-editor": {
+    title: "Edit a ZIP file",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Are the other files recompressed?", "No. They are copied as they are."],
+      ["What if a new file has the same name?", "It replaces the old one."],
+    ],
+  },
+  "zip-merge": {
+    title: "Merge ZIP files",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["What about equal names?", "The later one gets (2)."],
+      ["Is quality lost?", "No."],
+    ],
+  },
+  "zip-splitter": {
+    title: "Split a ZIP into smaller ZIPs",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Can each part be opened alone?", "Yes."],
+      ["What if one file is bigger than the limit?", "It gets a ZIP to itself. Use File Splitter to cut a single file."],
+    ],
+  },
+  "gzip-compress": {
+    title: "Compress a file with GZIP",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["When does it help?", "Text, data and code shrink a lot. Photos and videos hardly at all."],
+      ["Several files?", "Each becomes its own .gz."],
+    ],
+  },
+  "gzip-decompress": {
+    title: "Open a .gz file",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["What about .tar.gz?", "You get the .tar. TAR Extractor opens both steps at once."],
+      ["Is anything lost?", "No."],
+    ],
+  },
+  "tar-extractor": {
+    title: "Extract TAR and TGZ files",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Are folders kept?", "Folder names stay in each file's name."],
+      ["Are links included?", "No. Only real files."],
+    ],
+  },
+  "file-encryptor": {
+    title: "Encrypt a file with a password",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["What if I forget the password?", "The file cannot be opened. There is no recovery."],
+      ["How is it opened?", "With File Decryptor and the same password."],
+    ],
+  },
+  "file-decryptor": {
+    title: "Decrypt a locked file",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Can it open other encrypted files?", "No. Only .qtenc files from File Encryptor."],
+      ["Why does it say wrong password?", "The password differs, or the file was changed."],
+    ],
+  },
+  "file-checksum": {
+    title: "Check a file's SHA-256",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Why check it?", "A matching value shows the download is the same file."],
+      ["Which type should I use?", "The one the publisher gives. SHA-256 is the usual choice."],
+    ],
+  },
+  "file-splitter": {
+    title: "Split a large file into parts",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Can a part be opened alone?", "No. Join the parts first."],
+      ["How many parts can there be?", "Up to 999."],
+    ],
+  },
+  "file-joiner": {
+    title: "Join split file parts",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Does the order of adding matter?", "No. The numbers give the order."],
+      ["What if a part is missing?", "It tells you which one."],
+    ],
+  },
+  "duplicate-file-finder": {
+    title: "Find duplicate files",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Are names compared?", "No. Only the contents."],
+      ["Are my files deleted?", "No. You can download one copy of each."],
+    ],
+  },
+  "bulk-file-rename": {
+    title: "Rename many files at once",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Are my originals renamed?", "No. You download renamed copies in a ZIP."],
+      ["What if two names match?", "The later one gets (2)."],
+    ],
+  },
+  "file-type-checker": {
+    title: "Identify a file's real type",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["How is it decided?", "By the first bytes of the file."],
+      ["Is it a virus check?", "No."],
+    ],
+  },
+  "file-to-base64": {
+    title: "Convert a file to Base64 and back",
+    steps: ["Add your files, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["How big can the file be?", "Up to 20 MB."],
+      ["Do data: links work?", "Yes, the prefix is removed."],
+    ],
+  },
+  "7z-creator": {
+    title: "Create a 7z file online",
+    steps: ["Add your file, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Is a 7z smaller than a ZIP?", "Often, especially for text and data."],
+      ["What does the password lock?", "The contents and the file names."],
+    ],
+  },
+  "7z-extractor": {
+    title: "Open a 7z file online",
+    steps: ["Add your file, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Do passwords work?", "Yes, type it before extracting."],
+      ["How big can it be?", "Up to 500 MB."],
+    ],
+  },
+  "rar-extractor": {
+    title: "Open a RAR file online",
+    steps: ["Add your file, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Can it make RAR files?", "No. RAR can only be made by its owner's software. Use 7z or ZIP."],
+      ["Do passwords work?", "Yes, type it before extracting."],
+    ],
+  },
+  "archive-extractor": {
+    title: "Extract any archive file",
+    steps: ["Add your file, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Which formats work?", "7z, RAR, ZIP, TAR, GZ, XZ, BZ2 and others 7-Zip reads."],
+      ["What about .tar.gz?", "Both layers are opened."],
+    ],
+  },
+  "archive-converter": {
+    title: "Convert RAR or 7z to ZIP",
+    steps: ["Add your file, or press Load example.", "Choose the settings.", "Run it and download the result."],
+    faq: [
+      ["Are files changed?", "No. Only the packaging changes."],
+      ["Password-protected archives?", "Extract them first with the right extractor."],
+    ],
+  },
+  "text-share": {
+    title: "Send text and links between devices",
+    steps: ["Open this page on both devices, on the same Wi-Fi.", "Get a code on one and type it on the other.", "Allow the connection and use it."],
+    faq: [
+      ["Do both need the same Wi-Fi?", "Yes."],
+      ["Is an account needed?", "No."],
+    ],
+  },
+  "local-chat": {
+    title: "Chat between devices on the same Wi-Fi",
+    steps: ["Open this page on both devices, on the same Wi-Fi.", "Get a code on one and type it on the other.", "Allow the connection and use it."],
+    faq: [
+      ["Are messages saved?", "No. They are gone when you disconnect or close the page."],
+      ["Can more than two join?", "No. It joins two devices."],
+    ],
+  },
+  "video-call": {
+    title: "Call between two devices on the same Wi-Fi",
+    steps: ["Open this page on both devices, on the same Wi-Fi.", "Get a code on one and type it on the other.", "Allow the connection and use it."],
+    faq: [
+      ["Can it be voice only?", "Yes, turn the camera off before you start."],
+      ["Why is there an echo?", "Both devices are in one room. Use headphones."],
+    ],
+  },
+  "screen-share": {
+    title: "Show your screen on another device",
+    steps: ["Open this page on both devices, on the same Wi-Fi.", "Get a code on one and type it on the other.", "Allow the connection and use it."],
+    faq: [
+      ["Can a phone share its screen?", "Most phone browsers cannot. A phone can watch."],
+      ["Can the viewer control my computer?", "No. They can only watch."],
+    ],
+  },
   "word-viewer": {
     title: "Word viewer online: open DOCX files without Word",
     steps: ["Open a .docx file.", "Read it in your browser.", "Scroll, search or copy the text."],

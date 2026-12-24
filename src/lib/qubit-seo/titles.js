@@ -37,6 +37,8 @@ countries | Free country tools: ID checks, holidays, plugs, postcodes | Is that 
 text | Free text tools: count, clean and flip words in seconds | Word counts, wonky capitals, messy lists: sorted. Free text tools for essays, posts and everything you paste.
 markdown | Free Markdown tools: write, preview and convert with ease | Write Markdown, watch it come alive, then turn it into HTML or a PDF. Free tools for tidy notes and tidier docs.
 excel | Free Excel tools: open and convert sheets without Excel | Someone sent a spreadsheet and you have no Excel? Open, convert, merge or split it here with free tools.
+powerpoint | Free PowerPoint tools: open, convert and merge PPTX | No PowerPoint? Read, convert, join, split and make presentations here, free and with your file staying put.
+files | Free ZIP and file tools: unzip, encrypt, split, rename | Zip, unzip, lock, split and rename files here. Free file tools for your phone or computer, nothing to install.
 word | Free Word tools: open and convert DOCX without Word | Read, convert and create Word files with no Word in sight. Free DOCX tools that simply open the thing.
 calculators | Free calculators for everyday sums: percent, EMI, tip, age | Percentages, tips, loans, ages and more. Free everyday calculators for when your fingers run out.
 finance | Free finance calculators: loans, pay, tax and savings | See what a loan really costs, what your pay really is and when your savings get there. Free finance calculators, plain answers.

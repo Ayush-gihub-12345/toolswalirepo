@@ -1,12 +1,14 @@
 "use client";
 
 import Result from "../Result.jsx";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import { ActionBar, CopyButton, Dropzone, ErrorNote, Field, FileList, Panel, ResultCard, Segmented, Toggle, moveItem, textareaCls, useJob } from "../kit.jsx";
 import { loadScript, readBytes, saveBlob, uid } from "../utils.js";
 import { formatBytes } from "@/lib/qubit/image-math.js";
 import { makeZip } from "@/lib/qubit/zip.js";
+import { splitSheet } from "@/lib/qubit/xlsx-split.js";
+import { ExampleLink, Fold, SheetTable, exampleFile } from "./shared.jsx";
 import {
   DELIMITERS, cellText, detectDelimiter, guessCell, objectsToRows, parseCsv, rowsToObjects, stackRows, stem, toCsv, uniqueSheetName,
 } from "@/lib/qubit/office.js";
@@ -68,11 +70,11 @@ const unique = (name, used) => {
   used.add(out.toLowerCase());
   return out;
 };
-const safeName = (s) => String(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "-").trim() || "sheet";
+export const safeName = (s) => String(s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "-").trim() || "sheet";
 const bytesOf = (text, bom) => new TextEncoder().encode(bom ? `﻿${text}` : text);
 
 /** Opens one file and keeps its sheets. */
-function useBook() {
+export function useBook() {
   const { busy, error, setError, run } = useJob();
   const [book, setBook] = useState(null);
   const load = useCallback(async (file) => {
@@ -82,18 +84,19 @@ function useBook() {
   return { book, load, reset: () => { setBook(null); setError(""); }, busy, error, setError };
 }
 
-function BookDrop({ b, accept, title = "Drop your Excel file here", hint, children }) {
+export function BookDrop({ b, accept, title = "Drop your Excel file here", hint, children }) {
   if (b.book) return null;
   return (
     <div className="grid gap-3">
       <ErrorNote>{b.error}</ErrorNote>
       <Dropzone multiple={false} accept={accept} filter={accept === BOOK_ACCEPT ? isBook : isSheetFile} onFiles={(f) => b.load(f[0])} title={b.busy ? "Opening your file…" : title} hint={hint || "Excel (.xlsx, .xls, .xlsm, .xlsb) or OpenDocument (.ods)."} icon="grid" />
+      <ExampleLink onClick={() => b.load(exampleFile())} />
       {children}
     </div>
   );
 }
 
-function FileBar({ b }) {
+export function FileBar({ b }) {
   const { file, sheets } = b.book;
   const rows = sheets.reduce((n, s) => n + s.rows.length, 0);
   return (
@@ -103,12 +106,12 @@ function FileBar({ b }) {
         <p className="truncate text-sm font-semibold">{file.name}</p>
         <p className="text-muted text-xs">{formatBytes(file.size)} · {sheets.length} sheet{sheets.length === 1 ? "" : "s"} · {rows.toLocaleString()} row{rows === 1 ? "" : "s"}</p>
       </div>
-      <button type="button" className="btn btn-ghost btn-sm" onClick={b.reset}>Choose another file</button>
+      <button type="button" className="btn btn-ghost btn-sm" onClick={b.reset}>Remove file</button>
     </div>
   );
 }
 
-function SheetPicker({ sheets, value, onChange, all }) {
+export function SheetPicker({ sheets, value, onChange, all }) {
   if (sheets.length < 2 && !all) return null;
   const options = [...sheets.map((s, i) => ({ value: String(i), label: s.name })), ...(all ? [{ value: "all", label: "All sheets (ZIP)" }] : [])];
   return (
@@ -149,6 +152,7 @@ export function ExcelToCsv() {
       {b.book && (
         <>
           <FileBar b={b} />
+          <Fold><SheetTable rows={(b.book.sheets[Number(pick)] || b.book.sheets[0]).rows} /></Fold>
           <Panel title="Options">
             <div className="grid gap-4">
               <SheetPicker sheets={b.book.sheets} value={pick} onChange={(v) => { setPick(v); setResult(null); }} all />
@@ -162,6 +166,30 @@ export function ExcelToCsv() {
         </>
       )}
     </div>
+  );
+}
+
+const EXAMPLE_CSV = [["sales.csv", "Item,City,Amount\nSteel bottle,Pune,450\nCotton bag,Bhopal,120\n"], ["staff.csv", "Name,Role\nAsha Verma,Manager\nRavi Kumar,Sales\n"]];
+const EXAMPLE_JSON = JSON.stringify([{ name: "Asha", city: "Pune", amount: 450 }, { name: "Ravi", city: "Delhi", amount: 120 }], null, 2);
+
+function RemoveAll({ onClick }) {
+  return <div><button type="button" className="btn btn-ghost btn-sm" onClick={onClick}>Remove all files</button></div>;
+}
+
+/** The first sheet of one of the chosen files. */
+function FilePreview({ items }) {
+  const [at, setAt] = useState(0), [seen, setSeen] = useState({});
+  const file = (items[at] || items[0]).file;
+  useEffect(() => {
+    let on = true;
+    readSheets(file).then((r) => { if (on) setSeen({ file, rows: r.sheets[0].rows }); }, (e) => { if (on) setSeen({ file, error: e.message }); });
+    return () => { on = false; };
+  }, [file]);
+  return (
+    <Fold>
+      {items.length > 1 && <select className="input" aria-label="File to look at" value={items[at] ? at : 0} onChange={(e) => setAt(Number(e.target.value))}>{items.map((x, i) => <option key={x.id} value={i}>{x.file.name}</option>)}</select>}
+      {seen.file === file && (seen.error ? <ErrorNote>{seen.error}</ErrorNote> : <SheetTable rows={seen.rows} label={`Preview of ${file.name}`} />)}
+    </Fold>
   );
 }
 
@@ -192,9 +220,12 @@ export function CsvToExcel() {
   return (
     <div className="grid gap-5">
       <Dropzone accept=".csv,.tsv,.txt,text/csv,text/plain" filter={isCsv} onFiles={add} title="Drop your CSV files here" hint="One or more files. Each CSV becomes its own sheet. Commas, semicolons, tabs and pipes are all understood." icon="grid" compact={items.length > 0} />
+      {!items.length && <ExampleLink onClick={() => add(EXAMPLE_CSV.map(([n, t]) => new File([t], n, { type: "text/csv" })))} />}
       {items.length > 0 && (
         <>
           <FileList items={items} onMove={(i, d) => { setItems((l) => moveItem(l, i, d)); setResult(null); }} onRemove={(i) => { setItems((l) => l.filter((_, k) => k !== i)); setResult(null); }} />
+          <RemoveAll onClick={() => { setItems([]); setResult(null); }} />
+          <FilePreview items={items} />
           <Panel title="Options">
             <div className="grid gap-4">
               <Field label="Separator"><Segmented label="Separator" value={delim} onChange={(v) => { setDelim(v); setResult(null); }} options={[{ value: "auto", label: "Detect" }, ...DELIMITERS]} /></Field>
@@ -232,6 +263,7 @@ export function ExcelToJson() {
       {b.book && (
         <>
           <FileBar b={b} />
+          <Fold><SheetTable rows={(b.book.sheets[Number(pick)] || b.book.sheets[0]).rows} /></Fold>
           <Panel title="Options">
             <div className="grid gap-4">
               <SheetPicker sheets={b.book.sheets} value={pick} onChange={setPick} />
@@ -290,7 +322,8 @@ export function JsonToExcel() {
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => file.current?.click()}>Open a .json file</button>
         <input ref={file} type="file" hidden accept=".json,application/json,text/plain" onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f && f.size < 20_000_000) { setText(await f.text()); setName(stem(f.name)); setResult(null); } }} />
-        <button type="button" className="btn btn-ghost btn-sm" disabled={!text} onClick={() => { setText(""); setResult(null); }}>Clear</button>
+        <button type="button" className="btn btn-ghost btn-sm" disabled={!text} onClick={() => { setText(""); setName("data"); setResult(null); }}>Remove</button>
+        <button type="button" className="btn btn-soft btn-sm" data-example onClick={() => { setText(EXAMPLE_JSON); setName("example"); setResult(null); }}>Load example</button>
       </div>
       {preview?.error && <ErrorNote>{preview.error}</ErrorNote>}
       {preview?.sheets && (
@@ -298,6 +331,7 @@ export function JsonToExcel() {
           {preview.sheets.map((s) => `${s.name}: ${(s.rows.length - 1).toLocaleString()} row${s.rows.length === 2 ? "" : "s"}, ${s.rows[0].length} column${s.rows[0].length === 1 ? "" : "s"}`).join(" · ")}
         </p>
       )}
+      {preview?.sheets && <Fold><SheetTable rows={preview.sheets[0].rows} /></Fold>}
       <Field label="File name"><input className="input" value={name} onChange={(e) => setName(e.target.value)} aria-label="File name" /></Field>
       <ErrorNote>{job.error}</ErrorNote>
       <ActionBar onClick={go} busy={job.busy} disabled={!preview?.sheets}>Make Excel file</ActionBar>
@@ -345,6 +379,7 @@ export function ExcelViewer() {
             {q.trim() ? `${view.total.toLocaleString()} matching row${view.total === 1 ? "" : "s"}` : `${view.total.toLocaleString()} row${view.total === 1 ? "" : "s"}, ${view.cols} column${view.cols === 1 ? "" : "s"}`}
             {view.total > SHOW_ROWS ? ` · showing the first ${SHOW_ROWS}` : ""}
           </p>
+          <Fold>
           {view.rows.length ? (
             <div className="card max-h-[70vh] overflow-auto">
               <table className="w-full border-collapse text-sm">
@@ -367,6 +402,7 @@ export function ExcelViewer() {
               </table>
             </div>
           ) : <p className="text-muted card p-5 text-sm">{q.trim() ? "No rows match that." : "This sheet is empty."}</p>}
+          </Fold>
         </>
       )}
     </div>
@@ -413,9 +449,12 @@ export function MergeExcel() {
   return (
     <div className="grid gap-5">
       <Dropzone accept={ANY_ACCEPT} filter={isSheetFile} onFiles={(f) => { setItems((l) => [...l, ...f.map((file) => ({ id: uid(), file }))]); touch(); }} title="Drop the files you want to combine" hint="Two or more Excel or CSV files." icon="grid" compact={items.length > 0} />
+      {!items.length && <ExampleLink onClick={() => { setItems(["shop-a.xlsx", "shop-b.xlsx"].map((n) => ({ id: uid(), file: exampleFile(n) }))); touch(); }} />}
       {items.length > 0 && (
         <>
           <FileList items={items} onMove={(i, d) => { setItems((l) => moveItem(l, i, d)); touch(); }} onRemove={(i) => { setItems((l) => l.filter((_, k) => k !== i)); touch(); }} />
+          <RemoveAll onClick={() => { setItems([]); touch(); }} />
+          <FilePreview items={items} />
           <Panel title="How to combine">
             <div className="grid gap-4">
               <Segmented label="How to combine" value={mode} onChange={(v) => { setMode(v); touch(); }} options={[{ value: "sheets", label: "Every sheet in one workbook" }, { value: "stack", label: "Stack all rows in one sheet" }]} />
@@ -444,23 +483,34 @@ export function SplitExcel() {
   const job = useJob();
   const [chosen, setChosen] = useState(null);
   const [result, setResult] = useState(null);
+  const [look, setLook] = useState("0");
   const sheets = b.book?.sheets || [];
   const on = chosen || new Set(sheets.map((_, i) => i));
   const toggle = (i) => { const n = new Set(on); n.has(i) ? n.delete(i) : n.add(i); setChosen(n); setResult(null); };
+  // .xlsx and .xlsm are split part by part, so colours, borders and the rest stay. Older kinds are written anew.
+  const ext = /\.xlsm$/i.test(b.book?.file.name || "") ? "xlsm" : "xlsx", exact = /\.xls[xm]$/i.test(b.book?.file.name || "");
+  const shown = sheets[Number(look)] || sheets[0];
   const go = () => job.run(async () => {
-    const XLSX = await loadXlsx();
     const { file, wb } = b.book;
     const base = safeName(stem(file.name));
+    const source = exact ? await readBytes(file) : null, XLSX = exact ? null : await loadXlsx();
     const used = new Set();
     const files = [];
-    sheets.forEach((s, i) => {
-      if (!on.has(i)) return;
-      const nb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(nb, wb ? wb.Sheets[s.name] : sheetFromRows(XLSX, s.rows), uniqueSheetName(s.name));
-      files.push({ name: unique(`${base} - ${safeName(s.name)}.xlsx`, used), data: new Uint8Array(XLSX.write(nb, { bookType: "xlsx", type: "array", compression: true })) });
-    });
-    if (files.length === 1) setResult([{ name: files[0].name, blob: new Blob([files[0].data], { type: XLSX_MIME }) }]);
-    else setResult([{ name: `${base} sheets.zip`, blob: new Blob([makeZip(files)], { type: "application/zip" }), extra: `${files.length} files` }]);
+    let frozen = 0;
+    for (const [i, s] of sheets.entries()) {
+      if (!on.has(i)) continue;
+      let data;
+      if (exact) { const r = await splitSheet(new Uint8Array(source), s.name); data = r.data; frozen += r.frozen; }
+      else {
+        const nb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(nb, wb.Sheets[s.name], uniqueSheetName(s.name));
+        data = new Uint8Array(XLSX.write(nb, { bookType: "xlsx", type: "array", compression: true }));
+      }
+      files.push({ name: unique(`${base} - ${safeName(s.name)}.${ext}`, used), data });
+    }
+    const extra = frozen ? `${frozen} formula${frozen === 1 ? "" : "s"} reading another sheet kept as values` : "";
+    if (files.length === 1) setResult([{ name: files[0].name, blob: new Blob([files[0].data], { type: XLSX_MIME }), extra }]);
+    else setResult([{ name: `${base} sheets.zip`, blob: new Blob([makeZip(files)], { type: "application/zip" }), extra: [`${files.length} files`, extra].filter(Boolean).join(", ") }]);
   });
   return (
     <div className="grid gap-5">
@@ -468,6 +518,16 @@ export function SplitExcel() {
       {b.book && (
         <>
           <FileBar b={b} />
+          {!exact && <p className="card p-5 text-sm">This kind of file is written anew, so colours and borders are lost. To keep them, save it as .xlsx in Excel first.</p>}
+          {shown && (
+            <Fold>
+              <div className="grid gap-3">
+                <SheetPicker sheets={sheets} value={look} onChange={setLook} />
+                <SheetTable rows={shown.rows} label={`Preview of ${shown.name}`} />
+                <p className="text-muted text-xs">The preview shows the contents. Colours and borders are in the downloaded file.</p>
+              </div>
+            </Fold>
+          )}
           {sheets.length < 2 ? <p className="card p-5 text-sm">This workbook has only one sheet, so there is nothing to split.</p> : (
             <>
               <Panel title="Sheets to save">

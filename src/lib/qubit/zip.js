@@ -14,6 +14,7 @@ export function crc32(bytes) {
   return (crc ^ 0xffffffff) >>> 0;
 }
 
+// An entry already compressed (from another zip) can be given as { name, method, packed, size, crc } instead of data.
 // files: [{ name: string, data: Uint8Array }] -> Uint8Array (a valid .zip)
 export function makeZip(files) {
   const enc = new TextEncoder();
@@ -25,36 +26,37 @@ export function makeZip(files) {
   const date = ((Math.max(now.getFullYear(), 1980) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
   for (const f of files) {
     const name = enc.encode(f.name);
-    const crc = crc32(f.data);
-    const size = f.data.length;
+    const body = f.packed || f.data, method = f.method || 0;
+    const crc = f.packed ? f.crc : crc32(f.data);
+    const size = f.packed ? f.size : f.data.length;
     const head = new DataView(new ArrayBuffer(30));
     head.setUint32(0, 0x04034b50, true);
     head.setUint16(4, 20, true);
     head.setUint16(6, 0x0800, true); // UTF-8 names
-    head.setUint16(8, 0, true); // stored
+    head.setUint16(8, method, true); // 0 stored, 8 deflate
     head.setUint16(10, time, true);
     head.setUint16(12, date, true);
     head.setUint32(14, crc, true);
-    head.setUint32(18, size, true);
+    head.setUint32(18, body.length, true);
     head.setUint32(22, size, true);
     head.setUint16(26, name.length, true);
     head.setUint16(28, 0, true);
-    parts.push(new Uint8Array(head.buffer), name, f.data);
+    parts.push(new Uint8Array(head.buffer), name, body);
     const c = new DataView(new ArrayBuffer(46));
     c.setUint32(0, 0x02014b50, true);
     c.setUint16(4, 20, true);
     c.setUint16(6, 20, true);
     c.setUint16(8, 0x0800, true);
-    c.setUint16(10, 0, true);
+    c.setUint16(10, method, true);
     c.setUint16(12, time, true);
     c.setUint16(14, date, true);
     c.setUint32(16, crc, true);
-    c.setUint32(20, size, true);
+    c.setUint32(20, body.length, true);
     c.setUint32(24, size, true);
     c.setUint16(28, name.length, true);
     c.setUint32(42, offset, true);
     central.push(new Uint8Array(c.buffer), name);
-    offset += 30 + name.length + size;
+    offset += 30 + name.length + body.length;
   }
   const centralSize = central.reduce((n, p) => n + p.length, 0);
   const end = new DataView(new ArrayBuffer(22));
