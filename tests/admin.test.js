@@ -148,7 +148,7 @@ describe("the site around it", () => {
   it("serves /admin, keeps it out of search and never gives the address away", async () => {
     expect(pageRoute("/admin")).toEqual({ lang: "en", rewrite: "/en/admin" }); expect(pageRoute("/admin/").redirectPath).toBe("/admin");
     expect(metadata.robots).toEqual({ index: false, follow: false }); expect(Object.hasOwn(ALIASES, "admin")).toBe(false);
-    expect((await sitemap()).some((x) => x.url.includes("admin"))).toBe(false);
+    expect((await sitemap()).some((x) => /\/admin(\/|$)/.test(x.url))).toBe(false);
   });
   it("leaves switched-off tools out of a category and the search suggestions", () => {
     expect(headingsIn("pdf", ["merge-pdf"]).flatMap((g) => g.tools).some((t) => t.id === "merge-pdf")).toBe(false);

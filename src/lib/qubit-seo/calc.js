@@ -18,9 +18,13 @@ export function calcSeo(t) {
     `Read the ${first}. It updates as you type, and you can copy it.`,
   ];
   const faq = [
-    ...(d.x && d.x[0] ? [[`What does an example look like?`, `With ${d.x[0]}, you get ${d.x[1]}.`]] : []),
     ...(d.s ? [[`Can I find the ${low(d.s[0])} instead?`, `Yes. Under Solve for, choose ${list(d.s.map(low), "or")}, then enter the ${first} you want.`]] : []),
     ...(d.n ? [["What should I keep in mind?", d.n]] : []),
   ];
-  return { title, steps, faq, formula: d.f, where: d.f.length ? d.w.map(([k, l, u]) => [k, low(l), u === "$" ? "money" : u]) : [] };
+  const shown = d.f.filter((f) => !/\|\||&&|=>|\bundefined\b/.test(f)); // a formula that only makes sense as code is left out
+  const words = /^[^=]*[a-z]{4}[^=]* = .*[a-z]{3}/i.test(shown[0] || "") ? shown[0] : ""; // single letters mean nothing without the list under the formula
+  // The whole answer in a few plain sentences, for people in a hurry and for search and AI answers that quote a page.
+  const fact = /^([^.]*\babout [\d.,]+|The (formula|half-life|refractive index|resistivity) of )/.test(d.n || "") ? d.n : ""; // "Banana has about 89 kcal in 100 g" is what people came for, so it goes first
+  const answer = [fact || `${t.about.replace(/[.?!]?$/, ".")}`, d.x && d.x[0] && `With ${d.x[0]}, you get ${d.x[1]}.`, words && `The formula is ${words}.`].filter(Boolean).join(" ");
+  return { title, steps, faq, answer, formula: shown, where: shown.length ? d.w.map(([k, l, u]) => [k, low(l), u === "$" ? "money" : u]) : [] };
 }

@@ -1,0 +1,560 @@
+// Written by a script from a table of published values, one tool a line.
+@gardening.vegetables-and-herbs treePine #15803d
+tomato-plant-spacing|Tomato plant spacing|Find how many tomatoes fit in a bed|tomato-spacing how-far-apart-to-plant-tomatoes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 60; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*4
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 60 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 5
+cherry-tomato-plant-spacing|Cherry tomato plant spacing|Find how many cherry tomatoes fit in a bed|cherry-tomato-spacing how-far-apart-to-plant-cherry-tomatoes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 50; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*3
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 50 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 6
+pepper-plant-spacing|Pepper plant spacing|Find how many peppers fit in a bed|pepper-spacing how-far-apart-to-plant-peppers
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1.5
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 12
+chilli-plant-spacing|Chilli plant spacing|Find how many chillis fit in a bed|chilli-spacing how-far-apart-to-plant-chillis
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 40; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.5
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 40 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 14
+aubergine-plant-spacing|Aubergine plant spacing|Find how many aubergines fit in a bed|aubergine-spacing how-far-apart-to-plant-aubergines
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 60; r Between rows [cm] 75; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*2
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 60 cm between plants and 75 cm between rows is a common spacing. Small kinds can stand closer.
+? 10
+cucumber-plant-spacing|Cucumber plant spacing|Find how many cucumbers fit in a bed|cucumber-spacing how-far-apart-to-plant-cucumbers
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 120; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*3
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 120 cm between rows is a common spacing. Small kinds can stand closer.
+? 6
+courgette-plant-spacing|Courgette plant spacing|Find how many courgettes fit in a bed|courgette-spacing how-far-apart-to-plant-courgettes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 90; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*4
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 90 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 3
+pumpkin-plant-spacing|Pumpkin plant spacing|Find how many pumpkins fit in a bed|pumpkin-spacing how-far-apart-to-plant-pumpkins
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 150; r Between rows [cm] 180; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*8
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 150 cm between plants and 180 cm between rows is a common spacing. Small kinds can stand closer.
+? 2
+butternut-squash-plant-spacing|Butternut squash plant spacing|Find how many butternut squashes fit in a bed|butternut-squash-spacing how-far-apart-to-plant-butternut-squashes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 100; r Between rows [cm] 150; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*4
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 100 cm between plants and 150 cm between rows is a common spacing. Small kinds can stand closer.
+? 3
+watermelon-plant-spacing|Watermelon plant spacing|Find how many watermelons fit in a bed|watermelon-spacing how-far-apart-to-plant-watermelons
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 90; r Between rows [cm] 180; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*8
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 90 cm between plants and 180 cm between rows is a common spacing. Small kinds can stand closer.
+? 3
+melon-plant-spacing|Melon plant spacing|Find how many melons fit in a bed|melon-spacing how-far-apart-to-plant-melons
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 60; r Between rows [cm] 150; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*4
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 60 cm between plants and 150 cm between rows is a common spacing. Small kinds can stand closer.
+? 5
+potato-plant-spacing|Potato plant spacing|Find how many potatoes fit in a bed|potato-spacing how-far-apart-to-plant-potatoes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 30; r Between rows [cm] 75; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 30 cm between plants and 75 cm between rows is a common spacing. Small kinds can stand closer.
+? 20
+sweet-potato-plant-spacing|Sweet potato plant spacing|Find how many sweet potatoes fit in a bed|sweet-potato-spacing how-far-apart-to-plant-sweet-potatoes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 35; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 35 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 8
+carrot-plant-spacing|Carrot plant spacing|Find how many carrots fit in a bed|carrot-spacing how-far-apart-to-plant-carrots
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 5; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.08
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 5 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 300
+beetroot-plant-spacing|Beetroot plant spacing|Find how many beetroots fit in a bed|beetroot-spacing how-far-apart-to-plant-beetroots
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 10; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.15
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 10 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 150
+parsnip-plant-spacing|Parsnip plant spacing|Find how many parsnips fit in a bed|parsnip-spacing how-far-apart-to-plant-parsnips
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 15; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.2
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 15 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 100
+radish-plant-spacing|Radish plant spacing|Find how many radishes fit in a bed|radish-spacing how-far-apart-to-plant-radishes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 3; r Between rows [cm] 15; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.02
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 3 cm between plants and 15 cm between rows is a common spacing. Small kinds can stand closer.
+? 1000
+turnip-plant-spacing|Turnip plant spacing|Find how many turnips fit in a bed|turnip-spacing how-far-apart-to-plant-turnips
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 15; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.2
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 15 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 100
+swede-plant-spacing|Swede plant spacing|Find how many swedes fit in a bed|swede-spacing how-far-apart-to-plant-swedes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 23; r Between rows [cm] 40; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.8
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 23 cm between plants and 40 cm between rows is a common spacing. Small kinds can stand closer.
+? 39
+onion-plant-spacing|Onion plant spacing|Find how many onions fit in a bed|onion-spacing how-far-apart-to-plant-onions
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 10; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.15
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 10 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 150
+spring-onion-plant-spacing|Spring onion plant spacing|Find how many spring onions fit in a bed|spring-onion-spacing how-far-apart-to-plant-spring-onions
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 3; r Between rows [cm] 15; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.02
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 3 cm between plants and 15 cm between rows is a common spacing. Small kinds can stand closer.
+? 1000
+leek-plant-spacing|Leek plant spacing|Find how many leeks fit in a bed|leek-spacing how-far-apart-to-plant-leeks
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 15; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.25
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 15 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 100
+garlic-plant-spacing|Garlic plant spacing|Find how many garlic fit in a bed|garlic-spacing how-far-apart-to-plant-garlic
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 15; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.05
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 15 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 100
+shallot-plant-spacing|Shallot plant spacing|Find how many shallots fit in a bed|shallot-spacing how-far-apart-to-plant-shallots
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 15; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.15
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 15 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 100
+lettuce-plant-spacing|Lettuce plant spacing|Find how many lettuce fit in a bed|lettuce-spacing how-far-apart-to-plant-lettuce
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 25; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.3
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 25 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 60
+spinach-plant-spacing|Spinach plant spacing|Find how many spinach fit in a bed|spinach-spacing how-far-apart-to-plant-spinach
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 10; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 10 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 150
+kale-plant-spacing|Kale plant spacing|Find how many kale fit in a bed|kale-spacing how-far-apart-to-plant-kale
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 12
+chard-plant-spacing|Chard plant spacing|Find how many chard fit in a bed|chard-spacing how-far-apart-to-plant-chard
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 25; r Between rows [cm] 40; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.6
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 25 cm between plants and 40 cm between rows is a common spacing. Small kinds can stand closer.
+? 36
+cabbage-plant-spacing|Cabbage plant spacing|Find how many cabbages fit in a bed|cabbage-spacing how-far-apart-to-plant-cabbages
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1.5
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 12
+broccoli-plant-spacing|Broccoli plant spacing|Find how many broccolis fit in a bed|broccoli-spacing how-far-apart-to-plant-broccolis
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.6
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 12
+cauliflower-plant-spacing|Cauliflower plant spacing|Find how many cauliflowers fit in a bed|cauliflower-spacing how-far-apart-to-plant-cauliflowers
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 60; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.8
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 60 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 10
+brussels-sprout-plant-spacing|Brussels sprout plant spacing|Find how many Brussels sprouts fit in a bed|brussels-sprout-spacing how-far-apart-to-plant-brussels-sprouts
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 60; r Between rows [cm] 75; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 60 cm between plants and 75 cm between rows is a common spacing. Small kinds can stand closer.
+? 10
+pak-choi-plant-spacing|Pak choi plant spacing|Find how many pak chois fit in a bed|pak-choi-spacing how-far-apart-to-plant-pak-chois
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 20; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.25
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 20 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 75
+celery-plant-spacing|Celery plant spacing|Find how many celery fit in a bed|celery-spacing how-far-apart-to-plant-celery
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 25; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.6
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 25 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 60
+sweetcorn-plant-spacing|Sweetcorn plant spacing|Find how many sweetcorn fit in a bed|sweetcorn-spacing how-far-apart-to-plant-sweetcorn
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 35; r Between rows [cm] 45; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.3
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 35 cm between plants and 45 cm between rows is a common spacing. Small kinds can stand closer.
+? 24
+bush-bean-plant-spacing|Bush bean plant spacing|Find how many bush beans fit in a bed|bush-bean-spacing how-far-apart-to-plant-bush-beans
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 15; r Between rows [cm] 45; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.25
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 15 cm between plants and 45 cm between rows is a common spacing. Small kinds can stand closer.
+? 60
+runner-bean-plant-spacing|Runner bean plant spacing|Find how many runner beans fit in a bed|runner-bean-spacing how-far-apart-to-plant-runner-beans
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 20; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 20 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 30
+broad-bean-plant-spacing|Broad bean plant spacing|Find how many broad beans fit in a bed|broad-bean-spacing how-far-apart-to-plant-broad-beans
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 20; r Between rows [cm] 45; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.3
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 20 cm between plants and 45 cm between rows is a common spacing. Small kinds can stand closer.
+? 45
+pea-plant-spacing|Pea plant spacing|Find how many peas fit in a bed|pea-spacing how-far-apart-to-plant-peas
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 6; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.06
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 6 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 100
+okra-plant-spacing|Okra plant spacing|Find how many okra fit in a bed|okra-spacing how-far-apart-to-plant-okra
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 40; r Between rows [cm] 75; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.5
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 40 cm between plants and 75 cm between rows is a common spacing. Small kinds can stand closer.
+? 14
+artichoke-plant-spacing|Artichoke plant spacing|Find how many artichokes fit in a bed|artichoke-spacing how-far-apart-to-plant-artichokes
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 90; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 90 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 3
+asparagus-plant-spacing|Asparagus plant spacing|Find how many asparagus fit in a bed|asparagus-spacing how-far-apart-to-plant-asparagus
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 40; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.4
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 40 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 7
+rhubarb-plant-spacing|Rhubarb plant spacing|Find how many rhubarb fit in a bed|rhubarb-spacing how-far-apart-to-plant-rhubarb
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 90; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*2.5
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 90 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 3
+strawberry-plant-spacing|Strawberry plant spacing|Find how many strawberries fit in a bed|strawberry-spacing how-far-apart-to-plant-strawberries
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 40; r Between rows [cm] 75; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.4
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 40 cm between plants and 75 cm between rows is a common spacing. Small kinds can stand closer.
+? 14
+raspberry-plant-spacing|Raspberry plant spacing|Find how many raspberries fit in a bed|raspberry-spacing how-far-apart-to-plant-raspberries
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 180; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*1.2
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 180 cm between rows is a common spacing. Small kinds can stand closer.
+? 6
+blueberry-plant-spacing|Blueberry plant spacing|Find how many blueberries fit in a bed|blueberry-spacing how-far-apart-to-plant-blueberries
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 120; r Between rows [cm] 180; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*3
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 120 cm between plants and 180 cm between rows is a common spacing. Small kinds can stand closer.
+? 2
+blackcurrant-plant-spacing|Blackcurrant plant spacing|Find how many blackcurrants fit in a bed|blackcurrant-spacing how-far-apart-to-plant-blackcurrants
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 150; r Between rows [cm] 150; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*4
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 150 cm between plants and 150 cm between rows is a common spacing. Small kinds can stand closer.
+? 2
+basil-plant-spacing|Basil plant spacing|Find how many basil fit in a bed|basil-spacing how-far-apart-to-plant-basil
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 25; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.2
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 25 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 60
+parsley-plant-spacing|Parsley plant spacing|Find how many parsley fit in a bed|parsley-spacing how-far-apart-to-plant-parsley
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 20; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.2
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 20 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 75
+coriander-plant-spacing|Coriander plant spacing|Find how many coriander fit in a bed|coriander-spacing how-far-apart-to-plant-coriander
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 10; r Between rows [cm] 25; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.05
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 10 cm between plants and 25 cm between rows is a common spacing. Small kinds can stand closer.
+? 180
+rosemary-plant-spacing|Rosemary plant spacing|Find how many rosemary fit in a bed|rosemary-spacing how-far-apart-to-plant-rosemary
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 75; r Between rows [cm] 90; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.5
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 75 cm between plants and 90 cm between rows is a common spacing. Small kinds can stand closer.
+? 4
+lavender-plant-spacing|Lavender plant spacing|Find how many lavender fit in a bed|lavender-spacing how-far-apart-to-plant-lavender
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 60; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 60 cm between rows is a common spacing. Small kinds can stand closer.
+? 12
+sunflower-plant-spacing|Sunflower plant spacing|Find how many sunflowers fit in a bed|sunflower-spacing how-far-apart-to-plant-sunflowers
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 45; r Between rows [cm] 75; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.1
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 45 cm between plants and 75 cm between rows is a common spacing. Small kinds can stand closer.
+? 12
+tulip-plant-spacing|Tulip plant spacing|Find how many tulips fit in a bed|how-far-apart-to-plant-tulips
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 12; r Between rows [cm] 15; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 12 cm between plants and 15 cm between rows is a common spacing. Small kinds can stand closer.
+? 250
+marigold-plant-spacing|Marigold plant spacing|Find how many marigolds fit in a bed|marigold-spacing how-far-apart-to-plant-marigolds
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 25; r Between rows [cm] 30; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 25 cm between plants and 30 cm between rows is a common spacing. Small kinds can stand closer.
+? 60
+peanut-plant-spacing|Peanut plant spacing|Find how many peanuts fit in a bed|peanut-spacing how-far-apart-to-plant-peanuts
+l Bed length [cm] 300; w Bed width [cm] 150; s Between plants [cm] 20; r Between rows [cm] 75; x Extra seeds [%] 20
+: R = max(1,floor(w/r))
+: N = floor(l/s)*R
+P Plants = N
+Y Harvest in a good year, about [kg] = N*0.05
+O Rows = R
+S Seeds or plants to buy = ceil(N*(1+x/100))
+! 20 cm between plants and 75 cm between rows is a common spacing. Small kinds can stand closer.
+? 30

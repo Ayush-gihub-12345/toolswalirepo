@@ -1,0 +1,1587 @@
+// Written by a script from a table of published values, one tool a line.
+@calories-burned.at-home flame #dc2626
+calories-burned-mopping|Calories burned: mopping|Find the energy used by mopping for your weight and time|mopping-calories mopping-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-vacuuming|Calories burned: vacuuming|Find the energy used by vacuuming for your weight and time|vacuuming-calories vacuuming-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.3*w*t/60
+H In an hour [kcal] = 3.3*w
+W In a week [kcal] = 3.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.3
+! The MET value of 3.3 is an average for adults. How hard you go changes it.
+? 115.5
+calories-burned-washing-dishes|Calories burned: washing dishes|Find the energy used by washing dishes for your weight and time|washing-dishes-calories washing-dishes-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 1.8*w*t/60
+H In an hour [kcal] = 1.8*w
+W In a week [kcal] = 1.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(1.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(1.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 1.8
+! The MET value of 1.8 is an average for adults. How hard you go changes it.
+? 63
+calories-burned-cooking|Calories burned: cooking|Find the energy used by cooking for your weight and time|cooking-calories cooking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2*w*t/60
+H In an hour [kcal] = 2*w
+W In a week [kcal] = 2*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2
+! The MET value of 2 is an average for adults. How hard you go changes it.
+? 70
+calories-burned-ironing|Calories burned: ironing|Find the energy used by ironing for your weight and time|ironing-calories ironing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 1.8*w*t/60
+H In an hour [kcal] = 1.8*w
+W In a week [kcal] = 1.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(1.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(1.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 1.8
+! The MET value of 1.8 is an average for adults. How hard you go changes it.
+? 63
+calories-burned-making-the-bed|Calories burned: making the bed|Find the energy used by making the bed for your weight and time|making-the-bed-calories making-the-bed-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.3*w*t/60
+H In an hour [kcal] = 3.3*w
+W In a week [kcal] = 3.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.3
+! The MET value of 3.3 is an average for adults. How hard you go changes it.
+? 115.5
+calories-burned-cleaning-windows|Calories burned: cleaning windows|Find the energy used by cleaning windows for your weight and time|cleaning-windows-calories cleaning-windows-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.2*w*t/60
+H In an hour [kcal] = 3.2*w
+W In a week [kcal] = 3.2*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.2*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.2*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.2
+! The MET value of 3.2 is an average for adults. How hard you go changes it.
+? 112
+calories-burned-cleaning-the-house|Calories burned: cleaning the house|Find the energy used by cleaning the house for your weight and time|cleaning-the-house-calories cleaning-the-house-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.3*w*t/60
+H In an hour [kcal] = 3.3*w
+W In a week [kcal] = 3.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.3
+! The MET value of 3.3 is an average for adults. How hard you go changes it.
+? 115.5
+calories-burned-hanging-laundry|Calories burned: hanging laundry|Find the energy used by hanging laundry for your weight and time|hanging-laundry-calories hanging-laundry-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2*w*t/60
+H In an hour [kcal] = 2*w
+W In a week [kcal] = 2*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2
+! The MET value of 2 is an average for adults. How hard you go changes it.
+? 70
+calories-burned-washing-the-car|Calories burned: washing the car|Find the energy used by washing the car for your weight and time|washing-the-car-calories washing-the-car-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-mowing-the-lawn|Calories burned: mowing the lawn|Find the energy used by mowing the lawn for your weight and time|mowing-the-lawn-calories mowing-the-lawn-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.5*w*t/60
+H In an hour [kcal] = 5.5*w
+W In a week [kcal] = 5.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.5
+! The MET value of 5.5 is an average for adults. How hard you go changes it.
+? 192.5
+calories-burned-raking-leaves|Calories burned: raking leaves|Find the energy used by raking leaves for your weight and time|raking-leaves-calories raking-leaves-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.8*w*t/60
+H In an hour [kcal] = 3.8*w
+W In a week [kcal] = 3.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.8
+! The MET value of 3.8 is an average for adults. How hard you go changes it.
+? 133
+calories-burned-digging-the-garden|Calories burned: digging the garden|Find the energy used by digging the garden for your weight and time|digging-the-garden-calories digging-the-garden-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-weeding|Calories burned: weeding|Find the energy used by weeding for your weight and time|weeding-calories weeding-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-planting|Calories burned: planting|Find the energy used by planting for your weight and time|planting-calories planting-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.3*w*t/60
+H In an hour [kcal] = 4.3*w
+W In a week [kcal] = 4.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.3
+! The MET value of 4.3 is an average for adults. How hard you go changes it.
+? 150.5
+calories-burned-chopping-wood|Calories burned: chopping wood|Find the energy used by chopping wood for your weight and time|chopping-wood-calories chopping-wood-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6.3*w*t/60
+H In an hour [kcal] = 6.3*w
+W In a week [kcal] = 6.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6.3
+! The MET value of 6.3 is an average for adults. How hard you go changes it.
+? 220.5
+calories-burned-painting-walls|Calories burned: painting walls|Find the energy used by painting walls for your weight and time|painting-walls-calories painting-walls-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.3*w*t/60
+H In an hour [kcal] = 3.3*w
+W In a week [kcal] = 3.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.3
+! The MET value of 3.3 is an average for adults. How hard you go changes it.
+? 115.5
+calories-burned-moving-furniture|Calories burned: moving furniture|Find the energy used by moving furniture for your weight and time|moving-furniture-calories moving-furniture-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.8*w*t/60
+H In an hour [kcal] = 5.8*w
+W In a week [kcal] = 5.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.8
+! The MET value of 5.8 is an average for adults. How hard you go changes it.
+? 203
+calories-burned-carrying-boxes-upstairs|Calories burned: carrying boxes upstairs|Find the energy used by carrying boxes upstairs for your weight and time|carrying-boxes-upstairs-calories carrying-boxes-upstairs-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 9*w*t/60
+H In an hour [kcal] = 9*w
+W In a week [kcal] = 9*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(9*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(9*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 9
+! The MET value of 9 is an average for adults. How hard you go changes it.
+? 315
+calories-burned-carrying-a-baby|Calories burned: carrying a baby|Find the energy used by carrying a baby for your weight and time|carrying-a-baby-calories carrying-a-baby-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.5*w*t/60
+H In an hour [kcal] = 2.5*w
+W In a week [kcal] = 2.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.5
+! The MET value of 2.5 is an average for adults. How hard you go changes it.
+? 87.5
+calories-burned-playing-with-children|Calories burned: playing with children|Find the energy used by playing with children for your weight and time|playing-with-children-calories playing-with-children-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.8*w*t/60
+H In an hour [kcal] = 5.8*w
+W In a week [kcal] = 5.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.8
+! The MET value of 5.8 is an average for adults. How hard you go changes it.
+? 203
+calories-burned-grocery-shopping|Calories burned: grocery shopping|Find the energy used by grocery shopping for your weight and time|grocery-shopping-calories grocery-shopping-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.3*w*t/60
+H In an hour [kcal] = 2.3*w
+W In a week [kcal] = 2.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.3
+! The MET value of 2.3 is an average for adults. How hard you go changes it.
+? 80.5
+calories-burned-sitting|Calories burned: sitting|Find the energy used by sitting for your weight and time|sitting-calories sitting-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 1.3*w*t/60
+H In an hour [kcal] = 1.3*w
+W In a week [kcal] = 1.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(1.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(1.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 1.3
+! The MET value of 1.3 is an average for adults. How hard you go changes it.
+? 45.5
+calories-burned-sleeping|Calories burned: sleeping|Find the energy used by sleeping for your weight and time|sleeping-calories sleeping-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 0.95*w*t/60
+H In an hour [kcal] = 0.95*w
+W In a week [kcal] = 0.95*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(0.95*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(0.95*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 0.95
+! The MET value of 0.95 is an average for adults. How hard you go changes it.
+? 33.25
+calories-burned-reading|Calories burned: reading|Find the energy used by reading for your weight and time|reading-calories reading-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 1.3*w*t/60
+H In an hour [kcal] = 1.3*w
+W In a week [kcal] = 1.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(1.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(1.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 1.3
+! The MET value of 1.3 is an average for adults. How hard you go changes it.
+? 45.5
+calories-burned-typing-at-a-desk|Calories burned: typing at a desk|Find the energy used by typing at a desk for your weight and time|typing-at-a-desk-calories typing-at-a-desk-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 1.3*w*t/60
+H In an hour [kcal] = 1.3*w
+W In a week [kcal] = 1.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(1.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(1.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 1.3
+! The MET value of 1.3 is an average for adults. How hard you go changes it.
+? 45.5
+calories-burned-laughing-and-talking|Calories burned: laughing and talking|Find the energy used by laughing and talking for your weight and time|laughing-and-talking-calories laughing-and-talking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 1.5*w*t/60
+H In an hour [kcal] = 1.5*w
+W In a week [kcal] = 1.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(1.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(1.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 1.5
+! The MET value of 1.5 is an average for adults. How hard you go changes it.
+? 52.5
+calories-burned-driving|Calories burned: driving|Find the energy used by driving for your weight and time|driving-calories driving-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2*w*t/60
+H In an hour [kcal] = 2*w
+W In a week [kcal] = 2*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2
+! The MET value of 2 is an average for adults. How hard you go changes it.
+? 70
+calories-burned-fishing|Calories burned: fishing|Find the energy used by fishing for your weight and time|fishing-calories fishing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-playing-piano|Calories burned: playing piano|Find the energy used by playing piano for your weight and time|playing-piano-calories playing-piano-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.3*w*t/60
+H In an hour [kcal] = 2.3*w
+W In a week [kcal] = 2.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.3
+! The MET value of 2.3 is an average for adults. How hard you go changes it.
+? 80.5
+calories-burned-playing-guitar|Calories burned: playing guitar|Find the energy used by playing guitar for your weight and time|playing-guitar-calories playing-guitar-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2*w*t/60
+H In an hour [kcal] = 2*w
+W In a week [kcal] = 2*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2
+! The MET value of 2 is an average for adults. How hard you go changes it.
+? 70
+calories-burned-playing-drums|Calories burned: playing drums|Find the energy used by playing drums for your weight and time|playing-drums-calories playing-drums-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.8*w*t/60
+H In an hour [kcal] = 3.8*w
+W In a week [kcal] = 3.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.8
+! The MET value of 3.8 is an average for adults. How hard you go changes it.
+? 133
+@calories-burned.gym flame #7c3aed
+calories-burned-yoga|Calories burned: yoga|Find the energy used by yoga for your weight and time|yoga-calories yoga-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.5*w*t/60
+H In an hour [kcal] = 2.5*w
+W In a week [kcal] = 2.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.5
+! The MET value of 2.5 is an average for adults. How hard you go changes it.
+? 87.5
+calories-burned-power-yoga|Calories burned: power yoga|Find the energy used by power yoga for your weight and time|power-yoga-calories power-yoga-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4*w*t/60
+H In an hour [kcal] = 4*w
+W In a week [kcal] = 4*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4
+! The MET value of 4 is an average for adults. How hard you go changes it.
+? 140
+calories-burned-pilates|Calories burned: pilates|Find the energy used by pilates for your weight and time|pilates-calories pilates-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3*w*t/60
+H In an hour [kcal] = 3*w
+W In a week [kcal] = 3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3
+! The MET value of 3 is an average for adults. How hard you go changes it.
+? 105
+calories-burned-stretching|Calories burned: stretching|Find the energy used by stretching for your weight and time|stretching-calories stretching-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.3*w*t/60
+H In an hour [kcal] = 2.3*w
+W In a week [kcal] = 2.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.3
+! The MET value of 2.3 is an average for adults. How hard you go changes it.
+? 80.5
+calories-burned-tai-chi|Calories burned: tai chi|Find the energy used by tai chi for your weight and time|tai-chi-calories tai-chi-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3*w*t/60
+H In an hour [kcal] = 3*w
+W In a week [kcal] = 3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3
+! The MET value of 3 is an average for adults. How hard you go changes it.
+? 105
+calories-burned-aerobics|Calories burned: aerobics|Find the energy used by aerobics for your weight and time|aerobics-calories aerobics-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.3*w*t/60
+H In an hour [kcal] = 7.3*w
+W In a week [kcal] = 7.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.3
+! The MET value of 7.3 is an average for adults. How hard you go changes it.
+? 255.5
+calories-burned-low-impact-aerobics|Calories burned: low impact aerobics|Find the energy used by low impact aerobics for your weight and time|low-impact-aerobics-calories low-impact-aerobics-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-step-aerobics|Calories burned: step aerobics|Find the energy used by step aerobics for your weight and time|step-aerobics-calories step-aerobics-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.5*w*t/60
+H In an hour [kcal] = 7.5*w
+W In a week [kcal] = 7.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.5
+! The MET value of 7.5 is an average for adults. How hard you go changes it.
+? 262.5
+calories-burned-water-aerobics|Calories burned: water aerobics|Find the energy used by water aerobics for your weight and time|water-aerobics-calories water-aerobics-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.3*w*t/60
+H In an hour [kcal] = 5.3*w
+W In a week [kcal] = 5.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.3
+! The MET value of 5.3 is an average for adults. How hard you go changes it.
+? 185.5
+calories-burned-zumba|Calories burned: zumba|Find the energy used by zumba for your weight and time|zumba-calories zumba-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6.5*w*t/60
+H In an hour [kcal] = 6.5*w
+W In a week [kcal] = 6.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6.5
+! The MET value of 6.5 is an average for adults. How hard you go changes it.
+? 227.5
+calories-burned-spinning|Calories burned: spinning|Find the energy used by spinning for your weight and time|spinning-calories spinning-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8.5*w*t/60
+H In an hour [kcal] = 8.5*w
+W In a week [kcal] = 8.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8.5
+! The MET value of 8.5 is an average for adults. How hard you go changes it.
+? 297.5
+calories-burned-rowing-machine|Calories burned: rowing machine|Find the energy used by rowing machine for your weight and time|rowing-machine-calories rowing-machine-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-circuit-training|Calories burned: circuit training|Find the energy used by circuit training for your weight and time|circuit-training-calories circuit-training-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.2*w*t/60
+H In an hour [kcal] = 7.2*w
+W In a week [kcal] = 7.2*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.2*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.2*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.2
+! The MET value of 7.2 is an average for adults. How hard you go changes it.
+? 252
+calories-burned-hiit|Calories burned: HIIT|Find the energy used by HIIT for your weight and time|hiit-calories hiit-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-kettlebells|Calories burned: kettlebells|Find the energy used by kettlebells for your weight and time|kettlebells-calories kettlebells-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 9.8*w*t/60
+H In an hour [kcal] = 9.8*w
+W In a week [kcal] = 9.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(9.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(9.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 9.8
+! The MET value of 9.8 is an average for adults. How hard you go changes it.
+? 343
+calories-burned-push-ups|Calories burned: push-ups|Find the energy used by push-ups for your weight and time|push-ups-calories push-ups-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.8*w*t/60
+H In an hour [kcal] = 3.8*w
+W In a week [kcal] = 3.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.8
+! The MET value of 3.8 is an average for adults. How hard you go changes it.
+? 133
+calories-burned-sit-ups|Calories burned: sit-ups|Find the energy used by sit-ups for your weight and time|sit-ups-calories sit-ups-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.8*w*t/60
+H In an hour [kcal] = 3.8*w
+W In a week [kcal] = 3.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.8
+! The MET value of 3.8 is an average for adults. How hard you go changes it.
+? 133
+calories-burned-pull-ups|Calories burned: pull-ups|Find the energy used by pull-ups for your weight and time|pull-ups-calories pull-ups-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-squats|Calories burned: squats|Find the energy used by squats for your weight and time|squats-calories squats-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-lunges|Calories burned: lunges|Find the energy used by lunges for your weight and time|lunges-calories lunges-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.8*w*t/60
+H In an hour [kcal] = 3.8*w
+W In a week [kcal] = 3.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.8
+! The MET value of 3.8 is an average for adults. How hard you go changes it.
+? 133
+calories-burned-plank|Calories burned: plank|Find the energy used by plank for your weight and time|plank-calories plank-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.8*w*t/60
+H In an hour [kcal] = 2.8*w
+W In a week [kcal] = 2.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.8
+! The MET value of 2.8 is an average for adults. How hard you go changes it.
+? 98
+calories-burned-jumping-jacks|Calories burned: jumping jacks|Find the energy used by jumping jacks for your weight and time|jumping-jacks-calories jumping-jacks-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-battle-ropes|Calories burned: battle ropes|Find the energy used by battle ropes for your weight and time|battle-ropes-calories battle-ropes-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 10.3*w*t/60
+H In an hour [kcal] = 10.3*w
+W In a week [kcal] = 10.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(10.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(10.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 10.3
+! The MET value of 10.3 is an average for adults. How hard you go changes it.
+? 360.5
+calories-burned-boxing-with-a-punching-bag|Calories burned: boxing with a punching bag|Find the energy used by boxing with a punching bag for your weight and time|boxing-with-a-punching-bag-calories boxing-with-a-punching-bag-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.5*w*t/60
+H In an hour [kcal] = 5.5*w
+W In a week [kcal] = 5.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.5
+! The MET value of 5.5 is an average for adults. How hard you go changes it.
+? 192.5
+calories-burned-treadmill-desk-walking|Calories burned: treadmill desk walking|Find the energy used by treadmill desk walking for your weight and time|treadmill-desk-walking-calories treadmill-desk-walking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.8*w*t/60
+H In an hour [kcal] = 2.8*w
+W In a week [kcal] = 2.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.8
+! The MET value of 2.8 is an average for adults. How hard you go changes it.
+? 98
+calories-burned-ski-machine|Calories burned: ski machine|Find the energy used by ski machine for your weight and time|ski-machine-calories ski-machine-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6.8*w*t/60
+H In an hour [kcal] = 6.8*w
+W In a week [kcal] = 6.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6.8
+! The MET value of 6.8 is an average for adults. How hard you go changes it.
+? 238
+calories-burned-skipping-slowly|Calories burned: skipping slowly|Find the energy used by skipping slowly for your weight and time|skipping-slowly-calories skipping-slowly-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8.8*w*t/60
+H In an hour [kcal] = 8.8*w
+W In a week [kcal] = 8.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8.8
+! The MET value of 8.8 is an average for adults. How hard you go changes it.
+? 308
+@calories-burned.sports-and-games flame #0891b2
+calories-burned-tennis|Calories burned: tennis|Find the energy used by tennis for your weight and time|tennis-calories tennis-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.3*w*t/60
+H In an hour [kcal] = 7.3*w
+W In a week [kcal] = 7.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.3
+! The MET value of 7.3 is an average for adults. How hard you go changes it.
+? 255.5
+calories-burned-doubles-tennis|Calories burned: doubles tennis|Find the energy used by doubles tennis for your weight and time|doubles-tennis-calories doubles-tennis-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6*w*t/60
+H In an hour [kcal] = 6*w
+W In a week [kcal] = 6*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6
+! The MET value of 6 is an average for adults. How hard you go changes it.
+? 210
+calories-burned-table-tennis|Calories burned: table tennis|Find the energy used by table tennis for your weight and time|table-tennis-calories table-tennis-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4*w*t/60
+H In an hour [kcal] = 4*w
+W In a week [kcal] = 4*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4
+! The MET value of 4 is an average for adults. How hard you go changes it.
+? 140
+calories-burned-badminton|Calories burned: badminton|Find the energy used by badminton for your weight and time|badminton-calories badminton-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.5*w*t/60
+H In an hour [kcal] = 5.5*w
+W In a week [kcal] = 5.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.5
+! The MET value of 5.5 is an average for adults. How hard you go changes it.
+? 192.5
+calories-burned-squash|Calories burned: squash|Find the energy used by squash for your weight and time|squash-calories squash-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.3*w*t/60
+H In an hour [kcal] = 7.3*w
+W In a week [kcal] = 7.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.3
+! The MET value of 7.3 is an average for adults. How hard you go changes it.
+? 255.5
+calories-burned-racquetball|Calories burned: racquetball|Find the energy used by racquetball for your weight and time|racquetball-calories racquetball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-pickleball|Calories burned: pickleball|Find the energy used by pickleball for your weight and time|pickleball-calories pickleball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.1*w*t/60
+H In an hour [kcal] = 4.1*w
+W In a week [kcal] = 4.1*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.1*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.1*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.1
+! The MET value of 4.1 is an average for adults. How hard you go changes it.
+? 143.5
+calories-burned-basketball|Calories burned: basketball|Find the energy used by basketball for your weight and time|basketball-calories basketball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6.5*w*t/60
+H In an hour [kcal] = 6.5*w
+W In a week [kcal] = 6.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6.5
+! The MET value of 6.5 is an average for adults. How hard you go changes it.
+? 227.5
+calories-burned-volleyball|Calories burned: volleyball|Find the energy used by volleyball for your weight and time|volleyball-calories volleyball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4*w*t/60
+H In an hour [kcal] = 4*w
+W In a week [kcal] = 4*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4
+! The MET value of 4 is an average for adults. How hard you go changes it.
+? 140
+calories-burned-beach-volleyball|Calories burned: beach volleyball|Find the energy used by beach volleyball for your weight and time|beach-volleyball-calories beach-volleyball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-football-soccer|Calories burned: football (soccer)|Find the energy used by football (soccer) for your weight and time|football-soccer-calories football-soccer-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-american-football|Calories burned: american football|Find the energy used by american football for your weight and time|american-football-calories american-football-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-rugby|Calories burned: rugby|Find the energy used by rugby for your weight and time|rugby-calories rugby-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8.3*w*t/60
+H In an hour [kcal] = 8.3*w
+W In a week [kcal] = 8.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8.3
+! The MET value of 8.3 is an average for adults. How hard you go changes it.
+? 290.5
+calories-burned-baseball|Calories burned: baseball|Find the energy used by baseball for your weight and time|baseball-calories baseball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-softball|Calories burned: softball|Find the energy used by softball for your weight and time|softball-calories softball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-cricket|Calories burned: cricket|Find the energy used by cricket for your weight and time|cricket-calories cricket-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.8*w*t/60
+H In an hour [kcal] = 4.8*w
+W In a week [kcal] = 4.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.8
+! The MET value of 4.8 is an average for adults. How hard you go changes it.
+? 168
+calories-burned-hockey|Calories burned: hockey|Find the energy used by hockey for your weight and time|hockey-calories hockey-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.8*w*t/60
+H In an hour [kcal] = 7.8*w
+W In a week [kcal] = 7.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.8
+! The MET value of 7.8 is an average for adults. How hard you go changes it.
+? 273
+calories-burned-ice-hockey|Calories burned: ice hockey|Find the energy used by ice hockey for your weight and time|ice-hockey-calories ice-hockey-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-lacrosse|Calories burned: lacrosse|Find the energy used by lacrosse for your weight and time|lacrosse-calories lacrosse-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-handball|Calories burned: handball|Find the energy used by handball for your weight and time|handball-calories handball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 12*w*t/60
+H In an hour [kcal] = 12*w
+W In a week [kcal] = 12*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(12*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(12*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 12
+! The MET value of 12 is an average for adults. How hard you go changes it.
+? 420
+calories-burned-water-polo|Calories burned: water polo|Find the energy used by water polo for your weight and time|water-polo-calories water-polo-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 10*w*t/60
+H In an hour [kcal] = 10*w
+W In a week [kcal] = 10*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(10*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(10*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 10
+! The MET value of 10 is an average for adults. How hard you go changes it.
+? 350
+calories-burned-golf-with-a-cart|Calories burned: golf with a cart|Find the energy used by golf with a cart for your weight and time|golf-with-a-cart-calories golf-with-a-cart-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-golf-carrying-clubs|Calories burned: golf carrying clubs|Find the energy used by golf carrying clubs for your weight and time|golf-carrying-clubs-calories golf-carrying-clubs-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.3*w*t/60
+H In an hour [kcal] = 4.3*w
+W In a week [kcal] = 4.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.3
+! The MET value of 4.3 is an average for adults. How hard you go changes it.
+? 150.5
+calories-burned-mini-golf|Calories burned: mini golf|Find the energy used by mini golf for your weight and time|mini-golf-calories mini-golf-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3*w*t/60
+H In an hour [kcal] = 3*w
+W In a week [kcal] = 3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3
+! The MET value of 3 is an average for adults. How hard you go changes it.
+? 105
+calories-burned-bowling|Calories burned: bowling|Find the energy used by bowling for your weight and time|bowling-calories bowling-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.8*w*t/60
+H In an hour [kcal] = 3.8*w
+W In a week [kcal] = 3.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.8
+! The MET value of 3.8 is an average for adults. How hard you go changes it.
+? 133
+calories-burned-darts|Calories burned: darts|Find the energy used by darts for your weight and time|darts-calories darts-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.5*w*t/60
+H In an hour [kcal] = 2.5*w
+W In a week [kcal] = 2.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.5
+! The MET value of 2.5 is an average for adults. How hard you go changes it.
+? 87.5
+calories-burned-pool-and-billiards|Calories burned: pool and billiards|Find the energy used by pool and billiards for your weight and time|pool-and-billiards-calories pool-and-billiards-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.5*w*t/60
+H In an hour [kcal] = 2.5*w
+W In a week [kcal] = 2.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.5
+! The MET value of 2.5 is an average for adults. How hard you go changes it.
+? 87.5
+calories-burned-frisbee|Calories burned: Frisbee|Find the energy used by Frisbee for your weight and time|frisbee-calories frisbee-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3*w*t/60
+H In an hour [kcal] = 3*w
+W In a week [kcal] = 3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3
+! The MET value of 3 is an average for adults. How hard you go changes it.
+? 105
+calories-burned-ultimate-frisbee|Calories burned: ultimate frisbee|Find the energy used by ultimate frisbee for your weight and time|ultimate-frisbee-calories ultimate-frisbee-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-boxing-sparring|Calories burned: boxing sparring|Find the energy used by boxing sparring for your weight and time|boxing-sparring-calories boxing-sparring-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.8*w*t/60
+H In an hour [kcal] = 7.8*w
+W In a week [kcal] = 7.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.8
+! The MET value of 7.8 is an average for adults. How hard you go changes it.
+? 273
+calories-burned-boxing-in-a-ring|Calories burned: boxing in a ring|Find the energy used by boxing in a ring for your weight and time|boxing-in-a-ring-calories boxing-in-a-ring-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 12.8*w*t/60
+H In an hour [kcal] = 12.8*w
+W In a week [kcal] = 12.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(12.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(12.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 12.8
+! The MET value of 12.8 is an average for adults. How hard you go changes it.
+? 448
+calories-burned-judo-and-karate|Calories burned: judo and karate|Find the energy used by judo and karate for your weight and time|judo-and-karate-calories judo-and-karate-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 10.3*w*t/60
+H In an hour [kcal] = 10.3*w
+W In a week [kcal] = 10.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(10.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(10.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 10.3
+! The MET value of 10.3 is an average for adults. How hard you go changes it.
+? 360.5
+calories-burned-wrestling|Calories burned: wrestling|Find the energy used by wrestling for your weight and time|wrestling-calories wrestling-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6*w*t/60
+H In an hour [kcal] = 6*w
+W In a week [kcal] = 6*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6
+! The MET value of 6 is an average for adults. How hard you go changes it.
+? 210
+calories-burned-fencing|Calories burned: fencing|Find the energy used by fencing for your weight and time|fencing-calories fencing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6*w*t/60
+H In an hour [kcal] = 6*w
+W In a week [kcal] = 6*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6
+! The MET value of 6 is an average for adults. How hard you go changes it.
+? 210
+calories-burned-archery|Calories burned: archery|Find the energy used by archery for your weight and time|archery-calories archery-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.3*w*t/60
+H In an hour [kcal] = 4.3*w
+W In a week [kcal] = 4.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.3
+! The MET value of 4.3 is an average for adults. How hard you go changes it.
+? 150.5
+calories-burned-gymnastics|Calories burned: gymnastics|Find the energy used by gymnastics for your weight and time|gymnastics-calories gymnastics-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.8*w*t/60
+H In an hour [kcal] = 3.8*w
+W In a week [kcal] = 3.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.8
+! The MET value of 3.8 is an average for adults. How hard you go changes it.
+? 133
+calories-burned-trampoline|Calories burned: trampoline|Find the energy used by trampoline for your weight and time|trampoline-calories trampoline-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-horse-riding|Calories burned: horse riding|Find the energy used by horse riding for your weight and time|horse-riding-calories horse-riding-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.5*w*t/60
+H In an hour [kcal] = 5.5*w
+W In a week [kcal] = 5.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.5
+! The MET value of 5.5 is an average for adults. How hard you go changes it.
+? 192.5
+calories-burned-dodgeball|Calories burned: dodgeball|Find the energy used by dodgeball for your weight and time|dodgeball-calories dodgeball-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+@calories-burned.outdoors flame #be185d
+calories-burned-hiking|Calories burned: hiking|Find the energy used by hiking for your weight and time|hiking-calories hiking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.3*w*t/60
+H In an hour [kcal] = 5.3*w
+W In a week [kcal] = 5.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.3
+! The MET value of 5.3 is an average for adults. How hard you go changes it.
+? 185.5
+calories-burned-hiking-with-a-heavy-pack|Calories burned: hiking with a heavy pack|Find the energy used by hiking with a heavy pack for your weight and time|hiking-with-a-heavy-pack-calories hiking-with-a-heavy-pack-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.8*w*t/60
+H In an hour [kcal] = 7.8*w
+W In a week [kcal] = 7.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.8
+! The MET value of 7.8 is an average for adults. How hard you go changes it.
+? 273
+calories-burned-rock-climbing|Calories burned: rock climbing|Find the energy used by rock climbing for your weight and time|rock-climbing-calories rock-climbing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-mountain-biking|Calories burned: mountain biking|Find the energy used by mountain biking for your weight and time|mountain-biking-calories mountain-biking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8.5*w*t/60
+H In an hour [kcal] = 8.5*w
+W In a week [kcal] = 8.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8.5
+! The MET value of 8.5 is an average for adults. How hard you go changes it.
+? 297.5
+calories-burned-bmx|Calories burned: BMX|Find the energy used by BMX for your weight and time|bmx-calories bmx-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8.5*w*t/60
+H In an hour [kcal] = 8.5*w
+W In a week [kcal] = 8.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8.5
+! The MET value of 8.5 is an average for adults. How hard you go changes it.
+? 297.5
+calories-burned-skateboarding|Calories burned: skateboarding|Find the energy used by skateboarding for your weight and time|skateboarding-calories skateboarding-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-rollerblading|Calories burned: rollerblading|Find the energy used by rollerblading for your weight and time|rollerblading-calories rollerblading-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-ice-skating|Calories burned: ice skating|Find the energy used by ice skating for your weight and time|ice-skating-calories ice-skating-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-downhill-skiing|Calories burned: downhill skiing|Find the energy used by downhill skiing for your weight and time|downhill-skiing-calories downhill-skiing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.3*w*t/60
+H In an hour [kcal] = 5.3*w
+W In a week [kcal] = 5.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.3
+! The MET value of 5.3 is an average for adults. How hard you go changes it.
+? 185.5
+calories-burned-cross-country-skiing|Calories burned: cross-country skiing|Find the energy used by cross-country skiing for your weight and time|cross-country-skiing-calories cross-country-skiing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 9*w*t/60
+H In an hour [kcal] = 9*w
+W In a week [kcal] = 9*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(9*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(9*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 9
+! The MET value of 9 is an average for adults. How hard you go changes it.
+? 315
+calories-burned-snowboarding|Calories burned: snowboarding|Find the energy used by snowboarding for your weight and time|snowboarding-calories snowboarding-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.3*w*t/60
+H In an hour [kcal] = 5.3*w
+W In a week [kcal] = 5.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.3
+! The MET value of 5.3 is an average for adults. How hard you go changes it.
+? 185.5
+calories-burned-snowshoeing|Calories burned: snowshoeing|Find the energy used by snowshoeing for your weight and time|snowshoeing-calories snowshoeing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.3*w*t/60
+H In an hour [kcal] = 5.3*w
+W In a week [kcal] = 5.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.3
+! The MET value of 5.3 is an average for adults. How hard you go changes it.
+? 185.5
+calories-burned-sledding|Calories burned: sledding|Find the energy used by sledding for your weight and time|sledding-calories sledding-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-surfing|Calories burned: surfing|Find the energy used by surfing for your weight and time|surfing-calories surfing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3*w*t/60
+H In an hour [kcal] = 3*w
+W In a week [kcal] = 3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3
+! The MET value of 3 is an average for adults. How hard you go changes it.
+? 105
+calories-burned-kayaking|Calories burned: kayaking|Find the energy used by kayaking for your weight and time|kayaking-calories kayaking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-canoeing|Calories burned: canoeing|Find the energy used by canoeing for your weight and time|canoeing-calories canoeing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-rowing-a-boat|Calories burned: rowing a boat|Find the energy used by rowing a boat for your weight and time|rowing-a-boat-calories rowing-a-boat-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.8*w*t/60
+H In an hour [kcal] = 5.8*w
+W In a week [kcal] = 5.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.8
+! The MET value of 5.8 is an average for adults. How hard you go changes it.
+? 203
+calories-burned-sailing|Calories burned: sailing|Find the energy used by sailing for your weight and time|sailing-calories sailing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3*w*t/60
+H In an hour [kcal] = 3*w
+W In a week [kcal] = 3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3
+! The MET value of 3 is an average for adults. How hard you go changes it.
+? 105
+calories-burned-windsurfing|Calories burned: windsurfing|Find the energy used by windsurfing for your weight and time|windsurfing-calories windsurfing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-water-skiing|Calories burned: water skiing|Find the energy used by water skiing for your weight and time|water-skiing-calories water-skiing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6*w*t/60
+H In an hour [kcal] = 6*w
+W In a week [kcal] = 6*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6
+! The MET value of 6 is an average for adults. How hard you go changes it.
+? 210
+calories-burned-snorkelling|Calories burned: snorkelling|Find the energy used by snorkelling for your weight and time|snorkelling-calories snorkelling-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-scuba-diving|Calories burned: scuba diving|Find the energy used by scuba diving for your weight and time|scuba-diving-calories scuba-diving-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-treading-water|Calories burned: treading water|Find the energy used by treading water for your weight and time|treading-water-calories treading-water-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-orienteering|Calories burned: orienteering|Find the energy used by orienteering for your weight and time|orienteering-calories orienteering-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 9*w*t/60
+H In an hour [kcal] = 9*w
+W In a week [kcal] = 9*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(9*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(9*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 9
+! The MET value of 9 is an average for adults. How hard you go changes it.
+? 315
+calories-burned-nordic-walking|Calories burned: Nordic walking|Find the energy used by Nordic walking for your weight and time|nordic-walking-calories nordic-walking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.8*w*t/60
+H In an hour [kcal] = 4.8*w
+W In a week [kcal] = 4.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.8
+! The MET value of 4.8 is an average for adults. How hard you go changes it.
+? 168
+calories-burned-backpacking|Calories burned: backpacking|Find the energy used by backpacking for your weight and time|backpacking-calories backpacking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-hunting|Calories burned: hunting|Find the energy used by hunting for your weight and time|hunting-calories hunting-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-camping|Calories burned: camping|Find the energy used by camping for your weight and time|camping-calories camping-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.5*w*t/60
+H In an hour [kcal] = 2.5*w
+W In a week [kcal] = 2.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.5
+! The MET value of 2.5 is an average for adults. How hard you go changes it.
+? 87.5
+@calories-burned.running-swimming-and-cycling flame #4338ca
+calories-burned-jogging|Calories burned: jogging|Find the energy used by jogging for your weight and time|jogging-calories jogging-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7*w*t/60
+H In an hour [kcal] = 7*w
+W In a week [kcal] = 7*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7
+! The MET value of 7 is an average for adults. How hard you go changes it.
+? 245
+calories-burned-running-at-8-km-h|Calories burned: running at 8 km/h|Find the energy used by running at 8 km/h for your weight and time|running-at-8-km-h-calories running-at-8-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8.3*w*t/60
+H In an hour [kcal] = 8.3*w
+W In a week [kcal] = 8.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8.3
+! The MET value of 8.3 is an average for adults. How hard you go changes it.
+? 290.5
+calories-burned-running-at-9-7-km-h|Calories burned: running at 9.7 km/h|Find the energy used by running at 9.7 km/h for your weight and time|running-at-9-7-km-h-calories running-at-9-7-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 9.8*w*t/60
+H In an hour [kcal] = 9.8*w
+W In a week [kcal] = 9.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(9.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(9.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 9.8
+! The MET value of 9.8 is an average for adults. How hard you go changes it.
+? 343
+calories-burned-running-at-11-3-km-h|Calories burned: running at 11.3 km/h|Find the energy used by running at 11.3 km/h for your weight and time|running-at-11-3-km-h-calories running-at-11-3-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 11*w*t/60
+H In an hour [kcal] = 11*w
+W In a week [kcal] = 11*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(11*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(11*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 11
+! The MET value of 11 is an average for adults. How hard you go changes it.
+? 385
+calories-burned-running-at-12-9-km-h|Calories burned: running at 12.9 km/h|Find the energy used by running at 12.9 km/h for your weight and time|running-at-12-9-km-h-calories running-at-12-9-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 11.8*w*t/60
+H In an hour [kcal] = 11.8*w
+W In a week [kcal] = 11.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(11.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(11.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 11.8
+! The MET value of 11.8 is an average for adults. How hard you go changes it.
+? 413
+calories-burned-running-at-16-km-h|Calories burned: running at 16 km/h|Find the energy used by running at 16 km/h for your weight and time|running-at-16-km-h-calories running-at-16-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 14.5*w*t/60
+H In an hour [kcal] = 14.5*w
+W In a week [kcal] = 14.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(14.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(14.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 14.5
+! The MET value of 14.5 is an average for adults. How hard you go changes it.
+? 507.5
+calories-burned-running-up-stairs|Calories burned: running up stairs|Find the energy used by running up stairs for your weight and time|running-up-stairs-calories running-up-stairs-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 15*w*t/60
+H In an hour [kcal] = 15*w
+W In a week [kcal] = 15*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(15*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(15*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 15
+! The MET value of 15 is an average for adults. How hard you go changes it.
+? 525
+calories-burned-trail-running|Calories burned: trail running|Find the energy used by trail running for your weight and time|trail-running-calories trail-running-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 9*w*t/60
+H In an hour [kcal] = 9*w
+W In a week [kcal] = 9*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(9*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(9*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 9
+! The MET value of 9 is an average for adults. How hard you go changes it.
+? 315
+calories-burned-walking-at-3-2-km-h|Calories burned: walking at 3.2 km/h|Find the energy used by walking at 3.2 km/h for your weight and time|walking-at-3-2-km-h-calories walking-at-3-2-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 2.8*w*t/60
+H In an hour [kcal] = 2.8*w
+W In a week [kcal] = 2.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(2.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(2.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 2.8
+! The MET value of 2.8 is an average for adults. How hard you go changes it.
+? 98
+calories-burned-walking-at-4-8-km-h|Calories burned: walking at 4.8 km/h|Find the energy used by walking at 4.8 km/h for your weight and time|walking-at-4-8-km-h-calories walking-at-4-8-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-walking-at-6-4-km-h|Calories burned: walking at 6.4 km/h|Find the energy used by walking at 6.4 km/h for your weight and time|walking-at-6-4-km-h-calories walking-at-6-4-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-walking-uphill|Calories burned: walking uphill|Find the energy used by walking uphill for your weight and time|walking-uphill-calories walking-uphill-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.3*w*t/60
+H In an hour [kcal] = 5.3*w
+W In a week [kcal] = 5.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.3
+! The MET value of 5.3 is an average for adults. How hard you go changes it.
+? 185.5
+calories-burned-walking-down-stairs|Calories burned: walking down stairs|Find the energy used by walking down stairs for your weight and time|walking-down-stairs-calories walking-down-stairs-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3.5*w*t/60
+H In an hour [kcal] = 3.5*w
+W In a week [kcal] = 3.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3.5
+! The MET value of 3.5 is an average for adults. How hard you go changes it.
+? 122.5
+calories-burned-race-walking|Calories burned: race walking|Find the energy used by race walking for your weight and time|race-walking-calories race-walking-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6.5*w*t/60
+H In an hour [kcal] = 6.5*w
+W In a week [kcal] = 6.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6.5
+! The MET value of 6.5 is an average for adults. How hard you go changes it.
+? 227.5
+calories-burned-slow-cycling|Calories burned: slow cycling|Find the energy used by slow cycling for your weight and time|slow-cycling-calories slow-cycling-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4*w*t/60
+H In an hour [kcal] = 4*w
+W In a week [kcal] = 4*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4
+! The MET value of 4 is an average for adults. How hard you go changes it.
+? 140
+calories-burned-cycling-at-16-to-19-km-h|Calories burned: cycling at 16 to 19 km/h|Find the energy used by cycling at 16 to 19 km/h for your weight and time|cycling-at-16-to-19-km-h-calories cycling-at-16-to-19-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 6.8*w*t/60
+H In an hour [kcal] = 6.8*w
+W In a week [kcal] = 6.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(6.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(6.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 6.8
+! The MET value of 6.8 is an average for adults. How hard you go changes it.
+? 238
+calories-burned-cycling-at-19-to-22-km-h|Calories burned: cycling at 19 to 22 km/h|Find the energy used by cycling at 19 to 22 km/h for your weight and time|cycling-at-19-to-22-km-h-calories cycling-at-19-to-22-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8*w*t/60
+H In an hour [kcal] = 8*w
+W In a week [kcal] = 8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8
+! The MET value of 8 is an average for adults. How hard you go changes it.
+? 280
+calories-burned-cycling-at-22-to-26-km-h|Calories burned: cycling at 22 to 26 km/h|Find the energy used by cycling at 22 to 26 km/h for your weight and time|cycling-at-22-to-26-km-h-calories cycling-at-22-to-26-km-h-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 10*w*t/60
+H In an hour [kcal] = 10*w
+W In a week [kcal] = 10*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(10*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(10*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 10
+! The MET value of 10 is an average for adults. How hard you go changes it.
+? 350
+calories-burned-unicycling|Calories burned: unicycling|Find the energy used by unicycling for your weight and time|unicycling-calories unicycling-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-breaststroke|Calories burned: breaststroke|Find the energy used by breaststroke for your weight and time|breaststroke-calories breaststroke-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.3*w*t/60
+H In an hour [kcal] = 5.3*w
+W In a week [kcal] = 5.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.3
+! The MET value of 5.3 is an average for adults. How hard you go changes it.
+? 185.5
+calories-burned-backstroke|Calories burned: backstroke|Find the energy used by backstroke for your weight and time|backstroke-calories backstroke-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.8*w*t/60
+H In an hour [kcal] = 4.8*w
+W In a week [kcal] = 4.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.8
+! The MET value of 4.8 is an average for adults. How hard you go changes it.
+? 168
+calories-burned-butterfly-stroke|Calories burned: butterfly stroke|Find the energy used by butterfly stroke for your weight and time|butterfly-stroke-calories butterfly-stroke-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 13.8*w*t/60
+H In an hour [kcal] = 13.8*w
+W In a week [kcal] = 13.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(13.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(13.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 13.8
+! The MET value of 13.8 is an average for adults. How hard you go changes it.
+? 483
+calories-burned-front-crawl|Calories burned: front crawl|Find the energy used by front crawl for your weight and time|front-crawl-calories front-crawl-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 8.3*w*t/60
+H In an hour [kcal] = 8.3*w
+W In a week [kcal] = 8.3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(8.3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(8.3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 8.3
+! The MET value of 8.3 is an average for adults. How hard you go changes it.
+? 290.5
+@calories-burned.dance flame #65a30d
+calories-burned-ballet|Calories burned: ballet|Find the energy used by ballet for your weight and time|ballet-calories ballet-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5*w*t/60
+H In an hour [kcal] = 5*w
+W In a week [kcal] = 5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5
+! The MET value of 5 is an average for adults. How hard you go changes it.
+? 175
+calories-burned-ballroom-dancing-slow|Calories burned: ballroom dancing (slow)|Find the energy used by ballroom dancing (slow) for your weight and time|ballroom-dancing-slow-calories ballroom-dancing-slow-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 3*w*t/60
+H In an hour [kcal] = 3*w
+W In a week [kcal] = 3*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(3*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(3*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 3
+! The MET value of 3 is an average for adults. How hard you go changes it.
+? 105
+calories-burned-ballroom-dancing-fast|Calories burned: ballroom dancing (fast)|Find the energy used by ballroom dancing (fast) for your weight and time|ballroom-dancing-fast-calories ballroom-dancing-fast-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 5.5*w*t/60
+H In an hour [kcal] = 5.5*w
+W In a week [kcal] = 5.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(5.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(5.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 5.5
+! The MET value of 5.5 is an average for adults. How hard you go changes it.
+? 192.5
+calories-burned-disco-dancing|Calories burned: disco dancing|Find the energy used by disco dancing for your weight and time|disco-dancing-calories disco-dancing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.8*w*t/60
+H In an hour [kcal] = 7.8*w
+W In a week [kcal] = 7.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.8
+! The MET value of 7.8 is an average for adults. How hard you go changes it.
+? 273
+calories-burned-belly-dancing|Calories burned: belly dancing|Find the energy used by belly dancing for your weight and time|belly-dancing-calories belly-dancing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.5*w*t/60
+H In an hour [kcal] = 4.5*w
+W In a week [kcal] = 4.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.5
+! The MET value of 4.5 is an average for adults. How hard you go changes it.
+? 157.5
+calories-burned-tap-dancing|Calories burned: tap dancing|Find the energy used by tap dancing for your weight and time|tap-dancing-calories tap-dancing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.8*w*t/60
+H In an hour [kcal] = 4.8*w
+W In a week [kcal] = 4.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.8
+! The MET value of 4.8 is an average for adults. How hard you go changes it.
+? 168
+calories-burned-folk-dancing|Calories burned: folk dancing|Find the energy used by folk dancing for your weight and time|folk-dancing-calories folk-dancing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.5*w*t/60
+H In an hour [kcal] = 4.5*w
+W In a week [kcal] = 4.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.5
+! The MET value of 4.5 is an average for adults. How hard you go changes it.
+? 157.5
+calories-burned-line-dancing|Calories burned: line dancing|Find the energy used by line dancing for your weight and time|line-dancing-calories line-dancing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 7.8*w*t/60
+H In an hour [kcal] = 7.8*w
+W In a week [kcal] = 7.8*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(7.8*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(7.8*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 7.8
+! The MET value of 7.8 is an average for adults. How hard you go changes it.
+? 273
+calories-burned-salsa-dancing|Calories burned: salsa dancing|Find the energy used by salsa dancing for your weight and time|salsa-dancing-calories salsa-dancing-calories-burned
+w Your weight [kg] 70; t Time [min] 30; d Times a week 3
+E Calories burned [kcal] = 4.5*w*t/60
+H In an hour [kcal] = 4.5*w
+W In a week [kcal] = 4.5*w*t/60*d
+B Time to burn 500 kcal [min] = 500/(4.5*w)*60
+table By weight = table(["Weight (kg)","Calories"],[50,60,70,80,90,100,120].map(x=>[x,round(4.5*x*t/60)]))
+~ Calories = MET × weight in kg × hours, with a MET of 4.5
+! The MET value of 4.5 is an average for adults. How hard you go changes it.
+? 157.5

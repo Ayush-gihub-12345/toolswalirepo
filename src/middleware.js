@@ -21,4 +21,4 @@ export function middleware(request) {
   return NextResponse.next({ request: { headers } });
 }
 
-export const config = { matcher: ["/((?!_next/|api/|vendor/|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)"] };
+export const config = { matcher: ["/((?!_next/|api/|vendor/|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt).*)"] };

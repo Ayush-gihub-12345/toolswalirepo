@@ -96,6 +96,14 @@ export const CAT_SEO = {
   islamic: { title: "Islamic tools: prayer times, Ramadan timetable, Qibla and zakat", intro: "Prayer times for any place and method, a printable Ramadan timetable, the Qibla direction, a zakat calculator, a tasbih counter, the 99 names, daily duas and the holidays of any year." },
   love: { title: "Love tools: love calculator, FLAMES and friendship", intro: "A love percentage, FLAMES, friendship and name match for two names, just for fun, and a counter for the days since you got together." },
   pets: { title: "Pet calculators: dogs, cats, aquariums and horses", intro: "Guess how big a puppy will get, plan food and vet dates, size cages, tanks and stables, and keep aquarium water healthy." },
+  "food-calories": { title: "Calories in food: fruit, meat, bread, snacks and drinks", intro: "Pick a food and an amount to see its calories, protein, carbs, fat and fibre, and the walk that burns it." },
+  "calories-burned": { title: "Calories burned by activity: chores, gym, sports and dance", intro: "Enter your weight and the time to see the energy an activity uses, from mopping to mountain biking." },
+  "molar-masses": { title: "Molar mass of acids, salts, gases, fuels and more", intro: "Turn grams of a chemical into moles, find its concentration and see how much of each element it holds." },
+  "material-weights": { title: "Material weight calculators: metal, wood, stone and liquids", intro: "Find the weight of a sheet, bar, pipe, pile or tank of a material before you lift, ship or order it." },
+  "material-properties": { title: "Material properties: expansion, heat, light and sound", intro: "Find how much a material grows with heat, the energy to warm it, how it bends light and how fast sound crosses it." },
+  "appliance-costs": { title: "Appliance running costs: kitchen, heating, laundry and more", intro: "Enter the power, hours and price of electricity to see what an appliance costs a month and a year." },
+  "radioactive-isotopes": { title: "Radioactive decay calculators by isotope", intro: "Find how much of an isotope is left after some time, and how long it takes to fade." },
+  "countdowns": { title: "Countdowns: days until holidays, months and seasons", intro: "See how many days, weeks and weekends are left until a holiday, a month or a season." },
   "civil-engineering": { title: "Civil engineering calculators: beams, concrete, soil and roads", intro: "Work out beam loads, concrete mixes, soil pressure, road curves and the steel a structure needs." },
   "electrical-engineering": { title: "Electrical engineering calculators: wiring, motors and solar", intro: "Size cables, breakers, motors, transformers and solar panels, and check voltage drop and power factor." },
   "radio-and-telecom": { title: "Radio and telecom calculators: antennas and links", intro: "Work out antenna lengths, path loss, signal strength, noise and how far a radio link can reach." },
@@ -177,6 +185,10 @@ const crumb = (items) => ({
 
 const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", simulators: "UtilitiesApplication", sfx: "MultimediaApplication", seo: "DeveloperApplication", dsa: "EducationalApplication", "periodic-table": "EducationalApplication", countries: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
 
+// The site and who runs it are described in full on the home page. Every other page points back to them by @id.
+const SITE_REF = { "@type": "WebSite", "@id": `${QT_ORIGIN}/#website`, name: QT_NAME, url: QT_ORIGIN };
+const ORG_REF = { "@type": "Organization", "@id": `${QT_ORIGIN}/#organization`, name: QT_NAME, url: QT_ORIGIN };
+
 // Structured data for one tool page: what the tool is, the steps, the questions shown on the page and where it sits.
 export function toolJsonLd(t, faq) {
   const cat = categoryById(t.cat);
@@ -194,7 +206,12 @@ export function toolJsonLd(t, faq) {
         applicationCategory: KIND[t.cat] || "BusinessApplication",
         operatingSystem: "Any",
         browserRequirements: "Requires a current web browser",
-        isPartOf: { "@type": "WebSite", name: QT_NAME, url: QT_ORIGIN },
+        inLanguage: "en",
+        dateModified: CONTENT_UPDATED,
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        isPartOf: SITE_REF,
+        publisher: ORG_REF,
       },
       {
         "@type": "HowTo",
@@ -221,6 +238,9 @@ export function categoryJsonLd(cat, tools) {
         name: seo?.title || cat.label,
         url: qtUrl(`/${cat.id}`),
         description: seo?.intro || cat.about,
+        inLanguage: "en",
+        dateModified: CONTENT_UPDATED,
+        isPartOf: SITE_REF,
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: tools.length,
@@ -238,11 +258,16 @@ export function homeJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        name: QT_NAME,
-        url: QT_ORIGIN,
+        ...SITE_REF,
+        alternateName: ["Qubit Tools", "qubittools.bookqubit.com"],
+        inLanguage: "en",
         description: homeMeta(ALL_TOOLS.length).description,
-        publisher: { "@type": "Organization", name: "BookQubit", url: "https://www.bookqubit.com" },
+        publisher: ORG_REF,
+      },
+      {
+        ...ORG_REF,
+        logo: `${QT_ORIGIN}${QT_ICONS}/icon-512.png`,
+        parentOrganization: { "@type": "Organization", name: "BookQubit", url: "https://www.bookqubit.com" },
       },
       {
         "@type": "ItemList",

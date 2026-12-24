@@ -1,0 +1,1210 @@
+// Written by a script from a table of published values, one tool a line.
+@material-properties.expansion layers #7c3aed
+aluminium-thermal-expansion|Aluminium thermal expansion|Find how much aluminium grows or shrinks with heat|thermal-expansion-of-aluminium aluminium-expansion coefficient-of-thermal-expansion-aluminium
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 23.1e-6*l*(b-a)*1000
+L New length [m] = l*(1+23.1e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 23.1e-6*10*1000
+~ Change = 23.1 × 10⁻⁶ × length × temperature change
+! Aluminium grows by about 23.1 millionths of its length for each °C.
+? 9.24
+copper-thermal-expansion|Copper thermal expansion|Find how much copper grows or shrinks with heat|thermal-expansion-of-copper copper-expansion coefficient-of-thermal-expansion-copper
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 16.5e-6*l*(b-a)*1000
+L New length [m] = l*(1+16.5e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 16.5e-6*10*1000
+~ Change = 16.5 × 10⁻⁶ × length × temperature change
+! Copper grows by about 16.5 millionths of its length for each °C.
+? 6.6
+brass-thermal-expansion|Brass thermal expansion|Find how much brass grows or shrinks with heat|thermal-expansion-of-brass brass-expansion coefficient-of-thermal-expansion-brass
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 19e-6*l*(b-a)*1000
+L New length [m] = l*(1+19e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 19e-6*10*1000
+~ Change = 19 × 10⁻⁶ × length × temperature change
+! Brass grows by about 19 millionths of its length for each °C.
+? 7.6
+bronze-thermal-expansion|Bronze thermal expansion|Find how much bronze grows or shrinks with heat|thermal-expansion-of-bronze bronze-expansion coefficient-of-thermal-expansion-bronze
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 18e-6*l*(b-a)*1000
+L New length [m] = l*(1+18e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 18e-6*10*1000
+~ Change = 18 × 10⁻⁶ × length × temperature change
+! Bronze grows by about 18 millionths of its length for each °C.
+? 7.2
+carbon-steel-thermal-expansion|Carbon steel thermal expansion|Find how much carbon steel grows or shrinks with heat|thermal-expansion-of-carbon-steel carbon-steel-expansion coefficient-of-thermal-expansion-carbon-steel
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 12e-6*l*(b-a)*1000
+L New length [m] = l*(1+12e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 12e-6*10*1000
+~ Change = 12 × 10⁻⁶ × length × temperature change
+! Carbon steel grows by about 12 millionths of its length for each °C.
+? 4.8
+stainless-steel-thermal-expansion|Stainless steel thermal expansion|Find how much stainless steel grows or shrinks with heat|thermal-expansion-of-stainless-steel stainless-steel-expansion coefficient-of-thermal-expansion-stainless-steel
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 17.3e-6*l*(b-a)*1000
+L New length [m] = l*(1+17.3e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 17.3e-6*10*1000
+~ Change = 17.3 × 10⁻⁶ × length × temperature change
+! Stainless steel grows by about 17.3 millionths of its length for each °C.
+? 6.92
+cast-iron-thermal-expansion|Cast iron thermal expansion|Find how much cast iron grows or shrinks with heat|thermal-expansion-of-cast-iron cast-iron-expansion coefficient-of-thermal-expansion-cast-iron
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 10.8e-6*l*(b-a)*1000
+L New length [m] = l*(1+10.8e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 10.8e-6*10*1000
+~ Change = 10.8 × 10⁻⁶ × length × temperature change
+! Cast iron grows by about 10.8 millionths of its length for each °C.
+? 4.32
+titanium-thermal-expansion|Titanium thermal expansion|Find how much titanium grows or shrinks with heat|thermal-expansion-of-titanium titanium-expansion coefficient-of-thermal-expansion-titanium
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 8.6e-6*l*(b-a)*1000
+L New length [m] = l*(1+8.6e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 8.6e-6*10*1000
+~ Change = 8.6 × 10⁻⁶ × length × temperature change
+! Titanium grows by about 8.6 millionths of its length for each °C.
+? 3.44
+gold-thermal-expansion|Gold thermal expansion|Find how much gold grows or shrinks with heat|thermal-expansion-of-gold gold-expansion coefficient-of-thermal-expansion-gold
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 14.2e-6*l*(b-a)*1000
+L New length [m] = l*(1+14.2e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 14.2e-6*10*1000
+~ Change = 14.2 × 10⁻⁶ × length × temperature change
+! Gold grows by about 14.2 millionths of its length for each °C.
+? 5.68
+silver-thermal-expansion|Silver thermal expansion|Find how much silver grows or shrinks with heat|thermal-expansion-of-silver silver-expansion coefficient-of-thermal-expansion-silver
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 18.9e-6*l*(b-a)*1000
+L New length [m] = l*(1+18.9e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 18.9e-6*10*1000
+~ Change = 18.9 × 10⁻⁶ × length × temperature change
+! Silver grows by about 18.9 millionths of its length for each °C.
+? 7.56
+lead-thermal-expansion|Lead thermal expansion|Find how much lead grows or shrinks with heat|thermal-expansion-of-lead lead-expansion coefficient-of-thermal-expansion-lead
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 28.9e-6*l*(b-a)*1000
+L New length [m] = l*(1+28.9e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 28.9e-6*10*1000
+~ Change = 28.9 × 10⁻⁶ × length × temperature change
+! Lead grows by about 28.9 millionths of its length for each °C.
+? 11.56
+zinc-thermal-expansion|Zinc thermal expansion|Find how much zinc grows or shrinks with heat|thermal-expansion-of-zinc zinc-expansion coefficient-of-thermal-expansion-zinc
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 30.2e-6*l*(b-a)*1000
+L New length [m] = l*(1+30.2e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 30.2e-6*10*1000
+~ Change = 30.2 × 10⁻⁶ × length × temperature change
+! Zinc grows by about 30.2 millionths of its length for each °C.
+? 12.08
+tin-thermal-expansion|Tin thermal expansion|Find how much tin grows or shrinks with heat|thermal-expansion-of-tin tin-expansion coefficient-of-thermal-expansion-tin
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 22e-6*l*(b-a)*1000
+L New length [m] = l*(1+22e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 22e-6*10*1000
+~ Change = 22 × 10⁻⁶ × length × temperature change
+! Tin grows by about 22 millionths of its length for each °C.
+? 8.8
+nickel-thermal-expansion|Nickel thermal expansion|Find how much nickel grows or shrinks with heat|thermal-expansion-of-nickel nickel-expansion coefficient-of-thermal-expansion-nickel
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 13.4e-6*l*(b-a)*1000
+L New length [m] = l*(1+13.4e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 13.4e-6*10*1000
+~ Change = 13.4 × 10⁻⁶ × length × temperature change
+! Nickel grows by about 13.4 millionths of its length for each °C.
+? 5.36
+platinum-thermal-expansion|Platinum thermal expansion|Find how much platinum grows or shrinks with heat|thermal-expansion-of-platinum platinum-expansion coefficient-of-thermal-expansion-platinum
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 8.8e-6*l*(b-a)*1000
+L New length [m] = l*(1+8.8e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 8.8e-6*10*1000
+~ Change = 8.8 × 10⁻⁶ × length × temperature change
+! Platinum grows by about 8.8 millionths of its length for each °C.
+? 3.52
+tungsten-thermal-expansion|Tungsten thermal expansion|Find how much tungsten grows or shrinks with heat|thermal-expansion-of-tungsten tungsten-expansion coefficient-of-thermal-expansion-tungsten
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 4.5e-6*l*(b-a)*1000
+L New length [m] = l*(1+4.5e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 4.5e-6*10*1000
+~ Change = 4.5 × 10⁻⁶ × length × temperature change
+! Tungsten grows by about 4.5 millionths of its length for each °C.
+? 1.8
+invar-thermal-expansion|Invar thermal expansion|Find how much Invar grows or shrinks with heat|thermal-expansion-of-invar invar-expansion coefficient-of-thermal-expansion-invar
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 1.2e-6*l*(b-a)*1000
+L New length [m] = l*(1+1.2e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 1.2e-6*10*1000
+~ Change = 1.2 × 10⁻⁶ × length × temperature change
+! Invar grows by about 1.2 millionths of its length for each °C.
+? 0.48
+magnesium-thermal-expansion|Magnesium thermal expansion|Find how much magnesium grows or shrinks with heat|thermal-expansion-of-magnesium magnesium-expansion coefficient-of-thermal-expansion-magnesium
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 24.8e-6*l*(b-a)*1000
+L New length [m] = l*(1+24.8e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 24.8e-6*10*1000
+~ Change = 24.8 × 10⁻⁶ × length × temperature change
+! Magnesium grows by about 24.8 millionths of its length for each °C.
+? 9.92
+window-glass-thermal-expansion|Window glass thermal expansion|Find how much window glass grows or shrinks with heat|thermal-expansion-of-window-glass window-glass-expansion coefficient-of-thermal-expansion-window-glass
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 9e-6*l*(b-a)*1000
+L New length [m] = l*(1+9e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 9e-6*10*1000
+~ Change = 9 × 10⁻⁶ × length × temperature change
+! Window glass grows by about 9 millionths of its length for each °C.
+? 3.6
+borosilicate-glass-thermal-expansion|Borosilicate glass thermal expansion|Find how much borosilicate glass grows or shrinks with heat|thermal-expansion-of-borosilicate-glass borosilicate-glass-expansion coefficient-of-thermal-expansion-borosilicate-glass
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 3.3e-6*l*(b-a)*1000
+L New length [m] = l*(1+3.3e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 3.3e-6*10*1000
+~ Change = 3.3 × 10⁻⁶ × length × temperature change
+! Borosilicate glass grows by about 3.3 millionths of its length for each °C.
+? 1.32
+fused-quartz-thermal-expansion|Fused quartz thermal expansion|Find how much fused quartz grows or shrinks with heat|thermal-expansion-of-fused-quartz fused-quartz-expansion coefficient-of-thermal-expansion-fused-quartz
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 0.55e-6*l*(b-a)*1000
+L New length [m] = l*(1+0.55e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 0.55e-6*10*1000
+~ Change = 0.55 × 10⁻⁶ × length × temperature change
+! Fused quartz grows by about 0.55 millionths of its length for each °C.
+? 0.22
+concrete-thermal-expansion|Concrete thermal expansion|Find how much concrete grows or shrinks with heat|thermal-expansion-of-concrete concrete-expansion coefficient-of-thermal-expansion-concrete
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 12e-6*l*(b-a)*1000
+L New length [m] = l*(1+12e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 12e-6*10*1000
+~ Change = 12 × 10⁻⁶ × length × temperature change
+! Concrete grows by about 12 millionths of its length for each °C.
+? 4.8
+brick-thermal-expansion|Brick thermal expansion|Find how much brick grows or shrinks with heat|thermal-expansion-of-brick brick-expansion coefficient-of-thermal-expansion-brick
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 5.5e-6*l*(b-a)*1000
+L New length [m] = l*(1+5.5e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 5.5e-6*10*1000
+~ Change = 5.5 × 10⁻⁶ × length × temperature change
+! Brick grows by about 5.5 millionths of its length for each °C.
+? 2.2
+granite-thermal-expansion|Granite thermal expansion|Find how much granite grows or shrinks with heat|thermal-expansion-of-granite granite-expansion coefficient-of-thermal-expansion-granite
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 8e-6*l*(b-a)*1000
+L New length [m] = l*(1+8e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 8e-6*10*1000
+~ Change = 8 × 10⁻⁶ × length × temperature change
+! Granite grows by about 8 millionths of its length for each °C.
+? 3.2
+marble-thermal-expansion|Marble thermal expansion|Find how much marble grows or shrinks with heat|thermal-expansion-of-marble marble-expansion coefficient-of-thermal-expansion-marble
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 8e-6*l*(b-a)*1000
+L New length [m] = l*(1+8e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 8e-6*10*1000
+~ Change = 8 × 10⁻⁶ × length × temperature change
+! Marble grows by about 8 millionths of its length for each °C.
+? 3.2
+ice-thermal-expansion|Ice thermal expansion|Find how much ice grows or shrinks with heat|thermal-expansion-of-ice ice-expansion coefficient-of-thermal-expansion-ice
+l Length [m] 10; a Temperature before [°C] -30; b Temperature after [°C] -5
+D Change in length [mm] = 51e-6*l*(b-a)*1000
+L New length [m] = l*(1+51e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 51e-6*10*1000
+~ Change = 51 × 10⁻⁶ × length × temperature change
+! Ice grows by about 51 millionths of its length for each °C.
+? 12.75
+pvc-pipe-thermal-expansion|PVC pipe thermal expansion|Find how much PVC pipe grows or shrinks with heat|thermal-expansion-of-pvc-pipe pvc-pipe-expansion coefficient-of-thermal-expansion-pvc-pipe
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 52e-6*l*(b-a)*1000
+L New length [m] = l*(1+52e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 52e-6*10*1000
+~ Change = 52 × 10⁻⁶ × length × temperature change
+! PVC pipe grows by about 52 millionths of its length for each °C.
+? 20.8
+hdpe-pipe-thermal-expansion|HDPE pipe thermal expansion|Find how much HDPE pipe grows or shrinks with heat|thermal-expansion-of-hdpe-pipe hdpe-pipe-expansion coefficient-of-thermal-expansion-hdpe-pipe
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 150e-6*l*(b-a)*1000
+L New length [m] = l*(1+150e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 150e-6*10*1000
+~ Change = 150 × 10⁻⁶ × length × temperature change
+! HDPE pipe grows by about 150 millionths of its length for each °C.
+? 60
+pex-pipe-thermal-expansion|PEX pipe thermal expansion|Find how much PEX pipe grows or shrinks with heat|thermal-expansion-of-pex-pipe pex-pipe-expansion coefficient-of-thermal-expansion-pex-pipe
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 140e-6*l*(b-a)*1000
+L New length [m] = l*(1+140e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 140e-6*10*1000
+~ Change = 140 × 10⁻⁶ × length × temperature change
+! PEX pipe grows by about 140 millionths of its length for each °C.
+? 56
+acrylic-thermal-expansion|Acrylic thermal expansion|Find how much acrylic grows or shrinks with heat|thermal-expansion-of-acrylic acrylic-expansion coefficient-of-thermal-expansion-acrylic
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 75e-6*l*(b-a)*1000
+L New length [m] = l*(1+75e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 75e-6*10*1000
+~ Change = 75 × 10⁻⁶ × length × temperature change
+! Acrylic grows by about 75 millionths of its length for each °C.
+? 30
+polycarbonate-thermal-expansion|Polycarbonate thermal expansion|Find how much polycarbonate grows or shrinks with heat|thermal-expansion-of-polycarbonate polycarbonate-expansion coefficient-of-thermal-expansion-polycarbonate
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 68e-6*l*(b-a)*1000
+L New length [m] = l*(1+68e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 68e-6*10*1000
+~ Change = 68 × 10⁻⁶ × length × temperature change
+! Polycarbonate grows by about 68 millionths of its length for each °C.
+? 27.2
+nylon-thermal-expansion|Nylon thermal expansion|Find how much nylon grows or shrinks with heat|thermal-expansion-of-nylon nylon-expansion coefficient-of-thermal-expansion-nylon
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 80e-6*l*(b-a)*1000
+L New length [m] = l*(1+80e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 80e-6*10*1000
+~ Change = 80 × 10⁻⁶ × length × temperature change
+! Nylon grows by about 80 millionths of its length for each °C.
+? 32
+rail-steel-thermal-expansion|Rail steel thermal expansion|Find how much rail steel grows or shrinks with heat|thermal-expansion-of-rail-steel rail-steel-expansion coefficient-of-thermal-expansion-rail-steel
+l Length [m] 10; a Temperature before [°C] 20; b Temperature after [°C] 60
+D Change in length [mm] = 11.5e-6*l*(b-a)*1000
+L New length [m] = l*(1+11.5e-6*(b-a))
+G Change for each metre and 10 °C [mm] = 11.5e-6*10*1000
+~ Change = 11.5 × 10⁻⁶ × length × temperature change
+! Rail steel grows by about 11.5 millionths of its length for each °C.
+? 4.6
+@material-properties.heating layers #0891b2
+aluminium-specific-heat|Aluminium specific heat|Find the energy that warms aluminium|specific-heat-of-aluminium heat-capacity-of-aluminium aluminium-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*897*(b-a)/1000
+W Energy [kWh] = m*897*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*897*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.214
+~ Energy = mass × 897 × temperature change
+! Aluminium takes about 897 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 71.76
+copper-specific-heat|Copper specific heat|Find the energy that warms copper|specific-heat-of-copper heat-capacity-of-copper copper-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*385*(b-a)/1000
+W Energy [kWh] = m*385*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*385*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.092
+~ Energy = mass × 385 × temperature change
+! Copper takes about 385 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 30.8
+brass-specific-heat|Brass specific heat|Find the energy that warms brass|specific-heat-of-brass heat-capacity-of-brass brass-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*380*(b-a)/1000
+W Energy [kWh] = m*380*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*380*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0908
+~ Energy = mass × 380 × temperature change
+! Brass takes about 380 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 30.4
+steel-specific-heat|Steel specific heat|Find the energy that warms steel|specific-heat-of-steel heat-capacity-of-steel steel-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*490*(b-a)/1000
+W Energy [kWh] = m*490*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*490*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.117
+~ Energy = mass × 490 × temperature change
+! Steel takes about 490 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 39.2
+stainless-steel-specific-heat|Stainless steel specific heat|Find the energy that warms stainless steel|specific-heat-of-stainless-steel heat-capacity-of-stainless-steel stainless-steel-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*500*(b-a)/1000
+W Energy [kWh] = m*500*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*500*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.119
+~ Energy = mass × 500 × temperature change
+! Stainless steel takes about 500 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 40
+cast-iron-specific-heat|Cast iron specific heat|Find the energy that warms cast iron|specific-heat-of-cast-iron heat-capacity-of-cast-iron cast-iron-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*460*(b-a)/1000
+W Energy [kWh] = m*460*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*460*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.11
+~ Energy = mass × 460 × temperature change
+! Cast iron takes about 460 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 36.8
+gold-specific-heat|Gold specific heat|Find the energy that warms gold|specific-heat-of-gold heat-capacity-of-gold gold-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*129*(b-a)/1000
+W Energy [kWh] = m*129*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*129*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0308
+~ Energy = mass × 129 × temperature change
+! Gold takes about 129 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 10.32
+silver-specific-heat|Silver specific heat|Find the energy that warms silver|specific-heat-of-silver heat-capacity-of-silver silver-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*235*(b-a)/1000
+W Energy [kWh] = m*235*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*235*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0561
+~ Energy = mass × 235 × temperature change
+! Silver takes about 235 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 18.8
+lead-specific-heat|Lead specific heat|Find the energy that warms lead|specific-heat-of-lead heat-capacity-of-lead lead-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*129*(b-a)/1000
+W Energy [kWh] = m*129*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*129*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0308
+~ Energy = mass × 129 × temperature change
+! Lead takes about 129 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 10.32
+titanium-specific-heat|Titanium specific heat|Find the energy that warms titanium|specific-heat-of-titanium heat-capacity-of-titanium titanium-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*523*(b-a)/1000
+W Energy [kWh] = m*523*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*523*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.125
+~ Energy = mass × 523 × temperature change
+! Titanium takes about 523 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 41.84
+zinc-specific-heat|Zinc specific heat|Find the energy that warms zinc|specific-heat-of-zinc heat-capacity-of-zinc zinc-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*388*(b-a)/1000
+W Energy [kWh] = m*388*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*388*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0927
+~ Energy = mass × 388 × temperature change
+! Zinc takes about 388 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 31.04
+nickel-specific-heat|Nickel specific heat|Find the energy that warms nickel|specific-heat-of-nickel heat-capacity-of-nickel nickel-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*444*(b-a)/1000
+W Energy [kWh] = m*444*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*444*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.106
+~ Energy = mass × 444 × temperature change
+! Nickel takes about 444 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 35.52
+tin-specific-heat|Tin specific heat|Find the energy that warms tin|specific-heat-of-tin heat-capacity-of-tin tin-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*228*(b-a)/1000
+W Energy [kWh] = m*228*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*228*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0545
+~ Energy = mass × 228 × temperature change
+! Tin takes about 228 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 18.24
+tungsten-specific-heat|Tungsten specific heat|Find the energy that warms tungsten|specific-heat-of-tungsten heat-capacity-of-tungsten tungsten-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*132*(b-a)/1000
+W Energy [kWh] = m*132*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*132*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0315
+~ Energy = mass × 132 × temperature change
+! Tungsten takes about 132 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 10.56
+glass-specific-heat|Glass specific heat|Find the energy that warms glass|specific-heat-of-glass heat-capacity-of-glass glass-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*840*(b-a)/1000
+W Energy [kWh] = m*840*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*840*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.201
+~ Energy = mass × 840 × temperature change
+! Glass takes about 840 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 67.2
+concrete-specific-heat|Concrete specific heat|Find the energy that warms concrete|specific-heat-of-concrete heat-capacity-of-concrete concrete-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*880*(b-a)/1000
+W Energy [kWh] = m*880*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*880*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.21
+~ Energy = mass × 880 × temperature change
+! Concrete takes about 880 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 70.4
+brick-specific-heat|Brick specific heat|Find the energy that warms brick|specific-heat-of-brick heat-capacity-of-brick brick-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*840*(b-a)/1000
+W Energy [kWh] = m*840*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*840*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.201
+~ Energy = mass × 840 × temperature change
+! Brick takes about 840 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 67.2
+granite-specific-heat|Granite specific heat|Find the energy that warms granite|specific-heat-of-granite heat-capacity-of-granite granite-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*790*(b-a)/1000
+W Energy [kWh] = m*790*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*790*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.189
+~ Energy = mass × 790 × temperature change
+! Granite takes about 790 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 63.2
+marble-specific-heat|Marble specific heat|Find the energy that warms marble|specific-heat-of-marble heat-capacity-of-marble marble-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*880*(b-a)/1000
+W Energy [kWh] = m*880*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*880*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.21
+~ Energy = mass × 880 × temperature change
+! Marble takes about 880 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 70.4
+dry-sand-specific-heat|Dry sand specific heat|Find the energy that warms dry sand|specific-heat-of-dry-sand heat-capacity-of-dry-sand dry-sand-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*835*(b-a)/1000
+W Energy [kWh] = m*835*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*835*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.199
+~ Energy = mass × 835 × temperature change
+! Dry sand takes about 835 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 66.8
+dry-soil-specific-heat|Dry soil specific heat|Find the energy that warms dry soil|specific-heat-of-dry-soil heat-capacity-of-dry-soil dry-soil-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*800*(b-a)/1000
+W Energy [kWh] = m*800*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*800*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.191
+~ Energy = mass × 800 × temperature change
+! Dry soil takes about 800 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 64
+wood-specific-heat|Wood specific heat|Find the energy that warms wood|specific-heat-of-wood heat-capacity-of-wood wood-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*1700*(b-a)/1000
+W Energy [kWh] = m*1700*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*1700*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.406
+~ Energy = mass × 1700 × temperature change
+! Wood takes about 1700 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 136
+ice-specific-heat|Ice specific heat|Find the energy that warms ice|specific-heat-of-ice heat-capacity-of-ice ice-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] -20; b Temperature after [°C] -1; p Heater power [W] 1000
+E Energy [kJ] = m*2090*(b-a)/1000
+W Energy [kWh] = m*2090*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*2090*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.499
+~ Energy = mass × 2090 × temperature change
+! Ice takes about 2090 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 79.42
+steam-specific-heat|Steam specific heat|Find the energy that warms steam|specific-heat-of-steam heat-capacity-of-steam steam-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 110; b Temperature after [°C] 150; p Heater power [W] 1000
+E Energy [kJ] = m*2010*(b-a)/1000
+W Energy [kWh] = m*2010*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*2010*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.48
+~ Energy = mass × 2010 × temperature change
+! Steam takes about 2010 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 160.8
+ethanol-specific-heat|Ethanol specific heat|Find the energy that warms ethanol|specific-heat-of-ethanol heat-capacity-of-ethanol ethanol-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*2440*(b-a)/1000
+W Energy [kWh] = m*2440*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*2440*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.583
+~ Energy = mass × 2440 × temperature change
+! Ethanol takes about 2440 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 195.2
+olive-oil-specific-heat|Olive oil specific heat|Find the energy that warms olive oil|specific-heat-of-olive-oil heat-capacity-of-olive-oil olive-oil-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*1970*(b-a)/1000
+W Energy [kWh] = m*1970*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*1970*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.471
+~ Energy = mass × 1970 × temperature change
+! Olive oil takes about 1970 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 157.6
+engine-oil-specific-heat|Engine oil specific heat|Find the energy that warms engine oil|specific-heat-of-engine-oil heat-capacity-of-engine-oil engine-oil-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*1900*(b-a)/1000
+W Energy [kWh] = m*1900*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*1900*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.454
+~ Energy = mass × 1900 × temperature change
+! Engine oil takes about 1900 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 152
+glycerine-specific-heat|Glycerine specific heat|Find the energy that warms glycerine|specific-heat-of-glycerine heat-capacity-of-glycerine glycerine-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*2430*(b-a)/1000
+W Energy [kWh] = m*2430*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*2430*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.581
+~ Energy = mass × 2430 × temperature change
+! Glycerine takes about 2430 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 194.4
+milk-specific-heat|Milk specific heat|Find the energy that warms milk|specific-heat-of-milk heat-capacity-of-milk milk-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*3930*(b-a)/1000
+W Energy [kWh] = m*3930*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*3930*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.939
+~ Energy = mass × 3930 × temperature change
+! Milk takes about 3930 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 314.4
+sea-water-specific-heat|Sea water specific heat|Find the energy that warms sea water|specific-heat-of-sea-water heat-capacity-of-sea-water sea-water-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*3985*(b-a)/1000
+W Energy [kWh] = m*3985*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*3985*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.952
+~ Energy = mass × 3985 × temperature change
+! Sea water takes about 3985 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 318.8
+mercury-specific-heat|Mercury specific heat|Find the energy that warms mercury|specific-heat-of-mercury heat-capacity-of-mercury mercury-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*140*(b-a)/1000
+W Energy [kWh] = m*140*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*140*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.0334
+~ Energy = mass × 140 × temperature change
+! Mercury takes about 140 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 11.2
+paraffin-wax-specific-heat|Paraffin wax specific heat|Find the energy that warms paraffin wax|specific-heat-of-paraffin-wax heat-capacity-of-paraffin-wax paraffin-wax-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 45; p Heater power [W] 1000
+E Energy [kJ] = m*2500*(b-a)/1000
+W Energy [kWh] = m*2500*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*2500*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.597
+~ Energy = mass × 2500 × temperature change
+! Paraffin wax takes about 2500 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 125
+rubber-specific-heat|Rubber specific heat|Find the energy that warms rubber|specific-heat-of-rubber heat-capacity-of-rubber rubber-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*2010*(b-a)/1000
+W Energy [kWh] = m*2010*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*2010*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.48
+~ Energy = mass × 2010 × temperature change
+! Rubber takes about 2010 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 160.8
+pvc-specific-heat|PVC specific heat|Find the energy that warms PVC|specific-heat-of-pvc heat-capacity-of-pvc pvc-heat-capacity
+m Mass [kg] 2; a Temperature before [°C] 20; b Temperature after [°C] 60; p Heater power [W] 1000
+E Energy [kJ] = m*900*(b-a)/1000
+W Energy [kWh] = m*900*(b-a)/3.6e6
+T Time with the heater [s] = p>0 ? m*900*abs(b-a)/p : undefined
+R Next to the same mass of water = 0.215
+~ Energy = mass × 900 × temperature change
+! PVC takes about 900 J to warm one kilo by 1 °C. Melting and boiling need extra energy.
+? 72
+@material-properties.light layers #be185d
+water-refractive-index|Water refractive index|Find how light bends and slows in water|refractive-index-of-water water-critical-angle index-of-refraction-of-water
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.333))
+V Speed of light inside [km/s] = 299792.458/1.333
+C Critical angle [°] = deg(Math.asin(1/1.333))
+R Reflected, straight on [%] = 2.037
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.333)))/cosd(deg(Math.asin(sind(a)/1.333)))
+~ sin(inside) = sin(outside) ÷ 1.333
+! The refractive index of water is about 1.333. It changes a little with colour.
+? 22.0301
+ice-refractive-index|Ice refractive index|Find how light bends and slows in ice|refractive-index-of-ice ice-critical-angle index-of-refraction-of-ice
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.31))
+V Speed of light inside [km/s] = 299792.458/1.31
+C Critical angle [°] = deg(Math.asin(1/1.31))
+R Reflected, straight on [%] = 1.801
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.31)))/cosd(deg(Math.asin(sind(a)/1.31)))
+~ sin(inside) = sin(outside) ÷ 1.31
+! The refractive index of ice is about 1.31. It changes a little with colour.
+? 22.4377
+diamond-refractive-index|Diamond refractive index|Find how light bends and slows in diamond|refractive-index-of-diamond diamond-critical-angle index-of-refraction-of-diamond
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/2.417))
+V Speed of light inside [km/s] = 299792.458/2.417
+C Critical angle [°] = deg(Math.asin(1/2.417))
+R Reflected, straight on [%] = 17.2
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/2.417)))/cosd(deg(Math.asin(sind(a)/2.417)))
+~ sin(inside) = sin(outside) ÷ 2.417
+! The refractive index of diamond is about 2.417. It changes a little with colour.
+? 11.9389
+crown-glass-refractive-index|Crown glass refractive index|Find how light bends and slows in crown glass|refractive-index-of-crown-glass crown-glass-critical-angle index-of-refraction-of-crown-glass
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.52))
+V Speed of light inside [km/s] = 299792.458/1.52
+C Critical angle [°] = deg(Math.asin(1/1.52))
+R Reflected, straight on [%] = 4.258
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.52)))/cosd(deg(Math.asin(sind(a)/1.52)))
+~ sin(inside) = sin(outside) ÷ 1.52
+! The refractive index of crown glass is about 1.52. It changes a little with colour.
+? 19.2049
+flint-glass-refractive-index|Flint glass refractive index|Find how light bends and slows in flint glass|refractive-index-of-flint-glass flint-glass-critical-angle index-of-refraction-of-flint-glass
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.62))
+V Speed of light inside [km/s] = 299792.458/1.62
+C Critical angle [°] = deg(Math.asin(1/1.62))
+R Reflected, straight on [%] = 5.6
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.62)))/cosd(deg(Math.asin(sind(a)/1.62)))
+~ sin(inside) = sin(outside) ÷ 1.62
+! The refractive index of flint glass is about 1.62. It changes a little with colour.
+? 17.9774
+fused-quartz-refractive-index|Fused quartz refractive index|Find how light bends and slows in fused quartz|refractive-index-of-fused-quartz fused-quartz-critical-angle index-of-refraction-of-fused-quartz
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.458))
+V Speed of light inside [km/s] = 299792.458/1.458
+C Critical angle [°] = deg(Math.asin(1/1.458))
+R Reflected, straight on [%] = 3.472
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.458)))/cosd(deg(Math.asin(sind(a)/1.458)))
+~ sin(inside) = sin(outside) ÷ 1.458
+! The refractive index of fused quartz is about 1.458. It changes a little with colour.
+? 20.0558
+acrylic-refractive-index|Acrylic refractive index|Find how light bends and slows in acrylic|refractive-index-of-acrylic acrylic-critical-angle index-of-refraction-of-acrylic
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.49))
+V Speed of light inside [km/s] = 299792.458/1.49
+C Critical angle [°] = deg(Math.asin(1/1.49))
+R Reflected, straight on [%] = 3.873
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.49)))/cosd(deg(Math.asin(sind(a)/1.49)))
+~ sin(inside) = sin(outside) ÷ 1.49
+! The refractive index of acrylic is about 1.49. It changes a little with colour.
+? 19.6072
+polycarbonate-refractive-index|Polycarbonate refractive index|Find how light bends and slows in polycarbonate|refractive-index-of-polycarbonate polycarbonate-critical-angle index-of-refraction-of-polycarbonate
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.585))
+V Speed of light inside [km/s] = 299792.458/1.585
+C Critical angle [°] = deg(Math.asin(1/1.585))
+R Reflected, straight on [%] = 5.121
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.585)))/cosd(deg(Math.asin(sind(a)/1.585)))
+~ sin(inside) = sin(outside) ÷ 1.585
+! The refractive index of polycarbonate is about 1.585. It changes a little with colour.
+? 18.3884
+ethanol-refractive-index|Ethanol refractive index|Find how light bends and slows in ethanol|refractive-index-of-ethanol ethanol-critical-angle index-of-refraction-of-ethanol
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.361))
+V Speed of light inside [km/s] = 299792.458/1.361
+C Critical angle [°] = deg(Math.asin(1/1.361))
+R Reflected, straight on [%] = 2.338
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.361)))/cosd(deg(Math.asin(sind(a)/1.361)))
+~ sin(inside) = sin(outside) ÷ 1.361
+! The refractive index of ethanol is about 1.361. It changes a little with colour.
+? 21.5539
+glycerine-refractive-index|Glycerine refractive index|Find how light bends and slows in glycerine|refractive-index-of-glycerine glycerine-critical-angle index-of-refraction-of-glycerine
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.473))
+V Speed of light inside [km/s] = 299792.458/1.473
+C Critical angle [°] = deg(Math.asin(1/1.473))
+R Reflected, straight on [%] = 3.658
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.473)))/cosd(deg(Math.asin(sind(a)/1.473)))
+~ sin(inside) = sin(outside) ÷ 1.473
+! The refractive index of glycerine is about 1.473. It changes a little with colour.
+? 19.843
+olive-oil-refractive-index|Olive oil refractive index|Find how light bends and slows in olive oil|refractive-index-of-olive-oil olive-oil-critical-angle index-of-refraction-of-olive-oil
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.47))
+V Speed of light inside [km/s] = 299792.458/1.47
+C Critical angle [°] = deg(Math.asin(1/1.47))
+R Reflected, straight on [%] = 3.621
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.47)))/cosd(deg(Math.asin(sind(a)/1.47)))
+~ sin(inside) = sin(outside) ÷ 1.47
+! The refractive index of olive oil is about 1.47. It changes a little with colour.
+? 19.8852
+sapphire-refractive-index|Sapphire refractive index|Find how light bends and slows in sapphire|refractive-index-of-sapphire sapphire-critical-angle index-of-refraction-of-sapphire
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.77))
+V Speed of light inside [km/s] = 299792.458/1.77
+C Critical angle [°] = deg(Math.asin(1/1.77))
+R Reflected, straight on [%] = 7.727
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.77)))/cosd(deg(Math.asin(sind(a)/1.77)))
+~ sin(inside) = sin(outside) ÷ 1.77
+! The refractive index of sapphire is about 1.77. It changes a little with colour.
+? 16.4086
+ruby-refractive-index|Ruby refractive index|Find how light bends and slows in ruby|refractive-index-of-ruby ruby-critical-angle index-of-refraction-of-ruby
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.766))
+V Speed of light inside [km/s] = 299792.458/1.766
+C Critical angle [°] = deg(Math.asin(1/1.766))
+R Reflected, straight on [%] = 7.669
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.766)))/cosd(deg(Math.asin(sind(a)/1.766)))
+~ sin(inside) = sin(outside) ÷ 1.766
+! The refractive index of ruby is about 1.766. It changes a little with colour.
+? 16.4468
+emerald-refractive-index|Emerald refractive index|Find how light bends and slows in emerald|refractive-index-of-emerald emerald-critical-angle index-of-refraction-of-emerald
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.58))
+V Speed of light inside [km/s] = 299792.458/1.58
+C Critical angle [°] = deg(Math.asin(1/1.58))
+R Reflected, straight on [%] = 5.054
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.58)))/cosd(deg(Math.asin(sind(a)/1.58)))
+~ sin(inside) = sin(outside) ÷ 1.58
+! The refractive index of emerald is about 1.58. It changes a little with colour.
+? 18.4487
+cubic-zirconia-refractive-index|Cubic zirconia refractive index|Find how light bends and slows in cubic zirconia|refractive-index-of-cubic-zirconia cubic-zirconia-critical-angle index-of-refraction-of-cubic-zirconia
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/2.15))
+V Speed of light inside [km/s] = 299792.458/2.15
+C Critical angle [°] = deg(Math.asin(1/2.15))
+R Reflected, straight on [%] = 13.33
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/2.15)))/cosd(deg(Math.asin(sind(a)/2.15)))
+~ sin(inside) = sin(outside) ÷ 2.15
+! The refractive index of cubic zirconia is about 2.15. It changes a little with colour.
+? 13.4477
+moissanite-refractive-index|Moissanite refractive index|Find how light bends and slows in moissanite|refractive-index-of-moissanite moissanite-critical-angle index-of-refraction-of-moissanite
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/2.65))
+V Speed of light inside [km/s] = 299792.458/2.65
+C Critical angle [°] = deg(Math.asin(1/2.65))
+R Reflected, straight on [%] = 20.44
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/2.65)))/cosd(deg(Math.asin(sind(a)/2.65)))
+~ sin(inside) = sin(outside) ÷ 2.65
+! The refractive index of moissanite is about 2.65. It changes a little with colour.
+? 10.8757
+topaz-refractive-index|Topaz refractive index|Find how light bends and slows in topaz|refractive-index-of-topaz topaz-critical-angle index-of-refraction-of-topaz
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.62))
+V Speed of light inside [km/s] = 299792.458/1.62
+C Critical angle [°] = deg(Math.asin(1/1.62))
+R Reflected, straight on [%] = 5.6
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.62)))/cosd(deg(Math.asin(sind(a)/1.62)))
+~ sin(inside) = sin(outside) ÷ 1.62
+! The refractive index of topaz is about 1.62. It changes a little with colour.
+? 17.9774
+amber-refractive-index|Amber refractive index|Find how light bends and slows in amber|refractive-index-of-amber amber-critical-angle index-of-refraction-of-amber
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.54))
+V Speed of light inside [km/s] = 299792.458/1.54
+C Critical angle [°] = deg(Math.asin(1/1.54))
+R Reflected, straight on [%] = 4.52
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.54)))/cosd(deg(Math.asin(sind(a)/1.54)))
+~ sin(inside) = sin(outside) ÷ 1.54
+! The refractive index of amber is about 1.54. It changes a little with colour.
+? 18.9459
+opal-refractive-index|Opal refractive index|Find how light bends and slows in opal|refractive-index-of-opal opal-critical-angle index-of-refraction-of-opal
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.45))
+V Speed of light inside [km/s] = 299792.458/1.45
+C Critical angle [°] = deg(Math.asin(1/1.45))
+R Reflected, straight on [%] = 3.374
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.45)))/cosd(deg(Math.asin(sind(a)/1.45)))
+~ sin(inside) = sin(outside) ÷ 1.45
+! The refractive index of opal is about 1.45. It changes a little with colour.
+? 20.1713
+table-salt-refractive-index|Table salt refractive index|Find how light bends and slows in table salt|refractive-index-of-table-salt table-salt-critical-angle index-of-refraction-of-table-salt
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.544))
+V Speed of light inside [km/s] = 299792.458/1.544
+C Critical angle [°] = deg(Math.asin(1/1.544))
+R Reflected, straight on [%] = 4.573
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.544)))/cosd(deg(Math.asin(sind(a)/1.544)))
+~ sin(inside) = sin(outside) ÷ 1.544
+! The refractive index of table salt is about 1.544. It changes a little with colour.
+? 18.895
+silicon-refractive-index|Silicon refractive index|Find how light bends and slows in silicon|refractive-index-of-silicon silicon-critical-angle index-of-refraction-of-silicon
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/3.48))
+V Speed of light inside [km/s] = 299792.458/3.48
+C Critical angle [°] = deg(Math.asin(1/3.48))
+R Reflected, straight on [%] = 30.64
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/3.48)))/cosd(deg(Math.asin(sind(a)/3.48)))
+~ sin(inside) = sin(outside) ÷ 3.48
+! The refractive index of silicon is about 3.48. It changes a little with colour and is for infrared light here.
+? 8.26074
+germanium-refractive-index|Germanium refractive index|Find how light bends and slows in germanium|refractive-index-of-germanium germanium-critical-angle index-of-refraction-of-germanium
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/4))
+V Speed of light inside [km/s] = 299792.458/4
+C Critical angle [°] = deg(Math.asin(1/4))
+R Reflected, straight on [%] = 36
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/4)))/cosd(deg(Math.asin(sind(a)/4)))
+~ sin(inside) = sin(outside) ÷ 4
+! The refractive index of germanium is about 4. It changes a little with colour and is for infrared light here.
+? 7.18076
+fluorite-refractive-index|Fluorite refractive index|Find how light bends and slows in fluorite|refractive-index-of-fluorite fluorite-critical-angle index-of-refraction-of-fluorite
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.434))
+V Speed of light inside [km/s] = 299792.458/1.434
+C Critical angle [°] = deg(Math.asin(1/1.434))
+R Reflected, straight on [%] = 3.179
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.434)))/cosd(deg(Math.asin(sind(a)/1.434)))
+~ sin(inside) = sin(outside) ÷ 1.434
+! The refractive index of fluorite is about 1.434. It changes a little with colour.
+? 20.4063
+honey-refractive-index|Honey refractive index|Find how light bends and slows in honey|refractive-index-of-honey honey-critical-angle index-of-refraction-of-honey
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.49))
+V Speed of light inside [km/s] = 299792.458/1.49
+C Critical angle [°] = deg(Math.asin(1/1.49))
+R Reflected, straight on [%] = 3.873
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.49)))/cosd(deg(Math.asin(sind(a)/1.49)))
+~ sin(inside) = sin(outside) ÷ 1.49
+! The refractive index of honey is about 1.49. It changes a little with colour.
+? 19.6072
+sugar-solution-50-refractive-index|Sugar solution, 50% refractive index|Find how light bends and slows in sugar solution, 50%|refractive-index-of-sugar-solution-50 sugar-solution-50-critical-angle index-of-refraction-of-sugar-solution-50
+a Angle of the light in air [°] 30; t Thickness [mm] 10
+B Angle inside [°] = deg(Math.asin(sind(a)/1.42))
+V Speed of light inside [km/s] = 299792.458/1.42
+C Critical angle [°] = deg(Math.asin(1/1.42))
+R Reflected, straight on [%] = 3.012
+S Sideways shift of the ray [mm] = t*sind(a-deg(Math.asin(sind(a)/1.42)))/cosd(deg(Math.asin(sind(a)/1.42)))
+~ sin(inside) = sin(outside) ÷ 1.42
+! The refractive index of sugar solution, 50% is about 1.42. It changes a little with colour.
+? 20.6166
+@material-properties.sound layers #4338ca
+speed-of-sound-in-air-at-20-c|Speed of sound in air at 20 °C|Find how fast sound crosses air at 20 °C|sound-in-air-at-20-c air-at-20-c-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/343*1000
+W Length of one wave [m] = 343/f
+V Speed [m/s] = 343
+E Time for an echo [ms] = 2*d/343*1000
+A Next to air = 1
+~ Time = distance ÷ 343 m/s
+! Sound moves at about 343 m/s in air at 20 °C. Heat, pressure and the exact kind change it.
+? 291.545
+speed-of-sound-in-helium|Speed of sound in helium|Find how fast sound crosses helium|sound-in-helium helium-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/1007*1000
+W Length of one wave [m] = 1007/f
+V Speed [m/s] = 1007
+E Time for an echo [ms] = 2*d/1007*1000
+A Next to air = 2.94
+~ Time = distance ÷ 1007 m/s
+! Sound moves at about 1007 m/s in helium. Heat, pressure and the exact kind change it.
+? 99.3049
+speed-of-sound-in-hydrogen|Speed of sound in hydrogen|Find how fast sound crosses hydrogen|sound-in-hydrogen hydrogen-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/1310*1000
+W Length of one wave [m] = 1310/f
+V Speed [m/s] = 1310
+E Time for an echo [ms] = 2*d/1310*1000
+A Next to air = 3.82
+~ Time = distance ÷ 1310 m/s
+! Sound moves at about 1310 m/s in hydrogen. Heat, pressure and the exact kind change it.
+? 76.3359
+speed-of-sound-in-carbon-dioxide|Speed of sound in carbon dioxide|Find how fast sound crosses carbon dioxide|sound-in-carbon-dioxide carbon-dioxide-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/267*1000
+W Length of one wave [m] = 267/f
+V Speed [m/s] = 267
+E Time for an echo [ms] = 2*d/267*1000
+A Next to air = 0.778
+~ Time = distance ÷ 267 m/s
+! Sound moves at about 267 m/s in carbon dioxide. Heat, pressure and the exact kind change it.
+? 374.532
+speed-of-sound-in-fresh-water|Speed of sound in fresh water|Find how fast sound crosses fresh water|sound-in-fresh-water fresh-water-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/1482*1000
+W Length of one wave [m] = 1482/f
+V Speed [m/s] = 1482
+E Time for an echo [ms] = 2*d/1482*1000
+A Next to air = 4.32
+~ Time = distance ÷ 1482 m/s
+! Sound moves at about 1482 m/s in fresh water. Heat, pressure and the exact kind change it.
+? 67.4764
+speed-of-sound-in-sea-water|Speed of sound in sea water|Find how fast sound crosses sea water|sound-in-sea-water sea-water-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/1522*1000
+W Length of one wave [m] = 1522/f
+V Speed [m/s] = 1522
+E Time for an echo [ms] = 2*d/1522*1000
+A Next to air = 4.44
+~ Time = distance ÷ 1522 m/s
+! Sound moves at about 1522 m/s in sea water. Heat, pressure and the exact kind change it.
+? 65.703
+speed-of-sound-in-steel|Speed of sound in steel|Find how fast sound crosses steel|sound-in-steel steel-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/5960*1000
+W Length of one wave [m] = 5960/f
+V Speed [m/s] = 5960
+E Time for an echo [ms] = 2*d/5960*1000
+A Next to air = 17.4
+~ Time = distance ÷ 5960 m/s
+! Sound moves at about 5960 m/s in steel. Heat, pressure and the exact kind change it.
+? 16.7785
+speed-of-sound-in-aluminium|Speed of sound in aluminium|Find how fast sound crosses aluminium|sound-in-aluminium aluminium-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/6420*1000
+W Length of one wave [m] = 6420/f
+V Speed [m/s] = 6420
+E Time for an echo [ms] = 2*d/6420*1000
+A Next to air = 18.7
+~ Time = distance ÷ 6420 m/s
+! Sound moves at about 6420 m/s in aluminium. Heat, pressure and the exact kind change it.
+? 15.5763
+speed-of-sound-in-copper|Speed of sound in copper|Find how fast sound crosses copper|sound-in-copper copper-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/4760*1000
+W Length of one wave [m] = 4760/f
+V Speed [m/s] = 4760
+E Time for an echo [ms] = 2*d/4760*1000
+A Next to air = 13.9
+~ Time = distance ÷ 4760 m/s
+! Sound moves at about 4760 m/s in copper. Heat, pressure and the exact kind change it.
+? 21.0084
+speed-of-sound-in-brass|Speed of sound in brass|Find how fast sound crosses brass|sound-in-brass brass-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/4700*1000
+W Length of one wave [m] = 4700/f
+V Speed [m/s] = 4700
+E Time for an echo [ms] = 2*d/4700*1000
+A Next to air = 13.7
+~ Time = distance ÷ 4700 m/s
+! Sound moves at about 4700 m/s in brass. Heat, pressure and the exact kind change it.
+? 21.2766
+speed-of-sound-in-gold|Speed of sound in gold|Find how fast sound crosses gold|sound-in-gold gold-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/3240*1000
+W Length of one wave [m] = 3240/f
+V Speed [m/s] = 3240
+E Time for an echo [ms] = 2*d/3240*1000
+A Next to air = 9.45
+~ Time = distance ÷ 3240 m/s
+! Sound moves at about 3240 m/s in gold. Heat, pressure and the exact kind change it.
+? 30.8642
+speed-of-sound-in-lead|Speed of sound in lead|Find how fast sound crosses lead|sound-in-lead lead-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/2160*1000
+W Length of one wave [m] = 2160/f
+V Speed [m/s] = 2160
+E Time for an echo [ms] = 2*d/2160*1000
+A Next to air = 6.3
+~ Time = distance ÷ 2160 m/s
+! Sound moves at about 2160 m/s in lead. Heat, pressure and the exact kind change it.
+? 46.2963
+speed-of-sound-in-titanium|Speed of sound in titanium|Find how fast sound crosses titanium|sound-in-titanium titanium-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/6070*1000
+W Length of one wave [m] = 6070/f
+V Speed [m/s] = 6070
+E Time for an echo [ms] = 2*d/6070*1000
+A Next to air = 17.7
+~ Time = distance ÷ 6070 m/s
+! Sound moves at about 6070 m/s in titanium. Heat, pressure and the exact kind change it.
+? 16.4745
+speed-of-sound-in-glass|Speed of sound in glass|Find how fast sound crosses glass|sound-in-glass glass-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/5640*1000
+W Length of one wave [m] = 5640/f
+V Speed [m/s] = 5640
+E Time for an echo [ms] = 2*d/5640*1000
+A Next to air = 16.4
+~ Time = distance ÷ 5640 m/s
+! Sound moves at about 5640 m/s in glass. Heat, pressure and the exact kind change it.
+? 17.7305
+speed-of-sound-in-concrete|Speed of sound in concrete|Find how fast sound crosses concrete|sound-in-concrete concrete-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/3700*1000
+W Length of one wave [m] = 3700/f
+V Speed [m/s] = 3700
+E Time for an echo [ms] = 2*d/3700*1000
+A Next to air = 10.8
+~ Time = distance ÷ 3700 m/s
+! Sound moves at about 3700 m/s in concrete. Heat, pressure and the exact kind change it.
+? 27.027
+speed-of-sound-in-granite|Speed of sound in granite|Find how fast sound crosses granite|sound-in-granite granite-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/5950*1000
+W Length of one wave [m] = 5950/f
+V Speed [m/s] = 5950
+E Time for an echo [ms] = 2*d/5950*1000
+A Next to air = 17.3
+~ Time = distance ÷ 5950 m/s
+! Sound moves at about 5950 m/s in granite. Heat, pressure and the exact kind change it.
+? 16.8067
+speed-of-sound-in-oak-wood|Speed of sound in oak wood|Find how fast sound crosses oak wood|sound-in-oak-wood oak-wood-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/3850*1000
+W Length of one wave [m] = 3850/f
+V Speed [m/s] = 3850
+E Time for an echo [ms] = 2*d/3850*1000
+A Next to air = 11.2
+~ Time = distance ÷ 3850 m/s
+! Sound moves at about 3850 m/s in oak wood. Heat, pressure and the exact kind change it.
+? 25.974
+speed-of-sound-in-pine-wood|Speed of sound in pine wood|Find how fast sound crosses pine wood|sound-in-pine-wood pine-wood-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/3300*1000
+W Length of one wave [m] = 3300/f
+V Speed [m/s] = 3300
+E Time for an echo [ms] = 2*d/3300*1000
+A Next to air = 9.62
+~ Time = distance ÷ 3300 m/s
+! Sound moves at about 3300 m/s in pine wood. Heat, pressure and the exact kind change it.
+? 30.303
+speed-of-sound-in-ice|Speed of sound in ice|Find how fast sound crosses ice|sound-in-ice ice-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/3980*1000
+W Length of one wave [m] = 3980/f
+V Speed [m/s] = 3980
+E Time for an echo [ms] = 2*d/3980*1000
+A Next to air = 11.6
+~ Time = distance ÷ 3980 m/s
+! Sound moves at about 3980 m/s in ice. Heat, pressure and the exact kind change it.
+? 25.1256
+speed-of-sound-in-rubber|Speed of sound in rubber|Find how fast sound crosses rubber|sound-in-rubber rubber-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/1550*1000
+W Length of one wave [m] = 1550/f
+V Speed [m/s] = 1550
+E Time for an echo [ms] = 2*d/1550*1000
+A Next to air = 4.52
+~ Time = distance ÷ 1550 m/s
+! Sound moves at about 1550 m/s in rubber. Heat, pressure and the exact kind change it.
+? 64.5161
+speed-of-sound-in-acrylic|Speed of sound in acrylic|Find how fast sound crosses acrylic|sound-in-acrylic acrylic-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/2730*1000
+W Length of one wave [m] = 2730/f
+V Speed [m/s] = 2730
+E Time for an echo [ms] = 2*d/2730*1000
+A Next to air = 7.96
+~ Time = distance ÷ 2730 m/s
+! Sound moves at about 2730 m/s in acrylic. Heat, pressure and the exact kind change it.
+? 36.63
+speed-of-sound-in-diamond|Speed of sound in diamond|Find how fast sound crosses diamond|sound-in-diamond diamond-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/12000*1000
+W Length of one wave [m] = 12000/f
+V Speed [m/s] = 12000
+E Time for an echo [ms] = 2*d/12000*1000
+A Next to air = 35
+~ Time = distance ÷ 12000 m/s
+! Sound moves at about 12000 m/s in diamond. Heat, pressure and the exact kind change it.
+? 8.33333
+speed-of-sound-in-bone|Speed of sound in bone|Find how fast sound crosses bone|sound-in-bone bone-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/3500*1000
+W Length of one wave [m] = 3500/f
+V Speed [m/s] = 3500
+E Time for an echo [ms] = 2*d/3500*1000
+A Next to air = 10.2
+~ Time = distance ÷ 3500 m/s
+! Sound moves at about 3500 m/s in bone. Heat, pressure and the exact kind change it.
+? 28.5714
+speed-of-sound-in-muscle|Speed of sound in muscle|Find how fast sound crosses muscle|sound-in-muscle muscle-speed-of-sound
+d Distance [m] 100; f Pitch [Hz] 1000
+T Time to cross [ms] = d/1580*1000
+W Length of one wave [m] = 1580/f
+V Speed [m/s] = 1580
+E Time for an echo [ms] = 2*d/1580*1000
+A Next to air = 4.61
+~ Time = distance ÷ 1580 m/s
+! Sound moves at about 1580 m/s in muscle. Heat, pressure and the exact kind change it.
+? 63.2911
+@material-properties.resistance layers #65a30d
+copper-wire-resistance|Copper wire resistance|Find the resistance of a wire made of copper|resistance-of-copper-wire copper-resistivity resistivity-of-copper
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 1.68e-08*(1+0.00393*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 1.68e-08 × length ÷ area
+! The resistivity of copper is about 1.68e-08 Ω·m at 20 °C.
+? 0.213904
+aluminium-wire-resistance|Aluminium wire resistance|Find the resistance of a wire made of aluminium|resistance-of-aluminium-wire aluminium-resistivity resistivity-of-aluminium
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 2.65e-08*(1+0.0043*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 2.65e-08 × length ÷ area
+! The resistivity of aluminium is about 2.65e-08 Ω·m at 20 °C.
+? 0.337408
+silver-wire-resistance|Silver wire resistance|Find the resistance of a wire made of silver|resistance-of-silver-wire silver-resistivity resistivity-of-silver
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 1.59e-08*(1+0.0038*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 1.59e-08 × length ÷ area
+! The resistivity of silver is about 1.59e-08 Ω·m at 20 °C.
+? 0.202445
+gold-wire-resistance|Gold wire resistance|Find the resistance of a wire made of gold|resistance-of-gold-wire gold-resistivity resistivity-of-gold
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 2.44e-08*(1+0.0034*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 2.44e-08 × length ÷ area
+! The resistivity of gold is about 2.44e-08 Ω·m at 20 °C.
+? 0.31067
+tungsten-wire-resistance|Tungsten wire resistance|Find the resistance of a wire made of tungsten|resistance-of-tungsten-wire tungsten-resistivity resistivity-of-tungsten
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 5.6e-08*(1+0.0045*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 5.6e-08 × length ÷ area
+! The resistivity of tungsten is about 5.6e-08 Ω·m at 20 °C.
+? 0.713014
+nickel-wire-resistance|Nickel wire resistance|Find the resistance of a wire made of nickel|resistance-of-nickel-wire nickel-resistivity resistivity-of-nickel
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 6.99e-08*(1+0.006*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 6.99e-08 × length ÷ area
+! The resistivity of nickel is about 6.99e-08 Ω·m at 20 °C.
+? 0.889994
+iron-wire-resistance|Iron wire resistance|Find the resistance of a wire made of iron|resistance-of-iron-wire iron-resistivity resistivity-of-iron
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 9.71e-08*(1+0.00651*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 9.71e-08 × length ÷ area
+! The resistivity of iron is about 9.71e-08 Ω·m at 20 °C.
+? 1.23632
+platinum-wire-resistance|Platinum wire resistance|Find the resistance of a wire made of platinum|resistance-of-platinum-wire platinum-resistivity resistivity-of-platinum
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 1.06e-07*(1+0.003927*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 1.06e-07 × length ÷ area
+! The resistivity of platinum is about 1.06e-07 Ω·m at 20 °C.
+? 1.34963
+tin-wire-resistance|Tin wire resistance|Find the resistance of a wire made of tin|resistance-of-tin-wire tin-resistivity resistivity-of-tin
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 1.09e-07*(1+0.0045*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 1.09e-07 × length ÷ area
+! The resistivity of tin is about 1.09e-07 Ω·m at 20 °C.
+? 1.38783
+lead-wire-resistance|Lead wire resistance|Find the resistance of a wire made of lead|resistance-of-lead-wire lead-resistivity resistivity-of-lead
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 2.2e-07*(1+0.0039*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 2.2e-07 × length ÷ area
+! The resistivity of lead is about 2.2e-07 Ω·m at 20 °C.
+? 2.80113
+nichrome-wire-resistance|Nichrome wire resistance|Find the resistance of a wire made of nichrome|resistance-of-nichrome-wire nichrome-resistivity resistivity-of-nichrome
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 1.1e-06*(1+0.0004*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 1.1e-06 × length ÷ area
+! The resistivity of nichrome is about 1.1e-06 Ω·m at 20 °C.
+? 14.0056
+constantan-wire-resistance|Constantan wire resistance|Find the resistance of a wire made of constantan|resistance-of-constantan-wire constantan-resistivity resistivity-of-constantan
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 4.9e-07*(1+3e-05*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 4.9e-07 × length ÷ area
+! The resistivity of constantan is about 4.9e-07 Ω·m at 20 °C.
+? 6.23887
+manganin-wire-resistance|Manganin wire resistance|Find the resistance of a wire made of manganin|resistance-of-manganin-wire manganin-resistivity resistivity-of-manganin
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 4.82e-07*(1+1.5e-05*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 4.82e-07 × length ÷ area
+! The resistivity of manganin is about 4.82e-07 Ω·m at 20 °C.
+? 6.13701
+kanthal-wire-resistance|Kanthal wire resistance|Find the resistance of a wire made of Kanthal|resistance-of-kanthal-wire kanthal-resistivity resistivity-of-kanthal
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 1.45e-06*(1+2e-05*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 1.45e-06 × length ÷ area
+! The resistivity of Kanthal is about 1.45e-06 Ω·m at 20 °C.
+? 18.462
+stainless-steel-wire-resistance|Stainless steel wire resistance|Find the resistance of a wire made of stainless steel|resistance-of-stainless-steel-wire stainless-steel-resistivity resistivity-of-stainless-steel
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 7.2e-07*(1+0.00094*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 7.2e-07 × length ÷ area
+! The resistivity of stainless steel is about 7.2e-07 Ω·m at 20 °C.
+? 9.16732
+brass-wire-resistance|Brass wire resistance|Find the resistance of a wire made of brass|resistance-of-brass-wire brass-resistivity resistivity-of-brass
+l Length [m] 10; d Width of the wire [mm] 1; t Temperature [°C] 20; i Current [A] 2
+: r = 7e-08*(1+0.0015*(t-20))*l/(PI/4*(d/1000)^2)
+R Resistance [Ω] = r
+V Voltage lost [V] = i*r
+P Heat made [W] = i^2*r
+~ Resistance = 7e-08 × length ÷ area
+! The resistivity of brass is about 7e-08 Ω·m at 20 °C.
+? 0.891268

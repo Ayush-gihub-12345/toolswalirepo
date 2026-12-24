@@ -1,0 +1,807 @@
+// Written by a script from a table of published values, one tool a line.
+@appliance-costs.kitchen zap #d97706
+fridge-running-cost|Fridge running cost|Find what it costs to run a fridge|fridge-electricity-cost fridge-power-consumption fridge-wattage cost-to-run-fridge
+w Power [W] 150; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 150 W is a typical figure. The label or the manual gives the power of yours.
+? 78.84
+mini-fridge-running-cost|Mini fridge running cost|Find what it costs to run a mini fridge|mini-fridge-electricity-cost mini-fridge-power-consumption mini-fridge-wattage cost-to-run-mini-fridge
+w Power [W] 80; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 80 W is a typical figure. The label or the manual gives the power of yours.
+? 42.048
+freezer-running-cost|Freezer running cost|Find what it costs to run a freezer|freezer-electricity-cost freezer-power-consumption freezer-wattage cost-to-run-freezer
+w Power [W] 100; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 100 W is a typical figure. The label or the manual gives the power of yours.
+? 52.56
+chest-freezer-running-cost|Chest freezer running cost|Find what it costs to run a chest freezer|chest-freezer-electricity-cost chest-freezer-power-consumption chest-freezer-wattage cost-to-run-chest-freezer
+w Power [W] 90; h Hours a day 7; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 90 W is a typical figure. The label or the manual gives the power of yours.
+? 41.391
+wine-cooler-running-cost|Wine cooler running cost|Find what it costs to run a wine cooler|wine-cooler-electricity-cost wine-cooler-power-consumption wine-cooler-wattage cost-to-run-wine-cooler
+w Power [W] 85; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 85 W is a typical figure. The label or the manual gives the power of yours.
+? 44.676
+oven-running-cost|Oven running cost|Find what it costs to run an oven|oven-electricity-cost oven-power-consumption oven-wattage cost-to-run-oven
+w Power [W] 2400; h Hours a day 0.8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 2400 W is a typical figure. The label or the manual gives the power of yours.
+? 126.144
+induction-hob-running-cost|Induction hob running cost|Find what it costs to run an induction hob|induction-hob-electricity-cost induction-hob-power-consumption induction-hob-wattage cost-to-run-induction-hob
+w Power [W] 1800; h Hours a day 1; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1800 W is a typical figure. The label or the manual gives the power of yours.
+? 118.26
+electric-hob-running-cost|Electric hob running cost|Find what it costs to run an electric hob|electric-hob-electricity-cost electric-hob-power-consumption electric-hob-wattage cost-to-run-electric-hob
+w Power [W] 1500; h Hours a day 1; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1500 W is a typical figure. The label or the manual gives the power of yours.
+? 98.55
+microwave-running-cost|Microwave running cost|Find what it costs to run a microwave|microwave-electricity-cost microwave-power-consumption microwave-wattage cost-to-run-microwave
+w Power [W] 1200; h Hours a day 0.25; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1200 W is a typical figure. The label or the manual gives the power of yours.
+? 19.71
+toaster-running-cost|Toaster running cost|Find what it costs to run a toaster|toaster-electricity-cost toaster-power-consumption toaster-wattage cost-to-run-toaster
+w Power [W] 900; h Hours a day 0.1; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 900 W is a typical figure. The label or the manual gives the power of yours.
+? 5.913
+kettle-running-cost|Kettle running cost|Find what it costs to run a kettle|kettle-electricity-cost kettle-power-consumption kettle-wattage cost-to-run-kettle
+w Power [W] 2500; h Hours a day 0.2; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 2500 W is a typical figure. The label or the manual gives the power of yours.
+? 32.85
+coffee-machine-running-cost|Coffee machine running cost|Find what it costs to run a coffee machine|coffee-machine-electricity-cost coffee-machine-power-consumption coffee-machine-wattage cost-to-run-coffee-machine
+w Power [W] 1000; h Hours a day 0.3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1000 W is a typical figure. The label or the manual gives the power of yours.
+? 19.71
+dishwasher-running-cost|Dishwasher running cost|Find what it costs to run a dishwasher|dishwasher-electricity-cost dishwasher-power-consumption dishwasher-wattage cost-to-run-dishwasher
+w Power [W] 1300; h Hours a day 1; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1300 W is a typical figure. The label or the manual gives the power of yours.
+? 85.41
+air-fryer-running-cost|Air fryer running cost|Find what it costs to run an air fryer|air-fryer-electricity-cost air-fryer-power-consumption air-fryer-wattage cost-to-run-air-fryer
+w Power [W] 1500; h Hours a day 0.5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1500 W is a typical figure. The label or the manual gives the power of yours.
+? 49.275
+slow-cooker-running-cost|Slow cooker running cost|Find what it costs to run a slow cooker|slow-cooker-electricity-cost slow-cooker-power-consumption slow-cooker-wattage cost-to-run-slow-cooker
+w Power [W] 200; h Hours a day 6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 200 W is a typical figure. The label or the manual gives the power of yours.
+? 78.84
+rice-cooker-running-cost|Rice cooker running cost|Find what it costs to run a rice cooker|rice-cooker-electricity-cost rice-cooker-power-consumption rice-cooker-wattage cost-to-run-rice-cooker
+w Power [W] 500; h Hours a day 0.75; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 500 W is a typical figure. The label or the manual gives the power of yours.
+? 24.6375
+pressure-cooker-running-cost|Pressure cooker running cost|Find what it costs to run a pressure cooker|pressure-cooker-electricity-cost pressure-cooker-power-consumption pressure-cooker-wattage cost-to-run-pressure-cooker
+w Power [W] 1000; h Hours a day 0.6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1000 W is a typical figure. The label or the manual gives the power of yours.
+? 39.42
+blender-running-cost|Blender running cost|Find what it costs to run a blender|blender-electricity-cost blender-power-consumption blender-wattage cost-to-run-blender
+w Power [W] 500; h Hours a day 0.1; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 500 W is a typical figure. The label or the manual gives the power of yours.
+? 3.285
+bread-maker-running-cost|Bread maker running cost|Find what it costs to run a bread maker|bread-maker-electricity-cost bread-maker-power-consumption bread-maker-wattage cost-to-run-bread-maker
+w Power [W] 500; h Hours a day 3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 500 W is a typical figure. The label or the manual gives the power of yours.
+? 98.55
+sandwich-toaster-running-cost|Sandwich toaster running cost|Find what it costs to run a sandwich toaster|sandwich-toaster-electricity-cost sandwich-toaster-power-consumption sandwich-toaster-wattage cost-to-run-sandwich-toaster
+w Power [W] 750; h Hours a day 0.15; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 750 W is a typical figure. The label or the manual gives the power of yours.
+? 7.39125
+food-dehydrator-running-cost|Food dehydrator running cost|Find what it costs to run a food dehydrator|food-dehydrator-electricity-cost food-dehydrator-power-consumption food-dehydrator-wattage cost-to-run-food-dehydrator
+w Power [W] 500; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 500 W is a typical figure. The label or the manual gives the power of yours.
+? 262.8
+ice-maker-running-cost|Ice maker running cost|Find what it costs to run an ice maker|ice-maker-electricity-cost ice-maker-power-consumption ice-maker-wattage cost-to-run-ice-maker
+w Power [W] 150; h Hours a day 10; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 150 W is a typical figure. The label or the manual gives the power of yours.
+? 98.55
+cooker-hood-running-cost|Cooker hood running cost|Find what it costs to run a cooker hood|cooker-hood-electricity-cost cooker-hood-power-consumption cooker-hood-wattage cost-to-run-cooker-hood
+w Power [W] 150; h Hours a day 1; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 150 W is a typical figure. The label or the manual gives the power of yours.
+? 9.855
+@appliance-costs.laundry-and-cleaning zap #16a34a
+washing-machine-running-cost|Washing machine running cost|Find what it costs to run a washing machine|washing-machine-electricity-cost washing-machine-power-consumption washing-machine-wattage cost-to-run-washing-machine
+w Power [W] 900; h Hours a day 0.8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 900 W is a typical figure. The label or the manual gives the power of yours.
+? 47.304
+tumble-dryer-running-cost|Tumble dryer running cost|Find what it costs to run a tumble dryer|tumble-dryer-electricity-cost tumble-dryer-power-consumption tumble-dryer-wattage cost-to-run-tumble-dryer
+w Power [W] 2800; h Hours a day 0.8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 2800 W is a typical figure. The label or the manual gives the power of yours.
+? 147.168
+heat-pump-dryer-running-cost|Heat pump dryer running cost|Find what it costs to run a heat pump dryer|heat-pump-dryer-electricity-cost heat-pump-dryer-power-consumption heat-pump-dryer-wattage cost-to-run-heat-pump-dryer
+w Power [W] 900; h Hours a day 1.2; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 900 W is a typical figure. The label or the manual gives the power of yours.
+? 70.956
+clothes-iron-running-cost|Clothes iron running cost|Find what it costs to run a clothes iron|clothes-iron-electricity-cost clothes-iron-power-consumption clothes-iron-wattage cost-to-run-clothes-iron
+w Power [W] 2200; h Hours a day 0.3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 2200 W is a typical figure. The label or the manual gives the power of yours.
+? 43.362
+heated-clothes-airer-running-cost|Heated clothes airer running cost|Find what it costs to run a heated clothes airer|heated-clothes-airer-electricity-cost heated-clothes-airer-power-consumption heated-clothes-airer-wattage cost-to-run-heated-clothes-airer
+w Power [W] 300; h Hours a day 6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 300 W is a typical figure. The label or the manual gives the power of yours.
+? 118.26
+vacuum-cleaner-running-cost|Vacuum cleaner running cost|Find what it costs to run a vacuum cleaner|vacuum-cleaner-electricity-cost vacuum-cleaner-power-consumption vacuum-cleaner-wattage cost-to-run-vacuum-cleaner
+w Power [W] 900; h Hours a day 0.3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 900 W is a typical figure. The label or the manual gives the power of yours.
+? 17.739
+robot-vacuum-running-cost|Robot vacuum running cost|Find what it costs to run a robot vacuum|robot-vacuum-electricity-cost robot-vacuum-power-consumption robot-vacuum-wattage cost-to-run-robot-vacuum
+w Power [W] 35; h Hours a day 3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 35 W is a typical figure. The label or the manual gives the power of yours.
+? 6.8985
+steam-mop-running-cost|Steam mop running cost|Find what it costs to run a steam mop|steam-mop-electricity-cost steam-mop-power-consumption steam-mop-wattage cost-to-run-steam-mop
+w Power [W] 1400; h Hours a day 0.3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1400 W is a typical figure. The label or the manual gives the power of yours.
+? 27.594
+pressure-washer-running-cost|Pressure washer running cost|Find what it costs to run a pressure washer|pressure-washer-electricity-cost pressure-washer-power-consumption pressure-washer-wattage cost-to-run-pressure-washer
+w Power [W] 1800; h Hours a day 0.3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1800 W is a typical figure. The label or the manual gives the power of yours.
+? 35.478
+sewing-machine-running-cost|Sewing machine running cost|Find what it costs to run a sewing machine|sewing-machine-electricity-cost sewing-machine-power-consumption sewing-machine-wattage cost-to-run-sewing-machine
+w Power [W] 100; h Hours a day 0.5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 100 W is a typical figure. The label or the manual gives the power of yours.
+? 3.285
+@appliance-costs.heating-and-cooling zap #dc2626
+portable-air-conditioner-running-cost|Portable air conditioner running cost|Find what it costs to run a portable air conditioner|portable-air-conditioner-electricity-cost portable-air-conditioner-power-consumption portable-air-conditioner-wattage cost-to-run-portable-air-conditioner
+w Power [W] 1200; h Hours a day 6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1200 W is a typical figure. The label or the manual gives the power of yours.
+? 473.04
+ceiling-fan-running-cost|Ceiling fan running cost|Find what it costs to run a ceiling fan|ceiling-fan-electricity-cost ceiling-fan-power-consumption ceiling-fan-wattage cost-to-run-ceiling-fan
+w Power [W] 60; h Hours a day 10; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 60 W is a typical figure. The label or the manual gives the power of yours.
+? 39.42
+desk-fan-running-cost|Desk fan running cost|Find what it costs to run a desk fan|desk-fan-electricity-cost desk-fan-power-consumption desk-fan-wattage cost-to-run-desk-fan
+w Power [W] 40; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 40 W is a typical figure. The label or the manual gives the power of yours.
+? 21.024
+tower-fan-running-cost|Tower fan running cost|Find what it costs to run a tower fan|tower-fan-electricity-cost tower-fan-power-consumption tower-fan-wattage cost-to-run-tower-fan
+w Power [W] 50; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 50 W is a typical figure. The label or the manual gives the power of yours.
+? 26.28
+fan-heater-running-cost|Fan heater running cost|Find what it costs to run a fan heater|fan-heater-electricity-cost fan-heater-power-consumption fan-heater-wattage cost-to-run-fan-heater
+w Power [W] 2000; h Hours a day 2; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 2000 W is a typical figure. The label or the manual gives the power of yours.
+? 262.8
+oil-heater-running-cost|Oil heater running cost|Find what it costs to run an oil heater|oil-heater-electricity-cost oil-heater-power-consumption oil-heater-wattage cost-to-run-oil-heater
+w Power [W] 1500; h Hours a day 4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1500 W is a typical figure. The label or the manual gives the power of yours.
+? 394.2
+infrared-heater-running-cost|Infrared heater running cost|Find what it costs to run an infrared heater|infrared-heater-electricity-cost infrared-heater-power-consumption infrared-heater-wattage cost-to-run-infrared-heater
+w Power [W] 800; h Hours a day 4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 800 W is a typical figure. The label or the manual gives the power of yours.
+? 210.24
+storage-heater-running-cost|Storage heater running cost|Find what it costs to run a storage heater|storage-heater-electricity-cost storage-heater-power-consumption storage-heater-wattage cost-to-run-storage-heater
+w Power [W] 2000; h Hours a day 7; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 2000 W is a typical figure. The label or the manual gives the power of yours.
+? 919.8
+heat-pump-running-cost|Heat pump running cost|Find what it costs to run a heat pump|heat-pump-electricity-cost heat-pump-power-consumption heat-pump-wattage cost-to-run-heat-pump
+w Power [W] 2500; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 2500 W is a typical figure. The label or the manual gives the power of yours.
+? 1314
+electric-blanket-running-cost|Electric blanket running cost|Find what it costs to run an electric blanket|electric-blanket-electricity-cost electric-blanket-power-consumption electric-blanket-wattage cost-to-run-electric-blanket
+w Power [W] 100; h Hours a day 3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 100 W is a typical figure. The label or the manual gives the power of yours.
+? 19.71
+towel-rail-running-cost|Towel rail running cost|Find what it costs to run a towel rail|towel-rail-electricity-cost towel-rail-power-consumption towel-rail-wattage cost-to-run-towel-rail
+w Power [W] 80; h Hours a day 6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 80 W is a typical figure. The label or the manual gives the power of yours.
+? 31.536
+underfloor-heating-running-cost|Underfloor heating running cost|Find what it costs to run an underfloor heating|underfloor-heating-electricity-cost underfloor-heating-power-consumption underfloor-heating-wattage cost-to-run-underfloor-heating
+w Power [W] 1000; h Hours a day 4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1000 W is a typical figure. The label or the manual gives the power of yours.
+? 262.8
+immersion-heater-running-cost|Immersion heater running cost|Find what it costs to run an immersion heater|immersion-heater-electricity-cost immersion-heater-power-consumption immersion-heater-wattage cost-to-run-immersion-heater
+w Power [W] 3000; h Hours a day 1.5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 3000 W is a typical figure. The label or the manual gives the power of yours.
+? 295.65
+electric-shower-running-cost|Electric shower running cost|Find what it costs to run an electric shower|electric-shower-electricity-cost electric-shower-power-consumption electric-shower-wattage cost-to-run-electric-shower
+w Power [W] 9000; h Hours a day 0.15; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 9000 W is a typical figure. The label or the manual gives the power of yours.
+? 88.695
+dehumidifier-running-cost|Dehumidifier running cost|Find what it costs to run a dehumidifier|dehumidifier-electricity-cost dehumidifier-power-consumption dehumidifier-wattage cost-to-run-dehumidifier
+w Power [W] 300; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 300 W is a typical figure. The label or the manual gives the power of yours.
+? 157.68
+humidifier-running-cost|Humidifier running cost|Find what it costs to run a humidifier|humidifier-electricity-cost humidifier-power-consumption humidifier-wattage cost-to-run-humidifier
+w Power [W] 35; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 35 W is a typical figure. The label or the manual gives the power of yours.
+? 18.396
+air-purifier-running-cost|Air purifier running cost|Find what it costs to run an air purifier|air-purifier-electricity-cost air-purifier-power-consumption air-purifier-wattage cost-to-run-air-purifier
+w Power [W] 45; h Hours a day 14; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 45 W is a typical figure. The label or the manual gives the power of yours.
+? 41.391
+evaporative-cooler-running-cost|Evaporative cooler running cost|Find what it costs to run an evaporative cooler|evaporative-cooler-electricity-cost evaporative-cooler-power-consumption evaporative-cooler-wattage cost-to-run-evaporative-cooler
+w Power [W] 120; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 120 W is a typical figure. The label or the manual gives the power of yours.
+? 63.072
+@appliance-costs.screens-and-office zap #7c3aed
+led-tv-running-cost|LED TV running cost|Find what it costs to run a LED TV|led-tv-electricity-cost led-tv-power-consumption led-tv-wattage cost-to-run-led-tv
+w Power [W] 100; h Hours a day 5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 100 W is a typical figure. The label or the manual gives the power of yours.
+? 32.85
+oled-tv-running-cost|OLED TV running cost|Find what it costs to run a OLED TV|oled-tv-electricity-cost oled-tv-power-consumption oled-tv-wattage cost-to-run-oled-tv
+w Power [W] 130; h Hours a day 5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 130 W is a typical figure. The label or the manual gives the power of yours.
+? 42.705
+projector-running-cost|Projector running cost|Find what it costs to run a projector|projector-electricity-cost projector-power-consumption projector-wattage cost-to-run-projector
+w Power [W] 250; h Hours a day 3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 250 W is a typical figure. The label or the manual gives the power of yours.
+? 49.275
+game-console-running-cost|Game console running cost|Find what it costs to run a game console|game-console-electricity-cost game-console-power-consumption game-console-wattage cost-to-run-game-console
+w Power [W] 160; h Hours a day 2; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 160 W is a typical figure. The label or the manual gives the power of yours.
+? 21.024
+gaming-pc-running-cost|Gaming PC running cost|Find what it costs to run a gaming PC|gaming-pc-electricity-cost gaming-pc-power-consumption gaming-pc-wattage cost-to-run-gaming-pc
+w Power [W] 450; h Hours a day 4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 450 W is a typical figure. The label or the manual gives the power of yours.
+? 118.26
+desktop-computer-running-cost|Desktop computer running cost|Find what it costs to run a desktop computer|desktop-computer-electricity-cost desktop-computer-power-consumption desktop-computer-wattage cost-to-run-desktop-computer
+w Power [W] 150; h Hours a day 6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 150 W is a typical figure. The label or the manual gives the power of yours.
+? 59.13
+laptop-running-cost|Laptop running cost|Find what it costs to run a laptop|laptop-electricity-cost laptop-power-consumption laptop-wattage cost-to-run-laptop
+w Power [W] 50; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 50 W is a typical figure. The label or the manual gives the power of yours.
+? 26.28
+computer-monitor-running-cost|Computer monitor running cost|Find what it costs to run a computer monitor|computer-monitor-electricity-cost computer-monitor-power-consumption computer-monitor-wattage cost-to-run-computer-monitor
+w Power [W] 30; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 30 W is a typical figure. The label or the manual gives the power of yours.
+? 15.768
+laser-printer-running-cost|Laser printer running cost|Find what it costs to run a laser printer|laser-printer-electricity-cost laser-printer-power-consumption laser-printer-wattage cost-to-run-laser-printer
+w Power [W] 400; h Hours a day 0.3; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 400 W is a typical figure. The label or the manual gives the power of yours.
+? 7.884
+wi-fi-router-running-cost|Wi-Fi router running cost|Find what it costs to run a Wi-Fi router|wi-fi-router-electricity-cost wi-fi-router-power-consumption wi-fi-router-wattage cost-to-run-wi-fi-router
+w Power [W] 10; h Hours a day 24; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 10 W is a typical figure. The label or the manual gives the power of yours.
+? 15.768
+phone-charger-running-cost|Phone charger running cost|Find what it costs to run a phone charger|phone-charger-electricity-cost phone-charger-power-consumption phone-charger-wattage cost-to-run-phone-charger
+w Power [W] 10; h Hours a day 2.5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 10 W is a typical figure. The label or the manual gives the power of yours.
+? 1.6425
+tablet-charger-running-cost|Tablet charger running cost|Find what it costs to run a tablet charger|tablet-charger-electricity-cost tablet-charger-power-consumption tablet-charger-wattage cost-to-run-tablet-charger
+w Power [W] 12; h Hours a day 2; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 12 W is a typical figure. The label or the manual gives the power of yours.
+? 1.5768
+sound-bar-running-cost|Sound bar running cost|Find what it costs to run a sound bar|sound-bar-electricity-cost sound-bar-power-consumption sound-bar-wattage cost-to-run-sound-bar
+w Power [W] 30; h Hours a day 4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 30 W is a typical figure. The label or the manual gives the power of yours.
+? 7.884
+set-top-box-running-cost|Set-top box running cost|Find what it costs to run a set-top box|set-top-box-electricity-cost set-top-box-power-consumption set-top-box-wattage cost-to-run-set-top-box
+w Power [W] 15; h Hours a day 24; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 15 W is a typical figure. The label or the manual gives the power of yours.
+? 23.652
+home-server-running-cost|Home server running cost|Find what it costs to run a home server|home-server-electricity-cost home-server-power-consumption home-server-wattage cost-to-run-home-server
+w Power [W] 60; h Hours a day 24; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 60 W is a typical figure. The label or the manual gives the power of yours.
+? 94.608
+security-camera-running-cost|Security camera running cost|Find what it costs to run a security camera|security-camera-electricity-cost security-camera-power-consumption security-camera-wattage cost-to-run-security-camera
+w Power [W] 6; h Hours a day 24; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 6 W is a typical figure. The label or the manual gives the power of yours.
+? 9.4608
+@appliance-costs.personal-outdoor-and-lights zap #0891b2
+hair-dryer-running-cost|Hair dryer running cost|Find what it costs to run a hair dryer|hair-dryer-electricity-cost hair-dryer-power-consumption hair-dryer-wattage cost-to-run-hair-dryer
+w Power [W] 1800; h Hours a day 0.2; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1800 W is a typical figure. The label or the manual gives the power of yours.
+? 23.652
+hair-straightener-running-cost|Hair straightener running cost|Find what it costs to run a hair straightener|hair-straightener-electricity-cost hair-straightener-power-consumption hair-straightener-wattage cost-to-run-hair-straightener
+w Power [W] 100; h Hours a day 0.25; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 100 W is a typical figure. The label or the manual gives the power of yours.
+? 1.6425
+electric-toothbrush-charger-running-cost|Electric toothbrush charger running cost|Find what it costs to run an electric toothbrush charger|electric-toothbrush-charger-electricity-cost electric-toothbrush-charger-power-consumption electric-toothbrush-charger-wattage cost-to-run-electric-toothbrush-charger
+w Power [W] 1; h Hours a day 24; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1 W is a typical figure. The label or the manual gives the power of yours.
+? 1.5768
+treadmill-running-cost|Treadmill running cost|Find what it costs to run a treadmill|treadmill-electricity-cost treadmill-power-consumption treadmill-wattage cost-to-run-treadmill
+w Power [W] 700; h Hours a day 0.75; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 700 W is a typical figure. The label or the manual gives the power of yours.
+? 34.4925
+led-light-bulb-running-cost|LED light bulb running cost|Find what it costs to run a LED light bulb|led-light-bulb-electricity-cost led-light-bulb-power-consumption led-light-bulb-wattage cost-to-run-led-light-bulb
+w Power [W] 9; h Hours a day 5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 9 W is a typical figure. The label or the manual gives the power of yours.
+? 2.9565
+halogen-light-bulb-running-cost|Halogen light bulb running cost|Find what it costs to run a halogen light bulb|halogen-light-bulb-electricity-cost halogen-light-bulb-power-consumption halogen-light-bulb-wattage cost-to-run-halogen-light-bulb
+w Power [W] 42; h Hours a day 5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 42 W is a typical figure. The label or the manual gives the power of yours.
+? 13.797
+old-light-bulb-running-cost|Old light bulb running cost|Find what it costs to run an old light bulb|old-light-bulb-electricity-cost old-light-bulb-power-consumption old-light-bulb-wattage cost-to-run-old-light-bulb
+w Power [W] 60; h Hours a day 5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 60 W is a typical figure. The label or the manual gives the power of yours.
+? 19.71
+fluorescent-tube-running-cost|Fluorescent tube running cost|Find what it costs to run a fluorescent tube|fluorescent-tube-electricity-cost fluorescent-tube-power-consumption fluorescent-tube-wattage cost-to-run-fluorescent-tube
+w Power [W] 36; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 36 W is a typical figure. The label or the manual gives the power of yours.
+? 18.9216
+outdoor-floodlight-running-cost|Outdoor floodlight running cost|Find what it costs to run an outdoor floodlight|outdoor-floodlight-electricity-cost outdoor-floodlight-power-consumption outdoor-floodlight-wattage cost-to-run-outdoor-floodlight
+w Power [W] 50; h Hours a day 6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 50 W is a typical figure. The label or the manual gives the power of yours.
+? 19.71
+christmas-lights-running-cost|Christmas lights running cost|Find what it costs to run a Christmas lights|christmas-lights-electricity-cost christmas-lights-power-consumption christmas-lights-wattage cost-to-run-christmas-lights
+w Power [W] 20; h Hours a day 6; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 20 W is a typical figure. The label or the manual gives the power of yours.
+? 7.884
+lava-lamp-running-cost|Lava lamp running cost|Find what it costs to run a lava lamp|lava-lamp-electricity-cost lava-lamp-power-consumption lava-lamp-wattage cost-to-run-lava-lamp
+w Power [W] 40; h Hours a day 5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 40 W is a typical figure. The label or the manual gives the power of yours.
+? 13.14
+pool-pump-running-cost|Pool pump running cost|Find what it costs to run a pool pump|pool-pump-electricity-cost pool-pump-power-consumption pool-pump-wattage cost-to-run-pool-pump
+w Power [W] 1100; h Hours a day 8; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1100 W is a typical figure. The label or the manual gives the power of yours.
+? 578.16
+pond-pump-running-cost|Pond pump running cost|Find what it costs to run a pond pump|pond-pump-electricity-cost pond-pump-power-consumption pond-pump-wattage cost-to-run-pond-pump
+w Power [W] 60; h Hours a day 24; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 60 W is a typical figure. The label or the manual gives the power of yours.
+? 94.608
+sump-pump-running-cost|Sump pump running cost|Find what it costs to run a sump pump|sump-pump-electricity-cost sump-pump-power-consumption sump-pump-wattage cost-to-run-sump-pump
+w Power [W] 800; h Hours a day 0.5; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 800 W is a typical figure. The label or the manual gives the power of yours.
+? 26.28
+well-pump-running-cost|Well pump running cost|Find what it costs to run a well pump|well-pump-electricity-cost well-pump-power-consumption well-pump-wattage cost-to-run-well-pump
+w Power [W] 1000; h Hours a day 1; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1000 W is a typical figure. The label or the manual gives the power of yours.
+? 65.7
+electric-fence-running-cost|Electric fence running cost|Find what it costs to run an electric fence|electric-fence-electricity-cost electric-fence-power-consumption electric-fence-wattage cost-to-run-electric-fence
+w Power [W] 7; h Hours a day 24; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 7 W is a typical figure. The label or the manual gives the power of yours.
+? 11.0376
+lawn-mower-running-cost|Lawn mower running cost|Find what it costs to run a lawn mower|lawn-mower-electricity-cost lawn-mower-power-consumption lawn-mower-wattage cost-to-run-lawn-mower
+w Power [W] 1400; h Hours a day 0.4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 1400 W is a typical figure. The label or the manual gives the power of yours.
+? 36.792
+electric-sauna-running-cost|Electric sauna running cost|Find what it costs to run an electric sauna|electric-sauna-electricity-cost electric-sauna-power-consumption electric-sauna-wattage cost-to-run-electric-sauna
+w Power [W] 6000; h Hours a day 0.7; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 6000 W is a typical figure. The label or the manual gives the power of yours.
+? 275.94
+grow-light-running-cost|Grow light running cost|Find what it costs to run a grow light|grow-light-power-consumption grow-light-wattage cost-to-run-grow-light
+w Power [W] 300; h Hours a day 14; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 300 W is a typical figure. The label or the manual gives the power of yours.
+? 275.94
+baby-monitor-running-cost|Baby monitor running cost|Find what it costs to run a baby monitor|baby-monitor-electricity-cost baby-monitor-power-consumption baby-monitor-wattage cost-to-run-baby-monitor
+w Power [W] 5; h Hours a day 12; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 5 W is a typical figure. The label or the manual gives the power of yours.
+? 3.942
+electric-scooter-charger-running-cost|Electric scooter charger running cost|Find what it costs to run an electric scooter charger|electric-scooter-charger-electricity-cost electric-scooter-charger-power-consumption electric-scooter-charger-wattage cost-to-run-electric-scooter-charger
+w Power [W] 80; h Hours a day 4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 80 W is a typical figure. The label or the manual gives the power of yours.
+? 21.024
+e-bike-charger-running-cost|E-bike charger running cost|Find what it costs to run a E-bike charger|e-bike-charger-electricity-cost e-bike-charger-power-consumption e-bike-charger-wattage cost-to-run-e-bike-charger
+w Power [W] 120; h Hours a day 4; d Days a week 7; p Price of a kWh [$] 0.18
+Y Cost a year [$] = w*h*d/7*365/1000*p
+M Cost a month [$] = w*h*d/7*365/12/1000*p
+D Cost of an hour [$] = w/1000*p
+E Energy a year [kWh] = w*h*d/7*365/1000
+~ Cost = watts × hours ÷ 1,000 × price
+! 120 W is a typical figure. The label or the manual gives the power of yours.
+? 31.536
