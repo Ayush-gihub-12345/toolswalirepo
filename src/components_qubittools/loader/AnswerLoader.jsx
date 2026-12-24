@@ -26,9 +26,11 @@ export default function AnswerLoader({ scene, words }) {
       for (const s of list) if (!s.hasAttribute("data-busy")) s.setAttribute("data-busy", "");
       if (box.parentElement !== list[0]) list[0]?.append(box);
     };
-    const stop = () => { clearTimeout(timer); timer = null; box.remove(); for (const s of panel.querySelectorAll("[data-busy]")) s.removeAttribute("data-busy"); };
+    const stop = () => { clearTimeout(timer); timer = null; box.remove(); if (panel.dataset.gate === "busy") panel.dataset.gate = "open"; for (const s of panel.querySelectorAll("[data-busy]")) s.removeAttribute("data-busy"); };
     const until = () => { clearTimeout(timer); timer = setTimeout(stop, Math.max(0, ends - performance.now())); };
     const look = () => {
+      if (panel.dataset.gate === "closed") { if (timer) stop(); return; }
+      if (panel.dataset.gate === "busy" && timer) return; // playing under the button until its time is up
       const list = sheets(), now = performance.now(), text = list.length ? list.map(textOf).join("¦") : null;
       if (text !== before) {
         const first = before === null; before = text;
@@ -38,14 +40,21 @@ export default function AnswerLoader({ scene, words }) {
       }
       if (timer && list.length) place(list);
     };
+    // The button was pressed: it plays, even when the answer is the same as before.
+    const go = () => {
+      const list = sheets(), under = panel.querySelector(".qt-gate"); acted = performance.now();
+      if (list.length ? !readAnswer(panel) : !under) return;
+      before = list.length ? list.map(textOf).join("¦") : null; ends = acted + LASTS; until();
+      if (list.length) place(list); else { panel.dataset.gate = "busy"; under.after(box); } // no sheet of its own: it plays under the button
+    };
     const act = (e) => { if (!e.target.closest(".qt-out")) acted = performance.now(); };
     const click = (e) => { const b = e.target.closest("button,[role=radio],[role=switch]"); if (b && (b.matches("[role],[aria-pressed],[type=submit]") || PRESS.test(b.textContent.trim()))) act(e); };
     // React first puts the answer in, then this runs, still before the screen is drawn: the answer never flashes up.
     const watch = new MutationObserver(() => look());
     watch.observe(panel, { childList: true, subtree: true, characterData: true });
-    panel.addEventListener("input", act, true); panel.addEventListener("change", act, true); panel.addEventListener("click", click, true);
+    panel.addEventListener("input", act, true); panel.addEventListener("change", act, true); panel.addEventListener("click", click, true); panel.addEventListener("qt:go", go);
     look();
-    return () => { watch.disconnect(); stop(); panel.removeEventListener("input", act, true); panel.removeEventListener("change", act, true); panel.removeEventListener("click", click, true); };
+    return () => { watch.disconnect(); stop(); panel.removeEventListener("input", act, true); panel.removeEventListener("change", act, true); panel.removeEventListener("click", click, true); panel.removeEventListener("qt:go", go); };
   }, []);
   return host && createPortal(
     <>

@@ -15,7 +15,7 @@ export default function ExampleButton({ id }) {
   const [on, setOn] = useState(false), [busy, setBusy] = useState(false);
   useEffect(() => {
     const p = panelOf(); if (!p || NONE.test(id) || HAS_OWN.test(id)) return undefined;
-    const first = new WeakMap(); let frame = 0; p.qtFirst = first;
+    const first = (p.qtFirst ||= new WeakMap()); let frame = 0; // CalcGate notes the starting values there too
     const look = () => {
       frame = 0; const boxes = [...p.querySelectorAll(BOX)];
       for (const b of boxes) if (b.type !== "file" && !first.has(b)) first.set(b, b.value);

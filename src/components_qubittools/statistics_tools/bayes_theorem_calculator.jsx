@@ -88,6 +88,9 @@ function BaseRateTable({ counts, base }) {
   );
 }
 
+/** What was typed, from 0 to 100; an emptied box stays empty. */
+const typed = (v) => (v === "" ? "" : clamp(Number(v) || 0, 0, 100));
+
 export function BayesTheoremCalculator() {
   const [mode, setMode] = useState("binary");
   const [prior, setPrior] = useState(5);
@@ -227,7 +230,7 @@ export function BayesTheoremCalculator() {
                       step={0.01}
                       value={prior}
                       onChange={(e) => {
-                        setPrior(clamp(Number(e.target.value) || 0, 0, 100));
+                        setPrior(typed(e.target.value));
                         setExported(null);
                       }}
                       aria-label="Prior probability of A in percent"
@@ -249,7 +252,7 @@ export function BayesTheoremCalculator() {
                       value={sensitivity}
                       onChange={(e) => {
                         setSensitivity(
-                          clamp(Number(e.target.value) || 0, 0, 100),
+                          typed(e.target.value),
                         );
                         setExported(null);
                       }}
@@ -271,7 +274,7 @@ export function BayesTheoremCalculator() {
                       step={0.01}
                       value={fpr}
                       onChange={(e) => {
-                        setFpr(clamp(Number(e.target.value) || 0, 0, 100));
+                        setFpr(typed(e.target.value));
                         setExported(null);
                       }}
                       aria-label="False positive rate, P(B given not A), in percent"
@@ -530,7 +533,7 @@ P(A | B) = ${fmtNum(d.sensitivity * d.prior, 4)} / ${fmtNum(d.pEvidence, 4)} = $
                               updateHyp(
                                 i,
                                 "prior",
-                                clamp(Number(e.target.value) || 0, 0, 100),
+                                typed(e.target.value),
                               )
                             }
                             aria-label={`Prior for hypothesis ${i + 1}, percent`}
@@ -548,7 +551,7 @@ P(A | B) = ${fmtNum(d.sensitivity * d.prior, 4)} / ${fmtNum(d.pEvidence, 4)} = $
                               updateHyp(
                                 i,
                                 "likelihood",
-                                clamp(Number(e.target.value) || 0, 0, 100),
+                                typed(e.target.value),
                               )
                             }
                             aria-label={`Likelihood for hypothesis ${i + 1}, percent`}

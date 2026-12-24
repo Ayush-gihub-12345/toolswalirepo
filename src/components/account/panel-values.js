@@ -7,7 +7,7 @@ const squash = (s) => (s || "").replace(/\s+/g, " ").trim();
 const on = (b) => b.getAttribute("aria-checked") === "true" || b.getAttribute("aria-pressed") === "true";
 const tick = (b) => b.type === "checkbox" || b.type === "radio";
 
-function labelOf(b) {
+export function labelOf(b) {
   const l = b.labels?.[0];
   if (l) { const c = l.cloneNode(true); c.querySelectorAll("input,textarea,select,button").forEach((x) => x.remove()); const t = squash(c.textContent); if (t) return t; }
   const by = b.getAttribute("aria-labelledby");
@@ -44,6 +44,7 @@ const short = (t) => (t.length > 160 ? `${t.slice(0, 160)}…` : t);
 
 /** { ol: "Your BMI", out: "22.9" }, or null while there is no answer yet. */
 export function readAnswer(panel) {
+  if (panel.dataset.gate === "closed") return null; // its button has not been pressed (CalcGate)
   const counts = [...panel.querySelectorAll("[data-stat]")].slice(0, 3).map((el) => squash(el.innerText));
   if (counts.length) return { ol: "", out: counts.join(", ") };
   const sheet = panel.querySelector(".qt-out");
@@ -64,7 +65,7 @@ export function readAnswer(panel) {
 }
 
 /** The button that works the answer out, in tools that wait for it. */
-const WORK = /^(calculat|convert|compute|work|find|check|generate|solve|run|draw|show|simulate|roll|make|get|compare|analy[sz]e|look)/i;
+const WORK = /^(calculat|convert|compute|work|find|check|generate|solve|run|draw|show|simulate|roll|make|get|compare|analy[sz]e|look|estimat|evaluat|test)/i;
 export const isWork = (b) => b.matches(".btn-primary,[type=submit]") && WORK.test(squash(b.textContent));
 export const waitsForButton = (panel) => [...panel.querySelectorAll("button.btn-primary,button[type=submit]")].some((b) => asked(b) && isWork(b));
 
@@ -73,13 +74,13 @@ export const canKeep = (panel) => !panel.querySelector("[data-editor]") && !pane
 
 /** Works the answer out after the boxes were filled in. Only sums: a button that fetches or sends something is left to the visitor. */
 export function pressWork(panel) {
-  const b = [...panel.querySelectorAll("button")].find((x) => asked(x) && !x.disabled && isWork(x) && /^(calculat|convert|comput|work|solve)/i.test(squash(x.textContent)));
+  const b = panel.querySelector("[data-go]") || [...panel.querySelectorAll("button")].find((x) => asked(x) && !x.disabled && isWork(x) && /^(calculat|convert|comput|work|solve|estimat|evaluat)/i.test(squash(x.textContent)));
   if (b) b.click();
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Writes into a box the way typing does, so React hears it. */
-function put(b, v) {
+export function put(b, v) {
   if (tick(b)) { b.click(); return; }
   const kind = b.tagName === "TEXTAREA" ? HTMLTextAreaElement : b.tagName === "SELECT" ? HTMLSelectElement : HTMLInputElement;
   Object.getOwnPropertyDescriptor(kind.prototype, "value").set.call(b, v);
@@ -89,6 +90,7 @@ function put(b, v) {
 
 /** Puts saved inputs back. One choice can add boxes or convert others, so it goes round until everything matches. */
 export async function fillInputs(panel, fields) {
+  panel.dataset.filled = ""; // CalcGate leaves these values in
   for (let i = 0; i < 100 && !boxes(panel).length && !choices(panel).length; i++) await wait(80); // the tool is still loading
   for (let round = 0; round < 6; round++) {
     let changed = false;

@@ -15,6 +15,9 @@ import { working } from "./working.js";
 
 const bare = (l) => l.replace(/\s*\([^)]*\)\s*$/, "");
 const lower = (l) => bare(l).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
+// Starting values that are facts of the page itself, such as a fridge's watts: these stay filled in. Every other box starts
+// empty, with its starting value as a hint (CalcGate).
+const FACTS = { "appliance-costs": /^Power$/, "garden-spacing": /^Between (plants|rows)$/, "tax-places": /^Local tax$/, biology: /^Days$/ };
 const lastCalc = (def, args) => { try { return def.calc(args)[0]; } catch { return NaN; } };
 
 /** One of the calculators in calculators/*.calc: a field for each value, units you can switch, and "Solve for" to run the
@@ -96,7 +99,7 @@ export default function CalcTool({ id, file }) {
   const field = (i, value, onChange) => {
     const fid = `${uid}-${i.k}`, unit = i.t === "num" || i === def.out[0] ? pickUnit(i, i !== def.out[0]) : null;
     return (
-      <div key={i.k}>
+      <div key={i.k} data-keep={FACTS[file]?.test(i.l) ? "" : undefined}>
         <label htmlFor={fid} className="mb-1.5 block text-sm font-semibold">{i.l}{i.opt && <span className="ms-1.5 font-normal text-muted">(optional)</span>}</label>
         {i.t === "pick" ? (
           <span className="relative block">

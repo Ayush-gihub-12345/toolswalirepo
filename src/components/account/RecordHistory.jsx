@@ -49,10 +49,12 @@ export default function RecordHistory({ id, name, cat }) {
       if (/^(load example|clear|reset)/i.test(b.textContent.trim())) { touched = false; fromFile = false; clearTimeout(timer); timer = null; return; }
       if (touched && (isWork(b) || !waitsForButton(panel))) soon();
     };
+    // Enter in the last box works the answer out too.
+    const onGo = () => { if (touched) soon(); };
     const leave = () => { if (timer) save(); flush(); };
     const onHide = () => { if (document.visibilityState === "hidden") leave(); };
     panel.addEventListener("input", onChange); panel.addEventListener("change", onChange);
-    panel.addEventListener("click", onClick); panel.addEventListener("drop", onDrop, true);
+    panel.addEventListener("click", onClick); panel.addEventListener("drop", onDrop, true); panel.addEventListener("qt:go", onGo);
     document.addEventListener("visibilitychange", onHide); window.addEventListener("pagehide", leave);
     // Following a link takes the tool off the page before this is cleaned up, so the last answer is read at the click.
     const onLink = (e) => { if (timer && e.target.closest?.("a[href]")) save(); };
@@ -60,7 +62,7 @@ export default function RecordHistory({ id, name, cat }) {
     return () => {
       clearTimeout(timer); clearTimeout(sender);
       panel.removeEventListener("input", onChange); panel.removeEventListener("change", onChange);
-      panel.removeEventListener("click", onClick); panel.removeEventListener("drop", onDrop, true);
+      panel.removeEventListener("click", onClick); panel.removeEventListener("drop", onDrop, true); panel.removeEventListener("qt:go", onGo);
       document.removeEventListener("visibilitychange", onHide); window.removeEventListener("pagehide", leave);
       document.removeEventListener("click", onLink, true);
       flush();

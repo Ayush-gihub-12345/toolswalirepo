@@ -1,6 +1,8 @@
 // Search and sharing details for QubitTools: the live address, page titles, category intros, each tool's steps and
 // questions, and the structured data (schema.org JSON-LD) that tells search engines what a page is.
 // Everything here is also shown on the page. The titles and lines made for search results are in titles.js.
+import { isCalculator } from "../qubit/loader-scene.js";
+import { verbOf } from "../qubit/verb.js";
 import { TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { ALL_TOOLS } from "@/lib/qubit-tools-all";
 import { calcSeo } from "./calc";
@@ -167,12 +169,16 @@ export const categoryById = (id) => TOOL_CATEGORIES.find((c) => c.id === id) || 
 export const pageTitle = (title) => (title.length + 13 <= 65 ? `${title} | ${QT_NAME}` : title);
 
 // A tool's title, three steps and questions. A tool without its own copy still gets a sensible title and steps.
+const LIVE = /, which (updates|changes) as you type(, and copy it)?/;
+/** Calculators work the answer out when their button is pressed, so their steps say so. */
+const pressed = (t, seo) => (isCalculator(t) && seo.steps.some((s) => LIVE.test(s)) ? { ...seo, steps: seo.steps.map((s) => (LIVE.test(s) ? `Press ${verbOf(t)}, or Enter in the last box. ${s.replace(LIVE, " and copy it")}` : s)) } : seo);
+
 export function toolSeo(t) {
   const own = TOOL_SEO[t.id];
-  if (own) return own;
+  if (own) return pressed(t, own);
   if (t.file) return calcSeo(t);
   // A second name of an older tool: the same steps and questions under its own name.
-  if (t.like && TOOL_SEO[t.like]) return { ...TOOL_SEO[t.like], title: `${t.name} online` };
+  if (t.like && TOOL_SEO[t.like]) return pressed(t, { ...TOOL_SEO[t.like], title: `${t.name} online` });
   return {
     title: `${t.name} online`,
     steps: [`Open ${t.name}.`, "Add your file or type what you need.", "Copy or download the result."],

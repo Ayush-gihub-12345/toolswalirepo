@@ -545,6 +545,16 @@ select:not([multiple]) { cursor: pointer; }
 @media (max-width: 767px) { .ed-tools { padding-bottom: .5rem; } .ed-top > p { flex-basis: 100%; } }
 
 /* ─── The loader in the answer's place (components_qubittools/loader) ────────────── */
+/* A calculator's button, and its answer until the button is pressed (CalcGate) */
+.qt-gate { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.25rem; width: 100%; grid-column: 1 / -1; }
+.qt-gate .btn { min-width: 9rem; } .qt-bar > .qt-gate { width: auto; margin-top: 1.65rem; }
+.qt-gate-ask { font-size: .9rem; font-weight: 600; } .qt-gate-ask:empty { display: none; }
+@media (max-width: 639px) { .qt-gate .btn { width: 100%; } }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out > *, .qt-panel:is([data-gate="closed"], [data-gate="busy"]) :is([data-after], .qt-steps, .qt-steps-host) { display: none; }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out > .qt-out-head { display: flex; } .qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out-head > :not(h2) { display: none; }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) :is([role="alert"], [class*="dc2626"], [aria-live]:not(.qt-out, .qt-out *, .qt-gate *, :has(input, select, textarea, .qt-gate, .qt-out))) { display: none; }
+.qt-gate + .al { position: relative; min-height: 10rem; grid-column: 1 / -1; }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out::after { content: attr(data-hint); display: block; color: var(--muted); } .qt-panel[data-gate="closed"] .qt-out:has(> .qt-out-head)::after { padding: 1.25rem; }
 .qt-out[data-busy] { position: relative; min-height: 13.5rem; }
 .qt-out[data-busy] > :not(.al, .qt-out-head), .qt-out[data-busy] > .qt-out-head > :not(h2) { opacity: 0; pointer-events: none; }
 .al { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; max-height: 22rem; padding: 1rem; border: 0 !important; color: var(--tool, var(--qt-accent)); }

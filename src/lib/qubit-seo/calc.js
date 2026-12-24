@@ -1,5 +1,6 @@
 // Search title, steps and questions for the calculators in calculators/*.calc, written from what each one takes and gives.
 import { CALC_DATA } from "./calc-data";
+import { verbOf } from "../qubit/verb.js";
 
 const low = (s) => s.replace(/\s*\([^)]*\)\s*$/, "").replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
 const list = (a, and = "and") => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} ${and} ${a.at(-1)}`);
@@ -15,7 +16,7 @@ export function calcSeo(t) {
   const steps = [
     d.in.length ? `Enter ${inputs.length > 4 ? `${inputs.slice(0, 3).join(", ")} and the other values` : list(inputs)}.` : "Open the page to see the answer.",
     ...(d.w.some((w) => /^(m|cm|mm|km|in|ft|kg|g|lb|L|mL|s|min|h|°C|°F|N|Pa|kPa|J|W|m²|ft²|m³)$/.test(w[2])) ? ["Change the unit next to a value if you measure in another one."] : []),
-    `Read the ${first}. It updates as you type, and you can copy it.`,
+    d.in.length ? `Press ${verbOf(t)}, or Enter in the last box, and read the ${first}.` : `Read the ${first}.`,
   ];
   const faq = [
     ...(d.s ? [[`Can I find the ${low(d.s[0])} instead?`, `Yes. Under Solve for, choose ${list(d.s.map(low), "or")}, then enter the ${first} you want.`]] : []),

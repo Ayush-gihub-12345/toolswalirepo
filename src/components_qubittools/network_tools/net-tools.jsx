@@ -327,14 +327,14 @@ export function SubnetCalculator() {
   const [text, setText] = useState("192.168.1.10/24");
   const [splitTo, setSplitTo] = useState("");
   const info = useMemo(() => subnetInfo(text), [text]);
-  const split = useMemo(() => (info && !info.error && splitTo ? splitSubnet(info.cidr, Number(splitTo)) : null), [info, splitTo]);
-  const options = info && !info.error ? Array.from({ length: Math.min(32, info.prefix + 8) - info.prefix }, (_, i) => info.prefix + 1 + i) : [];
+  const split = useMemo(() => (info?.cidr && splitTo ? splitSubnet(info.cidr, Number(splitTo)) : null), [info, splitTo]);
+  const options = info?.cidr ? Array.from({ length: Math.min(32, info.prefix + 8) - info.prefix }, (_, i) => info.prefix + 1 + i) : [];
   useEffect(() => { if (splitTo && !options.includes(Number(splitTo))) setSplitTo(""); }, [splitTo, options.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="grid gap-5">
       <Field label="IP address with prefix or mask" hint="Examples: 192.168.1.10/24 or 10.0.0.5 255.255.0.0"><input className="input font-mono" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} inputMode="text" placeholder="192.168.1.10/24" /></Field>
       <ErrorNote>{info?.error}</ErrorNote>
-      {info && !info.error && (
+      {info?.cidr && (
         <>
           <Rows title="Result" rows={[
             ["Network address", info.network], ["CIDR", info.cidr], ["Subnet mask", info.mask], ["Wildcard mask", info.wildcard], ["First usable host", info.first], ["Last usable host", info.last], ["Broadcast address", info.broadcast],
