@@ -1,0 +1,573 @@
+@medical-scores.heart heart #dc2626
+|CHADS₂ score!|Find the simple stroke risk score for atrial fibrillation|chads2-score
++ Heart failure:1 | High blood pressure:1 | Age 75 or more:1 | Diabetes:1 | Past stroke or mini stroke:2
+s Score = T
+r Stroke risk a year, without treatment = `${[1.9,2.8,4,5.9,8.5,12.5,18.2][T]}%`
+? 0
+|ORBIT bleeding score!|Find the bleeding risk on blood thinners with atrial fibrillation|orbit-score
++ Low haemoglobin or blood count:2 | Age 75 or more:1 | Past bleeding:2 | Kidney filtration (GFR) under 60:1 | Takes aspirin or a similar medicine:1
+s Score = T
+r Risk = T<=2 ? "Low: about 2 to 3 bleeds a year for 100 people" : T===3 ? "Medium: about 5 a year for 100 people" : "High: about 8 a year for 100 people"
+? 0
+|ATRIA bleeding score!|Find the bleeding risk on warfarin|atria-score
++ Low blood count (anaemia):3 | Severe kidney disease (GFR under 30 or dialysis):3 | Age 75 or more:2 | Any past bleeding:1 | High blood pressure:1
+s Score = T
+r Risk = T<=3 ? "Low: about 0.8% a year" : T===4 ? "Medium: about 2.6% a year" : "High: about 5.8% a year"
+? 0
+|Killip class!|Find the risk after a heart attack from the lungs and blood pressure|killip-classification
+k What the doctor finds {Clear lungs, no third heart sound:1|Crackles in the lower lungs or a third heart sound:2|Fluid through the lungs:3|Shock: low pressure, cold skin:4}
+c Killip class = k
+r Deaths in 30 days in the first study = ["6%","17%","38%","81%"][k-1]
+! Numbers are from 1967. Treatment today is far better.
+? 1
+|Wells score for deep vein thrombosis!|Find how likely a leg clot is|wells-score-dvt dvt-score
++ Active cancer:1 | Leg paralysed or in plaster:1 | In bed 3 days or more, or big surgery in the last 12 weeks:1 | Pain along the deep veins:1 | Whole leg swollen:1 | Calf over 3 cm thicker than the other:1 | Swelling that keeps a dent, only in this leg:1 | Surface veins stand out:1 | Past leg clot:1 | Something else is just as likely:-2
+s Score = T
+r Chance of a clot = T>=3 ? "High, about 75%" : T>=1 ? "Medium, about 17%" : "Low, about 3%"
+t Two-step rule = T>=2 ? "Clot likely" : "Clot unlikely"
+? 0
+|Caprini score|Find the clot risk around surgery|caprini-risk-assessment
++ Age {Under 41:0|41 to 60:1|61 to 74:2|75 or more:3} | Surgery {None or tiny:0|Minor:1|Major or keyhole over 45 minutes:2|New hip or knee:5} | BMI over 25:1 | Swollen legs:1 | Varicose veins:1 | Pregnant or just gave birth:1 | Birth control or hormones:1 | Serious infection in the last month:1 | Lung disease (COPD):1 | Heart failure in the last month:1 | In bed for now:1 | Cancer, now or in the past:2 | In bed over 3 days:2 | Leg in plaster:2 | Central line:2 | Past clot:3 | Family member had a clot:3 | Clotting gene (factor V Leiden):3 | Stroke in the last month:5 | Broken hip, pelvis or leg in the last month:5
+s Score = T
+r Risk = T===0 ? "Very low" : T<=2 ? "Low" : T<=4 ? "Medium" : "High"
+? 0
+|Khorana score|Find the clot risk of a person with cancer on chemotherapy|khorana-risk
++ Cancer {Other:0|Lung, lymphoma, womb, ovary, bladder or testicle:1|Stomach or pancreas:2} | Platelets 350 or more:1 | Haemoglobin under 10 g/dL or takes blood boosters:1 | White cells over 11:1 | BMI 35 or more:1
+s Score = T
+r Risk = T===0 ? "Low, about 0.3 to 1.5%" : T<=2 ? "Medium, about 2 to 5%" : "High, about 7%"
+? 0
+|Duke criteria for endocarditis!|Check the signs of an infected heart valve|duke-criteria
++ Blood cultures with a typical germ:10 | Heart scan shows an infected valve or new leak:10 | Heart valve problem or injects drugs:1 | Fever of 38 °C or more:1 | Clots or bleeding in arteries:1 | Immune signs (kidney, fingers, eyes):1 | Other positive blood culture:1
+: M = floor(T/10)
+: m = T%10
+r Result = M===2 || (M===1 && m>=3) || m>=5 ? "Definite" : (M===1 && m>=1) || m>=3 ? "Possible" : "Unlikely"
+a Main signs = M
+b Smaller signs = m
+|ECG heart axis!|Find the electrical axis of the heart|qrs-axis ecg-axis
+a Lead I, height up minus down [mm] 5; b Lead aVF, height up minus down [mm] 6
+: x = deg(atan2(2*b/sqrt(3),a))
+A Axis [°] = x
+r Result = x>=-30 && x<=90 ? "Normal" : x<-30 && x>=-90 ? "Turned left" : x>90 && x<=180 ? "Turned right" : "Extreme"
+? 54.18
+|Thick heart muscle on an ECG!|Check for a thick left heart wall by voltage|lvh-ecg sokolow-lyon cornell-voltage
+a S wave in V1 [mm] 15; b R wave in V5 or V6 [mm] 18; c R wave in aVL [mm] 8; d S wave in V3 [mm] 12; s Sex {Male:28|Female:20}
+S Sokolow-Lyon [mm] = a+b
+C Cornell [mm] = c+d
+r Result = a+b>=35 || c+d>s ? "Signs of a thick wall" : "No signs by voltage"
+? 33
+|Vessel resistance!|Find the resistance of the body and lung vessels|svr systemic-vascular-resistance pulmonary-vascular-resistance
+m Mean arterial pressure [mmHg] 90; v Right heart filling pressure [mmHg] 5; c Cardiac output [L/min] 5; p? Mean lung artery pressure [mmHg] 15; w? Wedge pressure [mmHg] 10
+S Body vessels, SVR [dyn·s/cm⁵] = (m-v)/c*80
+P Lung vessels, PVR [Wood units] = (p-w)/c
+Q Lung vessels, PVR [dyn·s/cm⁵] = (p-w)/c*80
+? 1360
+|Cardiac power output!|Find the pumping power of the heart|cardiac-power papi
+m Mean arterial pressure [mmHg] 65; c Cardiac output [L/min] 3.5; s Lung artery top pressure [mmHg] 40; d Lung artery low pressure [mmHg] 22; r Right heart pressure [mmHg] 14
+P Cardiac power [W] = m*c/451
+A Lung artery pulse index = (s-d)/r
+k Result = m*c/451<0.6 ? "Low: seen in heart shock" : "Not low"
+? 0.5044
+|Lung artery pressure from ultrasound!|Find the pressure on the right side from a valve leak|rvsp tr-velocity
+v Speed of the leak [m/s] 2.8; r Right heart pressure [mmHg] {3, normal:3|8, medium:8|15, high:15}
+P Lung artery top pressure [mmHg] = 4*v^2+r
+m Mean pressure, about [mmHg] = 0.61*(4*v^2+r)+2
+? 34.36
+|Fractional shortening|Find how much the left heart squeezes|fractional-shortening-heart
+d Size when full [mm] 48; s Size when squeezed [mm] 32
+F Shortening [%] = (d-s)/d*100
+r Result = band((d-s)/d*100,[15,"Very weak"],[20,"Weak"],[25,"A little weak"],[45.001,"Normal"],["High"])
+? 33.33
+|Relative wall thickness!|Find the shape of the left heart|rwt
+p Back wall [mm] 10; d Size when full [mm] 48; m Muscle weight index [g/m²] 90; s Sex {Male:115|Female:95}
+R Relative wall thickness = 2*p/d
+k Shape = m>s ? (2*p/d>0.42 ? "Thick wall, normal size" : "Large heart, thin wall") : 2*p/d>0.42 ? "Changed shape, normal weight" : "Normal"
+? 0.4167
+|Oxygen delivery|Find the oxygen in the blood and how much is delivered|oxygen-content do2 oxygen-extraction
+h Haemoglobin [g/dL] 14; s Oxygen level in arteries [%] 98; p Oxygen pressure [mmHg] 95; c Cardiac output [L/min] 5; v Oxygen level in veins [%] 73
+A Oxygen in arteries [mL/dL] = 1.34*h*s/100+0.0031*p
+D Oxygen delivered [mL/min] = (1.34*h*s/100+0.0031*p)*c*10
+U Oxygen used [mL/min] = 1.34*h*(s-v)/100*c*10
+E Share taken out [%] = (s-v)/s*100
+? 18.68
+|Triglyceride risk index!|Find the TyG index and the AIP from a blood test|tyg-index atherogenic-index
+t Triglycerides [mg/dL] 150; g Fasting sugar [mg/dL] 95; h HDL [mg/dL] 45
+T TyG index = log(t*g/2)
+A Atherogenic index = log10((t/88.57)/(h/38.67))
+r Risk by the atherogenic index = band(log10((t/88.57)/(h/38.67)),[0.11,"Low"],[0.21,"Medium"],["High"])
+? 8.871
+|Orthostatic blood pressure!|Check how much pressure falls when you stand|orthostatic-hypotension
+a Top number lying down [mmHg] 130; b Low number lying down [mmHg] 80; c Top number standing [mmHg] 105; d Low number standing [mmHg] 72; p Pulse lying down [bpm] 70; q Pulse standing [bpm] 85
+D Top number falls by [mmHg] = a-c
+E Low number falls by [mmHg] = b-d
+r Result = a-c>=20 || b-d>=10 ? "A real drop: tell your doctor" : "No clear drop"
+s Pulse rises by [bpm] = q-p
+? 25
+|Pulse pressure|Find the gap between the two blood pressure numbers|pulse-pressure-calculator
+s Top number [mmHg] 120; d Low number [mmHg] 80
+P Pulse pressure [mmHg] = s-d
+r Result = s-d<0.25*s ? "Narrow" : s-d>60 ? "Wide" : "Normal"
+? 40
+@medical-scores.lungs activity #0369a1
+|Simplified PESI score!|Find the risk of a person with a lung clot|spesi pesi-score
++ Age over 80:1 | Cancer:1 | Heart failure or lung disease:1 | Pulse 110 or more:1 | Top blood pressure under 100:1 | Oxygen under 90%:1
+s Score = T
+r Risk in 30 days = T===0 ? "Low, about 1%" : "High, about 11%"
+? 0
+|YEARS algorithm!|Check if a lung clot can be ruled out with a D-dimer test|years-algorithm-pe
+d? D-dimer [ng/mL] 600
++ Signs of a leg clot:1 | Coughs up blood:1 | A lung clot is the most likely cause:1
+s Points = T
+l D-dimer limit to use [ng/mL] = T===0 ? 1000 : 500
+r Result = d<(T===0 ? 1000 : 500) ? "A clot can be ruled out" : "A scan is needed"
+? 0
+|CRB-65 score!|Find the risk of pneumonia without a blood test|crb-65
++ New confusion:1 | 30 or more breaths a minute:1 | Blood pressure under 90 on top or 60 below:1 | Age 65 or more:1
+s Score = T
+r Risk = T===0 ? "Low: under 1%" : T<=2 ? "Medium: about 8%" : "High: about 31%"
+? 0
+|SMART-COP score!|Find who needs strong support with pneumonia|smart-cop
++ Top blood pressure under 90:2 | Shadows in more than one part of the lungs:1 | Albumin under 3.5 g/dL:1 | Fast breathing (25 or more; 30 over age 50):1 | Pulse 125 or more:1 | New confusion:1 | Low oxygen:2 | Blood pH under 7.35:2
+s Score = T
+r Needs breathing or blood pressure support = T<=2 ? "Low risk" : T<=4 ? "1 in 8" : T<=6 ? "1 in 3" : "2 in 3"
+? 0
+|ROX index|Find how well high-flow oxygen works|rox
+s Oxygen level [%] 95; f Oxygen setting [%] 50; b Breaths a minute 26
+R ROX index = s/(f/100)/b
+r Result = s/(f/100)/b>=4.88 ? "Likely to do well" : "Watch closely"
+? 7.308
+|Alveolar gas equation!|Find the oxygen pressure deep in the lungs|alveolar-oxygen
+f Oxygen breathed [%] 21; p Air pressure [mmHg] 760; c Carbon dioxide in the blood [mmHg] 40; r Gas ratio 0.8
+A Oxygen in the lungs [mmHg] = f/100*(p-47)-c/r
+? 99.73
+|Lung compliance|Find how stiff the lungs are on a ventilator|driving-pressure lung-stiffness
+v Breath size [mL] 450; p Plateau pressure [cmH₂O] 22; e PEEP [cmH₂O] 8; k Peak pressure [cmH₂O] 28; f Breaths a minute 18
+C Compliance [mL/cmH₂O] = v/(p-e)
+D Driving pressure [cmH₂O] = p-e
+d Moving compliance [mL/cmH₂O] = v/(k-e)
+M Mechanical power [J/min] = 0.098*f*v/1000*(k-(p-e)/2)
+? 32.14
+|Minute ventilation|Find the air moved each minute|minute-volume
+v Breath size [mL] 500; f Breaths a minute 14; d Dead space [mL] 150
+M Air a minute [L/min] = v*f/1000
+A Air that reaches the lungs deep down [L/min] = (v-d)*f/1000
+? 7
+|Ventilator rate change!|Find the breath rate for the carbon dioxide you want|co2-ventilator
+f Breaths a minute now 14; c Carbon dioxide now [mmHg] 55; w Carbon dioxide wanted [mmHg] 40
+R New breaths a minute = f*c/w
+? 19.25
+|ARISCAT score|Find the risk of lung trouble after surgery|ariscat
++ Age {50 or under:0|51 to 80:3|Over 80:16} | Oxygen level {96% or more:0|91 to 95%:8|90% or less:24} | Lung infection in the last month:17 | Haemoglobin 10 g/dL or less:11 | Cut {Arms, legs or skin:0|Upper belly:15|Chest:24} | Length {Under 2 hours:0|2 to 3 hours:16|Over 3 hours:23} | Emergency surgery:8
+s Score = T
+r Risk = T<26 ? "Low, 1.6%" : T<45 ? "Medium, 13%" : "High, 42%"
+? 0
+|Lung nodule cancer risk!|Find the chance that a spot on the lung is cancer|mayo-nodule solitary-pulmonary-nodule
+a Age 60; d Size [mm] 12; k Ever smoked {No:0|Yes:1}; c Cancer more than 5 years ago {No:0|Yes:1}; s Spiky edge {No:0|Yes:1}; u In an upper lobe {No:0|Yes:1}
+: x = -6.8272+0.0391*a+0.7917*k+1.3388*c+0.1274*d+1.0407*s+0.7838*u
+P Chance of cancer [%] = 100*exp(x)/(1+exp(x))
+! The Mayo model, for a single spot of 4 to 30 mm.
+|Asthma control check!|Find how well your asthma is controlled|asthma-control
++ Day symptoms more than twice a week:1 | Woke at night because of asthma:1 | Needed a relief inhaler more than twice a week:1 | Asthma stops you doing things:1
+s Points in the last 4 weeks = T
+r Control = T===0 ? "Well controlled" : T<=2 ? "Partly controlled" : "Not controlled: see your doctor"
+? 0
+|COPD stage|Find the GOLD stage of COPD|gold-copd
+f FEV1, share of normal [%] 55; b Breathless {Only with hard exercise:0|When hurrying:1|Slower than others:2|Stops after 100 m:3|At home:4}; e Flare-ups in the last year 1; h Hospital stay for one {No:0|Yes:1}
+G Stage = `GOLD ${f>=80 ? 1 : f>=50 ? 2 : f>=30 ? 3 : 4}`
+g Group = e>=2 || h ? "E" : b>=2 ? "B" : "A"
+|Oxygen bottle time!|Find how long a medical oxygen bottle lasts|oxygen-cylinder-duration
+k Bottle {D:0.16|E:0.28|M:1.56|H or K:3.14}; p Pressure [psi] 2000; r Pressure to keep [psi] 200; f Flow [L/min] 2
+t Time [min] = k*(p-r)/f
+h Time in hours [h] = k*(p-r)/f/60
+? 144
+@medical-scores.brain user #7c3aed
+|ABCD² score!|Find the stroke risk after a mini stroke|abcd2-score tia-score
++ Age 60 or more:1 | Blood pressure 140/90 or more:1 | Signs {Other:0|Speech trouble, no weakness:1|Weak on one side:2} | It lasted {Under 10 minutes:0|10 to 59 minutes:1|An hour or more:2} | Diabetes:1
+s Score = T
+r Stroke risk in 2 days = T<=3 ? "Low, 1%" : T<=5 ? "Medium, 4.1%" : "High, 8.1%"
+? 0
+|Hunt and Hess scale!|Grade a bleed around the brain|hunt-hess
+k How the person is {Mild headache, stiff neck:1|Bad headache, no weakness:2|Sleepy or confused, slight weakness:3|Hard to wake, clear weakness:4|Deep coma:5}
+g Grade = k
+r Survival in the first studies = ["70%","60%","50%","20%","10%"][k-1]
+? 1
+|FOUR score!|Grade a coma with eyes, movement, reflexes and breathing|four-score
++ Eyes {Open and follow:4|Open, don't follow:3|Open to loud voice:2|Open to pain:1|Stay closed:0} | Movement {Thumbs up, fist or peace sign:4|Reaches for the pain:3|Bends to pain:2|Stretches to pain:1|None or jerks:0} | Reflexes {Pupils and corneas react:4|One pupil wide and fixed:3|Pupils or corneas don't react:2|Neither reacts:1|None, and no cough:0} | Breathing {Own, regular:4|Own, in waves:3|Own, uneven:2|Breathes over the ventilator:1|Only the ventilator:0}
+s Score = T
+m Out of = 16
+? 16
+|Modified Rankin scale!|Grade how much help a person needs after a stroke|modified-rankin mrs-stroke
+k Daily life {No symptoms:0|Does everything, slight signs:1|Needs no help, but does less:2|Needs some help, walks alone:3|Cannot walk or wash alone:4|In bed, needs constant care:5}
+s Score = k
+r Result = k<=2 ? "Lives without help" : k===3 ? "Needs some help" : "Needs a lot of help"
+? 0
+|Canadian CT head rule!|Check if a head injury needs a scan|head-injury-ct canadian-head-ct
++ Not fully awake 2 hours after:10 | Open or sunken skull break possible:10 | Sign of a break at the skull base:10 | Vomited twice or more:10 | Age 65 or more:10 | Forgot 30 minutes or more before the hit:1 | Dangerous accident (car, fall over 1 m):1
+r Result = T>=10 ? "Scan: risk that needs surgery" : T>=1 ? "Scan: risk of brain injury" : "No scan needed by this rule"
+! For adults who passed out, forgot or were confused, and are awake now.
+|Canadian C-spine rule!|Check if a neck injury needs an X-ray|c-spine-rule neck-xray
+a High risk: age 65 or more, bad accident, or tingling {No:0|Yes:1}; b Low risk: minor crash, sits, walked, late pain, or no sore bone {Yes:1|No:0}; c Turns the head 45° both ways {Yes:1|No:0}
+r Result = a ? "X-ray needed" : !b ? "X-ray needed" : c ? "No X-ray needed" : "X-ray needed"
+|NEXUS criteria!|Check five signs before skipping a neck X-ray|nexus-rule
++ Sore along the middle of the neck:1 | Drunk or drugged:1 | Not fully awake:1 | Weakness or numbness:1 | Other very painful injury:1
+r Result = T===0 ? "No X-ray needed" : "X-ray needed"
+s Signs found = T
+|Delirium check (4AT)!|Find signs of sudden confusion|4at-score delirium-test
++ Awake {Normal:0|Sleepy or very restless:4} | Age, birth date, place, year {No mistakes:0|One mistake:1|Two or more, or cannot be tested:2} | Months backwards {Seven or more right:0|Under seven, or won't start:1|Cannot be tested:2} | Sudden change that comes and goes {No:0|Yes:4}
+s Score = T
+r Result = T>=4 ? "Delirium is possible" : T>=1 ? "Memory trouble is possible" : "Unlikely"
+? 0
+|Mini-Cog score!|Score a three-word and clock test for memory|mini-cog
+w Words remembered {0:0|1:1|2:2|3:3}; c Clock drawing {Right:2|Wrong:0}
+s Score = w+c
+r Result = w+c>=3 ? "Unlikely to be dementia" : "Needs a full memory check"
+? 2
+|Migraine days and disability!|Score how much headaches cost you in 3 months|midas-score headache-disability
+a Days off work or school 3; b Days you did half the work 5; c Days without housework 4; d Days with half the housework 3; e Days you missed family or fun 2
+s Score = a+b+c+d+e
+g Grade = band(a+b+c+d+e,[6,"I: little or none"],[11,"II: mild"],[21,"III: medium"],["IV: severe"])
+? 17
+|Migraine check!|Find if a headache looks like a migraine|migraine-or-headache id-migraine
++ Light bothers you a lot more:1 | You feel sick:1 | It stops you for a day or more:1
+s Yes answers = T
+r Result = T>=2 ? "A migraine is likely" : "A migraine is less likely"
+? 0
+|Low mood check (PHQ-2)!|Two questions that show if you need the full test|phq-2
++ Little interest or joy in things {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Feeling down or hopeless {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3}
+s Score = T
+r Result = T>=3 ? "Take the full PHQ-9 and talk to a doctor" : "Low"
+! Over the last 2 weeks. If you think of hurting yourself, call your local emergency number now.
+? 0
+|Worry check (GAD-2)!|Two questions about worry in the last 2 weeks|gad-2
++ Feeling nervous or on edge {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3} | Cannot stop or control worry {Not at all:0|Several days:1|More than half the days:2|Nearly every day:3}
+s Score = T
+r Result = T>=3 ? "Take the full GAD-7 and talk to a doctor" : "Low"
+? 0
+|Well-being score (WHO-5)!|Find your well-being from five answers|who-5-well-being
++ I felt cheerful {All the time:5|Most of the time:4|More than half:3|Less than half:2|Sometimes:1|Never:0} | I felt calm {All the time:5|Most of the time:4|More than half:3|Less than half:2|Sometimes:1|Never:0} | I felt active {All the time:5|Most of the time:4|More than half:3|Less than half:2|Sometimes:1|Never:0} | I woke up rested {All the time:5|Most of the time:4|More than half:3|Less than half:2|Sometimes:1|Never:0} | My days had things I like {All the time:5|Most of the time:4|More than half:3|Less than half:2|Sometimes:1|Never:0}
+s Score out of 100 = T*4
+r Result = T*4<=28 ? "Very low: talk to a doctor" : T*4<=50 ? "Low: worth a talk with a doctor" : "Good"
+! Think of the last 2 weeks.
+? 100
+|Older adult mood check (GDS)!|Fifteen yes or no questions about mood in later life|geriatric-depression-scale gds-15
++ Not happy with your life:1 | Dropped many of your activities:1 | Your life feels empty:1 | Often bored:1 | Not in good spirits most of the time:1 | Afraid something bad will happen:1 | Not happy most of the time:1 | Often feel helpless:1 | Rather stay at home than go out:1 | More memory trouble than most:1 | Don't think it is wonderful to be alive:1 | Feel worthless:1 | Don't feel full of energy:1 | Feel your situation is hopeless:1 | Think most people are better off:1
+s Score = T
+r Result = T<=4 ? "Normal" : T<=8 ? "Mild" : T<=11 ? "Medium" : "Severe"
+? 0
+|Eating disorder check (SCOFF)!|Five questions about eating|scoff-questionnaire
++ You make yourself sick when too full:1 | You worry you lost control over how much you eat:1 | You lost over 6 kg in 3 months:1 | You think you are fat when others say you are thin:1 | Food rules your life:1
+s Yes answers = T
+r Result = T>=2 ? "Worth talking to a doctor about" : "Low"
+? 0
+|PTSD check (PC-PTSD-5)!|Five questions after something terrible happened|pc-ptsd-5
++ Nightmares or unwanted thoughts about it:1 | You avoid thinking or reminders of it:1 | Always on guard or easily startled:1 | Numb or cut off from people:1 | Guilt or blame about it:1
+s Yes answers = T
+r Result = T>=4 ? "Likely: see a doctor" : T===3 ? "Possible: worth a check" : "Less likely"
+? 0
+|Teen alcohol and drug check (CRAFFT)!|Six questions for ages 12 to 21|crafft
++ Rode in a car with a driver who was high or drunk:1 | Uses to relax or fit in:1 | Uses alone:1 | Forgets things done while using:1 | Family or friends say to cut down:1 | Got into trouble while using:1
+s Yes answers = T
+r Result = T>=2 ? "High risk: talk to a doctor" : T===1 ? "Some risk" : "Low risk"
+? 0
+|Psychological distress (K6)!|Six questions about the last 30 days|k6-distress-scale
++ Nervous {Never:0|A little:1|Some of the time:2|Most of the time:3|All the time:4} | Hopeless {Never:0|A little:1|Some of the time:2|Most of the time:3|All the time:4} | Restless {Never:0|A little:1|Some of the time:2|Most of the time:3|All the time:4} | So low that nothing helped {Never:0|A little:1|Some of the time:2|Most of the time:3|All the time:4} | Everything was an effort {Never:0|A little:1|Some of the time:2|Most of the time:3|All the time:4} | Worthless {Never:0|A little:1|Some of the time:2|Most of the time:3|All the time:4}
+s Score = T
+r Result = T>=13 ? "Serious: see a doctor" : T>=5 ? "Medium" : "Low"
+? 0
+@medical-scores.stomach heart #b45309
+|Glasgow-Blatchford score!|Find the risk of a bleeding stomach|glasgow-blatchford-bleeding-score gbs
+b Blood urea nitrogen [mg/dL] 15; h Haemoglobin [g/dL] 14; s Sex {Male:1|Female:0}; p Top blood pressure [mmHg] 120
++ Pulse 100 or more:1 | Black stool:1 | Fainted:2 | Liver disease:2 | Heart failure:2
+: u = band(b,[18.2,0],[22.4,2],[28,3],[70,4],[6])
+: g = s ? band(h,[10,6],[12,3],[13,1],[0]) : band(h,[10,6],[12,1],[0])
+: q = band(p,[90,3],[100,2],[110,1],[0])
+S Score = T+u+g+q
+r Result = T+u+g+q<=1 ? "Very low risk: may go home" : T+u+g+q<=5 ? "Some risk" : "High risk: likely needs treatment"
+? 0
+|Rockall score|Find the risk before a stomach camera|rockall-score-pre-endoscopy
++ Age {Under 60:0|60 to 79:1|80 or more:2} | Shock {No:0|Pulse 100 or more:1|Top pressure under 100:2} | Other illness {None big:0|Heart failure or heart disease:2|Kidney or liver failure, spread cancer:3}
+s Score = T
+r Death risk = ["0.2%","2.4%","5.6%","11%","24.6%","39.6%","48.9%","50%"][T]
+? 0
+|AIMS65 score!|Find the risk of a bleeding stomach from five signs|aims65
++ Albumin under 3 g/dL:1 | INR over 1.5:1 | Confused:1 | Top blood pressure 90 or less:1 | Age 65 or more:1
+s Score = T
+r Death risk = ["0.3%","1.2%","5.3%","10.3%","16.5%","24.5%"][T]
+? 0
+|Ranson criteria|Find how serious pancreatitis is|ranson-score
++ Age over 55:1 | White cells over 16:1 | Sugar over 200 mg/dL:1 | LDH over 350:1 | AST over 250:1 | Blood count falls by 10 points or more:1 | Urea nitrogen up by over 5 mg/dL:1 | Calcium under 8 mg/dL:1 | Oxygen under 60 mmHg:1 | Base shortage over 4:1 | Fluid need over 6 L:1
+s Score = T
+r Death risk = T<=2 ? "About 1%" : T<=4 ? "About 15%" : T<=6 ? "About 40%" : "Close to 100% in the first study"
+! First five at arrival, the others after 48 hours. Not for gallstone cases.
+? 0
+|BISAP score|Find the risk of pancreatitis in the first day|bisap
++ Urea nitrogen over 25 mg/dL:1 | Confused:1 | Two or more signs of body-wide inflammation:1 | Age over 60:1 | Fluid around the lungs:1
+s Score = T
+r Death risk = ["0.1%","0.5%","2%","5.3%","12.7%","22.5%"][T]
+? 0
+|Glasgow-Imrie score!|Find how serious pancreatitis is in 48 hours|glasgow-imrie modified-glasgow-pancreatitis
++ Oxygen under 60 mmHg:1 | Age over 55:1 | White cells over 15:1 | Calcium under 2 mmol/L:1 | Urea over 7 mmol/L:1 | LDH over 600 or AST over 200:1 | Albumin under 32 g/L:1 | Sugar over 10 mmol/L:1
+s Score = T
+r Result = T>=3 ? "Severe pancreatitis is likely" : "Severe pancreatitis is less likely"
+? 0
+|ALBI grade!|Find liver strength from albumin and bilirubin|albi-score
+a Albumin [g/L] 40; b Bilirubin [µmol/L] 15
+: x = 0.66*log10(b)-0.085*a
+S Score = x
+g Grade = x<=-2.6 ? "1: best" : x<=-1.39 ? "2: medium" : "3: worst"
+? -2.624
+|Liver injury pattern (R factor)!|Find if liver tests point to cells or bile|r-factor-liver
+a ALT 300; A ALT upper limit 40; p Alkaline phosphatase 120; P Alkaline phosphatase upper limit 120
+R R factor = (a/A)/(p/P)
+r Pattern = (a/A)/(p/P)>=5 ? "Liver cells" : (a/A)/(p/P)<=2 ? "Bile flow" : "Mixed"
+? 7.5
+|Harvey-Bradshaw index!|Score how active Crohn's disease is|harvey-bradshaw
+n Loose stools yesterday 2
++ General feeling {Very well:0|A little below normal:1|Poor:2|Very poor:3|Terrible:4} | Belly pain {None:0|Mild:1|Medium:2|Severe:3} | Lump in the belly {None:0|Maybe:1|Sure:2|Sure and sore:3} | Joint pain:1 | Eye inflammation:1 | Red lumps on the skin:1 | Mouth sores:1 | Skin ulcers:1 | Tears at the bottom:1 | New fistula:1 | Abscess:1
+S Score = T+n
+r Result = band(T+n,[5,"Quiet"],[8,"Mild"],[17,"Medium"],["Severe"])
+? 2
+|Ulcerative colitis score!|Find how active colitis is without a camera|partial-mayo-score mayo-score
++ Stools a day {Normal:0|1 to 2 more:1|3 to 4 more:2|5 or more extra:3} | Blood {None:0|Streaks, under half the time:1|Clear blood most of the time:2|Only blood:3} | Doctor's view {Normal:0|Mild:1|Medium:2|Severe:3}
+s Score = T
+r Result = T<2 ? "Quiet" : T<=4 ? "Mild" : T<=7 ? "Medium" : "Severe"
+? 0
+|Appendicitis score (AIR)!|Find the chance of appendicitis from blood tests and signs|air-score appendicitis-inflammatory-response
++ Vomiting:1 | Pain low on the right:1 | Belly tightens {No:0|A little:1|Medium:2|Strongly:3} | Temperature 38.5 °C or more:1 | Neutrophils {Under 70%:0|70 to 84%:1|85% or more:2} | White cells {Under 10:0|10 to 14.9:1|15 or more:2} | CRP {Under 10:0|10 to 49:1|50 or more:2}
+s Score = T
+r Result = T<=4 ? "Low" : T<=8 ? "Medium: scan or watch" : "High: surgery likely"
+? 0
+|Child appendicitis score!|Find the chance of appendicitis in a child|pediatric-appendicitis-score pas-score
++ Pain moved to the lower right:1 | No appetite:1 | Feels or is sick:1 | Sore low on the right:2 | Hurts to cough, hop or tap:2 | Fever:1 | White cells over 10:1 | Neutrophils over 7.5:1
+s Score = T
+r Result = T<=3 ? "Low" : T<=6 ? "Medium: watch or scan" : "High"
+? 0
+|IBS check (Rome IV)!|See if belly pain fits irritable bowel|ibs-test rome-criteria
+a Belly pain at least one day a week for 3 months {Yes:1|No:0}
++ Pain is linked to going to the toilet:1 | You go more or less often:1 | Your stool looks different:1
+r Result = a && T>=2 ? "It fits irritable bowel" : "It does not fit the rule"
+! Blood, weight loss, fever or a start after 50 need a doctor first.
+|Bristol stool chart!|Find what your stool type means|bristol-stool-scale stool-type
+k It looks like {1: hard lumps like nuts:1|2: a lumpy sausage:2|3: a sausage with cracks:3|4: smooth and soft:4|5: soft blobs:5|6: mushy pieces:6|7: only liquid:7}
+r Meaning = k<=2 ? "Constipation" : k<=4 ? "Healthy" : k===5 ? "Short of fibre" : "Diarrhoea"
+t Tip = k<=2 ? "More water, fibre and walking" : k<=4 ? "Keep going" : k===5 ? "Eat more fruit, beans and whole grains" : "Drink plenty, and see a doctor if it lasts over 2 days"
+@medical-scores.infection shieldCheck #15803d
+|NEWS2 score!|Score how ill a person is from simple signs|news2 national-early-warning-score
+b Breaths a minute 16; o Oxygen level [%] 97; x Extra oxygen {No:0|Yes:2}; p Top blood pressure [mmHg] 125; h Pulse [bpm] 75; c Awake {Alert:0|Confused, or only wakes to voice or pain:3}; t Temperature [°C] 37
+: a = [b<=8 ? 3 : b<=11 ? 1 : b<=20 ? 0 : b<=24 ? 2 : 3, o<=91 ? 3 : o<=93 ? 2 : o<=95 ? 1 : 0, x, p<=90 ? 3 : p<=100 ? 2 : p<=110 ? 1 : p<=219 ? 0 : 3, h<=40 ? 3 : h<=50 ? 1 : h<=90 ? 0 : h<=110 ? 1 : h<=130 ? 2 : 3, c, t<=35 ? 3 : t<=36 ? 1 : t<=38 ? 0 : t<=39 ? 1 : 2]
+S Score = sum(a)
+r Result = sum(a)>=7 ? "High: emergency care" : sum(a)>=5 || max(...a)===3 ? "Medium: needs a doctor soon" : "Low"
+! Uses the normal oxygen scale, not the one for people who live with low oxygen.
+? 0
+|FeverPAIN score!|Find the chance that a sore throat needs antibiotics|feverpain
++ Fever in the last 24 hours:1 | Pus on the tonsils:1 | Came to a doctor within 3 days:1 | Tonsils very red and swollen:1 | No cough or cold:1
+s Score = T
+r Chance of strep = T<=1 ? "13 to 18%" : T<=3 ? "34 to 40%" : "62 to 65%"
+? 0
+|MASCC score|Find the risk of fever after chemotherapy|mascc
++ How ill {Few or no symptoms:5|Medium symptoms:3|Very ill:0} | Top blood pressure over 90:5 | No COPD:4 | Blood or lymph cancer without past fungus, or solid cancer:4 | Not dried out:3 | Came from home:3 | Under 60 years:2
+s Score = T
+r Result = T>=21 ? "Low risk" : "High risk"
+? 5
+|Lactate clearance|Find how fast lactate falls in sepsis
+a First lactate [mmol/L] 5; b Later lactate [mmol/L] 3.5; h Hours between 3
+C Fell by [%] = (a-b)/a*100
+p Each hour [%] = (a-b)/a*100/h
+r Result = (a-b)/a*100>=10 ? "Falling well" : "Not falling enough"
+? 30
+|Fever converter for parents!|Read a child's temperature by the place you measured|child-fever temperature-by-site
+t Temperature read [°C] 37.9; k Measured {Armpit:0.5|Mouth:0.3|Ear:0|Bottom:0|Forehead:0.2}; m Age in months 24
+B Body temperature, about [°C] = t+k
+f In Fahrenheit [°F] = (t+k)*1.8+32
+r Result = t+k>=38 ? (m<3 ? "Fever in a young baby: go to a doctor now" : "Fever") : "No fever"
+? 38.4
+|Tetanus shot check!|Find if a wound needs a tetanus shot|tetanus-booster
+n Tetanus shots in your life {Three or more:1|Fewer, or not sure:0}; y Years since the last one 7; w Wound {Clean and small:0|Dirty, deep or a bite:1}
+r Shot needed = !n ? "Yes" : w ? (y>=5 ? "Yes" : "No") : y>=10 ? "Yes" : "No"
+e Extra antibodies = !n && w ? "Yes, ask the doctor" : "No"
+@medical-scores.bones activity #57534e
+|Ottawa ankle rules!|Check if a twisted ankle needs an X-ray|ottawa-ankle ankle-xray
++ Sore bone at the back edge of the outer ankle:1 | Sore bone at the back edge of the inner ankle:1 | Sore bone at the outer middle of the foot:1 | Sore bone at the inner middle of the foot:1 | Cannot take four steps:1
+r Result = T>0 ? "Get an X-ray" : "No X-ray needed"
+s Signs found = T
+|Ottawa knee rules!|Check if a hurt knee needs an X-ray|ottawa-knee knee-xray
++ Age 55 or more:1 | Only the kneecap is sore:1 | Sore at the top of the outer lower leg bone:1 | Cannot bend to 90°:1 | Cannot take four steps:1
+r Result = T>0 ? "Get an X-ray" : "No X-ray needed"
+s Signs found = T
+|Kocher criteria|Find the chance of an infected hip in a child|kocher-hip
++ Cannot put weight on the leg:1 | Fever over 38.5 °C:1 | Blood settling rate (ESR) over 40:1 | White cells over 12:1
+s Signs = T
+r Chance of infection = ["Under 0.2%","3%","40%","93%","99%"][T]
+? 0
+|Rheumatoid arthritis score (DAS28)!|Find how active rheumatoid arthritis is|das28 das28-crp
+t Sore joints out of 28 4; s Swollen joints out of 28 3; e Blood test {ESR:1|CRP:2}; b ESR [mm/h] or CRP [mg/L] 20; g How you feel, 0 to 100 40
+: x = e===1 ? 0.56*sqrt(t)+0.28*sqrt(s)+0.7*log(b)+0.014*g : 0.56*sqrt(t)+0.28*sqrt(s)+0.36*log(b+1)+0.014*g+0.96
+D DAS28 = x
+r Disease = band(x,[2.6,"Quiet"],[3.2,"Low"],[5.1001,"Medium"],["High"])
+? 4.262
+|Arthritis activity index (CDAI)!|Score rheumatoid arthritis without a blood test|sdai cdai-rheumatoid
+t Sore joints out of 28 4; s Swollen joints out of 28 3; p Your score, 0 to 10 4; d Doctor's score, 0 to 10 3; c? CRP [mg/dL] 1
+C CDAI = t+s+p+d
+S SDAI, with CRP = t+s+p+d+c
+r Disease = band(t+s+p+d,[2.8001,"Quiet"],[10.001,"Low"],[22.001,"Medium"],["High"])
+? 14
+|Mirels score|Find the risk that a bone with cancer breaks|mirels
++ Place {Arm:1|Leg:2|Around the hip:3} | Pain {Mild:1|Medium:2|When used:3} | Bone looks {Denser:1|Mixed:2|Eaten away:3} | Size against the bone {Under a third:1|A third to two thirds:2|Over two thirds:3}
+s Score = T
+r Result = T>=9 ? "High: support it before it breaks" : T===8 ? "Borderline" : "Low"
+? 4
+|Osteoporosis self-check (OST)!|Find the risk of weak bones from weight and age|ost-index
+w Weight [kg] 58; a Age 68; k Table {Asian women:1|Other women:2}
+S Score = Math.trunc(0.2*(w-a))
+r Risk = k===1 ? band(0.2*(w-a),[-4,"High"],[-0.999,"Medium"],["Low"]) : band(0.2*(w-a),[-3,"High"],[2,"Medium"],["Low"])
+? -2
+|Curved spine angle!|Find what a Cobb angle means|cobb-angle scoliosis
+a Cobb angle [°] 24; g Still growing {Yes:1|No:0}
+r Curve = band(a,[10,"Not scoliosis"],[25,"Mild"],[45,"Medium"],["Severe"])
+t Usual next step = a<10 ? "Nothing needed" : a<25 ? "Check it every 6 months" : a<45 ? (g ? "A brace is often used" : "Watch it") : "Talk about surgery"
+|Kneecap height|Find the kneecap height ratio on an X-ray|insall-salvati patella-alta
+l Tendon length [mm] 45; p Kneecap length [mm] 42
+R Insall-Salvati ratio = l/p
+r Kneecap = l/p<0.8 ? "Low" : l/p>1.2 ? "High" : "Normal"
+? 1.0714
+@medical-scores.kidneys droplet #0891b2
+|Acute kidney injury stage!|Find the stage of sudden kidney damage|kdigo-aki aki-stage
+b Usual creatinine [mg/dL] 0.9; c Creatinine now [mg/dL] 2; u Urine for each kg an hour [mL] 0.6; h Hours of low urine 0; d Dialysis {No:0|Yes:1}
+: r = c/b
+: a = d || r>=3 || c>=4 && r>=1.5 ? 3 : r>=2 ? 2 : r>=1.5 || c-b>=0.3 ? 1 : 0
+: q = (u<0.3 && h>=24) ? 3 : (u<0.5 && h>=12) ? 2 : (u<0.5 && h>=6) ? 1 : 0
+S Stage = max(a,q)
+R Creatinine rose by [times] = r
+? 2
+|Contrast dye kidney risk!|Find the kidney risk of a heart scan with dye|mehran-score contrast-nephropathy
+v Dye [mL] 100; g Kidney filtration (GFR) 70
++ Very low blood pressure:5 | Heart pump used:5 | Heart failure:5 | Age over 75:4 | Low blood count:3 | Diabetes:3
+: s = T+floor(v/100)+(g>=60 ? 0 : g>=40 ? 2 : g>=20 ? 4 : 6)
+S Score = s
+r Kidney injury = s<=5 ? "7.5%" : s<=10 ? "14%" : s<=15 ? "26%" : "57%"
+? 1
+|Phosphate and magnesium loss!|Find how much phosphate the kidneys lose|fractional-excretion-of-phosphate fractional-excretion-of-magnesium
+k Mineral {Phosphate:1|Magnesium:0.7}; u In urine [mg/dL] 40; p In blood [mg/dL] 2.5; c Creatinine in urine [mg/dL] 100; b Creatinine in blood [mg/dL] 1
+F Lost [%] = u*b/(p*k*c)*100
+? 16
+|Kidney volume|Find the size of a kidney from a scan|renal-volume total-kidney-volume
+l Length [cm] 11; w Width [cm] 5; d Depth [cm] 4.5; h? Height of the person [m] 1.7
+V Volume [mL] = PI/6*l*w*d
+H For each metre of height [mL/m] = PI/6*l*w*d/h
+? 129.6
+|Clear water loss!|Find the clear water the kidneys put out|water-clearance
+v Urine a day [L] 3; n Sodium in urine [mmol/L] 40; k Potassium in urine [mmol/L] 20; s Sodium in blood [mmol/L] 145
+C Clear water out [L] = v*(1-(n+k)/s)
+? 1.759
+@medical-scores.kids user #db2777
+|Croup score|Find how bad a child's croup is|westley-croup-score
++ Awake {Normal or asleep:0|Confused:5} | Blue skin {None:0|When upset:4|At rest:5} | Noise when breathing in {None:0|When upset:1|At rest:2} | Air going in {Normal:0|Less:1|Much less:2} | Chest pulls in {No:0|A little:1|Medium:2|Strongly:3}
+s Score = T
+r Croup is = T<=2 ? "Mild" : T<=5 ? "Medium" : T<=11 ? "Severe" : "Close to failing"
+? 0
+|Child asthma attack score (PRAM)!|Find how bad a child's asthma attack is|pram-score
++ Pulls in above the breastbone:2 | Neck muscles work:2 | Air going in {Normal:0|Less at the bottom:1|Less everywhere:2|Hardly any:3} | Wheeze {None:0|Breathing out:1|Both ways:2|Heard without a stethoscope, or silent chest:3} | Oxygen {95% or more:0|92 to 94%:1|Under 92%:2}
+s Score = T
+r Attack = T<=3 ? "Mild" : T<=7 ? "Medium" : "Severe"
+? 0
+|Newborn breathing score!|Score how hard a newborn works to breathe|silverman-score downes-score
++ Upper chest {Moves with the belly:0|Lags:1|See-saw:2} | Lower chest {No pulling in:0|Just seen:1|Strong:2} | Below the breastbone {None:0|Just seen:1|Strong:2} | Nose widens {No:0|A little:1|A lot:2} | Grunt {None:0|With a stethoscope:1|Heard without:2}
+s Score = T
+r Breathing trouble = T===0 ? "None" : T<=3 ? "Mild" : T<=6 ? "Medium" : "Severe"
+? 0
+|Child trauma score!|Find how serious a child's injuries are|pediatric-trauma-score
++ Weight {Over 20 kg:2|10 to 20 kg:1|Under 10 kg:-1} | Airway {Normal:2|Held open:1|Tube needed:-1} | Top blood pressure {Over 90:2|50 to 90:1|Under 50:-1} | Awake {Yes:2|Passed out for a time:1|Coma:-1} | Broken bones {None:2|Closed:1|Open or many:-1} | Skin {No wound:2|Small:1|Large or deep:-1}
+s Score = T
+r Result = T>8 ? "Low risk" : "Take the child to a trauma centre"
+? 12
+|Child's weight by age!|Guess a child's weight for an emergency|estimated-weight-child apls-weight
+a Age [years] 6
+W Weight, new APLS rule [kg] = a<1 ? 0.5*a*12+4 : a<=5 ? 2*a+8 : 3*a+7
+o Old rule: (age + 4) × 2 [kg] = (a+4)*2
+? 25
+|Children's coma scale!|Score how awake a baby or toddler is|pediatric-glasgow-coma-scale
++ Eyes {Open:4|To voice:3|To pain:2|Closed:1} | Voice {Coos, babbles, smiles:5|Cries, can be calmed:4|Cries to pain:3|Moans:2|None:1} | Movement {Normal:6|Pulls away from touch:5|Pulls away from pain:4|Bends oddly:3|Stretches oddly:2|None:1}
+s Score = T
+r Result = T>=13 ? "Mild" : T>=9 ? "Medium" : "Severe"
+? 15
+|Growth speed|Find how fast a child grows in a year|height-velocity
+a First height [cm] 120; b Later height [cm] 123; m Months between 6
+G Growth a year [cm] = (b-a)/m*12
+? 6
+|Crying baby pain score (FLACC)!|Score pain in a child who cannot tell you|flacc-scale
++ Face {Relaxed:0|Frowns at times:1|Chin shakes, jaw tight:2} | Legs {Relaxed:0|Restless:1|Kicks or pulls up:2} | Body {Lies still:0|Squirms:1|Stiff or jerks:2} | Cry {None:0|Moans:1|Cries without stop:2} | Comfort {Content:0|Calms with touch:1|Hard to calm:2}
+s Score = T
+r Pain = T===0 ? "None" : T<=3 ? "Mild" : T<=6 ? "Medium" : "Severe"
+? 0
+@medical-scores.women heart #be185d
+|Ferriman-Gallwey score!|Score extra hair growth in women|ferriman-gallwey hirsutism-score
++ Upper lip {0:0|1:1|2:2|3:3|4:4} | Chin {0:0|1:1|2:2|3:3|4:4} | Chest {0:0|1:1|2:2|3:3|4:4} | Upper back {0:0|1:1|2:2|3:3|4:4} | Lower back {0:0|1:1|2:2|3:3|4:4} | Upper belly {0:0|1:1|2:2|3:3|4:4} | Lower belly {0:0|1:1|2:2|3:3|4:4} | Upper arms {0:0|1:1|2:2|3:3|4:4} | Thighs {0:0|1:1|2:2|3:3|4:4}
+s Score = T
+r Result = T<8 ? "Usual for most women" : T<=15 ? "Mild extra hair" : "Medium to strong extra hair"
+? 0
+|Amniotic fluid index!|Add up the water around the baby|afi
+a First pocket [cm] 3; b Second pocket [cm] 4; c Third pocket [cm] 3.5; d Fourth pocket [cm] 3
+A Index [cm] = a+b+c+d
+r Fluid = a+b+c+d<=5 ? "Too little" : a+b+c+d>=24 ? "Too much" : "Normal"
+? 13.5
+|Baby's weight from a scan!|Find a baby's weight before birth|hadlock fetal-weight efw
+a Head size, BPD [mm] 90; h Head around, HC [mm] 325; b Belly around, AC [mm] 330; f Thigh bone, FL [mm] 70
+W Weight [g] = 10^(1.3596-0.00386*b/10*f/10+0.0064*h/10+0.00061*a/10*b/10+0.0424*b/10+0.174*f/10)
+! The Hadlock formula. Real weight is often 10 to 15% higher or lower.
+|Ovary cancer risk (RMI)!|Find the risk that a cyst is cancer|rmi-score risk-of-malignancy-index
+u Signs on the scan {None:0|One:1|Two or more:3}; m After the menopause {No:1|Yes:3}; c CA-125 [U/mL] 60
+R RMI = u*m*c
+r Risk = u*m*c<25 ? "Low, under 3%" : u*m*c<=250 ? "Medium, about 20%" : "High, about 75%"
+? 0
+|Baby blood group shot size!|Find how much of the baby's blood reached the mother|kleihauer-betke fetomaternal-hemorrhage
+f Baby cells found [%] 0.5; v Mother's blood [mL] 5000; h Mother's blood count [%] 35; b Baby's blood count [%] 45
+B Baby's blood in the mother [mL] = v*h/100*f/100/(b/100)
+? 19.44
+|Pregnancy sugar test check!|Read a sugar test taken in pregnancy|glucose-tolerance-test gestational-diabetes
+a Fasting [mg/dL] 90; b After 1 hour [mg/dL] 170; c After 2 hours [mg/dL] 150
+r Result = a>=92 || b>=180 || c>=153 ? "Gestational diabetes" : "Normal"
+n Values that are too high = (a>=92 ? 1 : 0)+(b>=180 ? 1 : 0)+(c>=153 ? 1 : 0)
+! For the 75 g test, by the IADPSG limits.
+|Menopause symptom score!|Score the symptoms of the menopause|menopause-rating-scale
++ Hot flushes {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Heart flutters {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Sleep trouble {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Low mood {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Irritable {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Anxious {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Tired body or mind {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Sexual problems {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Bladder problems {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Dryness {None:0|Mild:1|Medium:2|Severe:3|Very severe:4} | Joint and muscle pain {None:0|Mild:1|Medium:2|Severe:3|Very severe:4}
+s Score = T
+r Symptoms = T<=4 ? "None or few" : T<=8 ? "Mild" : T<=16 ? "Medium" : "Strong"
+? 0
+@medical-scores.cancer shield #6d28d9
+|ECOG and Karnofsky scale!|Turn one daily life scale of cancer care into the other|ecog-performance-status karnofsky
+k Daily life {Fully active:0|Light work only:1|Cares for self, up over half the day:2|Some self care, in bed over half the day:3|In bed, needs full care:4}
+e ECOG = k
+q Karnofsky = ["90 to 100","70 to 80","50 to 60","30 to 40","10 to 20"][k]
+? 0
+|Gleason grade group!|Turn a Gleason score into a grade group|gleason-score prostate-grade-group
+a First pattern {3:3|4:4|5:5}; b Second pattern {3:3|4:4|5:5}
+s Gleason score = a+b
+g Grade group = a+b<=6 ? 1 : a+b===7 ? (a===3 ? 2 : 3) : a+b===8 ? 4 : 5
+r Risk = a+b<=6 ? "Low" : a+b===7 ? "Medium" : "High"
+? 6
+|Nottingham breast cancer index!|Find the outlook after breast cancer surgery|nottingham-prognostic-index npi
+d Tumour size [cm] 2; n Lymph nodes with cancer {None:1|1 to 3:2|4 or more:3}; g Grade {1:1|2:2|3:3}
+N Index = 0.2*d+n+g
+r Outlook = band(0.2*d+n+g,[2.4001,"Excellent"],[3.4001,"Good"],[5.4001,"Medium"],["Poor"])
+? 2.4
+|Skin cancer depth!|Read the depth of a melanoma|breslow-thickness melanoma-stage
+b Depth [mm] 0.9; u Skin broken over it {No:0|Yes:1}
+t Tumour stage = b<=1 ? (b<0.8 && !u ? "T1a" : "T1b") : `T${b<=2 ? 2 : b<=4 ? 3 : 4}${u ? "b" : "a"}`
+m Usual skin edge removed = b<=1 ? "1 cm" : b<=2 ? "1 to 2 cm" : "2 cm"
+|Mole check (ABCDE)!|Check a mole for warning signs|abcde-mole
++ The two halves don't match:1 | Rough or blurred edge:1 | More than one colour:1 | Wider than 6 mm:1 | It is changing:2
+s Points = T
+r Result = T===0 ? "No warning signs" : T===1 ? "Watch it, and show it at your next visit" : "Show it to a doctor soon"
+? 0
+|Tumour response|Find if a tumour shrank or grew by RECIST|recist tumor-response
+a Sizes added up at the start [mm] 80; n Smallest total since then [mm] 50; b Total now [mm] 48
+C Change from the start [%] = (b-a)/a*100
+r Result = b===0 ? "Gone" : (b-n)/n>=0.2 && b-n>=5 ? "Growing" : (b-a)/a<=-0.3 ? "Shrinking" : "Stable"
+? -40
+|Tumour volume doubling time!|Find how fast a lump or marker doubles|tumor-doubling-time cea-doubling-time
+a First size [mm] 8; b Later size [mm] 10; d Days between 90
+D Volume doubles in [days] = d*log(2)/(3*log(b/a))
+? 93.19
+|Organ volume from a scan!|Find thyroid, spleen, ovary or testicle volume|thyroid-volume ovarian-volume testicular-volume spleen-volume
+k Organ {Thyroid lobe:0.479|Ovary:0.5236|Testicle:0.71|Spleen:0.5236|Lump:0.5236}; l Length [cm] 4.5; w Width [cm] 1.8; d Depth [cm] 1.6
+V Volume [mL] = k*l*w*d
+? 6.208

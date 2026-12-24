@@ -1,0 +1,1429 @@
+// Cups, spoons and grams for one ingredient each: written by a script from a table of weights.
+@kitchen-measures.flour-and-baking scale #b45309
+plain-flour-cups-to-grams-converter|Plain flour cups to grams converter|Turn cups and spoons of plain flour into grams and ounces, or grams back into cups|plain-flour-cups-to-grams plain-flour-grams-to-cups cup-of-plain-flour-in-grams grams-of-plain-flour-to-cups flour-cups-to-grams-converter flour-cups-to-grams flour-grams-to-cups cup-of-flour-in-grams all-purpose-flour-cups-to-grams-converter all-purpose-flour-cups-to-grams all-purpose-flour-grams-to-cups cup-of-all-purpose-flour-in-grams ap-flour-cups-to-grams-converter ap-flour-cups-to-grams ap-flour-grams-to-cups cup-of-ap-flour-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*120
+o Weight in ounces [oz] = n*m*120/28.349523125
+c Your grams in cups [cup] = w/120
+s Your grams in tablespoons [tbsp] = w/120*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*120*10)/10),num(round(q*120/28.349523125*100)/100)]))
+~ Grams = cups × 120
+! One US cup of plain flour weighs about 120 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 120
+bread-flour-cups-to-grams-converter|Bread flour cups to grams converter|Turn cups and spoons of bread flour into grams and ounces, or grams back into cups|bread-flour-cups-to-grams bread-flour-grams-to-cups cup-of-bread-flour-in-grams grams-of-bread-flour-to-cups strong-flour-cups-to-grams-converter strong-flour-cups-to-grams strong-flour-grams-to-cups cup-of-strong-flour-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*120
+o Weight in ounces [oz] = n*m*120/28.349523125
+c Your grams in cups [cup] = w/120
+s Your grams in tablespoons [tbsp] = w/120*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*120*10)/10),num(round(q*120/28.349523125*100)/100)]))
+~ Grams = cups × 120
+! One US cup of bread flour weighs about 120 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 120
+cake-flour-cups-to-grams-converter|Cake flour cups to grams converter|Turn cups and spoons of cake flour into grams and ounces, or grams back into cups|cake-flour-cups-to-grams cake-flour-grams-to-cups cup-of-cake-flour-in-grams grams-of-cake-flour-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*114
+o Weight in ounces [oz] = n*m*114/28.349523125
+c Your grams in cups [cup] = w/114
+s Your grams in tablespoons [tbsp] = w/114*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*114*10)/10),num(round(q*114/28.349523125*100)/100)]))
+~ Grams = cups × 114
+! One US cup of cake flour weighs about 114 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 114
+whole-wheat-flour-cups-to-grams-converter|Whole wheat flour cups to grams converter|Turn cups and spoons of whole wheat flour into grams and ounces, or grams back into cups|whole-wheat-flour-cups-to-grams whole-wheat-flour-grams-to-cups cup-of-whole-wheat-flour-in-grams grams-of-whole-wheat-flour-to-cups wholemeal-flour-cups-to-grams-converter wholemeal-flour-cups-to-grams wholemeal-flour-grams-to-cups cup-of-wholemeal-flour-in-grams atta-cups-to-grams-converter atta-cups-to-grams atta-grams-to-cups cup-of-atta-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*113
+o Weight in ounces [oz] = n*m*113/28.349523125
+c Your grams in cups [cup] = w/113
+s Your grams in tablespoons [tbsp] = w/113*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*113*10)/10),num(round(q*113/28.349523125*100)/100)]))
+~ Grams = cups × 113
+! One US cup of whole wheat flour weighs about 113 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 113
+self-raising-flour-cups-to-grams-converter|Self-raising flour cups to grams converter|Turn cups and spoons of self-raising flour into grams and ounces, or grams back into cups|self-raising-flour-cups-to-grams self-raising-flour-grams-to-cups cup-of-self-raising-flour-in-grams grams-of-self-raising-flour-to-cups self-rising-flour-cups-to-grams-converter self-rising-flour-cups-to-grams self-rising-flour-grams-to-cups cup-of-self-rising-flour-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*113
+o Weight in ounces [oz] = n*m*113/28.349523125
+c Your grams in cups [cup] = w/113
+s Your grams in tablespoons [tbsp] = w/113*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*113*10)/10),num(round(q*113/28.349523125*100)/100)]))
+~ Grams = cups × 113
+! One US cup of self-raising flour weighs about 113 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 113
+almond-flour-cups-to-grams-converter|Almond flour cups to grams converter|Turn cups and spoons of almond flour into grams and ounces, or grams back into cups|almond-flour-cups-to-grams almond-flour-grams-to-cups cup-of-almond-flour-in-grams grams-of-almond-flour-to-cups ground-almonds-cups-to-grams-converter ground-almonds-cups-to-grams ground-almonds-grams-to-cups cup-of-ground-almonds-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*96
+o Weight in ounces [oz] = n*m*96/28.349523125
+c Your grams in cups [cup] = w/96
+s Your grams in tablespoons [tbsp] = w/96*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*96*10)/10),num(round(q*96/28.349523125*100)/100)]))
+~ Grams = cups × 96
+! One US cup of almond flour weighs about 96 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 96
+coconut-flour-cups-to-grams-converter|Coconut flour cups to grams converter|Turn cups and spoons of coconut flour into grams and ounces, or grams back into cups|coconut-flour-cups-to-grams coconut-flour-grams-to-cups cup-of-coconut-flour-in-grams grams-of-coconut-flour-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*128
+o Weight in ounces [oz] = n*m*128/28.349523125
+c Your grams in cups [cup] = w/128
+s Your grams in tablespoons [tbsp] = w/128*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*128*10)/10),num(round(q*128/28.349523125*100)/100)]))
+~ Grams = cups × 128
+! One US cup of coconut flour weighs about 128 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 128
+rice-flour-cups-to-grams-converter|Rice flour cups to grams converter|Turn cups and spoons of rice flour into grams and ounces, or grams back into cups|rice-flour-cups-to-grams rice-flour-grams-to-cups cup-of-rice-flour-in-grams grams-of-rice-flour-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*142
+o Weight in ounces [oz] = n*m*142/28.349523125
+c Your grams in cups [cup] = w/142
+s Your grams in tablespoons [tbsp] = w/142*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*142*10)/10),num(round(q*142/28.349523125*100)/100)]))
+~ Grams = cups × 142
+! One US cup of rice flour weighs about 142 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 142
+oat-flour-cups-to-grams-converter|Oat flour cups to grams converter|Turn cups and spoons of oat flour into grams and ounces, or grams back into cups|oat-flour-cups-to-grams oat-flour-grams-to-cups cup-of-oat-flour-in-grams grams-of-oat-flour-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*92
+o Weight in ounces [oz] = n*m*92/28.349523125
+c Your grams in cups [cup] = w/92
+s Your grams in tablespoons [tbsp] = w/92*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*92*10)/10),num(round(q*92/28.349523125*100)/100)]))
+~ Grams = cups × 92
+! One US cup of oat flour weighs about 92 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 92
+rye-flour-cups-to-grams-converter|Rye flour cups to grams converter|Turn cups and spoons of rye flour into grams and ounces, or grams back into cups|rye-flour-cups-to-grams rye-flour-grams-to-cups cup-of-rye-flour-in-grams grams-of-rye-flour-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*102
+o Weight in ounces [oz] = n*m*102/28.349523125
+c Your grams in cups [cup] = w/102
+s Your grams in tablespoons [tbsp] = w/102*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*102*10)/10),num(round(q*102/28.349523125*100)/100)]))
+~ Grams = cups × 102
+! One US cup of rye flour weighs about 102 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 102
+buckwheat-flour-cups-to-grams-converter|Buckwheat flour cups to grams converter|Turn cups and spoons of buckwheat flour into grams and ounces, or grams back into cups|buckwheat-flour-cups-to-grams buckwheat-flour-grams-to-cups cup-of-buckwheat-flour-in-grams grams-of-buckwheat-flour-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*120
+o Weight in ounces [oz] = n*m*120/28.349523125
+c Your grams in cups [cup] = w/120
+s Your grams in tablespoons [tbsp] = w/120*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*120*10)/10),num(round(q*120/28.349523125*100)/100)]))
+~ Grams = cups × 120
+! One US cup of buckwheat flour weighs about 120 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 120
+chickpea-flour-cups-to-grams-converter|Chickpea flour cups to grams converter|Turn cups and spoons of chickpea flour into grams and ounces, or grams back into cups|chickpea-flour-cups-to-grams chickpea-flour-grams-to-cups cup-of-chickpea-flour-in-grams grams-of-chickpea-flour-to-cups besan-cups-to-grams-converter besan-cups-to-grams besan-grams-to-cups cup-of-besan-in-grams gram-flour-cups-to-grams-converter gram-flour-cups-to-grams gram-flour-grams-to-cups cup-of-gram-flour-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*85
+o Weight in ounces [oz] = n*m*85/28.349523125
+c Your grams in cups [cup] = w/85
+s Your grams in tablespoons [tbsp] = w/85*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*85*10)/10),num(round(q*85/28.349523125*100)/100)]))
+~ Grams = cups × 85
+! One US cup of chickpea flour weighs about 85 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 85
+cornstarch-cups-to-grams-converter|Cornstarch cups to grams converter|Turn cups and spoons of cornstarch into grams and ounces, or grams back into cups|cornstarch-cups-to-grams cornstarch-grams-to-cups cup-of-cornstarch-in-grams grams-of-cornstarch-to-cups corn-flour-cups-to-grams-converter corn-flour-cups-to-grams corn-flour-grams-to-cups cup-of-corn-flour-in-grams cornflour-cups-to-grams-converter cornflour-cups-to-grams cornflour-grams-to-cups cup-of-cornflour-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*112
+o Weight in ounces [oz] = n*m*112/28.349523125
+c Your grams in cups [cup] = w/112
+s Your grams in tablespoons [tbsp] = w/112*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*112*10)/10),num(round(q*112/28.349523125*100)/100)]))
+~ Grams = cups × 112
+! One US cup of cornstarch weighs about 112 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 112
+tapioca-flour-cups-to-grams-converter|Tapioca flour cups to grams converter|Turn cups and spoons of tapioca flour into grams and ounces, or grams back into cups|tapioca-flour-cups-to-grams tapioca-flour-grams-to-cups cup-of-tapioca-flour-in-grams grams-of-tapioca-flour-to-cups tapioca-starch-cups-to-grams-converter tapioca-starch-cups-to-grams tapioca-starch-grams-to-cups cup-of-tapioca-starch-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*113
+o Weight in ounces [oz] = n*m*113/28.349523125
+c Your grams in cups [cup] = w/113
+s Your grams in tablespoons [tbsp] = w/113*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*113*10)/10),num(round(q*113/28.349523125*100)/100)]))
+~ Grams = cups × 113
+! One US cup of tapioca flour weighs about 113 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 113
+potato-starch-cups-to-grams-converter|Potato starch cups to grams converter|Turn cups and spoons of potato starch into grams and ounces, or grams back into cups|potato-starch-cups-to-grams potato-starch-grams-to-cups cup-of-potato-starch-in-grams grams-of-potato-starch-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*152
+o Weight in ounces [oz] = n*m*152/28.349523125
+c Your grams in cups [cup] = w/152
+s Your grams in tablespoons [tbsp] = w/152*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*152*10)/10),num(round(q*152/28.349523125*100)/100)]))
+~ Grams = cups × 152
+! One US cup of potato starch weighs about 152 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 152
+cornmeal-cups-to-grams-converter|Cornmeal cups to grams converter|Turn cups and spoons of cornmeal into grams and ounces, or grams back into cups|cornmeal-cups-to-grams cornmeal-grams-to-cups cup-of-cornmeal-in-grams grams-of-cornmeal-to-cups polenta-cups-to-grams-converter polenta-cups-to-grams polenta-grams-to-cups cup-of-polenta-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*138
+o Weight in ounces [oz] = n*m*138/28.349523125
+c Your grams in cups [cup] = w/138
+s Your grams in tablespoons [tbsp] = w/138*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*138*10)/10),num(round(q*138/28.349523125*100)/100)]))
+~ Grams = cups × 138
+! One US cup of cornmeal weighs about 138 g. Pour it in and level the top without pressing.
+? 138
+semolina-cups-to-grams-converter|Semolina cups to grams converter|Turn cups and spoons of semolina into grams and ounces, or grams back into cups|semolina-cups-to-grams semolina-grams-to-cups cup-of-semolina-in-grams grams-of-semolina-to-cups rava-cups-to-grams-converter rava-cups-to-grams rava-grams-to-cups cup-of-rava-in-grams sooji-cups-to-grams-converter sooji-cups-to-grams sooji-grams-to-cups cup-of-sooji-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*163
+o Weight in ounces [oz] = n*m*163/28.349523125
+c Your grams in cups [cup] = w/163
+s Your grams in tablespoons [tbsp] = w/163*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*163*10)/10),num(round(q*163/28.349523125*100)/100)]))
+~ Grams = cups × 163
+! One US cup of semolina weighs about 163 g. Pour it in and level the top without pressing.
+? 163
+baking-powder-cups-to-grams-converter|Baking powder cups to grams converter|Turn cups and spoons of baking powder into grams and ounces, or grams back into cups|baking-powder-cups-to-grams baking-powder-grams-to-cups cup-of-baking-powder-in-grams grams-of-baking-powder-to-cups
+n Amount 1; m Measure {Teaspoons:0.0208333333|Tablespoons:0.0625|US cups:1|Metric cups, 250 mL:1.0566882|Millilitres:0.0042267528}; w? Or grams you have [g] 10
+g Weight [g] = n*m*192
+o Weight in ounces [oz] = n*m*192/28.349523125
+c Your grams in cups [cup] = w/192
+s Your grams in tablespoons [tbsp] = w/192*16
+table Weights = table(["Measure","Grams","Ounces"],[["¼ teaspoon",1/192],["½ teaspoon",1/96],["1 teaspoon",1/48],["2 teaspoons",1/24],["1 tablespoon",1/16],["2 tablespoons",1/8],["¼ cup",1/4],["½ cup",1/2],["1 cup",1]].map(([a,q])=>[a,num(round(q*192*10)/10),num(round(q*192/28.349523125*100)/100)]))
+~ Grams = cups × 192
+! One US cup of baking powder weighs about 192 g. Small amounts: use a level spoon.
+? 4
+baking-soda-cups-to-grams-converter|Baking soda cups to grams converter|Turn cups and spoons of baking soda into grams and ounces, or grams back into cups|baking-soda-cups-to-grams baking-soda-grams-to-cups cup-of-baking-soda-in-grams grams-of-baking-soda-to-cups bicarbonate-of-soda-cups-to-grams-converter bicarbonate-of-soda-cups-to-grams bicarbonate-of-soda-grams-to-cups cup-of-bicarbonate-of-soda-in-grams
+n Amount 1; m Measure {Teaspoons:0.0208333333|Tablespoons:0.0625|US cups:1|Metric cups, 250 mL:1.0566882|Millilitres:0.0042267528}; w? Or grams you have [g] 10
+g Weight [g] = n*m*221
+o Weight in ounces [oz] = n*m*221/28.349523125
+c Your grams in cups [cup] = w/221
+s Your grams in tablespoons [tbsp] = w/221*16
+table Weights = table(["Measure","Grams","Ounces"],[["¼ teaspoon",1/192],["½ teaspoon",1/96],["1 teaspoon",1/48],["2 teaspoons",1/24],["1 tablespoon",1/16],["2 tablespoons",1/8],["¼ cup",1/4],["½ cup",1/2],["1 cup",1]].map(([a,q])=>[a,num(round(q*221*10)/10),num(round(q*221/28.349523125*100)/100)]))
+~ Grams = cups × 221
+! One US cup of baking soda weighs about 221 g. Small amounts: use a level spoon.
+? 4.60417
+dry-yeast-cups-to-grams-converter|Dry yeast cups to grams converter|Turn cups and spoons of dry yeast into grams and ounces, or grams back into cups|dry-yeast-cups-to-grams dry-yeast-grams-to-cups cup-of-dry-yeast-in-grams grams-of-dry-yeast-to-cups instant-yeast-cups-to-grams-converter instant-yeast-cups-to-grams instant-yeast-grams-to-cups cup-of-instant-yeast-in-grams active-dry-yeast-cups-to-grams-converter active-dry-yeast-cups-to-grams active-dry-yeast-grams-to-cups cup-of-active-dry-yeast-in-grams
+n Amount 1; m Measure {Teaspoons:0.0208333333|Tablespoons:0.0625|US cups:1|Metric cups, 250 mL:1.0566882|Millilitres:0.0042267528}; w? Or grams you have [g] 10
+g Weight [g] = n*m*149
+o Weight in ounces [oz] = n*m*149/28.349523125
+c Your grams in cups [cup] = w/149
+s Your grams in tablespoons [tbsp] = w/149*16
+table Weights = table(["Measure","Grams","Ounces"],[["¼ teaspoon",1/192],["½ teaspoon",1/96],["1 teaspoon",1/48],["2 teaspoons",1/24],["1 tablespoon",1/16],["2 tablespoons",1/8],["¼ cup",1/4],["½ cup",1/2],["1 cup",1]].map(([a,q])=>[a,num(round(q*149*10)/10),num(round(q*149/28.349523125*100)/100)]))
+~ Grams = cups × 149
+! One US cup of dry yeast weighs about 149 g. Small amounts: use a level spoon.
+? 3.10417
+cocoa-powder-cups-to-grams-converter|Cocoa powder cups to grams converter|Turn cups and spoons of cocoa powder into grams and ounces, or grams back into cups|cocoa-powder-cups-to-grams cocoa-powder-grams-to-cups cup-of-cocoa-powder-in-grams grams-of-cocoa-powder-to-cups cocoa-cups-to-grams-converter cocoa-cups-to-grams cocoa-grams-to-cups cup-of-cocoa-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*84
+o Weight in ounces [oz] = n*m*84/28.349523125
+c Your grams in cups [cup] = w/84
+s Your grams in tablespoons [tbsp] = w/84*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*84*10)/10),num(round(q*84/28.349523125*100)/100)]))
+~ Grams = cups × 84
+! One US cup of cocoa powder weighs about 84 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 84
+breadcrumbs-cups-to-grams-converter|Breadcrumbs cups to grams converter|Turn cups and spoons of breadcrumbs into grams and ounces, or grams back into cups|breadcrumbs-cups-to-grams breadcrumbs-grams-to-cups cup-of-breadcrumbs-in-grams grams-of-breadcrumbs-to-cups dry-breadcrumbs-cups-to-grams-converter dry-breadcrumbs-cups-to-grams dry-breadcrumbs-grams-to-cups cup-of-dry-breadcrumbs-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*112
+o Weight in ounces [oz] = n*m*112/28.349523125
+c Your grams in cups [cup] = w/112
+s Your grams in tablespoons [tbsp] = w/112*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*112*10)/10),num(round(q*112/28.349523125*100)/100)]))
+~ Grams = cups × 112
+! One US cup of breadcrumbs weighs about 112 g. Pour it in and level the top without pressing.
+? 112
+panko-cups-to-grams-converter|Panko cups to grams converter|Turn cups and spoons of panko into grams and ounces, or grams back into cups|panko-cups-to-grams panko-grams-to-cups cup-of-panko-in-grams grams-of-panko-to-cups panko-breadcrumbs-cups-to-grams-converter panko-breadcrumbs-cups-to-grams panko-breadcrumbs-grams-to-cups cup-of-panko-breadcrumbs-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*50
+o Weight in ounces [oz] = n*m*50/28.349523125
+c Your grams in cups [cup] = w/50
+s Your grams in tablespoons [tbsp] = w/50*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*50*10)/10),num(round(q*50/28.349523125*100)/100)]))
+~ Grams = cups × 50
+! One US cup of panko weighs about 50 g. Pour it in and level the top without pressing.
+? 50
+gluten-free-flour-cups-to-grams-converter|Gluten-free flour cups to grams converter|Turn cups and spoons of gluten-free flour into grams and ounces, or grams back into cups|gluten-free-flour-cups-to-grams gluten-free-flour-grams-to-cups cup-of-gluten-free-flour-in-grams grams-of-gluten-free-flour-to-cups gluten-free-all-purpose-flour-cups-to-grams-converter gluten-free-all-purpose-flour-cups-to-grams gluten-free-all-purpose-flour-grams-to-cups cup-of-gluten-free-all-purpose-flour-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*120
+o Weight in ounces [oz] = n*m*120/28.349523125
+c Your grams in cups [cup] = w/120
+s Your grams in tablespoons [tbsp] = w/120*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*120*10)/10),num(round(q*120/28.349523125*100)/100)]))
+~ Grams = cups × 120
+! One US cup of gluten-free flour weighs about 120 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 120
+@kitchen-measures.sugar gift #be185d
+sugar-cups-to-grams-converter|Sugar cups to grams converter|Turn cups and spoons of sugar into grams and ounces, or grams back into cups|sugar-cups-to-grams sugar-grams-to-cups cup-of-sugar-in-grams grams-of-sugar-to-cups white-sugar-cups-to-grams-converter white-sugar-cups-to-grams white-sugar-grams-to-cups cup-of-white-sugar-in-grams granulated-sugar-cups-to-grams-converter granulated-sugar-cups-to-grams granulated-sugar-grams-to-cups cup-of-granulated-sugar-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*200
+o Weight in ounces [oz] = n*m*200/28.349523125
+c Your grams in cups [cup] = w/200
+s Your grams in tablespoons [tbsp] = w/200*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*200*10)/10),num(round(q*200/28.349523125*100)/100)]))
+~ Grams = cups × 200
+! One US cup of sugar weighs about 200 g. Pour it in and level the top without pressing.
+? 200
+brown-sugar-cups-to-grams-converter|Brown sugar cups to grams converter|Turn cups and spoons of brown sugar into grams and ounces, or grams back into cups|brown-sugar-cups-to-grams brown-sugar-grams-to-cups cup-of-brown-sugar-in-grams grams-of-brown-sugar-to-cups light-brown-sugar-cups-to-grams-converter light-brown-sugar-cups-to-grams light-brown-sugar-grams-to-cups cup-of-light-brown-sugar-in-grams dark-brown-sugar-cups-to-grams-converter dark-brown-sugar-cups-to-grams dark-brown-sugar-grams-to-cups cup-of-dark-brown-sugar-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*213
+o Weight in ounces [oz] = n*m*213/28.349523125
+c Your grams in cups [cup] = w/213
+s Your grams in tablespoons [tbsp] = w/213*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*213*10)/10),num(round(q*213/28.349523125*100)/100)]))
+~ Grams = cups × 213
+! One US cup of brown sugar weighs about 213 g. Weights are for packed cups: press it down with a spoon.
+? 213
+icing-sugar-cups-to-grams-converter|Icing sugar cups to grams converter|Turn cups and spoons of icing sugar into grams and ounces, or grams back into cups|icing-sugar-cups-to-grams icing-sugar-grams-to-cups cup-of-icing-sugar-in-grams grams-of-icing-sugar-to-cups powdered-sugar-cups-to-grams-converter powdered-sugar-cups-to-grams powdered-sugar-grams-to-cups cup-of-powdered-sugar-in-grams confectioners-sugar-cups-to-grams-converter confectioners-sugar-cups-to-grams confectioners-sugar-grams-to-cups cup-of-confectioners-sugar-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*113
+o Weight in ounces [oz] = n*m*113/28.349523125
+c Your grams in cups [cup] = w/113
+s Your grams in tablespoons [tbsp] = w/113*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*113*10)/10),num(round(q*113/28.349523125*100)/100)]))
+~ Grams = cups × 113
+! One US cup of icing sugar weighs about 113 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 113
+caster-sugar-cups-to-grams-converter|Caster sugar cups to grams converter|Turn cups and spoons of caster sugar into grams and ounces, or grams back into cups|caster-sugar-cups-to-grams caster-sugar-grams-to-cups cup-of-caster-sugar-in-grams grams-of-caster-sugar-to-cups superfine-sugar-cups-to-grams-converter superfine-sugar-cups-to-grams superfine-sugar-grams-to-cups cup-of-superfine-sugar-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*225
+o Weight in ounces [oz] = n*m*225/28.349523125
+c Your grams in cups [cup] = w/225
+s Your grams in tablespoons [tbsp] = w/225*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*225*10)/10),num(round(q*225/28.349523125*100)/100)]))
+~ Grams = cups × 225
+! One US cup of caster sugar weighs about 225 g. Pour it in and level the top without pressing.
+? 225
+coconut-sugar-cups-to-grams-converter|Coconut sugar cups to grams converter|Turn cups and spoons of coconut sugar into grams and ounces, or grams back into cups|coconut-sugar-cups-to-grams coconut-sugar-grams-to-cups cup-of-coconut-sugar-in-grams grams-of-coconut-sugar-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*154
+o Weight in ounces [oz] = n*m*154/28.349523125
+c Your grams in cups [cup] = w/154
+s Your grams in tablespoons [tbsp] = w/154*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*154*10)/10),num(round(q*154/28.349523125*100)/100)]))
+~ Grams = cups × 154
+! One US cup of coconut sugar weighs about 154 g. Pour it in and level the top without pressing.
+? 154
+jaggery-cups-to-grams-converter|Jaggery cups to grams converter|Turn cups and spoons of jaggery into grams and ounces, or grams back into cups|jaggery-cups-to-grams jaggery-grams-to-cups cup-of-jaggery-in-grams grams-of-jaggery-to-cups gur-cups-to-grams-converter gur-cups-to-grams gur-grams-to-cups cup-of-gur-in-grams powdered-jaggery-cups-to-grams-converter powdered-jaggery-cups-to-grams powdered-jaggery-grams-to-cups cup-of-powdered-jaggery-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*200
+o Weight in ounces [oz] = n*m*200/28.349523125
+c Your grams in cups [cup] = w/200
+s Your grams in tablespoons [tbsp] = w/200*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*200*10)/10),num(round(q*200/28.349523125*100)/100)]))
+~ Grams = cups × 200
+! One US cup of jaggery weighs about 200 g. Weights are for packed cups: press it down with a spoon.
+? 200
+honey-cups-to-grams-converter|Honey cups to grams converter|Turn cups and spoons of honey into grams and ounces, or grams back into cups|honey-cups-to-grams honey-grams-to-cups cup-of-honey-in-grams grams-of-honey-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*336
+o Weight in ounces [oz] = n*m*336/28.349523125
+c Your grams in cups [cup] = w/336
+s Your grams in tablespoons [tbsp] = w/336*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*336*10)/10),num(round(q*336/28.349523125*100)/100)]))
+~ Grams = cups × 336
+! One US cup of honey weighs about 336 g. Read the cup at eye level, on a flat surface.
+? 336
+maple-syrup-cups-to-grams-converter|Maple syrup cups to grams converter|Turn cups and spoons of maple syrup into grams and ounces, or grams back into cups|maple-syrup-cups-to-grams maple-syrup-grams-to-cups cup-of-maple-syrup-in-grams grams-of-maple-syrup-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*312
+o Weight in ounces [oz] = n*m*312/28.349523125
+c Your grams in cups [cup] = w/312
+s Your grams in tablespoons [tbsp] = w/312*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*312*10)/10),num(round(q*312/28.349523125*100)/100)]))
+~ Grams = cups × 312
+! One US cup of maple syrup weighs about 312 g. Read the cup at eye level, on a flat surface.
+? 312
+corn-syrup-cups-to-grams-converter|Corn syrup cups to grams converter|Turn cups and spoons of corn syrup into grams and ounces, or grams back into cups|corn-syrup-cups-to-grams corn-syrup-grams-to-cups cup-of-corn-syrup-in-grams grams-of-corn-syrup-to-cups glucose-syrup-cups-to-grams-converter glucose-syrup-cups-to-grams glucose-syrup-grams-to-cups cup-of-glucose-syrup-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*312
+o Weight in ounces [oz] = n*m*312/28.349523125
+c Your grams in cups [cup] = w/312
+s Your grams in tablespoons [tbsp] = w/312*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*312*10)/10),num(round(q*312/28.349523125*100)/100)]))
+~ Grams = cups × 312
+! One US cup of corn syrup weighs about 312 g. Read the cup at eye level, on a flat surface.
+? 312
+golden-syrup-cups-to-grams-converter|Golden syrup cups to grams converter|Turn cups and spoons of golden syrup into grams and ounces, or grams back into cups|golden-syrup-cups-to-grams golden-syrup-grams-to-cups cup-of-golden-syrup-in-grams grams-of-golden-syrup-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*340
+o Weight in ounces [oz] = n*m*340/28.349523125
+c Your grams in cups [cup] = w/340
+s Your grams in tablespoons [tbsp] = w/340*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*340*10)/10),num(round(q*340/28.349523125*100)/100)]))
+~ Grams = cups × 340
+! One US cup of golden syrup weighs about 340 g. Read the cup at eye level, on a flat surface.
+? 340
+molasses-cups-to-grams-converter|Molasses cups to grams converter|Turn cups and spoons of molasses into grams and ounces, or grams back into cups|molasses-cups-to-grams molasses-grams-to-cups cup-of-molasses-in-grams grams-of-molasses-to-cups treacle-cups-to-grams-converter treacle-cups-to-grams treacle-grams-to-cups cup-of-treacle-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*340
+o Weight in ounces [oz] = n*m*340/28.349523125
+c Your grams in cups [cup] = w/340
+s Your grams in tablespoons [tbsp] = w/340*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*340*10)/10),num(round(q*340/28.349523125*100)/100)]))
+~ Grams = cups × 340
+! One US cup of molasses weighs about 340 g. Read the cup at eye level, on a flat surface.
+? 340
+agave-syrup-cups-to-grams-converter|Agave syrup cups to grams converter|Turn cups and spoons of agave syrup into grams and ounces, or grams back into cups|agave-syrup-cups-to-grams agave-syrup-grams-to-cups cup-of-agave-syrup-in-grams grams-of-agave-syrup-to-cups agave-nectar-cups-to-grams-converter agave-nectar-cups-to-grams agave-nectar-grams-to-cups cup-of-agave-nectar-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*336
+o Weight in ounces [oz] = n*m*336/28.349523125
+c Your grams in cups [cup] = w/336
+s Your grams in tablespoons [tbsp] = w/336*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*336*10)/10),num(round(q*336/28.349523125*100)/100)]))
+~ Grams = cups × 336
+! One US cup of agave syrup weighs about 336 g. Read the cup at eye level, on a flat surface.
+? 336
+condensed-milk-cups-to-grams-converter|Condensed milk cups to grams converter|Turn cups and spoons of condensed milk into grams and ounces, or grams back into cups|condensed-milk-cups-to-grams condensed-milk-grams-to-cups cup-of-condensed-milk-in-grams grams-of-condensed-milk-to-cups sweetened-condensed-milk-cups-to-grams-converter sweetened-condensed-milk-cups-to-grams sweetened-condensed-milk-grams-to-cups cup-of-sweetened-condensed-milk-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*312
+o Weight in ounces [oz] = n*m*312/28.349523125
+c Your grams in cups [cup] = w/312
+s Your grams in tablespoons [tbsp] = w/312*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*312*10)/10),num(round(q*312/28.349523125*100)/100)]))
+~ Grams = cups × 312
+! One US cup of condensed milk weighs about 312 g. Read the cup at eye level, on a flat surface.
+? 312
+chocolate-chips-cups-to-grams-converter|Chocolate chips cups to grams converter|Turn cups and spoons of chocolate chips into grams and ounces, or grams back into cups|chocolate-chips-cups-to-grams chocolate-chips-grams-to-cups cup-of-chocolate-chips-in-grams grams-of-chocolate-chips-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*170
+o Weight in ounces [oz] = n*m*170/28.349523125
+c Your grams in cups [cup] = w/170
+s Your grams in tablespoons [tbsp] = w/170*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*170*10)/10),num(round(q*170/28.349523125*100)/100)]))
+~ Grams = cups × 170
+! One US cup of chocolate chips weighs about 170 g. Pour it in and level the top without pressing.
+? 170
+mini-marshmallows-cups-to-grams-converter|Mini marshmallows cups to grams converter|Turn cups and spoons of mini marshmallows into grams and ounces, or grams back into cups|mini-marshmallows-cups-to-grams mini-marshmallows-grams-to-cups cup-of-mini-marshmallows-in-grams grams-of-mini-marshmallows-to-cups marshmallows-cups-to-grams-converter marshmallows-cups-to-grams marshmallows-grams-to-cups cup-of-marshmallows-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*43
+o Weight in ounces [oz] = n*m*43/28.349523125
+c Your grams in cups [cup] = w/43
+s Your grams in tablespoons [tbsp] = w/43*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*43*10)/10),num(round(q*43/28.349523125*100)/100)]))
+~ Grams = cups × 43
+! One US cup of mini marshmallows weighs about 43 g. Pour it in and level the top without pressing.
+? 43
+sprinkles-cups-to-grams-converter|Sprinkles cups to grams converter|Turn cups and spoons of sprinkles into grams and ounces, or grams back into cups|sprinkles-cups-to-grams sprinkles-grams-to-cups cup-of-sprinkles-in-grams grams-of-sprinkles-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*180
+o Weight in ounces [oz] = n*m*180/28.349523125
+c Your grams in cups [cup] = w/180
+s Your grams in tablespoons [tbsp] = w/180*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*180*10)/10),num(round(q*180/28.349523125*100)/100)]))
+~ Grams = cups × 180
+! One US cup of sprinkles weighs about 180 g. Pour it in and level the top without pressing.
+? 180
+@kitchen-measures.butter-and-oil droplet #a16207
+butter-cups-to-grams-converter|Butter cups to grams converter|Turn cups and spoons of butter into grams and ounces, or grams back into cups|butter-cups-to-grams butter-grams-to-cups cup-of-butter-in-grams grams-of-butter-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*227
+o Weight in ounces [oz] = n*m*227/28.349523125
+c Your grams in cups [cup] = w/227
+s Your grams in tablespoons [tbsp] = w/227*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*227*10)/10),num(round(q*227/28.349523125*100)/100)]))
+~ Grams = cups × 227
+! One US cup of butter weighs about 227 g. Press out air pockets and level the top.
+? 227
+margarine-cups-to-grams-converter|Margarine cups to grams converter|Turn cups and spoons of margarine into grams and ounces, or grams back into cups|margarine-cups-to-grams margarine-grams-to-cups cup-of-margarine-in-grams grams-of-margarine-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*227
+o Weight in ounces [oz] = n*m*227/28.349523125
+c Your grams in cups [cup] = w/227
+s Your grams in tablespoons [tbsp] = w/227*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*227*10)/10),num(round(q*227/28.349523125*100)/100)]))
+~ Grams = cups × 227
+! One US cup of margarine weighs about 227 g. Press out air pockets and level the top.
+? 227
+coconut-oil-cups-to-grams-converter|Coconut oil cups to grams converter|Turn cups and spoons of coconut oil into grams and ounces, or grams back into cups|coconut-oil-cups-to-grams coconut-oil-grams-to-cups cup-of-coconut-oil-in-grams grams-of-coconut-oil-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*218
+o Weight in ounces [oz] = n*m*218/28.349523125
+c Your grams in cups [cup] = w/218
+s Your grams in tablespoons [tbsp] = w/218*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*218*10)/10),num(round(q*218/28.349523125*100)/100)]))
+~ Grams = cups × 218
+! One US cup of coconut oil weighs about 218 g. Press out air pockets and level the top.
+? 218
+olive-oil-cups-to-grams-converter|Olive oil cups to grams converter|Turn cups and spoons of olive oil into grams and ounces, or grams back into cups|olive-oil-cups-to-grams olive-oil-grams-to-cups cup-of-olive-oil-in-grams grams-of-olive-oil-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*216
+o Weight in ounces [oz] = n*m*216/28.349523125
+c Your grams in cups [cup] = w/216
+s Your grams in tablespoons [tbsp] = w/216*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*216*10)/10),num(round(q*216/28.349523125*100)/100)]))
+~ Grams = cups × 216
+! One US cup of olive oil weighs about 216 g. Read the cup at eye level, on a flat surface.
+? 216
+vegetable-oil-cups-to-grams-converter|Vegetable oil cups to grams converter|Turn cups and spoons of vegetable oil into grams and ounces, or grams back into cups|vegetable-oil-cups-to-grams vegetable-oil-grams-to-cups cup-of-vegetable-oil-in-grams grams-of-vegetable-oil-to-cups sunflower-oil-cups-to-grams-converter sunflower-oil-cups-to-grams sunflower-oil-grams-to-cups cup-of-sunflower-oil-in-grams canola-oil-cups-to-grams-converter canola-oil-cups-to-grams canola-oil-grams-to-cups cup-of-canola-oil-in-grams cooking-oil-cups-to-grams-converter cooking-oil-cups-to-grams cooking-oil-grams-to-cups cup-of-cooking-oil-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*218
+o Weight in ounces [oz] = n*m*218/28.349523125
+c Your grams in cups [cup] = w/218
+s Your grams in tablespoons [tbsp] = w/218*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*218*10)/10),num(round(q*218/28.349523125*100)/100)]))
+~ Grams = cups × 218
+! One US cup of vegetable oil weighs about 218 g. Read the cup at eye level, on a flat surface.
+? 218
+ghee-cups-to-grams-converter|Ghee cups to grams converter|Turn cups and spoons of ghee into grams and ounces, or grams back into cups|ghee-cups-to-grams ghee-grams-to-cups cup-of-ghee-in-grams grams-of-ghee-to-cups clarified-butter-cups-to-grams-converter clarified-butter-cups-to-grams clarified-butter-grams-to-cups cup-of-clarified-butter-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*218
+o Weight in ounces [oz] = n*m*218/28.349523125
+c Your grams in cups [cup] = w/218
+s Your grams in tablespoons [tbsp] = w/218*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*218*10)/10),num(round(q*218/28.349523125*100)/100)]))
+~ Grams = cups × 218
+! One US cup of ghee weighs about 218 g. Press out air pockets and level the top.
+? 218
+lard-cups-to-grams-converter|Lard cups to grams converter|Turn cups and spoons of lard into grams and ounces, or grams back into cups|lard-cups-to-grams lard-grams-to-cups cup-of-lard-in-grams grams-of-lard-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*205
+o Weight in ounces [oz] = n*m*205/28.349523125
+c Your grams in cups [cup] = w/205
+s Your grams in tablespoons [tbsp] = w/205*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*205*10)/10),num(round(q*205/28.349523125*100)/100)]))
+~ Grams = cups × 205
+! One US cup of lard weighs about 205 g. Press out air pockets and level the top.
+? 205
+shortening-cups-to-grams-converter|Shortening cups to grams converter|Turn cups and spoons of shortening into grams and ounces, or grams back into cups|shortening-cups-to-grams shortening-grams-to-cups cup-of-shortening-in-grams grams-of-shortening-to-cups vegetable-shortening-cups-to-grams-converter vegetable-shortening-cups-to-grams vegetable-shortening-grams-to-cups cup-of-vegetable-shortening-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*191
+o Weight in ounces [oz] = n*m*191/28.349523125
+c Your grams in cups [cup] = w/191
+s Your grams in tablespoons [tbsp] = w/191*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*191*10)/10),num(round(q*191/28.349523125*100)/100)]))
+~ Grams = cups × 191
+! One US cup of shortening weighs about 191 g. Press out air pockets and level the top.
+? 191
+peanut-butter-cups-to-grams-converter|Peanut butter cups to grams converter|Turn cups and spoons of peanut butter into grams and ounces, or grams back into cups|peanut-butter-cups-to-grams peanut-butter-grams-to-cups cup-of-peanut-butter-in-grams grams-of-peanut-butter-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*258
+o Weight in ounces [oz] = n*m*258/28.349523125
+c Your grams in cups [cup] = w/258
+s Your grams in tablespoons [tbsp] = w/258*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*258*10)/10),num(round(q*258/28.349523125*100)/100)]))
+~ Grams = cups × 258
+! One US cup of peanut butter weighs about 258 g. Press out air pockets and level the top.
+? 258
+tahini-cups-to-grams-converter|Tahini cups to grams converter|Turn cups and spoons of tahini into grams and ounces, or grams back into cups|tahini-cups-to-grams tahini-grams-to-cups cup-of-tahini-in-grams grams-of-tahini-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*240
+o Weight in ounces [oz] = n*m*240/28.349523125
+c Your grams in cups [cup] = w/240
+s Your grams in tablespoons [tbsp] = w/240*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*240*10)/10),num(round(q*240/28.349523125*100)/100)]))
+~ Grams = cups × 240
+! One US cup of tahini weighs about 240 g. Press out air pockets and level the top.
+? 240
+mayonnaise-cups-to-grams-converter|Mayonnaise cups to grams converter|Turn cups and spoons of mayonnaise into grams and ounces, or grams back into cups|mayonnaise-cups-to-grams mayonnaise-grams-to-cups cup-of-mayonnaise-in-grams grams-of-mayonnaise-to-cups mayo-cups-to-grams-converter mayo-cups-to-grams mayo-grams-to-cups cup-of-mayo-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*220
+o Weight in ounces [oz] = n*m*220/28.349523125
+c Your grams in cups [cup] = w/220
+s Your grams in tablespoons [tbsp] = w/220*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*220*10)/10),num(round(q*220/28.349523125*100)/100)]))
+~ Grams = cups × 220
+! One US cup of mayonnaise weighs about 220 g. Press out air pockets and level the top.
+? 220
+@kitchen-measures.milk-and-cheese droplet #0369a1
+milk-cups-to-grams-converter|Milk cups to grams converter|Turn cups and spoons of milk into grams and ounces, or grams back into cups|milk-cups-to-grams milk-grams-to-cups cup-of-milk-in-grams grams-of-milk-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*244
+o Weight in ounces [oz] = n*m*244/28.349523125
+c Your grams in cups [cup] = w/244
+s Your grams in tablespoons [tbsp] = w/244*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*244*10)/10),num(round(q*244/28.349523125*100)/100)]))
+~ Grams = cups × 244
+! One US cup of milk weighs about 244 g. Read the cup at eye level, on a flat surface.
+? 244
+buttermilk-cups-to-grams-converter|Buttermilk cups to grams converter|Turn cups and spoons of buttermilk into grams and ounces, or grams back into cups|buttermilk-cups-to-grams buttermilk-grams-to-cups cup-of-buttermilk-in-grams grams-of-buttermilk-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*245
+o Weight in ounces [oz] = n*m*245/28.349523125
+c Your grams in cups [cup] = w/245
+s Your grams in tablespoons [tbsp] = w/245*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*245*10)/10),num(round(q*245/28.349523125*100)/100)]))
+~ Grams = cups × 245
+! One US cup of buttermilk weighs about 245 g. Read the cup at eye level, on a flat surface.
+? 245
+heavy-cream-cups-to-grams-converter|Heavy cream cups to grams converter|Turn cups and spoons of heavy cream into grams and ounces, or grams back into cups|heavy-cream-cups-to-grams heavy-cream-grams-to-cups cup-of-heavy-cream-in-grams grams-of-heavy-cream-to-cups double-cream-cups-to-grams-converter double-cream-cups-to-grams double-cream-grams-to-cups cup-of-double-cream-in-grams whipping-cream-cups-to-grams-converter whipping-cream-cups-to-grams whipping-cream-grams-to-cups cup-of-whipping-cream-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*238
+o Weight in ounces [oz] = n*m*238/28.349523125
+c Your grams in cups [cup] = w/238
+s Your grams in tablespoons [tbsp] = w/238*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*238*10)/10),num(round(q*238/28.349523125*100)/100)]))
+~ Grams = cups × 238
+! One US cup of heavy cream weighs about 238 g. Read the cup at eye level, on a flat surface.
+? 238
+sour-cream-cups-to-grams-converter|Sour cream cups to grams converter|Turn cups and spoons of sour cream into grams and ounces, or grams back into cups|sour-cream-cups-to-grams sour-cream-grams-to-cups cup-of-sour-cream-in-grams grams-of-sour-cream-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*230
+o Weight in ounces [oz] = n*m*230/28.349523125
+c Your grams in cups [cup] = w/230
+s Your grams in tablespoons [tbsp] = w/230*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*230*10)/10),num(round(q*230/28.349523125*100)/100)]))
+~ Grams = cups × 230
+! One US cup of sour cream weighs about 230 g. Press out air pockets and level the top.
+? 230
+yogurt-cups-to-grams-converter|Yogurt cups to grams converter|Turn cups and spoons of yogurt into grams and ounces, or grams back into cups|yogurt-cups-to-grams yogurt-grams-to-cups cup-of-yogurt-in-grams grams-of-yogurt-to-cups yoghurt-cups-to-grams-converter yoghurt-cups-to-grams yoghurt-grams-to-cups cup-of-yoghurt-in-grams curd-cups-to-grams-converter curd-cups-to-grams curd-grams-to-cups cup-of-curd-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*245
+o Weight in ounces [oz] = n*m*245/28.349523125
+c Your grams in cups [cup] = w/245
+s Your grams in tablespoons [tbsp] = w/245*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*245*10)/10),num(round(q*245/28.349523125*100)/100)]))
+~ Grams = cups × 245
+! One US cup of yogurt weighs about 245 g. Press out air pockets and level the top.
+? 245
+greek-yogurt-cups-to-grams-converter|Greek yogurt cups to grams converter|Turn cups and spoons of Greek yogurt into grams and ounces, or grams back into cups|greek-yogurt-cups-to-grams greek-yogurt-grams-to-cups cup-of-greek-yogurt-in-grams grams-of-greek-yogurt-to-cups greek-yoghurt-cups-to-grams-converter greek-yoghurt-cups-to-grams greek-yoghurt-grams-to-cups cup-of-greek-yoghurt-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*240
+o Weight in ounces [oz] = n*m*240/28.349523125
+c Your grams in cups [cup] = w/240
+s Your grams in tablespoons [tbsp] = w/240*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*240*10)/10),num(round(q*240/28.349523125*100)/100)]))
+~ Grams = cups × 240
+! One US cup of Greek yogurt weighs about 240 g. Press out air pockets and level the top.
+? 240
+cream-cheese-cups-to-grams-converter|Cream cheese cups to grams converter|Turn cups and spoons of cream cheese into grams and ounces, or grams back into cups|cream-cheese-cups-to-grams cream-cheese-grams-to-cups cup-of-cream-cheese-in-grams grams-of-cream-cheese-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*232
+o Weight in ounces [oz] = n*m*232/28.349523125
+c Your grams in cups [cup] = w/232
+s Your grams in tablespoons [tbsp] = w/232*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*232*10)/10),num(round(q*232/28.349523125*100)/100)]))
+~ Grams = cups × 232
+! One US cup of cream cheese weighs about 232 g. Press out air pockets and level the top.
+? 232
+coconut-milk-cups-to-grams-converter|Coconut milk cups to grams converter|Turn cups and spoons of coconut milk into grams and ounces, or grams back into cups|coconut-milk-cups-to-grams coconut-milk-grams-to-cups cup-of-coconut-milk-in-grams grams-of-coconut-milk-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*226
+o Weight in ounces [oz] = n*m*226/28.349523125
+c Your grams in cups [cup] = w/226
+s Your grams in tablespoons [tbsp] = w/226*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*226*10)/10),num(round(q*226/28.349523125*100)/100)]))
+~ Grams = cups × 226
+! One US cup of coconut milk weighs about 226 g. Read the cup at eye level, on a flat surface.
+? 226
+coconut-cream-cups-to-grams-converter|Coconut cream cups to grams converter|Turn cups and spoons of coconut cream into grams and ounces, or grams back into cups|coconut-cream-cups-to-grams coconut-cream-grams-to-cups cup-of-coconut-cream-in-grams grams-of-coconut-cream-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*240
+o Weight in ounces [oz] = n*m*240/28.349523125
+c Your grams in cups [cup] = w/240
+s Your grams in tablespoons [tbsp] = w/240*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*240*10)/10),num(round(q*240/28.349523125*100)/100)]))
+~ Grams = cups × 240
+! One US cup of coconut cream weighs about 240 g. Read the cup at eye level, on a flat surface.
+? 240
+evaporated-milk-cups-to-grams-converter|Evaporated milk cups to grams converter|Turn cups and spoons of evaporated milk into grams and ounces, or grams back into cups|evaporated-milk-cups-to-grams evaporated-milk-grams-to-cups cup-of-evaporated-milk-in-grams grams-of-evaporated-milk-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*252
+o Weight in ounces [oz] = n*m*252/28.349523125
+c Your grams in cups [cup] = w/252
+s Your grams in tablespoons [tbsp] = w/252*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*252*10)/10),num(round(q*252/28.349523125*100)/100)]))
+~ Grams = cups × 252
+! One US cup of evaporated milk weighs about 252 g. Read the cup at eye level, on a flat surface.
+? 252
+milk-powder-cups-to-grams-converter|Milk powder cups to grams converter|Turn cups and spoons of milk powder into grams and ounces, or grams back into cups|milk-powder-cups-to-grams milk-powder-grams-to-cups cup-of-milk-powder-in-grams grams-of-milk-powder-to-cups dry-milk-cups-to-grams-converter dry-milk-cups-to-grams dry-milk-grams-to-cups cup-of-dry-milk-in-grams powdered-milk-cups-to-grams-converter powdered-milk-cups-to-grams powdered-milk-grams-to-cups cup-of-powdered-milk-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*128
+o Weight in ounces [oz] = n*m*128/28.349523125
+c Your grams in cups [cup] = w/128
+s Your grams in tablespoons [tbsp] = w/128*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*128*10)/10),num(round(q*128/28.349523125*100)/100)]))
+~ Grams = cups × 128
+! One US cup of milk powder weighs about 128 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 128
+grated-parmesan-cups-to-grams-converter|Grated parmesan cups to grams converter|Turn cups and spoons of grated parmesan into grams and ounces, or grams back into cups|grated-parmesan-cups-to-grams grated-parmesan-grams-to-cups cup-of-grated-parmesan-in-grams grams-of-grated-parmesan-to-cups parmesan-cups-to-grams-converter parmesan-cups-to-grams parmesan-grams-to-cups cup-of-parmesan-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*100
+o Weight in ounces [oz] = n*m*100/28.349523125
+c Your grams in cups [cup] = w/100
+s Your grams in tablespoons [tbsp] = w/100*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*100*10)/10),num(round(q*100/28.349523125*100)/100)]))
+~ Grams = cups × 100
+! One US cup of grated parmesan weighs about 100 g. Pour it in and level the top without pressing.
+? 100
+grated-cheddar-cups-to-grams-converter|Grated cheddar cups to grams converter|Turn cups and spoons of grated cheddar into grams and ounces, or grams back into cups|grated-cheddar-cups-to-grams grated-cheddar-grams-to-cups cup-of-grated-cheddar-in-grams grams-of-grated-cheddar-to-cups shredded-cheddar-cups-to-grams-converter shredded-cheddar-cups-to-grams shredded-cheddar-grams-to-cups cup-of-shredded-cheddar-in-grams grated-cheese-cups-to-grams-converter grated-cheese-cups-to-grams grated-cheese-grams-to-cups cup-of-grated-cheese-in-grams shredded-cheese-cups-to-grams-converter shredded-cheese-cups-to-grams shredded-cheese-grams-to-cups cup-of-shredded-cheese-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*113
+o Weight in ounces [oz] = n*m*113/28.349523125
+c Your grams in cups [cup] = w/113
+s Your grams in tablespoons [tbsp] = w/113*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*113*10)/10),num(round(q*113/28.349523125*100)/100)]))
+~ Grams = cups × 113
+! One US cup of grated cheddar weighs about 113 g. Pour it in and level the top without pressing.
+? 113
+grated-mozzarella-cups-to-grams-converter|Grated mozzarella cups to grams converter|Turn cups and spoons of grated mozzarella into grams and ounces, or grams back into cups|grated-mozzarella-cups-to-grams grated-mozzarella-grams-to-cups cup-of-grated-mozzarella-in-grams grams-of-grated-mozzarella-to-cups mozzarella-cups-to-grams-converter mozzarella-cups-to-grams mozzarella-grams-to-cups cup-of-mozzarella-in-grams shredded-mozzarella-cups-to-grams-converter shredded-mozzarella-cups-to-grams shredded-mozzarella-grams-to-cups cup-of-shredded-mozzarella-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*112
+o Weight in ounces [oz] = n*m*112/28.349523125
+c Your grams in cups [cup] = w/112
+s Your grams in tablespoons [tbsp] = w/112*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*112*10)/10),num(round(q*112/28.349523125*100)/100)]))
+~ Grams = cups × 112
+! One US cup of grated mozzarella weighs about 112 g. Pour it in and level the top without pressing.
+? 112
+ricotta-cups-to-grams-converter|Ricotta cups to grams converter|Turn cups and spoons of ricotta into grams and ounces, or grams back into cups|ricotta-cups-to-grams ricotta-grams-to-cups cup-of-ricotta-in-grams grams-of-ricotta-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*246
+o Weight in ounces [oz] = n*m*246/28.349523125
+c Your grams in cups [cup] = w/246
+s Your grams in tablespoons [tbsp] = w/246*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*246*10)/10),num(round(q*246/28.349523125*100)/100)]))
+~ Grams = cups × 246
+! One US cup of ricotta weighs about 246 g. Press out air pockets and level the top.
+? 246
+cottage-cheese-cups-to-grams-converter|Cottage cheese cups to grams converter|Turn cups and spoons of cottage cheese into grams and ounces, or grams back into cups|cottage-cheese-cups-to-grams cottage-cheese-grams-to-cups cup-of-cottage-cheese-in-grams grams-of-cottage-cheese-to-cups paneer-crumbled-cups-to-grams-converter paneer-crumbled-cups-to-grams paneer-crumbled-grams-to-cups cup-of-paneer-crumbled-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*226
+o Weight in ounces [oz] = n*m*226/28.349523125
+c Your grams in cups [cup] = w/226
+s Your grams in tablespoons [tbsp] = w/226*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*226*10)/10),num(round(q*226/28.349523125*100)/100)]))
+~ Grams = cups × 226
+! One US cup of cottage cheese weighs about 226 g. Press out air pockets and level the top.
+? 226
+crumbled-feta-cups-to-grams-converter|Crumbled feta cups to grams converter|Turn cups and spoons of crumbled feta into grams and ounces, or grams back into cups|crumbled-feta-cups-to-grams crumbled-feta-grams-to-cups cup-of-crumbled-feta-in-grams grams-of-crumbled-feta-to-cups feta-cups-to-grams-converter feta-cups-to-grams feta-grams-to-cups cup-of-feta-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*150
+o Weight in ounces [oz] = n*m*150/28.349523125
+c Your grams in cups [cup] = w/150
+s Your grams in tablespoons [tbsp] = w/150*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*150*10)/10),num(round(q*150/28.349523125*100)/100)]))
+~ Grams = cups × 150
+! One US cup of crumbled feta weighs about 150 g. Pour it in and level the top without pressing.
+? 150
+@kitchen-measures.grains-and-beans grid #57534e
+rice-cups-to-grams-converter|Rice cups to grams converter|Turn cups and spoons of rice into grams and ounces, or grams back into cups|rice-cups-to-grams rice-grams-to-cups cup-of-rice-in-grams grams-of-rice-to-cups uncooked-rice-cups-to-grams-converter uncooked-rice-cups-to-grams uncooked-rice-grams-to-cups cup-of-uncooked-rice-in-grams white-rice-cups-to-grams-converter white-rice-cups-to-grams white-rice-grams-to-cups cup-of-white-rice-in-grams dry-rice-cups-to-grams-converter dry-rice-cups-to-grams dry-rice-grams-to-cups cup-of-dry-rice-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*185
+o Weight in ounces [oz] = n*m*185/28.349523125
+c Your grams in cups [cup] = w/185
+s Your grams in tablespoons [tbsp] = w/185*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*185*10)/10),num(round(q*185/28.349523125*100)/100)]))
+~ Grams = cups × 185
+! One US cup of rice weighs about 185 g. Pour it in and level the top without pressing.
+? 185
+cooked-rice-cups-to-grams-converter|Cooked rice cups to grams converter|Turn cups and spoons of cooked rice into grams and ounces, or grams back into cups|cooked-rice-cups-to-grams cooked-rice-grams-to-cups cup-of-cooked-rice-in-grams grams-of-cooked-rice-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*158
+o Weight in ounces [oz] = n*m*158/28.349523125
+c Your grams in cups [cup] = w/158
+s Your grams in tablespoons [tbsp] = w/158*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*158*10)/10),num(round(q*158/28.349523125*100)/100)]))
+~ Grams = cups × 158
+! One US cup of cooked rice weighs about 158 g. Pour it in and level the top without pressing.
+? 158
+brown-rice-cups-to-grams-converter|Brown rice cups to grams converter|Turn cups and spoons of brown rice into grams and ounces, or grams back into cups|brown-rice-cups-to-grams brown-rice-grams-to-cups cup-of-brown-rice-in-grams grams-of-brown-rice-to-cups uncooked-brown-rice-cups-to-grams-converter uncooked-brown-rice-cups-to-grams uncooked-brown-rice-grams-to-cups cup-of-uncooked-brown-rice-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*185
+o Weight in ounces [oz] = n*m*185/28.349523125
+c Your grams in cups [cup] = w/185
+s Your grams in tablespoons [tbsp] = w/185*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*185*10)/10),num(round(q*185/28.349523125*100)/100)]))
+~ Grams = cups × 185
+! One US cup of brown rice weighs about 185 g. Pour it in and level the top without pressing.
+? 185
+oats-cups-to-grams-converter|Oats cups to grams converter|Turn cups and spoons of oats into grams and ounces, or grams back into cups|oats-cups-to-grams oats-grams-to-cups cup-of-oats-in-grams grams-of-oats-to-cups rolled-oats-cups-to-grams-converter rolled-oats-cups-to-grams rolled-oats-grams-to-cups cup-of-rolled-oats-in-grams oatmeal-cups-to-grams-converter oatmeal-cups-to-grams oatmeal-grams-to-cups cup-of-oatmeal-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*81
+o Weight in ounces [oz] = n*m*81/28.349523125
+c Your grams in cups [cup] = w/81
+s Your grams in tablespoons [tbsp] = w/81*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*81*10)/10),num(round(q*81/28.349523125*100)/100)]))
+~ Grams = cups × 81
+! One US cup of oats weighs about 81 g. Pour it in and level the top without pressing.
+? 81
+steel-cut-oats-cups-to-grams-converter|Steel-cut oats cups to grams converter|Turn cups and spoons of steel-cut oats into grams and ounces, or grams back into cups|steel-cut-oats-cups-to-grams steel-cut-oats-grams-to-cups cup-of-steel-cut-oats-in-grams grams-of-steel-cut-oats-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*176
+o Weight in ounces [oz] = n*m*176/28.349523125
+c Your grams in cups [cup] = w/176
+s Your grams in tablespoons [tbsp] = w/176*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*176*10)/10),num(round(q*176/28.349523125*100)/100)]))
+~ Grams = cups × 176
+! One US cup of steel-cut oats weighs about 176 g. Pour it in and level the top without pressing.
+? 176
+quinoa-cups-to-grams-converter|Quinoa cups to grams converter|Turn cups and spoons of quinoa into grams and ounces, or grams back into cups|quinoa-cups-to-grams quinoa-grams-to-cups cup-of-quinoa-in-grams grams-of-quinoa-to-cups uncooked-quinoa-cups-to-grams-converter uncooked-quinoa-cups-to-grams uncooked-quinoa-grams-to-cups cup-of-uncooked-quinoa-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*170
+o Weight in ounces [oz] = n*m*170/28.349523125
+c Your grams in cups [cup] = w/170
+s Your grams in tablespoons [tbsp] = w/170*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*170*10)/10),num(round(q*170/28.349523125*100)/100)]))
+~ Grams = cups × 170
+! One US cup of quinoa weighs about 170 g. Pour it in and level the top without pressing.
+? 170
+cooked-quinoa-cups-to-grams-converter|Cooked quinoa cups to grams converter|Turn cups and spoons of cooked quinoa into grams and ounces, or grams back into cups|cooked-quinoa-cups-to-grams cooked-quinoa-grams-to-cups cup-of-cooked-quinoa-in-grams grams-of-cooked-quinoa-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*185
+o Weight in ounces [oz] = n*m*185/28.349523125
+c Your grams in cups [cup] = w/185
+s Your grams in tablespoons [tbsp] = w/185*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*185*10)/10),num(round(q*185/28.349523125*100)/100)]))
+~ Grams = cups × 185
+! One US cup of cooked quinoa weighs about 185 g. Pour it in and level the top without pressing.
+? 185
+couscous-cups-to-grams-converter|Couscous cups to grams converter|Turn cups and spoons of couscous into grams and ounces, or grams back into cups|couscous-cups-to-grams couscous-grams-to-cups cup-of-couscous-in-grams grams-of-couscous-to-cups dry-couscous-cups-to-grams-converter dry-couscous-cups-to-grams dry-couscous-grams-to-cups cup-of-dry-couscous-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*173
+o Weight in ounces [oz] = n*m*173/28.349523125
+c Your grams in cups [cup] = w/173
+s Your grams in tablespoons [tbsp] = w/173*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*173*10)/10),num(round(q*173/28.349523125*100)/100)]))
+~ Grams = cups × 173
+! One US cup of couscous weighs about 173 g. Pour it in and level the top without pressing.
+? 173
+bulgur-cups-to-grams-converter|Bulgur cups to grams converter|Turn cups and spoons of bulgur into grams and ounces, or grams back into cups|bulgur-cups-to-grams bulgur-grams-to-cups cup-of-bulgur-in-grams grams-of-bulgur-to-cups dalia-cups-to-grams-converter dalia-cups-to-grams dalia-grams-to-cups cup-of-dalia-in-grams cracked-wheat-cups-to-grams-converter cracked-wheat-cups-to-grams cracked-wheat-grams-to-cups cup-of-cracked-wheat-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*140
+o Weight in ounces [oz] = n*m*140/28.349523125
+c Your grams in cups [cup] = w/140
+s Your grams in tablespoons [tbsp] = w/140*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*140*10)/10),num(round(q*140/28.349523125*100)/100)]))
+~ Grams = cups × 140
+! One US cup of bulgur weighs about 140 g. Pour it in and level the top without pressing.
+? 140
+pearl-barley-cups-to-grams-converter|Pearl barley cups to grams converter|Turn cups and spoons of pearl barley into grams and ounces, or grams back into cups|pearl-barley-cups-to-grams pearl-barley-grams-to-cups cup-of-pearl-barley-in-grams grams-of-pearl-barley-to-cups barley-cups-to-grams-converter barley-cups-to-grams barley-grams-to-cups cup-of-barley-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*200
+o Weight in ounces [oz] = n*m*200/28.349523125
+c Your grams in cups [cup] = w/200
+s Your grams in tablespoons [tbsp] = w/200*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*200*10)/10),num(round(q*200/28.349523125*100)/100)]))
+~ Grams = cups × 200
+! One US cup of pearl barley weighs about 200 g. Pour it in and level the top without pressing.
+? 200
+lentils-cups-to-grams-converter|Lentils cups to grams converter|Turn cups and spoons of lentils into grams and ounces, or grams back into cups|lentils-cups-to-grams lentils-grams-to-cups cup-of-lentils-in-grams grams-of-lentils-to-cups dry-lentils-cups-to-grams-converter dry-lentils-cups-to-grams dry-lentils-grams-to-cups cup-of-dry-lentils-in-grams dal-cups-to-grams-converter dal-cups-to-grams dal-grams-to-cups cup-of-dal-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*192
+o Weight in ounces [oz] = n*m*192/28.349523125
+c Your grams in cups [cup] = w/192
+s Your grams in tablespoons [tbsp] = w/192*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*192*10)/10),num(round(q*192/28.349523125*100)/100)]))
+~ Grams = cups × 192
+! One US cup of lentils weighs about 192 g. Pour it in and level the top without pressing.
+? 192
+cooked-lentils-cups-to-grams-converter|Cooked lentils cups to grams converter|Turn cups and spoons of cooked lentils into grams and ounces, or grams back into cups|cooked-lentils-cups-to-grams cooked-lentils-grams-to-cups cup-of-cooked-lentils-in-grams grams-of-cooked-lentils-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*198
+o Weight in ounces [oz] = n*m*198/28.349523125
+c Your grams in cups [cup] = w/198
+s Your grams in tablespoons [tbsp] = w/198*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*198*10)/10),num(round(q*198/28.349523125*100)/100)]))
+~ Grams = cups × 198
+! One US cup of cooked lentils weighs about 198 g. Pour it in and level the top without pressing.
+? 198
+dry-chickpeas-cups-to-grams-converter|Dry chickpeas cups to grams converter|Turn cups and spoons of dry chickpeas into grams and ounces, or grams back into cups|dry-chickpeas-cups-to-grams dry-chickpeas-grams-to-cups cup-of-dry-chickpeas-in-grams grams-of-dry-chickpeas-to-cups chickpeas-cups-to-grams-converter chickpeas-cups-to-grams chickpeas-grams-to-cups cup-of-chickpeas-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*200
+o Weight in ounces [oz] = n*m*200/28.349523125
+c Your grams in cups [cup] = w/200
+s Your grams in tablespoons [tbsp] = w/200*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*200*10)/10),num(round(q*200/28.349523125*100)/100)]))
+~ Grams = cups × 200
+! One US cup of dry chickpeas weighs about 200 g. Pour it in and level the top without pressing.
+? 200
+cooked-chickpeas-cups-to-grams-converter|Cooked chickpeas cups to grams converter|Turn cups and spoons of cooked chickpeas into grams and ounces, or grams back into cups|cooked-chickpeas-cups-to-grams cooked-chickpeas-grams-to-cups cup-of-cooked-chickpeas-in-grams grams-of-cooked-chickpeas-to-cups canned-chickpeas-cups-to-grams-converter canned-chickpeas-cups-to-grams canned-chickpeas-grams-to-cups cup-of-canned-chickpeas-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*164
+o Weight in ounces [oz] = n*m*164/28.349523125
+c Your grams in cups [cup] = w/164
+s Your grams in tablespoons [tbsp] = w/164*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*164*10)/10),num(round(q*164/28.349523125*100)/100)]))
+~ Grams = cups × 164
+! One US cup of cooked chickpeas weighs about 164 g. Pour it in and level the top without pressing.
+? 164
+dry-black-beans-cups-to-grams-converter|Dry black beans cups to grams converter|Turn cups and spoons of dry black beans into grams and ounces, or grams back into cups|dry-black-beans-cups-to-grams dry-black-beans-grams-to-cups cup-of-dry-black-beans-in-grams grams-of-dry-black-beans-to-cups black-beans-cups-to-grams-converter black-beans-cups-to-grams black-beans-grams-to-cups cup-of-black-beans-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*194
+o Weight in ounces [oz] = n*m*194/28.349523125
+c Your grams in cups [cup] = w/194
+s Your grams in tablespoons [tbsp] = w/194*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*194*10)/10),num(round(q*194/28.349523125*100)/100)]))
+~ Grams = cups × 194
+! One US cup of dry black beans weighs about 194 g. Pour it in and level the top without pressing.
+? 194
+cooked-black-beans-cups-to-grams-converter|Cooked black beans cups to grams converter|Turn cups and spoons of cooked black beans into grams and ounces, or grams back into cups|cooked-black-beans-cups-to-grams cooked-black-beans-grams-to-cups cup-of-cooked-black-beans-in-grams grams-of-cooked-black-beans-to-cups canned-black-beans-cups-to-grams-converter canned-black-beans-cups-to-grams canned-black-beans-grams-to-cups cup-of-canned-black-beans-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*172
+o Weight in ounces [oz] = n*m*172/28.349523125
+c Your grams in cups [cup] = w/172
+s Your grams in tablespoons [tbsp] = w/172*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*172*10)/10),num(round(q*172/28.349523125*100)/100)]))
+~ Grams = cups × 172
+! One US cup of cooked black beans weighs about 172 g. Pour it in and level the top without pressing.
+? 172
+dry-kidney-beans-cups-to-grams-converter|Dry kidney beans cups to grams converter|Turn cups and spoons of dry kidney beans into grams and ounces, or grams back into cups|dry-kidney-beans-cups-to-grams dry-kidney-beans-grams-to-cups cup-of-dry-kidney-beans-in-grams grams-of-dry-kidney-beans-to-cups kidney-beans-cups-to-grams-converter kidney-beans-cups-to-grams kidney-beans-grams-to-cups cup-of-kidney-beans-in-grams rajma-cups-to-grams-converter rajma-cups-to-grams rajma-grams-to-cups cup-of-rajma-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*184
+o Weight in ounces [oz] = n*m*184/28.349523125
+c Your grams in cups [cup] = w/184
+s Your grams in tablespoons [tbsp] = w/184*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*184*10)/10),num(round(q*184/28.349523125*100)/100)]))
+~ Grams = cups × 184
+! One US cup of dry kidney beans weighs about 184 g. Pour it in and level the top without pressing.
+? 184
+macaroni-cups-to-grams-converter|Macaroni cups to grams converter|Turn cups and spoons of macaroni into grams and ounces, or grams back into cups|macaroni-cups-to-grams macaroni-grams-to-cups cup-of-macaroni-in-grams grams-of-macaroni-to-cups dry-pasta-cups-to-grams-converter dry-pasta-cups-to-grams dry-pasta-grams-to-cups cup-of-dry-pasta-in-grams pasta-cups-to-grams-converter pasta-cups-to-grams pasta-grams-to-cups cup-of-pasta-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*105
+o Weight in ounces [oz] = n*m*105/28.349523125
+c Your grams in cups [cup] = w/105
+s Your grams in tablespoons [tbsp] = w/105*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*105*10)/10),num(round(q*105/28.349523125*100)/100)]))
+~ Grams = cups × 105
+! One US cup of macaroni weighs about 105 g. Pour it in and level the top without pressing.
+? 105
+cooked-pasta-cups-to-grams-converter|Cooked pasta cups to grams converter|Turn cups and spoons of cooked pasta into grams and ounces, or grams back into cups|cooked-pasta-cups-to-grams cooked-pasta-grams-to-cups cup-of-cooked-pasta-in-grams grams-of-cooked-pasta-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*140
+o Weight in ounces [oz] = n*m*140/28.349523125
+c Your grams in cups [cup] = w/140
+s Your grams in tablespoons [tbsp] = w/140*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*140*10)/10),num(round(q*140/28.349523125*100)/100)]))
+~ Grams = cups × 140
+! One US cup of cooked pasta weighs about 140 g. Pour it in and level the top without pressing.
+? 140
+popcorn-kernels-cups-to-grams-converter|Popcorn kernels cups to grams converter|Turn cups and spoons of popcorn kernels into grams and ounces, or grams back into cups|popcorn-kernels-cups-to-grams popcorn-kernels-grams-to-cups cup-of-popcorn-kernels-in-grams grams-of-popcorn-kernels-to-cups popcorn-cups-to-grams-converter popcorn-cups-to-grams popcorn-grams-to-cups cup-of-popcorn-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*204
+o Weight in ounces [oz] = n*m*204/28.349523125
+c Your grams in cups [cup] = w/204
+s Your grams in tablespoons [tbsp] = w/204*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*204*10)/10),num(round(q*204/28.349523125*100)/100)]))
+~ Grams = cups × 204
+! One US cup of popcorn kernels weighs about 204 g. Pour it in and level the top without pressing.
+? 204
+granola-cups-to-grams-converter|Granola cups to grams converter|Turn cups and spoons of granola into grams and ounces, or grams back into cups|granola-cups-to-grams granola-grams-to-cups cup-of-granola-in-grams grams-of-granola-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*122
+o Weight in ounces [oz] = n*m*122/28.349523125
+c Your grams in cups [cup] = w/122
+s Your grams in tablespoons [tbsp] = w/122*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*122*10)/10),num(round(q*122/28.349523125*100)/100)]))
+~ Grams = cups × 122
+! One US cup of granola weighs about 122 g. Pour it in and level the top without pressing.
+? 122
+cornflakes-cups-to-grams-converter|Cornflakes cups to grams converter|Turn cups and spoons of cornflakes into grams and ounces, or grams back into cups|cornflakes-cups-to-grams cornflakes-grams-to-cups cup-of-cornflakes-in-grams grams-of-cornflakes-to-cups cereal-cups-to-grams-converter cereal-cups-to-grams cereal-grams-to-cups cup-of-cereal-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*28
+o Weight in ounces [oz] = n*m*28/28.349523125
+c Your grams in cups [cup] = w/28
+s Your grams in tablespoons [tbsp] = w/28*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*28*10)/10),num(round(q*28/28.349523125*100)/100)]))
+~ Grams = cups × 28
+! One US cup of cornflakes weighs about 28 g. Pour it in and level the top without pressing.
+? 28
+@kitchen-measures.nuts-and-seeds treePine #15803d
+almonds-cups-to-grams-converter|Almonds cups to grams converter|Turn cups and spoons of almonds into grams and ounces, or grams back into cups|almonds-cups-to-grams almonds-grams-to-cups cup-of-almonds-in-grams grams-of-almonds-to-cups whole-almonds-cups-to-grams-converter whole-almonds-cups-to-grams whole-almonds-grams-to-cups cup-of-whole-almonds-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*143
+o Weight in ounces [oz] = n*m*143/28.349523125
+c Your grams in cups [cup] = w/143
+s Your grams in tablespoons [tbsp] = w/143*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*143*10)/10),num(round(q*143/28.349523125*100)/100)]))
+~ Grams = cups × 143
+! One US cup of almonds weighs about 143 g. Pour it in and level the top without pressing.
+? 143
+sliced-almonds-cups-to-grams-converter|Sliced almonds cups to grams converter|Turn cups and spoons of sliced almonds into grams and ounces, or grams back into cups|sliced-almonds-cups-to-grams sliced-almonds-grams-to-cups cup-of-sliced-almonds-in-grams grams-of-sliced-almonds-to-cups flaked-almonds-cups-to-grams-converter flaked-almonds-cups-to-grams flaked-almonds-grams-to-cups cup-of-flaked-almonds-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*92
+o Weight in ounces [oz] = n*m*92/28.349523125
+c Your grams in cups [cup] = w/92
+s Your grams in tablespoons [tbsp] = w/92*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*92*10)/10),num(round(q*92/28.349523125*100)/100)]))
+~ Grams = cups × 92
+! One US cup of sliced almonds weighs about 92 g. Pour it in and level the top without pressing.
+? 92
+chopped-walnuts-cups-to-grams-converter|Chopped walnuts cups to grams converter|Turn cups and spoons of chopped walnuts into grams and ounces, or grams back into cups|chopped-walnuts-cups-to-grams chopped-walnuts-grams-to-cups cup-of-chopped-walnuts-in-grams grams-of-chopped-walnuts-to-cups walnuts-cups-to-grams-converter walnuts-cups-to-grams walnuts-grams-to-cups cup-of-walnuts-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*117
+o Weight in ounces [oz] = n*m*117/28.349523125
+c Your grams in cups [cup] = w/117
+s Your grams in tablespoons [tbsp] = w/117*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*117*10)/10),num(round(q*117/28.349523125*100)/100)]))
+~ Grams = cups × 117
+! One US cup of chopped walnuts weighs about 117 g. Pour it in and level the top without pressing.
+? 117
+pecans-cups-to-grams-converter|Pecans cups to grams converter|Turn cups and spoons of pecans into grams and ounces, or grams back into cups|pecans-cups-to-grams pecans-grams-to-cups cup-of-pecans-in-grams grams-of-pecans-to-cups pecan-halves-cups-to-grams-converter pecan-halves-cups-to-grams pecan-halves-grams-to-cups cup-of-pecan-halves-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*99
+o Weight in ounces [oz] = n*m*99/28.349523125
+c Your grams in cups [cup] = w/99
+s Your grams in tablespoons [tbsp] = w/99*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*99*10)/10),num(round(q*99/28.349523125*100)/100)]))
+~ Grams = cups × 99
+! One US cup of pecans weighs about 99 g. Pour it in and level the top without pressing.
+? 99
+cashews-cups-to-grams-converter|Cashews cups to grams converter|Turn cups and spoons of cashews into grams and ounces, or grams back into cups|cashews-cups-to-grams cashews-grams-to-cups cup-of-cashews-in-grams grams-of-cashews-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*137
+o Weight in ounces [oz] = n*m*137/28.349523125
+c Your grams in cups [cup] = w/137
+s Your grams in tablespoons [tbsp] = w/137*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*137*10)/10),num(round(q*137/28.349523125*100)/100)]))
+~ Grams = cups × 137
+! One US cup of cashews weighs about 137 g. Pour it in and level the top without pressing.
+? 137
+peanuts-cups-to-grams-converter|Peanuts cups to grams converter|Turn cups and spoons of peanuts into grams and ounces, or grams back into cups|peanuts-cups-to-grams peanuts-grams-to-cups cup-of-peanuts-in-grams grams-of-peanuts-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*146
+o Weight in ounces [oz] = n*m*146/28.349523125
+c Your grams in cups [cup] = w/146
+s Your grams in tablespoons [tbsp] = w/146*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*146*10)/10),num(round(q*146/28.349523125*100)/100)]))
+~ Grams = cups × 146
+! One US cup of peanuts weighs about 146 g. Pour it in and level the top without pressing.
+? 146
+pistachios-cups-to-grams-converter|Pistachios cups to grams converter|Turn cups and spoons of pistachios into grams and ounces, or grams back into cups|pistachios-cups-to-grams pistachios-grams-to-cups cup-of-pistachios-in-grams grams-of-pistachios-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*123
+o Weight in ounces [oz] = n*m*123/28.349523125
+c Your grams in cups [cup] = w/123
+s Your grams in tablespoons [tbsp] = w/123*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*123*10)/10),num(round(q*123/28.349523125*100)/100)]))
+~ Grams = cups × 123
+! One US cup of pistachios weighs about 123 g. Pour it in and level the top without pressing.
+? 123
+hazelnuts-cups-to-grams-converter|Hazelnuts cups to grams converter|Turn cups and spoons of hazelnuts into grams and ounces, or grams back into cups|hazelnuts-cups-to-grams hazelnuts-grams-to-cups cup-of-hazelnuts-in-grams grams-of-hazelnuts-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*135
+o Weight in ounces [oz] = n*m*135/28.349523125
+c Your grams in cups [cup] = w/135
+s Your grams in tablespoons [tbsp] = w/135*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*135*10)/10),num(round(q*135/28.349523125*100)/100)]))
+~ Grams = cups × 135
+! One US cup of hazelnuts weighs about 135 g. Pour it in and level the top without pressing.
+? 135
+chia-seeds-cups-to-grams-converter|Chia seeds cups to grams converter|Turn cups and spoons of chia seeds into grams and ounces, or grams back into cups|chia-seeds-cups-to-grams chia-seeds-grams-to-cups cup-of-chia-seeds-in-grams grams-of-chia-seeds-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*168
+o Weight in ounces [oz] = n*m*168/28.349523125
+c Your grams in cups [cup] = w/168
+s Your grams in tablespoons [tbsp] = w/168*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*168*10)/10),num(round(q*168/28.349523125*100)/100)]))
+~ Grams = cups × 168
+! One US cup of chia seeds weighs about 168 g. Pour it in and level the top without pressing.
+? 168
+ground-flaxseed-cups-to-grams-converter|Ground flaxseed cups to grams converter|Turn cups and spoons of ground flaxseed into grams and ounces, or grams back into cups|ground-flaxseed-cups-to-grams ground-flaxseed-grams-to-cups cup-of-ground-flaxseed-in-grams grams-of-ground-flaxseed-to-cups flaxseed-meal-cups-to-grams-converter flaxseed-meal-cups-to-grams flaxseed-meal-grams-to-cups cup-of-flaxseed-meal-in-grams flax-meal-cups-to-grams-converter flax-meal-cups-to-grams flax-meal-grams-to-cups cup-of-flax-meal-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*112
+o Weight in ounces [oz] = n*m*112/28.349523125
+c Your grams in cups [cup] = w/112
+s Your grams in tablespoons [tbsp] = w/112*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*112*10)/10),num(round(q*112/28.349523125*100)/100)]))
+~ Grams = cups × 112
+! One US cup of ground flaxseed weighs about 112 g. Pour it in and level the top without pressing.
+? 112
+flaxseed-cups-to-grams-converter|Flaxseed cups to grams converter|Turn cups and spoons of flaxseed into grams and ounces, or grams back into cups|flaxseed-cups-to-grams flaxseed-grams-to-cups cup-of-flaxseed-in-grams grams-of-flaxseed-to-cups flax-seeds-cups-to-grams-converter flax-seeds-cups-to-grams flax-seeds-grams-to-cups cup-of-flax-seeds-in-grams linseed-cups-to-grams-converter linseed-cups-to-grams linseed-grams-to-cups cup-of-linseed-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*168
+o Weight in ounces [oz] = n*m*168/28.349523125
+c Your grams in cups [cup] = w/168
+s Your grams in tablespoons [tbsp] = w/168*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*168*10)/10),num(round(q*168/28.349523125*100)/100)]))
+~ Grams = cups × 168
+! One US cup of flaxseed weighs about 168 g. Pour it in and level the top without pressing.
+? 168
+sesame-seeds-cups-to-grams-converter|Sesame seeds cups to grams converter|Turn cups and spoons of sesame seeds into grams and ounces, or grams back into cups|sesame-seeds-cups-to-grams sesame-seeds-grams-to-cups cup-of-sesame-seeds-in-grams grams-of-sesame-seeds-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*144
+o Weight in ounces [oz] = n*m*144/28.349523125
+c Your grams in cups [cup] = w/144
+s Your grams in tablespoons [tbsp] = w/144*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*144*10)/10),num(round(q*144/28.349523125*100)/100)]))
+~ Grams = cups × 144
+! One US cup of sesame seeds weighs about 144 g. Pour it in and level the top without pressing.
+? 144
+sunflower-seeds-cups-to-grams-converter|Sunflower seeds cups to grams converter|Turn cups and spoons of sunflower seeds into grams and ounces, or grams back into cups|sunflower-seeds-cups-to-grams sunflower-seeds-grams-to-cups cup-of-sunflower-seeds-in-grams grams-of-sunflower-seeds-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*140
+o Weight in ounces [oz] = n*m*140/28.349523125
+c Your grams in cups [cup] = w/140
+s Your grams in tablespoons [tbsp] = w/140*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*140*10)/10),num(round(q*140/28.349523125*100)/100)]))
+~ Grams = cups × 140
+! One US cup of sunflower seeds weighs about 140 g. Pour it in and level the top without pressing.
+? 140
+pumpkin-seeds-cups-to-grams-converter|Pumpkin seeds cups to grams converter|Turn cups and spoons of pumpkin seeds into grams and ounces, or grams back into cups|pumpkin-seeds-cups-to-grams pumpkin-seeds-grams-to-cups cup-of-pumpkin-seeds-in-grams grams-of-pumpkin-seeds-to-cups pepitas-cups-to-grams-converter pepitas-cups-to-grams pepitas-grams-to-cups cup-of-pepitas-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*129
+o Weight in ounces [oz] = n*m*129/28.349523125
+c Your grams in cups [cup] = w/129
+s Your grams in tablespoons [tbsp] = w/129*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*129*10)/10),num(round(q*129/28.349523125*100)/100)]))
+~ Grams = cups × 129
+! One US cup of pumpkin seeds weighs about 129 g. Pour it in and level the top without pressing.
+? 129
+desiccated-coconut-cups-to-grams-converter|Desiccated coconut cups to grams converter|Turn cups and spoons of desiccated coconut into grams and ounces, or grams back into cups|desiccated-coconut-cups-to-grams desiccated-coconut-grams-to-cups cup-of-desiccated-coconut-in-grams grams-of-desiccated-coconut-to-cups shredded-coconut-cups-to-grams-converter shredded-coconut-cups-to-grams shredded-coconut-grams-to-cups cup-of-shredded-coconut-in-grams coconut-flakes-cups-to-grams-converter coconut-flakes-cups-to-grams coconut-flakes-grams-to-cups cup-of-coconut-flakes-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*85
+o Weight in ounces [oz] = n*m*85/28.349523125
+c Your grams in cups [cup] = w/85
+s Your grams in tablespoons [tbsp] = w/85*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*85*10)/10),num(round(q*85/28.349523125*100)/100)]))
+~ Grams = cups × 85
+! One US cup of desiccated coconut weighs about 85 g. Pour it in and level the top without pressing.
+? 85
+raisins-cups-to-grams-converter|Raisins cups to grams converter|Turn cups and spoons of raisins into grams and ounces, or grams back into cups|raisins-cups-to-grams raisins-grams-to-cups cup-of-raisins-in-grams grams-of-raisins-to-cups sultanas-cups-to-grams-converter sultanas-cups-to-grams sultanas-grams-to-cups cup-of-sultanas-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*145
+o Weight in ounces [oz] = n*m*145/28.349523125
+c Your grams in cups [cup] = w/145
+s Your grams in tablespoons [tbsp] = w/145*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*145*10)/10),num(round(q*145/28.349523125*100)/100)]))
+~ Grams = cups × 145
+! One US cup of raisins weighs about 145 g. Pour it in and level the top without pressing.
+? 145
+dried-cranberries-cups-to-grams-converter|Dried cranberries cups to grams converter|Turn cups and spoons of dried cranberries into grams and ounces, or grams back into cups|dried-cranberries-cups-to-grams dried-cranberries-grams-to-cups cup-of-dried-cranberries-in-grams grams-of-dried-cranberries-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*120
+o Weight in ounces [oz] = n*m*120/28.349523125
+c Your grams in cups [cup] = w/120
+s Your grams in tablespoons [tbsp] = w/120*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*120*10)/10),num(round(q*120/28.349523125*100)/100)]))
+~ Grams = cups × 120
+! One US cup of dried cranberries weighs about 120 g. Pour it in and level the top without pressing.
+? 120
+chopped-dates-cups-to-grams-converter|Chopped dates cups to grams converter|Turn cups and spoons of chopped dates into grams and ounces, or grams back into cups|chopped-dates-cups-to-grams chopped-dates-grams-to-cups cup-of-chopped-dates-in-grams grams-of-chopped-dates-to-cups dates-cups-to-grams-converter dates-cups-to-grams dates-grams-to-cups cup-of-dates-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*147
+o Weight in ounces [oz] = n*m*147/28.349523125
+c Your grams in cups [cup] = w/147
+s Your grams in tablespoons [tbsp] = w/147*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*147*10)/10),num(round(q*147/28.349523125*100)/100)]))
+~ Grams = cups × 147
+! One US cup of chopped dates weighs about 147 g. Pour it in and level the top without pressing.
+? 147
+@kitchen-measures.fruit-and-vegetables treePine #16a34a
+blueberries-cups-to-grams-converter|Blueberries cups to grams converter|Turn cups and spoons of blueberries into grams and ounces, or grams back into cups|blueberries-cups-to-grams blueberries-grams-to-cups cup-of-blueberries-in-grams grams-of-blueberries-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*148
+o Weight in ounces [oz] = n*m*148/28.349523125
+c Your grams in cups [cup] = w/148
+s Your grams in tablespoons [tbsp] = w/148*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*148*10)/10),num(round(q*148/28.349523125*100)/100)]))
+~ Grams = cups × 148
+! One US cup of blueberries weighs about 148 g. Pour it in and level the top without pressing.
+? 148
+strawberries-cups-to-grams-converter|Strawberries cups to grams converter|Turn cups and spoons of strawberries into grams and ounces, or grams back into cups|strawberries-cups-to-grams strawberries-grams-to-cups cup-of-strawberries-in-grams grams-of-strawberries-to-cups sliced-strawberries-cups-to-grams-converter sliced-strawberries-cups-to-grams sliced-strawberries-grams-to-cups cup-of-sliced-strawberries-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*166
+o Weight in ounces [oz] = n*m*166/28.349523125
+c Your grams in cups [cup] = w/166
+s Your grams in tablespoons [tbsp] = w/166*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*166*10)/10),num(round(q*166/28.349523125*100)/100)]))
+~ Grams = cups × 166
+! One US cup of strawberries weighs about 166 g. Pour it in and level the top without pressing.
+? 166
+raspberries-cups-to-grams-converter|Raspberries cups to grams converter|Turn cups and spoons of raspberries into grams and ounces, or grams back into cups|raspberries-cups-to-grams raspberries-grams-to-cups cup-of-raspberries-in-grams grams-of-raspberries-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*123
+o Weight in ounces [oz] = n*m*123/28.349523125
+c Your grams in cups [cup] = w/123
+s Your grams in tablespoons [tbsp] = w/123*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*123*10)/10),num(round(q*123/28.349523125*100)/100)]))
+~ Grams = cups × 123
+! One US cup of raspberries weighs about 123 g. Pour it in and level the top without pressing.
+? 123
+mashed-banana-cups-to-grams-converter|Mashed banana cups to grams converter|Turn cups and spoons of mashed banana into grams and ounces, or grams back into cups|mashed-banana-cups-to-grams mashed-banana-grams-to-cups cup-of-mashed-banana-in-grams grams-of-mashed-banana-to-cups banana-cups-to-grams-converter banana-cups-to-grams banana-grams-to-cups cup-of-banana-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*225
+o Weight in ounces [oz] = n*m*225/28.349523125
+c Your grams in cups [cup] = w/225
+s Your grams in tablespoons [tbsp] = w/225*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*225*10)/10),num(round(q*225/28.349523125*100)/100)]))
+~ Grams = cups × 225
+! One US cup of mashed banana weighs about 225 g. Press out air pockets and level the top.
+? 225
+chopped-apple-cups-to-grams-converter|Chopped apple cups to grams converter|Turn cups and spoons of chopped apple into grams and ounces, or grams back into cups|chopped-apple-cups-to-grams chopped-apple-grams-to-cups cup-of-chopped-apple-in-grams grams-of-chopped-apple-to-cups apples-cups-to-grams-converter apples-cups-to-grams apples-grams-to-cups cup-of-apples-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*125
+o Weight in ounces [oz] = n*m*125/28.349523125
+c Your grams in cups [cup] = w/125
+s Your grams in tablespoons [tbsp] = w/125*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*125*10)/10),num(round(q*125/28.349523125*100)/100)]))
+~ Grams = cups × 125
+! One US cup of chopped apple weighs about 125 g. Pour it in and level the top without pressing.
+? 125
+applesauce-cups-to-grams-converter|Applesauce cups to grams converter|Turn cups and spoons of applesauce into grams and ounces, or grams back into cups|applesauce-cups-to-grams applesauce-grams-to-cups cup-of-applesauce-in-grams grams-of-applesauce-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*244
+o Weight in ounces [oz] = n*m*244/28.349523125
+c Your grams in cups [cup] = w/244
+s Your grams in tablespoons [tbsp] = w/244*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*244*10)/10),num(round(q*244/28.349523125*100)/100)]))
+~ Grams = cups × 244
+! One US cup of applesauce weighs about 244 g. Press out air pockets and level the top.
+? 244
+pumpkin-puree-cups-to-grams-converter|Pumpkin puree cups to grams converter|Turn cups and spoons of pumpkin puree into grams and ounces, or grams back into cups|pumpkin-puree-cups-to-grams pumpkin-puree-grams-to-cups cup-of-pumpkin-puree-in-grams grams-of-pumpkin-puree-to-cups canned-pumpkin-cups-to-grams-converter canned-pumpkin-cups-to-grams canned-pumpkin-grams-to-cups cup-of-canned-pumpkin-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*245
+o Weight in ounces [oz] = n*m*245/28.349523125
+c Your grams in cups [cup] = w/245
+s Your grams in tablespoons [tbsp] = w/245*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*245*10)/10),num(round(q*245/28.349523125*100)/100)]))
+~ Grams = cups × 245
+! One US cup of pumpkin puree weighs about 245 g. Press out air pockets and level the top.
+? 245
+mashed-potato-cups-to-grams-converter|Mashed potato cups to grams converter|Turn cups and spoons of mashed potato into grams and ounces, or grams back into cups|mashed-potato-cups-to-grams mashed-potato-grams-to-cups cup-of-mashed-potato-in-grams grams-of-mashed-potato-to-cups mashed-potatoes-cups-to-grams-converter mashed-potatoes-cups-to-grams mashed-potatoes-grams-to-cups cup-of-mashed-potatoes-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*210
+o Weight in ounces [oz] = n*m*210/28.349523125
+c Your grams in cups [cup] = w/210
+s Your grams in tablespoons [tbsp] = w/210*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*210*10)/10),num(round(q*210/28.349523125*100)/100)]))
+~ Grams = cups × 210
+! One US cup of mashed potato weighs about 210 g. Press out air pockets and level the top.
+? 210
+mashed-avocado-cups-to-grams-converter|Mashed avocado cups to grams converter|Turn cups and spoons of mashed avocado into grams and ounces, or grams back into cups|mashed-avocado-cups-to-grams mashed-avocado-grams-to-cups cup-of-mashed-avocado-in-grams grams-of-mashed-avocado-to-cups avocado-cups-to-grams-converter avocado-cups-to-grams avocado-grams-to-cups cup-of-avocado-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*230
+o Weight in ounces [oz] = n*m*230/28.349523125
+c Your grams in cups [cup] = w/230
+s Your grams in tablespoons [tbsp] = w/230*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*230*10)/10),num(round(q*230/28.349523125*100)/100)]))
+~ Grams = cups × 230
+! One US cup of mashed avocado weighs about 230 g. Press out air pockets and level the top.
+? 230
+grated-carrot-cups-to-grams-converter|Grated carrot cups to grams converter|Turn cups and spoons of grated carrot into grams and ounces, or grams back into cups|grated-carrot-cups-to-grams grated-carrot-grams-to-cups cup-of-grated-carrot-in-grams grams-of-grated-carrot-to-cups carrots-cups-to-grams-converter carrots-cups-to-grams carrots-grams-to-cups cup-of-carrots-in-grams grated-carrots-cups-to-grams-converter grated-carrots-cups-to-grams grated-carrots-grams-to-cups cup-of-grated-carrots-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*110
+o Weight in ounces [oz] = n*m*110/28.349523125
+c Your grams in cups [cup] = w/110
+s Your grams in tablespoons [tbsp] = w/110*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*110*10)/10),num(round(q*110/28.349523125*100)/100)]))
+~ Grams = cups × 110
+! One US cup of grated carrot weighs about 110 g. Pour it in and level the top without pressing.
+? 110
+chopped-onion-cups-to-grams-converter|Chopped onion cups to grams converter|Turn cups and spoons of chopped onion into grams and ounces, or grams back into cups|chopped-onion-cups-to-grams chopped-onion-grams-to-cups cup-of-chopped-onion-in-grams grams-of-chopped-onion-to-cups onions-cups-to-grams-converter onions-cups-to-grams onions-grams-to-cups cup-of-onions-in-grams diced-onion-cups-to-grams-converter diced-onion-cups-to-grams diced-onion-grams-to-cups cup-of-diced-onion-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*160
+o Weight in ounces [oz] = n*m*160/28.349523125
+c Your grams in cups [cup] = w/160
+s Your grams in tablespoons [tbsp] = w/160*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*160*10)/10),num(round(q*160/28.349523125*100)/100)]))
+~ Grams = cups × 160
+! One US cup of chopped onion weighs about 160 g. Pour it in and level the top without pressing.
+? 160
+sliced-mushrooms-cups-to-grams-converter|Sliced mushrooms cups to grams converter|Turn cups and spoons of sliced mushrooms into grams and ounces, or grams back into cups|sliced-mushrooms-cups-to-grams sliced-mushrooms-grams-to-cups cup-of-sliced-mushrooms-in-grams grams-of-sliced-mushrooms-to-cups mushrooms-cups-to-grams-converter mushrooms-cups-to-grams mushrooms-grams-to-cups cup-of-mushrooms-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*70
+o Weight in ounces [oz] = n*m*70/28.349523125
+c Your grams in cups [cup] = w/70
+s Your grams in tablespoons [tbsp] = w/70*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*70*10)/10),num(round(q*70/28.349523125*100)/100)]))
+~ Grams = cups × 70
+! One US cup of sliced mushrooms weighs about 70 g. Pour it in and level the top without pressing.
+? 70
+fresh-spinach-cups-to-grams-converter|Fresh spinach cups to grams converter|Turn cups and spoons of fresh spinach into grams and ounces, or grams back into cups|fresh-spinach-cups-to-grams fresh-spinach-grams-to-cups cup-of-fresh-spinach-in-grams grams-of-fresh-spinach-to-cups spinach-cups-to-grams-converter spinach-cups-to-grams spinach-grams-to-cups cup-of-spinach-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*30
+o Weight in ounces [oz] = n*m*30/28.349523125
+c Your grams in cups [cup] = w/30
+s Your grams in tablespoons [tbsp] = w/30*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*30*10)/10),num(round(q*30/28.349523125*100)/100)]))
+~ Grams = cups × 30
+! One US cup of fresh spinach weighs about 30 g. Pour it in and level the top without pressing.
+? 30
+chopped-broccoli-cups-to-grams-converter|Chopped broccoli cups to grams converter|Turn cups and spoons of chopped broccoli into grams and ounces, or grams back into cups|chopped-broccoli-cups-to-grams chopped-broccoli-grams-to-cups cup-of-chopped-broccoli-in-grams grams-of-chopped-broccoli-to-cups broccoli-cups-to-grams-converter broccoli-cups-to-grams broccoli-grams-to-cups cup-of-broccoli-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*91
+o Weight in ounces [oz] = n*m*91/28.349523125
+c Your grams in cups [cup] = w/91
+s Your grams in tablespoons [tbsp] = w/91*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*91*10)/10),num(round(q*91/28.349523125*100)/100)]))
+~ Grams = cups × 91
+! One US cup of chopped broccoli weighs about 91 g. Pour it in and level the top without pressing.
+? 91
+peas-cups-to-grams-converter|Peas cups to grams converter|Turn cups and spoons of peas into grams and ounces, or grams back into cups|peas-cups-to-grams peas-grams-to-cups cup-of-peas-in-grams grams-of-peas-to-cups green-peas-cups-to-grams-converter green-peas-cups-to-grams green-peas-grams-to-cups cup-of-green-peas-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*145
+o Weight in ounces [oz] = n*m*145/28.349523125
+c Your grams in cups [cup] = w/145
+s Your grams in tablespoons [tbsp] = w/145*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*145*10)/10),num(round(q*145/28.349523125*100)/100)]))
+~ Grams = cups × 145
+! One US cup of peas weighs about 145 g. Pour it in and level the top without pressing.
+? 145
+sweetcorn-cups-to-grams-converter|Sweetcorn cups to grams converter|Turn cups and spoons of sweetcorn into grams and ounces, or grams back into cups|sweetcorn-cups-to-grams sweetcorn-grams-to-cups cup-of-sweetcorn-in-grams grams-of-sweetcorn-to-cups corn-cups-to-grams-converter corn-cups-to-grams corn-grams-to-cups cup-of-corn-in-grams corn-kernels-cups-to-grams-converter corn-kernels-cups-to-grams corn-kernels-grams-to-cups cup-of-corn-kernels-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*145
+o Weight in ounces [oz] = n*m*145/28.349523125
+c Your grams in cups [cup] = w/145
+s Your grams in tablespoons [tbsp] = w/145*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*145*10)/10),num(round(q*145/28.349523125*100)/100)]))
+~ Grams = cups × 145
+! One US cup of sweetcorn weighs about 145 g. Pour it in and level the top without pressing.
+? 145
+chopped-tomatoes-cups-to-grams-converter|Chopped tomatoes cups to grams converter|Turn cups and spoons of chopped tomatoes into grams and ounces, or grams back into cups|chopped-tomatoes-cups-to-grams chopped-tomatoes-grams-to-cups cup-of-chopped-tomatoes-in-grams grams-of-chopped-tomatoes-to-cups tomatoes-cups-to-grams-converter tomatoes-cups-to-grams tomatoes-grams-to-cups cup-of-tomatoes-in-grams diced-tomatoes-cups-to-grams-converter diced-tomatoes-cups-to-grams diced-tomatoes-grams-to-cups cup-of-diced-tomatoes-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*180
+o Weight in ounces [oz] = n*m*180/28.349523125
+c Your grams in cups [cup] = w/180
+s Your grams in tablespoons [tbsp] = w/180*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*180*10)/10),num(round(q*180/28.349523125*100)/100)]))
+~ Grams = cups × 180
+! One US cup of chopped tomatoes weighs about 180 g. Pour it in and level the top without pressing.
+? 180
+grated-courgette-cups-to-grams-converter|Grated courgette cups to grams converter|Turn cups and spoons of grated courgette into grams and ounces, or grams back into cups|grated-courgette-cups-to-grams grated-courgette-grams-to-cups cup-of-grated-courgette-in-grams grams-of-grated-courgette-to-cups zucchini-cups-to-grams-converter zucchini-cups-to-grams zucchini-grams-to-cups cup-of-zucchini-in-grams grated-zucchini-cups-to-grams-converter grated-zucchini-cups-to-grams grated-zucchini-grams-to-cups cup-of-grated-zucchini-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*124
+o Weight in ounces [oz] = n*m*124/28.349523125
+c Your grams in cups [cup] = w/124
+s Your grams in tablespoons [tbsp] = w/124*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*124*10)/10),num(round(q*124/28.349523125*100)/100)]))
+~ Grams = cups × 124
+! One US cup of grated courgette weighs about 124 g. Pour it in and level the top without pressing.
+? 124
+pineapple-chunks-cups-to-grams-converter|Pineapple chunks cups to grams converter|Turn cups and spoons of pineapple chunks into grams and ounces, or grams back into cups|pineapple-chunks-cups-to-grams pineapple-chunks-grams-to-cups cup-of-pineapple-chunks-in-grams grams-of-pineapple-chunks-to-cups pineapple-cups-to-grams-converter pineapple-cups-to-grams pineapple-grams-to-cups cup-of-pineapple-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*165
+o Weight in ounces [oz] = n*m*165/28.349523125
+c Your grams in cups [cup] = w/165
+s Your grams in tablespoons [tbsp] = w/165*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*165*10)/10),num(round(q*165/28.349523125*100)/100)]))
+~ Grams = cups × 165
+! One US cup of pineapple chunks weighs about 165 g. Pour it in and level the top without pressing.
+? 165
+mango-pieces-cups-to-grams-converter|Mango pieces cups to grams converter|Turn cups and spoons of mango pieces into grams and ounces, or grams back into cups|mango-pieces-cups-to-grams mango-pieces-grams-to-cups cup-of-mango-pieces-in-grams grams-of-mango-pieces-to-cups mango-cups-to-grams-converter mango-cups-to-grams mango-grams-to-cups cup-of-mango-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*165
+o Weight in ounces [oz] = n*m*165/28.349523125
+c Your grams in cups [cup] = w/165
+s Your grams in tablespoons [tbsp] = w/165*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*165*10)/10),num(round(q*165/28.349523125*100)/100)]))
+~ Grams = cups × 165
+! One US cup of mango pieces weighs about 165 g. Pour it in and level the top without pressing.
+? 165
+@kitchen-measures.sauces-and-salt flame #dc2626
+tomato-paste-cups-to-grams-converter|Tomato paste cups to grams converter|Turn cups and spoons of tomato paste into grams and ounces, or grams back into cups|tomato-paste-cups-to-grams tomato-paste-grams-to-cups cup-of-tomato-paste-in-grams grams-of-tomato-paste-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*262
+o Weight in ounces [oz] = n*m*262/28.349523125
+c Your grams in cups [cup] = w/262
+s Your grams in tablespoons [tbsp] = w/262*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*262*10)/10),num(round(q*262/28.349523125*100)/100)]))
+~ Grams = cups × 262
+! One US cup of tomato paste weighs about 262 g. Press out air pockets and level the top.
+? 262
+tomato-sauce-cups-to-grams-converter|Tomato sauce cups to grams converter|Turn cups and spoons of tomato sauce into grams and ounces, or grams back into cups|tomato-sauce-cups-to-grams tomato-sauce-grams-to-cups cup-of-tomato-sauce-in-grams grams-of-tomato-sauce-to-cups passata-cups-to-grams-converter passata-cups-to-grams passata-grams-to-cups cup-of-passata-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*245
+o Weight in ounces [oz] = n*m*245/28.349523125
+c Your grams in cups [cup] = w/245
+s Your grams in tablespoons [tbsp] = w/245*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*245*10)/10),num(round(q*245/28.349523125*100)/100)]))
+~ Grams = cups × 245
+! One US cup of tomato sauce weighs about 245 g. Read the cup at eye level, on a flat surface.
+? 245
+ketchup-cups-to-grams-converter|Ketchup cups to grams converter|Turn cups and spoons of ketchup into grams and ounces, or grams back into cups|ketchup-cups-to-grams ketchup-grams-to-cups cup-of-ketchup-in-grams grams-of-ketchup-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*240
+o Weight in ounces [oz] = n*m*240/28.349523125
+c Your grams in cups [cup] = w/240
+s Your grams in tablespoons [tbsp] = w/240*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*240*10)/10),num(round(q*240/28.349523125*100)/100)]))
+~ Grams = cups × 240
+! One US cup of ketchup weighs about 240 g. Press out air pockets and level the top.
+? 240
+mustard-cups-to-grams-converter|Mustard cups to grams converter|Turn cups and spoons of mustard into grams and ounces, or grams back into cups|mustard-cups-to-grams mustard-grams-to-cups cup-of-mustard-in-grams grams-of-mustard-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*249
+o Weight in ounces [oz] = n*m*249/28.349523125
+c Your grams in cups [cup] = w/249
+s Your grams in tablespoons [tbsp] = w/249*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*249*10)/10),num(round(q*249/28.349523125*100)/100)]))
+~ Grams = cups × 249
+! One US cup of mustard weighs about 249 g. Press out air pockets and level the top.
+? 249
+soy-sauce-cups-to-grams-converter|Soy sauce cups to grams converter|Turn cups and spoons of soy sauce into grams and ounces, or grams back into cups|soy-sauce-cups-to-grams soy-sauce-grams-to-cups cup-of-soy-sauce-in-grams grams-of-soy-sauce-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*255
+o Weight in ounces [oz] = n*m*255/28.349523125
+c Your grams in cups [cup] = w/255
+s Your grams in tablespoons [tbsp] = w/255*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*255*10)/10),num(round(q*255/28.349523125*100)/100)]))
+~ Grams = cups × 255
+! One US cup of soy sauce weighs about 255 g. Read the cup at eye level, on a flat surface.
+? 255
+vinegar-cups-to-grams-converter|Vinegar cups to grams converter|Turn cups and spoons of vinegar into grams and ounces, or grams back into cups|vinegar-cups-to-grams vinegar-grams-to-cups cup-of-vinegar-in-grams grams-of-vinegar-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*239
+o Weight in ounces [oz] = n*m*239/28.349523125
+c Your grams in cups [cup] = w/239
+s Your grams in tablespoons [tbsp] = w/239*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*239*10)/10),num(round(q*239/28.349523125*100)/100)]))
+~ Grams = cups × 239
+! One US cup of vinegar weighs about 239 g. Read the cup at eye level, on a flat surface.
+? 239
+lemon-juice-cups-to-grams-converter|Lemon juice cups to grams converter|Turn cups and spoons of lemon juice into grams and ounces, or grams back into cups|lemon-juice-cups-to-grams lemon-juice-grams-to-cups cup-of-lemon-juice-in-grams grams-of-lemon-juice-to-cups lime-juice-cups-to-grams-converter lime-juice-cups-to-grams lime-juice-grams-to-cups cup-of-lime-juice-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*244
+o Weight in ounces [oz] = n*m*244/28.349523125
+c Your grams in cups [cup] = w/244
+s Your grams in tablespoons [tbsp] = w/244*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*244*10)/10),num(round(q*244/28.349523125*100)/100)]))
+~ Grams = cups × 244
+! One US cup of lemon juice weighs about 244 g. Read the cup at eye level, on a flat surface.
+? 244
+salt-cups-to-grams-converter|Salt cups to grams converter|Turn cups and spoons of salt into grams and ounces, or grams back into cups|salt-cups-to-grams salt-grams-to-cups cup-of-salt-in-grams grams-of-salt-to-cups table-salt-cups-to-grams-converter table-salt-cups-to-grams table-salt-grams-to-cups cup-of-table-salt-in-grams
+n Amount 1; m Measure {Teaspoons:0.0208333333|Tablespoons:0.0625|US cups:1|Metric cups, 250 mL:1.0566882|Millilitres:0.0042267528}; w? Or grams you have [g] 10
+g Weight [g] = n*m*292
+o Weight in ounces [oz] = n*m*292/28.349523125
+c Your grams in cups [cup] = w/292
+s Your grams in tablespoons [tbsp] = w/292*16
+table Weights = table(["Measure","Grams","Ounces"],[["¼ teaspoon",1/192],["½ teaspoon",1/96],["1 teaspoon",1/48],["2 teaspoons",1/24],["1 tablespoon",1/16],["2 tablespoons",1/8],["¼ cup",1/4],["½ cup",1/2],["1 cup",1]].map(([a,q])=>[a,num(round(q*292*10)/10),num(round(q*292/28.349523125*100)/100)]))
+~ Grams = cups × 292
+! One US cup of salt weighs about 292 g. Small amounts: use a level spoon.
+? 6.08333
+kosher-salt-cups-to-grams-converter|Kosher salt cups to grams converter|Turn cups and spoons of kosher salt into grams and ounces, or grams back into cups|kosher-salt-cups-to-grams kosher-salt-grams-to-cups cup-of-kosher-salt-in-grams grams-of-kosher-salt-to-cups coarse-salt-cups-to-grams-converter coarse-salt-cups-to-grams coarse-salt-grams-to-cups cup-of-coarse-salt-in-grams morton-kosher-salt-cups-to-grams-converter morton-kosher-salt-cups-to-grams morton-kosher-salt-grams-to-cups cup-of-morton-kosher-salt-in-grams
+n Amount 1; m Measure {Teaspoons:0.0208333333|Tablespoons:0.0625|US cups:1|Metric cups, 250 mL:1.0566882|Millilitres:0.0042267528}; w? Or grams you have [g] 10
+g Weight [g] = n*m*240
+o Weight in ounces [oz] = n*m*240/28.349523125
+c Your grams in cups [cup] = w/240
+s Your grams in tablespoons [tbsp] = w/240*16
+table Weights = table(["Measure","Grams","Ounces"],[["¼ teaspoon",1/192],["½ teaspoon",1/96],["1 teaspoon",1/48],["2 teaspoons",1/24],["1 tablespoon",1/16],["2 tablespoons",1/8],["¼ cup",1/4],["½ cup",1/2],["1 cup",1]].map(([a,q])=>[a,num(round(q*240*10)/10),num(round(q*240/28.349523125*100)/100)]))
+~ Grams = cups × 240
+! One US cup of kosher salt weighs about 240 g. Small amounts: use a level spoon.
+? 5
+ground-cinnamon-cups-to-grams-converter|Ground cinnamon cups to grams converter|Turn cups and spoons of ground cinnamon into grams and ounces, or grams back into cups|ground-cinnamon-cups-to-grams ground-cinnamon-grams-to-cups cup-of-ground-cinnamon-in-grams grams-of-ground-cinnamon-to-cups cinnamon-cups-to-grams-converter cinnamon-cups-to-grams cinnamon-grams-to-cups cup-of-cinnamon-in-grams
+n Amount 1; m Measure {Teaspoons:0.0208333333|Tablespoons:0.0625|US cups:1|Metric cups, 250 mL:1.0566882|Millilitres:0.0042267528}; w? Or grams you have [g] 10
+g Weight [g] = n*m*125
+o Weight in ounces [oz] = n*m*125/28.349523125
+c Your grams in cups [cup] = w/125
+s Your grams in tablespoons [tbsp] = w/125*16
+table Weights = table(["Measure","Grams","Ounces"],[["¼ teaspoon",1/192],["½ teaspoon",1/96],["1 teaspoon",1/48],["2 teaspoons",1/24],["1 tablespoon",1/16],["2 tablespoons",1/8],["¼ cup",1/4],["½ cup",1/2],["1 cup",1]].map(([a,q])=>[a,num(round(q*125*10)/10),num(round(q*125/28.349523125*100)/100)]))
+~ Grams = cups × 125
+! One US cup of ground cinnamon weighs about 125 g. Small amounts: use a level spoon.
+? 2.60417
+ground-coffee-cups-to-grams-converter|Ground coffee cups to grams converter|Turn cups and spoons of ground coffee into grams and ounces, or grams back into cups|ground-coffee-cups-to-grams ground-coffee-grams-to-cups cup-of-ground-coffee-in-grams grams-of-ground-coffee-to-cups coffee-grounds-cups-to-grams-converter coffee-grounds-cups-to-grams coffee-grounds-grams-to-cups cup-of-coffee-grounds-in-grams coffee-cups-to-grams-converter coffee-cups-to-grams coffee-grams-to-cups cup-of-coffee-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*85
+o Weight in ounces [oz] = n*m*85/28.349523125
+c Your grams in cups [cup] = w/85
+s Your grams in tablespoons [tbsp] = w/85*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*85*10)/10),num(round(q*85/28.349523125*100)/100)]))
+~ Grams = cups × 85
+! One US cup of ground coffee weighs about 85 g. Spoon it into the cup and level it off with a knife. Scooping straight from the bag packs in up to 25% more.
+? 85
+jam-cups-to-grams-converter|Jam cups to grams converter|Turn cups and spoons of jam into grams and ounces, or grams back into cups|jam-cups-to-grams jam-grams-to-cups cup-of-jam-in-grams grams-of-jam-to-cups jelly-cups-to-grams-converter jelly-cups-to-grams jelly-grams-to-cups cup-of-jelly-in-grams preserves-cups-to-grams-converter preserves-cups-to-grams preserves-grams-to-cups cup-of-preserves-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*320
+o Weight in ounces [oz] = n*m*320/28.349523125
+c Your grams in cups [cup] = w/320
+s Your grams in tablespoons [tbsp] = w/320*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*320*10)/10),num(round(q*320/28.349523125*100)/100)]))
+~ Grams = cups × 320
+! One US cup of jam weighs about 320 g. Press out air pockets and level the top.
+? 320
+stock-cups-to-grams-converter|Stock cups to grams converter|Turn cups and spoons of stock into grams and ounces, or grams back into cups|stock-cups-to-grams stock-grams-to-cups cup-of-stock-in-grams grams-of-stock-to-cups broth-cups-to-grams-converter broth-cups-to-grams broth-grams-to-cups cup-of-broth-in-grams chicken-stock-cups-to-grams-converter chicken-stock-cups-to-grams chicken-stock-grams-to-cups cup-of-chicken-stock-in-grams
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*240
+o Weight in ounces [oz] = n*m*240/28.349523125
+c Your grams in cups [cup] = w/240
+s Your grams in tablespoons [tbsp] = w/240*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*240*10)/10),num(round(q*240/28.349523125*100)/100)]))
+~ Grams = cups × 240
+! One US cup of stock weighs about 240 g. Read the cup at eye level, on a flat surface.
+? 240
+water-cups-to-grams-converter|Water cups to grams converter|Turn cups and spoons of water into grams and ounces, or grams back into cups|water-cups-to-grams water-grams-to-cups cup-of-water-in-grams grams-of-water-to-cups
+n Amount 1; m Measure {US cups:1|Metric cups, 250 mL:1.0566882|Tablespoons:0.0625|Teaspoons:0.0208333333|Millilitres:0.0042267528}; w? Or grams you have [g] 100
+g Weight [g] = n*m*237
+o Weight in ounces [oz] = n*m*237/28.349523125
+c Your grams in cups [cup] = w/237
+s Your grams in tablespoons [tbsp] = w/237*16
+table Weights = table(["Measure","Grams","Ounces"],[["1 tablespoon",1/16],["¼ cup",1/4],["⅓ cup",1/3],["½ cup",1/2],["⅔ cup",2/3],["¾ cup",3/4],["1 cup",1],["1½ cups",1.5],["2 cups",2],["3 cups",3],["4 cups",4]].map(([a,q])=>[a,num(round(q*237*10)/10),num(round(q*237/28.349523125*100)/100)]))
+~ Grams = cups × 237
+! One US cup of water weighs about 237 g. Read the cup at eye level, on a flat surface.
+? 237

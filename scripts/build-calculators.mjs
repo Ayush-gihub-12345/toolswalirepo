@@ -154,7 +154,7 @@ function read(file) {
     else { const m = s.match(/^([A-Za-z_]\w*)\s+((?:\([^)]*\)|[^(=])+?)(?:\s+\[([^\]]*)\])?\s*=(?!=)\s*(.+)$/); if (!m) { bad(where, `answer not understood: ${s}`); continue; } c.out.push({ k: m[1], l: m[2], u: m[3] || "", x: m[4] }); c.steps.push([m[1], m[4]]); }
   }
   // Health pages always say what they are not.
-  for (const x of all) if (x.cat === "health") x.note = [x.note, "For information only. A doctor should judge your own case."].filter(Boolean).join(" ");
+  for (const x of all) if (/^(health|nursing|medical-scores|lab-results|eyes-and-teeth|fitness|vets)$/.test(x.cat)) x.note = [x.note, x.cat === "vets" ? "For information only. A vet should judge your own animal." : "For information only. A doctor should judge your own case."].filter(Boolean).join(" ");
   return { name, all, extra };
 }
 
@@ -244,7 +244,7 @@ for (const p of parsed) {
     if (blank) for (const i of made[c.like].in) if (values[i.k] === "") values[i.k] = String(i.d);
     const args = Object.fromEntries(def.in.map((i) => [i.k, engine.readInput(i, values[i.k], units[i.k])]));
     try { res = engine.run(def, args); } catch (e) { bad(c.where, `${c.id} fails on its example: ${e.message}`); continue; }
-    if (!res.length || res.some((o) => (typeof o.v === "number" && !Number.isFinite(o.v)) || /NaN|undefined|Infinity/.test(typeof o.v === "string" ? o.v : ""))) bad(c.where, `${c.id} example gives ${JSON.stringify(res.map((o) => [o.k, String(o.v)]))}`);
+    if (!res.length || res.some((o) => (typeof o.v === "number" && !Number.isFinite(o.v)) || /NaN|undefined|Infinity|Invalid Date/.test(typeof o.v === "string" ? o.v : o.v && typeof o.v === "object" ? JSON.stringify(o.v) : ""))) bad(c.where, `${c.id} example gives ${JSON.stringify(res.map((o) => [o.k, String(o.v)]))}`);
     const first = res[0]?.v;
     if (c.test) { const want = Number(c.test), ok = Number.isFinite(want) && typeof first === "number" ? Math.abs(first - want) <= Math.max(Math.abs(want) * 0.006, 1e-12) : String(first) === c.test; if (!ok) bad(c.where, `${c.id} gives ${first}, expected ${c.test}`); cases[c.id] = [c.file, c.test]; }
     // The formula can be run backwards for an input when solving finds the example value again.

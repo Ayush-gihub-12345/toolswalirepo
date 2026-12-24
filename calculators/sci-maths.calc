@@ -1,0 +1,645 @@
+@math.calculus penSquare #4338ca
+|Polynomial derivative|Find the derivative of a polynomial|derivative-of-a-polynomial differentiate-polynomial
+c Numbers in front, highest power first #2, -3, 0, 5; x Value of x 2
+: d = c.slice(0,-1).map((a,i)=>a*(c.length-1-i))
+: s = (p)=>p.map((a,i)=>a===0 ? "" : `${a>0&&i ? "+" : ""}${a===1&&i<p.length-1 ? "" : a===-1&&i<p.length-1 ? "-" : a}${i<p.length-1 ? "x" : ""}${i<p.length-2 ? "^"+(p.length-1-i) : ""}`).filter(Boolean).join(" ")||"0"
+V Derivative at x = polyval(d,x)
+D Derivative = s(d)
+F Function at x = polyval(c,x)
+? 12
+|Polynomial integral|Find the antiderivative and area under a polynomial|integral-of-a-polynomial integrate-polynomial definite-integral
+c Numbers in front, highest power first #3, 0, -2; a From x 0; b To x 2
+: n = c.length
+: F = (x)=>sum(c.map((q,i)=>q*x^(n-i)/(n-i)))
+A Area between a and b = F(b)-F(a)
+: t = c.map((q,i)=>[q/(n-i),n-i]).filter(v=>v[0]!==0)
+I Antiderivative = t.map((v,i)=>`${v[0]<0 ? (i ? " − " : "−") : i ? " + " : ""}${abs(v[0])===1 ? "" : num(abs(v[0]))}x${v[1]>1 ? "^"+v[1] : ""}`).join("")+" + C"
+? 4
+|Tangent line|Find the tangent to a curve at a point|tangent-line-calculator equation-of-a-tangent
+c Numbers in front, highest power first #1, 0, -3, 2; x Point x 2
+: d = c.slice(0,-1).map((a,i)=>a*(c.length-1-i))
+: m = polyval(d,x)
+: y = polyval(c,x)
+M Slope = m
+L Tangent line = `y = ${num(m)}x ${y-m*x>=0 ? "+" : "−"} ${num(abs(y-m*x))}`
+N Normal line = m===0 ? "x = "+num(x) : `y = ${num(-1/m)}x ${y+x/m>=0 ? "+" : "−"} ${num(abs(y+x/m))}`
+? 9
+|Turning points|Find the peaks and valleys of a cubic|critical-points stationary-points local-maximum-and-minimum
+a x³ 1; b x² -3; c x 0; d Constant 4
+: ok = need(a!==0, "The number in front of x³ can't be 0.")
+: q = b*b-3*a*c
+: r = q>0 ? [(-b-sqrt(q))/(3*a),(-b+sqrt(q))/(3*a)] : []
+: f = (x)=>a*x^3+b*x^2+c*x+d
+: p = r.sort((u,v)=>u-v)
+N How many = p.length
+T Turning points = p.length ? p.map(x=>`x = ${num(x)} (${6*a*x+2*b>0 ? "valley" : "peak"}), y = ${num(f(x))}`).join("; ") : "None"
+I Bends the other way at x = -b/(3*a)
+? 2
+|Numerical integration|Find the area under points with the trapezoid and Simpson rules|trapezoidal-rule simpsons-rule numerical-integration
+y Values, evenly spaced #1, 4, 9, 16, 25; h Step between them 1
+: n = y.length-1
+T Trapezoid rule = h*(sum(y)-(y[0]+y[n])/2)
+S Simpson's rule = n%2===0 ? h/3*(y[0]+y[n]+4*sum(y.filter((_,i)=>i%2===1))+2*sum(y.filter((_,i)=>i%2===0&&i>0&&i<n))) : undefined
+? 42
+|Riemann sum|Find left, right and middle sums of a polynomial|riemann-sum-calculator left-and-right-sum
+c Numbers in front, highest power first #1, 0, 0; a From x 0; b To x 2; n Rectangles 4
+: limn = need(n<=1000, "Use a number up to 1,000.")
+: f = (x)=>polyval(c,x)
+: w = (b-a)/n
+L Left sum = w*sum(Array.from({length:min(1000,n)},(_,i)=>f(a+i*w)))
+R Right sum = w*sum(Array.from({length:min(1000,n)},(_,i)=>f(a+(i+1)*w)))
+M Middle sum = w*sum(Array.from({length:min(1000,n)},(_,i)=>f(a+(i+0.5)*w)))
+? 1.75
+|Newton's method|Find a root of a polynomial step by step|newton-raphson newtons-method-calculator
+c Numbers in front, highest power first #1, 0, -2; x First guess 1
+: d = c.slice(0,-1).map((a,i)=>a*(c.length-1-i))
+: it = (function(){ const o=[x]; let t=x; for(let k=0;k<15;k++){ const g=polyval(d,t); if(!g) break; const u=t-polyval(c,t)/g; o.push(u); if(abs(u-t)<1e-12) break; t=u; } return o; })()
+R Root = it[it.length-1]
+S Steps = it.length-1
+table Each step = table(["Step","x","f(x)"],it.slice(0,12).map((t,i)=>[i,num(t),num(polyval(c,t))]))
+? 1.4142
+|Bisection method|Find a root by halving a range|bisection-method-calculator
+c Numbers in front, highest power first #1, 0, -2; a From x 0; b To x 2; n Steps 20
+: limn = need(n<=60, "Use a number up to 60.")
+: ok = need(polyval(c,a)*polyval(c,b)<=0, "The function must change sign between a and b.")
+: r = (function(){ let u=a,v=b; for(let k=0;k<min(60,n);k++){ const m=(u+v)/2; if(polyval(c,u)*polyval(c,m)<=0) v=m; else u=m; } return (u+v)/2; })()
+R Root = r
+E Accurate to = (b-a)/2^min(60,n)
+? 1.4142
+|Secant method|Find a root from two guesses|secant-method-calculator
+c Numbers in front, highest power first #1, 0, -2; a First guess 1; b Second guess 2
+: r = (function(){ let u=a,v=b; for(let k=0;k<30;k++){ const fu=polyval(c,u),fv=polyval(c,v); if(fv===fu) break; const w=v-fv*(v-u)/(fv-fu); u=v; v=w; if(abs(v-u)<1e-13) break; } return v; })()
+R Root = r
+? 1.4142
+|Euler's method|Step through a differential equation|eulers-method-calculator
+a Number in front of y 0.5; b Number in front of x 0; k Constant 1; y Start y 1; x Start x 0; h Step 0.1; n Steps 10
+: limn = need(n<=200, "Use a number up to 200.")
+: p = (function(){ let Y=y,X=x; const o=[[X,Y]]; for(let i=0;i<min(200,n);i++){ Y+=h*(a*Y+b*X+k); X+=h; o.push([X,Y]); } return o; })()
+Y y at the end = p[p.length-1][1]
+X x at the end = p[p.length-1][0]
+table Steps = table(["x","y"],p.slice(0,15).map(q=>[num(q[0]),num(q[1])]))
+|Runge-Kutta method|Solve a differential equation more exactly|runge-kutta rk4-calculator
+a Number in front of y 0.5; b Number in front of x 0; k Constant 1; y Start y 1; x Start x 0; h Step 0.1; n Steps 10
+: limn = need(n<=200, "Use a number up to 200.")
+: f = (X,Y)=>a*Y+b*X+k
+: p = (function(){ let Y=y,X=x; for(let i=0;i<min(200,n);i++){ const A=f(X,Y),B=f(X+h/2,Y+h*A/2),C=f(X+h/2,Y+h*B/2),D=f(X+h,Y+h*C); Y+=h/6*(A+2*B+2*C+D); X+=h; } return [X,Y]; })()
+Y y at the end = p[1]
+X x at the end = p[0]
+|Taylor series|Find the Taylor polynomial of a function|taylor-series-calculator maclaurin-series
+f Function {e^x:0|sin x:1|cos x:2|ln(1+x):3|1/(1−x):4}; x Value of x 1; n Terms 6
+: limn = need(n<=30, "Use a number up to 30.")
+: t = Array.from({length:min(30,n)},(_,k)=>f===0 ? x^k/fact(k) : f===1 ? (k%2 ? (k%4===1 ? 1 : -1)*x^k/fact(k) : 0) : f===2 ? (k%2===0 ? (k%4===0 ? 1 : -1)*x^k/fact(k) : 0) : f===3 ? (k===0 ? 0 : (k%2 ? 1 : -1)*x^k/k) : x^k)
+A Approximation = sum(t)
+T True value = [exp(x),sin(x),cos(x),log(1+x),1/(1-x)][f]
+E Error = abs(sum(t)-[exp(x),sin(x),cos(x),log(1+x),1/(1-x)][f])
+? 2.7167
+|Arc length of a curve|Find the length of a polynomial curve|arc-length-of-a-function
+c Numbers in front, highest power first #1, 0, 0; a From x 0; b To x 1
+: d = c.slice(0,-1).map((q,i)=>q*(c.length-1-i))
+: n = 400
+: h = (b-a)/n
+L Length = sum(Array.from({length:n},(_,i)=>h*sqrt(1+polyval(d,a+(i+0.5)*h)^2)))
+? 1.4789
+|Volume of revolution|Spin a curve around the x axis|solid-of-revolution disk-method volume-of-revolution
+c Numbers in front, highest power first #1, 0; a From x 0; b To x 2
+: n = 400
+: h = (b-a)/n
+V Volume = PI*sum(Array.from({length:n},(_,i)=>h*polyval(c,a+(i+0.5)*h)^2))
+S Surface of the side = 2*PI*sum(Array.from({length:n},(_,i)=>{ const x=a+(i+0.5)*h, d=c.slice(0,-1).map((q,j)=>q*(c.length-1-j)); return h*abs(polyval(c,x))*sqrt(1+polyval(d,x)^2); }))
+? 8.3776
+|Area between two curves|Find the area between two polynomials|area-between-curves
+p First curve, highest power first #1, 0, 0; q Second curve #0, 1, 0; a From x 0; b To x 1
+: n = 400
+: h = (b-a)/n
+A Area = sum(Array.from({length:n},(_,i)=>h*abs(polyval(p,a+(i+0.5)*h)-polyval(q,a+(i+0.5)*h))))
+? 0.16667
+|Average value of a function|Find the mean height of a curve|average-value-of-a-function mean-value
+c Numbers in front, highest power first #1, 0, 0; a From x 0; b To x 3
+: n = 400
+: h = (b-a)/n
+M Average value = sum(Array.from({length:n},(_,i)=>h*polyval(c,a+(i+0.5)*h)))/(b-a)
+? 3
+|Limit of a sequence|Watch a sequence settle down|limit-of-a-sequence sequence-limit
+k Sequence {(1+1/n)^n:0|n·sin(1/n):1|(2n+1)/(3n+5):2|n^(1/n):3}; n Term number 1000
+: f = (m)=>[(1+1/m)^m,m*sin(1/m),(2*m+1)/(3*m+5),m^(1/m)][k]
+T Term = f(n)
+L It heads to = [exp(1),1,2/3,1][k]
+D Difference = abs(f(n)-[exp(1),1,2/3,1][k])
+? 2.7169
+|Numerical derivative from points!|Find the slope from measurements|derivative-from-data numerical-differentiation
+y Values, evenly spaced #0, 1, 4, 9, 16; h Step 1; i Point number, counting from 1 3
+: ok = need(i>=1&&i<=y.length, "Pick a point in the list.")
+: j = i-1
+F Slope there = j===0 ? (y[1]-y[0])/h : j===y.length-1 ? (y[j]-y[j-1])/h : (y[j+1]-y[j-1])/(2*h)
+S Second derivative = j>0&&j<y.length-1 ? (y[j+1]-2*y[j]+y[j-1])/h^2 : undefined
+? 4
+@math.theory hash #be185d
+|Euler's totient|Count the numbers that share no factor with n|totient-function eulers-phi phi-function
+n Number 36
+: limn = need(n<=1000000000&&n>=1&&n%1===0, "Use a whole number from 1 to 1,000,000,000.")
+: f = factors(n)
+T Numbers below n with no common factor = [...new Set(f)].reduce((a,p)=>a*(1-1/p),n)
+P Prime factors = [...new Set(f)].join(", ")
+? 12
+|Sum of divisors|Add up all the divisors of a number|sigma-function sum-of-divisors-calculator aliquot-sum
+n Number 28
+: limn = need(n<=1000000000&&n>=1&&n%1===0, "Use a whole number from 1 to 1,000,000,000.")
+: d = divisors(n)
+S Sum of divisors = sum(d)
+C Sum without n itself = sum(d)-n
+N How many divisors = d.length
+k Kind = sum(d)-n===n ? "Perfect" : sum(d)-n>n ? "Abundant" : "Deficient"
+? 56
+|Perfect, abundant or deficient!|Check what kind of number you have|perfect-number abundant-number deficient-number
+n Number 496
+: limn = need(n<=1000000000&&n>=1&&n%1===0, "Use a whole number from 1 to 1,000,000,000.")
+: s = sum(divisors(n))-n
+K Kind = s===n ? "Perfect" : s>n ? "Abundant" : "Deficient"
+S Divisors without n add up to = s
+D Divisors = divisors(n).join(", ")
+? Perfect
+|Amicable numbers|Check if two numbers are friends|amicable-numbers-calculator
+a First number 220; b Second number 284
+: lima = need(a<=1000000000&&a>=1&&a%1===0, "Use a whole number from 1 to 1,000,000,000.")
+: limb = need(b<=1000000000&&b>=1&&b%1===0, "Use a whole number from 1 to 1,000,000,000.")
+: f = (n)=>sum(divisors(n))-n
+R Are they amicable = f(a)===b&&f(b)===a&&a!==b ? "Yes" : "No"
+A Divisors of the first add up to = f(a)
+B Divisors of the second add up to = f(b)
+? Yes
+|Happy number|Check if a number is happy|happy-number-calculator
+n Number 19
+: s = (function(){ let t=n; const seen=new Set(); while(t!==1&&!seen.has(t)){ seen.add(t); t=String(t).split("").reduce((a,c)=>a+(+c)^2,0); } return t===1 ? seen.size+1 : 0; })()
+H Happy = s ? "Yes" : "No"
+S Steps = s || undefined
+? Yes
+|Armstrong number|Check a narcissistic number|armstrong-number narcissistic-number
+n Number 153
+: d = String(n).split("")
+A Armstrong number = d.reduce((a,c)=>a+(+c)^d.length,0)===n ? "Yes" : "No"
+S Digits raised to the power of how many digits add up to = d.reduce((a,c)=>a+(+c)^d.length,0)
+? Yes
+|Kaprekar's constant|Reach 6174 from any four digits|kaprekar-constant 6174
+n Four-digit number 3524
+: it = (function(){ let t=n; const o=[]; for(let k=0;k<10;k++){ const d=String(t).padStart(4,"0").split("").sort(); const a=+d.join(""), b=+[...d].reverse().join(""); t=b-a; o.push(t); if(t===6174||t===0) break; } return o; })()
+S Steps = it.length
+P The steps = it.join(" → ")
+? 3
+|Collatz steps|Count the steps of the 3n+1 problem|collatz-steps hailstone-numbers
+n Number 27
+: limn = need(n<=1000000000000&&n>=1&&n%1===0, "Use a whole number from 1 to 1,000,000,000,000.")
+: it = (function(){ let t=n,k=0,m=n; while(t!==1&&k<1000){ t=t%2 ? 3*t+1 : t/2; k++; if(t>m) m=t; } return [k,m]; })()
+S Steps to reach 1 = it[0]
+H Highest number on the way = it[1]
+? 111
+|Digit sum and digital root|Add up digits again and again|digit-sum digital-root-calculator
+n Number 98765
+S Sum of digits = String(abs(n)).split("").reduce((a,c)=>a+(+c||0),0)
+R Digital root = n===0 ? 0 : 1+mod(abs(n)-1,9)
+P Product of digits = String(abs(n)).split("").reduce((a,c)=>a*(+c||0),1)
+? 35
+|Nth prime|Find the prime at any place in the list|nth-prime-calculator prime-number-at-position
+n Place 100
+: limn = need(n<=3000&&n>=1&&n%1===0, "Use a whole number from 1 to 3,000.")
+: p = (function(){ let c=0,x=1; while(c<min(n,3000)){ x++; if(isPrime(x)) c++; } return x; })()
+P The prime = p
+? 541
+|Prime counting|Count the primes up to a number|prime-counting-function primes-below-a-number
+n Up to 1000
+: limn = need(n<=50000, "Use a number up to 50,000.")
+: c = (function(){ let k=0; for(let x=2;x<=min(n,50000);x++) if(isPrime(x)) k++; return k; })()
+C Primes = c
+E Estimate, n ÷ ln n = n/log(n)
+? 168
+|Twin primes|Find twin primes in a range|twin-primes-calculator
+a From 1; b To 100
+: limb = need(b<=20000, "Use a number up to 20,000.")
+: t = (function(){ const o=[]; for(let x=max(2,a);x<=min(b,20000)-2;x++) if(isPrime(x)&&isPrime(x+2)) o.push(`${x}, ${x+2}`); return o; })()
+N Pairs = t.length
+P The pairs = t.slice(0,40).join("; ")
+? 8
+|Goldbach pair|Write an even number as two primes|goldbach-conjecture
+n Even number 100
+: limn = need(n<=20000&&n>=1&&n%1===0, "Use a whole number from 1 to 20,000.")
+: ok = need(n%2===0&&n>2, "Give an even number above 2.")
+: p = (function(){ for(let x=2;x<=min(n,20000)/2;x++) if(isPrime(x)&&isPrime(n-x)) return [x,n-x]; return null; })()
+P Two primes = p ? `${p[0]} + ${p[1]}` : "None found"
+A All pairs = (function(){ const o=[]; for(let x=2;x<=min(n,20000)/2;x++) if(isPrime(x)&&isPrime(n-x)) o.push(`${x}+${n-x}`); return o.length; })()
+|Mersenne prime|Check if 2ⁿ − 1 is prime|mersenne-prime-calculator
+n Power 13
+: limn = need(n<=31&&n>=1&&n%1===0, "Use a whole number from 1 to 31.")
+M The number = 2^n-1
+R Prime = isPrime(2^n-1) ? "Yes, a Mersenne prime" : "No"
+P Perfect number it makes = isPrime(2^n-1)&&isPrime(n) ? 2^(n-1)*(2^n-1) : undefined
+? 8191
+|Prime gap|Find the gap to the next prime|prime-gap-calculator next-prime
+n Number 113
+: limn = need(n<=1000000000&&n>=1&&n%1===0, "Use a whole number from 1 to 1,000,000,000.")
+: nx = (function(){ let x=n+1; while(!isPrime(x)&&x<n+5000) x++; return x; })()
+: pv = (function(){ let x=n-1; while(x>1&&!isPrime(x)) x--; return x>1 ? x : null; })()
+N Next prime = nx
+G Gap = nx-n
+P Prime before = pv
+? 127
+|Coprime check|Check whether two numbers share a factor|coprime-calculator relatively-prime-checker
+a First number 14; b Second number 25
+G Greatest common factor = gcd(a,b)
+R Coprime = gcd(a,b)===1 ? "Yes" : "No"
+L Lowest common multiple = lcm(a,b)
+? 1
+|Mobius function|Find the Möbius value of a number|
+n Number 30
+: limn = need(n<=1000000000&&n>=1&&n%1===0, "Use a whole number from 1 to 1,000,000,000.")
+: f = factors(n)
+M Möbius value = new Set(f).size<f.length ? 0 : (f.length%2 ? -1 : 1)
+P Prime factors = f.join(" × ")
+? -1
+|Perfect power|Check whether a number is a perfect power|perfect-power-calculator is-a-perfect-power
+n Number 729
+: r = (function(){ for(let e=2;e<=32;e++){ const b=round(n^(1/e)); if(b>1&&b^e===n) return [b,e]; } return null; })()
+R Perfect power = r ? `Yes: ${r[0]}^${r[1]}` : "No"
+S Square root = sqrt(n)
+C Cube root = cbrt(n)
+|Number of digits!|Count the digits of a big power or factorial|number-of-digits digits-in-a-factorial
+k Of {A factorial n!:0|A power a^b:1}; n Number n 100; a Base a 2; b Power b 100
+D Digits = k===0 ? floor(lgamma(n+1)/log(10))+1 : floor(b*log10(a))+1
+L It is about = k===0 ? `10^${num(lgamma(n+1)/log(10))}` : `10^${num(b*log10(a))}`
+? 158
+|Stirling's approximation!|Estimate a big factorial|stirlings-approximation
+n Number 20
+: topn = need(n<=1000, "Use a number up to 1,000.")
+S Estimate = sqrt(2*PI*n)*(n/exp(1))^n
+T True value = fact(n)
+E Off by [%] = (sqrt(2*PI*n)*(n/exp(1))^n/fact(n)-1)*100
+? 2.4228e18
+|Continued fraction|Turn a number into a continued fraction|continued-fraction-calculator
+x Number 3.14159265; n Terms 6
+: limn = need(n<=30, "Use a number up to 30.")
+: t = (function(){ let y=x; const o=[]; for(let k=0;k<min(30,n);k++){ const a=floor(y); o.push(a); if(abs(y-a)<1e-12) break; y=1/(y-a); } return o; })()
+C Continued fraction = "["+t[0]+"; "+t.slice(1).join(", ")+"]"
+B Best fraction = (function(){ let p=1,q=0,P=t[0],Q=1; for(let i=1;i<t.length;i++){ [p,P]=[P,t[i]*P+p]; [q,Q]=[Q,t[i]*Q+q]; } return `${P}/${Q}`; })()
+|Farey and Stern-Brocot fractions!|Find the simplest fraction near a number|simplest-fraction best-rational-approximation
+x Number 0.3333; d Largest bottom number 100
+: limd = need(d<=1000, "Use a number up to 1,000.")
+: r = (function(){ let bp=0,bq=1,e=1e9; for(let q=1;q<=min(1000,d);q++){ const p=round(x*q); const t=abs(x-p/q); if(t<e-1e-15){ e=t; bp=p; bq=q; } } return [bp,bq,e]; })()
+F Fraction = `${r[0]}/${r[1]}`
+V As a decimal = r[0]/r[1]
+E Difference = r[2]
+|Base conversion with any base!|Change a number between any two bases|any-base-converter base-n-converter
+n Number as digits "2F"; a From base 16; b To base 7
+: v = parseInt(String(n).trim(),a)
+: ok = need(Number.isFinite(v), "That is not a number in that base.")
+R In the new base = v.toString(b).toUpperCase()
+D In decimal = v
+|Repeating decimal|Turn a fraction into a repeating decimal|repeating-decimal-calculator recurring-decimal fraction-to-repeating-decimal
+a Top number 1; b Bottom number 7
+: r = (function(){ const seen={}; let x=mod(abs(a),abs(b)),s="",i=0; while(x&&seen[x]===undefined){ seen[x]=i++; x*=10; s+=floor(x/abs(b)); x=mod(x,abs(b)); } return x ? [s.slice(0,seen[x]),s.slice(seen[x])] : [s,""]; })()
+D Decimal = `${(a<0)!==(b<0) ? "−" : ""}${floor(abs(a)/abs(b))}.${r[0]}${r[1] ? "("+r[1]+")" : ""}`
+L Repeating part length = r[1].length
+? 0.(142857)
+@math.counting dice #0891b2
+|Catalan number|Count ways to match brackets and split shapes|catalan-number-calculator
+n Number 8
+: topn = need(n<=1000, "Use a number up to 1,000.")
+C Catalan number = comb(2*n,n)/(n+1)
+U Use = "Ways to match brackets, to cut a polygon into triangles, or paths that stay above the line"
+? 1430
+|Derangements|Count the ways nobody gets their own thing|derangement-calculator subfactorial
+n Things 5
+: topn = need(n<=1000, "Use a number up to 1,000.")
+D Ways nobody gets their own = round(fact(n)/exp(1))
+P Chance nobody gets their own [%] = round(fact(n)/exp(1))/fact(n)*100
+? 44
+|Multinomial coefficient|Count ways to split into named groups|multinomial-coefficient
+g Size of each group #2, 3, 4
+N Ways = fact(sum(g))/g.reduce((a,x)=>a*fact(x),1)
+T Things in all = sum(g)
+? 1260
+|Stars and bars|Count ways to share identical things|stars-and-bars combinations-with-repetition-calculator
+n Things to share 10; k Groups 4
+: topn = need(n<=1000, "Use a number up to 1,000.")
+: topk = need(k<=1000, "Use a number up to 1,000.")
+W Ways = comb(n+k-1,k-1)
+E If each group gets at least one = n>=k ? comb(n-1,k-1) : 0
+? 286
+|Partitions of a number|Count the ways to add up to a number|partition-function integer-partitions
+n Number 10
+: limn = need(n<=200&&n>=1&&n%1===0, "Use a whole number from 1 to 200.")
+: p = (function(){ const a=Array(min(n,200)+1).fill(0); a[0]=1; for(let k=1;k<=min(n,200);k++) for(let j=k;j<=min(n,200);j++) a[j]+=a[j-k]; return a[min(n,200)]; })()
+P Ways to write it as a sum = p
+? 42
+|Stirling numbers|Count ways to split into unnamed groups|stirling-numbers-second-kind set-partitions
+n Things 5; k Groups 2
+: limn = need(n<=60&&n>=1&&n%1===0, "Use a whole number from 1 to 60.")
+: limk = need(k<=60&&k>=0&&k%1===0, "Use a whole number from 1 to 60.")
+: S = (function(a,b){ const t=Array.from({length:a+1},()=>Array(b+1).fill(0)); t[0][0]=1; for(let i=1;i<=a;i++) for(let j=1;j<=b;j++) t[i][j]=j*t[i-1][j]+t[i-1][j-1]; return t[a][b]; })(min(n,60),min(k,60))
+W Ways = S
+B Into any number of groups, Bell number = (function(){ let b=0; for(let j=0;j<=min(n,60);j++){ const t=Array.from({length:min(n,60)+1},()=>Array(min(n,60)+1).fill(0)); t[0][0]=1; for(let i=1;i<=min(n,60);i++) for(let m=1;m<=min(n,60);m++) t[i][m]=m*t[i-1][m]+t[i-1][m-1]; b+=t[min(n,60)][j]; } return b; })()
+? 15
+|Bell number|Count all the ways to split a set|bell-number-calculator
+n Things 6
+: limn = need(n<=60&&n>=1&&n%1===0, "Use a whole number from 1 to 60.")
+B Ways = (function(){ let row=[1]; for(let i=1;i<=min(n,60);i++){ const next=[row[row.length-1]]; for(const x of row) next.push(next[next.length-1]+x); row=next; } return row[0]; })()
+? 203
+|Onto functions|Count functions that hit every target|surjections-calculator onto-functions
+n Things 5; k Targets 3
+: limk = need(k<=40, "Use a number up to 40.")
+S Onto functions = sum(Array.from({length:min(k,40)+1},(_,j)=>(-1)^j*comb(k,j)*(k-j)^n))
+A All functions = k^n
+? 150
+|Pigeonhole|Find how many you need to be sure|pigeonhole-principle-calculator
+h Boxes 12; k You want this many in one box 3
+N You need = h*(k-1)+1
+? 25
+|Handshakes|Count handshakes, pairs and matches|handshake-problem number-of-pairs round-robin-matches
+n People 12
+: topn = need(n<=1000, "Use a number up to 1,000.")
+H Handshakes = comb(n,2)
+R Round robin matches = comb(n,2)
+D Each plays = n-1
+? 66
+|Lottery odds for any game!|Find the odds of any lottery|lottery-odds-calculator pick-n-odds
+n Numbers in the pool 49; k Numbers you pick 6; b Bonus pool 0; j Bonus picks 0
+: topn = need(n<=1000, "Use a number up to 1,000.")
+: topk = need(k<=1000, "Use a number up to 1,000.")
+: topb = need(b<=1000, "Use a number up to 1,000.")
+: topj = need(j<=1000, "Use a number up to 1,000.")
+O One in = comb(n,k)*(b ? comb(b,j) : 1)
+P Chance [%] = 100/(comb(n,k)*(b ? comb(b,j) : 1))
+M Match all but one, one in = round(1/((comb(k,k-1)*comb(n-k,1))/comb(n,k)))
+? 13983816
+|Birthday problem for any group!|Find when two people share something|shared-birthday-odds coincidence-odds
+d Days or possible answers 365; n People 23
+: limn = need(n<=500, "Use a number up to 500.")
+P Chance that two match [%] = (1-exp(sum(Array.from({length:min(n,500)},(_,i)=>log(max(1e-300,(d-i)/d))))))*100
+H Half chance at how many people = ceil(1.1774*sqrt(d))
+? 50.73
+|Permutations with repeats!|Count the words you can make from letters|permutations-of-a-word letter-arrangements anagram-count
+w Word "BANANA"
+: L = String(w).toUpperCase().replace(/[^A-Z]/g,"").split("")
+: c = {}
+: ok = need(L.length>0&&L.length<=18, "Write a word of 1 to 18 letters.")
+N Different arrangements = fact(L.length)/L.reduce((a,x,i,arr)=>i===arr.indexOf(x) ? a*fact(arr.filter(y=>y===x).length) : a,1)
+T Letters = L.length
+? 60
+|Password strength from rules!|Count how many passwords fit a rule|password-space-calculator password-possibilities
+l Length 8; c Characters {Lower case, 26:26|Lower and upper, 52:52|Letters and digits, 62:62|All keyboard, 95:95|Digits only, 10:10}; g Guesses a second [million] 100000
+N Possible passwords = c^l
+B Bits = l*log2(c)
+T Time to try them all [years] = c^l/(g*1e6)/31557600
+? 208827064576
+@math.puzzles gamepad #7c3aed
+|Tower of Hanoi|Count the moves to shift the discs|tower-of-hanoi-calculator
+n Discs 10; t Seconds for a move 1
+M Moves = 2^n-1
+T Time [h] = (2^n-1)*t/3600
+? 1023
+|Chessboard grains|Double a grain on every square|wheat-and-chessboard grains-of-rice-on-a-chessboard
+n Squares 64; w Weight of a grain [mg] 25
+G Grains = 2^n-1
+W Weight [t] = (2^n-1)*w/1e9
+? 1.8447e19
+|Lazy caterer|Count the pieces from straight cuts|lazy-caterer pancake-cutting pizza-cuts
+n Cuts 5
+P Most pieces = (n*n+n+2)/2
+C Pieces of a cake, cuts through the middle = n>0 ? 2*n : 1
+? 16
+|Cake and circle cuts!|Count regions made by chords in a circle|circle-division-by-chords
+n Points on the circle 6
+: topn = need(n<=1000, "Use a number up to 1,000.")
+R Regions = comb(n,4)+comb(n,2)+1
+? 31
+|Josephus problem|Find who survives the counting circle|josephus-problem-calculator
+n People 41; k Count 3
+: limn = need(n<=100000&&n>=1&&n%1===0, "Use a whole number from 1 to 100,000.")
+: s = (function(){ let r=0; for(let i=2;i<=min(n,100000);i++) r=(r+k)%i; return r+1; })()
+S Safe place = s
+? 31
+|Monkey and coconuts!|Solve the classic sharing puzzle|monkey-and-coconuts
+s Sailors 5; m Coconuts left for the monkey each time 1
+C Smallest pile = s^s-m*(s-1)
+E Each sailor took, the first time = (s^s-m*(s-1)-m)/s
+? 3121
+|Water jug puzzle|Measure an amount with two jugs|water-jug-problem die-hard-jugs
+a First jug [L] 5; b Second jug [L] 3; t Amount wanted [L] 4
+: g = gcd(a,b)
+R Possible = t<=max(a,b)&&mod(t,g)===0 ? "Yes" : "No"
+S Steps, about = t<=max(a,b)&&mod(t,g)===0 ? (function(){ let x=0,y=0,k=0; while(x!==t&&y!==t&&k<200){ if(x===0) x=a; else if(y===b) y=0; else { const p=min(x,b-y); x-=p; y+=p; } k++; } return k; })() : undefined
+? Yes
+|Crossing a bridge with a torch!|Find the fastest crossing|bridge-and-torch
+t Times of each person [min] #1, 2, 5, 10
+: s = [...t].sort((a,b)=>a-b)
+: f = (function(){ let total=0; let a=[...s]; while(a.length>3){ const n=a.length; total+=min(a[0]+2*a[1]+a[n-1], 2*a[0]+a[n-1]+a[n-2]); a=a.slice(0,n-2); } return total+(a.length===3 ? a[0]+a[1]+a[2] : a.length===2 ? a[1] : a[0]); })()
+T Fastest time [min] = f
+? 17
+|Zeno and the frog!|Add up a halving journey|zeno-paradox geometric-series-sum
+a First step 1; r Each step is this much of the last 0.5; n Steps 10
+S Sum of the steps = r===1 ? a*n : a*(1-r^n)/(1-r)
+I If it goes on for ever = abs(r)<1 ? a/(1-r) : undefined
+L Last step = a*r^(n-1)
+? 1.998
+|Sum of squares and cubes!|Add up squares, cubes and odd numbers|sum-of-squares-formula sum-of-cubes-formula
+n Up to 10
+S Numbers 1 to n = n*(n+1)/2
+Q Squares = n*(n+1)*(2*n+1)/6
+C Cubes = (n*(n+1)/2)^2
+O Odd numbers = n^2
+? 55
+|Arithmetic and geometric mix!|Add a sequence that grows two ways|arithmetico-geometric-series
+a First term 1; d Added each time 2; r Multiplied each time 0.5; n Terms 10
+: limn = need(n<=500, "Use a number up to 500.")
+S Sum = sum(Array.from({length:min(500,n)},(_,k)=>(a+k*d)*r^k))
+T Last term = (a+(n-1)*d)*r^(n-1)
+? 5.9551
+|Harmonic sum|Add up 1 + 1/2 + 1/3 and more|harmonic-series-sum
+n Terms 100
+: limn = need(n<=50000, "Use a number up to 50,000.")
+H Sum = sum(Array.from({length:min(50000,n)},(_,k)=>1/(k+1)))
+E Estimate, ln n + 0.5772 = log(n)+0.5772156649
+? 5.1874
+|Coupon collector|Find how many packs to complete a set|coupon-collector sticker-album
+n Different items 50; p Price of one [$] 1
+: limn = need(n<=50000, "Use a number up to 50,000.")
+D Items you must buy = n*sum(Array.from({length:min(50000,n)},(_,k)=>1/(k+1)))
+C Cost [$] = n*sum(Array.from({length:min(50000,n)},(_,k)=>1/(k+1)))*p
+? 224.96
+|Secretary problem|Find when to stop looking and choose|secretary-problem optimal-stopping
+n Options 20
+S Look at the first = round(n/exp(1))
+P Chance of the best [%] = 100/exp(1)
+? 7
+|Hat check and matching!|Find the chance that nobody matches|matching-problem hat-check
+n People 10
+: limn = need(n<=100, "Use a number up to 100.")
+P Chance nobody matches [%] = sum(Array.from({length:min(100,n)+1},(_,k)=>(-1)^k/fact(k)))*100
+A Average matches = 1
+? 36.788
+|Magic square sum!|Find the row total of a magic square|magic-square-sum magic-constant
+n Size of the square 4
+S Each row, column and diagonal adds up to = n*(n*n+1)/2
+T All numbers add up to = n*n*(n*n+1)/2
+? 34
+|Knight and chessboard moves!|Count squares and moves on a board|chessboard-squares chess-math
+n Board side 8
+S Squares of every size = n*(n+1)*(2*n+1)/6
+R Rectangles = (n*(n+1)/2)^2
+K Knight moves from a corner = 2
+? 204
+|Dominoes and triangles!|Count dominoes in a set|domino-set-calculator
+n Highest number 6
+: topn = need(n<=1000, "Use a number up to 1,000.")
+D Dominoes = comb(n+1,2)+n+1
+P Pips in all = (n+1)*(n+1)*n/2
+? 28
+|Dice sum odds!|Find the chance of a total with any dice|dice-sum-probability sum-of-dice-odds
+n Dice 3; s Sides 6; t Total wanted 10
+: limn = need(n<=20, "Use a number up to 20.")
+: w = (function(){ let a=[1]; for(let i=0;i<min(20,n);i++){ const b=Array(a.length+s).fill(0); for(let j=0;j<a.length;j++) for(let f=1;f<=s;f++) b[j+f]+=a[j]; a=b; } return a[t]||0; })()
+P Chance [%] = w/s^n*100
+W Ways = w
+A Average total = n*(s+1)/2
+? 12.5
+@math.solids layers #0f766e
+|Platonic solids|Find the size of the five perfect solids|platonic-solids tetrahedron octahedron dodecahedron icosahedron
+k Solid {Tetrahedron:0|Cube:1|Octahedron:2|Dodecahedron:3|Icosahedron:4}; a Edge [cm] 5
+: q = [[sqrt(2)/12,sqrt(3),4,3],[1,6,6,3],[sqrt(2)/3,2*sqrt(3),8,4],[(15+7*sqrt(5))/4,3*sqrt(25+10*sqrt(5)),12,3],[5*(3+sqrt(5))/12,5*sqrt(3),20,5]][k]
+V Volume [cm³] = q[0]*a^3
+S Surface [cm²] = q[1]*a^2
+F Faces = q[2]
+E Edges = q[2]*(k===1||k===3 ? (k===1 ? 4 : 5) : 3)/2
+? 14.73
+|Spherical cap|Find the volume of a dome or a part of a ball|spherical-cap-calculator dome-volume
+r Sphere radius [cm] 10; h Cap height [cm] 3
+V Volume [cm³] = PI*h^2*(3*r-h)/3
+S Curved surface [cm²] = 2*PI*r*h
+A Flat circle radius [cm] = sqrt(max(0,h*(2*r-h)))
+? 254.47
+|Spherical sector and wedge!|Find a slice of a ball|spherical-sector spherical-wedge
+r Radius [cm] 10; a Angle of the wedge [°] 45
+V Wedge volume [cm³] = 4/3*PI*r^3*a/360
+S Wedge surface [cm²] = 4*PI*r^2*a/360+PI*r^2
+? 523.6
+|Pyramid frustum|Find a pyramid with its top cut off|frustum-of-a-pyramid truncated-pyramid
+a Bottom side [cm] 10; b Top side [cm] 6; h Height [cm] 8
+V Volume [cm³] = h/3*(a*a+b*b+a*b)
+S Side surface [cm²] = 2*(a+b)*sqrt(h^2+((a-b)/2)^2)
+? 522.67
+|Barrel volume|Find the volume of a barrel|barrel-volume-calculator cask-volume
+d Width in the middle [cm] 60; e Width at the ends [cm] 50; h Height [cm] 85
+V Volume [L] = PI*h*(2*d^2+e^2)/12/1000
+? 215.85
+|Prismatoid|Find the volume from three cross-sections|prismatoid-volume simpson-volume
+a Bottom area [m²] 20; m Middle area [m²] 14; b Top area [m²] 9; h Height [m] 6
+V Volume [m³] = h/6*(a+4*m+b)
+? 85
+|Annulus|Find the area of a ring|annulus-area ring-area
+a Outer radius [cm] 10; b Inner radius [cm] 6
+A Area [cm²] = PI*(a^2-b^2)
+W Ring width [cm] = a-b
+? 201.06
+|Solid angle|Find the steradians of a cone or a screen|solid-angle-calculator steradian
+k From {A cone:0|A rectangle:1}; a Cone half-angle [°] 30; w Rectangle width [m] 1; h Rectangle height [m] 0.6; d Distance [m] 2
+S Solid angle [sr] = k===0 ? 2*PI*(1-cosd(a)) : 4*asin(w*h/sqrt((w^2+4*d^2)*(h^2+4*d^2)))
+P Share of the whole sky [%] = (k===0 ? 2*PI*(1-cosd(a)) : 4*asin(w*h/sqrt((w^2+4*d^2)*(h^2+4*d^2))))/(4*PI)*100
+? 0.8418
+|Sphere packing|Find how tightly balls fill a box|sphere-packing-density balls-in-a-box
+l Box length [cm] 30; w Box width [cm] 20; h Box height [cm] 20; d Ball [cm] 5
+N Balls, in neat rows = floor(l/d)*floor(w/d)*floor(h/d)
+F They fill [%] = floor(l/d)*floor(w/d)*floor(h/d)*PI/6*d^3/(l*w*h)*100
+B Best possible packing [%] = 74.05
+? 96
+|Ladder in a corner!|Find the longest ladder round a corner|ladder-around-a-corner
+a First corridor [m] 2; b Second corridor [m] 1.5
+L Longest ladder [m] = (a^(2/3)+b^(2/3))^1.5
+? 4.9328
+|Goat grazing!|Find the grass a tied goat can reach|goat-problem tethered-animal-area
+r Rope [m] 10; k Tied to {A post in the open:0|The corner of a shed:1|The middle of a long wall:2}; w Shed side [m] 4
+A Grass [m²] = k===0 ? PI*r^2 : k===2 ? PI*r^2/2 : 0.75*PI*r^2+(r>w ? 2*(PI*(r-w)^2/4) : 0)
+? 314.16
+|Napkin ring!|Find the volume left when a hole is drilled through a ball|napkin-ring-problem
+h Height of the ring [cm] 6
+V Volume [cm³] = PI*h^3/6
+N Same for any ball = "The volume only depends on the height"
+? 113.1
+|Reuleaux triangle|Find a shape of constant width|reuleaux-triangle-calculator
+w Width [cm] 5
+A Area [cm²] = (PI-sqrt(3))/2*w^2
+P Around it [cm] = PI*w
+? 17.62
+|Cylinder in a sphere!|Find the biggest cylinder inside a ball|largest-cylinder-in-a-sphere
+r Sphere radius [cm] 10
+H Cylinder height [cm] = 2*r/sqrt(3)
+D Cylinder width across [cm] = 2*r*sqrt(2/3)
+V Volume [cm³] = 4*PI*r^3/(3*sqrt(3))
+? 11.547
+|Great circle bearing!|Find the direction from one place to another|initial-bearing compass-bearing-between-coordinates
+a First latitude [°] 51.5; b First longitude [°] -0.13; c Second latitude [°] 40.71; d Second longitude [°] -74.01
+: y = sind(d-b)*cosd(c)
+: x = cosd(a)*sind(c)-sind(a)*cosd(c)*cosd(d-b)
+B Start out heading [°] = mod(deg(atan2(y,x)),360)
+C Compass point = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][round(mod(deg(atan2(y,x)),360)/22.5)%16]
+? 288.3
+|Midpoint of two places!|Find the point halfway around the Earth|midpoint-of-two-coordinates
+a First latitude [°] 51.5; b First longitude [°] -0.13; c Second latitude [°] 40.71; d Second longitude [°] -74.01
+: Bx = cosd(c)*cosd(d-b)
+: By = cosd(c)*sind(d-b)
+: la = deg(atan2(sind(a)+sind(c), sqrt((cosd(a)+Bx)^2+By^2)))
+: lo = b+deg(atan2(By,cosd(a)+Bx))
+L Latitude [°] = la
+N Longitude [°] = lo
+? 52.37
+|Spherical triangle|Find the third side on a globe|spherical-law-of-cosines spherical-triangle-calculator
+a First side [°] 60; b Second side [°] 50; c Angle between them [°] 80
+C Third side [°] = deg(acos(clamp(cosd(a)*cosd(b)+sind(a)*sind(b)*cosd(c),-1,1)))
+? 64.113
+@math.numerical barChart #475569
+|Rounding error|See how rounding changes an answer|rounding-error-calculator floating-point-error
+x First number 0.1; y Second number 0.2; d Decimal places kept 2
+S Sum = x+y
+R Rounded sum = round((x+y)*10^d)/10^d
+E Error = abs(x+y-round((x+y)*10^d)/10^d)
+P Error [%] = x+y ? abs(x+y-round((x+y)*10^d)/10^d)/abs(x+y)*100 : 0
+? 0.3
+|Machine epsilon!|Find the smallest step a computer sees|machine-epsilon floating-point-precision
+b Bits in the fraction 52
+E Smallest step above 1 = 2^-b
+D Decimal digits you can trust = b*log10(2)
+? 2.2204e-16
+|Error growth|Find how an error grows through a calculation|error-propagation-formula relative-error-growth
+a First value 10; e Its error 0.1; b Second value 4; f Its error 0.05; o Operation {Add:0|Subtract:1|Multiply:2|Divide:3}
+R Result = [a+b,a-b,a*b,a/b][o]
+U Error = o<2 ? sqrt(e^2+f^2) : abs([a+b,a-b,a*b,a/b][o])*sqrt((e/a)^2+(f/b)^2)
+P Error [%] = abs(o<2 ? sqrt(e^2+f^2) : abs([a+b,a-b,a*b,a/b][o])*sqrt((e/a)^2+(f/b)^2))/abs([a+b,a-b,a*b,a/b][o])*100
+? 14
+|Fixed point iteration|Repeat a formula until it settles|fixed-point-iteration-calculator
+a Multiply by 0.5; b Then add 3; x Start 0; n Steps 30
+: limn = need(n<=200, "Use a number up to 200.")
+: t = (function(){ let y=x; for(let k=0;k<min(200,n);k++) y=a*y+b; return y; })()
+F Settles at = t
+E Exact answer = a!==1 ? b/(1-a) : undefined
+? 6
+|Golden section search|Find the lowest point of a curve|golden-section-search minimum-of-a-function
+c Numbers in front, highest power first #1, -4, 7; a From x 0; b To x 5
+: r = (function(){ let u=a,v=b; const g=(sqrt(5)-1)/2; for(let k=0;k<80;k++){ const p=v-g*(v-u), q=u+g*(v-u); if(polyval(c,p)<polyval(c,q)) v=q; else u=p; } return (u+v)/2; })()
+X Lowest at x = r
+Y Lowest value = polyval(c,r)
+? 2
+|Interpolation from a table!|Read between the lines of a table|table-interpolation linear-interpolation-from-a-table
+x Known x values #0, 10, 20, 30; y Known y values #0, 14, 25, 33; v Value of x 17
+: ok = need(x.length===y.length, "Give one y for each x.")
+L Value of y = lerp(v,x.map((a,i)=>[a,y[i]]))
+? 21.7
+|Least squares fit of a curve!|Fit a curve of any degree to points|polynomial-fit curve-fitting
+x x values #1, 2, 3, 4, 5; y y values #2.1, 4.2, 6.1, 8.3, 9.9; d Degree 1
+: ok = need(x.length===y.length&&x.length>d, "Give enough points for that degree.")
+: c = polyfit(x,y,d)
+F Curve = c.map((q,i)=>`${i ? (q>=0 ? " + " : " − ") : ""}${num(abs(q))}${i<c.length-1 ? "x" : ""}${i<c.length-2 ? "^"+(c.length-1-i) : ""}`).join("")
+R R² = r2(y,x.map(v=>polyval(c,v)))
+P Value at the last x = polyval(c,x[x.length-1])
+|Equation answer check!|See how far an answer is from solving two equations|equation-check
+a First row #2, 1; b Second row #1, 3; r Right side #5, 10; x Your answer #1, 3
+: A = [a,b]
+: res = A.map((row,i)=>r[i]-sum(row.map((q,j)=>q*x[j])))
+L Largest miss = max(...res.map(abs))
+R Miss in each equation = res.map(x=>num(x)).join(", ")
+? 0

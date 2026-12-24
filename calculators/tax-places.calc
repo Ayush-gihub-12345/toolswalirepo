@@ -1,0 +1,1157 @@
+// Sales tax and VAT: written by a script from published tables (US: July 2026, Europe: January 2026, other countries: 2026).
+@sales-tax-and-vat.united-states receipt #1d4ed8
+alabama-sales-tax-calculator|Alabama sales tax|Find sales tax in Alabama on a price, or take it out of a total|alabama-sales-tax alabama-tax-calculator sales-tax-alabama
+p Price [$] 100; l Local tax [%] 5.46; k Price is {Before tax:0|With tax:1}
+: q = 4+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Alabama has a state rate of 4%. Cities and counties may add up to 8%, 5.46% on average. Rates as of July 2026.
+? 109.46
+arizona-sales-tax-calculator|Arizona sales tax|Find sales tax in Arizona on a price, or take it out of a total|arizona-sales-tax arizona-tax-calculator sales-tax-arizona
+p Price [$] 100; l Local tax [%] 2.94; k Price is {Before tax:0|With tax:1}
+: q = 5.6+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Arizona has a state rate of 5.6%. Cities and counties may add up to 5.3%, 2.94% on average. Rates as of July 2026.
+? 108.54
+arkansas-sales-tax-calculator|Arkansas sales tax|Find sales tax in Arkansas on a price, or take it out of a total|arkansas-sales-tax arkansas-tax-calculator sales-tax-arkansas
+p Price [$] 100; l Local tax [%] 2.98; k Price is {Before tax:0|With tax:1}
+: q = 6.5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Arkansas has a state rate of 6.5%. Cities and counties may add up to 6.13%, 2.98% on average. Rates as of July 2026.
+? 109.48
+colorado-sales-tax-calculator|Colorado sales tax|Find sales tax in Colorado on a price, or take it out of a total|colorado-sales-tax colorado-tax-calculator sales-tax-colorado
+p Price [$] 100; l Local tax [%] 4.99; k Price is {Before tax:0|With tax:1}
+: q = 2.9+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Colorado has a state rate of 2.9%. Cities and counties may add up to 9.1%, 4.99% on average. Rates as of July 2026.
+? 107.89
+connecticut-sales-tax-calculator|Connecticut sales tax|Find sales tax in Connecticut on a price, or take it out of a total|connecticut-sales-tax connecticut-tax-calculator sales-tax-connecticut
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 6.35
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Connecticut has one rate of 6.35% with no general local tax on top. Rates as of July 2026.
+? 106.35
+georgia-sales-tax-calculator|Georgia sales tax|Find sales tax in Georgia on a price, or take it out of a total|georgia-sales-tax georgia-tax-calculator sales-tax-georgia
+p Price [$] 100; l Local tax [%] 3.56; k Price is {Before tax:0|With tax:1}
+: q = 4+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Georgia has a state rate of 4%. Cities and counties may add up to 5%, 3.56% on average. Rates as of July 2026.
+? 107.56
+hawaii-sales-tax-calculator|Hawaii sales tax|Find sales tax in Hawaii on a price, or take it out of a total|hawaii-sales-tax hawaii-tax-calculator sales-tax-hawaii
+p Price [$] 100; l Local tax [%] 0.5; k Price is {Before tax:0|With tax:1}
+: q = 4+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Hawaii has a state rate of 4%. Cities and counties may add up to 0.5%, 0.5% on average. Rates as of July 2026.
+? 104.5
+idaho-sales-tax-calculator|Idaho sales tax|Find sales tax in Idaho on a price, or take it out of a total|idaho-sales-tax idaho-tax-calculator sales-tax-idaho
+p Price [$] 100; l Local tax [%] 0.03; k Price is {Before tax:0|With tax:1}
+: q = 6+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Idaho has a state rate of 6%. Cities and counties may add up to 3%, 0.03% on average. Rates as of July 2026.
+? 106.03
+illinois-sales-tax-calculator|Illinois sales tax|Find sales tax in Illinois on a price, or take it out of a total|illinois-sales-tax illinois-tax-calculator sales-tax-illinois
+p Price [$] 100; l Local tax [%] 2.73; k Price is {Before tax:0|With tax:1}
+: q = 6.25+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Illinois has a state rate of 6.25%. Cities and counties may add up to 4.75%, 2.73% on average. Rates as of July 2026.
+? 108.98
+indiana-sales-tax-calculator|Indiana sales tax|Find sales tax in Indiana on a price, or take it out of a total|indiana-sales-tax indiana-tax-calculator sales-tax-indiana
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 7
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Indiana has one rate of 7% with no general local tax on top. Rates as of July 2026.
+? 107
+iowa-sales-tax-calculator|Iowa sales tax|Find sales tax in Iowa on a price, or take it out of a total|iowa-sales-tax iowa-tax-calculator sales-tax-iowa
+p Price [$] 100; l Local tax [%] 0.94; k Price is {Before tax:0|With tax:1}
+: q = 6+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Iowa has a state rate of 6%. Cities and counties may add up to 1%, 0.94% on average. Rates as of July 2026.
+? 106.94
+kansas-sales-tax-calculator|Kansas sales tax|Find sales tax in Kansas on a price, or take it out of a total|kansas-sales-tax kansas-tax-calculator sales-tax-kansas
+p Price [$] 100; l Local tax [%] 2.21; k Price is {Before tax:0|With tax:1}
+: q = 6.5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Kansas has a state rate of 6.5%. Cities and counties may add up to 4.25%, 2.21% on average. Rates as of July 2026.
+? 108.71
+kentucky-sales-tax-calculator|Kentucky sales tax|Find sales tax in Kentucky on a price, or take it out of a total|kentucky-sales-tax kentucky-tax-calculator sales-tax-kentucky
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 6
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Kentucky has one rate of 6% with no general local tax on top. Rates as of July 2026.
+? 106
+louisiana-sales-tax-calculator|Louisiana sales tax|Find sales tax in Louisiana on a price, or take it out of a total|louisiana-sales-tax louisiana-tax-calculator sales-tax-louisiana
+p Price [$] 100; l Local tax [%] 5.13; k Price is {Before tax:0|With tax:1}
+: q = 5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Louisiana has a state rate of 5%. Cities and counties may add up to 7%, 5.13% on average. Rates as of July 2026.
+? 110.13
+maine-sales-tax-calculator|Maine sales tax|Find sales tax in Maine on a price, or take it out of a total|maine-sales-tax maine-tax-calculator sales-tax-maine
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 5.5
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Maine has one rate of 5.5% with no general local tax on top. Rates as of July 2026.
+? 105.5
+maryland-sales-tax-calculator|Maryland sales tax|Find sales tax in Maryland on a price, or take it out of a total|maryland-sales-tax maryland-tax-calculator sales-tax-maryland
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 6
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Maryland has one rate of 6% with no general local tax on top. Rates as of July 2026.
+? 106
+massachusetts-sales-tax-calculator|Massachusetts sales tax|Find sales tax in Massachusetts on a price, or take it out of a total|massachusetts-sales-tax massachusetts-tax-calculator sales-tax-massachusetts
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 6.25
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Massachusetts has one rate of 6.25% with no general local tax on top. Rates as of July 2026.
+? 106.25
+michigan-sales-tax-calculator|Michigan sales tax|Find sales tax in Michigan on a price, or take it out of a total|michigan-sales-tax michigan-tax-calculator sales-tax-michigan
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 6
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Michigan has one rate of 6% with no general local tax on top. Rates as of July 2026.
+? 106
+minnesota-sales-tax-calculator|Minnesota sales tax|Find sales tax in Minnesota on a price, or take it out of a total|minnesota-sales-tax minnesota-tax-calculator sales-tax-minnesota
+p Price [$] 100; l Local tax [%] 1.26; k Price is {Before tax:0|With tax:1}
+: q = 6.875+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Minnesota has a state rate of 6.875%. Cities and counties may add up to 3%, 1.26% on average. Rates as of July 2026.
+? 108.135
+mississippi-sales-tax-calculator|Mississippi sales tax|Find sales tax in Mississippi on a price, or take it out of a total|mississippi-sales-tax mississippi-tax-calculator sales-tax-mississippi
+p Price [$] 100; l Local tax [%] 0.06; k Price is {Before tax:0|With tax:1}
+: q = 7+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Mississippi has a state rate of 7%. Cities and counties may add up to 1%, 0.06% on average. Rates as of July 2026.
+? 107.06
+nebraska-sales-tax-calculator|Nebraska sales tax|Find sales tax in Nebraska on a price, or take it out of a total|nebraska-sales-tax nebraska-tax-calculator sales-tax-nebraska
+p Price [$] 100; l Local tax [%] 1.48; k Price is {Before tax:0|With tax:1}
+: q = 5.5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Nebraska has a state rate of 5.5%. Cities and counties may add up to 2%, 1.48% on average. Rates as of July 2026.
+? 106.98
+nevada-sales-tax-calculator|Nevada sales tax|Find sales tax in Nevada on a price, or take it out of a total|nevada-sales-tax nevada-tax-calculator sales-tax-nevada
+p Price [$] 100; l Local tax [%] 1.39; k Price is {Before tax:0|With tax:1}
+: q = 6.85+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Nevada has a state rate of 6.85%. Cities and counties may add up to 1.53%, 1.39% on average. Rates as of July 2026.
+? 108.24
+new-mexico-sales-tax-calculator|New Mexico sales tax|Find sales tax in New Mexico on a price, or take it out of a total|new-mexico-sales-tax new-mexico-tax-calculator sales-tax-new-mexico
+p Price [$] 100; l Local tax [%] 2.8; k Price is {Before tax:0|With tax:1}
+: q = 4.875+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! New Mexico has a state rate of 4.875%. Cities and counties may add up to 4.56%, 2.8% on average. Rates as of July 2026.
+? 107.675
+new-york-sales-tax-calculator|New York sales tax|Find sales tax in New York on a price, or take it out of a total|new-york-sales-tax new-york-tax-calculator sales-tax-new-york
+p Price [$] 100; l Local tax [%] 4.54; k Price is {Before tax:0|With tax:1}
+: q = 4+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! New York has a state rate of 4%. Cities and counties may add up to 4.88%, 4.54% on average. Rates as of July 2026.
+? 108.54
+north-carolina-sales-tax-calculator|North Carolina sales tax|Find sales tax in North Carolina on a price, or take it out of a total|north-carolina-sales-tax north-carolina-tax-calculator sales-tax-north-carolina
+p Price [$] 100; l Local tax [%] 2.35; k Price is {Before tax:0|With tax:1}
+: q = 4.75+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! North Carolina has a state rate of 4.75%. Cities and counties may add up to 3.5%, 2.35% on average. Rates as of July 2026.
+? 107.1
+north-dakota-sales-tax-calculator|North Dakota sales tax|Find sales tax in North Dakota on a price, or take it out of a total|north-dakota-sales-tax north-dakota-tax-calculator sales-tax-north-dakota
+p Price [$] 100; l Local tax [%] 2.09; k Price is {Before tax:0|With tax:1}
+: q = 5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! North Dakota has a state rate of 5%. Cities and counties may add up to 3.75%, 2.09% on average. Rates as of July 2026.
+? 107.09
+oklahoma-sales-tax-calculator|Oklahoma sales tax|Find sales tax in Oklahoma on a price, or take it out of a total|oklahoma-sales-tax oklahoma-tax-calculator sales-tax-oklahoma
+p Price [$] 100; l Local tax [%] 4.56; k Price is {Before tax:0|With tax:1}
+: q = 4.5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Oklahoma has a state rate of 4.5%. Cities and counties may add up to 7%, 4.56% on average. Rates as of July 2026.
+? 109.06
+pennsylvania-sales-tax-calculator|Pennsylvania sales tax|Find sales tax in Pennsylvania on a price, or take it out of a total|pennsylvania-sales-tax pennsylvania-tax-calculator sales-tax-pennsylvania
+p Price [$] 100; l Local tax [%] 0.34; k Price is {Before tax:0|With tax:1}
+: q = 6+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Pennsylvania has a state rate of 6%. Cities and counties may add up to 2%, 0.34% on average. Rates as of July 2026.
+? 106.34
+rhode-island-sales-tax-calculator|Rhode Island sales tax|Find sales tax in Rhode Island on a price, or take it out of a total|rhode-island-sales-tax rhode-island-tax-calculator sales-tax-rhode-island
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 7
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Rhode Island has one rate of 7% with no general local tax on top. Rates as of July 2026.
+? 107
+south-carolina-sales-tax-calculator|South Carolina sales tax|Find sales tax in South Carolina on a price, or take it out of a total|south-carolina-sales-tax south-carolina-tax-calculator sales-tax-south-carolina
+p Price [$] 100; l Local tax [%] 1.49; k Price is {Before tax:0|With tax:1}
+: q = 6+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! South Carolina has a state rate of 6%. Cities and counties may add up to 3%, 1.49% on average. Rates as of July 2026.
+? 107.49
+south-dakota-sales-tax-calculator|South Dakota sales tax|Find sales tax in South Dakota on a price, or take it out of a total|south-dakota-sales-tax south-dakota-tax-calculator sales-tax-south-dakota
+p Price [$] 100; l Local tax [%] 1.91; k Price is {Before tax:0|With tax:1}
+: q = 4.2+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! South Dakota has a state rate of 4.2%. Cities and counties may add up to 4.5%, 1.91% on average. Rates as of July 2026.
+? 106.11
+tennessee-sales-tax-calculator|Tennessee sales tax|Find sales tax in Tennessee on a price, or take it out of a total|tennessee-sales-tax tennessee-tax-calculator sales-tax-tennessee
+p Price [$] 100; l Local tax [%] 2.61; k Price is {Before tax:0|With tax:1}
+: q = 7+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Tennessee has a state rate of 7%. Cities and counties may add up to 2.75%, 2.61% on average. Rates as of July 2026.
+? 109.61
+texas-sales-tax-calculator|Texas sales tax|Find sales tax in Texas on a price, or take it out of a total|texas-sales-tax texas-tax-calculator sales-tax-texas
+p Price [$] 100; l Local tax [%] 1.95; k Price is {Before tax:0|With tax:1}
+: q = 6.25+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Texas has a state rate of 6.25%. Cities and counties may add up to 2%, 1.95% on average. Rates as of July 2026.
+? 108.2
+utah-sales-tax-calculator|Utah sales tax|Find sales tax in Utah on a price, or take it out of a total|utah-sales-tax utah-tax-calculator sales-tax-utah
+p Price [$] 100; l Local tax [%] 1.32; k Price is {Before tax:0|With tax:1}
+: q = 6.1+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Utah has a state rate of 6.1%. Cities and counties may add up to 4.7%, 1.32% on average. Rates as of July 2026.
+? 107.42
+vermont-sales-tax-calculator|Vermont sales tax|Find sales tax in Vermont on a price, or take it out of a total|vermont-sales-tax vermont-tax-calculator sales-tax-vermont
+p Price [$] 100; l Local tax [%] 0.43; k Price is {Before tax:0|With tax:1}
+: q = 6+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Vermont has a state rate of 6%. Cities and counties may add up to 1%, 0.43% on average. Rates as of July 2026.
+? 106.43
+virginia-sales-tax-calculator|Virginia sales tax|Find sales tax in Virginia on a price, or take it out of a total|virginia-sales-tax virginia-tax-calculator sales-tax-virginia
+p Price [$] 100; l Local tax [%] 0.47; k Price is {Before tax:0|With tax:1}
+: q = 5.3+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Virginia has a state rate of 5.3%. Cities and counties may add up to 2.7%, 0.47% on average. Rates as of July 2026.
+? 105.77
+washington-sales-tax-calculator|Washington sales tax|Find sales tax in Washington on a price, or take it out of a total|washington-sales-tax washington-tax-calculator sales-tax-washington
+p Price [$] 100; l Local tax [%] 3.07; k Price is {Before tax:0|With tax:1}
+: q = 6.5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Washington has a state rate of 6.5%. Cities and counties may add up to 4.2%, 3.07% on average. Rates as of July 2026.
+? 109.57
+west-virginia-sales-tax-calculator|West Virginia sales tax|Find sales tax in West Virginia on a price, or take it out of a total|west-virginia-sales-tax west-virginia-tax-calculator sales-tax-west-virginia
+p Price [$] 100; l Local tax [%] 0.6; k Price is {Before tax:0|With tax:1}
+: q = 6+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! West Virginia has a state rate of 6%. Cities and counties may add up to 1%, 0.6% on average. Rates as of July 2026.
+? 106.6
+wisconsin-sales-tax-calculator|Wisconsin sales tax|Find sales tax in Wisconsin on a price, or take it out of a total|wisconsin-sales-tax wisconsin-tax-calculator sales-tax-wisconsin
+p Price [$] 100; l Local tax [%] 0.72; k Price is {Before tax:0|With tax:1}
+: q = 5+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Wisconsin has a state rate of 5%. Cities and counties may add up to 2.9%, 0.72% on average. Rates as of July 2026.
+? 105.72
+wyoming-sales-tax-calculator|Wyoming sales tax|Find sales tax in Wyoming on a price, or take it out of a total|wyoming-sales-tax wyoming-tax-calculator sales-tax-wyoming
+p Price [$] 100; l Local tax [%] 1.39; k Price is {Before tax:0|With tax:1}
+: q = 4+l
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Wyoming has a state rate of 4%. Cities and counties may add up to 3%, 1.39% on average. Rates as of July 2026.
+? 105.39
+washington-dc-sales-tax-calculator|Washington DC sales tax|Find sales tax in Washington DC on a price, or take it out of a total|washington-dc-sales-tax washington-dc-tax-calculator sales-tax-washington-dc
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: q = 6
+T Price with tax [$] = k ? p : p*(1+q/100)
+x Sales tax [$] = k ? p-p/(1+q/100) : p*q/100
+n Price before tax [$] = k ? p/(1+q/100) : p
+r Tax rate [%] = q
+~ Price with tax = price × (1 + tax rate ÷ 100)
+! Washington DC has one rate of 6% with no general local tax on top. Rates as of July 2026.
+? 106
+@sales-tax-and-vat.europe receipt #7c3aed
+austria-vat-calculator|Austria VAT|Add VAT to a price in Austria, or take it out|austria-vat vat-calculator-austria austria-tax-rate-vat
+p Price [€] 100; r Rate {20%, standard:20|10%:10|13%:13}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Austria is 20%. Some goods and services pay 10% or 13%. Rates as of January 2026.
+? 120
+belgium-vat-calculator|Belgium VAT|Add VAT to a price in Belgium, or take it out|belgium-vat vat-calculator-belgium belgium-tax-rate-vat
+p Price [€] 100; r Rate {21%, standard:21|6%:6|12%:12}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Belgium is 21%. Some goods and services pay 6% or 12%. Rates as of January 2026.
+? 121
+bulgaria-vat-calculator|Bulgaria VAT|Add VAT to a price in Bulgaria, or take it out|bulgaria-vat vat-calculator-bulgaria bulgaria-tax-rate-vat
+p Price [€] 100; r Rate {20%, standard:20|9%:9}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Bulgaria is 20%. Some goods and services pay 9%. Rates as of January 2026.
+? 120
+croatia-vat-calculator|Croatia VAT|Add VAT to a price in Croatia, or take it out|croatia-vat vat-calculator-croatia croatia-tax-rate-vat
+p Price [€] 100; r Rate {25%, standard:25|5%:5|13%:13}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Croatia is 25%. Some goods and services pay 5% or 13%. Rates as of January 2026.
+? 125
+cyprus-vat-calculator|Cyprus VAT|Add VAT to a price in Cyprus, or take it out|cyprus-vat vat-calculator-cyprus cyprus-tax-rate-vat
+p Price [€] 100; r Rate {19%, standard:19|3%:3|5%:5|9%:9}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Cyprus is 19%. Some goods and services pay 3% or 5% or 9%. Rates as of January 2026.
+? 119
+czech-republic-vat-calculator|Czech Republic VAT|Add VAT to a price in Czech Republic, or take it out|czech-republic-vat vat-calculator-czech-republic czech-republic-tax-rate-vat
+p Price [CZK] 100; r Rate {21%, standard:21|12%:12}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [CZK] = k ? p : p*(1+r/100)
+x VAT [CZK] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [CZK] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in the Czech Republic is 21%. Some goods and services pay 12%. Rates as of January 2026.
+? 121
+denmark-vat-calculator|Denmark VAT|Add VAT to a price in Denmark, or take it out|denmark-vat vat-calculator-denmark denmark-tax-rate-vat
+p Price [DKK] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [DKK] = k ? p : p*(1+25/100)
+x VAT [DKK] = k ? p-p/(1+25/100) : p*25/100
+n Price without VAT [DKK] = k ? p/(1+25/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Denmark is 25%. Rates as of January 2026.
+? 125
+estonia-vat-calculator|Estonia VAT|Add VAT to a price in Estonia, or take it out|estonia-vat vat-calculator-estonia estonia-tax-rate-vat
+p Price [€] 100; r Rate {24%, standard:24|9%:9|13%:13}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Estonia is 24%. Some goods and services pay 9% or 13%. Rates as of January 2026.
+? 124
+finland-vat-calculator|Finland VAT|Add VAT to a price in Finland, or take it out|finland-vat vat-calculator-finland finland-tax-rate-vat
+p Price [€] 100; r Rate {25.5%, standard:25.5|10%:10|13.5%:13.5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Finland is 25.5%. Some goods and services pay 10% or 13.5%. Rates as of January 2026.
+? 125.5
+france-vat-calculator|France VAT|Add VAT to a price in France, or take it out|france-vat vat-calculator-france france-tax-rate-vat
+p Price [€] 100; r Rate {20%, standard:20|2.1%:2.1|5.5%:5.5|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in France is 20%. Some goods and services pay 2.1% or 5.5% or 10%. Rates as of January 2026.
+? 120
+germany-vat-calculator|Germany VAT|Add VAT to a price in Germany, or take it out|germany-vat vat-calculator-germany germany-tax-rate-vat
+p Price [€] 100; r Rate {19%, standard:19|7%:7}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Germany is 19%. Some goods and services pay 7%. Rates as of January 2026.
+? 119
+greece-vat-calculator|Greece VAT|Add VAT to a price in Greece, or take it out|greece-vat vat-calculator-greece greece-tax-rate-vat
+p Price [€] 100; r Rate {24%, standard:24|6%:6|13%:13}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Greece is 24%. Some goods and services pay 6% or 13%. Rates as of January 2026.
+? 124
+hungary-vat-calculator|Hungary VAT|Add VAT to a price in Hungary, or take it out|hungary-vat vat-calculator-hungary hungary-tax-rate-vat
+p Price [HUF] 100; r Rate {27%, standard:27|5%:5|18%:18}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [HUF] = k ? p : p*(1+r/100)
+x VAT [HUF] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [HUF] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Hungary is 27%. Some goods and services pay 5% or 18%. Rates as of January 2026.
+? 127
+ireland-vat-calculator|Ireland VAT|Add VAT to a price in Ireland, or take it out|ireland-vat vat-calculator-ireland ireland-tax-rate-vat
+p Price [€] 100; r Rate {23%, standard:23|4.8%:4.8|9%:9|13.5%:13.5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Ireland is 23%. Some goods and services pay 4.8% or 9% or 13.5%. Rates as of January 2026.
+? 123
+italy-vat-calculator|Italy VAT|Add VAT to a price in Italy, or take it out|italy-vat vat-calculator-italy italy-tax-rate-vat
+p Price [€] 100; r Rate {22%, standard:22|4%:4|5%:5|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Italy is 22%. Some goods and services pay 4% or 5% or 10%. Rates as of January 2026.
+? 122
+latvia-vat-calculator|Latvia VAT|Add VAT to a price in Latvia, or take it out|latvia-vat vat-calculator-latvia latvia-tax-rate-vat
+p Price [€] 100; r Rate {21%, standard:21|5%:5|12%:12}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Latvia is 21%. Some goods and services pay 5% or 12%. Rates as of January 2026.
+? 121
+lithuania-vat-calculator|Lithuania VAT|Add VAT to a price in Lithuania, or take it out|lithuania-vat vat-calculator-lithuania lithuania-tax-rate-vat
+p Price [€] 100; r Rate {21%, standard:21|5%:5|12%:12}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Lithuania is 21%. Some goods and services pay 5% or 12%. Rates as of January 2026.
+? 121
+luxembourg-vat-calculator|Luxembourg VAT|Add VAT to a price in Luxembourg, or take it out|luxembourg-vat vat-calculator-luxembourg luxembourg-tax-rate-vat
+p Price [€] 100; r Rate {17%, standard:17|3%:3|8%:8|14%:14}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Luxembourg is 17%. Some goods and services pay 3% or 8% or 14%. Rates as of January 2026.
+? 117
+malta-vat-calculator|Malta VAT|Add VAT to a price in Malta, or take it out|malta-vat vat-calculator-malta malta-tax-rate-vat
+p Price [€] 100; r Rate {18%, standard:18|5%:5|7%:7|12%:12}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Malta is 18%. Some goods and services pay 5% or 7% or 12%. Rates as of January 2026.
+? 118
+netherlands-vat-calculator|Netherlands VAT|Add VAT to a price in Netherlands, or take it out|netherlands-vat vat-calculator-netherlands netherlands-tax-rate-vat
+p Price [€] 100; r Rate {21%, standard:21|9%:9}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in the Netherlands is 21%. Some goods and services pay 9%. Rates as of January 2026.
+? 121
+poland-vat-calculator|Poland VAT|Add VAT to a price in Poland, or take it out|poland-vat vat-calculator-poland poland-tax-rate-vat
+p Price [PLN] 100; r Rate {23%, standard:23|5%:5|8%:8}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [PLN] = k ? p : p*(1+r/100)
+x VAT [PLN] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [PLN] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Poland is 23%. Some goods and services pay 5% or 8%. Rates as of January 2026.
+? 123
+portugal-vat-calculator|Portugal VAT|Add VAT to a price in Portugal, or take it out|portugal-vat vat-calculator-portugal portugal-tax-rate-vat
+p Price [€] 100; r Rate {23%, standard:23|6%:6|13%:13}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Portugal is 23%. Some goods and services pay 6% or 13%. Rates as of January 2026.
+? 123
+romania-vat-calculator|Romania VAT|Add VAT to a price in Romania, or take it out|romania-vat vat-calculator-romania romania-tax-rate-vat
+p Price [RON] 100; r Rate {21%, standard:21|11%:11}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [RON] = k ? p : p*(1+r/100)
+x VAT [RON] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [RON] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Romania is 21%. Some goods and services pay 11%. Rates as of January 2026.
+? 121
+slovakia-vat-calculator|Slovakia VAT|Add VAT to a price in Slovakia, or take it out|slovakia-vat vat-calculator-slovakia slovakia-tax-rate-vat
+p Price [€] 100; r Rate {23%, standard:23|5%:5|19%:19}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Slovakia is 23%. Some goods and services pay 5% or 19%. Rates as of January 2026.
+? 123
+slovenia-vat-calculator|Slovenia VAT|Add VAT to a price in Slovenia, or take it out|slovenia-vat vat-calculator-slovenia slovenia-tax-rate-vat
+p Price [€] 100; r Rate {22%, standard:22|5%:5|9.5%:9.5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Slovenia is 22%. Some goods and services pay 5% or 9.5%. Rates as of January 2026.
+? 122
+spain-vat-calculator|Spain VAT|Add VAT to a price in Spain, or take it out|spain-vat vat-calculator-spain spain-tax-rate-vat
+p Price [€] 100; r Rate {21%, standard:21|4%:4|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [€] = k ? p : p*(1+r/100)
+x VAT [€] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [€] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Spain is 21%. Some goods and services pay 4% or 10%. Rates as of January 2026.
+? 121
+sweden-vat-calculator|Sweden VAT|Add VAT to a price in Sweden, or take it out|sweden-vat vat-calculator-sweden sweden-tax-rate-vat
+p Price [SEK] 100; r Rate {25%, standard:25|6%:6|12%:12}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [SEK] = k ? p : p*(1+r/100)
+x VAT [SEK] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [SEK] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Sweden is 25%. Some goods and services pay 6% or 12%. Rates as of January 2026.
+? 125
+uk-vat-calculator|UK VAT|Add VAT to a price in UK, or take it out|uk-vat vat-calculator-uk uk-tax-rate-vat
+p Price [£] 100; r Rate {20%, standard:20|5%:5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [£] = k ? p : p*(1+r/100)
+x VAT [£] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [£] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in the UK is 20%. Some goods and services pay 5%. Rates as of January 2026.
+? 120
+norway-vat-calculator|Norway VAT|Add VAT to a price in Norway, or take it out|norway-vat vat-calculator-norway norway-tax-rate-vat
+p Price [NOK] 100; r Rate {25%, standard:25|12%:12|15%:15}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [NOK] = k ? p : p*(1+r/100)
+x VAT [NOK] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [NOK] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Norway is 25%. Some goods and services pay 12% or 15%. Rates as of January 2026.
+? 125
+switzerland-vat-calculator|Switzerland VAT|Add VAT to a price in Switzerland, or take it out|switzerland-vat vat-calculator-switzerland switzerland-tax-rate-vat
+p Price [CHF] 100; r Rate {8.1%, standard:8.1|2.6%:2.6|3.8%:3.8}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [CHF] = k ? p : p*(1+r/100)
+x VAT [CHF] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [CHF] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Switzerland is 8.1%. Some goods and services pay 2.6% or 3.8%. Rates as of January 2026.
+? 108.1
+iceland-vat-calculator|Iceland VAT|Add VAT to a price in Iceland, or take it out|iceland-vat vat-calculator-iceland iceland-tax-rate-vat
+p Price [ISK] 100; r Rate {24%, standard:24|11%:11}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [ISK] = k ? p : p*(1+r/100)
+x VAT [ISK] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [ISK] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Iceland is 24%. Some goods and services pay 11%. Rates as of January 2026.
+? 124
+turkey-vat-calculator|Turkey VAT|Add VAT to a price in Turkey, or take it out|turkey-vat vat-calculator-turkey turkey-tax-rate-vat
+p Price [TRY] 100; r Rate {20%, standard:20|1%:1|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [TRY] = k ? p : p*(1+r/100)
+x VAT [TRY] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [TRY] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Turkey is 20%. Some goods and services pay 1% or 10%. Rates as of January 2026.
+? 120
+ukraine-vat-calculator|Ukraine VAT|Add VAT to a price in Ukraine, or take it out|ukraine-vat vat-calculator-ukraine ukraine-tax-rate-vat
+p Price [UAH] 100; r Rate {20%, standard:20|7%:7|14%:14}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [UAH] = k ? p : p*(1+r/100)
+x VAT [UAH] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [UAH] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Ukraine is 20%. Some goods and services pay 7% or 14%. Rates as of January 2026.
+? 120
+serbia-vat-calculator|Serbia VAT|Add VAT to a price in Serbia, or take it out|serbia-vat vat-calculator-serbia serbia-tax-rate-vat
+p Price [RSD] 100; r Rate {20%, standard:20|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [RSD] = k ? p : p*(1+r/100)
+x VAT [RSD] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [RSD] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Serbia is 20%. Some goods and services pay 10%. Rates as of January 2026.
+? 120
+georgia-vat-calculator|Georgia VAT|Add VAT to a price in Georgia, or take it out|georgia-vat vat-calculator-georgia georgia-tax-rate-vat
+p Price [GEL] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [GEL] = k ? p : p*(1+18/100)
+x VAT [GEL] = k ? p-p/(1+18/100) : p*18/100
+n Price without VAT [GEL] = k ? p/(1+18/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Georgia is 18%. Rates as of January 2026.
+? 118
+armenia-vat-calculator|Armenia VAT|Add VAT to a price in Armenia, or take it out|armenia-vat vat-calculator-armenia armenia-tax-rate-vat
+p Price [AMD] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [AMD] = k ? p : p*(1+20/100)
+x VAT [AMD] = k ? p-p/(1+20/100) : p*20/100
+n Price without VAT [AMD] = k ? p/(1+20/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Armenia is 20%. Rates as of January 2026.
+? 120
+@sales-tax-and-vat.other-countries receipt #0f766e
+uae-vat-calculator|UAE VAT|Add VAT to a price in UAE, or take it out|uae-vat vat-calculator-uae uae-tax-rate-vat
+p Price [AED] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [AED] = k ? p : p*(1+5/100)
+x VAT [AED] = k ? p-p/(1+5/100) : p*5/100
+n Price without VAT [AED] = k ? p/(1+5/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in the UAE is 5%. Rates as of 2026.
+? 105
+saudi-arabia-vat-calculator|Saudi Arabia VAT|Add VAT to a price in Saudi Arabia, or take it out|saudi-arabia-vat vat-calculator-saudi-arabia saudi-arabia-tax-rate-vat
+p Price [SAR] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [SAR] = k ? p : p*(1+15/100)
+x VAT [SAR] = k ? p-p/(1+15/100) : p*15/100
+n Price without VAT [SAR] = k ? p/(1+15/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Saudi Arabia is 15%. Rates as of 2026.
+? 115
+bahrain-vat-calculator|Bahrain VAT|Add VAT to a price in Bahrain, or take it out|bahrain-vat vat-calculator-bahrain bahrain-tax-rate-vat
+p Price [BHD] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [BHD] = k ? p : p*(1+10/100)
+x VAT [BHD] = k ? p-p/(1+10/100) : p*10/100
+n Price without VAT [BHD] = k ? p/(1+10/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Bahrain is 10%. Rates as of 2026.
+? 110
+oman-vat-calculator|Oman VAT|Add VAT to a price in Oman, or take it out|oman-vat vat-calculator-oman oman-tax-rate-vat
+p Price [OMR] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [OMR] = k ? p : p*(1+5/100)
+x VAT [OMR] = k ? p-p/(1+5/100) : p*5/100
+n Price without VAT [OMR] = k ? p/(1+5/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Oman is 5%. Rates as of 2026.
+? 105
+israel-vat-calculator|Israel VAT|Add VAT to a price in Israel, or take it out|israel-vat vat-calculator-israel israel-tax-rate-vat
+p Price [ILS] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [ILS] = k ? p : p*(1+18/100)
+x VAT [ILS] = k ? p-p/(1+18/100) : p*18/100
+n Price without VAT [ILS] = k ? p/(1+18/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Israel is 18%. Rates as of 2026.
+? 118
+egypt-vat-calculator|Egypt VAT|Add VAT to a price in Egypt, or take it out|egypt-vat vat-calculator-egypt egypt-tax-rate-vat
+p Price [EGP] 100; r Rate {14%, standard:14|5%:5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [EGP] = k ? p : p*(1+r/100)
+x VAT [EGP] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [EGP] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Egypt is 14%. Some goods and services pay 5%. Rates as of 2026.
+? 114
+morocco-vat-calculator|Morocco VAT|Add VAT to a price in Morocco, or take it out|morocco-vat vat-calculator-morocco morocco-tax-rate-vat
+p Price [MAD] 100; r Rate {20%, standard:20|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [MAD] = k ? p : p*(1+r/100)
+x VAT [MAD] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [MAD] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Morocco is 20%. Some goods and services pay 10%. Rates as of 2026.
+? 120
+south-africa-vat-calculator|South Africa VAT|Add VAT to a price in South Africa, or take it out|south-africa-vat vat-calculator-south-africa south-africa-tax-rate-vat
+p Price [ZAR] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [ZAR] = k ? p : p*(1+15/100)
+x VAT [ZAR] = k ? p-p/(1+15/100) : p*15/100
+n Price without VAT [ZAR] = k ? p/(1+15/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in South Africa is 15%. Rates as of 2026.
+? 115
+kenya-vat-calculator|Kenya VAT|Add VAT to a price in Kenya, or take it out|kenya-vat vat-calculator-kenya kenya-tax-rate-vat
+p Price [KES] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [KES] = k ? p : p*(1+16/100)
+x VAT [KES] = k ? p-p/(1+16/100) : p*16/100
+n Price without VAT [KES] = k ? p/(1+16/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Kenya is 16%. Rates as of 2026.
+? 116
+nigeria-vat-calculator|Nigeria VAT|Add VAT to a price in Nigeria, or take it out|nigeria-vat vat-calculator-nigeria nigeria-tax-rate-vat
+p Price [NGN] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [NGN] = k ? p : p*(1+7.5/100)
+x VAT [NGN] = k ? p-p/(1+7.5/100) : p*7.5/100
+n Price without VAT [NGN] = k ? p/(1+7.5/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Nigeria is 7.5%. Rates as of 2026.
+? 107.5
+ethiopia-vat-calculator|Ethiopia VAT|Add VAT to a price in Ethiopia, or take it out|ethiopia-vat vat-calculator-ethiopia ethiopia-tax-rate-vat
+p Price [ETB] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [ETB] = k ? p : p*(1+15/100)
+x VAT [ETB] = k ? p-p/(1+15/100) : p*15/100
+n Price without VAT [ETB] = k ? p/(1+15/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Ethiopia is 15%. Rates as of 2026.
+? 115
+tanzania-vat-calculator|Tanzania VAT|Add VAT to a price in Tanzania, or take it out|tanzania-vat vat-calculator-tanzania tanzania-tax-rate-vat
+p Price [TZS] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [TZS] = k ? p : p*(1+18/100)
+x VAT [TZS] = k ? p-p/(1+18/100) : p*18/100
+n Price without VAT [TZS] = k ? p/(1+18/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Tanzania is 18%. Rates as of 2026.
+? 118
+uganda-vat-calculator|Uganda VAT|Add VAT to a price in Uganda, or take it out|uganda-vat vat-calculator-uganda uganda-tax-rate-vat
+p Price [UGX] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [UGX] = k ? p : p*(1+18/100)
+x VAT [UGX] = k ? p-p/(1+18/100) : p*18/100
+n Price without VAT [UGX] = k ? p/(1+18/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Uganda is 18%. Rates as of 2026.
+? 118
+pakistan-gst-calculator|Pakistan GST|Add GST to a price in Pakistan, or take it out|pakistan-gst gst-calculator-pakistan pakistan-tax-rate-gst pakistan-vat pakistan-vat-calculator
+p Price [PKR] 100; k Price is {Without GST:0|With GST:1}
+T Price with GST [PKR] = k ? p : p*(1+18/100)
+x GST [PKR] = k ? p-p/(1+18/100) : p*18/100
+n Price without GST [PKR] = k ? p/(1+18/100) : p
+~ Price with GST = price × (1 + rate ÷ 100)
+! The standard rate in Pakistan is 18%. Rates as of 2026.
+? 118
+bangladesh-vat-calculator|Bangladesh VAT|Add VAT to a price in Bangladesh, or take it out|bangladesh-vat vat-calculator-bangladesh bangladesh-tax-rate-vat
+p Price [BDT] 100; r Rate {15%, standard:15|5%:5|7.5%:7.5|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [BDT] = k ? p : p*(1+r/100)
+x VAT [BDT] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [BDT] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Bangladesh is 15%. Some goods and services pay 5% or 7.5% or 10%. Rates as of 2026.
+? 115
+china-vat-calculator|China VAT|Add VAT to a price in China, or take it out|china-vat vat-calculator-china china-tax-rate-vat
+p Price [CNY] 100; r Rate {13%, standard:13|6%:6|9%:9}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [CNY] = k ? p : p*(1+r/100)
+x VAT [CNY] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [CNY] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in China is 13%. Some goods and services pay 6% or 9%. Rates as of 2026.
+? 113
+japan-consumption-tax-calculator|Japan consumption tax|Add consumption tax to a price in Japan, or take it out|japan-consumption-tax consumption-tax-calculator-japan japan-tax-rate-consumption-tax japan-vat japan-vat-calculator
+p Price [JPY] 100; r Rate {10%, standard:10|8%:8}; k Price is {Without consumption tax:0|With consumption tax:1}
+T Price with consumption tax [JPY] = k ? p : p*(1+r/100)
+x Consumption tax [JPY] = k ? p-p/(1+r/100) : p*r/100
+n Price without consumption tax [JPY] = k ? p/(1+r/100) : p
+~ Price with consumption tax = price × (1 + rate ÷ 100)
+! The standard rate in Japan is 10%. Some goods and services pay 8%. Rates as of 2026.
+? 110
+south-korea-vat-calculator|South Korea VAT|Add VAT to a price in South Korea, or take it out|south-korea-vat vat-calculator-south-korea south-korea-tax-rate-vat
+p Price [KRW] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [KRW] = k ? p : p*(1+10/100)
+x VAT [KRW] = k ? p-p/(1+10/100) : p*10/100
+n Price without VAT [KRW] = k ? p/(1+10/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in South Korea is 10%. Rates as of 2026.
+? 110
+taiwan-vat-calculator|Taiwan VAT|Add VAT to a price in Taiwan, or take it out|taiwan-vat vat-calculator-taiwan taiwan-tax-rate-vat
+p Price [TWD] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [TWD] = k ? p : p*(1+5/100)
+x VAT [TWD] = k ? p-p/(1+5/100) : p*5/100
+n Price without VAT [TWD] = k ? p/(1+5/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Taiwan is 5%. Rates as of 2026.
+? 105
+thailand-vat-calculator|Thailand VAT|Add VAT to a price in Thailand, or take it out|thailand-vat vat-calculator-thailand thailand-tax-rate-vat
+p Price [THB] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [THB] = k ? p : p*(1+7/100)
+x VAT [THB] = k ? p-p/(1+7/100) : p*7/100
+n Price without VAT [THB] = k ? p/(1+7/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Thailand is 7%. Rates as of 2026.
+? 107
+vietnam-vat-calculator|Vietnam VAT|Add VAT to a price in Vietnam, or take it out|vietnam-vat vat-calculator-vietnam vietnam-tax-rate-vat
+p Price [VND] 100; r Rate {10%, standard:10|5%:5|8%:8}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [VND] = k ? p : p*(1+r/100)
+x VAT [VND] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [VND] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Vietnam is 10%. Some goods and services pay 5% or 8%. Rates as of 2026.
+? 110
+philippines-vat-calculator|Philippines VAT|Add VAT to a price in Philippines, or take it out|philippines-vat vat-calculator-philippines philippines-tax-rate-vat
+p Price [PHP] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [PHP] = k ? p : p*(1+12/100)
+x VAT [PHP] = k ? p-p/(1+12/100) : p*12/100
+n Price without VAT [PHP] = k ? p/(1+12/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in the Philippines is 12%. Rates as of 2026.
+? 112
+indonesia-vat-calculator|Indonesia VAT|Add VAT to a price in Indonesia, or take it out|indonesia-vat vat-calculator-indonesia indonesia-tax-rate-vat
+p Price [IDR] 100; r Rate {12%, standard:12|11%:11}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [IDR] = k ? p : p*(1+r/100)
+x VAT [IDR] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [IDR] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Indonesia is 12%. Some goods and services pay 11%. Rates as of 2026.
+? 112
+malaysia-sst-calculator|Malaysia SST|Add SST to a price in Malaysia, or take it out|malaysia-sst sst-calculator-malaysia malaysia-tax-rate-sst malaysia-vat malaysia-vat-calculator
+p Price [MYR] 100; r Rate {10%, standard:10|5%:5|6%:6|8%:8}; k Price is {Without SST:0|With SST:1}
+T Price with SST [MYR] = k ? p : p*(1+r/100)
+x SST [MYR] = k ? p-p/(1+r/100) : p*r/100
+n Price without SST [MYR] = k ? p/(1+r/100) : p
+~ Price with SST = price × (1 + rate ÷ 100)
+! The standard rate in Malaysia is 10%. Some goods and services pay 5% or 6% or 8%. Rates as of 2026.
+? 110
+singapore-gst-calculator|Singapore GST|Add GST to a price in Singapore, or take it out|singapore-gst gst-calculator-singapore singapore-tax-rate-gst singapore-vat singapore-vat-calculator
+p Price [SGD] 100; k Price is {Without GST:0|With GST:1}
+T Price with GST [SGD] = k ? p : p*(1+9/100)
+x GST [SGD] = k ? p-p/(1+9/100) : p*9/100
+n Price without GST [SGD] = k ? p/(1+9/100) : p
+~ Price with GST = price × (1 + rate ÷ 100)
+! The standard rate in Singapore is 9%. Rates as of 2026.
+? 109
+cambodia-vat-calculator|Cambodia VAT|Add VAT to a price in Cambodia, or take it out|cambodia-vat vat-calculator-cambodia cambodia-tax-rate-vat
+p Price [KHR] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [KHR] = k ? p : p*(1+10/100)
+x VAT [KHR] = k ? p-p/(1+10/100) : p*10/100
+n Price without VAT [KHR] = k ? p/(1+10/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Cambodia is 10%. Rates as of 2026.
+? 110
+australia-gst-calculator|Australia GST|Add GST to a price in Australia, or take it out|australia-gst gst-calculator-australia australia-tax-rate-gst australia-vat australia-vat-calculator
+p Price [A$] 100; k Price is {Without GST:0|With GST:1}
+T Price with GST [A$] = k ? p : p*(1+10/100)
+x GST [A$] = k ? p-p/(1+10/100) : p*10/100
+n Price without GST [A$] = k ? p/(1+10/100) : p
+~ Price with GST = price × (1 + rate ÷ 100)
+! The standard rate in Australia is 10%. Rates as of 2026.
+? 110
+new-zealand-gst-calculator|New Zealand GST|Add GST to a price in New Zealand, or take it out|new-zealand-gst gst-calculator-new-zealand new-zealand-tax-rate-gst new-zealand-vat new-zealand-vat-calculator
+p Price [NZ$] 100; k Price is {Without GST:0|With GST:1}
+T Price with GST [NZ$] = k ? p : p*(1+15/100)
+x GST [NZ$] = k ? p-p/(1+15/100) : p*15/100
+n Price without GST [NZ$] = k ? p/(1+15/100) : p
+~ Price with GST = price × (1 + rate ÷ 100)
+! The standard rate in New Zealand is 15%. Rates as of 2026.
+? 115
+mexico-vat-calculator|Mexico VAT|Add VAT to a price in Mexico, or take it out|mexico-vat vat-calculator-mexico mexico-tax-rate-vat
+p Price [MXN] 100; r Rate {16%, standard:16|8%:8}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [MXN] = k ? p : p*(1+r/100)
+x VAT [MXN] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [MXN] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Mexico is 16%. Some goods and services pay 8%. Rates as of 2026.
+? 116
+argentina-vat-calculator|Argentina VAT|Add VAT to a price in Argentina, or take it out|argentina-vat vat-calculator-argentina argentina-tax-rate-vat
+p Price [ARS] 100; r Rate {21%, standard:21|10.5%:10.5|27%:27}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [ARS] = k ? p : p*(1+r/100)
+x VAT [ARS] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [ARS] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Argentina is 21%. Some goods and services pay 10.5% or 27%. Rates as of 2026.
+? 121
+chile-vat-calculator|Chile VAT|Add VAT to a price in Chile, or take it out|chile-vat vat-calculator-chile chile-tax-rate-vat
+p Price [CLP] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [CLP] = k ? p : p*(1+19/100)
+x VAT [CLP] = k ? p-p/(1+19/100) : p*19/100
+n Price without VAT [CLP] = k ? p/(1+19/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Chile is 19%. Rates as of 2026.
+? 119
+colombia-vat-calculator|Colombia VAT|Add VAT to a price in Colombia, or take it out|colombia-vat vat-calculator-colombia colombia-tax-rate-vat
+p Price [COP] 100; r Rate {19%, standard:19|5%:5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [COP] = k ? p : p*(1+r/100)
+x VAT [COP] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [COP] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Colombia is 19%. Some goods and services pay 5%. Rates as of 2026.
+? 119
+peru-vat-calculator|Peru VAT|Add VAT to a price in Peru, or take it out|peru-vat vat-calculator-peru peru-tax-rate-vat
+p Price [PEN] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [PEN] = k ? p : p*(1+18/100)
+x VAT [PEN] = k ? p-p/(1+18/100) : p*18/100
+n Price without VAT [PEN] = k ? p/(1+18/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Peru is 18%. Rates as of 2026.
+? 118
+uruguay-vat-calculator|Uruguay VAT|Add VAT to a price in Uruguay, or take it out|uruguay-vat vat-calculator-uruguay uruguay-tax-rate-vat
+p Price [UYU] 100; r Rate {22%, standard:22|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [UYU] = k ? p : p*(1+r/100)
+x VAT [UYU] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [UYU] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Uruguay is 22%. Some goods and services pay 10%. Rates as of 2026.
+? 122
+ecuador-vat-calculator|Ecuador VAT|Add VAT to a price in Ecuador, or take it out|ecuador-vat vat-calculator-ecuador ecuador-tax-rate-vat
+p Price [USD] 100; r Rate {15%, standard:15|5%:5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [USD] = k ? p : p*(1+r/100)
+x VAT [USD] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [USD] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Ecuador is 15%. Some goods and services pay 5%. Rates as of 2026.
+? 115
+bolivia-vat-calculator|Bolivia VAT|Add VAT to a price in Bolivia, or take it out|bolivia-vat vat-calculator-bolivia bolivia-tax-rate-vat
+p Price [BOB] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [BOB] = k ? p : p*(1+13/100)
+x VAT [BOB] = k ? p-p/(1+13/100) : p*13/100
+n Price without VAT [BOB] = k ? p/(1+13/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Bolivia is 13%. Rates as of 2026.
+? 113
+paraguay-vat-calculator|Paraguay VAT|Add VAT to a price in Paraguay, or take it out|paraguay-vat vat-calculator-paraguay paraguay-tax-rate-vat
+p Price [PYG] 100; r Rate {10%, standard:10|5%:5}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [PYG] = k ? p : p*(1+r/100)
+x VAT [PYG] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [PYG] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Paraguay is 10%. Some goods and services pay 5%. Rates as of 2026.
+? 110
+costa-rica-vat-calculator|Costa Rica VAT|Add VAT to a price in Costa Rica, or take it out|costa-rica-vat vat-calculator-costa-rica costa-rica-tax-rate-vat
+p Price [CRC] 100; r Rate {13%, standard:13|1%:1|2%:2|4%:4}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [CRC] = k ? p : p*(1+r/100)
+x VAT [CRC] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [CRC] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Costa Rica is 13%. Some goods and services pay 1% or 2% or 4%. Rates as of 2026.
+? 113
+panama-itbms-calculator|Panama ITBMS|Add ITBMS to a price in Panama, or take it out|panama-itbms itbms-calculator-panama panama-tax-rate-itbms panama-vat panama-vat-calculator
+p Price [PAB] 100; r Rate {7%, standard:7|10%:10|15%:15}; k Price is {Without ITBMS:0|With ITBMS:1}
+T Price with ITBMS [PAB] = k ? p : p*(1+r/100)
+x ITBMS [PAB] = k ? p-p/(1+r/100) : p*r/100
+n Price without ITBMS [PAB] = k ? p/(1+r/100) : p
+~ Price with ITBMS = price × (1 + rate ÷ 100)
+! The standard rate in Panama is 7%. Some goods and services pay 10% or 15%. Rates as of 2026.
+? 107
+dominican-republic-itbis-calculator|Dominican Republic ITBIS|Add ITBIS to a price in Dominican Republic, or take it out|dominican-republic-itbis itbis-calculator-dominican-republic dominican-republic-tax-rate-itbis dominican-republic-vat dominican-republic-vat-calculator
+p Price [DOP] 100; r Rate {18%, standard:18|16%:16}; k Price is {Without ITBIS:0|With ITBIS:1}
+T Price with ITBIS [DOP] = k ? p : p*(1+r/100)
+x ITBIS [DOP] = k ? p-p/(1+r/100) : p*r/100
+n Price without ITBIS [DOP] = k ? p/(1+r/100) : p
+~ Price with ITBIS = price × (1 + rate ÷ 100)
+! The standard rate in the Dominican Republic is 18%. Some goods and services pay 16%. Rates as of 2026.
+? 118
+guatemala-vat-calculator|Guatemala VAT|Add VAT to a price in Guatemala, or take it out|guatemala-vat vat-calculator-guatemala guatemala-tax-rate-vat
+p Price [GTQ] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [GTQ] = k ? p : p*(1+12/100)
+x VAT [GTQ] = k ? p-p/(1+12/100) : p*12/100
+n Price without VAT [GTQ] = k ? p/(1+12/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Guatemala is 12%. Rates as of 2026.
+? 112
+jamaica-gct-calculator|Jamaica GCT|Add GCT to a price in Jamaica, or take it out|jamaica-gct gct-calculator-jamaica jamaica-tax-rate-gct jamaica-vat jamaica-vat-calculator
+p Price [JMD] 100; r Rate {15%, standard:15|10%:10|25%:25}; k Price is {Without GCT:0|With GCT:1}
+T Price with GCT [JMD] = k ? p : p*(1+r/100)
+x GCT [JMD] = k ? p-p/(1+r/100) : p*r/100
+n Price without GCT [JMD] = k ? p/(1+r/100) : p
+~ Price with GCT = price × (1 + rate ÷ 100)
+! The standard rate in Jamaica is 15%. Some goods and services pay 10% or 25%. Rates as of 2026.
+? 115
+azerbaijan-vat-calculator|Azerbaijan VAT|Add VAT to a price in Azerbaijan, or take it out|azerbaijan-vat vat-calculator-azerbaijan azerbaijan-tax-rate-vat
+p Price [AZN] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [AZN] = k ? p : p*(1+18/100)
+x VAT [AZN] = k ? p-p/(1+18/100) : p*18/100
+n Price without VAT [AZN] = k ? p/(1+18/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Azerbaijan is 18%. Rates as of 2026.
+? 118
+kazakhstan-vat-calculator|Kazakhstan VAT|Add VAT to a price in Kazakhstan, or take it out|kazakhstan-vat vat-calculator-kazakhstan kazakhstan-tax-rate-vat
+p Price [KZT] 100; r Rate {16%, standard:16|5%:5|10%:10}; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [KZT] = k ? p : p*(1+r/100)
+x VAT [KZT] = k ? p-p/(1+r/100) : p*r/100
+n Price without VAT [KZT] = k ? p/(1+r/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Kazakhstan is 16%. Some goods and services pay 5% or 10%. Rates as of 2026.
+? 116
+uzbekistan-vat-calculator|Uzbekistan VAT|Add VAT to a price in Uzbekistan, or take it out|uzbekistan-vat vat-calculator-uzbekistan uzbekistan-tax-rate-vat
+p Price [UZS] 100; k Price is {Without VAT:0|With VAT:1}
+T Price with VAT [UZS] = k ? p : p*(1+12/100)
+x VAT [UZS] = k ? p-p/(1+12/100) : p*12/100
+n Price without VAT [UZS] = k ? p/(1+12/100) : p
+~ Price with VAT = price × (1 + rate ÷ 100)
+! The standard rate in Uzbekistan is 12%. Rates as of 2026.
+? 112
+@sales-tax-and-vat.canada receipt #dc2626
+alberta-sales-tax-calculator|Alberta sales tax|Find GST in Alberta on a price, or take it out of a total|alberta-tax-calculator alberta-gst alberta-gst-calculator alberta-gst-gst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.05 : p
+T Price with tax [$] = n*1.05
+g GST, 5% [$] = n*5/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.05
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 105
+british-columbia-sales-tax-calculator|British Columbia sales tax|Find GST and PST in British Columbia on a price, or take it out of a total|british-columbia-tax-calculator british-columbia-pst british-columbia-pst-calculator british-columbia-gst-pst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.12 : p
+T Price with tax [$] = n*1.12
+g GST, 5% [$] = n*5/100
+x PST, 7% [$] = n*7/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.12
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 112
+manitoba-sales-tax-calculator|Manitoba sales tax|Find GST and PST in Manitoba on a price, or take it out of a total|manitoba-tax-calculator manitoba-pst manitoba-pst-calculator manitoba-gst-pst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.12 : p
+T Price with tax [$] = n*1.12
+g GST, 5% [$] = n*5/100
+x PST, 7% [$] = n*7/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.12
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 112
+new-brunswick-sales-tax-calculator|New Brunswick sales tax|Find HST in New Brunswick on a price, or take it out of a total|new-brunswick-tax-calculator new-brunswick-hst new-brunswick-hst-calculator new-brunswick-gst-hst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.15 : p
+T Price with tax [$] = n*1.15
+g HST, 15% [$] = n*15/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.15
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 115
+newfoundland-and-labrador-sales-tax-calculator|Newfoundland and Labrador sales tax|Find HST in Newfoundland and Labrador on a price, or take it out of a total|newfoundland-and-labrador-tax-calculator newfoundland-and-labrador-hst newfoundland-and-labrador-hst-calculator newfoundland-and-labrador-gst-hst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.15 : p
+T Price with tax [$] = n*1.15
+g HST, 15% [$] = n*15/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.15
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 115
+nova-scotia-sales-tax-calculator|Nova Scotia sales tax|Find HST in Nova Scotia on a price, or take it out of a total|nova-scotia-tax-calculator nova-scotia-hst nova-scotia-hst-calculator nova-scotia-gst-hst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.14 : p
+T Price with tax [$] = n*1.14
+g HST, 14% [$] = n*14/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.14
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 114
+ontario-sales-tax-calculator|Ontario sales tax|Find HST in Ontario on a price, or take it out of a total|ontario-tax-calculator ontario-hst ontario-hst-calculator ontario-gst-hst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.13 : p
+T Price with tax [$] = n*1.13
+g HST, 13% [$] = n*13/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.13
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 113
+prince-edward-island-sales-tax-calculator|Prince Edward Island sales tax|Find HST in Prince Edward Island on a price, or take it out of a total|prince-edward-island-tax-calculator prince-edward-island-hst prince-edward-island-hst-calculator prince-edward-island-gst-hst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.15 : p
+T Price with tax [$] = n*1.15
+g HST, 15% [$] = n*15/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.15
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 115
+quebec-sales-tax-calculator|Quebec sales tax|Find GST and QST in Quebec on a price, or take it out of a total|quebec-tax-calculator quebec-qst quebec-qst-calculator quebec-gst-qst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.14975 : p
+T Price with tax [$] = n*1.14975
+g GST, 5% [$] = n*5/100
+x QST, 9.975% [$] = n*9.975/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.14975
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 114.975
+saskatchewan-sales-tax-calculator|Saskatchewan sales tax|Find GST and PST in Saskatchewan on a price, or take it out of a total|saskatchewan-tax-calculator saskatchewan-pst saskatchewan-pst-calculator saskatchewan-gst-pst
+p Price [$] 100; k Price is {Before tax:0|With tax:1}
+: n = k ? p/1.11 : p
+T Price with tax [$] = n*1.11
+g GST, 5% [$] = n*5/100
+x PST, 6% [$] = n*6/100
+b Price before tax [$] = n
+~ Price with tax = price × 1.11
+! Rates as of 2026. Basic groceries and some other things are not taxed.
+? 111

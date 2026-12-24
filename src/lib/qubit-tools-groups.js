@@ -4,14 +4,16 @@ import { TOOL_CATEGORIES } from "./qubit-tools.js";
 // a kind in the same place on both. A kind that is missing here is added to the last group.
 const GROUPS = [
   { id: "files", label: "Files", cats: ["pdf", "image", "video", "word", "excel", "csv", "share", "photography"] },
-  { id: "money", label: "Money and work", cats: ["finance", "calculators", "everyday", "countries", "vehicles", "productivity", "construction"] },
-  { id: "health", label: "Health and living", cats: ["health", "sports", "food", "sleep", "pets", "love", "personality", "ecology"] },
-  { id: "science", label: "Maths and science", cats: ["math", "statistics", "conversion", "physics", "chemistry", "periodic-table", "biology", "education", "electronics", "simulators"] },
-  { id: "text", label: "Text and typing", cats: ["text", "keyboards", "markdown"] },
+  { id: "money", label: "Money and work", tab: "Money", cats: ["finance", "personal-money", "small-business", "property-investing", "hr-and-payroll", "insurance", "trading", "sales-tax-and-vat", "calculators", "time-zones", "everyday", "countries", "vehicles", "productivity"] },
+  { id: "health", label: "Health and living", tab: "Health", cats: ["health", "fitness", "medical-scores", "lab-results", "nursing", "eyes-and-teeth", "vets", "sports", "food", "sleep", "pets", "love", "personality", "ecology"] },
+  { id: "science", label: "Maths and science", tab: "Science", cats: ["math", "statistics", "conversion", "science-units", "astronomy", "weather", "earth-science", "physics", "chemistry", "periodic-table", "biology", "education", "electronics", "simulators"] },
+  { id: "engineering", label: "Engineering", cats: ["civil-engineering", "electrical-engineering", "mechanical-engineering", "manufacturing", "3d-printing", "heating-and-cooling", "water-and-plumbing", "radio-and-telecom", "chemical-engineering", "quality-and-logistics", "aviation", "boating-and-marine", "surveying-and-maps"] },
+  { id: "home", label: "Home and garden", tab: "Home", cats: ["construction", "home-repair", "gardening", "farming", "kitchen-measures", "woodworking", "sewing-and-knitting", "crafts", "clothing-sizes"] },
+  { id: "text", label: "Text and typing", tab: "Text", cats: ["text", "keyboards", "markdown"] },
   { id: "code", label: "Developer", cats: ["developer", "automation", "code", "css", "data", "utility", "network", "dsa"] },
   { id: "web", label: "Web and SEO", cats: ["seo", "backlinks", "website-research", "rankings", "website-health", "content-marketing", "online-ads", "local-seo", "social-media", "email-marketing", "structured-data", "web-analytics", "online-store", "copywriting"] },
-  { id: "media", label: "Media and games", cats: ["youtube", "gaming", "audio", "sfx", "music"] },
-  { id: "faith", label: "Faith and stars", cats: ["hindu", "islamic", "religions", "calendars", "panchang", "horoscopes", "astrology", "vedic-astrology", "chinese-astrology", "mayan-astrology", "numerology", "tarot", "palmistry", "vastu"] },
+  { id: "media", label: "Media and games", tab: "Media", cats: ["youtube", "gaming", "audio", "sfx", "music"] },
+  { id: "faith", label: "Faith and stars", tab: "Faith", cats: ["hindu", "islamic", "religions", "calendars", "panchang", "horoscopes", "astrology", "vedic-astrology", "chinese-astrology", "mayan-astrology", "numerology", "tarot", "palmistry", "vastu"] },
 ];
 const placed = new Set(GROUPS.flatMap((g) => g.cats));
 export const CAT_GROUPS = GROUPS.map((g, i) => ({

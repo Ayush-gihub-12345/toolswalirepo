@@ -1,0 +1,421 @@
+@aviation.flight compass #1d4ed8
+|Pressure altitude|Find pressure altitude from field height and altimeter setting|pressure-altitude-calculator
+h Field height [ft] 1500; q Altimeter setting [hPa] 1005
+P Pressure altitude [ft] = h+(1013.25-q)*27.3
+? 1725
+|Top of descent!|Find when to start going down|descent-planner 3-to-1-rule
+a Height now [ft] 11000; b Height wanted [ft] 2000; v Ground speed [kn] 120; r Rate of descent [ft/min] 500
+D Start this far out [nmi] = (a-b)/r/60*v
+t Time going down [min] = (a-b)/r
+g Glide path [°] = deg(atan((a-b)/((a-b)/r/60*v*6076.12)))
+s 3 to 1 rule says [nmi] = (a-b)/1000*3
+? 36
+|Rate of descent for a glide slope!|Find the descent rate for an approach|glide-slope descent-rate
+v Ground speed [kn] 90; a Glide slope [°] 3
+R Rate of descent [ft/min] = v*101.2686*tand(a)
+r Quick rule: speed × 5 [ft/min] = v*5
+h Height lost each mile [ft/nmi] = 6076.12*tand(a)
+? 477.6
+|Climb gradient|Turn a climb rate into feet for each mile|rate-of-climb
+r Rate of climb [ft/min] 700; v Ground speed [kn] 90
+G Climb for each mile [ft/nmi] = r/v*60
+p Gradient [%] = r/(v*101.2686)*100
+a Angle [°] = deg(atan(r/(v*101.2686)))
+? 466.7
+|Takeoff weight and balance!|Find the centre of gravity of a small plane|weight-and-balance center-of-gravity-aircraft
+w Weights [lb] #1500, 340, 180, 240, 40; a Arms [in] #39, 37, 73, 48, 95; m Heaviest allowed [lb] 2450; f Forward limit [in] 35; r Rear limit [in] 47.3
+: ok = need(w.length===a.length, "Give one arm for each weight.")
+C Centre of gravity [in] = sum(w.map((x,i)=>x*a[i]))/sum(w)
+W Total weight [lb] = sum(w)
+M Total moment [lb·in] = sum(w.map((x,i)=>x*a[i]))
+t Result = sum(w)>m ? "Too heavy" : sum(w.map((x,i)=>x*a[i]))/sum(w)<f ? "Nose heavy" : sum(w.map((x,i)=>x*a[i]))/sum(w)>r ? "Tail heavy" : "Inside the limits"
+! Use the numbers from your aircraft's own handbook.
+? 43.33
+|Aircraft fuel planning!|Find the fuel a flight needs with reserve|fuel-planning flight-fuel
+d Distance [nmi] 240; v Ground speed [kn] 110; b Fuel use an hour [US gal/h] 8.5; t Taxi and climb extra [US gal] 1.5; r Reserve [min] 45; c Fuel on board [US gal] 40
+F Fuel needed [US gal] = d/v*b+t+r/60*b
+T Flight time [h] = d/v
+e Longest time in the air [h] = (c-t)/b
+l Fuel left on landing [US gal] = c-t-d/v*b
+? 26.42
+|Aircraft range and endurance!|Find how far a plane flies on its fuel|flight-endurance aircraft-range breguet-range
+f Usable fuel [US gal] 53; b Fuel use an hour [US gal/h] 9; v True airspeed [kn] 120; r Reserve [min] 45; w Head wind, tail wind is minus [kn] 10
+R Range [nmi] = max(0,f/b-r/60)*(v-w)
+E Time in the air [h] = max(0,f/b-r/60)
+s Miles for each gallon [nmi/US gal] = (v-w)/b
+? 565.3
+|Point of no return!|Find the point where going on beats turning back|equal-time-point critical-point
+D Distance [nmi] 600; a Ground speed going on [kn] 140; b Ground speed going back [kn] 100; E Time in the air with your fuel [h] 6
+P Point of no return [nmi] = E*a*b/(a+b)
+C Equal time point [nmi] = D*b/(a+b)
+t Time to the point of no return [h] = E*b/(a+b)
+? 350
+|Crosswind and headwind!|Split a wind into headwind and crosswind for a runway|headwind-component runway-wind
+r Runway heading [°] 270; w Wind from [°] 310; v Wind speed [kn] 20
+C Crosswind [kn] = abs(v*sind(w-r))
+H Headwind [kn] = v*cosd(w-r)
+s Crosswind from = sind(w-r)>=0 ? "The right" : "The left"
+? 12.86
+|Stall speed in a turn!|Find the stall speed at a bank angle|stall-speed load-factor-in-a-turn
+v Stall speed, wings level [kn] 48; b Bank angle [°] 45
+S Stall speed in the turn [kn] = v/sqrt(cosd(b))
+n Load factor [gee] = 1/cosd(b)
+? 57.08
+|Standard rate turn!|Find bank, radius and time of a turn|turn-radius-aircraft rate-of-turn
+v True airspeed [kn] 120; b Bank angle [°] 18
+R Turn radius [nmi] = (v*0.514444)^2/(9.80665*tand(b))/1852
+w Turn rate [° a second] = deg(9.80665*tand(b)/(v*0.514444))
+s Bank for a two-minute circle [°] = deg(atan(rad(3)*v*0.514444/9.80665))
+t Time for a full circle [s] = 360/deg(9.80665*tand(b)/(v*0.514444))
+? 0.6457
+|Maneuvering speed|Correct maneuvering speed for weight|va-speed manoeuvring-speed
+v Maneuvering speed at full weight [kn] 105; W Full weight [lb] 2550; w Weight now [lb] 2100
+V Maneuvering speed now [kn] = v*sqrt(w/W)
+? 95.29
+|Glide distance|Find how far a plane glides without its engine|glide-ratio
+h Height above the ground [ft] 5000; g Glide ratio 9; v Glide speed [kn] 65; w Head wind [kn] 10
+D Distance [nmi] = h*g/6076.12*(v-w)/v
+s Rate of descent [ft/min] = v*101.2686/g
+t Time in the air [min] = h/(v*101.2686/g)
+? 6.267
+|Calibrated to true airspeed!|Find true airspeed, Mach number and air density|cas-to-tas
+c Calibrated airspeed [kn] 250; h Pressure altitude [ft] 25000; t Outside temperature [°C] -35
+: p = 101325*(1-6.8755856e-6*h)^5.2558797
+: q = 101325*((1+0.2*(c/661.4786)^2)^3.5-1)
+: m = sqrt(5*((q/p+1)^(2/7)-1))
+T True airspeed [kn] = m*38.967854*sqrt(t+273.15)
+M Mach number = m
+s Speed of sound [kn] = 38.967854*sqrt(t+273.15)
+? 361
+|Mach to knots!|Turn a Mach number into speed at a height|mach-to-mph mach-to-kmh
+m Mach number 0.82; h Height [ft] 36000
+: t = h<36089 ? 288.15-0.0019812*h : 216.65
+K Speed [kn] = m*38.967854*sqrt(t)
+k In km/h [km/h] = m*38.967854*sqrt(t)*1.852
+p In mph [mph] = m*38.967854*sqrt(t)*1.15078
+? 470.5
+|Wind triangle|Find heading and ground speed with a wind|flight-planning-wind e6b
+c Course to fly [°] 90; v True airspeed [kn] 110; w Wind from [°] 45; s Wind speed [kn] 20
+: a = asin(clamp(s/v*sind(w-c),-1,1))
+H Heading [°] = mod(c+deg(a),360)
+G Ground speed [kn] = v*cos(a)-s*cosd(w-c)
+x Turn into the wind by [°] = deg(a)
+? 82.61
+|Oxygen need in flight!|Find how long an oxygen bottle lasts in a plane|aviation-oxygen
+V Bottle [L] 625; h Height [ft] 15000; n People 2; f Oxygen for each person [L/min for each 10,000 ft] 1
+t Time [min] = V/(n*f*h/10000)
+? 208.3
+|Runway length correction!|Find the takeoff roll in hot and high air|takeoff-distance density-altitude-takeoff
+L Takeoff roll at sea level, 15 °C [ft] 1000; h Pressure altitude [ft] 4000; t Temperature [°C] 30; w Head wind [kn] 5; v Lift-off speed [kn] 55
+: d = h+118.8*(t-(15-0.0019812*h))
+D Takeoff roll now [ft] = L*(1+d/1000*0.12)*(1-w/v)^1.85
+A Density altitude [ft] = d
+! A rule of thumb: 12% longer for each 1,000 ft of density altitude. Use your aircraft's own tables.
+|Drone photo resolution!|Find the ground detail and area of a drone photo|ground-sampling-distance gsd
+h Flying height [m] 100; f Lens [mm] 8.8; s Sensor width [mm] 13.2; p Photo width [px] 5472; q Photo height [px] 3648; o Overlap [%] 75
+G Ground detail [cm/px] = s*h*100/(f*p)
+W Photo covers, width [m] = s*h/f
+H Photo covers, height [m] = s*h/f*q/p
+d Take a photo every [m] = s*h/f*q/p*(1-o/100)
+? 2.741
+|Parachute size|Find the parachute for a rocket or drone|rocket-parachute
+m Weight [kg] 1.5; v Landing speed [m/s] 5; c Drag factor {Dome:1.5|Flat round:0.75|Cross:0.8}
+D Size [m] = sqrt(8*m*9.80665/(PI*1.225*c*v^2))
+A Area [m²] = 2*m*9.80665/(1.225*c*v^2)
+? 0.9032
+|Model rocket height!|Find how high a model rocket flies|model-rocket-altitude
+m Weight without fuel [g] 80; p Fuel [g] 6.2; I Total impulse [N·s] 8.8; t Burn time [s] 1.9; d Body size [mm] 25; c Drag factor 0.6
+: M = (m+p/2)/1000
+: T = I/t
+: k = 0.5*1.225*c*PI*(d/2000)^2
+: q = sqrt((T-M*9.80665)/k)
+: ok = need(T>M*9.80665, "The motor is too weak to lift this rocket.")
+: x = 2*k*q/M
+: v = q*(1-exp(-x*t))/(1+exp(-x*t))
+: a = -M/(2*k)*log((T-M*9.80665-k*v^2)/(T-M*9.80665))
+: b = (m/1000)/(2*k)*log((m/1000*9.80665+k*v^2)/(m/1000*9.80665))
+H Height [m] = a+b
+V Top speed [km/h] = v*3.6
+D Best delay for the parachute [s] = atan(v*sqrt(k/(m/1000*9.80665)))/sqrt(9.80665*k/(m/1000))
+|Aspect ratio of a wing!|Find aspect ratio, average chord and taper of a wing|wing-aspect-ratio mean-aerodynamic-chord
+b Wing span [m] 11; r Chord at the body [m] 1.7; t Chord at the tip [m] 1.2
+A Aspect ratio = b/((r+t)/2)
+S Wing area [m²] = b*(r+t)/2
+c Average chord [m] = 2/3*r*(1+t/r+(t/r)^2)/(1+t/r)
+l Taper = t/r
+? 7.586
+|Paper plane glide ratio!|Find the glide ratio from a throw|glide-angle
+h Throwing height [m] 1.8; d Distance flown [m] 12
+G Glide ratio = d/h
+a Glide angle [°] = deg(atan(h/d))
+? 6.667
+|Hot air balloon lift!|Find the weight a balloon can carry|balloon-lift
+V Balloon size [m³] 2800; h Hot air [°C] 100; a Outside air [°C] 15; p Air pressure [hPa] 1013; w Balloon, basket and fuel [kg] 380
+L Load it can carry [kg] = V*p*100/287.05*(1/(a+273.15)-1/(h+273.15))-w
+T Lift in all [kg] = V*p*100/287.05*(1/(a+273.15)-1/(h+273.15))
+? 401
+|Cost of a flying hour!|Find what an aircraft costs for each hour|aircraft-operating-cost
+f Fuel an hour [US gal/h] 8.5; p Fuel price for a gallon [$] 6; m Upkeep and engine reserve an hour [$] 35; x Fixed cost a year: hangar, insurance [$] 6000; h Hours flown a year 100
+C Cost of an hour [$] = f*p+m+x/h
+Y Cost a year [$] = (f*p+m)*h+x
+? 146
+|Jet lag|Find how many days your body needs after a flight|jet-lag-calculator
+z Time zones crossed 7; d Direction {East:1|West:0.67}
+D Days to feel normal = ceil(z*d)
+t Tip = d===1 ? "Get morning light and go to bed earlier before you fly" : "Get evening light and stay up later before you fly"
+? 7
+@boating-and-marine.boats compass #0c4a6e
+|Boat displacement|Find a boat's weight in water from its size|displacement-tonnage block-coefficient
+L Length at the waterline [m] 9; B Width at the waterline [m] 3; T Depth under water [m] 0.6; c Fullness {Sail boat:0.38|Motor boat:0.5|Canoe:0.42|Cargo ship:0.8|Barge:0.95}; w Water {Sea:1025|Fresh:1000}
+D Weight [t] = L*B*T*c*w/1000
+V Water pushed away [m³] = L*B*T*c
+? 6.31
+|Sail area to displacement!|Find how fast and stable a sail boat is|sail-area-displacement-ratio capsize-ratio comfort-ratio
+S Sail area [ft²] 600; D Displacement [lb] 15000; L Length at the waterline [ft] 30; B Beam [ft] 11.5
+s Sail area ratio = S/(D/64)^(2/3)
+d Weight to length ratio = D/2240/(0.01*L)^3
+c Capsize ratio, under 2 for the open sea = B/(D/64)^(1/3)
+t Kind = band(S/(D/64)^(2/3),[14,"Needs a good wind"],[16,"Steady cruiser"],[20,"Fast cruiser"],["Racer"])
+? 15.79
+|Anchor chain length!|Find how much anchor chain to let out|anchor-scope anchor-rode
+d Water depth [m] 5; b Height of the bow [m] 1.2; t Tide still to rise [m] 1; s Length for each metre of depth {Chain, calm:5|Chain and rope:7|Storm:10}
+L Let out [m] = (d+b+t)*s
+r Boat swings this far around [m] = sqrt(((d+b+t)*s)^2-(d+b+t)^2)
+? 36
+|Outboard motor size!|Find the largest motor for a small boat|boat-horsepower
+L Boat length [ft] 16; w Width at the back [ft] 6; k Boat {Remote steering, 20 in transom:1|Tiller, flat bottom:2|Tiller, other:3}
+: f = round(L*w)
+H Largest motor [hp] = ceil((f<=35 ? 3 : f<=39 ? 5 : f<=42 ? 7.5 : f<=45 ? 10 : f<=52 ? 15 : k===1 ? 2*f-90 : k===2 ? 0.5*f-15 : 0.8*f-25)/5)*5
+? 105
+|Boat capacity|Find how many people a small boat can carry|boat-passenger-capacity
+L Length [ft] 16; w Width [ft] 6
+P People = floor(L*w/15)
+k Load, about [kg] = floor(L*w/15)*68
+? 6
+|Boat fuel use!|Find fuel use and range of a boat|boat-fuel-consumption boat-range
+H Motor power [hp] 150; l Throttle [%] 60; k Fuel {Petrol:0.1|Diesel:0.06}; v Speed [kn] 22; T Tank [US gal] 60
+G Fuel an hour [US gal/h] = H*l/100*k
+R Range with a third kept back [nmi] = T*2/3/(H*l/100*k)*v
+m Miles for each gallon [nmi/US gal] = v/(H*l/100*k)
+? 9
+|Tide height|Find the water height between high and low tide|rule-of-twelfths tide
+h High water [m] 4.8; l Low water [m] 1.2; t Hours after high water 2; T Hours from high to low 6.2
+H Water height [m] = (h+l)/2+(h-l)/2*cos(PI*t/T)
+f Water falls now by [m/h] = (h-l)/2*PI/T*sin(PI*t/T)
+? 3.951
+|Under keel clearance!|Check if your boat clears the bottom|keel-clearance
+c Depth on the chart [m] 1.5; t Tide height now [m] 2.2; d Depth of your boat [m] 2; w Waves [m] 0.4
+C Water under the keel [m] = c+t-d-w/2
+r Result = c+t-d-w/2>=0.5 ? "Safe to pass" : c+t-d-w/2>0 ? "Very close: go slow or wait" : "You will touch the bottom"
+? 1.5
+|Course to steer!|Find the heading that beats the current|tidal-current-heading current-set-and-drift
+c Course to make good [°] 60; v Boat speed [kn] 6; s Current runs towards [°] 150; d Current speed [kn] 1.5
+: a = asin(clamp(d/v*sind(s-c),-1,1))
+H Heading to steer [°] = mod(c-deg(a),360)
+G Speed over the ground [kn] = v*cos(a)+d*cosd(s-c)
+? 45.52
+|Distance to a lighthouse!|Find how far away you can see a light|range-of-lights distance-off
+h Height of the light [m] 40; e Height of your eye [m] 3
+D Distance [nmi] = 2.08*(sqrt(h)+sqrt(e))
+? 16.76
+|Speed, time and distance at sea!|Find any of the three from the other two|60-d-st nautical-speed
+d Distance [nmi] 24; v Speed [kn] 6
+t Time [h] = d/v
+m Time in minutes [min] = d/v*60
+? 4
+|Apparent wind|Find the true wind from a moving boat|true-wind sailing-wind
+a Apparent wind speed [kn] 18; g Apparent wind angle from the bow [°] 40; v Boat speed [kn] 6
+T True wind speed [kn] = sqrt(a^2+v^2-2*a*v*cosd(g))
+A True wind angle from the bow [°] = deg(atan2(a*sind(g),a*cosd(g)-v))
+? 13.94
+|Velocity made good!|Find your real speed towards the wind or a mark|vmg
+v Boat speed [kn] 6.5; a Angle to the wind or mark [°] 42
+V Speed towards it [kn] = v*cosd(a)
+? 4.83
+|Boat trailer weight!|Find the towing weight of a boat|boat-towing-weight tongue-weight
+b Dry boat [kg] 900; m Motor [kg] 180; f Fuel [L] 80; g Gear [kg] 100; t Trailer [kg] 300
+W Weight to tow [kg] = b+m+f*0.74+g+t
+n Weight on the hitch, 7 to 10% [kg] = `${Math.round((b+m+f*0.74+g+t)*0.07)} to ${Math.round((b+m+f*0.74+g+t)*0.1)}`
+? 1539.2
+|Bottom paint for a boat!|Find the paint for a boat's hull|antifouling-paint boat-paint
+L Length at the waterline [m] 9; B Width [m] 3; d Depth under water [m] 0.6; k Hull {Long keel:0.75|Fin keel:0.5|Motor boat:1}; c Coats 2; p Cover of a litre [m²/L] 9
+A Hull area [m²] = L*(B+d)*k
+V Paint [L] = L*(B+d)*k*c/p
+? 24.3
+|Bilge pump size!|Find the water a hole lets in|bilge-pump
+d Hole size [mm] 25; h Depth of the hole under water [m] 0.5
+Q Water in [L/min] = 0.6*PI*(d/2000)^2*sqrt(2*9.80665*h)*60000
+P Pump to buy, twice that [L/h] = 0.6*PI*(d/2000)^2*sqrt(2*9.80665*h)*60000*60*2
+? 55.33
+|Life jacket buoyancy!|Find the lift a person needs to float|pfd-buoyancy
+w Body weight [kg] 80; f Body fat [%] 20
+: b = w*(f/100/0.9+(1-f/100)/1.1)
+F Lift needed [N] = max(50,(w-(b-w*0.05))*9.80665)
+j Life jacket to buy = "50 N near the shore, 100 N on lakes, 150 N at sea"
+|Ship tonnage|Find gross tonnage from a ship's volume|gross-tonnage
+V Closed volume of the ship [m³] 10000
+G Gross tonnage = (0.2+0.02*log10(V))*V
+? 2800
+|Ship stability|Find GM and the righting force of a ship|metacentric-height
+B Width at the waterline [m] 12; T Depth under water [m] 4; G Height of the centre of gravity [m] 4.5; D Weight [t] 1500; a Heel angle [°] 10
+: g = T/2+B^2/(12*T)-G
+M GM [m] = g
+R Righting moment [t·m] = D*g*sind(a)
+t Roll time, side to side and back [s] = g>0 ? 0.8*B/sqrt(g) : NaN
+r Result = g>0.15 ? "Stable" : g>0 ? "Barely stable" : "It tips over"
+! For a box-shaped hull at small angles.
+? 0.5
+|Scuba tank duration!|Find how long a diving tank lasts|scuba-air-consumption sac-rate dive-time
+V Tank [L] 12; p Pressure at the start [bar] 200; r Pressure to keep [bar] 50; s Air you breathe at the surface [L/min] 18; d Depth [m] 18
+t Time [min] = V*(p-r)/(s*(d/10+1))
+a Air used at that depth [L/min] = s*(d/10+1)
+? 35.71
+|Nitrox depth|Find the deepest dive and best mix for nitrox|maximum-operating-depth ead mod
+o Oxygen in the mix [%] 32; p Highest oxygen pressure [bar] {1.4:1.4|1.6:1.6|1.2:1.2}; d Planned depth [m] 30
+D Deepest dive [m] = (p/(o/100)-1)*10
+b Best mix for your depth [%] = min(40,p/(d/10+1)*100)
+e Same nitrogen as air at [m] = max(0,(d+10)*(1-o/100)/0.79-10)
+! For planning only. Dive with training and your own computer.
+? 33.75
+|Diving weight belt!|Find the lead a diver needs|scuba-weight
+w Body weight [kg] 75; s Suit {Swimsuit:0.01|3 mm:0.05|5 mm:0.08|7 mm:0.1|Dry suit:0.12}; e Water {Sea:0|Fresh:-2.5}; t Tank {Steel:0|Aluminium:2}
+L Lead [kg] = max(0,w*s+e+t+(s>0.01 ? 0 : 0.5))
+! A starting point. Check your float at the surface with little air in the tank.
+? 1.25
+|Pressure at a diving depth!|Find pressure and air volume at a depth|dive-pressure water-depth-pressure
+d Depth [m] 20; w Water {Sea:1025|Fresh:1000}
+P Pressure [bar] = 1.01325+w*9.80665*d/1e5
+v Air shrinks to [%] = 1.01325/(1.01325+w*9.80665*d/1e5)*100
+? 3.024
+|Boat propeller speed!|Find boat speed from engine speed and propeller|prop-calculator
+n Engine speed [rpm] 5000; g Gear ratio 2; p Propeller pitch [in] 19; s Slip [%] 12
+V Speed [mph] = n/g*p/1056*(1-s/100)
+k In knots [kn] = n/g*p/1056*(1-s/100)*0.868976
+? 39.58
+@surveying-and-maps.land compass #166534
+|Bearing to azimuth!|Turn a bearing such as N 35 E into an azimuth and back|quadrant-bearing azimuth-to-bearing
+a Azimuth [°] 215
+: m = mod(a,360)
+B Bearing = m<90 ? `N ${num(m)}° E` : m<180 ? `S ${num(180-m)}° E` : m<270 ? `S ${num(m-180)}° W` : `N ${num(360-m)}° W`
+b Back azimuth [°] = mod(a+180,360)
+|Latitude and departure!|Find the north and east parts of a survey line|traverse-line
+L Length [m] 120; a Azimuth [°] 35
+N Latitude, north [m] = L*cosd(a)
+E Departure, east [m] = L*sind(a)
+? 98.3
+|Traverse closure|Find the error of closure of a survey|error-of-closure
+l Lengths [m] #100, 80, 100, 80; a Azimuths [°] #0, 90, 180, 270.05
+: ok = need(l.length===a.length, "Give one azimuth for each length.")
+: n = sum(l.map((x,i)=>x*cosd(a[i])))
+: e = sum(l.map((x,i)=>x*sind(a[i])))
+E Error [m] = sqrt(n^2+e^2)
+p One part in = sum(l)/sqrt(n^2+e^2)
+N Off to the north [m] = n
+D Off to the east [m] = e
+? 0.0698
+|Area from coordinates!|Find the area of land from its corner points|land-area-from-coordinates shoelace-formula
+x East of each corner [m] #0, 40, 50, 10; y North of each corner [m] #0, 5, 45, 40
+: ok = need(x.length===y.length && x.length>2, "Give the same number of east and north values, at least three.")
+A Area [m²] = abs(sum(x.map((v,i)=>v*y[(i+1)%y.length]-x[(i+1)%x.length]*y[i])))/2
+P Boundary length [m] = sum(x.map((v,i)=>sqrt((x[(i+1)%x.length]-v)^2+(y[(i+1)%y.length]-y[i])^2)))
+? 1550
+|Coordinates of a new point!|Find a point from a start, a direction and a distance|bearing-and-distance-to-coordinates
+x East of the start [m] 1000; y North of the start [m] 2000; L Distance [m] 150; a Azimuth [°] 60
+E East of the point [m] = x+L*sind(a)
+N North of the point [m] = y+L*cosd(a)
+? 1129.9
+|Slope distance to flat distance!|Turn a slope distance into a flat one|horizontal-distance slope-distance
+S Slope distance [m] 100; a Angle up or down [°] 8
+H Flat distance [m] = S*cosd(a)
+V Height difference [m] = S*sind(a)
+c Correction [m] = S*(1-cosd(a))
+? 99.03
+|Levelling|Find the height of a point from staff readings|differential-leveling rise-and-fall
+b Height of the known point [m] 100; r Back sights [m] #1.52, 1.8; f Fore sights [m] #0.94, 1.1
+H Height of the last point [m] = b+sum(r)-sum(f)
+d Rise [m] = sum(r)-sum(f)
+? 101.28
+|Height by angle!|Find the height of a building or tree from the ground|height-of-a-building trigonometric-levelling
+d Distance to it [m] 30; a Angle to the top [°] 40; e Height of your eye [m] 1.6
+H Height [m] = d*tand(a)+e
+? 26.77
+|Height from two places!|Find a height when you cannot reach the foot|two-angle-height
+a Near angle [°] 45; b Far angle [°] 30; d Distance between the places [m] 20; e Height of your eye [m] 1.6
+H Height [m] = d*sind(a)*sind(b)/sind(a-b)+e
+x Distance from the near place [m] = d*sind(a)*sind(b)/sind(a-b)/tand(a)
+? 28.92
+|Width of a river!|Find a width you cannot cross with angles|inaccessible-distance
+b Base line along the bank [m] 50; a Angle at one end [°] 80; c Angle at the other end [°] 65
+W Width [m] = b*sind(a)*sind(c)/sind(a+c)
+? 77.8
+|Curvature and refraction!|Find the levelling error over a long sight|earth-curvature-correction
+D Distance [km] 1
+C Error [m] = 0.0673*D^2
+c Curve of the Earth alone [m] = 0.0785*D^2
+? 0.0673
+|Stadia distance|Find distance from a levelling staff|tacheometry stadia
+u Upper hair [m] 1.82; l Lower hair [m] 1.36; a Angle [°] 5; k Constant 100
+H Flat distance [m] = k*(u-l)*cosd(a)^2
+V Height difference [m] = k*(u-l)*sind(2*a)/2
+? 45.65
+|Map scale|Turn a map distance into a real one|map-distance scale-of-a-map
+m Distance on the map [cm] 6; s Map scale 1 to 50000
+R Real distance [km] = m*s/1e5
+c One centimetre is [km] = s/1e5
+? 3
+|Contour interval slope!|Find the slope between two contour lines|contour-slope
+i Height between the lines [m] 10; d Distance on the map [mm] 8; s Map scale 1 to 25000
+S Slope [%] = i/(d/1000*s)*100
+a Angle [°] = deg(atan(i/(d/1000*s)))
+? 5
+|Magnetic to true bearing!|Correct a compass reading|declination-correction magnetic-bearing
+c Compass reading [°] 120; d Declination, east is plus [°] -4; v Compass error on the boat, east is plus [°] 0
+T True bearing [°] = mod(c+d+v,360)
+? 116
+|Tape correction|Correct a tape for heat, pull and sag|tape-temperature-correction
+L Measured length [m] 100; t Temperature [°C] 35; s Tape made for [°C] 20; P Pull [N] 100; p Tape made for a pull of [N] 50; A Tape area [mm²] 6; w Tape weight between supports [N] 1
+: a = L*11.6e-6*(t-s)
+: b = (P-p)*L/(A*200000)
+: c = w^2*L/(24*P^2)
+T Real length [m] = L+a+b-c
+h Heat [mm] = a*1000
+q Pull [mm] = b*1000
+g Sag [mm] = -c*1000
+? 100.02
+|Pace length|Find distance from your steps|pacing step-distance
+n Steps counted 130; r Steps you take in 100 m 125
+D Distance [m] = n/r*100
+s One step [m] = 100/r
+? 104
+|Setback and plot coverage!|Find the area you can build on|plot-coverage building-setback
+w Plot width [m] 15; d Plot depth [m] 25; f Front setback [m] 4; b Back setback [m] 3; s Side setback, each [m] 1.5; F Floors 2
+A Ground you can build on [m²] = max(0,w-2*s)*max(0,d-f-b)
+c Plot covered [%] = max(0,w-2*s)*max(0,d-f-b)/(w*d)*100
+T Floor area in all [m²] = max(0,w-2*s)*max(0,d-f-b)*F
+? 216
+|Divide land into plots!|Find how many plots fit on land|land-subdivision
+A Land area [m²] 20000; r Roads and open space [%] 30; p Plot size [m²] 250
+N Plots = floor(A*(1-r/100)/p)
+? 56
+|Latitude to distance!|Find the length of a degree at your latitude|degree-length longitude-distance
+a Latitude [°] 28; d Degrees 1
+N Degrees of latitude [km] = d*(111.13292-0.55982*cosd(2*a)+0.001175*cosd(4*a))
+E Degrees of longitude [km] = d*(111.41284*cosd(a)-0.0935*cosd(3*a))
+? 110.82
+|Decimal degrees to DMS!|Turn decimal coordinates into degrees, minutes and seconds|dms-converter decimal-degrees
+a Coordinate [°] 28.6139; k It is a {Latitude|Longitude}
+: x = abs(a)
+: s = round(x*3600,2)
+D Degrees, minutes, seconds = `${Math.floor(s/3600)}° ${Math.floor(s%3600/60)}′ ${num(round(s%60,2))}″ ${k==="Latitude" ? (a<0 ? "S" : "N") : a<0 ? "W" : "E"}`
+m Degrees and minutes = `${Math.floor(x)}° ${num(round((x%1)*60,4))}′`
+|Midpoint between two places!|Find the middle of two points on Earth|geographic-midpoint halfway-point
+a Latitude 1 [°] 40.71; b Longitude 1 [°] -74.01; c Latitude 2 [°] 51.51; d Longitude 2 [°] -0.13
+: x = cosd(c)*cosd(d-b)
+: y = cosd(c)*sind(d-b)
+A Latitude [°] = deg(atan2(sind(a)+sind(c),sqrt((cosd(a)+x)^2+y^2)))
+B Longitude [°] = mod(b+deg(atan2(y,cosd(a)+x))+540,360)-180
+? 52.37
+|Rectangle on Earth!|Find the area between two latitudes and longitudes|area-between-latitudes
+a South latitude [°] 28; b North latitude [°] 29; c West longitude [°] 77; d East longitude [°] 78
+A Area [km²] = 6371^2*rad(mod(d-c,360))*(sind(b)-sind(a))
+? 10865

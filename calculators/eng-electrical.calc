@@ -1,0 +1,797 @@
+@electrical-engineering.motors gauge #a16207
+|Motor full load current!|Find the current a motor draws at full load|motor-full-load-amps motor-current
+P Motor power [kW] 7.5; V Voltage [V] 400; e Efficiency [%] 90; f Power factor 0.85; k Supply {Three-phase:1.7320508|Single-phase:1}
+I Full load current [A] = P*1000/(k*V*e/100*f)
+S Starting current, about 6 times [A] = 6*P*1000/(k*V*e/100*f)
+i Input power [kW] = P/(e/100)
+? 14.15
+|Motor speed|Find the speed of an AC motor from its poles and slip|synchronous-speed motor-slip
+f Supply frequency [Hz] 50; p Poles {2:2|4:4|6:6|8:8|10:10|12:12}; n? Real speed [rpm] 2900
+s Synchronous speed [rpm] = 120*f/p
+l Slip [%] = (120*f/p-n)/(120*f/p)*100
+r Rotor frequency [Hz] = (120*f/p-n)/(120*f/p)*f
+? 3000
+|Motor efficiency|Find how much power a motor turns into work
+T Torque at the shaft [N·m] 48; n Speed [rpm] 1450; P Electrical input [kW] 8.2
+e Efficiency [%] = T*n/9549.3/P*100
+o Output [kW] = T*n/9549.3
+l Lost as heat [W] = (P-T*n/9549.3)*1000
+? 88.88
+|Motor starting time!|Find how long a motor takes to reach full speed
+J Inertia of motor and load [kg·m²] 0.5; n Full speed [rpm] 1450; T Average motor torque [N·m] 100; L Load torque [N·m] 40
+t Starting time [s] = J*n*PI/30/(T-L)
+? 1.265
+|Star delta starter|Find currents and torque with a star-delta start|wye-delta-start
+I Full load current [A] 28; k Starting current, times full load 6; T Starting torque, times full torque 2
+L Line current when starting in star [A] = I*k/3
+D Line current when starting in delta [A] = I*k
+t Starting torque in star [%] = T/3*100
+o Overload relay setting [A] = I/sqrt(3)
+? 56
+|Motor cost to run!|Find what a motor costs to run and what a better one saves|motor-running-cost
+P Motor power [kW] 15; l Load [%] 75; e Efficiency now [%] 88; E Efficiency of a new motor [%] 93; h Hours a year 4000; c Price of a kWh [$] 0.15
+C Cost a year [$] = P*l/100/(e/100)*h*c
+S Saved each year [$] = P*l/100*h*c*(100/e-100/E)
+? 7670.5
+|Variable speed drive saving!|Find the power a fan or pump saves at a lower speed|vfd-energy-savings affinity-laws
+P Power at full speed [kW] 11; s New speed [%] 80; h Hours a year 6000; c Price of a kWh [$] 0.15
+S Saved each year [$] = P*(1-(s/100)^3)*h*c
+p Power at the new speed [kW] = P*(s/100)^3
+q Flow [%] = s
+H Pressure [%] = (s/100)^2*100
+? 4831.2
+|DC motor|Find speed, torque and power of a brushed DC motor|dc-motor-speed
+V Voltage [V] 24; I Current [A] 5; R Winding resistance [Ω] 0.6; k Back voltage constant [V per 1000 rpm] 7
+n Speed [rpm] = (V-I*R)/k*1000
+T Torque [N·m] = 9.5493*k/1000*I
+P Power at the shaft [W] = (V-I*R)*I
+e Efficiency [%] = (V-I*R)/V*100
+? 3000
+|Brushless motor Kv!|Find speed, torque and current from the Kv of a brushless motor|kv-rating drone-motor
+k Kv [rpm/V] 1000; V Battery voltage [V] 11.1; I Current [A] 15
+n Speed without load [rpm] = k*V
+T Torque [N·m] = 9.5493/k*I
+P Input power [W] = V*I
+l Speed with load, about [rpm] = k*V*0.8
+? 11100
+|Single phase to three phase!|Size a phase converter for a three-phase motor|phase-converter
+P Motor power [kW] 5.5; V Single-phase voltage [V] 230; e Efficiency [%] 80; f Power factor 0.8
+I Single-phase current [A] = P*1000/(V*e/100*f)
+R Rotary converter size [kW] = P*1.5
+c Cable current with 25% to spare [A] = P*1000/(V*e/100*f)*1.25
+? 37.37
+@electrical-engineering.transformers layers #7c2d12
+|Transformer turns ratio!|Find turns, voltage and current of a transformer|transformer-turns
+p Primary turns 1000; s Secondary turns 50; V Primary voltage [V] 230; I? Secondary current [A] 10
+S Secondary voltage [V] = V*s/p
+r Turns ratio = p/s
+i Primary current [A] = I*s/p
+z Resistance looks this many times larger = (p/s)^2
+? 11.5
+|Transformer losses|Find copper loss, iron loss and efficiency of a transformer|transformer-efficiency
+S Rating [kVA] 100; i Iron loss [W] 300; c Copper loss at full load [W] 1500; l Load [%] 60; f Power factor 0.9
+e Efficiency [%] = S*1000*l/100*f/(S*1000*l/100*f+i+c*(l/100)^2)*100
+L Losses [W] = i+c*(l/100)^2
+b Best efficiency at this load [%] = sqrt(i/c)*100
+? 98.47
+|Transformer fault current!|Find the short-circuit current of a transformer|short-circuit-current transformer-impedance
+S Rating [kVA] 500; V Secondary voltage [V] 400; z Impedance [%] 4; k Supply {Three-phase:1.7320508|Single-phase:1}
+F Short-circuit current [kA] = S/(k*V)/(z/100)
+I Full load current [A] = S*1000/(k*V)
+? 18.04
+|Transformer turns per volt!|Find the core and wire turns to wind a transformer|transformer-winding
+S Power [VA] 100; f Frequency [Hz] 50; B Peak field in the core [T] 1.2; p Primary voltage [V] 230; s Secondary voltage [V] 12
+: A = 1.15*sqrt(S)
+: t = 1/(4.44*f*B*A*1e-4)
+P Primary turns = ceil(p*t)
+Q Secondary turns, 5% more for losses = ceil(s*t*1.05)
+a Core area [cm²] = A
+T Turns for each volt = t
+|Autotransformer|Find the saving of an autotransformer over a normal one
+H High voltage [V] 230; L Low voltage [V] 180; S Load [kVA] 5
+W Winding size needed [kVA] = S*(1-L/H)
+c Copper needed against a normal one [%] = (1-L/H)*100
+? 1.087
+|Transformer regulation|Find how much a transformer's voltage falls under load
+r Resistance drop [%] 1.5; x Reactance drop [%] 3.7; f Power factor 0.85; l Load [%] 100
+V Voltage fall [%] = l/100*(r*f+x*sqrt(1-f^2))
+? 3.224
+|Current transformer|Find the ratio and burden of a current transformer|ct-ratio
+p Primary current [A] 400; s Secondary current {5 A:5|1 A:1}; L Lead length one way [m] 20; q Lead size [mm²] 4; b Meter burden [VA] 1
+B Total burden [VA] = b+s^2*2*L*0.0175/q
+r Ratio = p/s
+? 5.375
+@electrical-engineering.wiring zap #dc2626
+|Conduit fill|Find how many wires fit in a pipe|conduit-size
+D Pipe inside size [mm] 21; d Wire outside size with cover [mm] 3.6; n Wires to fit 6
+: a = (d/D)^2*100
+: m = n===1 ? 53 : n===2 ? 31 : 40
+F Pipe filled [%] = n*a
+N Most wires at 40% = floor(40/a)
+r Result = n*a<=m ? "They fit" : "Too tight: use a bigger pipe"
+L Limit for this number [%] = m
+? 17.63
+|Cable tray fill|Find the tray width for your cables|cable-tray-size
+n Number of cables 20; d Cable size [mm] 18; h Tray depth [mm] 50; f Fill allowed [%] 40; g Room to grow [%] 25
+W Tray width [mm] = n*PI*d^2/4*(1+g/100)/(h*f/100)
+a Cable area [mm²] = n*PI*d^2/4
+? 318.1
+|Cable current rating!|Correct a cable's current for heat and grouping|ampacity cable-derating
+I Rating from the table [A] 57; t Air temperature [°C] 40; r Table temperature [°C] 30; m Hottest the cable may get [°C] 70; n Circuits side by side 3
+: g = [1,0.8,0.7,0.65,0.6,0.57,0.54,0.52,0.5][min(9,max(1,round(n)))-1]
+: h = sqrt((m-t)/(m-r))
+A Safe current [A] = I*h*g
+H Heat factor = h
+G Grouping factor = g
+? 34.55
+|Cable size for a motor!|Find the copper wire area for a current and length|cable-sizing cable-size
+I Current [A] 32; L Length one way [m] 40; V Voltage [V] 230; d Voltage drop allowed [%] 3; k Supply {Single-phase:2|Three-phase:1.7320508}; f Power factor 1
+: a = k*L*I*0.0225*f/(V*d/100)
+: s = [1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300]
+A Area for the voltage drop [mm²] = a
+S Next standard size [mm²] = s.find(x=>x>=a)||300
+v Drop with that size [%] = k*L*I*0.0225*f/(s.find(x=>x>=a)||300)/V*100
+! Check the cable's current rating as well. An electrician should confirm the size.
+? 8.348
+|Earth wire size!|Find the protective earth wire for a fault current|grounding-conductor-size adiabatic-equation
+I Fault current [A] 2000; t Time to switch off [s] 0.2; k Wire {Copper in plastic, 115:115|Copper in rubber, 143:143|Aluminium in plastic, 76:76|Bare copper, 159:159}
+S Smallest area [mm²] = sqrt(I^2*t)/k
+n Next standard size [mm²] = [1.5,2.5,4,6,10,16,25,35,50,70,95,120,150].find(x=>x>=sqrt(I^2*t)/k)||185
+? 7.778
+|Earth rod resistance!|Find the resistance of a ground rod|ground-rod-resistance grounding
+r Soil resistivity [Ω·m] 100; L Rod length [m] 2.4; d Rod size [mm] 16; n Rods 1; s Distance between rods [m] 5
+: R = r/(2*PI*L)*(log(8*L/(d/1000))-1)
+E Resistance [Ω] = n===1 ? R : R/n*(1+(r/(2*PI*R*s))*(n===2 ? 1 : 1.66))
+o One rod [Ω] = R
+? 40.38
+|Soil resistivity|Find soil resistivity from a four-pin test|wenner-method
+R Meter reading [Ω] 5; a Distance between pins [m] 3
+p Soil resistivity [Ω·m] = 2*PI*a*R
+k Kind of soil = band(2*PI*a*R,[50,"Wet clay or salty soil"],[200,"Clay or farm soil"],[1000,"Sand"],["Gravel or rock"])
+? 94.25
+|Home electrical load!|Add up the load of a home to size its supply|electrical-load panel-size service-size
+A Floor area [m²] 150; c Cooker [kW] 8; w Water heater [kW] 4.5; d Dryer [kW] 5; h Heating or cooling [kW] 7; v? Car charger [kW] 7.4; V Voltage [V] 240
+: g = A*32.3+4500
+: x = g+(c+w+d)*1000
+: L = min(x,10000)+max(0,x-10000)*0.4+h*1000+v*1250
+I Current [A] = L/V
+P Load after the usual cuts [kW] = L/1000
+T All added up [kW] = (x+h*1000+v*1000)/1000
+! The US optional method. Your own rules may differ, so ask an electrician.
+|Demand factor|Find demand, load and diversity factors|load-factor diversity-factor
+m Highest demand [kW] 80; c All loads added up [kW] 200; E Energy in the period [kWh] 28800; h Hours in the period 720; s? Highest demands of each part added [kW] 100
+D Demand factor [%] = m/c*100
+L Load factor [%] = E/(m*h)*100
+v Diversity factor = s/m
+? 40
+|EV charger installation!|Find the charger breaker, wire and time to charge|ev-charger-size ev-charger-breaker
+P Charger power [kW] 7.4; V Voltage [V] 230; b Battery to fill [kWh] 45; k Supply {Single-phase:1|Three-phase:1.7320508}
+I Charging current [A] = P*1000/(V*k)
+B Breaker, 25% higher [A] = [16,20,25,32,40,50,63,80,100].find(x=>x>=P*1000/(V*k)*1.25)||125
+t Time to charge [h] = b/(P*0.9)
+? 32.17
+|Lighting circuit load!|Find how many lights fit on a circuit|lights-per-circuit
+B Breaker [A] 10; V Voltage [V] 230; w Power of each light [W] 9; f Power factor 0.5
+n Lights on the circuit = floor(B*0.8*V*f/w)
+W Power in all [W] = floor(B*0.8*V*f/w)*w
+! LED lamps draw more current than their watts suggest, so the power factor matters.
+? 102
+|Socket circuit load!|Check if your appliances overload a circuit|circuit-overload circuit-load
+w Power of each appliance [W] #2000, 900, 150; V Voltage [V] 230; B Breaker [A] 16
+I Current [A] = sum(w)/V
+u Circuit used [%] = sum(w)/V/B*100
+r Result = sum(w)/V>B ? "Overloaded: the breaker will trip" : sum(w)/V>0.8*B ? "Too much for hours on end" : "Fine"
+? 13.26
+|Cable fault distance!|Find how far away a cable fault is|murray-loop-test tdr
+v Speed of the pulse in the cable [%] 66; t Time until it comes back [µs] 2
+d Distance to the fault [m] = v/100*299.792458*t/2
+? 197.9
+|Lightning protection|Find the area a lightning rod protects|rolling-sphere lightning-rod
+h Rod height [m] 10; R Protection class {I:20|II:30|III:45|IV:60}
+r Radius protected at the ground [m] = h>=R ? R : sqrt(2*R*h-h^2)
+A Ground area protected [m²] = PI*(h>=R ? R : sqrt(2*R*h-h^2))^2
+? 17.32
+|Arc flash boundary!|Find a first estimate of the arc flash distance|arc-flash
+V Voltage between phases [V] 400; I Fault current [kA] 20; t Time to switch off [s] 0.2
+D Safe distance without protection [m] = sqrt(2.65*1.732*V*I*1000/1e6*t)*0.3048
+P Fault power [MVA] = 1.732*V*I*1000/1e6
+! Ralph Lee's method, which gives a high value. A real study by an engineer is needed before live work.
+? 0.826
+|Insulation resistance|Find the smallest safe insulation reading for a motor|megger-test
+V Rated voltage [kV] 0.4; R Your reading [MΩ] 50; t Winding temperature [°C] 25
+: r = R*0.5^((40-t)/10)
+C Reading corrected to 40 °C [MΩ] = r
+m Smallest allowed [MΩ] = V+1
+k Result = r>=V+1 ? "Good" : "Too low: dry or repair the winding"
+? 17.68
+|Busbar size|Find the current a copper or aluminium bar can carry|busbar-ampacity
+w Width [mm] 40; t Thickness [mm] 5; m Metal {Copper:1.6|Aluminium:1.0}; n Bars for each phase 1
+I Current [A] = m*w*t*n
+W Weight [kg/m] = w*t*n*(m===1.6 ? 8.96 : 2.7)/1000
+! A safe rule of thumb for bars in open air: 1.6 A/mm² for copper and 1.0 A/mm² for aluminium.
+? 320
+@electrical-engineering.power zap #0369a1
+|Power factor correction|Find the capacitor bank that fixes a low power factor|capacitor-bank kvar
+P Load [kW] 100; a Power factor now 0.75; b Power factor wanted 0.95; V Voltage [V] 400; f Frequency [Hz] 50
+: q = P*(tan(acos(a))-tan(acos(b)))
+Q Capacitor bank [kvar] = q
+C Each capacitor, joined in delta [µF] = q*1000/(3*2*PI*f*V^2)*1e6
+s Load on the supply falls by [kVA] = P/a-P/b
+? 55.32
+|Apparent power|Turn real, reactive and apparent power into each other|kw-to-kva kva-to-kw reactive-power power-triangle
+P Real power [kW] 80; f Power factor 0.8
+S Apparent power [kVA] = P/f
+Q Reactive power [kvar] = P*tan(acos(f))
+a Phase angle [°] = deg(acos(f))
+? 100
+|kW to amps!|Find the current of a load in kilowatts|kilowatts-to-amps
+P Power [kW] 10; V Voltage [V] 230; k Supply {Single-phase:1|Three-phase:1.7320508|DC:1.0000001}; f Power factor 1
+I Current [A] = P*1000/(V*k*f)
+? 43.48
+|Amps to kW!|Find the power from current and voltage|amps-to-kilowatts amps-to-watts
+I Current [A] 20; V Voltage [V] 230; k Supply {Single-phase:1|Three-phase:1.7320508|DC:1.0000001}; f Power factor 1
+P Power [kW] = I*V*k*f/1000
+? 4.6
+|Line to phase voltage!|Turn line voltage into phase voltage in star and delta|phase-voltage line-voltage
+L Line voltage [V] 400; I Line current [A] 20; k Joined in {Star|Delta}
+V Phase voltage [V] = k==="Star" ? L/sqrt(3) : L
+i Phase current [A] = k==="Star" ? I : I/sqrt(3)
+S Apparent power [kVA] = sqrt(3)*L*I/1000
+? 230.94
+|Neutral current|Find the current in the neutral wire of an uneven load
+a Phase A [A] 30; b Phase B [A] 20; c Phase C [A] 10; h? Third harmonic in each phase [%] 0
+N Neutral current [A] = sqrt(a^2+b^2+c^2-a*b-b*c-c*a+(3*h/100*(a+b+c)/3)^2)
+u Unbalance [%] = max(abs(a-(a+b+c)/3),abs(b-(a+b+c)/3),abs(c-(a+b+c)/3))/((a+b+c)/3)*100
+? 17.32
+|Voltage unbalance|Find the voltage unbalance of a three-phase supply
+a Voltage AB [V] 400; b Voltage BC [V] 392; c Voltage CA [V] 405
+: m = (a+b+c)/3
+U Unbalance [%] = max(abs(a-m),abs(b-m),abs(c-m))/m*100
+t Motor gets hotter by [%] = 2*(max(abs(a-m),abs(b-m),abs(c-m))/m*100)^2
+r Result = max(abs(a-m),abs(b-m),abs(c-m))/m*100<=1 ? "Good" : max(abs(a-m),abs(b-m),abs(c-m))/m*100<=2 ? "Fair" : "Too high for motors"
+? 1.754
+|Per unit|Turn electrical values into per unit values|per-unit-system
+S Base power [MVA] 100; V Base voltage [kV] 132; Z Impedance [Ω] 20
+p Per unit impedance = Z/(V^2/S)
+B Base impedance [Ω] = V^2/S
+I Base current [A] = S*1e6/(sqrt(3)*V*1000)
+? 0.1148
+|Transmission line loss!|Find the power lost in a power line|power-line-loss line-loss
+P Power sent [MW] 50; V Voltage [kV] 132; f Power factor 0.95; R Resistance for each km [Ω/km] 0.1; L Length [km] 80
+: I = P*1e6/(sqrt(3)*V*1000*f)
+W Power lost [MW] = 3*I^2*R*L/1e6
+p Lost [%] = 3*I^2*R*L/1e6/P*100
+A Current [A] = I
+? 1.273
+|Power line sag|Find how much an overhead line hangs down
+w Weight of a metre [kg/m] 1.2; L Distance between poles [m] 200; T Pull in the line [kN] 20
+s Sag [m] = w*9.80665*L^2/(8*T*1000)
+l Line length [m] = L+8*(w*9.80665*L^2/(8*T*1000))^2/(3*L)
+? 2.942
+|UPS runtime|Find how long a UPS keeps your devices on|ups-battery-backup ups-size
+W Load [W] 300; V Battery voltage [V] 12; A Battery size [Ah] 9; n Batteries 2; e Efficiency [%] 85; d Battery used [%] 80
+t Runtime [min] = V*A*n*e/100*d/100/W*60
+S UPS size with 25% to spare [VA] = W/0.7*1.25
+? 29.38
+|Inverter size|Find the inverter and battery for your appliances|inverter-battery
+w Appliances running [W] #150, 60, 400; s Biggest starting surge [W] 1200; h Hours of backup 4; V Battery voltage [V] 12; d Battery used [%] 50; e Inverter efficiency [%] 90
+B Battery size [Ah] = sum(w)*h/(V*d/100*e/100)
+I Inverter size [W] = max(sum(w)*1.25,s)
+C Current from the battery [A] = sum(w)/(V*e/100)
+? 451.9
+|Generator fuel use!|Find how much fuel a generator burns|generator-fuel-consumption generator-run-time
+P Generator size [kW] 10; l Load [%] 50; k Fuel {Diesel:0.27|Petrol:0.45|Propane:0.6}; T Tank [L] 40; p Fuel price for a litre [$] 1.2
+F Fuel an hour [L/h] = k*P*(0.25+0.75*l/100)
+t Runs for [h] = T/(k*P*(0.25+0.75*l/100))
+c Cost of a kWh [$] = k*P*(0.25+0.75*l/100)*p/(P*l/100)
+? 1.6875
+|Electricity bill|Work out an electricity bill with steps and fixed charges|power-bill
+u Units used [kWh] 350; a First step, units 100; p Price in the first step [$] 0.1; q Price above it [$] 0.18; f Fixed charge [$] 8; t Tax [%] 5
+B Bill [$] = (min(u,a)*p+max(0,u-a)*q+f)*(1+t/100)
+v Average price of a unit [$] = (min(u,a)*p+max(0,u-a)*q+f)*(1+t/100)/u
+? 66.15
+|Standby power cost!|Find what devices cost while they do nothing|vampire-power phantom-load
+w Standby power of each device [W] #5, 3, 12, 1; h Hours a day on standby 20; c Price of a kWh [$] 0.15
+C Cost a year [$] = sum(w)*h*365/1000*c
+E Energy a year [kWh] = sum(w)*h*365/1000
+? 22.995
+|Off-peak charging|Find what you save by using power at night|time-of-use
+E Energy moved to the night a day [kWh] 8; d Day price [$] 0.28; n Night price [$] 0.12
+S Saved a year [$] = E*(d-n)*365
+m Saved a month [$] = E*(d-n)*365/12
+? 467.2
+|Meter reading to cost!|Turn two electricity meter readings into a cost|electricity-meter
+a First reading [kWh] 45210; b Last reading [kWh] 45532; d Days between them 30; p Price of a kWh [$] 0.15
+C Cost [$] = (b-a)*p
+U Units used [kWh] = b-a
+D Each day [kWh] = (b-a)/d
+m Average power [W] = (b-a)/d/24*1000
+? 48.3
+|Meter constant power!|Find the power a home uses from meter blinks|meter-pulse-power
+k Blinks for each kWh 1000; n Blinks counted 10; t Time [s] 24
+P Power [W] = n/k*3600/t*1000
+? 1500
+@electrical-engineering.solar flame #ea580c
+|Off-grid solar system!|Size panels, battery and controller for a home without a grid|off-grid-solar solar-battery-size
+E Energy a day [kWh] 5; s Sun hours a day 4.5; d Days without sun 2; V Battery voltage {48:48|24:24|12:12}; u Battery used [%] 80; e System efficiency [%] 80
+P Panels [kW] = E/(s*e/100)
+B Battery [Ah] = E*1000*d/(V*u/100)
+C Charge controller [A] = E/(s*e/100)*1000/V*1.25
+k Battery [kWh] = E*d/(u/100)
+? 1.389
+|Solar string size!|Find how many panels fit in a row on an inverter|solar-panel-string string-size
+v Open voltage of a panel [V] 41; w Working voltage of a panel [V] 34; t Coldest day [°C] -10; h Hottest cell [°C] 70; c Voltage change [%/°C] -0.27; M Highest inverter voltage [V] 600; m Lowest inverter voltage [V] 200
+: a = v*(1+c/100*(t-25))
+: b = w*(1+c/100*(h-25))
+X Most panels in a row = floor(M/a)
+N Fewest panels in a row = ceil(m/b)
+A Panel voltage on the coldest day [V] = a
+B Panel voltage on the hottest day [V] = b
+? 13
+|Solar panel tilt!|Find the best angle for solar panels|solar-panel-angle
+L Latitude [°] 28; k Season {All year:0|Winter:1|Summer:2|Spring and autumn:3}
+: a = abs(L)
+T Tilt from flat [°] = k===0 ? (a<25 ? a*0.87 : a*0.76+3.1) : k===1 ? a*0.9+29 : k===2 ? max(0,a*0.9-23.5) : a*0.98-2.3
+f Face = L>=0 ? "South" : "North"
+? 24.38
+|Solar panel output!|Find the energy solar panels make in a day and a year|solar-energy-output solar-production
+P Panels [kW] 5; s Sun hours a day 4.5; l Losses [%] 20; c Price of a kWh [$] 0.15
+D Energy a day [kWh] = P*s*(1-l/100)
+Y Energy a year [kWh] = P*s*(1-l/100)*365
+v Worth a year [$] = P*s*(1-l/100)*365*c
+r CO₂ kept out of the air a year [kg] = P*s*(1-l/100)*365*0.4
+? 18
+|Solar payback|Find when solar panels have paid for themselves|solar-payback-period solar-roi solar-savings
+C Cost of the system [$] 9000; g Grants and tax credits [$] 1500; E Energy a year [kWh] 6500; p Price of a kWh [$] 0.15; r Price goes up each year [%] 3; d Panels get weaker each year [%] 0.5
+: q = (1+r/100)*(1-d/100)
+: n = q===1 ? (C-g)/(E*p) : log(1+(C-g)*(q-1)/(E*p))/log(q)
+Y Years to pay back = n
+S Saved in 25 years [$] = E*p*(q===1 ? 25 : (q^25-1)/(q-1))-(C-g)
+|Solar panel row spacing!|Find the gap between rows so they don't shade each other|solar-row-spacing solar-shading
+L Panel length up the slope [m] 2; t Tilt [°] 25; a Latitude [°] 28; h Hours from noon without shade 3
+: s = asin(sind(a)*sind(-23.45)+cosd(a)*cosd(23.45)*cosd(15*h))
+: z = asin(clamp(cosd(23.45)*sind(15*h)/cos(s),-1,1))
+g Gap between the rows [m] = L*sind(t)/tan(s)*cos(z)
+p Row to row [m] = L*sind(t)/tan(s)*cos(z)+L*cosd(t)
+e Sun height at that time [°] = deg(s)
+|Solar water pump!|Size solar panels for a water pump|solar-pump
+Q Water a day [m³] 20; H Lift height [m] 40; s Sun hours a day 5; e Pump and motor efficiency [%] 45
+P Panels [W] = Q*1000*9.80665*H/(3600*s)/(e/100)*1.25
+E Energy a day [kWh] = Q*1000*9.80665*H/3.6e6/(e/100)
+? 1210.7
+|Solar water heater!|Size a solar water heater for a family|solar-hot-water
+n People 4; w Hot water for each [L] 50; a Cold water [°C] 18; b Hot water [°C] 55; s Sun a day [kWh/m²] 5; e Collector efficiency [%] 50
+A Collector area [m²] = n*w*4.186*(b-a)/3600/(s*e/100)
+T Tank [L] = n*w*1.2
+E Heat a day [kWh] = n*w*4.186*(b-a)/3600
+? 3.442
+|Battery pack|Find voltage, capacity and energy of a battery pack|battery-pack-size series-parallel-battery 18650-battery
+s Cells in series 13; p Rows in parallel 4; V Cell voltage [V] 3.6; A Cell capacity [Ah] 3; I Most current of a cell [A] 10
+E Energy [Wh] = s*V*p*A
+v Pack voltage [V] = s*V
+c Pack capacity [Ah] = p*A
+i Most current [A] = p*I
+n Cells = s*p
+? 561.6
+|Battery C rate!|Turn a C rate into current and time|c-rate
+A Capacity [Ah] 5; c C rate 2
+I Current [A] = A*c
+t Time to empty [min] = 60/c
+? 10
+|Peukert battery runtime!|Find how long a lead battery really lasts|peukert-law
+C Capacity [Ah] 100; h Hours the capacity is given for 20; I Current [A] 20; k Peukert number 1.2
+t Runtime [h] = h*(C/(I*h))^k
+e Capacity you really get [Ah] = I*h*(C/(I*h))^k
+? 3.789
+|Battery state of charge!|Read a 12 V lead or lithium battery from its voltage|battery-percentage battery-voltage-chart
+V Resting voltage [V] 12.4; k Battery {Lead acid|Lithium LiFePO₄}
+P Charge [%] = k==="Lead acid" ? lerp(V,[[11.8,0],[12,25],[12.2,50],[12.4,75],[12.7,100]]) : lerp(V,[[10,0],[12,9],[12.8,17],[13,30],[13.1,40],[13.15,50],[13.2,70],[13.3,90],[13.4,99],[14.6,100]])
+! Measure after the battery has rested for a few hours.
+? 75
+|Battery cost per kWh!|Compare batteries by the real price of stored energy|battery-cost
+P Price [$] 900; E Capacity [kWh] 5.12; c Cycles it lasts 6000; d Battery used [%] 90; e Efficiency [%] 95
+C Cost of each kWh over its life [$] = P/(E*d/100*c*e/100)
+k Price for each kWh of size [$] = P/E
+? 0.0343
+@electronics.circuits layers #334155
+|Voltage follower and summing amplifier!|Find the output of a summing op-amp|summing-amplifier
+v Input voltages [V] #1, 0.5, 0.2; r Input resistors [kΩ] #10, 10, 5; f Feedback resistor [kΩ] 20
+: ok = need(v.length===r.length, "Give one resistor for each input voltage.")
+O Output [V] = -f*sum(v.map((x,i)=>x/r[i]))
+? -3.8
+|Differential amplifier|Find the output of an op-amp that subtracts two voltages|instrumentation-amplifier
+a Voltage at the minus side [V] 2; b Voltage at the plus side [V] 2.5; r Input resistors [kΩ] 10; f Feedback resistors [kΩ] 100
+O Output [V] = (b-a)*f/r
+G Gain = f/r
+? 5
+|Schmitt trigger|Find the switching voltages of a comparator with feedback|comparator-hysteresis
+H Highest output [V] 5; L Lowest output [V] 0; R Reference voltage [V] 2.5; a Input resistor [kΩ] 10; f Feedback resistor [kΩ] 100
+U Switches on at [V] = R*(1+a/f)-L*a/f
+D Switches off at [V] = R*(1+a/f)-H*a/f
+h Gap between them [V] = (H-L)*a/f
+? 2.75
+|555 one-shot timer!|Find the pulse time of a 555 timer|555-monostable
+R Resistor [kΩ] 100; C Capacitor [µF] 10
+t Pulse time [s] = 1.0986*R*1000*C*1e-6
+? 1.0986
+|Zener diode regulator!|Find the resistor and power of a Zener circuit|zener-diode
+i Lowest input voltage [V] 11; m Highest input voltage [V] 14; z Zener voltage [V] 5.1; I Load current [A] 0.02; k Current kept in the Zener [A] 0.005
+R Series resistor [Ω] = (i-z)/(I+k)
+W Resistor power [W] = (m-z)^2/((i-z)/(I+k))
+P Zener power without load [W] = z*(m-z)/((i-z)/(I+k))
+? 236
+|Transistor as a switch!|Find the base resistor to switch a load|transistor-base-resistor transistor-switch
+V Control voltage [V] 5; I Load current [A] 0.2; h Transistor gain 100; o Safety factor 3; b Base voltage [V] 0.7
+R Base resistor [Ω] = (V-b)/(I/h*o)
+B Base current [mA] = I/h*o*1000
+? 716.7
+|MOSFET power loss!|Find the heat a switching MOSFET makes|mosfet-loss
+I Current [A] 10; R On resistance [mΩ] 10; D Time on [%] 50; V Voltage [V] 24; f Switching frequency [kHz] 100; t Rise and fall time [ns] 50; q Gate charge [nC] 40; g Gate voltage [V] 10
+P Heat in all [W] = I^2*R/1000*D/100+0.5*V*I*t*1e-9*f*1000+q*1e-9*g*f*1000
+c While on [W] = I^2*R/1000*D/100
+s While switching [W] = 0.5*V*I*t*1e-9*f*1000
+? 1.14
+|Heat sink|Find the heat sink a power part needs|heatsink thermal-resistance-junction
+P Heat [W] 10; j Hottest chip temperature [°C] 125; a Air temperature [°C] 40; c Chip to case [°C/W] 1.5; s Case to heat sink [°C/W] 0.5
+R Heat sink must be under [°C/W] = (j-a)/P-c-s
+k Case temperature [°C] = j-P*c
+? 6.5
+|Smoothing capacitor|Find the capacitor for a rectifier's ripple|ripple-voltage filter-capacitor
+I Load current [A] 1; f Mains frequency [Hz] 50; r Ripple allowed [V] 1; k Rectifier {Bridge:2|Single diode:1}
+C Capacitor [µF] = I/(k*f*r)*1e6
+? 10000
+|Linear regulator heat!|Find the heat and efficiency of a voltage regulator|ldo voltage-regulator
+i Input voltage [V] 12; o Output voltage [V] 5; I Current [A] 0.5; r Chip to air [°C/W] 50; a Air temperature [°C] 25
+P Heat [W] = (i-o)*I
+e Efficiency [%] = o/i*100
+T Chip temperature without a heat sink [°C] = a+(i-o)*I*r
+? 3.5
+|ADC resolution|Find the step size and reading of an analogue input|adc
+b Bits 10; V Reference voltage [V] 5; v Input voltage [V] 1.65
+s Step [mV] = V/2^b*1000
+n Reading = floor(min(2^b-1,v/V*2^b))
+q Best signal to noise [dB] = 6.02*b+1.76
+? 4.883
+|DAC output voltage!|Find the voltage for a digital value|dac
+b Bits 8; V Reference voltage [V] 3.3; n Value 128
+O Output [V] = V*n/2^b
+? 1.65
+|PWM voltage|Find the average voltage and power of a PWM signal|pwm
+V Supply voltage [V] 12; D Time on [%] 40; R? Load resistance [Ω] 10; f Frequency [kHz] 20
+A Average voltage [V] = V*D/100
+r RMS voltage [V] = V*sqrt(D/100)
+P Power in the load [W] = V^2*D/100/R
+t Time on in each cycle [µs] = 1000/f*D/100
+? 4.8
+|Current shunt|Find a shunt resistor to measure current|shunt-resistor
+I Full current [A] 50; v Voltage at full current [mV] 75
+R Shunt [mΩ] = v/I
+P Heat at full current [W] = v/1000*I
+? 1.5
+|Thermistor|Turn a thermistor's resistance into a temperature|ntc-thermistor thermistor-temperature
+R Resistance now [kΩ] 5; r Resistance at 25 °C [kΩ] 10; B Beta value 3950
+T Temperature [°C] = 1/(1/298.15+log(R/r)/B)-273.15
+? 41.46
+|RTD temperature|Turn a Pt100 or Pt1000 resistance into a temperature|pt100 pt1000
+R Resistance [Ω] 119.4; k Sensor {Pt100:100|Pt1000:1000}
+T Temperature [°C] = (-0.0039083+sqrt(0.0039083^2+4*0.0000005775*(1-R/k)))/(-2*0.0000005775)
+! Exact above 0 °C. Below that it stays within about half a degree down to −50 °C.
+? 50
+|Thermocouple|Turn a type K voltage into a temperature|thermocouple-type-k
+v Voltage [mV] 4.096; c Temperature at the meter end [°C] 0
+T Temperature [°C] = c+lerp(v,[[-5.891,-200],[-3.554,-100],[0,0],[2.023,50],[4.096,100],[8.138,200],[12.209,300],[16.397,400],[20.644,500],[24.905,600],[29.129,700],[33.275,800],[37.326,900],[41.276,1000],[45.119,1100],[48.838,1200],[52.41,1300]])
+! Read from the standard type K table, straight between its points.
+? 100
+|Strain gauge|Find strain from a bridge voltage|strain-gauge-bridge load-cell
+E Supply voltage [V] 5; v Bridge output [mV] 2.5; g Gauge factor 2; k Bridge {One gauge:4|Two gauges:2|Four gauges:1}
+e Strain [µε] = k*v/1000/(E*g)*1e6
+s Stress in steel [MPa] = k*v/1000/(E*g)*206000
+? 1000
+|4-20 mA signal!|Turn a loop current into a reading and back|4-20ma current-loop
+i Current [mA] 12; a Reading at 4 mA 0; b Reading at 20 mA 100; R? Resistor [Ω] 250
+x Reading = a+(i-4)/16*(b-a)
+p Share of the range [%] = (i-4)/16*100
+V Voltage over the resistor [V] = i/1000*R
+? 50
+|Crystal load capacitor!|Find the two capacitors for a crystal|crystal-oscillator-capacitor
+L Load capacitance of the crystal [pF] 18; s Stray capacitance [pF] 5
+C Each capacitor [pF] = 2*(L-s)
+? 26
+|I2C pull-up resistor!|Find the pull-up resistors for an I²C bus|i2c-pull-up
+V Supply voltage [V] 3.3; C Bus capacitance [pF] 200; m Speed {100 kHz:1000|400 kHz:300|1 MHz:120}
+M Largest resistor [kΩ] = m*1e-9/(0.8473*C*1e-12)/1000
+n Smallest resistor [kΩ] = (V-0.4)/(m===120 ? 0.02 : 0.003)/1000
+? 5.901
+|Sallen-Key filter!|Find the cutoff and quality of a second-order filter|active-filter second-order-filter
+a R1 [kΩ] 10; b R2 [kΩ] 10; c C1, feedback [nF] 22; d C2, to ground [nF] 11
+f Cutoff frequency [Hz] = 1/(2*PI*sqrt(a*b*c*d)*1e-6)
+Q Quality factor = sqrt(a*b*c*d)/(d*(a+b))
+t Shape = band(sqrt(a*b*c*d)/(d*(a+b)),[0.7,"Soft"],[0.715,"Flat, Butterworth"],["Peaks before the cutoff"])
+? 1023.1
+|Band-pass filter|Find centre, width and quality of an RLC filter|band-stop-filter rlc-filter
+R Resistor [Ω] 50; L Coil [mH] 1; C Capacitor [nF] 100; k Joined in {Series|Parallel}
+f Centre frequency [kHz] = 1/(2*PI*sqrt(L*1e-3*C*1e-9))/1000
+Q Quality factor = k==="Series" ? sqrt(L*1e-3/(C*1e-9))/R : R/sqrt(L*1e-3/(C*1e-9))
+b Bandwidth [kHz] = k==="Series" ? R/(2*PI*L*1e-3)/1000 : 1/(2*PI*R*C*1e-9)/1000
+? 15.915
+|RL circuit|Find the time constant and current of a coil and resistor|rl-time-constant
+V Voltage [V] 12; R Resistance [Ω] 10; L Coil [mH] 100; t Time [ms] 10
+c Time constant [ms] = L/R
+i Current then [A] = V/R*(1-exp(-t/(L/R)))
+m Final current [A] = V/R
+E Energy in the coil at the end [J] = 0.5*L/1000*(V/R)^2
+? 10
+|Snubber|Find the RC snubber for a switch or relay|rc-snubber
+I Current switched off [A] 1; V Voltage [V] 230; r Voltage may rise at [V/µs] 10
+C Capacitor [nF] = I/r*1000
+R Resistor [Ω] = V/(10*I^(1+50/V))
+? 100
+|Resistor for an LED strip or array!|Find rows and resistors for many LEDs|led-array led-series-parallel
+V Supply voltage [V] 12; f LED voltage [V] 3.2; i LED current [mA] 20; n LEDs 12
+: s = floor((V-1)/f)
+: ok = need(s>0, "The supply voltage is too low for these LEDs.")
+r Resistor for each row [Ω] = (V-s*f)/(i/1000)
+S LEDs in each row = s
+p Rows = ceil(n/s)
+I Current in all [mA] = ceil(n/s)*i
+W Heat in each resistor [mW] = (V-s*f)*i
+? 120
+|LED strip power supply!|Find the power supply for an LED strip|led-strip
+L Strip length [m] 5; w Power of a metre [W/m] 14.4; V Voltage {12:12|24:24|5:5}
+P Power supply with 20% to spare [W] = L*w*1.2
+I Current [A] = L*w/V
+? 86.4
+|Potentiometer divider!|Find the output of a potentiometer with a load|potentiometer
+V Supply [V] 10; R Potentiometer [kΩ] 10; x Turned to [%] 50; L Load [kΩ] 10
+: a = R*x/100
+: b = R-a
+O Output [V] = V*(a*L/(a+L))/(a*L/(a+L)+b)
+n Output without a load [V] = V*x/100
+? 4
+|Relay coil|Find the current and driver of a relay coil|relay-coil-current
+V Coil voltage [V] 12; R Coil resistance [Ω] 270
+I Coil current [mA] = V/R*1000
+P Coil power [mW] = V^2/R*1000
+? 44.44
+|SMD resistor code!|Read the code printed on a small resistor|smd-code resistor-code-smd
+c Code on the resistor "4702"
+: s = String(c).trim().toUpperCase()
+: e = [100,102,105,107,110,113,115,118,121,124,127,130,133,137,140,143,147,150,154,158,162,165,169,174,178,182,187,191,196,200,205,210,215,221,226,232,237,243,249,255,261,267,274,280,287,294,301,309,316,324,332,340,348,357,365,374,383,392,402,412,422,432,442,453,464,475,487,499,511,523,536,549,562,576,590,604,619,634,649,665,681,698,715,732,750,768,787,806,825,845,866,887,909,931,953,976]
+: q = /^\d*R\d*$/.test(s) ? Number(s.replace("R",".")) : /^\d{3,4}$/.test(s) ? Number(s.slice(0,-1))*10^Number(s.slice(-1)) : /^\d\d[ZYRXSABHCDEF]$/.test(s) ? e[Number(s.slice(0,2))-1]*({Z:0.001,Y:0.01,R:0.01,X:0.1,S:0.1,A:1,B:10,H:10,C:100,D:1000,E:10000,F:100000})[s[2]] : NaN
+: ok = need(q>=0, "Enter a code such as 472, 4702, 4R7 or 01C.")
+R Resistance [Ω] = q
+t Tolerance = /^\d{3}$/.test(s) ? "5%" : "1%"
+? 47000
+|Capacitor code!|Read the three-digit code on a capacitor|capacitor-code-decoder ceramic-capacitor-code
+c Code on the capacitor "104"
+: s = String(c).trim()
+: ok = need(/^\d{2,3}$/.test(s), "Enter two or three digits, such as 104.")
+: p = s.length===2 ? Number(s) : Number(s.slice(0,2))*10^(s[2]==="9" ? -1 : s[2]==="8" ? -2 : Number(s[2]))
+P Capacitance [pF] = p
+N In nanofarads [nF] = p/1000
+U In microfarads [µF] = p/1e6
+? 100000
+|Standard resistor value!|Find the closest E12, E24 or E96 resistor|e12-e24-resistor nearest-resistor
+R Resistance you want [Ω] 5000; s Series {E12:12|E24:24|E96:96|E6:6}
+: b = floor(log10(R))
+: v = s<=24 ? [10,11,12,13,15,16,18,20,22,24,27,30,33,36,39,43,47,51,56,62,68,75,82,91,100].filter((_,i)=>i%(24/s)===0).map(x=>x/10) : Array.from({length:97},(_,i)=>Math.round(100*10^(i/96))/100)
+: n = v.reduce((x,y)=>abs(y*10^b-R)<abs(x*10^b-R) ? y : x)*10^b
+N Closest value [Ω] = n
+e Off by [%] = (n-R)/R*100
+? 4700
+@radio-and-telecom.antennas monitor #be123c
+|Dipole antenna length!|Find the length of a half-wave dipole|dipole-antenna antenna-length
+f Frequency [MHz] 14.2; k Shortening factor 0.95
+L Total length [m] = 299.792458/f/2*k
+h Each arm [m] = 299.792458/f/4*k
+w Wavelength [m] = 299.792458/f
+? 10.03
+|Quarter wave antenna!|Find the length of a ground plane antenna|ground-plane-antenna
+f Frequency [MHz] 145; k Shortening factor 0.95
+L Radiator [m] = 299.792458/f/4*k
+r Ground wires, 12% longer [m] = 299.792458/f/4*k*1.12
+? 0.491
+|Yagi antenna|Find element lengths and spacing of a Yagi|yagi-uda
+f Frequency [MHz] 435; n Elements 5
+: w = 299792.458/f
+B Boom length [mm] = w*(0.2+0.2*(n-2))
+R Reflector [mm] = w*0.495
+D Driven element [mm] = w*0.473
+d Directors [mm] = w*0.44
+s Reflector to driven [mm] = w*0.2
+S Between directors [mm] = w*0.2
+g Gain, about [dBi] = 7.8+10*log10(max(1,(0.2+0.2*(n-2))/0.2))*0.9
+! Starting sizes. Tune the elements for the thickness and boom you use.
+|Loop antenna|Find the size of a full-wave loop or quad|quad-antenna full-wave-loop
+f Frequency [MHz] 28.5; k Shortening factor 1.02
+L Wire length [m] = 299.792458/f*k
+s Side of a square [m] = 299.792458/f*k/4
+d Size of a circle [m] = 299.792458/f*k/PI
+t Side of a triangle [m] = 299.792458/f*k/3
+? 10.73
+|Parabolic dish gain!|Find the gain and beam width of a dish|dish-antenna-gain satellite-dish
+D Dish size [m] 0.8; f Frequency [GHz] 12; e Efficiency [%] 60
+: w = 0.299792458/f
+G Gain [dBi] = 10*log10(e/100*(PI*D/w)^2)
+b Beam width [°] = 70*w/D
+? 37.83
+|Helical antenna|Find the size and gain of a helix antenna
+f Frequency [MHz] 2400; n Turns 8
+: w = 299792.458/f
+D Coil size [mm] = w/PI
+s Between turns [mm] = w*0.23
+L Antenna length [mm] = w*0.23*n
+G Gain, about [dBi] = 10.8+10*log10(n*0.23)
+W Wire length [mm] = n*sqrt(w^2+(w*0.23)^2)
+? 39.76
+|Patch antenna|Find the size of a patch antenna on a circuit board|microstrip-patch-antenna
+f Frequency [GHz] 2.45; e Board constant 4.4; h Board thickness [mm] 1.6
+: W = 299.792458/(2*f)*sqrt(2/(e+1))
+: q = (e+1)/2+(e-1)/2/sqrt(1+12*h/W)
+: d = 0.412*h*(q+0.3)*(W/h+0.264)/((q-0.258)*(W/h+0.8))
+w Width [mm] = W
+L Length [mm] = 299.792458/(2*f*sqrt(q))-2*d
+? 37.23
+|Antenna gain|Turn dBi, dBd and times stronger into each other|dbi-to-dbd
+g Gain [dBi] 9
+d Gain [dBd] = g-2.15
+t Times stronger than an even radiator = 10^(g/10)
+b Beam width, if round [°] = sqrt(32400/10^(g/10))
+? 6.85
+|Near field distance!|Find where the far field of an antenna starts|far-field-distance fraunhofer-distance
+D Antenna size [m] 1; f Frequency [GHz] 5.8
+: w = 0.299792458/f
+F Far field starts at [m] = max(2*D^2/w,2*w)
+n Reactive near field ends at [m] = 0.62*sqrt(D^3/w)
+? 38.69
+|Antenna height for a distance!|Find the mast you need to see over the horizon|line-of-sight radio-horizon antenna-height
+d Distance [km] 40; h Height of the other antenna [m] 10
+H Antenna height needed [m] = max(0,(d-4.12*sqrt(h))/4.12)^2
+s Distance with that antenna alone [km] = 4.12*sqrt(h)
+? 42.9
+|Satellite dish pointing!|Find where to point a TV dish|satellite-finder dish-alignment
+a Your latitude [°] 28.6; o Your longitude, east is plus [°] 77.2; s Satellite position, east is plus [°] 83
+: d = s-o
+: c = cosd(a)*cosd(d)
+: ok = need(c>0.1513, "This satellite is under your horizon.")
+E Up from flat [°] = deg(atan((c-0.15127)/sqrt(1-c^2)))
+z Compass direction from true north [°] = mod(180+(a>=0 ? -1 : 1)*deg(atan(tand(d)/sind(abs(a))))+(a>=0 ? 0 : 180),360)
+k Turn of the receiver head [°] = deg(atan(sind(d)/tand(a)))
+|Radio frequency exposure!|Find the safe distance from an antenna|rf-exposure rf-safety-distance
+P Power sent [W] 100; g Antenna gain [dBi] 6; f Frequency [MHz] 145; t Time sending [%] 50
+: m = f<30 ? 180/f^2*1000 : f<300 ? 0.2*1000 : f<1500 ? f/1500*1000 : 1000
+: s = min(f<1.34 ? 100000 : m*1,100000)
+D Safe distance for anyone [m] = sqrt(P*t/100*10^(g/10)/(4*PI*s/100))
+l Limit for the public [mW/cm²] = s/1000
+! From the FCC limits for the general public, in open air. Ground reflections can raise the field.
+@radio-and-telecom.links trendingUp #4338ca
+|Link budget|Find the signal a receiver gets over a radio link|radio-link-budget received-signal-strength
+p Power sent [dBm] 20; a Sending antenna [dBi] 14; b Receiving antenna [dBi] 14; c Cable losses in all [dB] 3; f Frequency [MHz] 5800; d Distance [km] 5; s Receiver needs [dBm] -75
+: l = 20*log10(d)+20*log10(f)+32.45
+R Signal received [dBm] = p+a+b-c-l
+L Loss in the air [dB] = l
+m Spare signal [dB] = p+a+b-c-l-s
+r Result = p+a+b-c-l-s>=10 ? "A solid link" : p+a+b-c-l-s>=0 ? "It works, but rain can break it" : "Too weak"
+? -76.7
+|Radio range|Find how far a radio link reaches|wireless-range
+p Power sent [dBm] 14; g Both antennas added [dBi] 4; s Receiver needs [dBm] -110; f Frequency [MHz] 868; m Spare signal [dB] 20; n Surroundings {Open air:2|Outdoor town:2.8|Indoor:3.5|Thick walls:4.5}
+: o = 20*log10(f)-27.55
+D Range [m] = 10^((p+g-s-m-o)/(10*n))
+L Loss it may have [dB] = p+g-s-m
+|dBm to milliwatts!|Turn dBm into watts and volts|dbm dbm-to-mw
+p Power [dBm] 20; Z Resistance [Ω] 50
+m Power [mW] = 10^(p/10)
+w Power [W] = 10^(p/10)/1000
+v Voltage, RMS [V] = sqrt(10^(p/10)/1000*Z)
+u In dBµV = p+90+10*log10(Z)
+? 100
+|Watts to dBm!|Turn watts into dBm and dBW|watts-to-dbm-converter mw-to-dbm
+P Power [W] 5
+d Power [dBm] = 10*log10(P*1000)
+b Power [dBW] = 10*log10(P)
+? 36.99
+|Coax cable loss!|Find the signal lost in a coax cable|coaxial-cable-loss cable-attenuation
+c Cable {RG-58:0|RG-59:1|RG-6:2|RG-213:3|LMR-240:4|LMR-400:5|LMR-600:6}; f Frequency [MHz] 435; L Length [m] 15; P Power in [W] 50
+: k = [[1.404,0.0206],[1.062,0.0058],[0.654,0.0006],[0.518,0.0102],[0.7942,0.00108],[0.4012,0.00085],[0.2479,0.00085]][c]
+: a = (k[0]*sqrt(f)+k[1]*f)*L/100
+A Loss [dB] = a
+O Power out [W] = P*10^(-a/10)
+p Share that arrives [%] = 10^(-a/10)*100
+! Close to the makers' tables. Old or wet cable loses more.
+|SWR loss|Find the power sent back by a poor match|swr return-loss mismatch-loss
+s SWR 2; P Power sent [W] 100
+: g = (s-1)/(s+1)
+R Power sent back [W] = P*g^2
+l Return loss [dB] = -20*log10(g)
+m Mismatch loss [dB] = -10*log10(1-g^2)
+c Reflection = g
+? 11.11
+|Noise floor|Find the weakest signal a receiver can hear|receiver-sensitivity thermal-noise-floor
+b Bandwidth [kHz] 125; n Noise figure [dB] 6; s Signal over noise needed [dB] -20; t Temperature [°C] 17
+N Noise floor [dBm] = 10*log10(kB*(t+273.15)*b*1000*1000)+n
+S Weakest signal [dBm] = 10*log10(kB*(t+273.15)*b*1000*1000)+n+s
+? -117
+|Shannon capacity|Find the top speed of a noisy channel|channel-capacity shannon-hartley
+b Bandwidth [MHz] 20; s Signal over noise [dB] 25
+C Top speed [Mbit/s] = b*log2(1+10^(s/10))
+e Bits for each hertz = log2(1+10^(s/10))
+? 166.2
+|Bit rate and symbol rate!|Find the bit rate of a modulated signal|symbol-rate qam
+s Symbols a second [million] 5; m Modulation {BPSK:1|QPSK:2|8PSK:3|16-QAM:4|64-QAM:6|256-QAM:8|1024-QAM:10}; c Code rate 0.75
+B Bit rate [Mbit/s] = s*m*c
+w Bandwidth, 20% roll-off [MHz] = s*1.2
+? 3.75
+|LoRa airtime|Find how long a LoRa message takes to send|lora-airtime
+n Bytes in the message 20; s Spreading factor {7:7|8:8|9:9|10:10|11:11|12:12}; b Bandwidth [kHz] {125:125|250:250|500:500}; c Code rate {4/5:1|4/6:2|4/7:3|4/8:4}
+: t = 2^s/b
+: l = t>16 ? 1 : 0
+: k = 8+max(ceil((8*n-4*s+28+16)/(4*(s-2*l)))*(c+4),0)
+T Airtime [ms] = (8+4.25)*t+k*t
+d Messages an hour at a 1% limit = floor(36000/((8+4.25)*t+k*t))
+r Bit rate [kbit/s] = s*4/(4+c)/t
+? 56.58
+|Radar range|Find how far a radar can see a target|radar-equation
+P Power sent [kW] 25; G Antenna gain [dBi] 30; f Frequency [GHz] 9.4; s Target size [m²] 10; m Weakest signal [dBm] -100
+: w = 0.299792458/f
+R Range [km] = (P*1000*10^(G/5)*w^2*s/((4*PI)^3*10^((m-30)/10)))^0.25/1000
+|Radar pulse|Find range, resolution and blind zone of a radar|radar-range-resolution pulse-repetition-frequency
+p Pulse length [µs] 1; f Pulses a second [Hz] 1000; t Time until the echo [µs] 200
+D Distance of the target [km] = 0.299792458*t/2
+r Smallest gap it can see [m] = 299.792458*p/2
+m Longest clear range [km] = 299792.458/(2*f)
+? 29.98
+|Radio wave travel time!|Find how long a signal takes to reach a place|signal-delay satellite-delay
+d Distance [km] 35786; n Trips {There and back:2|One way:1}; k Through {Air or space:1|Glass fibre:1.468|Coax:1.5}
+t Delay [ms] = d*n*k/299792.458*1000
+? 238.7
+|Decibels added together!|Add several signal levels in dB or dBm|adding-decibels sum-of-decibels
+d Levels [dB] #60, 60, 63
+S Sum [dB] = 10*log10(sum(d.map(x=>10^(x/10))))
+a Average level [dB] = 10*log10(sum(d.map(x=>10^(x/10)))/d.length)
+? 66.01
+|Fibre optic loss!|Find the light budget of a fibre link|fiber-optic-loss optical-budget
+L Length [km] 20; a Loss for each km [dB/km] 0.35; c Connectors 4; x Loss of each connector [dB] 0.5; s Splices 5; y Loss of each splice [dB] 0.1; p Light sent [dBm] 0; r Receiver needs [dBm] -20
+T Loss in all [dB] = L*a+c*x+s*y
+R Light received [dBm] = p-(L*a+c*x+s*y)
+m Spare light [dB] = p-(L*a+c*x+s*y)-r
+? 9.5
+|Fibre numerical aperture!|Find the light cone and modes of a fibre|numerical-aperture-fiber fiber-modes
+a Core index 1.468; b Cladding index 1.463; d Core size [µm] 9; w Wavelength [nm] 1550
+: n = sqrt(a^2-b^2)
+N Numerical aperture = n
+A Light cone, half angle [°] = deg(asin(n))
+V V number = PI*d*1000/w*n
+k Kind = PI*d*1000/w*n<2.405 ? "Single mode" : `About ${Math.round((PI*d*1000/w*n)^2/2)} modes`
+? 0.1211
+|FM bandwidth|Find the bandwidth of an FM signal|carson-rule carsons-rule
+d Frequency swing [kHz] 75; m Highest sound frequency [kHz] 15
+B Bandwidth [kHz] = 2*(d+m)
+i Modulation index = d/m
+? 180
+|AM modulation depth!|Find modulation depth and power of an AM signal|amplitude-modulation
+M Highest voltage [V] 15; m Lowest voltage [V] 5; P Carrier power [W] 100
+d Modulation [%] = (M-m)/(M+m)*100
+T Power in all [W] = P*(1+((M-m)/(M+m))^2/2)
+s Power in each side band [W] = P*((M-m)/(M+m))^2/4
+? 50
+|Erlang traffic|Find how many phone lines you need|erlang-b phone-lines
+c Calls an hour 120; t Length of a call [min] 3; b Calls that may be blocked [%] 1
+: a = c*t/60
+: f = (function(){ let p=1,n=0; while(p>b/100 && n<2000){ n++; p=a*p/(n+a*p); } return [n,p]; })()
+N Lines needed = f[0]
+E Traffic [erlangs] = a
+p Calls blocked with those lines [%] = f[1]*100
+? 13
+|Mobile data tower capacity!|Find how many people a cell can serve|cell-capacity
+b Bandwidth [MHz] 20; e Bits for each hertz 2.5; s Sectors 3; u Speed for each user [Mbit/s] 5; a Users active at once [%] 10
+U Users served = floor(b*e*s/u/(a/100))
+C Capacity of the tower [Mbit/s] = b*e*s
+? 300
+|Waveguide cutoff|Find the lowest frequency of a waveguide|waveguide
+a Wide side inside [mm] 22.86; f Your frequency [GHz] 10
+: c = 299.792458/(2*a)
+C Cutoff frequency [GHz] = c
+g Wavelength in the guide [mm] = 299.792458/f/sqrt(1-(c/f)^2)
+u Good from [GHz] = 1.25*c
+v Good up to [GHz] = 1.9*c
+? 6.557

@@ -1,0 +1,816 @@
+// Written by a script from a table of units: only pairs that had no converter yet.
+@conversion.length ruler #0ea5e9
+%cm-to-yards,cm-to-yard,yards-to-cm,yards-to-centimeters cm>yd 50
+%mm-to-yards,mm-to-yard,yards-to-mm,yards-to-millimeters mm>yd 500
+%mm-to-microns,mm-to-micron,microns-to-mm,microns-to-millimeters mm>µm 5
+%mm-to-nm,mm-to-nanometers,nm-to-mm,nm-to-millimeters mm>nm 5
+%cm-to-microns,cm-to-micron,microns-to-cm,microns-to-centimeters cm>µm 5
+%cm-to-nm,cm-to-nanometers,nm-to-cm,nm-to-centimeters cm>nm 1
+%microns-to-nm,microns-to-nanometers,nm-to-microns,nm-to-micron µm>nm 5
+%microns-to-meters,microns-to-m,meters-to-microns,meters-to-micron µm>m 1000000
+%microns-to-inches,microns-to-inch,inches-to-microns,inches-to-micron µm>in 100000
+%nm-to-inches,nm-to-inch,inches-to-nm,inches-to-nanometers nm>in 1
+%km-to-yards,km-to-yard,yards-to-km,yards-to-kilometers km>yd 5
+%km-to-inches,km-to-inch,inches-to-km,inches-to-kilometers km>in 5
+%km-to-nautical-miles,km-to-nautical-mile,nautical-miles-to-km,nautical-miles-to-kilometers km>nmi 5
+%miles-to-nautical-miles,miles-to-nautical-mile,nautical-miles-to-miles,nautical-miles-to-mile mi>nmi 5
+%miles-to-inches,miles-to-inch,inches-to-miles,inches-to-mile mi>in 5
+%miles-to-cm,miles-to-centimeters,cm-to-miles,cm-to-mile mi>cm 5
+%nautical-miles-to-feet,nautical-miles-to-ft,feet-to-nautical-miles,feet-to-nautical-mile nmi>ft 5
+%nautical-miles-to-yards,nautical-miles-to-yard,yards-to-nautical-miles,yards-to-nautical-mile nmi>yd 5
+%nautical-miles-to-meters,nautical-miles-to-m,meters-to-nautical-miles,meters-to-nautical-mile nmi>m 5
+%feet-to-microns,feet-to-micron,microns-to-feet,microns-to-ft ft>µm 5
+%fathoms-to-feet,fathoms-to-ft,feet-to-fathoms,feet-to-fathom|fathoms [ftm]|feet [ft]|x*6|5
+%fathoms-to-meters,fathoms-to-m,meters-to-fathoms,meters-to-fathom|fathoms [ftm]|metres [m]|x*1.8288|5
+%fathoms-to-yards,fathoms-to-yard,yards-to-fathoms,yards-to-fathom|fathoms [ftm]|yards [yd]|x*2|5
+%furlongs-to-miles,furlongs-to-mile,miles-to-furlongs,miles-to-furlong|furlongs [fur]|miles [mi]|x*0.125|5
+%furlongs-to-meters,furlongs-to-m,meters-to-furlongs,meters-to-furlong|furlongs [fur]|metres [m]|x*201.168|5
+%furlongs-to-km,furlongs-to-kilometers,km-to-furlongs,km-to-furlong|furlongs [fur]|kilometres [km]|x*0.201168|5
+%furlongs-to-feet,furlongs-to-ft,feet-to-furlongs,feet-to-furlong|furlongs [fur]|feet [ft]|x*660|5
+%furlongs-to-yards,furlongs-to-yard,yards-to-furlongs,yards-to-furlong|furlongs [fur]|yards [yd]|x*220|5
+%chains-to-feet,chains-to-ft,feet-to-chains,feet-to-chain|chains [ch]|feet [ft]|x*66|5
+%chains-to-meters,chains-to-m,meters-to-chains,meters-to-chain|chains [ch]|metres [m]|x*20.1168|5
+%chains-to-miles,chains-to-mile,miles-to-chains,miles-to-chain|chains [ch]|miles [mi]|x*0.0125|50
+%rods-to-feet,rods-to-ft,feet-to-rods,feet-to-rod|rods [rd]|feet [ft]|x*16.5|5
+%rods-to-meters,rods-to-m,meters-to-rods,meters-to-rod|rods [rd]|metres [m]|x*5.0292|5
+%rods-to-yards,rods-to-yard,yards-to-rods,yards-to-rod|rods [rd]|yards [yd]|x*5.5|5
+%links-to-feet,links-to-ft,feet-to-links,feet-to-link|links [li]|feet [ft]|x*0.66|5
+%hands-to-inches,hands-to-inch,inches-to-hands,inches-to-hand|hands [hh]|inches [in]|x*4|5
+%hands-to-cm,hands-to-centimeters,cm-to-hands,cm-to-hand|hands [hh]|centimetres [cm]|x*10.16|5
+%hands-to-feet,hands-to-ft,feet-to-hands,feet-to-hand|hands [hh]|feet [ft]|x*0.3333333333|5
+%leagues-to-miles,leagues-to-mile,miles-to-leagues,miles-to-league|leagues [lea]|miles [mi]|x*3|5
+%leagues-to-km,leagues-to-kilometers,km-to-leagues,km-to-league|leagues [lea]|kilometres [km]|x*4.828032|5
+%light-years-to-km,light-years-to-kilometers,km-to-light-years,km-to-light-year|light years [ly]|kilometres [km]|x*9460730473000|1
+%light-years-to-miles,light-years-to-mile,miles-to-light-years,miles-to-light-year|light years [ly]|miles [mi]|x*5878625373000|1
+%light-years-to-parsecs,light-years-to-parsec,parsecs-to-light-years,parsecs-to-light-year|light years [ly]|parsecs [pc]|x*0.3066013938|5
+%light-years-to-au,light-years-to-astronomical-units,au-to-light-years,au-to-light-year|light years [ly]|astronomical units [AU]|x*63241.07708|5
+%light-years-to-meters,light-years-to-m,meters-to-light-years,meters-to-light-year|light years [ly]|metres [m]|x*9460730473000000|1
+%parsecs-to-au,parsecs-to-astronomical-units,au-to-parsecs,au-to-parsec|parsecs [pc]|astronomical units [AU]|x*206264.8062|5
+%parsecs-to-km,parsecs-to-kilometers,km-to-parsecs,km-to-parsec|parsecs [pc]|kilometres [km]|x*30856775810000|1
+%parsecs-to-miles,parsecs-to-mile,miles-to-parsecs,miles-to-parsec|parsecs [pc]|miles [mi]|x*19173511580000|1
+%au-to-km,au-to-kilometers,km-to-au,km-to-astronomical-units|astronomical units [AU]|kilometres [km]|x*149597870.7|1
+%au-to-miles,au-to-mile,miles-to-au,miles-to-astronomical-units|astronomical units [AU]|miles [mi]|x*92955807.27|1
+%kiloparsecs-to-light-years,kiloparsecs-to-light-year,light-years-to-kiloparsecs,light-years-to-kpc|kiloparsecs [kpc]|light years [ly]|x*3261.563777|5
+%megaparsecs-to-light-years,megaparsecs-to-light-year,light-years-to-megaparsecs,light-years-to-mpc|megaparsecs [Mpc]|light years [ly]|x*3261563.777|1
+%light-seconds-to-km,light-seconds-to-kilometers,km-to-light-seconds,km-to-light-second|light seconds [ls]|kilometres [km]|x*299792.458|5
+%light-minutes-to-km,light-minutes-to-kilometers,km-to-light-minutes,km-to-light-minute|light minutes [lmin]|kilometres [km]|x*17987547.48|1
+%angstroms-to-meters,angstroms-to-m,meters-to-angstroms,meters-to-angstrom|angstroms [Å]|metres [m]|x*1e-10|1
+%angstroms-to-cm,angstroms-to-centimeters,cm-to-angstroms,cm-to-angstrom|angstroms [Å]|centimetres [cm]|x*1e-8|1
+%angstroms-to-microns,angstroms-to-micron,microns-to-angstroms,microns-to-angstrom|angstroms [Å]|micrometres [µm]|x*0.0001|5000
+%picometers-to-meters,picometers-to-m,meters-to-picometers,meters-to-pm|picometres [pm]|metres [m]|x*1e-12|1
+%picometers-to-nm,picometers-to-nanometers,nm-to-picometers,nm-to-pm|picometres [pm]|nanometres [nm]|x*0.001|500
+%picometers-to-angstroms,picometers-to-angstrom,angstroms-to-picometers,angstroms-to-pm|picometres [pm]|angstroms [Å]|x*0.01|50
+%decimeters-to-cm,decimeters-to-centimeters,cm-to-decimeters,cm-to-dm|decimetres [dm]|centimetres [cm]|x*10|5
+%decimeters-to-mm,decimeters-to-millimeters,mm-to-decimeters,mm-to-dm|decimetres [dm]|millimetres [mm]|x*100|5
+%decimeters-to-inches,decimeters-to-inch,inches-to-decimeters,inches-to-dm|decimetres [dm]|inches [in]|x*3.937007874|5
+%hectometers-to-meters,hectometers-to-m,meters-to-hectometers,meters-to-hm|hectometres [hm]|metres [m]|x*100|5
+%decameters-to-meters,decameters-to-m,meters-to-decameters,meters-to-dam|decametres [dam]|metres [m]|x*10|5
+%cubits-to-feet,cubits-to-ft,feet-to-cubits,feet-to-cubit|cubits [cbt]|feet [ft]|x*1.5|5
+%cubits-to-inches,cubits-to-inch,inches-to-cubits,inches-to-cubit|cubits [cbt]|inches [in]|x*18|5
+%cubits-to-cm,cubits-to-centimeters,cm-to-cubits,cm-to-cubit|cubits [cbt]|centimetres [cm]|x*45.72|5
+%cubits-to-meters,cubits-to-m,meters-to-cubits,meters-to-cubit|cubits [cbt]|metres [m]|x*0.4572|5
+%points-to-mm,points-to-millimeters,mm-to-points,mm-to-point|points [pt]|millimetres [mm]|x*0.3527777778|5
+%points-to-inches,points-to-inch,inches-to-points,inches-to-point|points [pt]|inches [in]|x*0.01388888889|50
+%points-to-pixels,points-to-px,pixels-to-points,pixels-to-point|points [pt]|pixels [px]|x*1.333333333|5
+%points-to-cm,points-to-centimeters,cm-to-points,cm-to-point|points [pt]|centimetres [cm]|x*0.03527777778|50
+%picas-to-inches,picas-to-inch,inches-to-picas,inches-to-pica|picas [pc]|inches [in]|x*0.1666666667|5
+%picas-to-points,picas-to-point,points-to-picas,points-to-pica|picas [pc]|points [pt]|x*12|5
+%pixels-to-cm,pixels-to-centimeters,cm-to-pixels,cm-to-px|pixels [px]|centimetres [cm]|x*0.02645833333|50
+%pixels-to-mm,pixels-to-millimeters,mm-to-pixels,mm-to-px|pixels [px]|millimetres [mm]|x*0.2645833333|5
+%pixels-to-feet,pixels-to-ft,feet-to-pixels,feet-to-px|pixels [px]|feet [ft]|x*0.0008680555556|1000
+%li-to-km,li-to-kilometers,km-to-li,km-to-chinese-li|Chinese li [li]|kilometres [km]|x*0.5|5
+%li-to-miles,li-to-mile,miles-to-li,miles-to-chinese-li|Chinese li [li]|miles [mi]|x*0.3106855961|5
+@conversion.area grid #16a34a
+%square-meters-to-hectares,square-meters-to-hectare,hectares-to-square-meters,hectares-to-square-meter m²>ha 5000
+%square-meters-to-acres,square-meters-to-acre,acres-to-square-meters,acres-to-square-meter m²>acre 5000
+%square-meters-to-square-kilometers,square-meters-to-square-km,square-kilometers-to-square-meters,square-kilometers-to-square-meter m²>km² 1000000
+%square-meters-to-square-centimeters,square-meters-to-square-cm,square-centimeters-to-square-meters,square-centimeters-to-square-meter m²>cm² 5
+%square-meters-to-square-millimeters,square-meters-to-square-mm,square-millimeters-to-square-meters,square-millimeters-to-square-meter m²>mm² 5
+%square-meters-to-square-inches,square-meters-to-square-inch,square-inches-to-square-meters,square-inches-to-square-meter m²>in² 5
+%square-meters-to-square-yards,square-meters-to-square-yard,square-yards-to-square-meters,square-yards-to-square-meter m²>yd² 5
+%square-centimeters-to-square-inches,square-centimeters-to-square-inch,square-inches-to-square-centimeters,square-inches-to-square-cm cm²>in² 5
+%square-centimeters-to-square-feet,square-centimeters-to-square-foot,square-feet-to-square-centimeters,square-feet-to-square-cm cm²>ft² 500
+%square-millimeters-to-square-inches,square-millimeters-to-square-inch,square-inches-to-square-millimeters,square-inches-to-square-mm mm²>in² 500
+%square-feet-to-square-yards,square-feet-to-square-yard,square-yards-to-square-feet,square-yards-to-square-foot ft²>yd² 5
+%square-feet-to-hectares,square-feet-to-hectare,hectares-to-square-feet,hectares-to-square-foot ft²>ha 100000
+%square-feet-to-square-miles,square-feet-to-square-mile,square-miles-to-square-feet,square-miles-to-square-foot ft²>mi² 1
+%square-feet-to-square-kilometers,square-feet-to-square-km,square-kilometers-to-square-feet,square-kilometers-to-square-foot ft²>km² 1
+%acres-to-square-yards,acres-to-square-yard,square-yards-to-acres,square-yards-to-acre acre>yd² 5
+%hectares-to-square-kilometers,hectares-to-square-km,square-kilometers-to-hectares,square-kilometers-to-hectare ha>km² 50
+%hectares-to-square-miles,hectares-to-square-mile,square-miles-to-hectares,square-miles-to-hectare ha>mi² 250
+%hectares-to-square-yards,hectares-to-square-yard,square-yards-to-hectares,square-yards-to-hectare ha>yd² 5
+%square-miles-to-square-meters,square-miles-to-square-meter,square-meters-to-square-miles,square-meters-to-square-mile mi²>m² 1
+%marla-to-square-feet,marla-to-square-foot,square-feet-to-marla,square-foot-to-marla|marla [marla]|square feet [ft²]|x*272.25|5
+%marla-to-square-meters,marla-to-square-meter,square-meters-to-marla,square-meter-to-marla|marla [marla]|square metres [m²]|x*25.29285264|5
+%marla-to-square-yards,marla-to-square-yard,square-yards-to-marla,square-yard-to-marla|marla [marla]|square yards [yd²]|x*30.25|5
+%marla-to-kanal,kanal-to-marla|marla [marla]|kanal [kanal]|x*0.05|50
+%marla-to-acres,marla-to-acre,acres-to-marla,acre-to-marla|marla [marla]|acres [acre]|x*0.00625|100
+%kanal-to-acres,kanal-to-acre,acres-to-kanal,acre-to-kanal|kanal [kanal]|acres [acre]|x*0.125|5
+%kanal-to-square-feet,kanal-to-square-foot,square-feet-to-kanal,square-foot-to-kanal|kanal [kanal]|square feet [ft²]|x*5445|5
+%guntha-to-square-feet,guntha-to-square-foot,square-feet-to-guntha,square-feet-to-gunta|guntha [guntha]|square feet [ft²]|x*1089|5
+%guntha-to-acres,guntha-to-acre,acres-to-guntha,acres-to-gunta|guntha [guntha]|acres [acre]|x*0.025|50
+%guntha-to-square-meters,guntha-to-square-meter,square-meters-to-guntha,square-meters-to-gunta|guntha [guntha]|square metres [m²]|x*101.1714106|5
+%grounds-to-square-feet,grounds-to-square-foot,square-feet-to-grounds,square-feet-to-ground|grounds [ground]|square feet [ft²]|x*2400|5
+%grounds-to-cents,grounds-to-cent,cents-to-grounds,cents-to-ground|grounds [ground]|cents of land [cent]|x*5.509641873|5
+%cents-to-square-feet,cents-to-square-foot,square-feet-to-cents,square-feet-to-cent|cents of land [cent]|square feet [ft²]|x*435.6|5
+%cents-to-acres,cents-to-acre,acres-to-cents,acres-to-cent|cents of land [cent]|acres [acre]|x*0.01|100
+%cents-to-square-yards,cents-to-square-yard,square-yards-to-cents,square-yards-to-cent|cents of land [cent]|square yards [yd²]|x*48.4|5
+%ankanam-to-square-feet,ankanam-to-square-foot,square-feet-to-ankanam,square-foot-to-ankanam|ankanam [ankanam]|square feet [ft²]|x*72|5
+%dismil-to-square-feet,dismil-to-square-foot,square-feet-to-dismil,square-feet-to-decimal-land|dismil [dismil]|square feet [ft²]|x*435.6|5
+%dismil-to-acres,dismil-to-acre,acres-to-dismil,acres-to-decimal-land|dismil [dismil]|acres [acre]|x*0.01|100
+%dunams-to-square-meters,dunams-to-square-meter,square-meters-to-dunams,square-meters-to-dunam|dunams [dunam]|square metres [m²]|x*1000|5
+%dunams-to-acres,dunams-to-acre,acres-to-dunams,acres-to-dunam|dunams [dunam]|acres [acre]|x*0.2471053815|5
+%dunams-to-hectares,dunams-to-hectare,hectares-to-dunams,hectares-to-dunam|dunams [dunam]|hectares [ha]|x*0.1|5
+%feddans-to-square-meters,feddans-to-square-meter,square-meters-to-feddans,square-meters-to-feddan|feddans [feddan]|square metres [m²]|x*4200.8333|5
+%feddans-to-acres,feddans-to-acre,acres-to-feddans,acres-to-feddan|feddans [feddan]|acres [acre]|x*1.038048515|5
+%tsubo-to-square-meters,tsubo-to-square-meter,square-meters-to-tsubo,square-meter-to-tsubo|tsubo [tsubo]|square metres [m²]|x*3.305785124|5
+%tsubo-to-square-feet,tsubo-to-square-foot,square-feet-to-tsubo,square-foot-to-tsubo|tsubo [tsubo]|square feet [ft²]|x*35.58317493|5
+%ping-to-square-meters,ping-to-square-meter,square-meters-to-ping,square-meter-to-ping|ping [ping]|square metres [m²]|x*3.305785124|5
+%ping-to-square-feet,ping-to-square-foot,square-feet-to-ping,square-foot-to-ping|ping [ping]|square feet [ft²]|x*35.58317493|5
+%pyeong-to-square-meters,pyeong-to-square-meter,square-meters-to-pyeong,square-meter-to-pyeong|pyeong [pyeong]|square metres [m²]|x*3.305785124|5
+%pyeong-to-square-feet,pyeong-to-square-foot,square-feet-to-pyeong,square-foot-to-pyeong|pyeong [pyeong]|square feet [ft²]|x*35.58317493|5
+%mu-to-hectares,mu-to-hectare,hectares-to-mu,hectares-to-chinese-mu|mu [mu]|hectares [ha]|x*0.06666666667|10
+%mu-to-square-meters,mu-to-square-meter,square-meters-to-mu,square-meters-to-chinese-mu|mu [mu]|square metres [m²]|x*666.6666667|5
+%mu-to-acres,mu-to-acre,acres-to-mu,acres-to-chinese-mu|mu [mu]|acres [acre]|x*0.164736921|5
+%rai-to-square-meters,rai-to-square-meter,square-meters-to-rai,square-meter-to-rai|rai [rai]|square metres [m²]|x*1600|5
+%rai-to-acres,rai-to-acre,acres-to-rai,acre-to-rai|rai [rai]|acres [acre]|x*0.3953686103|5
+%rai-to-hectares,rai-to-hectare,hectares-to-rai,hectare-to-rai|rai [rai]|hectares [ha]|x*0.16|5
+%square-wah-to-square-meters,square-wah-to-square-meter,square-meters-to-square-wah,square-meters-to-wah|square wah [wah²]|square metres [m²]|x*4|5
+%stremmas-to-acres,stremmas-to-acre,acres-to-stremmas,acres-to-stremma|stremmas [str]|acres [acre]|x*0.2471053815|5
+%stremmas-to-square-meters,stremmas-to-square-meter,square-meters-to-stremmas,square-meters-to-stremma|stremmas [str]|square metres [m²]|x*1000|5
+%arpents-to-acres,arpents-to-acre,acres-to-arpents,acres-to-arpent|arpents [arpent]|acres [acre]|x*0.8448261176|5
+%roods-to-acres,roods-to-acre,acres-to-roods,acres-to-rood|roods [rood]|acres [acre]|x*0.25|5
+%perches-to-square-meters,perches-to-square-meter,square-meters-to-perches,square-meters-to-perch|perches [perch]|square metres [m²]|x*25.29285264|5
+%perches-to-square-feet,perches-to-square-foot,square-feet-to-perches,square-feet-to-perch|perches [perch]|square feet [ft²]|x*272.25|5
+%roofing-squares-to-square-feet,roofing-squares-to-square-foot,square-feet-to-roofing-squares,square-feet-to-roofing-square|roofing squares [sq]|square feet [ft²]|x*100|5
+%roofing-squares-to-square-meters,roofing-squares-to-square-meter,square-meters-to-roofing-squares,square-meters-to-roofing-square|roofing squares [sq]|square metres [m²]|x*9.290304|5
+%sections-of-land-to-acres,sections-of-land-to-acre,acres-to-sections-of-land,acres-to-section-of-land|sections of land [section]|acres [acre]|x*640|5
+%circular-mils-to-square-millimeters,circular-mils-to-square-mm,square-millimeters-to-circular-mils,square-millimeters-to-circular-mil|circular mils [cmil]|square millimetres [mm²]|x*0.000506707479|1000
+%circular-mils-to-square-inches,circular-mils-to-square-inch,square-inches-to-circular-mils,square-inches-to-circular-mil|circular mils [cmil]|square inches [in²]|x*7.853981632e-7|1000000
+%football-fields-to-acres,football-fields-to-acre,acres-to-football-fields,acres-to-football-field|American football fields [field]|acres [acre]|x*1.322314024|5
+%football-fields-to-square-meters,football-fields-to-square-meter,square-meters-to-football-fields,square-meters-to-football-field|American football fields [field]|square metres [m²]|x*5351.215|5
+@conversion.volume droplet #0891b2
+%liters-to-cubic-meters,liters-to-cubic-meter,cubic-meters-to-liters,cubic-meters-to-liter L>m³ 500
+%liters-to-cubic-inches,liters-to-cubic-inch,cubic-inches-to-liters,cubic-inches-to-liter L>in³ 5
+%liters-to-cups,liters-to-cup,cups-to-liters,cups-to-liter L>cup 5
+%liters-to-pints,liters-to-pint,pints-to-liters,pints-to-liter L>US pt 5
+%liters-to-quarts,liters-to-quart,quarts-to-liters,quarts-to-liter L>US qt 5
+%liters-to-ounces,liters-to-fluid-ounces,ounces-to-liters,ounces-to-liter L>US fl oz 5
+%liters-to-tablespoons,liters-to-tbsp,tablespoons-to-liters,tablespoons-to-liter L>tbsp 5
+%liters-to-teaspoons,liters-to-tsp,teaspoons-to-liters,teaspoons-to-liter L>tsp 5
+%liters-to-uk-gallons,liters-to-imperial-gallons,uk-gallons-to-liters,uk-gallons-to-liter L>UK gal 5
+%liters-to-uk-pints,liters-to-imperial-pints,uk-pints-to-liters,uk-pints-to-liter|litres [L]|UK pints [UK pt]|x*1.759753986|5
+%liters-to-ml,liters-to-milliliters,ml-to-liters,ml-to-liter L>mL 5
+%liters-to-barrels,liters-to-oil-barrels,barrels-to-liters,barrels-to-liter|litres [L]|oil barrels [bbl]|x*0.00628981077|100
+%liters-to-hectoliters,liters-to-hl,hectoliters-to-liters,hectoliters-to-liter|litres [L]|hectolitres [hL]|x*0.01|50
+%liters-to-dl,liters-to-deciliters,dl-to-liters,dl-to-liter|litres [L]|decilitres [dL]|x*10|5
+%liters-to-cubic-yards,liters-to-cubic-yard,cubic-yards-to-liters,cubic-yards-to-liter L>yd³ 500
+%ml-to-pints,ml-to-pint,pints-to-ml,pints-to-milliliters mL>US pt 250
+%ml-to-quarts,ml-to-quart,quarts-to-ml,quarts-to-milliliters mL>US qt 500
+%ml-to-gallons,ml-to-gallon,gallons-to-ml,gallons-to-milliliters mL>US gal 5000
+%ml-to-cubic-inches,ml-to-cubic-inch,cubic-inches-to-ml,cubic-inches-to-milliliters mL>in³ 10
+%ml-to-cubic-meters,ml-to-cubic-meter,cubic-meters-to-ml,cubic-meters-to-milliliters mL>m³ 1000000
+%ml-to-cl,ml-to-centiliters,cl-to-ml,cl-to-milliliters|millilitres [mL]|centilitres [cL]|x*0.1|10
+%ml-to-dl,ml-to-deciliters,dl-to-ml,dl-to-milliliters|millilitres [mL]|decilitres [dL]|x*0.01|100
+%ml-to-uk-fluid-ounces,ml-to-imperial-fluid-ounces,uk-fluid-ounces-to-ml,uk-fluid-ounces-to-milliliters|millilitres [mL]|UK fluid ounces [UK fl oz]|x*0.03519507973|50
+%ml-to-cubic-feet,ml-to-cubic-foot,cubic-feet-to-ml,cubic-feet-to-milliliters mL>ft³ 100000
+%cubic-centimeters-to-cubic-inches,cubic-centimeters-to-cubic-inch,cubic-inches-to-cubic-centimeters,cubic-inches-to-cm3 cm³>in³ 10
+%cubic-centimeters-to-cubic-meters,cubic-centimeters-to-cubic-meter,cubic-meters-to-cubic-centimeters,cubic-meters-to-cm3 cm³>m³ 1000000
+%cubic-millimeters-to-ml,cubic-millimeters-to-milliliters,ml-to-cubic-millimeters,ml-to-mm3 mm³>mL 500
+%cubic-millimeters-to-cubic-centimeters,cubic-millimeters-to-cm3,cubic-centimeters-to-cubic-millimeters,cubic-centimeters-to-mm3 mm³>cm³ 500
+%cubic-meters-to-gallons,cubic-meters-to-gallon,gallons-to-cubic-meters,gallons-to-cubic-meter m³>US gal 5
+%cubic-meters-to-cubic-yards,cubic-meters-to-cubic-yard,cubic-yards-to-cubic-meters,cubic-yards-to-cubic-meter m³>yd³ 5
+%cubic-meters-to-uk-gallons,cubic-meters-to-imperial-gallons,uk-gallons-to-cubic-meters,uk-gallons-to-cubic-meter m³>UK gal 5
+%cubic-meters-to-barrels,cubic-meters-to-oil-barrels,barrels-to-cubic-meters,barrels-to-cubic-meter|cubic metres [m³]|oil barrels [bbl]|x*6.28981077|5
+%cubic-feet-to-cubic-yards,cubic-feet-to-cubic-yard,cubic-yards-to-cubic-feet,cubic-yards-to-cubic-foot ft³>yd³ 50
+%cubic-feet-to-cubic-inches,cubic-feet-to-cubic-inch,cubic-inches-to-cubic-feet,cubic-inches-to-cubic-foot ft³>in³ 5
+%cubic-feet-to-barrels,cubic-feet-to-oil-barrels,barrels-to-cubic-feet,barrels-to-cubic-foot|cubic feet [ft³]|oil barrels [bbl]|x*0.1781076067|5
+%cubic-yards-to-gallons,cubic-yards-to-gallon,gallons-to-cubic-yards,gallons-to-cubic-yard yd³>US gal 5
+%gallons-to-uk-gallons,gallons-to-imperial-gallons,uk-gallons-to-gallons,uk-gallons-to-gallon US gal>UK gal 5
+%gallons-to-ounces,gallons-to-fluid-ounces,ounces-to-gallons,ounces-to-gallon US gal>US fl oz 5
+%gallons-to-barrels,gallons-to-oil-barrels,barrels-to-gallons,barrels-to-gallon|US gallons [US gal]|oil barrels [bbl]|x*0.02380952381|50
+%gallons-to-tablespoons,gallons-to-tbsp,tablespoons-to-gallons,tablespoons-to-gallon US gal>tbsp 5
+%uk-gallons-to-uk-pints,uk-gallons-to-imperial-pints,uk-pints-to-uk-gallons,uk-pints-to-imperial-gallons|UK gallons [UK gal]|UK pints [UK pt]|x*8|5
+%uk-gallons-to-uk-fluid-ounces,uk-gallons-to-imperial-fluid-ounces,uk-fluid-ounces-to-uk-gallons,uk-fluid-ounces-to-imperial-gallons|UK gallons [UK gal]|UK fluid ounces [UK fl oz]|x*160|5
+%uk-pints-to-ml,uk-pints-to-milliliters,ml-to-uk-pints,ml-to-imperial-pints|UK pints [UK pt]|millilitres [mL]|x*568.26125|5
+%uk-pints-to-uk-fluid-ounces,uk-pints-to-imperial-fluid-ounces,uk-fluid-ounces-to-uk-pints,uk-fluid-ounces-to-imperial-pints|UK pints [UK pt]|UK fluid ounces [UK fl oz]|x*20|5
+%pints-to-ounces,pints-to-fluid-ounces,ounces-to-pints,ounces-to-pint US pt>US fl oz 5
+%pints-to-quarts,pints-to-quart,quarts-to-pints,quarts-to-pint US pt>US qt 5
+%pints-to-tablespoons,pints-to-tbsp,tablespoons-to-pints,tablespoons-to-pint US pt>tbsp 5
+%quarts-to-ounces,quarts-to-fluid-ounces,ounces-to-quarts,ounces-to-quart US qt>US fl oz 5
+%cups-to-tablespoons,cups-to-tbsp,tablespoons-to-cups,tablespoons-to-cup cup>tbsp 5
+%cups-to-teaspoons,cups-to-tsp,teaspoons-to-cups,teaspoons-to-cup cup>tsp 5
+%cups-to-dl,cups-to-deciliters,dl-to-cups,dl-to-cup|US cups [cup]|decilitres [dL]|x*2.365882365|5
+%tablespoons-to-teaspoons,tablespoons-to-tsp,teaspoons-to-tablespoons,teaspoons-to-tbsp tbsp>tsp 5
+%tablespoons-to-ounces,tablespoons-to-fluid-ounces,ounces-to-tablespoons,ounces-to-tbsp tbsp>US fl oz 5
+%teaspoons-to-ounces,teaspoons-to-fluid-ounces,ounces-to-teaspoons,ounces-to-tsp tsp>US fl oz 5
+%cl-to-ounces,cl-to-fluid-ounces,ounces-to-cl,ounces-to-centiliters|centilitres [cL]|US fluid ounces [US fl oz]|x*0.338140227|5
+%hectoliters-to-gallons,hectoliters-to-gallon,gallons-to-hectoliters,gallons-to-hl|hectolitres [hL]|US gallons [US gal]|x*26.41720524|5
+%acre-feet-to-gallons,acre-feet-to-gallon,gallons-to-acre-feet,gallons-to-acre-foot|acre-feet [ac·ft]|US gallons [US gal]|x*325851.4286|5
+%acre-feet-to-cubic-feet,acre-feet-to-cubic-foot,cubic-feet-to-acre-feet,cubic-feet-to-acre-foot|acre-feet [ac·ft]|cubic feet [ft³]|x*43560|5
+%acre-feet-to-cubic-meters,acre-feet-to-cubic-meter,cubic-meters-to-acre-feet,cubic-meters-to-acre-foot|acre-feet [ac·ft]|cubic metres [m³]|x*1233.481838|5
+%board-feet-to-cubic-feet,board-feet-to-cubic-foot,cubic-feet-to-board-feet,cubic-feet-to-board-foot|board feet [bd ft]|cubic feet [ft³]|x*0.08333333333|10
+%board-feet-to-cubic-meters,board-feet-to-cubic-meter,cubic-meters-to-board-feet,cubic-meters-to-board-foot|board feet [bd ft]|cubic metres [m³]|x*0.002359737216|250
+%cords-to-cubic-feet,cords-to-cubic-foot,cubic-feet-to-cords,cubic-feet-to-cord|cords of wood [cord]|cubic feet [ft³]|x*128|5
+%cords-to-cubic-meters,cords-to-cubic-meter,cubic-meters-to-cords,cubic-meters-to-cord|cords of wood [cord]|cubic metres [m³]|x*3.624556364|5
+%bushels-to-gallons,bushels-to-gallon,gallons-to-bushels,gallons-to-bushel|US bushels [bu]|US gallons [US gal]|x*9.309177489|5
+%bushels-to-cubic-feet,bushels-to-cubic-foot,cubic-feet-to-bushels,cubic-feet-to-bushel|US bushels [bu]|cubic feet [ft³]|x*1.244456019|5
+%bushels-to-liters,bushels-to-liter,liters-to-bushels,liters-to-bushel|US bushels [bu]|litres [L]|x*35.23907017|5
+%pecks-to-bushels,pecks-to-bushel,bushels-to-pecks,bushels-to-peck|US pecks [pk]|US bushels [bu]|x*0.25|5
+%gills-to-ml,gills-to-milliliters,ml-to-gills,ml-to-gill|US gills [gi]|millilitres [mL]|x*118.2941183|5
+%shots-to-ounces,shots-to-fluid-ounces,ounces-to-shots,ounces-to-shot|US shots [shot]|US fluid ounces [US fl oz]|x*1.5|5
+%shots-to-ml,shots-to-milliliters,ml-to-shots,ml-to-shot|US shots [shot]|millilitres [mL]|x*44.36029434|5
+%shots-to-tablespoons,shots-to-tbsp,tablespoons-to-shots,tablespoons-to-shot|US shots [shot]|tablespoons [tbsp]|x*3|5
+%fluid-drams-to-ml,fluid-drams-to-milliliters,ml-to-fluid-drams,ml-to-fluid-dram|US fluid drams [fl dr]|millilitres [mL]|x*3.696691195|5
+%kegs-to-gallons,kegs-to-gallon,gallons-to-kegs,gallons-to-keg|US half-barrel kegs [keg]|US gallons [US gal]|x*15.5|5
+%kegs-to-liters,kegs-to-liter,liters-to-kegs,liters-to-keg|US half-barrel kegs [keg]|litres [L]|x*58.67388265|5
+%pinches-to-teaspoons,pinches-to-tsp,teaspoons-to-pinches,teaspoons-to-pinch|pinches [pinch]|teaspoons [tsp]|x*0.0625|10
+%dashes-to-teaspoons,dashes-to-tsp,teaspoons-to-dashes,teaspoons-to-dash|dashes [dash]|teaspoons [tsp]|x*0.125|5
+@conversion.weight scale #b45309
+%kg-to-grams,kg-to-gram,grams-to-kg,grams-to-kilograms kg>g 5
+%kg-to-mg,kg-to-milligrams,mg-to-kg,mg-to-kilograms kg>mg 5
+%kg-to-tonnes,kg-to-metric-tons,tonnes-to-kg,tonnes-to-kilograms kg>t 500
+%kg-to-tons,kg-to-us-tons,tons-to-kg,tons-to-kilograms kg>US ton 500
+%kg-to-long-tons,kg-to-uk-tons,long-tons-to-kg,long-tons-to-kilograms|kilograms [kg]|UK tons [UK ton]|x*0.0009842065276|1000
+%grams-to-mg,grams-to-milligrams,mg-to-grams,mg-to-gram g>mg 5
+%grams-to-mcg,grams-to-micrograms,mcg-to-grams,mcg-to-gram g>µg 5
+%grams-to-carats,grams-to-carat,carats-to-grams,carats-to-gram|grams [g]|carats [ct]|x*5|5
+%grams-to-grains,grams-to-grain,grains-to-grams,grains-to-gram|grams [g]|grains [gr]|x*15.43235835|5
+%grams-to-troy-ounces,grams-to-troy-ounce,troy-ounces-to-grams,troy-ounces-to-gram|grams [g]|troy ounces [oz t]|x*0.03215074657|50
+%grams-to-pennyweights,grams-to-pennyweight,pennyweights-to-grams,pennyweights-to-gram|grams [g]|pennyweights [dwt]|x*0.6430149314|5
+%grams-to-tonnes,grams-to-metric-tons,tonnes-to-grams,tonnes-to-gram g>t 1000000
+%mg-to-ounces,mg-to-oz,ounces-to-mg,ounces-to-milligrams mg>oz 100000
+%mg-to-grains,mg-to-grain,grains-to-mg,grains-to-milligrams|milligrams [mg]|grains [gr]|x*0.01543235835|50
+%mg-to-carats,mg-to-carat,carats-to-mg,carats-to-milligrams|milligrams [mg]|carats [ct]|x*0.005|250
+%nanograms-to-mcg,nanograms-to-micrograms,mcg-to-nanograms,mcg-to-ng|nanograms [ng]|micrograms [µg]|x*0.001|500
+%nanograms-to-mg,nanograms-to-milligrams,mg-to-nanograms,mg-to-ng|nanograms [ng]|milligrams [mg]|x*0.000001|1000000
+%nanograms-to-grams,nanograms-to-gram,grams-to-nanograms,grams-to-ng|nanograms [ng]|grams [g]|x*1e-9|1
+%pounds-to-tons,pounds-to-us-tons,tons-to-pounds,tons-to-lbs lb>US ton 1000
+%pounds-to-tonnes,pounds-to-metric-tons,tonnes-to-pounds,tonnes-to-lbs lb>t 5000
+%pounds-to-long-tons,pounds-to-uk-tons,long-tons-to-pounds,long-tons-to-lbs|pounds [lb]|UK tons [UK ton]|x*0.0004464285714|5000
+%pounds-to-slugs,pounds-to-slug,slugs-to-pounds,slugs-to-lbs|pounds [lb]|slugs [slug]|x*0.03108095017|50
+%kg-to-slugs,kg-to-slug,slugs-to-kg,slugs-to-kilograms|kilograms [kg]|slugs [slug]|x*0.06852176584|10
+%pounds-to-grains,pounds-to-grain,grains-to-pounds,grains-to-lbs|pounds [lb]|grains [gr]|x*7000|5
+%ounces-to-grains,ounces-to-grain,grains-to-ounces,grains-to-oz|ounces [oz]|grains [gr]|x*437.5|5
+%ounces-to-troy-ounces,ounces-to-troy-ounce,troy-ounces-to-ounces,troy-ounces-to-oz|ounces [oz]|troy ounces [oz t]|x*0.9114583333|5
+%ounces-to-carats,ounces-to-carat,carats-to-ounces,carats-to-oz|ounces [oz]|carats [ct]|x*141.7476156|5
+%ounces-to-stone,ounces-to-st,stone-to-ounces,stone-to-oz oz>st 250
+%tonnes-to-tons,tonnes-to-us-tons,tons-to-tonnes,tons-to-metric-tons t>US ton 5
+%tonnes-to-long-tons,tonnes-to-uk-tons,long-tons-to-tonnes,long-tons-to-metric-tons|tonnes [t]|UK tons [UK ton]|x*0.9842065276|5
+%tons-to-long-tons,tons-to-uk-tons,long-tons-to-tons,long-tons-to-us-tons|US tons [US ton]|UK tons [UK ton]|x*0.8928571429|5
+%cwt-to-pounds,cwt-to-lbs,pounds-to-cwt,pounds-to-hundredweight|US hundredweights [cwt]|pounds [lb]|x*100|5
+%cwt-to-kg,cwt-to-kilograms,kg-to-cwt,kg-to-hundredweight|US hundredweights [cwt]|kilograms [kg]|x*45.359237|5
+%cwt-to-tons,cwt-to-us-tons,tons-to-cwt,tons-to-hundredweight|US hundredweights [cwt]|US tons [US ton]|x*0.05|50
+%quintals-to-kg,quintals-to-kilograms,kg-to-quintals,kg-to-quintal|quintals [q]|kilograms [kg]|x*100|5
+%quintals-to-pounds,quintals-to-lbs,pounds-to-quintals,pounds-to-quintal|quintals [q]|pounds [lb]|x*220.4622622|5
+%quintals-to-tonnes,quintals-to-metric-tons,tonnes-to-quintals,tonnes-to-quintal|quintals [q]|tonnes [t]|x*0.1|5
+%tola-to-grams,tola-to-gram,grams-to-tola,grams-to-tolas|tolas [tola]|grams [g]|x*11.6638038|5
+%tola-to-ounces,tola-to-oz,ounces-to-tola,ounces-to-tolas|tolas [tola]|ounces [oz]|x*0.4114285714|5
+%tola-to-kg,tola-to-kilograms,kg-to-tola,kg-to-tolas|tolas [tola]|kilograms [kg]|x*0.0116638038|50
+%tola-to-troy-ounces,tola-to-troy-ounce,troy-ounces-to-tola,troy-ounces-to-tolas|tolas [tola]|troy ounces [oz t]|x*0.375|5
+%masha-to-grams,masha-to-gram,grams-to-masha,gram-to-masha|mashas [masha]|grams [g]|x*0.97198365|5
+%ratti-to-grams,ratti-to-gram,grams-to-ratti,gram-to-ratti|ratti [ratti]|grams [g]|x*0.1215|5
+%ratti-to-carats,ratti-to-carat,carats-to-ratti,carat-to-ratti|ratti [ratti]|carats [ct]|x*0.6075|5
+%catties-to-kg,catties-to-kilograms,kg-to-catties,kg-to-catty|Chinese catties [jin]|kilograms [kg]|x*0.5|5
+%catties-to-pounds,catties-to-lbs,pounds-to-catties,pounds-to-catty|Chinese catties [jin]|pounds [lb]|x*1.102311311|5
+%taels-to-grams,taels-to-gram,grams-to-taels,grams-to-tael|Chinese taels [liang]|grams [g]|x*50|5
+%amu-to-kg,amu-to-kilograms,kg-to-amu,kg-to-atomic-mass-units|atomic mass units [u]|kilograms [kg]|x*1.660539067e-27|1
+%amu-to-grams,amu-to-gram,grams-to-amu,grams-to-atomic-mass-units|atomic mass units [u]|grams [g]|x*1.660539067e-24|1
+%troy-ounces-to-kg,troy-ounces-to-kilograms,kg-to-troy-ounces,kg-to-troy-ounce|troy ounces [oz t]|kilograms [kg]|x*0.0311034768|50
+%troy-ounces-to-pounds,troy-ounces-to-lbs,pounds-to-troy-ounces,pounds-to-troy-ounce|troy ounces [oz t]|pounds [lb]|x*0.06857142857|10
+%pennyweights-to-troy-ounces,pennyweights-to-troy-ounce,troy-ounces-to-pennyweights,troy-ounces-to-pennyweight|pennyweights [dwt]|troy ounces [oz t]|x*0.05|10
+%pennyweights-to-ounces,pennyweights-to-oz,ounces-to-pennyweights,ounces-to-pennyweight|pennyweights [dwt]|ounces [oz]|x*0.05485714286|10
+%drams-to-grams,drams-to-gram,grams-to-drams,grams-to-dram|drams [dr]|grams [g]|x*1.771845195|5
+%kilotonnes-to-tonnes,kilotonnes-to-metric-tons,tonnes-to-kilotonnes,tonnes-to-kilotons|kilotonnes [kt]|tonnes [t]|x*1000|5
+%maund-to-kg,maund-to-kilograms,kg-to-maund,kg-to-maunds|maunds [maund]|kilograms [kg]|x*37.3242|5
+%arrobas-to-kg,arrobas-to-kilograms,kg-to-arrobas,kg-to-arroba|arrobas [@]|kilograms [kg]|x*11.502|5
+%stone-to-grams,stone-to-gram,grams-to-stone,grams-to-st st>g 5
+@conversion.time clock #7c3aed
+%milliseconds-to-microseconds,milliseconds-to-us,microseconds-to-milliseconds,microseconds-to-ms ms>µs 5
+%microseconds-to-seconds,microseconds-to-second,seconds-to-microseconds,seconds-to-us µs>s 1000000
+%nanoseconds-to-seconds,nanoseconds-to-second,seconds-to-nanoseconds,seconds-to-ns|nanoseconds [ns]|seconds [s]|x*1e-9|1
+%nanoseconds-to-milliseconds,nanoseconds-to-ms,milliseconds-to-nanoseconds,milliseconds-to-ns|nanoseconds [ns]|milliseconds [ms]|x*0.000001|1000000
+%nanoseconds-to-microseconds,nanoseconds-to-us,microseconds-to-nanoseconds,microseconds-to-ns|nanoseconds [ns]|microseconds [µs]|x*0.001|500
+%seconds-to-weeks,seconds-to-week,weeks-to-seconds,weeks-to-second s>weeks 1000000
+%seconds-to-months,seconds-to-month,months-to-seconds,months-to-second|seconds [s]|months [months]|x*3.802648621e-7|1
+%minutes-to-weeks,minutes-to-week,weeks-to-minutes,weeks-to-minute min>weeks 10000
+%minutes-to-milliseconds,minutes-to-ms,milliseconds-to-minutes,milliseconds-to-minute min>ms 5
+%minutes-to-months,minutes-to-month,months-to-minutes,months-to-minute|minutes [min]|months [months]|x*0.00002281589172|100000
+%hours-to-milliseconds,hours-to-ms,milliseconds-to-hours,milliseconds-to-hour h>ms 1
+%hours-to-months,hours-to-month,months-to-hours,months-to-hour|hours [h]|months [months]|x*0.001368953503|500
+%days-to-milliseconds,days-to-ms,milliseconds-to-days,milliseconds-to-day days>ms 1
+%centuries-to-years,centuries-to-year,years-to-centuries,years-to-century|centuries [centuries]|years [years]|x*100|5
+%centuries-to-decades,centuries-to-decade,decades-to-centuries,decades-to-century|centuries [centuries]|decades [decades]|x*10|5
+%decades-to-days,decades-to-day,days-to-decades,days-to-decade|decades [decades]|days [days]|x*3652.425|5
+%fortnights-to-days,fortnights-to-day,days-to-fortnights,days-to-fortnight|fortnights [fortnights]|days [days]|x*14|5
+%fortnights-to-weeks,fortnights-to-week,weeks-to-fortnights,weeks-to-fortnight|fortnights [fortnights]|weeks [weeks]|x*2|5
+%quarters-of-a-year-to-months,quarters-of-a-year-to-month,months-to-quarters-of-a-year,month-to-quarters-of-a-year|quarters of a year [quarters]|months [months]|x*3|5
+@conversion.pressure gauge #0f766e
+%pascals-to-kpa,pascals-to-kilopascals,kpa-to-pascals,kpa-to-pa Pa>kPa 500
+%pascals-to-bar,pa-to-bar,bar-to-pascals,bar-to-pa Pa>bar 100000
+%pascals-to-mmhg,pa-to-mmhg,mmhg-to-pascals,mmhg-to-pa Pa>mmHg 100
+%pascals-to-hpa,pascals-to-hectopascals,hpa-to-pascals,hpa-to-pa Pa>hPa 50
+%pascals-to-mpa,pascals-to-megapascals,mpa-to-pascals,mpa-to-pa Pa>MPa 1000000
+%pascals-to-torr,pa-to-torr,torr-to-pascals,torr-to-pa|pascals [Pa]|torr [Torr]|x*0.007500616851|100
+%kpa-to-bar,kilopascals-to-bar,bar-to-kpa,bar-to-kilopascals kPa>bar 50
+%kpa-to-mpa,kpa-to-megapascals,mpa-to-kpa,mpa-to-kilopascals kPa>MPa 500
+%kpa-to-inhg,kpa-to-inches-of-mercury,inhg-to-kpa,inhg-to-kilopascals kPa>inHg 5
+%kpa-to-inches-of-water,kpa-to-inh2o,inches-of-water-to-kpa,inches-of-water-to-kilopascals kPa>inH₂O 5
+%kpa-to-mbar,kpa-to-millibars,mbar-to-kpa,mbar-to-kilopascals|kilopascals [kPa]|millibar [mbar]|x*10|5
+%kpa-to-kg-cm2,kpa-to-kgf-cm2,kg-cm2-to-kpa,kg-cm2-to-kilopascals|kilopascals [kPa]|kilograms per square centimetre [kg/cm²]|x*0.01019716213|50
+%kpa-to-meters-of-water,kpa-to-meters-of-head,meters-of-water-to-kpa,meters-of-water-to-kilopascals|kilopascals [kPa]|metres of water [mH₂O]|x*0.1019716213|5
+%mpa-to-bar,megapascals-to-bar,bar-to-mpa,bar-to-megapascals MPa>bar 5
+%mpa-to-gpa,mpa-to-gigapascals,gpa-to-mpa,gpa-to-megapascals MPa>GPa 500
+%mpa-to-atm,mpa-to-atmospheres,atm-to-mpa,atm-to-megapascals MPa>atm 5
+%mpa-to-kg-cm2,mpa-to-kgf-cm2,kg-cm2-to-mpa,kg-cm2-to-megapascals|megapascals [MPa]|kilograms per square centimetre [kg/cm²]|x*10.19716213|5
+%n-mm2-to-mpa,n-mm2-to-megapascals,mpa-to-n-mm2,megapascals-to-n-mm2|newtons per square millimetre [N/mm²]|megapascals [MPa]|x*1|5
+%n-mm2-to-psi,psi-to-n-mm2|newtons per square millimetre [N/mm²]|psi [psi]|x*145.0377377|5
+%gpa-to-psi,gigapascals-to-psi,psi-to-gpa,psi-to-gigapascals GPa>psi 5
+%gpa-to-pascals,gpa-to-pa,pascals-to-gpa,pascals-to-gigapascals GPa>Pa 1
+%gpa-to-ksi,gigapascals-to-ksi,ksi-to-gpa,ksi-to-gigapascals GPa>ksi 5
+%bar-to-mbar,bar-to-millibars,mbar-to-bar,millibars-to-bar|bar [bar]|millibar [mbar]|x*1000|5
+%bar-to-mmhg,mmhg-to-bar bar>mmHg 5
+%bar-to-kg-cm2,bar-to-kgf-cm2,kg-cm2-to-bar,kgf-cm2-to-bar|bar [bar]|kilograms per square centimetre [kg/cm²]|x*1.019716213|5
+%bar-to-inhg,bar-to-inches-of-mercury,inhg-to-bar,inches-of-mercury-to-bar bar>inHg 5
+%bar-to-torr,torr-to-bar|bar [bar]|torr [Torr]|x*750.0616851|5
+%bar-to-meters-of-water,bar-to-meters-of-head,meters-of-water-to-bar,meters-of-head-to-bar|bar [bar]|metres of water [mH₂O]|x*10.19716213|5
+%psi-to-mmhg,mmhg-to-psi psi>mmHg 5
+%psi-to-inhg,psi-to-inches-of-mercury,inhg-to-psi,inches-of-mercury-to-psi psi>inHg 5
+%psi-to-psf,psf-to-psi|psi [psi]|pounds per square foot [lb/ft²]|x*144|5
+%psi-to-mbar,psi-to-millibars,mbar-to-psi,millibars-to-psi|psi [psi]|millibar [mbar]|x*68.94757293|5
+%psi-to-meters-of-water,psi-to-meters-of-head,meters-of-water-to-psi,meters-of-head-to-psi|psi [psi]|metres of water [mH₂O]|x*0.7030695796|5
+%psi-to-torr,torr-to-psi|psi [psi]|torr [Torr]|x*51.71493273|5
+%atm-to-inhg,atm-to-inches-of-mercury,inhg-to-atm,inhg-to-atmospheres atm>inHg 5
+%atm-to-mbar,atm-to-millibars,mbar-to-atm,mbar-to-atmospheres|atmospheres [atm]|millibar [mbar]|x*1013.25|5
+%mmhg-to-inhg,mmhg-to-inches-of-mercury,inhg-to-mmhg,inches-of-mercury-to-mmhg mmHg>inHg 50
+%mmhg-to-cmh2o,mmhg-to-cm-of-water,cmh2o-to-mmhg,cm-of-water-to-mmhg|mmHg [mmHg]|centimetres of water [cmH₂O]|x*1.359509996|5
+%mbar-to-inhg,mbar-to-inches-of-mercury,inhg-to-mbar,inhg-to-millibars|millibar [mbar]|inches of mercury [inHg]|x*0.02952998016|50
+%mbar-to-mmhg,millibars-to-mmhg,mmhg-to-mbar,mmhg-to-millibars|millibar [mbar]|mmHg [mmHg]|x*0.7500615782|5
+%mbar-to-torr,millibars-to-torr,torr-to-mbar,torr-to-millibars|millibar [mbar]|torr [Torr]|x*0.7500616851|5
+%hpa-to-inhg,hpa-to-inches-of-mercury,inhg-to-hpa,inhg-to-hectopascals hPa>inHg 50
+%hpa-to-mmhg,hectopascals-to-mmhg,mmhg-to-hpa,mmhg-to-hectopascals hPa>mmHg 5
+%torr-to-microns-of-vacuum,microns-of-vacuum-to-torr|torr [Torr]|microns of mercury [µmHg]|x*999.9998575|5
+%inches-of-water-to-pascals,inches-of-water-to-pa,pascals-to-inches-of-water,pascals-to-inh2o inH₂O>Pa 5
+%inches-of-water-to-mbar,inches-of-water-to-millibars,mbar-to-inches-of-water,mbar-to-inh2o|inches of water [inH₂O]|millibar [mbar]|x*2.490889|5
+%cmh2o-to-kpa,cmh2o-to-kilopascals,kpa-to-cmh2o,kpa-to-cm-of-water|centimetres of water [cmH₂O]|kilopascals [kPa]|x*0.0980665|10
+%cmh2o-to-psi,cm-of-water-to-psi,psi-to-cmh2o,psi-to-cm-of-water|centimetres of water [cmH₂O]|psi [psi]|x*0.01422334331|50
+%psf-to-pascals,psf-to-pa,pascals-to-psf,pa-to-psf|pounds per square foot [lb/ft²]|pascals [Pa]|x*47.88025898|5
+%psf-to-kpa,psf-to-kilopascals,kpa-to-psf,kilopascals-to-psf|pounds per square foot [lb/ft²]|kilopascals [kPa]|x*0.04788025898|50
+@conversion.energy zap #ea580c
+%joules-to-kj,joules-to-kilojoules,kj-to-joules,kj-to-joule J>kJ 500
+%joules-to-calories,joules-to-calorie,calories-to-joules,calories-to-joule|joules [J]|calories [cal]|x*0.2390057361|5
+%joules-to-kcal,joules-to-kilocalories,kcal-to-joules,kcal-to-joule J>kcal 5000
+%joules-to-kwh,joules-to-kilowatt-hours,kwh-to-joules,kwh-to-joule J>kWh 1
+%joules-to-watt-hours,joules-to-wh,watt-hours-to-joules,watt-hours-to-joule|joules [J]|watt hours [Wh]|x*0.0002777777778|5000
+%joules-to-btu,joule-to-btu,btu-to-joules,btu-to-joule J>BTU 1000
+%joules-to-ev,joules-to-electronvolts,ev-to-joules,ev-to-joule|joules [J]|electronvolts [eV]|x*6241509074000000000|1
+%joules-to-foot-pounds,joules-to-ft-lbs,foot-pounds-to-joules,foot-pounds-to-joule|joules [J]|foot-pounds [ft·lb]|x*0.7375621493|5
+%joules-to-ergs,joules-to-erg,ergs-to-joules,ergs-to-joule|joules [J]|ergs [erg]|x*10000000|1
+%joules-to-megajoules,joules-to-mj,megajoules-to-joules,megajoules-to-joule|joules [J]|megajoules [MJ]|x*0.000001|1000000
+%kj-to-kcal,kj-to-kilocalories,kcal-to-kj,kcal-to-kilojoules kJ>kcal 5
+%kj-to-calories,kj-to-calorie,calories-to-kj,calories-to-kilojoules|kilojoules [kJ]|calories [cal]|x*239.0057361|5
+%kj-to-kwh,kj-to-kilowatt-hours,kwh-to-kj,kwh-to-kilojoules kJ>kWh 5000
+%kj-to-btu,kilojoules-to-btu,btu-to-kj,btu-to-kilojoules kJ>BTU 5
+%kj-to-megajoules,kj-to-mj,megajoules-to-kj,megajoules-to-kilojoules|kilojoules [kJ]|megajoules [MJ]|x*0.001|500
+%megajoules-to-kwh,megajoules-to-kilowatt-hours,kwh-to-megajoules,kwh-to-mj|megajoules [MJ]|kilowatt hours [kWh]|x*0.2777777778|5
+%megajoules-to-btu,mj-to-btu,btu-to-megajoules,btu-to-mj|megajoules [MJ]|BTU [BTU]|x*947.8171227|5
+%megajoules-to-kcal,megajoules-to-kilocalories,kcal-to-megajoules,kcal-to-mj|megajoules [MJ]|kilocalories [kcal]|x*239.0057361|5
+%megajoules-to-gigajoules,megajoules-to-gj,gigajoules-to-megajoules,gigajoules-to-mj|megajoules [MJ]|gigajoules [GJ]|x*0.001|500
+%gigajoules-to-kwh,gigajoules-to-kilowatt-hours,kwh-to-gigajoules,kwh-to-gj|gigajoules [GJ]|kilowatt hours [kWh]|x*277.7777778|5
+%gigajoules-to-mmbtu,gigajoules-to-million-btu,mmbtu-to-gigajoules,mmbtu-to-gj|gigajoules [GJ]|million BTU [MMBtu]|x*0.9478171227|5
+%gigajoules-to-therms,gigajoules-to-therm,therms-to-gigajoules,therms-to-gj|gigajoules [GJ]|therms [thm]|x*9.478171227|5
+%kwh-to-btu,kilowatt-hours-to-btu,btu-to-kwh,btu-to-kilowatt-hours kWh>BTU 5
+%kwh-to-kcal,kwh-to-kilocalories,kcal-to-kwh,kcal-to-kilowatt-hours kWh>kcal 5
+%kwh-to-watt-hours,kwh-to-wh,watt-hours-to-kwh,watt-hours-to-kilowatt-hours|kilowatt hours [kWh]|watt hours [Wh]|x*1000|5
+%kwh-to-mwh,kwh-to-megawatt-hours,mwh-to-kwh,mwh-to-kilowatt-hours|kilowatt hours [kWh]|megawatt hours [MWh]|x*0.001|500
+%kwh-to-therms,kwh-to-therm,therms-to-kwh,therms-to-kilowatt-hours|kilowatt hours [kWh]|therms [thm]|x*0.03412141642|50
+%mwh-to-gigajoules,mwh-to-gj,gigajoules-to-mwh,gigajoules-to-megawatt-hours|megawatt hours [MWh]|gigajoules [GJ]|x*3.6|5
+%mwh-to-mmbtu,mwh-to-million-btu,mmbtu-to-mwh,mmbtu-to-megawatt-hours|megawatt hours [MWh]|million BTU [MMBtu]|x*3.412141642|5
+%mwh-to-gwh,mwh-to-gigawatt-hours,gwh-to-mwh,gwh-to-megawatt-hours|megawatt hours [MWh]|gigawatt hours [GWh]|x*0.001|500
+%gwh-to-twh,gwh-to-terawatt-hours,twh-to-gwh,twh-to-gigawatt-hours|gigawatt hours [GWh]|terawatt hours [TWh]|x*0.001|500
+%btu-to-calories,btu-to-calorie,calories-to-btu,calorie-to-btu|BTU [BTU]|calories [cal]|x*252.1644001|5
+%btu-to-kcal,btu-to-kilocalories,kcal-to-btu,kilocalories-to-btu BTU>kcal 5
+%btu-to-foot-pounds,btu-to-ft-lbs,foot-pounds-to-btu,ft-lbs-to-btu|BTU [BTU]|foot-pounds [ft·lb]|x*778.1692604|5
+%btu-to-watt-hours,btu-to-wh,watt-hours-to-btu,wh-to-btu|BTU [BTU]|watt hours [Wh]|x*0.2930710694|5
+%therms-to-btu,therm-to-btu,btu-to-therms,btu-to-therm|therms [thm]|BTU [BTU]|x*100000|5
+%therms-to-mmbtu,therms-to-million-btu,mmbtu-to-therms,mmbtu-to-therm|therms [thm]|million BTU [MMBtu]|x*0.1|5
+%mmbtu-to-btu,million-btu-to-btu,btu-to-mmbtu,btu-to-million-btu|million BTU [MMBtu]|BTU [BTU]|x*1000000|5
+%calories-to-kcal,calories-to-kilocalories,kcal-to-calories,kcal-to-calorie|calories [cal]|kilocalories [kcal]|x*0.001|500
+%ev-to-kev,electronvolts-to-kev,kev-to-ev,kev-to-electronvolts|electronvolts [eV]|kiloelectronvolts [keV]|x*0.001|500
+%ev-to-mev,electronvolts-to-mev,mev-to-ev,mev-to-electronvolts|electronvolts [eV]|megaelectronvolts [MeV]|x*0.000001|1000000
+%kev-to-joules,kev-to-joule,joules-to-kev,joule-to-kev|kiloelectronvolts [keV]|joules [J]|x*1.602176634e-16|1
+%mev-to-joules,mev-to-joule,joules-to-mev,joule-to-mev|megaelectronvolts [MeV]|joules [J]|x*1.602176634e-13|1
+%mev-to-gev,gev-to-mev|megaelectronvolts [MeV]|gigaelectronvolts [GeV]|x*0.001|500
+%gev-to-joules,gev-to-joule,joules-to-gev,joule-to-gev|gigaelectronvolts [GeV]|joules [J]|x*1.602176634e-10|1
+%hartree-to-ev,hartree-to-electronvolts,ev-to-hartree,ev-to-hartrees|hartrees [Eh]|electronvolts [eV]|x*27.21138625|5
+%hartree-to-kcal-mol,hartree-to-kcal-per-mole,kcal-mol-to-hartree,kcal-mol-to-hartrees|hartrees [Eh]|kilocalories per mole [kcal/mol]|x*627.5094741|5
+%hartree-to-kj-mol,hartree-to-kj-per-mole,kj-mol-to-hartree,kj-mol-to-hartrees|hartrees [Eh]|kilojoules per mole [kJ/mol]|x*2625.499639|5
+%ev-to-kj-mol,ev-to-kj-per-mole,kj-mol-to-ev,kj-mol-to-electronvolts|electronvolts [eV]|kilojoules per mole [kJ/mol]|x*96.48533212|5
+%ev-to-wavenumbers,ev-to-wavenumber,wavenumbers-to-ev,wavenumbers-to-electronvolts|electronvolts [eV]|wavenumbers [cm⁻¹]|x*8065.543926|5
+%ev-to-kcal-mol,ev-to-kcal-per-mole,kcal-mol-to-ev,kcal-mol-to-electronvolts|electronvolts [eV]|kilocalories per mole [kcal/mol]|x*23.06054783|5
+%kcal-mol-to-kj-mol,kcal-mol-to-kj-per-mole,kj-mol-to-kcal-mol,kj-mol-to-kcal-per-mole|kilocalories per mole [kcal/mol]|kilojoules per mole [kJ/mol]|x*4.184|5
+%wavenumbers-to-kj-mol,wavenumbers-to-kj-per-mole,kj-mol-to-wavenumbers,kj-mol-to-wavenumber|wavenumbers [cm⁻¹]|kilojoules per mole [kJ/mol]|x*0.01196265658|50
+%tons-of-tnt-to-joules,tons-of-tnt-to-joule,joules-to-tons-of-tnt,joules-to-tnt|tonnes of TNT [t TNT]|joules [J]|x*4184000000|1
+%tons-of-tnt-to-kwh,tons-of-tnt-to-kilowatt-hours,kwh-to-tons-of-tnt,kwh-to-tnt|tonnes of TNT [t TNT]|kilowatt hours [kWh]|x*1162.222222|5
+%toe-to-mwh,toe-to-megawatt-hours,mwh-to-toe,mwh-to-tonnes-of-oil-equivalent|tonnes of oil equivalent [toe]|megawatt hours [MWh]|x*11.63|5
+%toe-to-gigajoules,toe-to-gj,gigajoules-to-toe,gigajoules-to-tonnes-of-oil-equivalent|tonnes of oil equivalent [toe]|gigajoules [GJ]|x*41.868|5
+%boe-to-kwh,boe-to-kilowatt-hours,kwh-to-boe,kwh-to-barrels-of-oil-equivalent|barrels of oil equivalent [boe]|kilowatt hours [kWh]|x*1699.406444|5
+%boe-to-mmbtu,boe-to-million-btu,mmbtu-to-boe,mmbtu-to-barrels-of-oil-equivalent|barrels of oil equivalent [boe]|million BTU [MMBtu]|x*5.798615495|5
+@conversion.power zap #b45309
+%watts-to-kw,watts-to-kilowatts,kw-to-watts,kw-to-watt W>kW 500
+%watts-to-hp,watts-to-horsepower,hp-to-watts,hp-to-watt W>hp 500
+%watts-to-btu-per-hour,watts-to-btu-hr,btu-per-hour-to-watts,btu-per-hour-to-watt|watts [W]|BTU per hour [BTU/h]|x*3.412141635|5
+%watts-to-megawatts,watts-to-megawatt,megawatts-to-watts,megawatts-to-watt|watts [W]|megawatts [MW]|x*0.000001|1000000
+%watts-to-milliwatts,watt-to-milliwatts,milliwatts-to-watts,milliwatts-to-watt|watts [W]|milliwatts [mW]|x*1000|5
+%watts-to-kcal-per-hour,watts-to-kcal-h,kcal-per-hour-to-watts,kcal-per-hour-to-watt|watts [W]|kilocalories per hour [kcal/h]|x*0.8598452279|5
+%kw-to-hp,kw-to-horsepower,hp-to-kw,hp-to-kilowatts kW>hp 5
+%kw-to-megawatts,kw-to-megawatt,megawatts-to-kw,megawatts-to-kilowatts|kilowatts [kW]|megawatts [MW]|x*0.001|500
+%kw-to-btu-per-hour,kw-to-btu-hr,btu-per-hour-to-kw,btu-per-hour-to-kilowatts|kilowatts [kW]|BTU per hour [BTU/h]|x*3412.141635|5
+%kw-to-ps,kw-to-metric-horsepower,ps-to-kw,ps-to-kilowatts|kilowatts [kW]|metric horsepower [PS]|x*1.359621617|5
+%kw-to-kcal-per-hour,kw-to-kcal-h,kcal-per-hour-to-kw,kcal-per-hour-to-kilowatts|kilowatts [kW]|kilocalories per hour [kcal/h]|x*859.8452279|5
+%hp-to-ps,hp-to-metric-horsepower,ps-to-hp,ps-to-horsepower|horsepower [hp]|metric horsepower [PS]|x*1.013869666|5
+%hp-to-btu-per-hour,hp-to-btu-hr,btu-per-hour-to-hp,btu-per-hour-to-horsepower|horsepower [hp]|BTU per hour [BTU/h]|x*2544.433581|5
+%hp-to-foot-pounds-per-second,horsepower-to-foot-pounds-per-second,foot-pounds-per-second-to-hp,foot-pounds-per-second-to-horsepower|horsepower [hp]|foot-pounds per second [ft·lb/s]|x*550.0000003|5
+%ps-to-watts,ps-to-watt,watts-to-ps,watts-to-metric-horsepower|metric horsepower [PS]|watts [W]|x*735.49875|5
+%tons-of-refrigeration-to-btu-per-hour,tons-of-refrigeration-to-btu-hr,btu-per-hour-to-tons-of-refrigeration,btu-per-hour-to-tons-of-cooling|tons of cooling [TR]|BTU per hour [BTU/h]|x*11999.99986|5
+%tons-of-refrigeration-to-hp,tons-of-refrigeration-to-horsepower,hp-to-tons-of-refrigeration,hp-to-tons-of-cooling|tons of cooling [TR]|horsepower [hp]|x*4.716177288|5
+%megawatts-to-gigawatts,megawatts-to-gw,gigawatts-to-megawatts,gigawatts-to-megawatt|megawatts [MW]|gigawatts [GW]|x*0.001|500
+%megawatts-to-hp,megawatts-to-horsepower,hp-to-megawatts,hp-to-megawatt|megawatts [MW]|horsepower [hp]|x*1341.022089|5
+%milliwatts-to-microwatts,microwatts-to-milliwatts|milliwatts [mW]|microwatts [µW]|x*1000|5
+@conversion.force activity #dc2626
+%newtons-to-kn,newtons-to-kilonewtons,kn-to-newtons,kn-to-newton|newtons [N]|kilonewtons [kN]|x*0.001|500
+%newtons-to-lbf,newtons-to-pounds-force,lbf-to-newtons,lbf-to-newton N>lbf 5
+%newtons-to-kgf,newtons-to-kilogram-force,kgf-to-newtons,kgf-to-newton N>kgf 5
+%newtons-to-dynes,newtons-to-dyne,dynes-to-newtons,dynes-to-newton|newtons [N]|dynes [dyn]|x*100000|5
+%newtons-to-gram-force,newtons-to-grams-force,gram-force-to-newtons,gram-force-to-newton|newtons [N]|grams of force [gf]|x*101.9716213|5
+%kn-to-lbf,kn-to-pounds-force,lbf-to-kn,lbf-to-kilonewtons|kilonewtons [kN]|pounds of force [lbf]|x*224.8089431|5
+%kn-to-kgf,kn-to-kilogram-force,kgf-to-kn,kgf-to-kilonewtons|kilonewtons [kN]|kilograms of force [kgf]|x*101.9716213|5
+%kn-to-tons-force,kn-to-ton-force,tons-force-to-kn,tons-force-to-kilonewtons|kilonewtons [kN]|US tons of force [tonf]|x*0.1124044715|5
+%kn-to-kips,kn-to-kip,kips-to-kn,kips-to-kilonewtons|kilonewtons [kN]|kips [kip]|x*0.2248089431|5
+%kn-to-meganewtons,kilonewtons-to-meganewtons,meganewtons-to-kn,meganewtons-to-kilonewtons|kilonewtons [kN]|meganewtons [MN]|x*0.001|500
+%kn-to-tonnes-force,kn-to-tonne-force,tonnes-force-to-kn,tonnes-force-to-kilonewtons|kilonewtons [kN]|tonnes of force [tf]|x*0.1019716213|5
+%kips-to-lbf,kips-to-pounds-force,lbf-to-kips,lbf-to-kip|kips [kip]|pounds of force [lbf]|x*1000|5
+%lbf-to-kgf,lbf-to-kilogram-force,kgf-to-lbf,kgf-to-pounds-force lbf>kgf 5
+%ounce-force-to-newtons,ounce-force-to-newton,newtons-to-ounce-force,newton-to-ounce-force|ounces of force [ozf]|newtons [N]|x*0.27801385|5
+%tonnes-force-to-lbf,tonnes-force-to-pounds-force,lbf-to-tonnes-force,lbf-to-tonne-force|tonnes of force [tf]|pounds of force [lbf]|x*2204.622622|5
+%nm-to-kgm,nm-to-kgf-m,kgm-to-nm,kgm-to-newton-meters|newton metres [N·m]|kilogram metres [kg·m]|x*0.1019716213|5
+%nm-to-kg-cm,nm-to-kgf-cm,kg-cm-to-nm,kg-cm-to-newton-meters|newton metres [N·m]|kilogram centimetres [kg·cm]|x*10.19716213|5
+%nm-to-ncm,nm-to-newton-centimeters,ncm-to-nm,ncm-to-newton-meters|newton metres [N·m]|newton centimetres [N·cm]|x*100|5
+%nm-to-ounce-inches,nm-to-oz-in,ounce-inches-to-nm,ounce-inches-to-newton-meters|newton metres [N·m]|ounce-inches [oz·in]|x*141.6119327|5
+%nm-to-knm,newton-meters-to-knm,knm-to-nm,knm-to-newton-meters|newton metres [N·m]|kilonewton metres [kN·m]|x*0.001|500
+%foot-pounds-of-torque-to-inch-pounds,foot-pounds-of-torque-to-in-lbs,inch-pounds-to-foot-pounds-of-torque,inch-pounds-to-lb-ft lb·ft>lb·in 5
+%foot-pounds-of-torque-to-nm,foot-pounds-of-torque-to-newton-meters,nm-to-foot-pounds-of-torque,nm-to-lb-ft lb·ft>N·m 5
+%foot-pounds-of-torque-to-kgm,foot-pounds-of-torque-to-kgf-m,kgm-to-foot-pounds-of-torque,kgm-to-lb-ft|foot-pounds [lb·ft]|kilogram metres [kg·m]|x*0.1382549544|5
+%inch-pounds-to-kg-cm,inch-pounds-to-kgf-cm,kg-cm-to-inch-pounds,kg-cm-to-in-lbs|inch-pounds [lb·in]|kilogram centimetres [kg·cm]|x*1.15212462|5
+%ounce-inches-to-inch-pounds,ounce-inches-to-in-lbs,inch-pounds-to-ounce-inches,inch-pounds-to-oz-in|ounce-inches [oz·in]|inch-pounds [lb·in]|x*0.06249999998|10
+%ounce-inches-to-ncm,ounce-inches-to-newton-centimeters,ncm-to-ounce-inches,ncm-to-oz-in|ounce-inches [oz·in]|newton centimetres [N·cm]|x*0.706155181|5
+%kg-cm-to-ncm,kg-cm-to-newton-centimeters,ncm-to-kg-cm,ncm-to-kgf-cm|kilogram centimetres [kg·cm]|newton centimetres [N·cm]|x*9.80665|5
+%knm-to-kip-feet,knm-to-kip-ft,kip-feet-to-knm,kip-ft-to-knm|kilonewton metres [kN·m]|kip-feet [kip·ft]|x*0.7375621493|5
+%knm-to-foot-pounds-of-torque,knm-to-lb-ft,foot-pounds-of-torque-to-knm,lb-ft-to-knm|kilonewton metres [kN·m]|foot-pounds [lb·ft]|x*737.5621493|5
+%kg-cm-to-ounce-inches,kg-cm-to-oz-in,ounce-inches-to-kg-cm,ounce-inches-to-kgf-cm|kilogram centimetres [kg·cm]|ounce-inches [oz·in]|x*13.8873866|5
+@conversion.speed gauge #2563eb
+%kmh-to-fps,kmh-to-feet-per-second,fps-to-kmh,fps-to-kph km/h>ft/s 5
+%kmh-to-meters-per-minute,kmh-to-m-min,meters-per-minute-to-kmh,meters-per-minute-to-kph|kilometres per hour [km/h]|metres per minute [m/min]|x*16.66666667|5
+%mph-to-fps,mph-to-feet-per-second,fps-to-mph,fps-to-miles-per-hour mph>ft/s 5
+%mph-to-meters-per-second,mph-to-m-s,meters-per-second-to-mph,meters-per-second-to-miles-per-hour mph>m/s 5
+%mph-to-fpm,mph-to-feet-per-minute,fpm-to-mph,fpm-to-miles-per-hour|miles per hour [mph]|feet per minute [ft/min]|x*88|5
+%meters-per-second-to-fps,meters-per-second-to-feet-per-second,fps-to-meters-per-second,fps-to-m-s m/s>ft/s 5
+%meters-per-second-to-fpm,meters-per-second-to-feet-per-minute,fpm-to-meters-per-second,fpm-to-m-s|metres per second [m/s]|feet per minute [ft/min]|x*196.8503937|5
+%meters-per-second-to-knots,meters-per-second-to-knot,knots-to-meters-per-second,knots-to-m-s m/s>kn 5
+%meters-per-second-to-meters-per-minute,meters-per-second-to-m-min,meters-per-minute-to-meters-per-second,meters-per-minute-to-m-s|metres per second [m/s]|metres per minute [m/min]|x*60|5
+%fps-to-fpm,fps-to-feet-per-minute,fpm-to-fps,fpm-to-feet-per-second|feet per second [ft/s]|feet per minute [ft/min]|x*60|5
+%fpm-to-meters-per-minute,fpm-to-m-min,meters-per-minute-to-fpm,meters-per-minute-to-feet-per-minute|feet per minute [ft/min]|metres per minute [m/min]|x*0.3048|5
+%knots-to-fps,knots-to-feet-per-second,fps-to-knots,fps-to-knot kn>ft/s 5
+%mach-to-meters-per-second,mach-to-m-s,meters-per-second-to-mach,m-s-to-mach|Mach at sea level [Mach]|metres per second [m/s]|x*340.29|5
+%km-per-second-to-mph,km-per-second-to-miles-per-hour,mph-to-km-per-second,mph-to-kilometers-per-second km/s>mph 5
+%km-per-second-to-kmh,km-per-second-to-kph,kmh-to-km-per-second,kmh-to-kilometers-per-second km/s>km/h 5
+%speed-of-light-to-km-per-second,speed-of-light-to-kilometers-per-second,km-per-second-to-speed-of-light,kilometers-per-second-to-speed-of-light|times the speed of light [c]|kilometres per second [km/s]|x*299792.458|5
+%speed-of-light-to-mph,speed-of-light-to-miles-per-hour,mph-to-speed-of-light,miles-per-hour-to-speed-of-light|times the speed of light [c]|miles per hour [mph]|x*670616629.4|1
+%inches-per-minute-to-mm-per-minute,inches-per-minute-to-mm-min,mm-per-minute-to-inches-per-minute,mm-per-minute-to-ipm|inches per minute [in/min]|millimetres per minute [mm/min]|x*25.4|5
+%inches-per-minute-to-mm-per-second,inches-per-minute-to-mm-s,mm-per-second-to-inches-per-minute,mm-per-second-to-ipm|inches per minute [in/min]|millimetres per second [mm/s]|x*0.4233333333|5
+%inches-per-second-to-mm-per-second,inches-per-second-to-mm-s,mm-per-second-to-inches-per-second,mm-per-second-to-ips|inches per second [in/s]|millimetres per second [mm/s]|x*25.4|5
+%mm-per-second-to-fpm,mm-per-second-to-feet-per-minute,fpm-to-mm-per-second,fpm-to-mm-s|millimetres per second [mm/s]|feet per minute [ft/min]|x*0.1968503937|5
+@conversion.data download #334155
+%bits-to-bytes,bits-to-byte,bytes-to-bits,bytes-to-bit|bits [bit]|bytes [B]|x*0.125|5
+%bytes-to-kb,bytes-to-kilobytes,kb-to-bytes,kb-to-byte|bytes [B]|kilobytes [KB]|x*0.001|500
+%bytes-to-mb,bytes-to-megabytes,mb-to-bytes,mb-to-byte|bytes [B]|megabytes [MB]|x*0.000001|1000000
+%bytes-to-gb,bytes-to-gigabytes,gb-to-bytes,gb-to-byte|bytes [B]|gigabytes [GB]|x*1e-9|1
+%kb-to-gb,kb-to-gigabytes,gb-to-kb,gb-to-kilobytes KB>GB 1000000
+%gb-to-tb,gb-to-terabytes,tb-to-gb,tb-to-gigabytes GB>TB 500
+%tb-to-mb,tb-to-megabytes,mb-to-tb,mb-to-terabytes TB>MB 5
+%tb-to-pb,tb-to-petabytes,pb-to-tb,pb-to-terabytes|terabytes [TB]|petabytes [PB]|x*0.001|500
+%pb-to-eb,pb-to-exabytes,eb-to-pb,eb-to-petabytes|petabytes [PB]|exabytes [EB]|x*0.001|500
+%kb-to-kib,kb-to-kibibytes,kib-to-kb,kib-to-kilobytes|kilobytes [KB]|kibibytes [KiB]|x*0.9765625|5
+%mb-to-mib,mb-to-mebibytes,mib-to-mb,mib-to-megabytes|megabytes [MB]|mebibytes [MiB]|x*0.9536743164|5
+%gb-to-gib,gb-to-gibibytes,gib-to-gb,gib-to-gigabytes|gigabytes [GB]|gibibytes [GiB]|x*0.9313225746|5
+%tb-to-tib,tb-to-tebibytes,tib-to-tb,tib-to-terabytes|terabytes [TB]|tebibytes [TiB]|x*0.9094947018|5
+%mib-to-gib,mib-to-gibibytes,gib-to-mib,gib-to-mebibytes|mebibytes [MiB]|gibibytes [GiB]|x*0.0009765625|1000
+%gib-to-tib,gib-to-tebibytes,tib-to-gib,tib-to-gibibytes|gibibytes [GiB]|tebibytes [TiB]|x*0.0009765625|1000
+%kib-to-mib,kib-to-mebibytes,mib-to-kib,mib-to-kibibytes|kibibytes [KiB]|mebibytes [MiB]|x*0.0009765625|1000
+%gigabits-to-gb,gigabits-to-gigabytes,gb-to-gigabits,gb-to-gbit|gigabits [Gbit]|gigabytes [GB]|x*0.125|5
+%megabits-to-mb,megabits-to-megabytes,mb-to-megabits,mb-to-mbit|megabits [Mbit]|megabytes [MB]|x*0.125|5
+%bits-to-mb,bits-to-megabytes,mb-to-bits,mb-to-bit|bits [bit]|megabytes [MB]|x*1.25e-7|1
+%mib-to-bytes,mib-to-byte,bytes-to-mib,bytes-to-mebibytes|mebibytes [MiB]|bytes [B]|x*1048576|1
+%kbps-to-mbps,mbps-to-kbps kbit/s>Mbit/s 500
+%kbps-to-megabytes-per-second,kbps-to-mb-s,megabytes-per-second-to-kbps,mb-s-to-kbps|kilobits per second [kbit/s]|megabytes per second [MB/s]|x*0.000125|5000
+%gbps-to-megabytes-per-second,gbps-to-mb-s,megabytes-per-second-to-gbps,mb-s-to-gbps|gigabits per second [Gbit/s]|megabytes per second [MB/s]|x*125|5
+%mbps-to-kb-per-second,mbps-to-kbs,kb-per-second-to-mbps,kbs-to-mbps|megabits per second [Mbit/s]|kilobytes per second [KB/s]|x*125|5
+%gbps-to-gigabytes-per-second,gbps-to-gb-s,gigabytes-per-second-to-gbps,gb-s-to-gbps|gigabits per second [Gbit/s]|gigabytes per second [GB/s]|x*0.125|5
+%tbps-to-gbps,gbps-to-tbps|terabits per second [Tbit/s]|gigabits per second [Gbit/s]|x*1000|5
+%megabytes-per-second-to-gigabytes-per-second,megabytes-per-second-to-gb-s,gigabytes-per-second-to-megabytes-per-second,gigabytes-per-second-to-mb-s|megabytes per second [MB/s]|gigabytes per second [GB/s]|x*0.001|500
+%megabytes-per-second-to-mbps,mb-s-to-mbps,mbps-to-megabytes-per-second,mbps-to-mb-s|megabytes per second [MB/s]|megabits per second [Mbit/s]|x*8|5
+@conversion.angle compass #9333ea
+%degrees-to-gradians,degrees-to-gons,gradians-to-degrees,gradians-to-degree|degrees [°]|gradians [gon]|x*1.111111111|5
+%radians-to-revolutions,radians-to-revolution,revolutions-to-radians,revolutions-to-radian|radians [rad]|full turns [turn]|x*0.1591549431|5
+%degrees-to-revolutions,degrees-to-revolution,revolutions-to-degrees,revolutions-to-degree|degrees [°]|full turns [turn]|x*0.002777777778|250
+%radians-to-arcseconds,radians-to-arcsecond,arcseconds-to-radians,arcseconds-to-radian rad>arcsec 5
+%radians-to-milliradians,radians-to-mrad,milliradians-to-radians,milliradians-to-radian|radians [rad]|milliradians [mrad]|x*1000|5
+%degrees-to-milliradians,degrees-to-mrad,milliradians-to-degrees,milliradians-to-degree|degrees [°]|milliradians [mrad]|x*17.45329252|5
+%radians-to-arcminutes,radians-to-arcminute,arcminutes-to-radians,arcminutes-to-radian rad>arcmin 5
+%moa-to-milliradians,moa-to-mrad,milliradians-to-moa,mrad-to-moa|minutes of angle [MOA]|milliradians [mrad]|x*0.2908882087|5
+%moa-to-degrees,moa-to-degree,degrees-to-moa,degree-to-moa|minutes of angle [MOA]|degrees [°]|x*0.01666666667|50
+%nato-mils-to-degrees,nato-mils-to-degree,degrees-to-nato-mils,degrees-to-nato-mil|NATO mils [mil]|degrees [°]|x*0.05625|10
+%nato-mils-to-milliradians,nato-mils-to-mrad,milliradians-to-nato-mils,milliradians-to-nato-mil|NATO mils [mil]|milliradians [mrad]|x*0.9817477042|5
+%nato-mils-to-moa,nato-mil-to-moa,moa-to-nato-mils,moa-to-nato-mil|NATO mils [mil]|minutes of angle [MOA]|x*3.375|5
+%right-ascension-to-degrees,right-ascension-to-degree,degrees-to-right-ascension,degree-to-right-ascension|hours of right ascension [h]|degrees [°]|x*15|5
+%arcminutes-to-arcseconds,arcminutes-to-arcsecond,arcseconds-to-arcminutes,arcseconds-to-arcminute arcmin>arcsec 5
+%arcminutes-to-degrees,arcminutes-to-degree,degrees-to-arcminutes,degrees-to-arcminute arcmin>° 50
+%arcseconds-to-degrees,arcseconds-to-degree,degrees-to-arcseconds,degrees-to-arcsecond arcsec>° 5000
+%rpm-to-rad-s,rpm-to-radians-per-second,rad-s-to-rpm,radians-per-second-to-rpm|rpm [rpm]|radians per second [rad/s]|x*0.1047197551|5
+%rpm-to-hertz,rpm-to-hz,hertz-to-rpm,hz-to-rpm|rpm [rpm]|hertz [Hz]|x*0.01666666667|50
+%rpm-to-degrees-per-second,rpm-to-deg-s,degrees-per-second-to-rpm,deg-s-to-rpm|rpm [rpm]|degrees per second [°/s]|x*6|5
+%rps-to-rpm,revolutions-per-second-to-rpm,rpm-to-rps,rpm-to-revolutions-per-second|turns per second [rev/s]|rpm [rpm]|x*60|5
+%rad-s-to-degrees-per-second,rad-s-to-deg-s,degrees-per-second-to-rad-s,degrees-per-second-to-radians-per-second|radians per second [rad/s]|degrees per second [°/s]|x*57.29577951|5
+%rad-s-to-hertz,rad-s-to-hz,hertz-to-rad-s,hertz-to-radians-per-second|radians per second [rad/s]|hertz [Hz]|x*0.1591549431|5
+%hz-to-khz,hz-to-kilohertz,khz-to-hz,khz-to-hertz|hertz [Hz]|kilohertz [kHz]|x*0.001|500
+%hz-to-mhz,hz-to-megahertz,mhz-to-hz,mhz-to-hertz|hertz [Hz]|megahertz [MHz]|x*0.000001|1000000
+%hz-to-ghz,hz-to-gigahertz,ghz-to-hz,ghz-to-hertz|hertz [Hz]|gigahertz [GHz]|x*1e-9|1
+%khz-to-mhz,khz-to-megahertz,mhz-to-khz,mhz-to-kilohertz|kilohertz [kHz]|megahertz [MHz]|x*0.001|500
+%mhz-to-ghz,mhz-to-gigahertz,ghz-to-mhz,ghz-to-megahertz|megahertz [MHz]|gigahertz [GHz]|x*0.001|500
+%thz-to-ghz,thz-to-gigahertz,ghz-to-thz,ghz-to-terahertz|terahertz [THz]|gigahertz [GHz]|x*1000|5
+%thz-to-hz,thz-to-hertz,hz-to-thz,hz-to-terahertz|terahertz [THz]|hertz [Hz]|x*1000000000000|1
+%bpm-to-hz,bpm-to-hertz,hz-to-bpm,hz-to-beats-per-minute|beats per minute [bpm]|hertz [Hz]|x*0.01666666667|50
+@science-units.flow droplet #0369a1
+%gpm-to-lpm,gpm-to-liters-per-minute,lpm-to-gpm,lpm-to-gallons-per-minute|US gallons per minute [US gal/min]|litres per minute [L/min]|x*3.785411784|5
+%gpm-to-m3-h,gpm-to-cubic-meters-per-hour,m3-h-to-gpm,m3-h-to-gallons-per-minute|US gallons per minute [US gal/min]|cubic metres per hour [m³/h]|x*0.227124707|5
+%gpm-to-cfm,gpm-to-cubic-feet-per-minute,cfm-to-gpm,cfm-to-gallons-per-minute|US gallons per minute [US gal/min]|cubic feet per minute [ft³/min]|x*0.1336805556|5
+%gpm-to-cfs,gpm-to-cubic-feet-per-second,cfs-to-gpm,cfs-to-gallons-per-minute|US gallons per minute [US gal/min]|cubic feet per second [ft³/s]|x*0.002228009259|250
+%gpm-to-gph,gpm-to-gallons-per-hour,gph-to-gpm,gph-to-gallons-per-minute|US gallons per minute [US gal/min]|US gallons per hour [US gal/h]|x*60|5
+%gpm-to-liters-per-second,gpm-to-l-s,liters-per-second-to-gpm,liters-per-second-to-gallons-per-minute|US gallons per minute [US gal/min]|litres per second [L/s]|x*0.0630901964|10
+%gpm-to-mgd,gpm-to-million-gallons-per-day,mgd-to-gpm,mgd-to-gallons-per-minute|US gallons per minute [US gal/min]|million US gallons per day [MGD]|x*0.00144|500
+%gpm-to-gpd,gpm-to-gallons-per-day,gpd-to-gpm,gpd-to-gallons-per-minute|US gallons per minute [US gal/min]|US gallons per day [US gal/day]|x*1440|5
+%lpm-to-m3-h,lpm-to-cubic-meters-per-hour,m3-h-to-lpm,m3-h-to-liters-per-minute|litres per minute [L/min]|cubic metres per hour [m³/h]|x*0.06|10
+%lpm-to-cfm,lpm-to-cubic-feet-per-minute,cfm-to-lpm,cfm-to-liters-per-minute|litres per minute [L/min]|cubic feet per minute [ft³/min]|x*0.03531466674|50
+%lpm-to-liters-per-second,lpm-to-l-s,liters-per-second-to-lpm,liters-per-second-to-liters-per-minute|litres per minute [L/min]|litres per second [L/s]|x*0.01666666667|50
+%lpm-to-gph,lpm-to-gallons-per-hour,gph-to-lpm,gph-to-liters-per-minute|litres per minute [L/min]|US gallons per hour [US gal/h]|x*15.85032314|5
+%lpm-to-lph,lpm-to-liters-per-hour,lph-to-lpm,lph-to-liters-per-minute|litres per minute [L/min]|litres per hour [L/h]|x*60|5
+%m3-h-to-cfm,m3-h-to-cubic-feet-per-minute,cfm-to-m3-h,cfm-to-cubic-meters-per-hour|cubic metres per hour [m³/h]|cubic feet per minute [ft³/min]|x*0.5885777789|5
+%m3-h-to-liters-per-second,m3-h-to-l-s,liters-per-second-to-m3-h,liters-per-second-to-cubic-meters-per-hour|cubic metres per hour [m³/h]|litres per second [L/s]|x*0.2777777778|5
+%m3-h-to-lph,m3-h-to-liters-per-hour,lph-to-m3-h,lph-to-cubic-meters-per-hour|cubic metres per hour [m³/h]|litres per hour [L/h]|x*1000|5
+%m3-s-to-cfs,m3-s-to-cubic-feet-per-second,cfs-to-m3-s,cfs-to-cumecs|cubic metres per second [m³/s]|cubic feet per second [ft³/s]|x*35.31466672|5
+%m3-s-to-gpm,m3-s-to-gallons-per-minute,gpm-to-m3-s,gpm-to-cumecs|cubic metres per second [m³/s]|US gallons per minute [US gal/min]|x*15850.32314|5
+%m3-s-to-cfm,m3-s-to-cubic-feet-per-minute,cfm-to-m3-s,cfm-to-cumecs|cubic metres per second [m³/s]|cubic feet per minute [ft³/min]|x*2118.880004|5
+%m3-s-to-m3-h,m3-s-to-cubic-meters-per-hour,m3-h-to-m3-s,m3-h-to-cumecs|cubic metres per second [m³/s]|cubic metres per hour [m³/h]|x*3600|5
+%cfm-to-liters-per-second,cfm-to-l-s,liters-per-second-to-cfm,liters-per-second-to-cubic-feet-per-minute|cubic feet per minute [ft³/min]|litres per second [L/s]|x*0.471947443|5
+%cfm-to-cfs,cfm-to-cubic-feet-per-second,cfs-to-cfm,cfs-to-cubic-feet-per-minute|cubic feet per minute [ft³/min]|cubic feet per second [ft³/s]|x*0.01666666666|50
+%cfs-to-mgd,cfs-to-million-gallons-per-day,mgd-to-cfs,mgd-to-cubic-feet-per-second|cubic feet per second [ft³/s]|million US gallons per day [MGD]|x*0.6463168831|5
+%ml-min-to-lph,ml-min-to-liters-per-hour,lph-to-ml-min,lph-to-ml-per-minute|millilitres per minute [mL/min]|litres per hour [L/h]|x*0.06|10
+%ml-min-to-lpm,ml-min-to-liters-per-minute,lpm-to-ml-min,lpm-to-ml-per-minute|millilitres per minute [mL/min]|litres per minute [L/min]|x*0.001|500
+%ml-min-to-gpm,ml-min-to-gallons-per-minute,gpm-to-ml-min,gpm-to-ml-per-minute|millilitres per minute [mL/min]|US gallons per minute [US gal/min]|x*0.0002641720524|5000
+%ml-hr-to-ml-min,ml-hr-to-ml-per-minute,ml-min-to-ml-hr,ml-min-to-ml-per-hour|millilitres per hour [mL/h]|millilitres per minute [mL/min]|x*0.01666666667|50
+%ml-hr-to-lph,ml-hr-to-liters-per-hour,lph-to-ml-hr,lph-to-ml-per-hour|millilitres per hour [mL/h]|litres per hour [L/h]|x*0.001|500
+%bpd-to-gpm,bpd-to-gallons-per-minute,gpm-to-bpd,gpm-to-barrels-per-day|barrels per day [bbl/day]|US gallons per minute [US gal/min]|x*0.02916666667|50
+%bpd-to-m3-h,bpd-to-cubic-meters-per-hour,m3-h-to-bpd,m3-h-to-barrels-per-day|barrels per day [bbl/day]|cubic metres per hour [m³/h]|x*0.006624470622|100
+%lph-to-gph,lph-to-gallons-per-hour,gph-to-lph,gph-to-liters-per-hour|litres per hour [L/h]|US gallons per hour [US gal/h]|x*0.2641720524|5
+%kg-h-to-g-s,kg-h-to-grams-per-second,g-s-to-kg-h,g-s-to-kg-per-hour|kilograms per hour [kg/h]|grams per second [g/s]|x*0.2777777778|5
+%kg-h-to-lb-hr,kg-h-to-pounds-per-hour,lb-hr-to-kg-h,lb-hr-to-kg-per-hour|kilograms per hour [kg/h]|pounds per hour [lb/h]|x*2.204622622|5
+%kg-s-to-lb-s,kg-s-to-pounds-per-second,lb-s-to-kg-s,lb-s-to-kg-per-second|kilograms per second [kg/s]|pounds per second [lb/s]|x*2.204622622|5
+%kg-s-to-kg-h,kg-s-to-kg-per-hour,kg-h-to-kg-s,kg-h-to-kg-per-second|kilograms per second [kg/s]|kilograms per hour [kg/h]|x*3600|5
+%kg-s-to-tonnes-per-hour,kg-s-to-t-h,tonnes-per-hour-to-kg-s,tonnes-per-hour-to-kg-per-second|kilograms per second [kg/s]|tonnes per hour [t/h]|x*3.6|5
+%lb-hr-to-lb-s,lb-hr-to-pounds-per-second,lb-s-to-lb-hr,lb-s-to-pounds-per-hour|pounds per hour [lb/h]|pounds per second [lb/s]|x*0.0002777777778|5000
+@science-units.density scale #57534e
+%g-cm3-to-kg-m3,g-cm3-to-kilograms-per-cubic-meter,kg-m3-to-g-cm3,kg-m3-to-g-ml|grams per cubic centimetre [g/cm³]|kilograms per cubic metre [kg/m³]|x*1000|5
+%g-cm3-to-lb-ft3,g-cm3-to-pcf,lb-ft3-to-g-cm3,lb-ft3-to-g-ml|grams per cubic centimetre [g/cm³]|pounds per cubic foot [lb/ft³]|x*62.42796059|5
+%g-cm3-to-lb-in3,g-cm3-to-pounds-per-cubic-inch,lb-in3-to-g-cm3,lb-in3-to-g-ml|grams per cubic centimetre [g/cm³]|pounds per cubic inch [lb/in³]|x*0.03612729201|50
+%g-cm3-to-lb-gal,g-cm3-to-ppg,lb-gal-to-g-cm3,lb-gal-to-g-ml|grams per cubic centimetre [g/cm³]|pounds per US gallon [lb/gal]|x*8.345404474|5
+%kg-m3-to-lb-ft3,kg-m3-to-pcf,lb-ft3-to-kg-m3,lb-ft3-to-kilograms-per-cubic-meter|kilograms per cubic metre [kg/m³]|pounds per cubic foot [lb/ft³]|x*0.06242796059|10
+%kg-m3-to-lb-yd3,kg-m3-to-pounds-per-cubic-yard,lb-yd3-to-kg-m3,lb-yd3-to-kilograms-per-cubic-meter|kilograms per cubic metre [kg/m³]|pounds per cubic yard [lb/yd³]|x*1.685554936|5
+%kg-m3-to-lb-in3,kg-m3-to-pounds-per-cubic-inch,lb-in3-to-kg-m3,lb-in3-to-kilograms-per-cubic-meter|kilograms per cubic metre [kg/m³]|pounds per cubic inch [lb/in³]|x*0.00003612729201|100000
+%kg-m3-to-lb-gal,kg-m3-to-ppg,lb-gal-to-kg-m3,lb-gal-to-kilograms-per-cubic-meter|kilograms per cubic metre [kg/m³]|pounds per US gallon [lb/gal]|x*0.008345404474|100
+%kg-m3-to-tonnes-per-cubic-meter,kg-m3-to-t-m3,tonnes-per-cubic-meter-to-kg-m3,tonnes-per-cubic-meter-to-kilograms-per-cubic-meter|kilograms per cubic metre [kg/m³]|tonnes per cubic metre [t/m³]|x*0.001|500
+%kg-m3-to-g-l,kg-m3-to-grams-per-liter,g-l-to-kg-m3,g-l-to-kilograms-per-cubic-meter|kilograms per cubic metre [kg/m³]|grams per litre [g/L]|x*1|5
+%lb-ft3-to-lb-in3,lb-ft3-to-pounds-per-cubic-inch,lb-in3-to-lb-ft3,lb-in3-to-pcf|pounds per cubic foot [lb/ft³]|pounds per cubic inch [lb/in³]|x*0.0005787037038|1000
+%lb-gal-to-lb-ft3,lb-gal-to-pcf,lb-ft3-to-lb-gal,lb-ft3-to-ppg|pounds per US gallon [lb/gal]|pounds per cubic foot [lb/ft³]|x*7.480519463|5
+%specific-gravity-to-lb-gal,specific-gravity-to-ppg,lb-gal-to-specific-gravity,ppg-to-specific-gravity|specific gravity [SG]|pounds per US gallon [lb/gal]|x*8.337192596|5
+%specific-gravity-to-kg-m3,specific-gravity-to-kilograms-per-cubic-meter,kg-m3-to-specific-gravity,kilograms-per-cubic-meter-to-specific-gravity|specific gravity [SG]|kilograms per cubic metre [kg/m³]|x*999.016|5
+%specific-gravity-to-lb-ft3,specific-gravity-to-pcf,lb-ft3-to-specific-gravity,pcf-to-specific-gravity|specific gravity [SG]|pounds per cubic foot [lb/ft³]|x*62.36653148|5
+%g-cm3-to-g-l,g-cm3-to-grams-per-liter,g-l-to-g-cm3,g-l-to-g-ml|grams per cubic centimetre [g/cm³]|grams per litre [g/L]|x*1000|5
+%gsm-to-oz-yd2,gsm-to-ounces-per-square-yard,oz-yd2-to-gsm,oz-yd2-to-grams-per-square-meter|grams per square metre [g/m²]|ounces per square yard [oz/yd²]|x*0.02949352466|50
+%gsm-to-kg-m2,gsm-to-kilograms-per-square-meter,kg-m2-to-gsm,kg-m2-to-grams-per-square-meter|grams per square metre [g/m²]|kilograms per square metre [kg/m²]|x*0.001|500
+%gsm-to-oz-ft2,gsm-to-ounces-per-square-foot,oz-ft2-to-gsm,oz-ft2-to-grams-per-square-meter|grams per square metre [g/m²]|ounces per square foot [oz/ft²]|x*0.003277058301|250
+%kg-m2-to-pounds-per-square-foot,kg-m2-to-lb-ft2,pounds-per-square-foot-to-kg-m2,pounds-per-square-foot-to-kilograms-per-square-meter|kilograms per square metre [kg/m²]|pounds per square foot [lb/ft²]|x*0.2048161435|5
+%kg-ha-to-lb-acre,kg-ha-to-pounds-per-acre,lb-acre-to-kg-ha,lb-acre-to-kg-per-hectare|kilograms per hectare [kg/ha]|pounds per acre [lb/acre]|x*0.8921791186|5
+%tonnes-per-hectare-to-tons-per-acre,t-ha-to-tons-per-acre,tons-per-acre-to-tonnes-per-hectare,tons-per-acre-to-t-ha|tonnes per hectare [t/ha]|US tons per acre [ton/acre]|x*0.4460895613|5
+%tonnes-per-hectare-to-kg-ha,tonnes-per-hectare-to-kg-per-hectare,kg-ha-to-tonnes-per-hectare,kg-ha-to-t-ha|tonnes per hectare [t/ha]|kilograms per hectare [kg/ha]|x*1000|5
+%kg-per-meter-to-pounds-per-foot,kg-per-meter-to-lb-per-foot,pounds-per-foot-to-kg-per-meter,lb-per-foot-to-kg-per-meter|kilograms per metre [kg/m]|pounds per foot [lb/ft]|x*0.6719689768|5
+%grams-per-meter-to-pounds-per-foot,grams-per-meter-to-lb-per-foot,pounds-per-foot-to-grams-per-meter,lb-per-foot-to-grams-per-meter|grams per metre [g/m]|pounds per foot [lb/ft]|x*0.0006719689768|1000
+%denier-to-tex,tex-to-denier|denier [den]|tex [tex]|x*0.111111111|5
+%denier-to-dtex,denier-to-decitex,dtex-to-denier,decitex-to-denier|denier [den]|decitex [dtex]|x*1.11111111|5
+@science-units.electricity zap #ca8a04
+%farads-to-microfarads,farads-to-uf,microfarads-to-farads,microfarads-to-farad|farads [F]|microfarads [µF]|x*1000000|5
+%microfarads-to-nanofarads,microfarads-to-nf,nanofarads-to-microfarads,nanofarads-to-uf|microfarads [µF]|nanofarads [nF]|x*1000|5
+%microfarads-to-picofarads,microfarads-to-pf,picofarads-to-microfarads,picofarads-to-uf|microfarads [µF]|picofarads [pF]|x*1000000|5
+%nanofarads-to-picofarads,nanofarads-to-pf,picofarads-to-nanofarads,picofarads-to-nf|nanofarads [nF]|picofarads [pF]|x*1000|5
+%millifarads-to-farads,millifarads-to-farad,farads-to-millifarads,farad-to-millifarads|millifarads [mF]|farads [F]|x*0.001|500
+%millifarads-to-microfarads,millifarads-to-uf,microfarads-to-millifarads,uf-to-millifarads|millifarads [mF]|microfarads [µF]|x*1000|5
+%henries-to-millihenries,henries-to-mh,millihenries-to-henries,millihenries-to-henry|henries [H]|millihenries [mH]|x*1000|5
+%millihenries-to-microhenries,millihenries-to-uh,microhenries-to-millihenries,microhenries-to-mh|millihenries [mH]|microhenries [µH]|x*1000|5
+%microhenries-to-nanohenries,microhenries-to-nh,nanohenries-to-microhenries,nanohenries-to-uh|microhenries [µH]|nanohenries [nH]|x*1000|5
+%henries-to-microhenries,henries-to-uh,microhenries-to-henries,microhenries-to-henry|henries [H]|microhenries [µH]|x*1000000|5
+%ohms-to-kilohms,ohms-to-kohm,kilohms-to-ohms,kilohms-to-ohm|ohms [Ω]|kilohms [kΩ]|x*0.001|500
+%ohms-to-megohms,ohms-to-megaohms,megohms-to-ohms,megohms-to-ohm|ohms [Ω]|megohms [MΩ]|x*0.000001|1000000
+%kilohms-to-megohms,kilohms-to-megaohms,megohms-to-kilohms,megohms-to-kohm|kilohms [kΩ]|megohms [MΩ]|x*0.001|500
+%milliohms-to-ohms,milliohms-to-ohm,ohms-to-milliohms,ohm-to-milliohms|milliohms [mΩ]|ohms [Ω]|x*0.001|500
+%amps-to-milliamps,amps-to-ma,milliamps-to-amps,milliamps-to-amperes|amps [A]|milliamps [mA]|x*1000|5
+%milliamps-to-microamps,milliamps-to-ua,microamps-to-milliamps,microamps-to-ma|milliamps [mA]|microamps [µA]|x*1000|5
+%kiloamps-to-amps,kiloamps-to-amperes,amps-to-kiloamps,amps-to-ka|kiloamps [kA]|amps [A]|x*1000|5
+%amps-to-microamps,amps-to-ua,microamps-to-amps,microamps-to-amperes|amps [A]|microamps [µA]|x*1000000|5
+%volts-to-millivolts,volts-to-mv,millivolts-to-volts,millivolts-to-volt|volts [V]|millivolts [mV]|x*1000|5
+%millivolts-to-microvolts,millivolts-to-uv,microvolts-to-millivolts,microvolts-to-mv|millivolts [mV]|microvolts [µV]|x*1000|5
+%kilovolts-to-volts,kilovolts-to-volt,volts-to-kilovolts,volts-to-kv|kilovolts [kV]|volts [V]|x*1000|5
+%kilovolts-to-millivolts,kilovolts-to-mv,millivolts-to-kilovolts,millivolts-to-kv|kilovolts [kV]|millivolts [mV]|x*1000000|5
+%coulombs-to-microcoulombs,coulomb-to-microcoulombs,microcoulombs-to-coulombs,microcoulombs-to-coulomb|coulombs [C]|microcoulombs [µC]|x*1000000|5
+%coulombs-to-nanocoulombs,coulomb-to-nanocoulombs,nanocoulombs-to-coulombs,nanocoulombs-to-coulomb|coulombs [C]|nanocoulombs [nC]|x*1000000000|1
+%nanocoulombs-to-microcoulombs,microcoulombs-to-nanocoulombs|nanocoulombs [nC]|microcoulombs [µC]|x*0.001|500
+%coulombs-to-amp-hours,coulombs-to-ah,amp-hours-to-coulombs,amp-hours-to-coulomb|coulombs [C]|amp hours [Ah]|x*0.0002777777778|5000
+%mah-to-amp-hours,mah-to-ah,amp-hours-to-mah,amp-hours-to-milliamp-hours|milliamp hours [mAh]|amp hours [Ah]|x*0.001|500
+%mah-to-coulombs,mah-to-coulomb,coulombs-to-mah,coulombs-to-milliamp-hours|milliamp hours [mAh]|coulombs [C]|x*3.6|5
+%tesla-to-gauss,teslas-to-gauss,gauss-to-tesla,gauss-to-teslas|teslas [T]|gauss [G]|x*10000|5
+%tesla-to-millitesla,tesla-to-mt,millitesla-to-tesla,millitesla-to-teslas|teslas [T]|milliteslas [mT]|x*1000|5
+%millitesla-to-gauss,mt-to-gauss,gauss-to-millitesla,gauss-to-mt|milliteslas [mT]|gauss [G]|x*10|5
+%gauss-to-milligauss,gauss-to-mg-field,milligauss-to-gauss,mg-field-to-gauss|gauss [G]|milligauss [mG]|x*1000|5
+%microtesla-to-gauss,ut-to-gauss,gauss-to-microtesla,gauss-to-ut|microteslas [µT]|gauss [G]|x*0.01|100
+%microtesla-to-milligauss,microtesla-to-mg-field,milligauss-to-microtesla,milligauss-to-ut|microteslas [µT]|milligauss [mG]|x*10|5
+%nanotesla-to-microtesla,nanotesla-to-ut,microtesla-to-nanotesla,microtesla-to-nt|nanoteslas [nT]|microteslas [µT]|x*0.001|500
+%nanotesla-to-gauss,nt-to-gauss,gauss-to-nanotesla,gauss-to-nt|nanoteslas [nT]|gauss [G]|x*0.00001|100000
+%tesla-to-microtesla,tesla-to-ut,microtesla-to-tesla,microtesla-to-teslas|teslas [T]|microteslas [µT]|x*1000000|5
+%amperes-per-meter-to-oersted,amperes-per-meter-to-oersteds,oersted-to-amperes-per-meter,oersted-to-a-m|amperes per metre [A/m]|oersteds [Oe]|x*0.01256637062|50
+%ka-m-to-oersted,ka-m-to-oersteds,oersted-to-ka-m,oersted-to-kiloamperes-per-meter|kiloamperes per metre [kA/m]|oersteds [Oe]|x*12.56637062|5
+%us-cm-to-ms-cm,us-cm-to-millisiemens-per-cm,ms-cm-to-us-cm,ms-cm-to-microsiemens-per-cm|microsiemens per centimetre [µS/cm]|millisiemens per centimetre [mS/cm]|x*0.001|500
+%s-m-to-ms-cm,s-m-to-millisiemens-per-cm,ms-cm-to-s-m,ms-cm-to-siemens-per-meter|siemens per metre [S/m]|millisiemens per centimetre [mS/cm]|x*10|5
+%s-m-to-us-cm,s-m-to-microsiemens-per-cm,us-cm-to-s-m,us-cm-to-siemens-per-meter|siemens per metre [S/m]|microsiemens per centimetre [µS/cm]|x*10000|5
+@science-units.radiation alertTriangle #be123c
+%sieverts-to-rem,sv-to-rem,rem-to-sieverts,rem-to-sv|sieverts [Sv]|rem [rem]|x*100|5
+%sieverts-to-msv,sieverts-to-millisieverts,msv-to-sieverts,msv-to-sv|sieverts [Sv]|millisieverts [mSv]|x*1000|5
+%msv-to-mrem,msv-to-millirem,mrem-to-msv,mrem-to-millisieverts|millisieverts [mSv]|millirem [mrem]|x*100|5
+%msv-to-microsieverts,msv-to-usv,microsieverts-to-msv,microsieverts-to-millisieverts|millisieverts [mSv]|microsieverts [µSv]|x*1000|5
+%microsieverts-to-mrem,microsieverts-to-millirem,mrem-to-microsieverts,mrem-to-usv|microsieverts [µSv]|millirem [mrem]|x*0.1|10
+%rem-to-msv,rem-to-millisieverts,msv-to-rem,millisieverts-to-rem|rem [rem]|millisieverts [mSv]|x*10|5
+%rem-to-mrem,rem-to-millirem,mrem-to-rem,millirem-to-rem|rem [rem]|millirem [mrem]|x*1000|5
+%gray-to-rads-of-dose,gy-to-rads-of-dose,rads-of-dose-to-gray,rads-of-dose-to-gy|grays [Gy]|rads [rad]|x*100|5
+%gray-to-cgy,gray-to-centigray,cgy-to-gray,cgy-to-gy|grays [Gy]|centigrays [cGy]|x*100|5
+%gray-to-mgy,gray-to-milligray,mgy-to-gray,mgy-to-gy|grays [Gy]|milligrays [mGy]|x*1000|5
+%cgy-to-rads-of-dose,centigray-to-rads-of-dose,rads-of-dose-to-cgy,rads-of-dose-to-centigray|centigrays [cGy]|rads [rad]|x*1|5
+%becquerels-to-curies,becquerels-to-ci,curies-to-becquerels,curies-to-bq|becquerels [Bq]|curies [Ci]|x*2.702702703e-11|1
+%becquerels-to-microcuries,becquerels-to-uci,microcuries-to-becquerels,microcuries-to-bq|becquerels [Bq]|microcuries [µCi]|x*0.00002702702703|100000
+%becquerels-to-picocuries,becquerels-to-pci,picocuries-to-becquerels,picocuries-to-bq|becquerels [Bq]|picocuries [pCi]|x*27.02702703|5
+%mbq-to-mci,mbq-to-millicuries,mci-to-mbq,mci-to-megabecquerels|megabecquerels [MBq]|millicuries [mCi]|x*0.02702702703|50
+%mbq-to-microcuries,mbq-to-uci,microcuries-to-mbq,microcuries-to-megabecquerels|megabecquerels [MBq]|microcuries [µCi]|x*27.02702703|5
+%kbq-to-microcuries,kbq-to-uci,microcuries-to-kbq,microcuries-to-kilobecquerels|kilobecquerels [kBq]|microcuries [µCi]|x*0.02702702703|50
+%gbq-to-mci,gbq-to-millicuries,mci-to-gbq,mci-to-gigabecquerels|gigabecquerels [GBq]|millicuries [mCi]|x*27.02702703|5
+%gbq-to-curies,gbq-to-ci,curies-to-gbq,curies-to-gigabecquerels|gigabecquerels [GBq]|curies [Ci]|x*0.02702702703|50
+%dpm-to-becquerels,dpm-to-bq,becquerels-to-dpm,bq-to-dpm|decays per minute [dpm]|becquerels [Bq]|x*0.01666666667|50
+%dpm-to-microcuries,dpm-to-uci,microcuries-to-dpm,uci-to-dpm|decays per minute [dpm]|microcuries [µCi]|x*4.504504505e-7|1
+%mci-to-microcuries,mci-to-uci,microcuries-to-mci,microcuries-to-millicuries|millicuries [mCi]|microcuries [µCi]|x*1000|5
+%curies-to-mci,curies-to-millicuries,mci-to-curies,mci-to-ci|curies [Ci]|millicuries [mCi]|x*1000|5
+@science-units.light lightbulb #a16207
+%kilolux-to-lux,lux-to-kilolux|kilolux [klx]|lux [lx]|x*1000|5
+%phot-to-lux,lux-to-phot|phots [ph]|lux [lx]|x*10000|5
+%nits-to-foot-lamberts,nits-to-foot-lambert,foot-lamberts-to-nits,foot-lamberts-to-candela-per-square-meter|nits [cd/m²]|foot-lamberts [fL]|x*0.2918635088|5
+@science-units.fluids droplet #0f766e
+%centipoise-to-pa-s,centipoise-to-pascal-seconds,pa-s-to-centipoise,pa-s-to-cp|centipoise [cP]|pascal seconds [Pa·s]|x*0.001|500
+%centipoise-to-poise,cp-to-poise,poise-to-centipoise,poise-to-cp|centipoise [cP]|poise [P]|x*0.01|50
+%centipoise-to-mpa-s,cp-to-mpa-s,mpa-s-to-centipoise,mpa-s-to-cp|centipoise [cP]|millipascal seconds [mPa·s]|x*1|5
+%poise-to-pa-s,poise-to-pascal-seconds,pa-s-to-poise,pascal-seconds-to-poise|poise [P]|pascal seconds [Pa·s]|x*0.1|5
+%mpa-s-to-pa-s,mpa-s-to-pascal-seconds,pa-s-to-mpa-s,pascal-seconds-to-mpa-s|millipascal seconds [mPa·s]|pascal seconds [Pa·s]|x*0.001|500
+%centistokes-to-stokes,cst-to-stokes,stokes-to-centistokes,stokes-to-cst|centistokes [cSt]|stokes [St]|x*0.01|100
+%centistokes-to-m2-s,cst-to-m2-s,m2-s-to-centistokes,m2-s-to-cst|centistokes [cSt]|square metres per second [m²/s]|x*0.000001|1000000
+%centistokes-to-ft2-s,cst-to-ft2-s,ft2-s-to-centistokes,ft2-s-to-cst|centistokes [cSt]|square feet per second [ft²/s]|x*0.00001076391042|100000
+%lb-ft-s-to-pa-s,lb-ft-s-to-pascal-seconds,pa-s-to-lb-ft-s,pascal-seconds-to-lb-ft-s|pounds per foot-second [lb/(ft·s)]|pascal seconds [Pa·s]|x*1.48816394|5
+@science-units.amounts grid #7c3aed
+%molar-to-millimolar,molar-to-mm-concentration,millimolar-to-molar,mm-concentration-to-molar|molar [M]|millimolar [mM]|x*1000|5
+%millimolar-to-micromolar,mm-concentration-to-micromolar,micromolar-to-millimolar,micromolar-to-mm-concentration|millimolar [mM]|micromolar [µM]|x*1000|5
+%micromolar-to-nanomolar,nanomolar-to-micromolar|micromolar [µM]|nanomolar [nM]|x*1000|5
+%nanomolar-to-picomolar,picomolar-to-nanomolar|nanomolar [nM]|picomolar [pM]|x*1000|5
+%molar-to-micromolar,micromolar-to-molar|molar [M]|micromolar [µM]|x*1000000|5
+%ppm-to-ppb,ppm-to-parts-per-billion,ppb-to-ppm,ppb-to-parts-per-million|parts per million [ppm]|parts per billion [ppb]|x*1000|5
+%ppb-to-ppt,ppb-to-parts-per-trillion,ppt-to-ppb,ppt-to-parts-per-billion|parts per billion [ppb]|parts per trillion [ppt]|x*1000|5
+%ppb-to-percent,parts-per-billion-to-percent,percent-to-ppb,percent-to-parts-per-billion|parts per billion [ppb]|percent [%]|x*1e-7|1
+%percent-to-per-mille,per-mille-to-percent|percent [%]|per mille [‰]|x*10|5
+%percent-to-basis-points,percent-to-bps,basis-points-to-percent,bps-to-percent|percent [%]|basis points [bp]|x*100|5
+%ug-ml-to-mg-ml,mcg-ml-to-mg-ml,mg-ml-to-ug-ml,mg-ml-to-mcg-ml|micrograms per millilitre [µg/mL]|milligrams per millilitre [mg/mL]|x*0.001|500
+%ng-ml-to-ug-ml,ng-ml-to-mcg-ml,ug-ml-to-ng-ml,mcg-ml-to-ng-ml|nanograms per millilitre [ng/mL]|micrograms per millilitre [µg/mL]|x*0.001|500
+%pg-ml-to-ng-ml,ng-ml-to-pg-ml|picograms per millilitre [pg/mL]|nanograms per millilitre [ng/mL]|x*0.001|500
+%mg-l-to-grams-per-liter-solution,grams-per-liter-solution-to-mg-l|milligrams per litre [mg/L]|grams per litre [g/L]|x*0.001|500
+%mg-l-to-mg-ml,mg-ml-to-mg-l|milligrams per litre [mg/L]|milligrams per millilitre [mg/mL]|x*0.001|500
+%mg-l-to-ug-ml,mg-l-to-mcg-ml,ug-ml-to-mg-l,mcg-ml-to-mg-l|milligrams per litre [mg/L]|micrograms per millilitre [µg/mL]|x*1|5
+%mg-dl-to-mg-ml,mg-ml-to-mg-dl|milligrams per decilitre [mg/dL]|milligrams per millilitre [mg/mL]|x*0.01|50
+%mg-dl-to-g-dl,g-dl-to-mg-dl|milligrams per decilitre [mg/dL]|grams per decilitre [g/dL]|x*0.001|500
+%mg-dl-to-mg-l,mg-l-to-mg-dl|milligrams per decilitre [mg/dL]|milligrams per litre [mg/L]|x*10|5
+%ug-dl-to-mg-dl,mcg-dl-to-mg-dl,mg-dl-to-ug-dl,mg-dl-to-mcg-dl|micrograms per decilitre [µg/dL]|milligrams per decilitre [mg/dL]|x*0.001|500
+%ng-ml-to-ug-l,ug-l-to-ng-ml|nanograms per millilitre [ng/mL]|micrograms per litre [µg/L]|x*1|5
+%ug-l-to-mg-l,mg-l-to-ug-l|micrograms per litre [µg/L]|milligrams per litre [mg/L]|x*0.001|500
+%ug-dl-to-ug-l,mcg-dl-to-ug-l,ug-l-to-ug-dl,ug-l-to-mcg-dl|micrograms per decilitre [µg/dL]|micrograms per litre [µg/L]|x*10|5
+%g-dl-to-grams-per-liter-solution,grams-per-liter-solution-to-g-dl|grams per decilitre [g/dL]|grams per litre [g/L]|x*10|5
+%g-dl-to-mg-ml,mg-ml-to-g-dl|grams per decilitre [g/dL]|milligrams per millilitre [mg/mL]|x*10|5
+%gpg-to-ppm-hardness,grains-per-gallon-to-ppm-hardness,ppm-hardness-to-gpg,ppm-hardness-to-grains-per-gallon|grains per gallon [gpg]|ppm of hardness [ppm CaCO₃]|x*17.118|5
+%german-hardness-to-ppm-hardness,dh-to-ppm-hardness,ppm-hardness-to-german-hardness,ppm-hardness-to-dh|German degrees [°dH]|ppm of hardness [ppm CaCO₃]|x*17.848|5
+%french-hardness-to-ppm-hardness,fh-to-ppm-hardness,ppm-hardness-to-french-hardness,ppm-hardness-to-fh|French degrees [°fH]|ppm of hardness [ppm CaCO₃]|x*10|5
+%german-hardness-to-gpg,german-hardness-to-grains-per-gallon,gpg-to-german-hardness,gpg-to-dh|German degrees [°dH]|grains per gallon [gpg]|x*1.042645169|5
+%moles-to-millimoles,moles-to-mmol,millimoles-to-moles,mmol-to-moles|moles [mol]|millimoles [mmol]|x*1000|5
+%millimoles-to-micromoles,millimoles-to-umol,micromoles-to-millimoles,micromoles-to-mmol|millimoles [mmol]|micromoles [µmol]|x*1000|5
+%micromoles-to-nanomoles,micromoles-to-nmol,nanomoles-to-micromoles,nanomoles-to-umol|micromoles [µmol]|nanomoles [nmol]|x*1000|5
+%kilomoles-to-moles,kmol-to-moles,moles-to-kilomoles,moles-to-kmol|kilomoles [kmol]|moles [mol]|x*1000|5
+%moles-to-micromoles,moles-to-umol,micromoles-to-moles,umol-to-moles|moles [mol]|micromoles [µmol]|x*1000000|5
+%kda-to-da,kilodaltons-to-da,da-to-kda,da-to-kilodaltons|kilodaltons [kDa]|daltons [Da]|x*1000|5
+@science-units.heat flame #c2410c
+%w-mk-to-btu-hr-ft-f,btu-hr-ft-f-to-w-mk|watts per metre kelvin [W/(m·K)]|BTU per hour foot °F [BTU/(h·ft·°F)]|x*0.5777893167|5
+%w-mk-to-btu-in-hr-ft2-f,btu-in-hr-ft2-f-to-w-mk|watts per metre kelvin [W/(m·K)]|BTU inch per hour square foot °F [BTU·in/(h·ft²·°F)]|x*6.933471792|5
+%w-m2k-to-btu-hr-ft2-f,btu-hr-ft2-f-to-w-m2k|watts per square metre kelvin [W/(m²·K)]|BTU per hour square foot °F [BTU/(h·ft²·°F)]|x*0.1761101838|5
+%w-m2-to-btu-hr-ft2,watts-per-square-meter-to-btu-hr-ft2,btu-hr-ft2-to-w-m2,btu-hr-ft2-to-watts-per-square-meter|watts per square metre [W/m²]|BTU per hour square foot [BTU/(h·ft²)]|x*0.3169983306|5
+%w-m2-to-kw-m2,watts-per-square-meter-to-kw-m2,kw-m2-to-w-m2,kw-m2-to-watts-per-square-meter|watts per square metre [W/m²]|kilowatts per square metre [kW/m²]|x*0.001|500
+%w-m2-to-mw-cm2,watts-per-square-meter-to-mw-cm2,mw-cm2-to-w-m2,mw-cm2-to-watts-per-square-meter|watts per square metre [W/m²]|milliwatts per square centimetre [mW/cm²]|x*0.1|5
+%w-m2-to-watts-per-square-foot,watts-per-square-meter-to-watts-per-square-foot,watts-per-square-foot-to-w-m2,watts-per-square-foot-to-watts-per-square-meter|watts per square metre [W/m²]|watts per square foot [W/ft²]|x*0.09290304014|10
+%kwh-m2-to-mj-m2,mj-m2-to-kwh-m2|kilowatt hours per square metre [kWh/m²]|megajoules per square metre [MJ/m²]|x*3.6|5
+%langleys-to-mj-m2,langley-to-mj-m2,mj-m2-to-langleys,mj-m2-to-langley|langleys [Ly]|megajoules per square metre [MJ/m²]|x*0.04184|50
+%langleys-to-kwh-m2,langley-to-kwh-m2,kwh-m2-to-langleys,kwh-m2-to-langley|langleys [Ly]|kilowatt hours per square metre [kWh/m²]|x*0.01162222222|50
+%kj-kgk-to-btu-lb-f,btu-lb-f-to-kj-kgk|kilojoules per kilogram kelvin [kJ/(kg·K)]|BTU per pound °F [BTU/(lb·°F)]|x*0.2388458966|5
+%kj-kg-to-btu-lb,btu-lb-to-kj-kg|kilojoules per kilogram [kJ/kg]|BTU per pound [BTU/lb]|x*0.4299226139|5
+%kj-kg-to-kcal-kg,kcal-kg-to-kj-kg|kilojoules per kilogram [kJ/kg]|kilocalories per kilogram [kcal/kg]|x*0.2390057361|5
+%mj-kg-to-btu-lb,btu-lb-to-mj-kg|megajoules per kilogram [MJ/kg]|BTU per pound [BTU/lb]|x*429.9226139|5
+%mj-kg-to-kwh-kg,kwh-kg-to-mj-kg|megajoules per kilogram [MJ/kg]|kilowatt hours per kilogram [kWh/kg]|x*0.2777777778|5
+%clo-to-tog,tog-to-clo|clo [clo]|tog [tog]|x*1.55|5
+%clo-to-rsi,clo-to-metric-r-value,rsi-to-clo,metric-r-value-to-clo|clo [clo]|metric R-value [m²·K/W]|x*0.155|5
+%tog-to-rsi,tog-to-metric-r-value,rsi-to-tog,metric-r-value-to-tog|tog [tog]|metric R-value [m²·K/W]|x*0.1|5
+%rsi-to-r-value,rsi-to-us-r-value,r-value-to-rsi,r-value-to-metric-r-value|metric R-value [m²·K/W]|US R-value [R]|x*5.678263331|5
+%tog-to-r-value,tog-to-us-r-value,r-value-to-tog,us-r-value-to-tog|tog [tog]|US R-value [R]|x*0.5678263331|5
+@science-units.motion trendingUp #1d4ed8
+%m-s2-to-g-force,meters-per-second-squared-to-g-force,g-force-to-m-s2,g-force-to-meters-per-second-squared|metres per second squared [m/s²]|g-force [g]|x*0.1019716213|5
+%m-s2-to-ft-s2,m-s2-to-feet-per-second-squared,ft-s2-to-m-s2,ft-s2-to-meters-per-second-squared|metres per second squared [m/s²]|feet per second squared [ft/s²]|x*3.280839895|5
+%g-force-to-ft-s2,g-force-to-feet-per-second-squared,ft-s2-to-g-force,feet-per-second-squared-to-g-force|g-force [g]|feet per second squared [ft/s²]|x*32.17404856|5
+%gal-acceleration-to-m-s2,gal-acceleration-to-meters-per-second-squared,m-s2-to-gal-acceleration,meters-per-second-squared-to-gal-acceleration|gals [Gal]|metres per second squared [m/s²]|x*0.01|50
+%gal-acceleration-to-g-force,g-force-to-gal-acceleration|gals [Gal]|g-force [g]|x*0.001019716213|500
+& cm-to-km-converter km-to-cm km-to-centimeters km-to-centimeter
+& meter-to-mile-converter miles-to-meters miles-to-m miles-to-meter
+& feet-to-miles-converter miles-to-feet miles-to-ft miles-to-foot
+& yard-to-mile-converter miles-to-yards miles-to-yard miles-to-yd
+& mm-to-inches-converter inches-to-mm inches-to-millimeters inches-to-millimeter
+& mm-to-foot-converter feet-to-mm feet-to-millimeters feet-to-millimeter
+& feet-to-yards-converter yards-to-feet yards-to-ft yards-to-foot
+& nm-to-m-converter meters-to-nm meters-to-nanometers meters-to-nanometer
+& cm-to-m-converter meters-to-cm meters-to-centimeters meters-to-centimeter
+& mm-to-m-converter meters-to-mm meters-to-millimeters meters-to-millimeter
+& inch-to-meter-converter meters-to-inches meters-to-inch meters-to-in
+& square-inch-to-square-foot-converter square-feet-to-square-inches square-feet-to-square-inch square-feet-to-sq-in
+& square-kilometers-to-acres-converter acres-to-square-kilometers acres-to-square-km acres-to-km2
+& square-miles-to-square-km-converter square-kilometers-to-square-miles square-kilometers-to-square-mile square-km-to-square-miles
+& cubic-feet-to-liters-converter liters-to-cubic-feet liters-to-cubic-foot liters-to-cu-ft
+& cc-to-liter-converter liters-to-cubic-centimeters liters-to-cm3 liters-to-cubic-cm
+& cubic-feet-to-cubic-meters-converter cubic-meters-to-cubic-feet cubic-meters-to-cubic-foot cubic-meters-to-cu-ft
+& cubic-inches-to-gallons-converter gallons-to-cubic-inches gallons-to-cubic-inch gallon-to-cubic-inches
+& ml-to-cups-converter cups-to-ml cups-to-milliliters cups-to-milliliter
+& liters-to-cl-converter cl-to-liters cl-to-liter cl-to-litres
+& ms-to-seconds-converter seconds-to-milliseconds seconds-to-ms seconds-to-millisecond
+& hours-to-days-converter days-to-hours days-to-hour day-to-hours
+& minutes-to-days-converter days-to-minutes days-to-minute days-to-min
+& seconds-to-days-converter days-to-seconds days-to-second days-to-sec
+& days-to-weeks-converter weeks-to-days weeks-to-day week-to-days
+& hours-to-week-converter weeks-to-hours weeks-to-hour week-to-hours
+& days-to-months-converter months-to-days months-to-day month-to-days
+& days-to-years-converter years-to-days years-to-day year-to-days
+& weeks-to-years-converter years-to-weeks years-to-week year-to-weeks
+& months-to-years-converter years-to-months years-to-month year-to-months
+& hours-to-years-converter years-to-hours years-to-hour year-to-hours
+& minutes-to-years-converter years-to-minutes years-to-minute years-to-min
+& seconds-to-years-converter years-to-seconds years-to-second years-to-sec
+& years-to-decades-converter decades-to-years decades-to-year decade-to-years
+& atm-to-pascals-converter pascals-to-atm pascals-to-atmospheres pa-to-atm
+& ksi-to-mpa-converter mpa-to-ksi megapascals-to-ksi
+& kpa-to-psi-converter psi-to-kpa psi-to-kilopascals
+& bar-to-psi-converter psi-to-bar
+& mpa-to-psi-converter psi-to-mpa psi-to-megapascals
+& pa-to-psi-converter psi-to-pascals psi-to-pa psi-to-pascal
+& kg-cm2-to-psi-converter psi-to-kg-cm2 psi-to-kgf-cm2
+& ksi-to-psi-converter psi-to-ksi
+& psi-to-atm-converter atm-to-psi atmospheres-to-psi
+& mmhg-to-atm-converter atm-to-mmhg atmospheres-to-mmhg
+& kpa-to-atm-converter atm-to-kpa atm-to-kilopascals atmospheres-to-kpa
+& bar-to-atm-converter atm-to-bar atmospheres-to-bar
+& torr-to-atm-converter atm-to-torr atmospheres-to-torr
+& psi-to-inches-of-water-converter inches-of-water-to-psi inh2o-to-psi
+& ms-to-kmh-converter kmh-to-meters-per-second kmh-to-m-s kmh-to-ms
+& knots-to-kph-converter kmh-to-knots kmh-to-knot kph-to-knots
+& mph-to-kmh-converter kmh-to-mph kmh-to-miles-per-hour kph-to-mph
+& kilobytes-to-megabytes-converter mb-to-kb mb-to-kilobytes mb-to-kilobyte
+& mb-to-gb-converter gb-to-mb gb-to-megabytes gb-to-megabyte
+& lux-to-foot-candles foot-candles-to-lux footcandles-to-lux

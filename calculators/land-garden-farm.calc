@@ -1,0 +1,514 @@
+@gardening.soil-and-beds treePine #15803d
+|Raised bed cost|Find the wood, soil and price of a raised bed|raised-garden-bed-cost
+l Length [m] 2.4; w Width [m] 1.2; h Height [m] 0.3; b Boards for each metre [$] 6; s Soil for a cubic metre [$] 45
+C Cost [$] = 2*(l+w)*ceil(h/0.15)*b+l*w*h*s
+V Soil [L] = l*w*h*1000
+B Board length [m] = 2*(l+w)*ceil(h/0.15)
+? 125.28
+|Garden lime|Find the lime to raise soil pH|lime-calculator soil-ph-lime
+a Area [m²] 100; p Soil pH now 5.5; t pH wanted 6.5; s Soil {Sandy:0.12|Loam:0.27|Clay:0.4}
+L Lime [kg] = max(0,t-p)*s*a
+m For each square metre [g] = max(0,t-p)*s*1000
+? 12
+|Sulphur for soil!|Find the sulphur to lower soil pH|soil-acidifier sulfur-for-soil lower-soil-ph
+a Area [m²] 20; p Soil pH now 7; t pH wanted 5.5; s Soil {Sandy:0.045|Loam:0.09|Clay:0.14}
+S Sulphur [kg] = max(0,p-t)*s*a
+? 1.35
+|Soil texture finder!|Find the soil type from sand, silt and clay|soil-triangle soil-texture
+s Sand [%] 40; i Silt [%] 40; c Clay [%] 20
+: ok = need(abs(s+i+c-100)<1.01, "Sand, silt and clay must add up to 100%.")
+r Soil type = i+1.5*c<15 ? "Sand" : i+2*c<30 ? "Loamy sand" : (c>=7&&c<20&&s>52)||(c<7&&i<50) ? "Sandy loam" : c>=7&&c<27&&i>=28&&i<50&&s<=52 ? "Loam" : (i>=50&&c>=12&&c<27)||(i>=50&&i<80&&c<12) ? "Silt loam" : i>=80&&c<12 ? "Silt" : c>=20&&c<35&&i<28&&s>45 ? "Sandy clay loam" : c>=27&&c<40&&s>20&&s<=45 ? "Clay loam" : c>=27&&c<40&&s<=20 ? "Silty clay loam" : c>=35&&s>45 ? "Sandy clay" : c>=40&&i>=40 ? "Silty clay" : "Clay"
+w Water held = c>=35 ? "A lot, drains slowly" : s>=70 ? "Little, drains fast" : "Medium"
+|Jar test for soil!|Find sand, silt and clay from layers in a jar|soil-jar-test mason-jar-soil-test
+a Sand layer [mm] 30; b Silt layer [mm] 20; c Clay layer [mm] 10
+S Sand [%] = a/(a+b+c)*100
+I Silt [%] = b/(a+b+c)*100
+C Clay [%] = c/(a+b+c)*100
+? 50
+|Compost ratio|Find the carbon to nitrogen balance of a heap|carbon-nitrogen-ratio c-n-ratio compost-carbon-nitrogen
+g Green waste, grass and scraps [kg] 20; b Brown waste {Dry leaves:0|Straw:1|Sawdust:2|Cardboard:3}; k Brown waste weight [kg] 10
+: q = [[54,0.9],[80,0.7],[325,0.2],[350,0.1]][b]
+R Carbon for each nitrogen = (g*0.25*20*2.5/100+k*0.85*q[0]*q[1]/100)/(g*0.25*2.5/100+k*0.85*q[1]/100)
+r Heap = band((g*0.25*20*2.5/100+k*0.85*q[0]*q[1]/100)/(g*0.25*2.5/100+k*0.85*q[1]/100),[20,"Too green: add leaves or cardboard"],[35.001,"Just right"],["Too brown: add grass or kitchen scraps"])
+|Fertiliser from N-P-K numbers!|Find how much of a bag to spread|npk-calculator fertilizer-npk
+a Area [m²] 100; n Nitrogen wanted for each m² [g] 5; N First number on the bag 10; P Second number 5; K Third number 5
+B Fertiliser [kg] = a*n/(N/100)/1000
+p Phosphate it adds [g] = a*n/(N/100)*P/100
+k Potash it adds [g] = a*n/(N/100)*K/100
+? 5
+|Epsom salt for plants!|Find the Epsom salt for a watering can|epsom-salt
+v Water [L] 10; k Use {On the soil, once a month:4|Spray on leaves:2.6}
+S Epsom salt [g] = v*k
+t In teaspoons [tsp] = v*k/5
+? 40
+|Seed starting date!|Find when to sow seeds indoors|seed-starting-calculator when-to-start-seeds
+f Last frost @2027-04-20; k Plant {Tomato:0|Pepper:1|Broccoli:2|Lettuce:3|Cucumber:4|Onion:5|Basil:6|Pumpkin:7}
+: q = [[6,1],[8,2],[6,-3],[4,-3],[3,2],[10,-3],[6,2],[3,2]][k]
+s Sow indoors on = longDate(day(f)-q[0]*7)
+o Plant outside on = longDate(day(f)+q[1]*7)
+|Growing season|Find the days between frosts and if a crop fits|frost-dates growing-season-length
+a Last spring frost @2027-04-20; b First autumn frost @2027-10-15; d Days the crop needs 90
+G Growing days = day(b)-day(a)
+l Latest day to plant = longDate(day(b)-d-14)
+r Crop = day(b)-day(a)>=2*(d+14) ? "Two rounds fit" : day(b)-day(a)>=d ? "Fits" : "Too short: start indoors"
+? 178
+|Harvest date|Find when your vegetables are ready|days-to-harvest days-to-maturity
+s Planted on @2027-05-01; k Crop {Radish:28|Lettuce:50|Bush beans:55|Cucumber:60|Tomato plants:75|Sweetcorn:80|Carrots:75|Potatoes:100|Pumpkin:110|Garlic:240}
+h Ready about = longDate(day(s)+k)
+d Days = k
+|Succession planting|Find sowing dates for a steady harvest|succession-planting-calculator
+s First sowing @2027-04-15; g Days between sowings 14; n Sowings 5; d Days until ready 50
+l Last harvest starts on = longDate(day(s)+g*(n-1)+d)
+table Plan = table(["Sowing","Sow on","Ready from"],Array.from({length:min(20,n)},(_,i)=>[i+1,longDate(day(s)+g*i),longDate(day(s)+g*i+d)]))
+|Square foot garden!|Find plants for each square of a bed|square-foot-gardening plant-spacing-square-foot
+s Space between plants [cm] 15; l Bed length [m] 2.4; w Bed width [m] 1.2
+P Plants in a 30 cm square = max(1,floor(30/s))^2
+T Plants in the bed = max(1,floor(l*100/s))*max(1,floor(w*100/s))
+? 4
+|Seed packet count!|Find how many seeds to buy|seeds-needed germination-rate-calculator
+p Plants wanted 40; g Seeds that sprout [%] 80; s Seedlings that survive [%] 90; k Seeds in a packet 50
+S Seeds to sow = ceil(p/(g/100)/(s/100))
+B Packets = ceil(ceil(p/(g/100)/(s/100))/k)
+? 56
+|Germination test|Find the sprouting rate of old seeds|seed-germination-test
+n Seeds tested 20; s Seeds that sprouted 15; w Normal seeds for each hole 1
+G Sprout rate [%] = s/n*100
+h Sow for each plant = ceil(w/(s/n))
+? 75
+|Bulb planting|Find the bulbs and depth for a flower bed|bulb-calculator tulip-spacing
+a Bed area [m²] 3; k Bulb {Tulip:0|Daffodil:1|Crocus:2|Hyacinth:3|Lily:4|Allium:5|Snowdrop:6}
+: q = [[12,15],[15,15],[8,8],[15,15],[25,15],[20,15],[6,8]][k]
+B Bulbs = ceil(a*10000/q[0]^2)
+d Plant this deep [cm] = q[1]
+s Space between [cm] = q[0]
+? 209
+|Hedge plants!|Find how many plants a hedge needs|hedge-calculator hedge-spacing
+l Hedge length [m] 12; s Space between plants [cm] 50; r Rows {One:1|Two, staggered:2}; p Price of a plant [$] 8
+N Plants = r*(floor(l*100/s)+1)
+C Cost [$] = r*(floor(l*100/s)+1)*p
+? 25
+|Ground cover plants!|Find plants to fill an area in a triangle pattern|triangular-spacing ground-cover
+a Area [m²] 10; s Space between plants [cm] 30
+N Triangle pattern = ceil(a*10000/(s^2*0.866))
+S Square pattern = ceil(a*10000/s^2)
+? 129
+|Hanging basket plants!|Find plants for baskets and window boxes|window-box-plants planter-calculator
+k Container {Hanging basket:1|Window box:2|Round pot:3}; d Width or length [cm] 35
+N Plants = k===1 ? round(d/2.54) : k===2 ? round(d/10)*2 : max(1,round((d/15)^2))
+S Potting mix, about [L] = k===2 ? d*20*18/1000 : 0.35*d^3*PI/4/1000
+? 14
+@gardening.water-and-light droplet #0891b2
+|Garden watering|Find the water a garden needs each week|garden-watering-calculator how-long-to-water
+a Area [m²] 30; d Water a week [mm] 25; r Rain this week [mm] 8; f Hose flow [L/min] 15
+W Water [L] = a*max(0,d-r)
+t Hose time [min] = a*max(0,d-r)/f
+? 510
+|Drip irrigation|Find drippers and run time for a garden|drip-irrigation-calculator drip-emitter
+p Plants 40; e Drippers for each 2; q Flow of a dripper [L/h] 2; w Water for each plant a day [L] 3
+T Run time a day [min] = w/(e*q)*60
+F Flow in all [L/min] = p*e*q/60
+? 45
+|Drip line length!|Find the tube and flow for rows of plants|drip-tape
+l Row length [m] 15; r Rows 8; s Dripper spacing [cm] 30; q Flow of a dripper [L/h] 1.6
+F Flow [L/min] = l*r/(s/100)*q/60
+L Tube [m] = l*r
+n Drippers = ceil(l*r/(s/100))
+? 10.67
+|Sprinkler time!|Find how long to run sprinklers|sprinkler-run-time lawn-watering irrigation-run-time
+d Water wanted [mm] 25; c Water caught in a cup after 15 minutes [mm] 6
+T Run time [min] = d/c*15
+r Rate [mm/h] = c*4
+? 62.5
+|Rain barrel|Find the rain your roof can collect|rainwater-harvesting rain-barrel-size
+a Roof area [m²] 80; r Rain [mm] 20; e Share you catch [%] 85; b Barrel [L] 200
+W Water [L] = a*r*e/100
+B Barrels filled = a*r*e/100/b
+? 1360
+|Greenhouse heater|Find the heater for a greenhouse|greenhouse-heating greenhouse-btu
+l Length [m] 3; w Width [m] 2.4; h Average height [m] 2.1; i Inside [°C] 8; o Coldest outside [°C] -5; k Cover {Single glass:5.8|Twin plastic, 4 mm:3.9|Twin plastic, 10 mm:3|Plastic film:6.2}
+H Heater [W] = (2*(l+w)*h+l*w*1.1)*k*(i-o)
+a Glass area [m²] = 2*(l+w)*h+l*w*1.1
+|Greenhouse vent!|Find the vents or fan for a greenhouse|greenhouse-ventilation greenhouse-fan-size
+l Length [m] 6; w Width [m] 3; h Average height [m] 2.4
+F Fan [m³/h] = l*w*h*60
+V Vent area without a fan [m²] = l*w*0.2
+? 2592
+|Grow light distance!|Find how high to hang a grow light|grow-light-height ppfd-distance
+p Light now [µmol/m²/s] 600; d Distance now [cm] 30; w Light wanted [µmol/m²/s] 300
+D Hang it at [cm] = d*sqrt(p/w)
+? 42.43
+|Grow light cost!|Find the power cost of plant lights|grow-light-electricity-cost
+w Lamp [W] 200; h Hours a day 16; e Price of a kWh [$] 0.15; a Area [m²] 1
+C Cost a month [$] = w*h*30.4/1000*e
+r Power for each m² [W] = w/a
+? 14.59
+|Hydroponic nutrients!|Find the nutrients for a tank|hydroponics nutrient-mixing
+v Tank [L] 60; a Part A for a litre [mL] 2; b Part B for a litre [mL] 2; s Strength {Full:1|Half, young plants:0.5|Quarter, seedlings:0.25}
+A Part A [mL] = v*a*s
+B Part B [mL] = v*b*s
+? 120
+|EC and ppm for plants!|Turn EC into ppm on both scales|ec-to-ppm ppm-to-ec
+e EC [mS/cm] 2
+P On the 500 scale [ppm] = e*500
+Q On the 700 scale [ppm] = e*700
+r Fits = band(e,[0.8,"Seedlings"],[1.6,"Young and leafy plants"],[2.5,"Fruiting plants"],[3.5,"Heavy feeders"],["Too strong for most"])
+? 1000
+@gardening.lawn-and-trees treePine #65a30d
+|Lawn feed|Find lawn feed for each season|lawn-fertilizer
+a Lawn [m²] 200; r Rate on the bag [g/m²] 35; b Bag [kg] 10; t Times a year 3
+F Feed each time [kg] = a*r/1000
+B Bags a year = ceil(a*r/1000*t/b)
+? 7
+|Weed killer mix!|Find concentrate and water for a sprayer|herbicide-mixing sprayer-mix
+a Area [m²] 300; w Water for 100 m² [L] 5; d Concentrate for a litre [mL] 20; s Sprayer [L] 5
+C Concentrate [mL] = a/100*w*d
+W Water [L] = a/100*w
+n Sprayer fills = a/100*w/s
+c Concentrate for each fill [mL] = s*d
+? 300
+|Mowing time|Find how long mowing a lawn takes|lawn-mowing-time
+a Lawn [m²] 1000; w Mower width [cm] 46; s Walking speed [km/h] 4; o Overlap and turns [%] 25
+T Time [min] = a/(w/100*s*1000/60)*(1+o/100)
+d You walk [km] = a/(w/100)*(1+o/100)/1000
+? 40.76
+|Tree watering|Find water for a new tree|new-tree-watering
+d Trunk width [cm] 5; k Weather {Mild:1|Hot:1.5}
+W Water each time [L] = d*15*k
+r How often = "Every 2 to 3 days in the first months, then weekly"
+? 75
+|Tree root zone!|Find the area to protect around a tree|root-protection-area critical-root-zone
+d Trunk width at chest height [cm] 40
+R Keep this far away [m] = min(15,d*12/100)
+A Area [m²] = PI*min(15,d*12/100)^2
+? 4.8
+|Tree shade!|Find how much shade a tree gives|tree-canopy-shade
+c Crown width [m] 6; h Tree height [m] 8; a Sun height [°] 45
+S Shadow length [m] = h/tand(a)
+A Area under the crown [m²] = PI*(c/2)^2
+? 8
+|Orchard trees!|Find how many trees fit on land|trees-per-acre orchard-spacing
+a Land [ha] 1; r Between rows [m] 5; t Between trees [m] 4; k Pattern {Square:1|Triangle:1.1547}
+N Trees = floor(a*10000/(r*t)*k)
+? 500
+|Firewood from a tree!|Find how much firewood a tree gives|firewood-tree cords-in-a-tree
+d Trunk width at chest height [cm] 40; h Usable height [m] 12
+V Solid wood [m³] = PI/4*(d/100)^2*h*0.5
+S Stacked wood [m³] = PI/4*(d/100)^2*h*0.5/0.65
+? 0.754
+|Firewood heat!|Compare the heat of kinds of firewood|firewood-btu wood-heat-value
+k Wood {Oak:2000|Hickory:2200|Maple:1850|Ash:1800|Birch:1650|Beech:1950|Cherry:1550|Pine:1250|Spruce:1150|Poplar:1200}; v Stacked wood [m³] 5; m Water in the wood {Dry, 20%:1|Green, 50%:0.6}; e Stove efficiency [%] 70
+H Heat for your home [kWh] = k*v*m*e/100
+o Same as heating oil [L] = k*v*m*e/100/8.5
+? 7000
+|Leaf mould!|Find what a pile of leaves turns into|leaf-pile
+b Bags of leaves 10; s Bag [L] 120
+M Leaf mould after a year or two [L] = b*s*0.25
+? 300
+|Garden pond liner!|Find the liner for a pond|pond-liner
+l Length [m] 3; w Width [m] 2; d Deepest point [m] 0.7; o Edge [m] 0.3
+A Liner area [m²] = (l+2*d+2*o)*(w+2*d+2*o)
+L Liner length [m] = l+2*d+2*o
+W Liner width [m] = w+2*d+2*o
+? 20
+|Koi pond stocking!|Find how many fish a pond holds|pond-fish-stocking koi-pond
+v Water [L] 5000; k Fish {Koi:1000|Goldfish:200}
+N Fish = floor(v/k)
+p Pump that moves the water in 2 hours [L/h] = v/2
+? 5
+|Garden path!|Find gravel, slabs and edging for a path|garden-path-calculator
+l Length [m] 10; w Width [m] 0.9; d Gravel depth [cm] 5; s Slab side [cm] 45
+G Gravel [kg] = l*w*d/100*1600
+S Slabs instead = ceil(l*100/s)*ceil(w*100/s)
+E Edging [m] = 2*l
+? 720
+@farming.seeds-and-planting treePine #a16207
+|Seeding rate|Find the seed weight for a field|seed-rate seeding-rate-calculator
+p Plants wanted for each m² 300; t Weight of 1000 seeds [g] 45; g Seeds that sprout [%] 92; e Seedlings that survive [%] 90; a Field [ha] 10
+R Seed for a hectare [kg] = p*t/(g*e/100)
+S Seed for the field [kg] = p*t/(g*e/100)*a
+? 163
+|Row crop population!|Find plants on a hectare from row and seed spacing|plant-population-per-hectare
+r Between rows [cm] 75; s Between plants [cm] 18; g Seeds that grow [%] 95
+P Plants on a hectare = 1e8/(r*s)*g/100
+A Plants on an acre = 1e8/(r*s)*g/100*0.40468564
+? 70370
+|Seed spacing|Find the gap between seeds for a planter|planter-seed-spacing
+p Seeds on a hectare 80000; r Between rows [cm] 75
+S Between seeds [cm] = 1e8/(p*r)
+n Seeds in 10 m of row = 1000/(1e8/(p*r))
+? 16.67
+|Drill calibration|Check how much seed a drill drops|seed-drill-calibration
+w Drill width [m] 3; d Distance driven [m] 100; s Seed caught [kg] 4.5
+R Seed for a hectare [kg] = s/(w*d)*10000
+? 150
+|Seed cost|Find the cost of seed for a field|seed-cost-per-acre
+b Price of a bag [$] 280; n Seeds in a bag 80000; p Seeds for a hectare 80000; a Field [ha] 20
+C Cost [$] = b/n*p*a
+H Cost for a hectare [$] = b/n*p
+? 5600
+|Potato planting!|Find seed potatoes and harvest|seed-potatoes potato-yield
+l Row length [m] 30; s Between plants [cm] 30; w Weight of a seed potato [g] 60; y Harvest for each kilo planted [kg] 10
+S Seed potatoes [kg] = l*100/s*w/1000
+H Harvest [kg] = l*100/s*w/1000*y
+? 6
+|Rice seedlings!|Find the seed and nursery for a paddy field|paddy-seed-rate rice-seed
+a Field [ha] 1; k Method {Moved seedlings:30|Direct sowing:60|SRI, single plants:6}
+S Seed [kg] = a*k
+N Nursery [m²] = k===60 ? 0 : a*(k===30 ? 800 : 100)
+? 30
+|Sugarcane setts!|Find cane pieces for a field|sugarcane-planting
+a Field [ha] 1; r Between rows [cm] 120; b Pieces with three buds for each metre 4
+N Pieces = a*10000/(r/100)*b
+W Cane needed, about [t] = a*10000/(r/100)*b*0.2/1000
+? 33333
+|Banana plants!|Find plants and yield for a banana field|banana-spacing
+a Field [ha] 1; r Between rows [m] 2; s Between plants [m] 1.8; w Bunch weight [kg] 22
+N Plants = floor(a*10000/(r*s))
+Y Yield [t] = floor(a*10000/(r*s))*w*0.9/1000
+? 2777
+@farming.spray-and-feed droplet #0f766e
+|Sprayer calibration|Find the litres a boom sprayer puts on a hectare|boom-sprayer-calibration gallons-per-acre
+q Flow of a nozzle [L/min] 0.8; v Speed [km/h] 8; s Nozzle spacing [cm] 50
+R Spray for a hectare [L] = 60000*q/(v*s)
+? 120
+|Nozzle flow|Find the nozzle for a spray rate|spray-nozzle-size nozzle-flow-rate
+r Spray for a hectare [L] 150; v Speed [km/h] 10; s Nozzle spacing [cm] 50
+Q Flow of a nozzle [L/min] = r*v*s/60000
+? 1.25
+|Spray pressure change!|Find the flow at another pressure|nozzle-pressure
+q Flow now [L/min] 0.8; p Pressure now [bar] 2; n New pressure [bar] 4
+Q New flow [L/min] = q*sqrt(n/p)
+? 1.131
+|Tank mix|Find the chemical for each tank|spray-tank-mix pesticide-dilution
+t Tank [L] 600; r Spray for a hectare [L] 150; d Chemical for a hectare [L] 1.5; a Field [ha] 10
+C Chemical in each tank [L] = t/r*d
+h Hectares from a tank [ha] = t/r
+n Tanks = a*r/t
+T Chemical in all [L] = a*d
+? 6
+|Backpack sprayer!|Find the mix for a hand sprayer|knapsack-sprayer
+s Sprayer [L] 16; a Area sprayed with one fill [m²] 400; d Chemical for a hectare [mL] 1000
+C Chemical in each fill [mL] = d*a/10000
+r Water for a hectare [L] = s/a*10000
+? 40
+|Urea, DAP and potash!|Find the bags that give the N, P and K you need|npk-to-urea-dap-mop fertilizer-dose
+n Nitrogen for a hectare [kg] 120; p Phosphate for a hectare [kg] 60; k Potash for a hectare [kg] 40; a Field [ha] 1
+: d = p/0.46
+U Urea [kg] = max(0,n-d*0.18)/0.46*a
+D DAP [kg] = d*a
+M Potash, MOP [kg] = k/0.6*a
+b Bags of urea, 45 kg = ceil(max(0,n-d*0.18)/0.46*a/45)
+? 209.8
+|Manure|Find the nutrients in manure|manure-nutrients manure-application
+k Manure {Cow:0|Horse:1|Chicken:2|Pig:3|Sheep:4}; t Spread for a hectare [t] 20; f Nitrogen used the first year [%] 40
+: q = [[5,2.5,5],[5,2.5,5],[12,10,8],[6,5,4],[8,4,7]][k]
+N Nitrogen for the first crop [kg] = t*q[0]*f/100
+P Phosphate [kg] = t*q[1]
+K Potash [kg] = t*q[2]
+? 40
+|Fertiliser cost for each nutrient!|Compare fertilisers by the price of nitrogen|cost-per-unit-of-nitrogen fertilizer-price
+p Price of a tonne [$] 450; n Nitrogen [%] 46
+N Price of a kilo of nitrogen [$] = p/(n*10)
+? 0.978
+|Spreader calibration|Check how much a spreader drops|fertilizer-spreader-calibration
+w Spread width [m] 12; d Distance [m] 50; k Fertiliser used [kg] 12
+R For a hectare [kg] = k/(w*d)*10000
+? 200
+|Crop nutrient removal!|Find what a harvest takes out of the soil|nutrient-removal
+k Crop {Wheat:0|Maize:1|Soya:2|Rice:3|Barley:4|Potato:5}; y Yield for a hectare [t] 7
+: q = [[19,8,5],[12.5,6,4.5],[55,13,20],[12,6,4],[17,7,5.5],[3.5,1.5,6]][k]
+N Nitrogen [kg] = q[0]*y
+P Phosphate [kg] = q[1]*y
+K Potash [kg] = q[2]*y
+? 133
+@farming.water droplet #0369a1
+|Crop water need!|Find the water a crop needs each day|crop-evapotranspiration etc-calculator crop-water-requirement
+e Reference use a day, ET₀ [mm] 5; k Growth stage {Young:0.4|Growing:0.8|Full size:1.15|Ripening:0.6}; a Field [ha] 1
+W Water a day [mm] = e*k
+V For the field a day [m³] = e*k*10*a
+? 2
+|Irrigation interval|Find how many days between waterings|irrigation-scheduling
+s Soil {Sand:80|Loam:160|Clay:180}; r Root depth [m] 0.6; p Share you may use up [%] 50; e Use a day [mm] 5
+D Days between = s*r*p/100/e
+W Water each time [mm] = s*r*p/100
+? 4.8
+|Irrigation pump time!|Find how long to run a pump for a field|irrigation-time
+a Field [ha] 2; d Water depth [mm] 40; q Pump flow [m³/h] 60; e Share that reaches the roots [%] 75
+T Hours = a*10*d/(e/100)/q
+V Water [m³] = a*10*d/(e/100)
+? 17.78
+|Farm pond|Find the water in a farm pond|farm-pond-volume dugout-volume
+l Top length [m] 30; w Top width [m] 20; d Depth [m] 3; s Slope of the sides, out for each 1 down 1.5
+: a = l*w
+: b = max(0,l-2*s*d)*max(0,w-2*s*d)
+: m = max(0,l-s*d)*max(0,w-s*d)
+V Water [m³] = d/6*(a+4*m+b)
+? 1206
+|Water for livestock!|Find the water farm animals drink|livestock-water
+k Animal {Milking cow:110|Beef cattle:45|Horse:40|Sheep:7|Goat:7|Pig:15|100 hens:25}; n How many 20; h Weather {Mild:1|Hot:1.5}
+W Water a day [L] = k*n*h
+? 2200
+|Canal seepage loss!|Find the water a canal loses|seepage-loss
+l Canal length [m] 1000; p Wet edge [m] 3; s Loss each day {Clay:0.05|Loam:0.2|Sand:0.6|Lined:0.02}
+L Lost a day [m³] = l*p*s
+? 150
+@farming.harvest barChart #b45309
+|Wheat yield|Guess a wheat harvest from heads and grains|wheat-yield-calculator
+h Heads for each m² 450; g Grains in a head 32; t Weight of 1000 grains [g] 42
+Y Yield for a hectare [t] = h*g*t/100000
+b In bushels an acre = h*g*t/100000*14.87
+? 6.048
+|Rice yield|Guess a paddy harvest before cutting|rice-yield-calculator paddy-yield
+p Panicles for each m² 300; g Grains in a panicle 100; f Filled grains [%] 85; t Weight of 1000 grains [g] 25
+Y Yield for a hectare [t] = p*g*f/100*t/100000
+? 6.375
+|Soya yield!|Guess a soybean harvest from pods|soybean-yield
+p Plants for each m² 30; d Pods on a plant 35; s Seeds in a pod 2.5; t Weight of 1000 seeds [g] 160
+Y Yield for a hectare [t] = p*d*s*t/100000
+b In bushels an acre = p*d*s*t/100000*14.87
+? 4.2
+|Cotton yield|Guess a cotton harvest from bolls|cotton-yield-calculator
+p Plants for each m² 8; b Open bolls on a plant 15; w Cotton in a boll [g] 4; l Lint share [%] 38
+Y Seed cotton for a hectare [kg] = p*b*w*10
+L Lint for a hectare [kg] = p*b*w*10*l/100
+? 4800
+|Canola yield|Guess a rapeseed harvest|rapeseed-yield
+p Pods for each m² 6000; s Seeds in a pod 18; t Weight of 1000 seeds [g] 4
+Y Yield for a hectare [t] = p*s*t/100000
+? 4.32
+|Harvest loss|Find the grain left on the ground|combine-loss harvest-losses
+n Grains on the ground for each m² 200; t Weight of 1000 grains [g] 40; y Yield for a hectare [t] 7; p Price of a tonne [$] 220
+L Lost for a hectare [kg] = n*t/100
+s Share lost [%] = n*t/100/(y*1000)*100
+m Money lost for a hectare [$] = n*t/100/1000*p
+? 80
+|Grain drying|Find the weight left after drying|grain-shrink grain-moisture
+w Wet grain [t] 100; a Water now [%] 20; b Water wanted [%] 14
+D Dry grain [t] = w*(100-a)/(100-b)
+L Water removed [t] = w-w*(100-a)/(100-b)
+? 93.02
+|Bushels to tonnes!|Turn bushels an acre into tonnes a hectare|bushels-per-acre-to-tonnes-per-hectare bushel-weight
+b Bushels an acre 60; k Crop {Wheat, 60 lb:60|Soya, 60 lb:60|Maize, 56 lb:56|Barley, 48 lb:48|Oats, 32 lb:32|Rice, 45 lb:45|Canola, 50 lb:50}
+T Tonnes a hectare = b*k*0.45359237/1000/0.40468564
+K Kilos an acre [kg] = b*k*0.45359237
+? 4.035
+|Hay bale|Find the weight of a round or square bale|bale-weight hay-bale-weight
+k Bale {Round:0|Square:1}; w Width [m] 1.2; d Height or roll width across [m] 1.5; l Length of a square bale [m] 2.4; p Packed at [kg/m³] 160
+W Weight [kg] = (k ? w*d*l : PI/4*d^2*w)*p
+? 339.3
+|Hay needed for winter!|Find hay for your animals|hay-calculator hay-for-winter
+n Animals 10; w Weight of one [kg] 550; p Eats a day, share of weight [%] 2.5; d Days 150; b Bale [kg] 340; x Waste [%] 10
+H Hay [t] = n*w*p/100*d/(1-x/100)/1000
+B Bales = ceil(n*w*p/100*d/(1-x/100)/b)
+? 22.92
+|Silage pit!|Find the silage in a pit or bag|silage-calculator silage-density
+l Length [m] 25; w Width [m] 8; h Height [m] 2.5; p Packed at [kg/m³] 650; n Cows 60; f Each eats a day [kg] 25
+S Silage [t] = l*w*h*p/1000
+D Days it lasts = l*w*h*p/(n*f)
+? 325
+|Silo capacity|Find the grain a silo holds|silo-capacity-calculator
+d Width across [m] 6; h Wall height [m] 8; c Cone height [m] 1.5; g Grain {Wheat:0.77|Maize:0.72|Soya:0.75|Barley:0.62|Oats:0.41|Rice in husk:0.58}
+W Grain [t] = PI/4*d^2*(h+c/3)*g
+V Space [m³] = PI/4*d^2*(h+c/3)
+? 185.1
+|Crop profit|Find the profit and break-even of a crop|crop-budget farm-profit break-even-yield
+y Yield for a hectare [t] 7; p Price of a tonne [$] 220; c Costs for a hectare [$] 1100; a Field [ha] 50
+P Profit [$] = (y*p-c)*a
+b Yield to break even [t] = c/p
+q Price to break even [$] = c/y
+? 22000
+|Crop share rent!|Compare crop share and cash rent|crop-share land-rent
+y Yield for a hectare [t] 7; p Price of a tonne [$] 220; s Owner's share [%] 33; r Cash rent for a hectare [$] 450
+S Share is worth [$] = y*p*s/100
+d Better for the owner = y*p*s/100>r ? "Crop share" : "Cash rent"
+? 508.2
+@farming.machines gauge #57534e
+|Field capacity|Find the hectares a machine covers in an hour|field-work-rate hectares-per-hour
+w Working width [m] 6; v Speed [km/h] 9; e Efficiency [%] 80; a Field [ha] 20
+R Hectares an hour = w*v*e/1000
+T Hours for the field = a/(w*v*e/1000)
+? 4.32
+|Tractor fuel|Find fuel for field work|tractor-fuel-consumption diesel-per-acre
+p Tractor power [hp] 120; l Load [%] 65; w Hectares an hour 4; a Field [ha] 20
+F Fuel an hour [L] = p*0.7457*l/100*0.3
+H For a hectare [L] = p*0.7457*l/100*0.3/w
+T For the field [L] = p*0.7457*l/100*0.3/w*a
+? 17.45
+|Tractor size|Find the power an implement needs|tractor-horsepower drawbar-power
+f Pull [kN] 25; v Speed [km/h] 8; k Soil {Firm:0.72|Worked:0.67|Soft:0.55}
+P At the hook [kW] = f*v/3.6
+T Tractor power [hp] = f*v/3.6/k/0.7457
+? 55.56
+|Tractor ballast!|Find the weight a tractor needs|tractor-weight-per-horsepower
+p Power [hp] 120; k Use {General:60|Fast and light:50|Slow and heavy pull:70}
+W Weight [kg] = p*k
+r Rear axle, 60% [kg] = p*k*0.6
+? 7200
+|Wheel slip|Find how much tractor wheels slip|wheel-slip-calculator
+a Wheel turns with a load 12; b Wheel turns without a load, same distance 10.5
+S Slip [%] = (a-b)/a*100
+r Result = (a-b)/a<0.08 ? "Too heavy" : (a-b)/a<=0.15 ? "Good" : "Too much: add weight or lower tyre pressure"
+? 12.5
+|Farm machine cost!|Find the cost of a machine for each hectare|machinery-cost custom-rate
+p Price [$] 90000; s Sold later for [$] 35000; y Years 8; i Interest [%] 6; r Repairs a year [$] 2500; h Hectares a year 300; f Fuel and driver for a hectare [$] 18
+C Cost for a hectare [$] = ((p-s)/y+(p+s)/2*i/100+r)/h+f
+? 61.75
+|Milk income!|Find the income and margin of dairy cows|dairy-profit milk-income-over-feed
+n Cows 50; m Milk each a day [L] 28; p Price of a litre [$] 0.45; f Feed for each a day [$] 6.5; o Other costs a day [$] 150
+P Left each day [$] = n*(m*p-f)-o
+F Feed cost of a litre [$] = f/m
+? 155
+|Milk with fat and protein!|Turn milk into energy corrected milk|ecm energy-corrected-milk
+m Milk a day [kg] 30; f Fat [%] 4.2; p Protein [%] 3.3
+E Energy corrected milk [kg] = 0.327*m+12.95*m*f/100+7.65*m*p/100
+? 33.7
+|Daily gain!|Find how fast an animal grows|average-daily-gain adg
+a Weight then [kg] 250; b Weight now [kg] 340; d Days between 75; g Goal weight [kg] 550
+G Gain a day [kg] = (b-a)/d
+t Days to the goal = max(0,g-b)/((b-a)/d)
+? 1.2
+|Carcass weight|Find the meat from an animal|dressing-percentage hanging-weight meat-yield
+w Live weight [kg] 600; k Animal {Beef:0|Pig:1|Lamb:2|Goat:3|Chicken:4}
+: q = [[0.62,0.67],[0.73,0.75],[0.5,0.75],[0.47,0.7],[0.72,0.75]][k]
+C Carcass [kg] = w*q[0]
+M Meat to take home, about [kg] = w*q[0]*q[1]
+? 372
+|Chicken feed cost!|Find feed, eggs and cost of backyard hens|backyard-chickens chicken-feed
+n Hens 6; f Feed each a day [g] 120; p Price of a 20 kg bag [$] 18; e Eggs from each a week 5
+C Cost of feed a month [$] = n*f/1000*30.4/20*p
+D Feed cost of a dozen eggs [$] = f/1000*7/20*p/e*12
+B Bags a month = n*f/1000*30.4/20
+? 19.7
+|Broiler growth!|Find the feed and weight of meat chickens|broiler-feed broiler-weight
+n Birds 100; a Age in days 42; m Birds lost [%] 4
+: w = lerp(a,[[0,0.042],[7,0.19],[14,0.48],[21,0.95],[28,1.5],[35,2.1],[42,2.8],[49,3.45]])
+: f = lerp(a,[[0,0],[7,0.16],[14,0.55],[21,1.2],[28,2.1],[35,3.3],[42,4.7],[49,6.3]])
+W Weight of a bird [kg] = w
+F Feed for all [kg] = f*n*(1-m/200)
+c Feed for each kilo of bird = f/w
+? 2.8
+|Beehive honey!|Find honey, jars and winter food of bees|honey-yield beekeeping
+h Hives 4; f Honey frames from each 16; w Honey in a frame [kg] 1.4; j Jar [g] 450; k Kept for winter in each [kg] 18
+H Honey to take [kg] = h*max(0,f*w-k)
+J Jars = floor(h*max(0,f*w-k)*1000/j)
+? 17.6
+|Sugar syrup for bees!|Mix syrup for bees in spring and autumn|bee-syrup bee-feeding
+k Season {Spring, 1 to 1:1|Autumn, 2 to 1:2}; w Water [L] 2
+S Sugar [kg] = w*k
+V Syrup made [L] = w+w*k*0.62
+? 2
+|Fence posts and wire!|Find posts and wire for a farm fence|farm-fence barbed-wire
+l Fence length [m] 400; s Between posts [m] 4; w Wires 4; r Wire on a roll [m] 400
+P Posts = ceil(l/s)+1
+R Rolls = ceil(l*w*1.03/r)
+? 101
+|Rotational grazing|Find paddocks and size for a herd|paddock-size grazing-rotation
+n Animals 20; w Weight [kg] 500; g Grass ready to eat [kg/ha] 1200; d Days in a paddock 3; r Days of rest 27
+P Paddocks = ceil(r/d)+1
+S Size of a paddock [ha] = n*w*0.026*d/g
+? 10
+|Fish farm feed!|Find feed for a fish pond|aquaculture-feed fish-farm
+n Fish 2000; w Average weight [g] 150; r Fed a day, share of weight [%] 3; f Feed for a kilo of fish 1.6
+F Feed a day [kg] = n*w/1000*r/100
+G Growth a day [kg] = n*w/1000*r/100/f
+? 9

@@ -1,0 +1,641 @@
+@pets.puppies-and-dogs heart #d97706
+|Puppy weight predictor!|Guess how heavy a puppy will be when grown|puppy-weight-calculator puppy-adult-weight puppy-growth
+a Age now [weeks] 16; w Weight now [kg] 8; s Grown size {Small, under 10 kg:0|Medium, 10 to 25 kg:1|Large, 25 to 45 kg:2|Giant, over 45 kg:3}
+: p = [[[8,0.25],[12,0.4],[16,0.54],[20,0.66],[26,0.79],[39,0.95],[52,1]],[[8,0.2],[12,0.33],[16,0.45],[20,0.56],[26,0.69],[39,0.88],[52,0.98],[60,1]],[[8,0.16],[12,0.27],[16,0.38],[20,0.48],[26,0.62],[39,0.82],[52,0.93],[78,1]],[[8,0.12],[12,0.21],[16,0.31],[20,0.41],[26,0.55],[39,0.74],[52,0.87],[78,0.97],[104,1]]][s]
+W Grown weight, about [kg] = w/lerp(clamp(a,8,104),p)
+G Grown so far [%] = lerp(clamp(a,8,104),p)*100
+|Puppy feeding schedule!|Split a puppy's food into meals by age|puppy-feeding-chart puppy-meals
+a Age [weeks] 12; g Food a day, from the bag [g] 180
+M Meals a day = a<12 ? 4 : a<26 ? 3 : 2
+P Each meal [g] = g/(a<12 ? 4 : a<26 ? 3 : 2)
+n Next change = a<12 ? "3 meals a day at 12 weeks" : a<26 ? "2 meals a day at 6 months" : "Adult food at about 12 months, later for giant breeds"
+? 3
+|Puppy toilet break!|Find how long a puppy can hold on|puppy-potty-schedule puppy-bladder
+a Age [months] 3; h Hours you are away 8
+H Can wait about [h] = min(8,a+1)
+B Breaks needed while you are away = max(0,ceil(h/min(8,a+1))-1)
+? 4
+|Puppy walk time!|Find a gentle walk length for a puppy|puppy-exercise puppy-exercise-calculator
+a Age [months] 4; n Walks a day 2
+W Each walk [min] = a*5
+D Walking a day [min] = a*5*n
+! The five minutes for each month rule is a rule of thumb, not a medical limit. Play at home can be longer.
+? 20
+|Puppy socialisation window!|Find the key weeks in a puppy's life|puppy-socialization puppy-milestones
+b Born on @2026-11-15
+s Best weeks to meet the world begin = longDate(day(b)+21)
+e And end about = longDate(day(b)+98)
+h Ready for a new home from = longDate(day(b)+56)
+t Adult teeth are in by = longDate(addMonths(day(b),7))
+|Mixed breed puppy size!|Guess a puppy's size from its parents|puppy-size-from-parents
+m Mother [kg] 20; f Father [kg] 30; s Puppy is {Female:0.94|Male:1.06}
+W Grown weight, about [kg] = (m+f)/2*s
+L Likely from [kg] = (m+f)/2*s*0.85
+H Likely to [kg] = (m+f)/2*s*1.15
+? 23.5
+|Dog ideal weight|Find a dog's healthy weight from its body score|dog-ideal-weight-calculator dog-body-condition-score
+w Weight now [kg] 30; b Body score {7, heavy:7|1, very thin:1|2:2|3, thin:3|4:4|5, ideal:5|6:6|8:8|9, very heavy:9}
+I Ideal weight [kg] = w/(1+(b-5)*0.1)
+C Change needed [kg] = w/(1+(b-5)*0.1)-w
+f Feel the ribs = b<4 ? "Ribs and hips show" : b<6 ? "Ribs are easy to feel, with a waist" : "Ribs are hard to feel under fat"
+? 25
+|Dog weight loss plan!|Find how long a dog's diet takes|dog-weight-loss dog-diet
+w Weight now [kg] 35; g Goal weight [kg] 29; r Lost each week [%] 1
+: ok = need(g<w&&r>0, "The goal must be lower than the weight now.")
+T Weeks = ceil(log(g/w)/log(1-r/100))
+F First week loses [g] = w*r*10
+E Energy at the goal weight, resting [kcal] = 70*g^0.75
+! Ask your vet before a diet, and for how much to feed.
+? 19
+|Dog treats a day!|Find how many treats fit in a dog's day|dog-treat-calculator dog-treat-calories
+w Dog weight [kg] 15; k Dog is {Neutered adult:1.6|Not neutered:1.8|Trying to lose weight:1|Very active:2.5}; t Energy in a treat [kcal] 12
+N Treats a day, at most = floor(70*w^0.75*k*0.1/t)
+E Energy for treats [kcal] = 70*w^0.75*k*0.1
+D Energy a day [kcal] = 70*w^0.75*k
+|Bag of dog food!|Find how long a bag of pet food lasts|dog-food-bag how-long-will-dog-food-last pet-food-cost
+b Bag [kg] 12; p Price [$] 55; g Fed a day [g] 250
+D Days it lasts = b*1000/g
+C Cost a day [$] = p/(b*1000/g)
+M Cost a month [$] = p/(b*1000/g)*30.4
+? 48
+|Changing pet food!|Mix old and new food over a week|switching-dog-food pet-food-transition
+g Food a day [g] 250; d Days for the change 8
+N New food on day 1 [g] = g/4
+table Plan = table(["Day","New food (g)","Old food (g)"],Array.from({length:clamp(round(d),1,21)},(_,i)=>{ const f=min(4,floor(i/max(1,d)*4)+1)/4; return [i+1,round(g*f),round(g*(1-f))]; }))
+? 62.5
+|Pet food label carbs!|Find the carbs in pet food from its label|pet-food-carbs dry-matter-pet-food guaranteed-analysis
+p Protein [%] 26; f Fat [%] 15; b Fibre [%] 3; m Moisture [%] 10; a Ash [%] 7
+C Carbs [%] = max(0,100-p-f-b-m-a)
+P Protein without the water [%] = p/(100-m)*100
+D Carbs without the water [%] = max(0,100-p-f-b-m-a)/(100-m)*100
+E Energy in 100 g [kcal] = 3.5*p+8.5*f+3.5*max(0,100-p-f-b-m-a)
+? 39
+|Wet and dry food mix!|Find how much wet and dry food to give together|wet-and-dry-pet-food
+e Energy a day [kcal] 240; s Share from wet food [%] 50; w Wet food energy in 100 g [kcal] 90; d Dry food energy in 100 g [kcal] 370
+W Wet food [g] = e*s/w
+D Dry food [g] = e*(100-s)/d
+? 133.3
+|Hot pavement test!|Find if the ground is too hot for paws|hot-pavement-dog paw-burn
+t Air [°C] 29; k Ground {Asphalt:1.9|Concrete:1.6|Brick:1.7|Grass:1.1}; s Sky {Full sun:1|Some cloud:0.5|Shade:0}
+G Ground, about [°C] = t+(k-1)*t*s
+r Paws = band(t+(k-1)*t*s,[40,"Fine"],[49,"Keep walks short, use grass"],["Too hot: can burn paws"])
+! Hold the back of your hand on the ground for seven seconds. If it hurts you, it hurts paws.
+? 55.1
+|Dog heat risk!|Find if it is too warm to walk a dog|dog-heat-stroke-risk too-hot-to-walk-dog
+t Temperature [°C] 26; h Humidity [%] 60
++ Flat face, like a pug:3 | Overweight:2 | Older than 8 or a puppy:1 | Thick coat:1 | Hard running or play:2
+R Risk points = T+(t<16 ? 0 : t<20 ? 1 : t<24 ? 3 : t<28 ? 5 : t<32 ? 7 : 9)+(h>=70 ? 1 : 0)
+r Walk = band(T+(t<16 ? 0 : t<20 ? 1 : t<24 ? 3 : t<28 ? 5 : t<32 ? 7 : 9)+(h>=70 ? 1 : 0),[3,"Safe"],[5,"Take water and care"],[7,"Risky: short walk in the shade"],["Dangerous: stay home"])
+|Dog in a parked car!|Find how fast a parked car heats up|hot-car-temperature car-temperature
+t Outside [°C] 24; m Minutes 30
+: q = lerp(m,[[0,0],[10,10.6],[20,16.1],[30,18.9],[40,21.1],[50,22.8],[60,23.9]])
+T Inside the car [°C] = t+q
+W Warmer by [°C] = q
+! Never leave a pet in a parked car. An open window hardly helps.
+? 42.9
+|Too cold for a dog?!|Find if it is too cold to walk a dog|too-cold-for-dogs dog-coat-needed
+t Temperature [°C] 0; s Size {Medium:1|Small:2|Large:0}; c Coat {Short:1|Thick:-1}; w Wet or windy {No:0|Yes:1}
+: q = (t>7 ? 0 : t>2 ? 1 : t>-4 ? 2 : t>-9 ? 3 : 4)+s*0.5+c*0.5+w
+R Risk, 0 to 7 = max(0,q)
+r Advice = band(q,[1.5,"No problem"],[2.6,"Fine, keep moving"],[3.6,"Put on a coat, short walk"],["Too cold: toilet break only"])
+? 3
+|Dog walking calories!|Find the energy a dog burns on a walk|dog-calories-burned
+w Dog weight [kg] 20; d Distance [km] 4
+E Energy, about [kcal] = 1.77*d*w^0.66+1.25*w^0.66
+F Same as dry food [g] = (1.77*d*w^0.66+1.25*w^0.66)/3.7
+|Dog walking price|Find what to charge for walking dogs|dog-walking-rates dog-walker-income
+p Price of a walk [$] 20; d Extra for a second dog [$] 6; w Walks a week 15; x Of those with two dogs 4; c Costs a week [$] 25; k Weeks a year 48
+W Left a week [$] = p*w+d*x-c
+Y Left a year [$] = (p*w+d*x-c)*k
+? 299
+|Dog bed size!|Find the bed for a dog|dog-bed-size-calculator
+l Nose to tail base [cm] 75; s Sleeps {Curled up:0|Stretched out:1}
+L Bed length [cm] = l+(s ? 25 : 10)
+W Bed width [cm] = (l+(s ? 25 : 10))*0.7
+? 85
+|Pet door size!|Find the flap for a dog or cat|dog-door-size cat-flap-size
+w Widest part of the pet [cm] 22; h Floor to top of the shoulders [cm] 50; b Floor to belly [cm] 28
+W Flap width [cm] = w+5
+T Top of the flap from the floor [cm] = h+3
+S Bottom of the flap from the floor [cm] = max(5,b-10)
+H Flap height [cm] = h+3-max(5,b-10)
+? 27
+|Dog collar size!|Find a collar from a neck|dog-collar-size-calculator
+n Neck [cm] 38; s Dog {Medium:4|Small:2|Large:5|Puppy, still growing:3}
+C Collar [cm] = n+s
+r Size = band(n+s,[25,"XS"],[35,"S"],[45,"M"],[55,"L"],["XL"])
+? 42
+|Dog coat size!|Find a coat or jumper from a dog's back|dog-coat-size dog-sweater-size
+b Collar to tail base [cm] 45; c Chest [cm] 60
+L Coat length [cm] = b
+C Coat chest [cm] = c+5
+? 45
+|Dog fence height!|Find a fence a dog can't jump|dog-fence
+h Shoulder height [cm] 55; j Jumper {Average:2|Lazy or short legs:1.5|Athletic:3}
+F Fence [cm] = max(90,h*j)
+d Digs? Bury the bottom [cm] = 30
+? 110
+|Raised dog bowl height!|Find the height for a feeding stand|dog-bowl-height elevated-dog-bowl
+h Shoulder height [cm] 60
+B Rim of the bowl at [cm] = h-15
+! Ask your vet first for deep-chested breeds.
+? 45
+|Dog ramp|Find a ramp for a car or sofa|dog-ramp-length pet-ramp
+h Height to climb [cm] 60; a Slope {Gentle, old dog:18|Normal:22|Steep, fit dog:28}
+L Ramp length [cm] = h/sind(a)
+F Floor space [cm] = h/tand(a)
+? 194.2
+|Dog age for people!|Find the dog age that matches yours|human-to-dog-years your-age-in-dog-years
+a Your age [years] 35
+D Dog age, by the DNA formula [years] = exp((a-31)/16)
+S By the seven year rule [years] = a/7
+! The formula comes from a study of Labradors and works for dogs older than one.
+? 1.284
+|Dog agility time!|Find faults and speed in an agility round|dog-agility-score
+l Course length [m] 180; t Your time [s] 42; s Standard time [s] 45; f Mistakes 1; r Refusals 0
+S Speed [m/s] = l/t
+F Faults = max(0,t-s)+5*(f+r)
+? 4.286
+|Dog litter costs!|Find the cost and income of a litter of puppies|dog-breeding-cost litter-profit
+n Puppies 6; p Price of each [$] 1200; h Health tests and stud fee [$] 1800; v Vet for mother and birth [$] 900; e Food, vaccines and papers for each [$] 220
+P Left [$] = n*(p-e)-h-v
+B Break-even puppies = ceil((h+v)/(p-e))
+? 3180
+|Inbreeding|Find how closely two animals are related|coefficient-of-inbreeding coi-calculator
+r Parents are {Half brother and sister:0.125|Full brother and sister:0.25|Parent and child:0.25|Cousins:0.0625|Grandparent and grandchild:0.125|Second cousins:0.015625}
+C Inbreeding of the young [%] = r*100
+r Level = band(r*100,[5,"Low"],[10,"Raised"],["High: more risk of illness"])
+? 12.5
+@pets.cats heart #7c3aed
+|Litter boxes!|Find how many litter boxes cats need|litter-box-calculator how-many-litter-boxes
+c Cats 2; f Floors at home 1; l Cat length without the tail [cm] 46
+N Boxes = max(c+1,f)
+S Box length, at least [cm] = l*1.5
+? 3
+|Cat litter cost!|Find the litter and money cats use|cat-litter-calculator
+c Cats 2; k Litter {Clumping clay:6|Plain clay:12|Silica crystals:2|Wood pellets:5}; b Bag [kg] 10; p Price of a bag [$] 12
+L Litter a month [kg] = c*k
+C Cost a month [$] = c*k*p/b
+? 12
+|Cat water!|Find how much a cat should drink|cat-water-intake
+w Cat weight [kg] 4.5; f Wet food a day [g] 85
+D Water in all [mL] = w*50
+B Left to drink [mL] = max(0,w*50-f*0.78)
+? 225
+|Cat ideal weight|Find a cat's healthy weight|cat-ideal-weight-calculator cat-body-condition-score
+w Weight now [kg] 6; b Body score {7, heavy:7|3, thin:3|4:4|5, ideal:5|6:6|8:8|9, very heavy:9}
+I Ideal weight [kg] = w/(1+(b-5)*0.1)
+C Change needed [kg] = w/(1+(b-5)*0.1)-w
+! A cat must lose weight slowly. A cat that stops eating for a day needs a vet.
+? 5
+|Kitten age finder!|Guess a kitten's age from its weight|kitten-age kitten-age-calculator kitten-weight
+w Weight [g] 700
+A Age, about [weeks] = lerp(w,[[100,0],[200,1.5],[350,3],[450,4],[700,6],[900,8],[1350,12],[1800,16],[2700,24]])
+r Look for = band(w,[180,"Eyes closed"],[320,"Eyes open, blue"],[500,"Baby teeth, first steps"],[900,"Plays, eats soft food"],["All baby teeth, very active"])
+? 6
+|Kitten bottle feeding!|Find milk for an orphan kitten|kitten-milk-calculator kitten-formula
+w Weight [g] 300; a Age [weeks] 2
+: f = a<1 ? 12 : a<2 ? 8 : a<3 ? 7 : a<4 ? 5 : 4
+D Kitten milk a day [mL] = w*0.2
+E Each feed [mL] = min(w*0.2/f,w*0.04)
+F Feeds a day = f
+! Use kitten milk, never cow's milk. Follow the packet and your vet first.
+? 60
+|Cat tree height!|Find a cat tree and a scratching post|scratching-post-height cat-tree-size
+l Cat length, stretched up [cm] 75; w Cat weight [kg] 5; n Cats 1
+S Scratching post [cm] = l+10
+B Base of a tall tree [cm] = 50+n*5
+P Platform [cm] = 30+w
+? 85
+|Cat carrier size!|Find the carrier for a cat|cat-carrier-size-calculator
+l Nose to tail base [cm] 46; h Shoulder height [cm] 25
+L Carrier length [cm] = l*1.5
+H Carrier height [cm] = h+8
+W Carrier width [cm] = l*0.75
+? 69
+|Cost of a cat!|Find what a cat costs each year|cat-cost-calculator cost-of-owning-a-cat
+f Food a month [$] 40; l Litter a month [$] 15; v Vet a year [$] 250; i Insurance a month [$] 20; t Toys and other a year [$] 100; s First year setup [$] 350
+Y A year [$] = (f+l+i)*12+v+t
+F First year [$] = (f+l+i)*12+v+t+s
+L Over 15 years [$] = ((f+l+i)*12+v+t)*15+s
+? 1250
+|Cat family growth!|See how fast cats multiply|cat-population spay-calculator
+y Years 3; k Kittens in a year from each female 8; s Kittens that survive [%] 40
+: p = 2*(1+k*s/200)^y
+C Cats from one pair = p
+D Kittens born in the last year = p/(1+k*s/200)/2*k
+? 35.15
+@pets.any-pet clock #0891b2
+|Vaccine dates for pets!|Find when puppies and kittens go to the vet|puppy-vaccination-schedule kitten-vaccination-schedule
+b Born on @2026-11-15; k Pet {Puppy:0|Kitten:1}
+f First visit, 8 weeks = longDate(day(b)+56)
+s Second visit, 12 weeks = longDate(day(b)+84)
+t Third visit, 16 weeks = longDate(day(b)+112)
+y Booster = longDate(addMonths(day(b)+112,12))
+! Your vet sets the real dates, because rules differ by country.
+|Flea and tick dates!|Find the next dates for a monthly treatment|flea-treatment-reminder pet-treatment-dates
+s Last treatment @2027-04-01; g Weeks between 4; n Dates to show 6
+a Next = longDate(day(s)+g*7)
+table Dates = table(["Treatment","Date"],Array.from({length:clamp(round(n),1,24)},(_,i)=>[i+1,longDate(day(s)+g*7*(i+1))]))
+|Flea population!|See how fast fleas take over|flea-calculator
+f Fleas on the pet 5; w Weeks 4
+E Eggs = f/2*30*7*w
+A Fleas hidden in your home, for each on the pet = 19
+H Fleas, eggs and young in your home, about = f*20
+? 2100
+|Pet heart rate|Check a pet's pulse and breathing|dog-heart-rate cat-heart-rate pet-breathing-rate
+p Pet {Small dog:0|Large dog:1|Puppy:2|Cat:3|Rabbit:4|Horse:5}; b Beats in 15 seconds 25; r Breaths in 30 seconds 11
+: q = [[90,140,10,30],[60,100,10,30],[120,220,15,40],[140,220,16,40],[130,325,30,60],[28,44,8,16]][p]
+H Heart beats a minute = b*4
+h Heart = b*4<q[0] ? "Below normal at rest" : b*4>q[1] ? "Above normal at rest" : "Normal"
+B Breaths a minute = r*2
+c Breathing = r*2<q[2] ? "Below normal at rest" : r*2>q[3] ? "Above normal at rest" : "Normal"
+! Measure when the pet rests. Call a vet if a pet struggles to breathe or is weak.
+? 100
+|Pet temperature|Check if a pet has a fever|dog-temperature cat-temperature pet-fever
+t Temperature [°C] 38.6; p Pet {Dog:0|Cat:1|Rabbit:2|Horse:3|Guinea pig:4}
+: q = [[38.3,39.2],[38.1,39.2],[38.5,40],[37.2,38.5],[37.2,39.5]][p]
+r Result = t<q[0] ? "Below normal" : t>q[1] ? "Above normal: call your vet" : "Normal"
+L Normal from [°C] = q[0]
+H Normal to [°C] = q[1]
+|Pet sleep!|Find how much sleep a pet needs|how-much-do-dogs-sleep pet-sleep-calculator
+p Pet {Adult dog:12|Puppy:19|Old dog:16|Cat:14|Kitten:20|Rabbit:8|Horse:3|Hamster:14}
+S Sleep a day [h] = p
+A Awake [h] = 24-p
+Y Asleep in a year [days] = p*365/24
+? 12
+|Pet travel stops!|Plan a car trip with a pet|road-trip-with-a-dog
+d Trip [km] 600; v Average speed [km/h] 85; b Break every [h] 2; m Each break [min] 15
+S Stops = max(0,ceil(d/v/b)-1)
+T Trip in all [h] = d/v+max(0,ceil(d/v/b)-1)*m/60
+W Water to take for a 20 kg dog [L] = (d/v+1)/24*20*0.055*2
+? 3
+|Flight crate for a pet!|Find the crate size airlines ask for|airline-pet-crate iata-crate-size
+a Nose to tail base [cm] 60; b Elbow height [cm] 30; c Shoulder width [cm] 20; d Height standing, ears up [cm] 55; s Flat face {No:1|Yes:1.1}
+L Inside length [cm] = (a+b/2)*s
+W Inside width [cm] = c*2*s
+H Inside height [cm] = d*s
+! Each airline has its own rules, so check before you buy.
+? 75
+|Pet boarding or a sitter!|Compare a kennel with a sitter at home|pet-boarding-cost kennel-cost
+n Nights 7; p Pets 2; k Kennel for a pet a night [$] 40; s Sitter a visit [$] 25; v Visits a day 2
+K Kennel [$] = n*p*k
+S Sitter [$] = n*v*s
+b Cheaper = n*p*k<n*v*s ? "Kennel" : n*p*k>n*v*s ? "Sitter" : "The same"
+? 560
+|Vet savings!|Save for vet bills or compare insurance|pet-insurance-vs-savings vet-bill-savings
+m Insurance a month [$] 45; y Years 10; c Vet bills expected in that time [$] 6000; e You pay first, each year [$] 200; r Insurance pays of the rest [%] 80; n Years with a claim 4
+: b = max(0,c-e*n)*r/100
+I Cost with insurance [$] = m*12*y+c-b
+S Cost without [$] = c
+D Insurance saves [$] = b-m*12*y
+? 7240
+|Pet grooming price!|Find what a groom costs|dog-grooming-cost pet-grooming
+s Size {Medium:55|Small:40|Large:75|Giant:100}; c Coat {Short:0.8|Long:1.1|Curly:1.25}; m Matted {No:0|Yes:20}; t Tip [%] 15; w Weeks between 6
+P A groom [$] = (s*c+m)*(1+t/100)
+Y A year [$] = (s*c+m)*(1+t/100)*52/w
+? 50.6
+|Lost pet search area!|Find how far to look for a lost pet|lost-dog-search lost-cat-search
+p Pet {Dog, friendly:1.5|Dog, scared:5|Cat, lives indoors:0.1|Cat, goes outside:0.6}; h Hours missing 12
+: q = p*min(2,max(0.5,sqrt(h/24)))
+R Search first within [km] = q
+A Area [km²] = PI*q^2
+P Posters, about = max(20,min(300,round(PI*q^2*15)))
+! These are rough starting points. Tell shelters and vets near you on the first day.
+@pets.small-pets heart #be185d
+|Rabbit food|Find hay, greens and pellets for a rabbit|rabbit-food-calculator rabbit-feeding
+w Rabbit weight [kg] 2; a Age {Adult:0|Under 6 months:1}
+P Pellets a day [g] = a ? w*50 : w*25
+G Greens a day [cups] = a ? 0.5 : w
+H Hay a day, about [g] = w*50
+! Hay should always be there. It is most of what a rabbit eats.
+? 50
+|Rabbit age in human years!|Turn a rabbit's age into human years|rabbit-age
+a Age [years] 3
+H Human years = lerp(a,[[0,0],[0.5,16],[1,21],[2,27],[3,33],[5,45],[8,63],[10,75],[12,87]])
+r Stage = band(a,[0.75,"Baby"],[1,"Teenager"],[5,"Adult"],["Senior"])
+? 33
+|Rabbit litter!|See how fast rabbits multiply|rabbit-population rabbit-breeding
+m Females 2; l Litters a year 5; k Babies in a litter 6; s Survive [%] 80
+B Babies a year = m*l*k*s/100
+D Days a mother carries = 31
+? 48
+|Hamster wheel size!|Find a wheel that keeps a back straight|hamster-wheel
+b Body length [cm] 15; k Pet {Hamster:1.8|Gerbil:2.2|Mouse:2|Rat:1.6|Chinchilla:1.6}
+W Wheel, at least [cm] = b*k
+? 27
+|Hamster cage size!|Find the cage and bedding for a hamster|hamster-cage-size gerbil-cage-size
+l Cage length [cm] 100; w Cage width [cm] 50; d Bedding depth [cm] 20
+A Floor [cm²] = l*w
+r Size = l*w>=5000 ? "Good" : l*w>=2900 ? "The least, bigger is better" : "Too small"
+B Bedding [L] = l*w*d/1000
+? 5000
+|Guinea pig cage size!|Find the cage for guinea pigs|guinea-pig-cage
+n Guinea pigs 2
+A Floor [m²] = 0.7+max(0,n-2)*0.28
+L For a 0.7 m deep cage, length [m] = (0.7+max(0,n-2)*0.28)/0.7
+h Hay a day [g] = n*50
+? 0.7
+|Guinea pig vitamin C!|Find vegetables with enough vitamin C|guinea-pig-vitamin-c guinea-pig-vegetables
+w Guinea pig weight [kg] 1; n Need for each kg a day [mg] 20; v Vegetable {Red pepper:128|Green pepper:80|Broccoli:89|Kale:93|Parsley:133|Romaine lettuce:4|Strawberry:59}
+V Vegetable a day [g] = w*n/v*100
+C Vitamin C needed [mg] = w*n
+! Pregnant or ill guinea pigs need more. Ask your vet.
+? 15.63
+|Rat age!|Turn a rat's or mouse's age into human years|rat-age-calculator mouse-age
+m Age [months] 12
+H Human years = lerp(m,[[0,0],[1.5,12],[6,18],[12,30],[18,45],[24,60],[30,75],[36,90]])
+? 30
+|Ferret food and sleep!|Find food for a ferret|ferret-food
+w Ferret weight [kg] 1.2; e Food energy in 100 g [kcal] 400
+F Food a day [g] = w*250/e*100
+M Meals a day = 8
+? 75
+|Hay for small pets!|Find how long a bag of hay lasts|hay-for-rabbits
+n Pets 2; g Hay for each a day [g] 90; b Bag [kg] 5; p Price [$] 28; x Waste [%] 20
+D Days = b*1000/(n*g*(1+x/100))
+C Cost a month [$] = p/(b*1000/(n*g*(1+x/100)))*30.4
+? 23.15
+@pets.birds-and-reptiles feather #15803d
+|Bird cage size!|Find a cage for a bird|bird-cage-size parrot-cage-size
+s Wingspan [cm] 35; l Bird length with tail [cm] 32; n Birds 1
+W Cage width [cm] = s*2*(1+(n-1)*0.35)
+D Cage depth [cm] = s*1.5
+H Cage height [cm] = l*2.5
+B Space between bars [mm] = l<25 ? 12 : l<35 ? 15 : l<50 ? 20 : 25
+? 70
+|Bird food|Find seeds and pellets for a pet bird|bird-food-calculator parrot-food
+w Bird weight [g] 90; k Bird {Cockatiel or small parrot:0.12|Budgie or finch:0.2|Large parrot:0.07|Canary:0.25}
+F Dry food a day [g] = w*k
+M A month [g] = w*k*30.4
+? 10.8
+|Bird sleep and light!|Find when to cover a bird's cage|parrot-sleep
+u Wakes up at @07:00; s Sleep [h] 11
+b Cover the cage at = clock(mins(u)-s*60)
+D Light [h] = 24-s
+|Egg hatching date!|Find when eggs hatch|incubation-calculator egg-incubation hatch-date
+s Started on @2027-03-01; k Bird {Chicken:21|Duck:28|Goose:30|Turkey:28|Quail:18|Pigeon:18|Budgie:18|Cockatiel:19|Peacock:28|Ostrich:42}
+D Days = k
+h Hatches about = longDate(day(s)+k)
+t Stop turning the eggs on = longDate(day(s)+k-3)
+? 21
+|Hatch rate|Find how well eggs hatched|hatch-rate-calculator fertility-rate-eggs
+s Eggs set 24; f Fertile eggs 21; h Hatched 18
+H Hatched of all [%] = h/s*100
+F Fertile [%] = f/s*100
+R Hatched of the fertile [%] = h/f*100
+? 75
+|Egg incubator humidity!|Find if eggs lose the right weight|egg-weight-loss incubator-humidity
+a Egg at the start [g] 60; b Egg now [g] 56; d Day 10; t Days to hatch 21
+L Lost so far [%] = (a-b)/a*100
+P On the way to, at the last days [%] = (a-b)/a*100/d*(t-3)
+r Do = band((a-b)/a*100/d*(t-3),[11,"Lower the humidity"],[14.001,"Keep it as it is"],["Raise the humidity"])
+? 6.67
+|Chicken coop|Find the coop, run, nests and perch for hens|chicken-coop-size-calculator chicken-run-size
+n Hens 6; s Breed {Medium:1|Small bantam:0.6|Large:1.3}
+C Coop floor [m²] = n*0.37*s
+R Run [m²] = n*0.93*s
+N Nest boxes = ceil(n/4)
+P Perch [cm] = n*25*s
+? 2.22
+|Eggs from your hens!|Find how many eggs hens lay by age|hen-eggs
+n Hens 6; a Hen age [years] 1; k Breed {Good layers:280|Average:220|Fancy:150}; w Season {Spring and summer:1.1|Winter, no lamp:0.5}
+: q = lerp(a,[[0.4,0],[0.6,1],[1.5,1],[2.5,0.82],[3.5,0.68],[5,0.45],[8,0.1]])
+E Eggs a week = n*k*q*w/52
+? 35.5
+|Snake tank size!|Find the tank for a snake|snake-enclosure-size
+l Snake length [cm] 120
+L Tank length [cm] = l
+W Tank width [cm] = l/2
+H Tank height [cm] = l/2
+? 120
+|Snake feeding!|Find the prey size and time between meals|snake-feeding-chart prey-size
+w Snake weight [g] 500; a Snake is {Adult:0|Under one year:1}
+P Prey [g] = w*(a ? 0.12 : 0.07)
+r Feed every = a ? "5 to 7 days" : w<1000 ? "10 to 14 days" : "2 to 4 weeks"
+M Prey no thicker than = "The widest part of the snake"
+? 35
+|Reptile heat!|Find warm and cool spots for a reptile|reptile-temperature basking-temperature reptile-humidity
+k Reptile {Bearded dragon:0|Leopard gecko:1|Corn snake:2|Ball python:3|Crested gecko:4|Greek tortoise:5|Red-eared slider:6}
+: q = [[40,25,"30 to 40%"],[34,24,"30 to 40%"],[31,23,"40 to 50%"],[32,25,"55 to 70%"],[26,21,"60 to 80%"],[35,20,"40 to 60%"],[32,24,"In water"]][k]
+W Warm spot [°C] = q[0]
+C Cool side [°C] = q[1]
+h Humidity = q[2]
+? 40
+|Feeder insects!|Find the insects a lizard eats|cricket-calculator dubia-roach-calculator
+n Insects at a meal 12; m Meals a week 4; p Price of each [$] 0.08; d Die before eaten [%] 15
+W Buy a week = ceil(n*m/(1-d/100))
+C Cost a month [$] = ceil(n*m/(1-d/100))*p*4.345
+r Longest insect = "No wider than the space between the lizard's eyes"
+? 57
+|Terrarium soil!|Find soil and drainage for a terrarium|terrarium-calculator vivarium-substrate
+l Length [cm] 60; w Width [cm] 45; s Soil depth [cm] 8; d Drainage depth [cm] 4
+S Soil [L] = l*w*s/1000
+D Clay balls [L] = l*w*d/1000
+? 21.6
+@pets.aquariums droplet #0369a1
+|Fish for a tank!|Find how many fish a tank holds|fish-tank-stocking aquarium-stocking how-many-fish
+v Water [L] 100; s Grown fish length [cm] 4; k Fish {Small, slim:1|Goldfish or messy fish:4|Sea fish:4}
+N Fish, about = floor(v/(s*k))
+L Fish length in all [cm] = v/k
+! A rule of thumb for small fish. Check how much room your kind needs, and add fish slowly.
+? 25
+|Fish tank weight!|Find how heavy a full tank is|aquarium-weight aquarium-weight-calculator
+l Length [cm] 100; w Width [cm] 40; h Height [cm] 50; g Glass [mm] 8; s Sand and stones [kg] 20
+: v = (l-g/5)*(w-g/5)*(h-g/10)*0.9/1000
+: q = (2*l*h+2*w*h+l*w)*g/10*2.5/1000
+T Full tank [kg] = v+q+s
+W Water [kg] = v
+G Glass [kg] = q
+F Load on the floor [kg/m²] = (v+q+s)/(l*w/10000)
+|Aquarium heater|Find the heater for a tank|aquarium-heater-size fish-tank-heater
+v Water [L] 100; t Water wanted [°C] 25; r Coldest room [°C] 18
+H Heater [W] = max(25,v*(t-r)*0.17)
+r Buy = [25,50,75,100,150,200,250,300].find(x=>x>=v*(t-r)*0.17) ? `${[25,50,75,100,150,200,250,300].find(x=>x>=v*(t-r)*0.17)} W` : "Two heaters that share the load"
+? 119
+|Aquarium filter|Find the filter flow for a tank|aquarium-filter-size filter-turnover
+v Water [L] 100; k Tank {Normal:5|Planted:6|Goldfish or messy fish:8|Sea fish:10|Reef:20}
+F Flow [L/h] = v*k
+B Buy one rated at, because dirt slows it [L/h] = v*k*1.3
+? 500
+|Water change|Find how clean a water change gets a tank|water-change-calculator nitrate-water-change
+v Water [L] 100; c Change [%] 30; n Nitrate now [ppm] 40; t Nitrate in tap water [ppm] 5
+N Nitrate after [ppm] = n*(1-c/100)+t*c/100
+W Water to change [L] = v*c/100
+k Changes to get under 20 ppm = c>0&&t<20 ? max(0,ceil(log(max(1e-9,(20-t)/max(1e-9,n-t)))/log(1-min(99,c)/100))) : undefined
+? 29.5
+|Aquarium gravel|Find the gravel or sand for a tank|aquarium-gravel-calculator aquarium-substrate aquarium-sand
+l Length [cm] 100; w Width [cm] 40; d Depth [cm] 5; k Kind {Gravel:1.5|Sand:1.6|Plant soil:0.9|Coral sand:1.3}
+G Weight [kg] = l*w*d*k/1000
+V Volume [L] = l*w*d/1000
+? 30
+|Aquarium salt mix!|Find the salt for sea water or a small dose|marine-salt-calculator saltwater-aquarium
+v Water [L] 50; n Salt now [ppt] 0; t Salt wanted [ppt] 35; p Mix is pure salt [%] 90
+S Salt mix [g] = v*max(0,t-n)/(p/100)
+W Or swap this much water for fresh water, when too salty [L] = n>t ? v*(1-t/n) : 0
+? 1944
+|Salinity|Turn specific gravity into salt|salinity-converter specific-gravity-to-ppt
+g Specific gravity at 25 °C 1.0264
+P Salt [ppt] = (g-1)/0.0264*35
+r Good for = band(g,[1.002,"Fresh water"],[1.015,"Brackish water"],[1.02,"Too low for sea fish"],[1.0275,"Sea fish and corals"],["Too salty: add fresh water"])
+? 35
+|Aquarium evaporation!|Find the water lost each day|aquarium-top-up
+l Length [cm] 100; w Width [cm] 40; d Water drops in a week [cm] 2
+W Lost a week [L] = l*w*d/1000
+D Lost a day [L] = l*w*d/7000
+! Top up with fresh water, because salt stays behind.
+? 8
+|Water hardness for fish!|Turn dGH and dKH into ppm|dkh-to-ppm dgh-to-ppm kh-gh-converter
+d Hardness [°dH] 8
+P In ppm = d*17.848
+M In meq/L = d*0.3566
+r Water is = band(d,[4,"Very soft"],[8,"Soft"],[12,"Medium"],[18,"Hard"],["Very hard"])
+? 142.8
+|CO2 in a planted tank!|Find the CO2 from pH and KH|aquarium-co2-calculator ph-kh-co2
+p pH 6.8; k KH [°dH] 4
+C CO2 [ppm] = 3*k*10^(7-p)
+r Level = band(3*k*10^(7-p),[15,"Low for plants"],[30.001,"Good"],["Risky for fish"])
+? 19.02
+|Toxic ammonia|Find the harmful part of ammonia|un-ionized-ammonia nh3-nh4
+a Ammonia test, NH3 and NH4 [ppm] 1; p pH 7.8; t Water [°C] 25
+: s = 1/(1+10^(0.09018+2729.92/(273.15+t)-p))
+N Toxic ammonia, NH3 [ppm] = a*s
+S Share that is toxic [%] = s*100
+r Fish are = band(a*s,[0.02,"Safe"],[0.05,"Stressed: change water soon"],["In danger: change water now"])
+|New tank cycle!|Find the ammonia to start a new tank|fishless-cycling aquarium-cycling nitrogen-cycle
+v Water [L] 100; t Ammonia wanted [ppm] 2; p Ammonia in the bottle [%] 10
+A Add [mL] = v*t/1000/(p/100)/0.96
+w Usually ready after = "4 to 6 weeks, when ammonia and nitrite both read 0 a day after a dose"
+? 2.083
+|Aquarium light|Find the light plants need in a tank|aquarium-light-calculator planted-tank-light
+v Water [L] 100; k Plants {Easy, low light:15|Medium:30|Hard, high light:50}
+L Lamp [lm] = v*k
+W LED power, about [W] = v*k/100
+h Hours a day = k===15 ? "6 to 8" : "8, with CO2 for hard plants"
+? 1500
+|Aquarium power cost!|Find what a fish tank costs to run|fish-tank-electricity-cost
+h Heater [W] 100; s Heater is on [%] 35; f Filter and pumps [W] 12; l Light [W] 25; t Light on a day [h] 8; p Price of a kWh [$] 0.18
+C Cost a month [$] = (h*s/100*24+f*24+l*t)/1000*30.4*p
+E Power a day [kWh] = (h*s/100*24+f*24+l*t)/1000
+? 7.27
+|Bow-front and round tanks!|Find the water in an odd-shaped tank|bowfront-aquarium cylinder-aquarium hexagon-aquarium
+k Shape {Round:0|Bow front:1|Six sides:2|Corner, quarter circle:3}; l Width [cm] 60; w Side depth (bow front) [cm] 35; b Depth in the middle (bow front) [cm] 45; h Water height [cm] 45
+: a = [PI/4*l^2, l*w+2/3*l*max(0,b-w), 0.8660254*l^2, PI/4*l^2][k]
+V Water [L] = a*h/1000
+? 127.2
+|Fish food!|Find the food for fish each day|fish-feeding-calculator
+n Fish 20; w Weight of one [g] 1.5; r Fed a day, share of weight [%] 2; b Pot of food [g] 50
+F Food a day [g] = n*w*r/100
+D Pot lasts [days] = b/(n*w*r/100)
+? 0.6
+|Moving fish home!|Add tank water slowly to new fish|drip-acclimation fish-acclimation
+v Water in the bag [L] 1; x Make it this many times more 3; d Drops a second 3
+T Time [min] = v*(x-1)*1000*20/d/60
+A Tank water to add [L] = v*(x-1)
+? 222.2
+|Betta tank check!|Check a tank for a betta|betta-tank-size
+v Water [L] 20; t Water [°C] 26; f Filter {Gentle:1|None:0|Strong:0}
+S Score out of 3 = (v>=19 ? 1 : 0)+(t>=24.5&&t<=28 ? 1 : 0)+f
+r Change = [v<19&&"more water, 19 L or more",(t<24.5||t>28)&&"water at 25 to 27 °C",!f&&"a gentle filter"].filter(Boolean).join(", ")||"Nothing: this is a good home"
+? 3
+@pets.horses award #92400e
+|Horse feed|Find hay and grain for a horse|horse-feed-calculator horse-hay horse-forage
+w Horse weight [kg] 500; k Work {Light:2|None:1.8|Medium:2.25|Hard:2.5}; h Share from hay and grass [%] 80
+H Hay a day [kg] = w*k/100*h/100/0.88
+G Grain a day [kg] = w*k/100*(1-h/100)/0.88
+D Dry food in all [kg] = w*k/100
+! Give at least 1.5 kg of hay or grass for each 100 kg of horse.
+? 9.09
+|Horse water!|Find how much a horse drinks|horse-water-intake
+w Horse weight [kg] 500; t Weather {Mild:1|Hot:1.8|Cold:0.9}; k Work {None:1|Medium:1.5|Hard:2}
+W Water a day [L] = w*0.05*t*k
+B Buckets of 12 L = ceil(w*0.05*t*k/12)
+? 25
+|Horse age!|Turn a horse's age into human years|horse-years horse-age-in-human-years
+a Horse age [years] 12
+H Human years = lerp(a,[[0,0],[1,6.5],[2,13],[3,18],[4,20.5],[5,23],[10,35.5],[13,43],[20,60.5],[30,85.5],[40,110]])
+r Stage = band(a,[1,"Foal"],[4,"Young"],[16,"Adult"],[21,"Senior"],["Very old"])
+? 40.5
+|Horse height|Turn hands into centimetres|hands-to-cm horse-height-converter hands-to-inches
+h Hands 15; i Inches over 2
+C Height [cm] = (h*4+i)*2.54
+F Height in feet [ft] = (h*4+i)/12
+k Kind = h*4+i<=58 ? "Pony" : "Horse"
+! In hands, 15.2 means 15 hands and 2 inches.
+? 157.48
+|How tall will a foal be?!|Guess a foal's grown height|foal-height foal-growth
+h Foal height now [cm] 128; a Age [months] 6
+G Grown height [cm] = h/lerp(a,[[0,0.62],[3,0.77],[6,0.84],[12,0.91],[18,0.95],[24,0.975],[36,1]])
+P Grown so far [%] = lerp(a,[[0,0.62],[3,0.77],[6,0.84],[12,0.91],[18,0.95],[24,0.975],[36,1]])*100
+? 152.4
+|Rider weight for a horse!|Find how much a horse can carry|horse-carrying-capacity horse-rider-weight
+h Horse weight [kg] 500; r Rider [kg] 70; s Saddle and tack [kg] 12
+L Load [%] = (r+s)/h*100
+M Most to carry, 20% [kg] = h*0.2
+R Heaviest rider [kg] = max(0,h*0.2-s)
+c Load is = band((r+s)/h*100,[15,"Light"],[20.001,"Fine for a fit horse"],["Too heavy"])
+? 16.4
+|Horse blanket size!|Find the rug for a horse|horse-rug-size horse-blanket-size
+l Middle of the chest to the tail [cm] 195
+U US size [in] = round(l/2.54)
+E EU back length, about [cm] = round((l-60)/5)*5
+? 77
+|Does my horse need a rug?!|Find the rug weight for the weather|horse-blanketing horse-rug-weight
+t Temperature [°C] 2; c Coat {Full winter coat:0|Clipped:1}; w Rain or wind {No:0|Yes:1}
+: f = t-(c ? 10 : 0)-(w ? 5 : 0)
+F Feels to the horse like [°C] = f
+r Rug = band(-f,[-5,"None"],[0,"None, or a rain sheet"],[5,"Light, 100 g"],[12,"Medium, 200 g"],["Heavy, 300 g or more"])
+? 2
+|Horse stall size!|Find a stall and its bedding|horse-stable-size
+h Horse height [cm] 160; d Bedding depth [cm] 10; k Bedding {Shavings:100|Straw:60|Pellets, wetted:180}
+S Stall side [m] = h*2.3/100
+A Floor [m²] = (h*2.3/100)^2
+B Bedding to start [kg] = (h*2.3/100)^2*d/100*k
+? 3.68
+|Pasture for horses!|Find the grass land horses need|horse-pasture horses-per-acre
+n Horses 2; l Land {Good grass:0.6|Average:0.9|Poor or dry:2}
+A Land [ha] = n*l
+C In acres = n*l*2.47105
+P Paddocks to rest the grass = 4
+? 1.2
+|Horse manure!|Find the muck a horse makes|horse-manure-calculator muck-heap
+n Horses 2; w Horse weight [kg] 500; b Bedding used by each a day [kg] 7
+D Muck a day [kg] = n*(w*0.05+b)
+Y Muck a year [t] = n*(w*0.05+b)*365/1000
+V Heap after six months [m³] = n*(w*0.05+b)*182/500
+? 64
+|Cost of a horse!|Find what a horse costs each month|horse-cost-calculator cost-of-owning-a-horse
+b Stable a month [$] 400; f Feed a month [$] 120; s Farrier each visit [$] 110; w Weeks between visits 6; v Vet and dentist a year [$] 700; i Insurance a year [$] 500; l Lessons a month [$] 150
+M A month [$] = b+f+l+s*52/w/12+(v+i)/12
+Y A year [$] = (b+f+l)*12+s*52/w+v+i
+? 849.4
+|Farrier dates!|Find when hooves are due|farrier-schedule hoof-trim
+s Last visit @2027-03-01; g Weeks between 6; n Dates to show 6
+a Next visit = longDate(day(s)+g*7)
+Y Visits a year = 52/g
+table Dates = table(["Visit","Date"],Array.from({length:clamp(round(n),1,24)},(_,i)=>[i+1,longDate(day(s)+g*7*(i+1))]))
+|Horse stride and jumps!|Find the strides between two jumps|horse-jump-distance stride-between-jumps
+d Distance between jumps [m] 18; s Stride [m] {Horse, 3.65 m:3.65|Large pony, 3.2 m:3.2|Small pony, 2.7 m:2.7}
+N Strides = max(0,round((d-s)/s))
+A Each stride must be [m] = d/(max(0,round((d-s)/s))+1)
+r Stride is = band(d/(max(0,round((d-s)/s))+1)/s,[0.95,"Short: collect"],[1.05,"Just right"],["Long: push on"])
+? 4
+|Horse trailer load!|Check if a car can pull horses|horse-trailer-weight horse-towing
+n Horses 2; w Weight of one [kg] 500; t Empty trailer [kg] 900; g Tack and hay [kg] 80; c Car can pull [kg] 2500
+L Loaded trailer [kg] = n*w+t+g
+r Result = n*w+t+g<=c*0.9 ? "Fine" : n*w+t+g<=c ? "At the limit" : "Too heavy"
+S Left [kg] = c-(n*w+t+g)
+? 1980
+|Dressage score|Turn dressage marks into a percent|dressage-score-calculator dressage-percentage
+m Marks for each movement #6.5, 7, 6, 7.5, 6.5; d Movements that count double 0; x Marks for those #7; e Errors, percent taken off 0
+: k = d>0 ? sum(x)*2 : 0
+: o = d>0 ? x.length*20 : 0
+S Score [%] = (sum(m)+k)/(m.length*10+o)*100-e
+r Level = band((sum(m)+k)/(m.length*10+o)*100-e,[60,"Needs work"],[65,"Fair"],[70,"Good"],[75,"Very good"],["Excellent"])
+? 67
+|Endurance ride!|Find the speed and time of a long ride|endurance-ride-calculator horse-speed
+d Distance [km] 80; v Riding speed [km/h] 13; h Holds 3; m Each hold [min] 40; s Start @06:00
+T Riding time [h] = d/v
+A In all [h] = d/v+h*m/60
+f Finish = clock(mins(s)+(d/v+h*m/60)*60)
+? 6.154

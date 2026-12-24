@@ -1,0 +1,641 @@
+@manufacturing.machining gauge #475569
+|Milling feed rate!|Find spindle speed and feed for a milling cutter|milling-feed milling-speed-and-feed
+v Cutting speed [m/min] 120; D Cutter size [mm] 12; z Teeth 4; f Feed for each tooth [mm] 0.05; a Depth of cut [mm] 5; e Width of cut [mm] 6
+: n = 1000*v/(PI*D)
+F Feed [mm/min] = n*f*z
+N Spindle speed [rpm] = n
+Q Metal removed [cm³/min] = a*e*n*f*z/1000
+? 636.6
+|Turning time|Find the time to turn a shaft on a lathe|lathe-machining-time cutting-time
+D Part size [mm] 50; L Length to cut [mm] 200; v Cutting speed [m/min] 180; f Feed [mm/rev] 0.2; p Passes 3
+: n = 1000*v/(PI*D)
+t Time [min] = (L+5)/(f*n)*p
+N Spindle speed [rpm] = n
+? 2.683
+|Drilling time|Find the time to drill holes|drill-feed-rate drilling-speed
+D Drill size [mm] 10; L Hole depth [mm] 30; n Holes 12; v Cutting speed [m/min] 25; f Feed [mm/rev] 0.15; m Moving between holes [s] 4
+: r = 1000*v/(PI*D)
+T Time in all [min] = n*((L+0.3*D+2)/(f*r)+m/60)
+t One hole [s] = (L+0.3*D+2)/(f*r)*60
+N Drill speed [rpm] = r
+F Feed [mm/min] = f*r
+? 4.319
+|Cutting power|Find the power a milling cut needs|machining-power spindle-power
+Q Metal removed [cm³/min] 30; k Metal {Mild steel:2100|Hard steel:3000|Stainless:2600|Aluminium:800|Cast iron:1200|Titanium:1700|Brass:900}; e Machine efficiency [%] 80
+P Motor power [kW] = Q*k/60e3/(e/100)
+? 1.3125
+|Tool life|Find how long a cutting edge lasts|taylor-tool-life
+v Cutting speed [m/min] 200; n Taylor exponent {Carbide:0.25|High-speed steel:0.125|Ceramic:0.5}; C Speed for one minute of life [m/min] 400
+T Tool life [min] = (C/v)^(1/n)
+s Speed for an hour of life [m/min] = C/60^n
+? 16
+|Surface finish|Find the roughness a turning tool leaves|surface-roughness ra
+f Feed [mm/rev] 0.2; r Tool nose radius [mm] 0.8
+R Roughness Ra, best case [µm] = f^2/(32*r)*1000
+z Height of the ridges [µm] = f^2/(8*r)*1000
+i In microinches = f^2/(32*r)*1000*39.37
+? 1.5625
+|Chip load|Find the feed of each tooth from the machine settings|feed-per-tooth
+F Feed [mm/min] 1500; n Spindle speed [rpm] 18000; z Teeth 2
+c Chip load [mm] = F/(n*z)
+? 0.04167
+|Chip thinning|Correct the feed when the cutter only takes a thin side cut|radial-chip-thinning
+D Cutter size [mm] 12; e Width of cut [mm] 1.2; f Chip thickness wanted [mm] 0.05
+F Feed for each tooth [mm] = e<D/2 ? f*D/(2*sqrt(D*e-e^2)) : f
+? 0.08333
+|Ball end mill step-over!|Find the ridges a ball cutter leaves|scallop-height stepover
+D Cutter size [mm] 6; s Step-over [mm] 0.5
+h Ridge height [µm] = (D/2-sqrt((D/2)^2-(s/2)^2))*1000
+m Step-over for 5 µm ridges [mm] = 2*sqrt((D/2)^2-(D/2-0.005)^2)
+? 10.43
+|Taper turning|Find the slide angle for a taper|taper-turning-angle
+D Large size [mm] 40; d Small size [mm] 30; L Taper length [mm] 100; T Whole part length [mm] 250
+a Slide angle [°] = deg(atan((D-d)/(2*L)))
+o Tailstock offset [mm] = T*(D-d)/(2*L)
+t Taper is 1 in = L/(D-d)
+? 2.862
+|Dividing head|Find the crank turns for equal divisions|indexing-head
+N Divisions wanted 24; r Head ratio {40:40|60:60|90:90}
+: w = floor(r/N)
+: g = gcd(r-w*N,N)
+T Crank turns = `${w ? w : ""}${w && r%N ? " and " : ""}${r%N ? `${(r-w*N)/g}/${N/g} of a turn` : ""}`
+h Holes on a plate = r%N ? [15,16,17,18,19,20,21,23,24,25,27,28,29,30,31,33,37,38,39,41,42,43,46,47,49,51,53,54,57,58,59,62,66].filter(x=>x%(N/g)===0).slice(0,4).map(x=>`${x*(r-w*N)/N} holes on a ${x} circle`).join(", ") || "No plain plate fits" : "None needed"
+|Sine bar|Find the gauge blocks for an angle|sine-bar-angle
+L Sine bar length [mm] 100; a Angle [°] 25
+h Blocks [mm] = L*sind(a)
+? 42.26
+|Knurling size|Find the shaft size for a clean knurl|knurl
+D Size wanted [mm] 20; p Knurl pitch [mm] 1
+n Teeth around = floor(PI*D/p)
+d Turn the shaft to [mm] = floor(PI*D/p)*p/PI
+? 62
+|Lathe thread cutting!|Find the change gears for a thread|change-gears lathe-gearing
+t Thread pitch [mm] 1.5; l Lead screw pitch [mm] 4; s Teeth on the spindle gear 30
+r Ratio, driver ÷ driven = t/l
+w Teeth on the lead screw gear = s*l/t
+? 0.375
+|Machine shop rate!|Find the price of an hour on a machine|machine-hour-rate shop-rate
+C Machine price [$] 80000; y Years it lasts 8; h Hours used a year 1600; w Operator an hour [$] 25; e Power, tools and upkeep an hour [$] 12; o Overheads [%] 30; p Profit [%] 15
+R Price an hour [$] = (C/(y*h)+w+e)*(1+o/100)*(1+p/100)
+c Cost without overheads [$] = C/(y*h)+w+e
+? 64.66
+|Part cost|Find the cost of a machined part|cnc-machining-cost part-price
+s Setup time [min] 60; t Time for each part [min] 6; r Machine price an hour [$] 65; m Material for each part [$] 3.5; n Parts 50; x Scrap [%] 3
+P Cost of a part [$] = (s/60*r/n+t/60*r+m)/(1-x/100)
+T Cost of all [$] = (s/60*r/n+t/60*r+m)/(1-x/100)*n
+? 11.65
+@manufacturing.forming layers #b45309
+|Sheet metal bend!|Find the flat length of a bent sheet|sheet-metal-flat-pattern bend-deduction flat-pattern
+a First flange, outside [mm] 50; b Second flange, outside [mm] 30; t Thickness [mm] 2; r Inside radius [mm] 2; k K-factor 0.42; g Bend angle [°] 90
+: x = rad(g)*(r+k*t)
+: d = 2*(r+t)*tand(g/2)-x
+L Flat length [mm] = a+b-d
+D Bend deduction [mm] = d
+A Bend allowance [mm] = x
+? 76.46
+|Press brake tonnage!|Find the force to bend a sheet|press-brake bending-force
+t Thickness [mm] 3; L Bend length [mm] 1000; V Die opening [mm] 24; s Breaking strength [MPa] 450
+F Force [kN] = 1.33*L*s*t^2/V/1000
+T Force in tonnes [t] = 1.33*L*s*t^2/V/9806.65
+r Inside radius, about [mm] = V*0.156
+? 224.4
+|Deep drawing|Find the blank and draws for a cup|blank-diameter deep-drawing-blank
+d Cup size [mm] 60; h Cup height [mm] 40; t Thickness [mm] 1; u Breaking strength [MPa] 350
+: D = sqrt(d^2+4*d*h)
+B Blank size [mm] = D
+r Draw ratio = D/d
+n Draws = D/d<=1.9 ? 1 : 1+ceil(log(D/d/1.9)/log(1.3))
+F Drawing force [kN] = PI*d*t*u*(D/d-0.7)/1000
+? 114.9
+|Blanking force|Find the press force to cut a shape from sheet|punching-force shearing-force
+P Length of the cut edge [mm] 200; t Thickness [mm] 2; s Shear strength [MPa] 320; n Parts at each stroke 1
+F Force [kN] = P*t*s*n/1000
+S Force to strip the sheet [kN] = P*t*s*n/1000*0.1
+c Gap between punch and die, each side [mm] = t*0.06
+M Press size [t] = P*t*s*n/9806.65/0.8
+? 128
+|Sheet metal nesting!|Find how many parts fit on a sheet|nesting sheet-yield parts-per-sheet
+W Sheet width [mm] 1250; L Sheet length [mm] 2500; w Part width [mm] 200; l Part length [mm] 300; g Gap [mm] 5; e Edge [mm] 10
+: f = (a,b)=>max(0,floor((W-2*e+g)/(a+g)))*max(0,floor((L-2*e+g)/(b+g)))
+N Parts on a sheet = max(f(w,l),f(l,w))
+u Sheet used [%] = max(f(w,l),f(l,w))*w*l/(W*L)*100
+d Best way to lay them = f(w,l)>=f(l,w) ? "Width along width" : "Turned a quarter"
+? 48
+|Cutting stock|Find how many bars you need for your cut list|bar-cutting cut-list linear-cut-list
+S Bar length [mm] 6000; k Saw cut [mm] 3; l Lengths to cut [mm] #1800, 1200, 750; n How many of each #4, 6, 5
+: ok = need(l.length===n.length, "Give one number for each length.")
+: ok2 = need(max(...l)<=S, "One of the parts is longer than the bar.")
+: a = l.flatMap((x,i)=>Array(n[i]).fill(x)).sort((x,y)=>y-x)
+: b = (function(){ const r=[]; for(const x of a){ const i=r.findIndex(q=>q.left>=x); if(i<0) r.push({left:S-x-k,cuts:[x]}); else { r[i].left-=x+k; r[i].cuts.push(x); } } return r; })()
+B Bars = b.length
+w Waste [%] = (1-sum(a)/(b.length*S))*100
+table Cut plan = table(["Bar","Cuts (mm)","Left over (mm)"],b.map((q,i)=>[i+1,q.cuts.join(" + "),max(0,Math.round(q.left))]))
+|Rolling force|Find the force to roll a metal strip|rolling-mill flat-rolling
+a Thickness in [mm] 10; b Thickness out [mm] 7; w Strip width [mm] 300; R Roll radius [mm] 250; s Flow stress [MPa] 200; f Friction 0.1
+: L = sqrt(R*(a-b))
+F Force [kN] = s*w*L*(1+f*L/(a+b))/1000
+m Most it can take off [mm] = f^2*R
+r Thinner by [%] = (a-b)/a*100
+? 1911
+|Extrusion force|Find the force to push metal through a die|extrusion-ratio
+D Billet size [mm] 100; A Area of the shape [mm²] 500; k Extrusion constant [MPa] {Aluminium at 450 °C:80|Copper at 800 °C:200|Steel at 1200 °C:250|Magnesium:100}
+F Force [kN] = PI*D^2/4*k*log(PI*D^2/4/A)/1000
+R Extrusion ratio = PI*D^2/4/A
+? 1730.6
+|Forging force|Find the force to press a hot part|forging-press
+A Area seen from above [cm²] 50; s Flow stress [MPa] 100; k Shape {Simple, no flash:4|Simple, with flash:7|Complex:10}
+F Force [kN] = A*100*s*k/1000
+T Force in tonnes [t] = A*100*s*k/9806.65
+? 2000
+|Tube bending|Find the start point and length of a tube bend|pipe-bending tube-bend
+R Bend radius to the middle [mm] 100; a Bend angle [°] 90; D Tube size [mm] 25; t Wall [mm] 1.5
+L Tube in the bend [mm] = rad(a)*R
+T Bend starts this far before the corner [mm] = R*tand(a/2)
+w Outside wall gets as thin as [mm] = t*R/(R+D/2)
+? 157.08
+@manufacturing.joining flame #dc2626
+|Weld metal|Find the weld metal and wire for a joint|weld-volume welding-wire weld-deposit
+k Joint {Fillet|V groove}; a Leg or plate thickness [mm] 6; L Weld length [m] 10; g V angle [°] 60; r Gap [mm] 2; e Metal that ends up in the weld [%] {Solid wire:95|Flux wire:85|Stick:60|TIG rod:98}
+: A = k==="Fillet" ? a^2/2*1.1 : (a^2*tand(g/2)+a*r)*1.1
+W Weld metal [kg] = A*L*7.85/1000
+b Wire or rods to buy [kg] = A*L*7.85/1000/(e/100)
+? 1.554
+|Welding heat input!|Find the heat a weld puts into the metal|heat-input
+V Voltage [V] 25; I Current [A] 180; v Travel speed [mm/min] 300; k Process {MIG and stick:0.8|TIG:0.6|Submerged arc:1}
+H Heat [kJ/mm] = k*V*I*60/(v*1000)
+? 0.72
+|Welding amps|Find the current for a stick electrode|welding-amperage electrode-amps
+d Electrode size [mm] 3.2; t Plate thickness [mm] 5; k Position {Flat:1|Standing up:0.9|Overhead:0.85}
+I Current [A] = round(d*39.37*k*0.95)
+a From [A] = round(d*30*k)
+b Up to [A] = round(d*45*k)
+? 120
+|Welding cost|Find the cost of each metre of weld|weld-cost
+w Weld metal for a metre [kg] 0.25; p Wire price for a kilogram [$] 4; d Weld laid down an hour [kg/h] 3; o Time the arc is on [%] 30; l Labour an hour [$] 40; g Gas for each hour of arc [$] 8; e Wire that ends up in the weld [%] 95
+C Cost of a metre [$] = w/(e/100)*p+w/d/(o/100)*l+w/d*g
+t Time for a metre [min] = w/d/(o/100)*60
+? 12.83
+|Shielding gas|Find how long a welding gas bottle lasts|welding-gas
+V Bottle [L of gas] 9000; f Gas flow [L/min] 15; o Time the arc is on [%] 30
+H Hours of work = V/f/60/(o/100)
+a Hours of arc = V/f/60
+? 33.33
+|Preheat temperature|Find the preheat for welding steel|welding-preheat
+c Carbon [%] 0.22; m Manganese [%] 1.2; k Chromium [%] 0.2; o Molybdenum [%] 0.05; n Nickel [%] 0.2; t Plate thickness [mm] 25
+: e = c+(m+o)/10+(k)/20+n/40
+P Preheat [°C] = max(20,350*sqrt(max(0,e*(1+0.005*t)-0.25)))
+C Carbon equivalent [%] = e
+! Seferian's rule. Follow your welding procedure for real work.
+|Solder needed|Find the solder and time for copper pipe joints|pipe-solder
+D Pipe size [mm] 22; n Joints 20
+S Solder [g] = n*PI*D*0.8*D*0.1*7.3/1000*1.5
+w Wire of 3 mm [m] = n*PI*D*0.8*D*0.1*1.5/(PI*1.5^2)/1000
+? 26.64
+|Adhesive coverage|Find the glue for an area|glue-coverage
+A Area [m²] 5; t Glue thickness [mm] 0.2; r Density [kg/L] 1.1; w Loss [%] 10
+V Glue [mL] = A*t*1000*(1+w/100)
+m Glue [g] = A*t*1000*(1+w/100)*r
+? 1100
+|Electroplating|Find the time and metal for a plating|plating-thickness faraday-plating
+k Metal {Nickel:0|Copper:1|Zinc:2|Chrome:3|Silver:4|Gold:5}; t Thickness [µm] 10; A Area [dm²] 5; j Current for a square decimetre [A/dm²] 3
+: m = [[58.693,2,8.908,95],[63.546,2,8.96,98],[65.38,2,7.14,95],[51.996,6,7.19,15],[107.868,1,10.49,99],[196.967,1,19.3,90]][k]
+T Time [min] = t*1e-4*m[2]*100*m[1]*96485/(m[0]*j*m[3]/100)/60
+I Current [A] = j*A
+W Metal used [g] = A*100*t*1e-4*m[2]
+? 17.1
+|Anodizing time|Find the time for an anodized layer|anodising rule-of-720
+t Layer [µm] 15; j Current for a square decimetre [A/dm²] 1.5
+T Time [min] = t/25.4*720/(j*9.2903)
+? 30.51
+|Powder coating|Find the powder for a job|powder-coat-coverage
+A Area [m²] 50; t Thickness [µm] 70; r Powder density [g/cm³] 1.5; e Powder that sticks [%] 65
+W Powder [kg] = A*t*r/1000/(e/100)
+c Area from a kilogram [m²] = 1000/(t*r)*e/100
+? 8.077
+@manufacturing.casting droplet #7c3aed
+|Casting weight|Find the metal to melt for a casting|metal-casting
+V Part volume [cm³] 500; r Metal {Aluminium:2.7|Bronze:8.8|Brass:8.5|Iron:7.2|Steel:7.85|Zinc:6.6|Silver:10.4|Gold, 18 carat:15.5}; f Extra for channels and feeders [%] 40; n Parts 1
+W Metal to melt [kg] = V*r/1000*(1+f/100)*n
+p One part [kg] = V*r/1000
+? 1.89
+|Pattern shrinkage|Find how big a casting pattern must be|casting-shrinkage pattern-allowance
+L Size wanted [mm] 200; s Shrinks by [%] {Aluminium:1.3|Iron:1|Steel:2.1|Brass:1.6|Bronze:1.5|Zinc:1.2|Magnesium:1.3}; m Extra for machining, each side [mm] 2
+P Pattern size [mm] = (L+2*m)/(1-s/100)
+? 206.7
+|Lost wax casting!|Turn the weight of a wax model into metal|wax-to-metal wax-weight
+w Wax weight [g] 3; m Metal {Silver, sterling:10.4|Gold, 9 carat:11.3|Gold, 14 carat:13.5|Gold, 18 carat:15.5|Gold, 22 carat:17.8|Platinum:21.4|Bronze:8.8|Brass:8.5}; x Extra for the button [g] 10; d Wax density 0.97
+W Metal needed [g] = w*m/d+x
+p Metal in the part [g] = w*m/d
+? 42.16
+|Solidification time|Find how long a casting takes to set|chvorinov-rule
+V Volume [cm³] 1000; A Surface [cm²] 600; B Mould constant [min/cm²] 2
+t Time [min] = B*(V/A)^2
+m Volume ÷ surface [cm] = V/A
+? 5.556
+|Injection moulding clamp force!|Find the machine size for a plastic part|clamping-force injection-molding
+A Area seen from above [cm²] 100; n Parts in the mould 2; p Pressure {PP, PE:0.31|ABS, PS:0.39|Nylon:0.47|Polycarbonate:0.62}
+F Clamp force [t] = A*n*p*1.1
+k In kilonewtons [kN] = A*n*p*1.1*9.80665
+? 68.2
+|Plastic cooling time!|Find how long a moulded part must cool|mold-cooling-time
+t Wall thickness [mm] 2; k Plastic {PP:0|ABS:1|PE:2|Nylon:3|Polycarbonate:4|PS:5}
+: d = [[0.096,230,40,100],[0.12,240,60,90],[0.13,220,30,95],[0.1,280,80,150],[0.13,300,90,130],[0.09,230,40,80]][k]
+C Cooling time [s] = t^2/(PI^2*d[0])*log(4/PI*(d[1]-d[2])/(d[3]-d[2]))
+|Resin and hardener!|Find resin and hardener for a mix ratio|epoxy-mix-ratio resin-hardener-ratio
+T Mix needed [g] 600; a Parts of resin 100; b Parts of hardener 30
+R Resin [g] = T*a/(a+b)
+H Hardener [g] = T*b/(a+b)
+? 461.5
+|Fibreglass|Find cloth, resin and weight of a laminate|fiberglass-resin composite-layup
+A Area [m²] 4; w Cloth weight [g/m²] 300; n Layers 4; f Fibre share by weight [%] 45
+R Resin [kg] = A*w*n*(100/f-1)/1000
+C Cloth [m²] = A*n*1.1
+W Weight in all [kg] = A*w*n*100/f/1000
+t Thickness [mm] = w*n/1000/2.55+w*n*(100/f-1)/1000/1.15
+? 5.867
+|Silicone mould|Find the silicone for a mould box|silicone-mold mold-making
+l Box length [cm] 12; w Box width [cm] 10; h Box height [cm] 8; m Volume of the model [cm³] 250; r Silicone density [g/cm³] 1.12; p Hardener [%] 5
+S Silicone [g] = (l*w*h-m)*r*1.05
+H Hardener [g] = (l*w*h-m)*r*1.05*p/100
+? 835
+@3d-printing.prints layers #0891b2
+|3D printing|Find the cost of a 3D print|3d-printing
+w Print weight [g] 50; p Price of a 1 kg spool [$] 25; h Print time [h] 4; P? Printer power [W] 120; e? Electricity price per kWh [$] 0.2; f? Failed prints [%] 5; m? Wear for each hour [$] 0.1
+C Cost [$] = (w/1000*p+h*P/1000*e+h*m)*(1+f/100)
+L Filament length for 1.75 mm PLA [m] = w/1.24/(PI/4*0.175^2)/100
+? 1.834
+|3D print selling price!|Find a price for prints you sell|3d-printing-price
+c Cost of the print [$] 3; h Hands-on time [min] 15; l Your hourly pay [$] 20; g Packing and post [$] 4; f Shop fee [%] 10; p Profit [%] 30
+P Price [$] = (c+h/60*l+g)*(1+p/100)/(1-f/100)
+? 17.33
+|Filament length to weight!|Turn metres of filament into grams and back|filament-length filament-weight filament-calculator
+L Length [m] 10; d Filament {1.75 mm:1.75|2.85 mm:2.85}; r Plastic {PLA:1.24|PETG:1.27|ABS:1.04|TPU:1.21|Nylon:1.14|ASA:1.07|Polycarbonate:1.2|PLA with wood:1.15|PLA with carbon:1.3}
+W Weight [g] = PI*(d/20)^2*L*100*r
+k Length of a 1 kg spool [m] = 1000/(PI*(d/20)^2*100*r)
+? 29.83
+|Filament left on a spool!|Find how much filament is left|spool-weight remaining-filament
+w Spool with filament [g] 640; s Empty spool [g] {Cardboard, 140 g:140|Bambu, 250 g:250|Prusament, 193 g:193|eSun, 224 g:224|Other plastic, 200 g:200}; r Plastic {PLA:1.24|PETG:1.27|ABS:1.04|TPU:1.21}; d Filament {1.75 mm:1.75|2.85 mm:2.85}
+F Filament left [g] = max(0,w-s)
+L Length left [m] = max(0,w-s)/(PI*(d/20)^2*100*r)
+? 500
+|3D print time!|Find a first estimate of the print time|print-time-3d
+V Plastic volume [cm³] 60; n Nozzle [mm] 0.4; h Layer height [mm] 0.2; v Average speed [mm/s] 80; H Print height [mm] 80; l Time lost on each layer [s] 3
+T Time [h] = (V*1000/(n*1.1*h*v)+H/h*l)/3600
+f Plastic flow [mm³/s] = n*1.1*h*v
+L Layers = ceil(H/h)
+? 2.701
+|Volumetric flow of a 3D printer!|Find the plastic flow and the top speed of a hot end|max-volumetric-speed
+w Line width [mm] 0.45; h Layer height [mm] 0.2; v Speed [mm/s] 150; m Most the hot end melts [mm³/s] {Standard:11|High flow:22|Volcano:28}
+Q Flow [mm³/s] = w*h*v
+s Top speed [mm/s] = m/(w*h)
+r Result = w*h*v<=m ? "The hot end keeps up" : "Too fast: the layers will be weak"
+? 13.5
+|Extruder steps!|Correct the extruder steps for the right amount of plastic|e-steps extruder-calibration
+s Steps now [steps/mm] 93; a Filament you asked for [mm] 100; m Mark before [mm] 120; b Mark after [mm] 24
+N New steps [steps/mm] = s*a/(m-b)
+e It pushed [mm] = m-b
+? 96.88
+|Flow rate calibration!|Correct the flow from a wall you measured|flow-calibration extrusion-multiplier
+f Flow now [%] 100; w Wall width set [mm] 0.45; m Wall you measured [mm] 0.48
+F New flow [%] = f*w/m
+? 93.75
+|Infill weight|Find weight and plastic for a part and its infill|infill
+V Part volume [cm³] 100; A Part surface [cm²] 150; w Wall thickness [mm] 1.2; i Infill [%] 15; r Plastic {PLA:1.24|PETG:1.27|ABS:1.04|TPU:1.21|Nylon:1.14}
+: s = min(V,A*w/10)
+W Weight [g] = (s+(V-s)*i/100)*r
+p Plastic [cm³] = s+(V-s)*i/100
+S Saved against a solid part [%] = (1-(s+(V-s)*i/100)/V)*100
+? 37.57
+|Layer height|Find good layer heights for a nozzle and motor|magic-number-layer-height nozzle-size
+n Nozzle [mm] 0.4; l Screw travel for each turn [mm] 8; s Motor steps for each turn {200:200|400:400}
+a Thinnest layer [mm] = n*0.25
+b Thickest layer [mm] = n*0.75
+m Full step of the screw [mm] = l/s
+g Heights that match full steps = Array.from({length:40},(_,i)=>(i+1)*l/s).filter(x=>x>=n*0.25-1e-9&&x<=n*0.75+1e-9).map(x=>num(x,3)).join(", ")
+? 0.1
+|3D print shrinkage!|Scale a model so it comes out the right size|3d-print-scaling shrinkage-compensation
+d Size in the model [mm] 100; m Size you measured [mm] 99.4
+S Scale to print at [%] = d/m*100
+s It shrank by [%] = (1-m/d)*100
+? 100.6
+|Scale a 3D model!|Find new weight, time and size when you scale a print|model-scaling
+s Scale [%] 150; w Weight now [g] 40; t Time now [h] 2; x Length now [mm] 80
+W New weight [g] = w*(s/100)^3
+T New time, about [h] = t*(s/100)^2.7
+X New length [mm] = x*s/100
+? 135
+|Resin print cost!|Find what a resin print costs|resin-3d-printing-cost
+V Resin used [mL] 45; p Resin price for a litre [$] 35; t Print time [h] 4; s Screen price [$] 80; l Screen life [h] 2000; a Alcohol and gloves [$] 0.5
+C Cost [$] = V/1000*p+t*s/l+a+t*0.05*0.15
+? 2.265
+|Resin print time!|Find the time of a resin print|resin-print-time
+H Print height [mm] 60; h Layer height [mm] 0.05; e Light on each layer [s] 2.5; b First layers 5; B Light on the first layers [s] 30; m Lift and rest for each layer [s] 7
+T Time [h] = (ceil(H/h)*(e+m)+b*(B-e))/3600
+L Layers = ceil(H/h)
+? 3.205
+|Support angle|Find how far a wall can lean without support|overhang-angle
+h Layer height [mm] 0.2; w Line width [mm] 0.45; a Lean from upright [°] 50
+o Each layer hangs over by [%] = h*tand(a)/w*100
+m Largest lean for half a line [°] = deg(atan(0.5*w/h))
+r Result = h*tand(a)/w<=0.5 ? "No support needed" : h*tand(a)/w<=0.75 ? "It may droop a little" : "Use supports"
+? 52.97
+|Heated bed power!|Find how fast a print bed heats up|heated-bed
+L Bed side [mm] 235; t Aluminium thickness [mm] 3; P Heater [W] 220; T Heat up by [°C change] 40
+s Time [min] = (L^2*t*2.7e-6*0.9*1000*T+L^2*4*2.5e-6*0.84*1000*T)/(P*0.8)/60
+? 3.28
+|Filament drying|Find the time and heat to dry a filament|dry-filament
+k Plastic {PLA:0|PETG:1|ABS:2|TPU:3|Nylon:4|Polycarbonate:5|PVA:6}
+: d = [[45,5],[65,6],[70,5],[55,7],[75,14],[80,9],[50,10]][k]
+T Temperature [°C] = d[0]
+h Time [h] = d[1]
+? 45
+@quality-and-logistics.quality shieldCheck #0f766e
+|Control chart limits!|Find the limits of an X-bar and R chart|control-limits x-bar-chart
+X Average of the averages 50; R Average range 4; n Samples in a group {5:5|2:2|3:3|4:4|6:6|7:7|8:8|9:9|10:10}
+: a = {2:[1.88,0,3.267],3:[1.023,0,2.574],4:[0.729,0,2.282],5:[0.577,0,2.114],6:[0.483,0,2.004],7:[0.419,0.076,1.924],8:[0.373,0.136,1.864],9:[0.337,0.184,1.816],10:[0.308,0.223,1.777]}[n]
+U Upper limit of the averages = X+a[0]*R
+L Lower limit of the averages = X-a[0]*R
+u Upper limit of the ranges = a[2]*R
+l Lower limit of the ranges = a[1]*R
+? 52.308
+|P chart|Find the limits for the share of bad parts|p-chart defect-chart
+d Bad parts in all 60; n Parts checked in all 2000; s Parts in each sample 100
+: p = d/n
+C Middle line [%] = p*100
+U Upper limit [%] = min(1,p+3*sqrt(p*(1-p)/s))*100
+L Lower limit [%] = max(0,p-3*sqrt(p*(1-p)/s))*100
+? 3
+|Sampling plan|Find the chance to accept a batch|acceptance-sampling aql
+n Parts checked 80; c Bad parts allowed 2; p Bad parts in the batch [%] 1.5
+A Chance to accept [%] = sum(Array.from({length:min(500,c+1)},(_,k)=>comb(n,k)*(p/100)^k*(1-p/100)^(n-k)))*100
+R Chance to reject [%] = 100-A
+? 88
+|First pass yield!|Find the yield of a process with many steps|rolled-throughput-yield
+y Yield of each step [%] #98, 95, 99, 97
+Y Yield of all steps [%] = y.reduce((a,b)=>a*b/100,100)
+d Faults for each unit = -log(y.reduce((a,b)=>a*b/100,1))
+s Sigma level = ninv(y.reduce((a,b)=>a*b/100,1))+1.5
+? 89.4
+|OEE|Find how well a machine is used|overall-equipment-effectiveness
+p Planned time [min] 480; d Time stopped [min] 47; c Best time for one part [s] 1; t Parts made 19271; b Bad parts 423
+O OEE [%] = c/60*(t-b)/p*100
+A Time running [%] = (p-d)/p*100
+P Speed [%] = c/60*t/(p-d)*100
+Q Good parts [%] = (t-b)/t*100
+? 65.44
+|Gauge R&R!|Find how much of the spread comes from measuring|gage-r-and-r measurement-system-analysis
+e Spread of repeats 0.02; a Spread between people 0.01; p Spread between parts 0.1
+G Share of the measuring [%] = sqrt(e^2+a^2)/sqrt(e^2+a^2+p^2)*100
+n Groups it can tell apart = floor(1.41*p/sqrt(e^2+a^2))
+r Result = band(sqrt(e^2+a^2)/sqrt(e^2+a^2+p^2)*100,[10,"Good"],[30,"May do"],["Not good enough"])
+? 21.82
+|Tolerance stack-up!|Add up the tolerances of parts in a row|tolerance-analysis
+s Sizes [mm] #20, 15, 40; t Tolerance of each, plus or minus [mm] #0.1, 0.05, 0.15
+: ok = need(s.length===t.length, "Give one tolerance for each size.")
+W Worst case, plus or minus [mm] = sum(t)
+R Likely, plus or minus [mm] = sqrt(sum(t.map(x=>x^2)))
+S Total size [mm] = sum(s)
+? 0.3
+|ISO fits|Find the limits of a hole and shaft fit|iso-tolerance shaft-and-hole-fit h7
+D Size [mm] 25; f Fit {H7/g6 sliding:0|H7/h6 close:1|H7/k6 tight:2|H7/p6 press:3|H8/f7 running:4}
+: i = [3,6,10,18,30,50,80,120,180].findIndex(x=>D<=x)
+: ok = need(i>=0, "Enter a size up to 180 mm.")
+: a = [6,8,9,11,13,16,19,22,25][i]
+: b = [10,12,15,18,21,25,30,35,40][i]
+: c = [14,18,22,27,33,39,46,54,63][i]
+: e = [[2,4,5,6,7,9,10,12,14].map(x=>-x),[0,0,0,0,0,0,0,0,0],[0,1,1,1,2,2,2,3,3],[6,12,15,18,22,26,32,37,43],[6,10,13,16,20,25,30,36,43].map(x=>-x)][f][i]
+: h = f===4 ? c : b
+: s = f===4 ? b : a
+: lo = f>=2&&f<=3 ? e : e-s
+: hi = f>=2&&f<=3 ? e+s : e
+m Smallest gap [µm] = -hi
+M Largest gap [µm] = h-lo
+H Hole = `${num(D,8)} to ${num(D+h/1000,8)} mm`
+S Shaft = `${num(D+lo/1000,8)} to ${num(D+hi/1000,8)} mm`
+? 7
+|Cost of poor quality!|Find what bad parts cost in a year|copq scrap-cost
+n Parts made a year 100000; s Scrapped [%] 2; r Repaired [%] 3; c Cost of a part [$] 12; w Repair cost [$] 5; g Returned by buyers [%] 0.3; q Cost of a return [$] 40
+C Cost a year [$] = n*(s*c+r*w+g*q)/100
+p For each part made [$] = (s*c+r*w+g*q)/100
+? 51000
+|MTBF|Find the time between failures and the chance to survive|mtbf mean-time-between-failures reliability
+h Hours run in all 20000; f Failures 4; t Mission time [h] 1000; r Time to repair [h] 8
+M MTBF [h] = h/f
+R Chance to run that long [%] = exp(-t*f/h)*100
+A Time ready for use [%] = h/f/(h/f+r)*100
+? 5000
+|System reliability|Find the reliability of parts in a row or side by side|series-parallel-reliability
+r Reliability of each part [%] #95, 98, 99; k Joined {In a row|Side by side}
+R Reliability [%] = k==="In a row" ? r.reduce((a,b)=>a*b/100,100) : (1-r.reduce((a,b)=>a*(1-b/100),1))*100
+? 92.17
+|Weibull reliability|Find the chance a part survives a number of hours|weibull
+e Typical life [h] 10000; b Shape 1.8; t Time [h] 4000
+R Survives [%] = exp(-((t/e)^b))*100
+L Time when 10% have failed [h] = e*(-log(0.9))^(1/b)
+k Kind of failure = b<1 ? "Early failures" : b<1.1 ? "Random failures" : "Wear"
+? 82.52
+@quality-and-logistics.logistics briefcase #7c2d12
+|Economic order quantity!|Find the cheapest amount to order each time|eoq
+D Used a year 12000; S Cost of placing an order [$] 50; H Cost of keeping one for a year [$] 2
+Q Order size = sqrt(2*D*S/H)
+n Orders a year = D/sqrt(2*D*S/H)
+C Yearly cost of orders and storage [$] = sqrt(2*D*S*H)
+? 774.6
+|Production order quantity!|Find the best batch size to make|economic-production-quantity epq batch-size
+D Needed a year 10000; S Cost of a setup [$] 100; H Cost of keeping one for a year [$] 1.5; p Made a day 80; d Used a day 40
+Q Batch size = sqrt(2*D*S/(H*(1-d/p)))
+n Batches a year = D/sqrt(2*D*S/(H*(1-d/p)))
+? 1633
+|Warehouse space|Find the floor area for pallets|warehouse-size pallet-storage
+n Pallets 1000; l Pallet length [m] 1.2; w Pallet width [m] 1; h Levels 4; a Floor used by aisles [%] 60
+A Floor area [m²] = n/h*l*w/(1-a/100)
+s Pallets on the floor = ceil(n/h)
+? 750
+|Pallet racking!|Find how many pallets fit in a store|pallet-rack
+L Store length [m] 40; W Store width [m] 20; a Aisle width [m] 3; h Levels 4; b Bay for 3 pallets [m] 2.8; d Rack depth [m] 1.1
+: r = floor((W+a)/(2*d+a))*2
+P Pallets = r*floor(L/b)*3*h
+R Rack rows = r
+? 1344
+|Kanban cards|Find how many kanban cards you need|kanban
+D Used a day 400; L Time to refill [days] 0.5; s Safety [%] 20; c Parts in a box 50
+N Cards = ceil(D*L*(1+s/100)/c)
+? 5
+|Inventory days|Find how many days your stock lasts|days-of-inventory stock-cover inventory-days-on-hand
+I Stock value [$] 60000; C Cost of goods sold a year [$] 480000
+d Days = I/C*365
+t Stock is sold this many times a year = C/I
+? 45.63
+|ABC analysis|Sort stock by value into A, B and C|abc-inventory-analysis
+u Used a year of each item #1000, 250, 4000, 100, 600; p Price of each [$] #2, 50, 0.5, 90, 3
+: ok = need(u.length===p.length, "Give one price for each item.")
+: v = u.map((x,i)=>[i+1,x*p[i]]).sort((a,b)=>b[1]-a[1])
+: t = sum(v.map(x=>x[1]))
+T Value a year [$] = t
+table Items by value = table(["Item","Value a year ($)","Added up (%)","Class"],v.map((x,i)=>{ const c=sum(v.slice(0,i+1).map(y=>y[1]))/t*100, b=c-x[1]/t*100; return [x[0],x[1],c.toFixed(1),b<80?"A":b<95?"B":"C"]; }))
+? 27300
+|Truck loading|Find how many boxes or pallets fit in a truck|truck-load-planner trailer-capacity
+L Truck length [m] 13.6; W Truck width [m] 2.45; H Truck height [m] 2.7; l Box length [m] 1.2; w Box width [m] 0.8; h Box height [m] 1.3; m Box weight [kg] 500; M Truck can carry [kg] 24000
+: f = max(floor(L/l+1e-9)*floor(W/w+1e-9),floor(L/w+1e-9)*floor(W/l+1e-9))*floor(H/h+1e-9)
+N Boxes = min(f,floor(M/m))
+v By space = f
+g By weight = floor(M/m)
+? 48
+|Freight cost for each unit!|Find the transport cost of one item|cost-per-unit-shipped landed-cost
+p Price of one [$] 5; n Units 2000; f Freight [$] 1800; d Duty [%] 6; i Insurance [%] 0.5; x Port and handling fees [$] 400
+C Cost of one at your door [$] = p*(1+d/100+i/100)+(f+x)/n
+T Cost of all [$] = p*n*(1+d/100+i/100)+f+x
+? 6.425
+|Delivery route time!|Find how long a round of deliveries takes|delivery-route
+n Stops 25; d Distance in all [km] 90; v Average speed [km/h] 30; s Time at each stop [min] 5; b Breaks [min] 30
+T Time [h] = d/v+n*s/60+b/60
+h Stops an hour = n/(d/v+n*s/60+b/60)
+? 5.583
+|Truck cost per mile!|Find what a truck costs for each mile|trucking-cost-per-mile
+f Fixed cost a month [$] 4200; m Miles a month 10000; g Fuel price for a gallon [$] 4; k Miles for a gallon 6.5; t Tyres and upkeep for a mile [$] 0.2; w Driver for a mile [$] 0.6; e Miles driven empty [%] 15
+C Cost of a mile [$] = f/m+g/k+t+w
+L Cost of a loaded mile [$] = (f/m+g/k+t+w)/(1-e/100)
+? 1.835
+|Crossover point|Find when making is cheaper than buying|make-or-buy
+f Setup and tools to make it [$] 15000; m Cost to make one [$] 4; b Price to buy one [$] 9; n Needed 5000
+Q Making wins above = f/(b-m)
+s Saved with your number [$] = (b-m)*n-f
+? 3000
+|Learning curve|Find how fast work gets with practice|experience-curve
+a Time for the first unit [h] 100; r Learning rate [%] 80; n Unit number 8
+T Time for that unit [h] = a*n^(log2(r/100))
+S Time for all up to it [h] = sum(Array.from({length:min(n,5000)},(_,i)=>a*(i+1)^(log2(r/100))))
+? 51.2
+|Line balancing|Find the workers and balance of an assembly line|assembly-line-balancing
+t Task times [s] #40, 30, 50, 25, 35; T Work time a day [h] 8; n Units needed a day 500
+: k = T*3600/n
+W Fewest workers = ceil(sum(t)/k)
+C One unit must leave every [s] = k
+e Best efficiency [%] = sum(t)/(ceil(sum(t)/k)*k)*100
+? 4
+@chemical-engineering.process droplet #9333ea
+|Mass balance|Mix or split two streams and find the third|material-balance stream-mixing
+a First stream [kg/h] 100; x Share of A in it [%] 20; b Second stream [kg/h] 50; y Share of A in it 2 [%] 60
+M Mixed stream [kg/h] = a+b
+z Share of A in the mix [%] = (a*x+b*y)/(a+b)
+? 150
+|Distillation|Find top and bottom products of a column|distillation-column fenske-equation
+F Feed [kmol/h] 100; z Light part in the feed [%] 50; d Light part on top [%] 95; b Light part at the bottom [%] 5; a How much easier the light part boils 2.5
+D Top product [kmol/h] = F*(z-b)/(d-b)
+B Bottom product [kmol/h] = F-F*(z-b)/(d-b)
+N Fewest stages = log(d/(100-d)*(100-b)/b)/log(a)
+R Least reflux = 1/(a-1)*(d/z-a*(100-d)/(100-z))
+? 50
+|Relative volatility|Find how easily two liquids are parted by boiling|vapor-liquid-equilibrium
+p Vapour pressure of the light liquid [kPa] 180; q Vapour pressure of the heavy liquid [kPa] 74; x Light share in the liquid [%] 50
+a Relative volatility = p/q
+y Light share in the vapour [%] = p/q*x/(100+(p/q-1)*x)*100
+P Pressure over the mix [kPa] = (p*x+q*(100-x))/100
+? 2.432
+|Antoine equation|Find the vapour pressure or boiling point of a liquid|vapor-pressure-antoine boiling-point-at-pressure
+k Liquid {Water:0|Ethanol:1|Methanol:2|Acetone:3|Benzene:4|Toluene:5|Hexane:6|Chloroform:7}; T Temperature [°C] 80; P Pressure [mmHg] 760
+: c = [[8.07131,1730.63,233.426],[8.20417,1642.89,230.3],[8.0724,1574.99,238.87],[7.11714,1210.595,229.664],[6.90565,1211.033,220.79],[6.95464,1344.8,219.482],[6.87776,1171.53,224.366],[6.95465,1170.966,226.232]][k]
+v Vapour pressure [mmHg] = 10^(c[0]-c[1]/(c[2]+T))
+b Boils at that pressure at [°C] = c[1]/(c[0]-log10(P))-c[2]
+? 355
+|CSTR and plug flow reactor!|Find the reactor size for a conversion|reactor-volume cstr pfr
+Q Flow [L/min] 10; k Rate constant [1/min] 0.2; X Turned into product [%] 90; o Order {First:1|Second:2}; C Start concentration [M] 1
+: x = X/100
+S Stirred tank [L] = o===1 ? Q*x/(k*(1-x)) : Q*x/(k*C*(1-x)^2)
+P Tube reactor [L] = o===1 ? -Q*log(1-x)/k : Q*x/(k*C*(1-x))
+t Time in the stirred tank [min] = (o===1 ? x/(k*(1-x)) : x/(k*C*(1-x)^2))
+? 450
+|Batch reactor time!|Find how long a batch takes|batch-reactor
+k Rate constant [1/min] 0.05; X Turned into product [%] 95; o Order {First:1|Second:2|Zero:0}; C Start concentration [M] 1
+: x = X/100
+t Time [min] = o===1 ? -log(1-x)/k : o===2 ? x/(k*C*(1-x)) : C*x/k
+h Half-time [min] = o===1 ? log(2)/k : o===2 ? 1/(k*C) : C/(2*k)
+? 59.91
+|Mixing power|Find the motor for a tank mixer|agitator-power impeller-power tank-mixing
+D Blade size [m] 0.3; n Speed [rpm] 200; r Liquid density [kg/m³] 1000; u Thickness [mPa·s] 10; k Blade {Flat blade turbine:5|Slanted blades:1.3|Propeller:0.35|Hydrofoil:0.3}
+P Power [W] = k*r*(n/60)^3*D^5
+R Reynolds number = r*n/60*D^2/(u/1000)
+s Tip speed [m/s] = PI*D*n/60
+! For fast, stirred flow with a Reynolds number above 10,000.
+? 450
+|Packed bed pressure drop!|Find the pressure lost in a bed of grains|ergun-equation packed-bed
+v Speed of the fluid, empty pipe [m/s] 0.5; d Grain size [mm] 3; e Empty space 0.4; L Bed depth [m] 2; r Fluid density [kg/m³] 1.2; u Thickness [mPa·s] 0.018
+: g = d/1000
+P Pressure lost [kPa] = (150*(u/1000)*(1-e)^2*v/(e^3*g^2)+1.75*(1-e)*r*v^2/(e^3*g))*L/1000
+? 4.969
+|Minimum fluidization!|Find the speed that makes grains float|fluidized-bed
+d Grain size [µm] 200; s Grain density [kg/m³] 2600; r Fluid density [kg/m³] 1.2; u Thickness [mPa·s] 0.018
+: A = (d*1e-6)^3*r*(s-r)*9.80665/(u/1000)^2
+v Speed [cm/s] = (sqrt(33.7^2+0.0408*A)-33.7)*(u/1000)/(d*1e-6*r)*100
+? 3.41
+|Absorption column|Find the stages to wash a gas|kremser-equation gas-absorption
+a Gas in, share of the substance [%] 2; b Gas out [%] 0.1; m Equilibrium slope 1.2; L Liquid flow [kmol/h] 150; G Gas flow [kmol/h] 100
+: A = L/(m*G)
+N Stages = A===1 ? (a-b)/b : log(a/b*(1-1/A)+1/A)/log(A)
+F Absorption factor = A
+r Removed [%] = (1-b/a)*100
+? 7.07
+|Liquid extraction|Find what is left after washing with a solvent|solvent-extraction partition-coefficient
+V Water layer [mL] 100; S Solvent for each wash [mL] 30; K Partition coefficient 5; n Washes 3; m Substance at the start [g] 2
+R Left in the water [g] = m*(V/(V+K*S))^n
+e Taken out [%] = (1-(V/(V+K*S))^n)*100
+o With one big wash instead [%] = (1-V/(V+K*S*n))*100
+? 0.128
+|Drying time|Find the water to remove and the time to dry|dryer moisture-removal
+W Wet product [kg] 1000; a Moisture in [%] 60; b Moisture out [%] 10; r Drying rate [kg/h] 100
+w Water removed [kg] = W-W*(1-a/100)/(1-b/100)
+P Dry product [kg] = W*(1-a/100)/(1-b/100)
+t Time [h] = (W-W*(1-a/100)/(1-b/100))/r
+H Heat needed [kWh] = (W-W*(1-a/100)/(1-b/100))*2600/3600
+? 555.6
+|Evaporator|Find steam and product of an evaporator|evaporator-steam
+F Feed [kg/h] 1000; a Solids in [%] 10; b Solids out [%] 50; n Stages 3
+V Water boiled off [kg/h] = F*(1-a/b)
+P Product [kg/h] = F*a/b
+S Steam needed [kg/h] = F*(1-a/b)/(0.85*n)
+? 800
+|Crystallization yield!|Find the crystals from a cooled solution|crystallisation-yield
+S Solution [kg] 100; h Dissolves when hot [g/100 g water] 80; c Dissolves when cold [g/100 g water] 30
+: w = S*100/(100+h)
+C Crystals [kg] = w*(h-c)/100
+y Recovered [%] = (h-c)/h*100
+? 27.78
+|Particle settling speed!|Find how fast grains sink|settling-velocity sedimentation
+d Grain size [mm] 0.1; s Grain density [kg/m³] 2650; r Liquid density [kg/m³] 1000; u Thickness [mPa·s] 1
+: D = d/1000
+: n = u/1000/r
+: R = s/r-1
+v Speed [mm/s] = R*9.80665*D^2/(18*n+sqrt(0.75*0.4*R*9.80665*D^3))*1000
+t Time to sink a metre [min] = 1/(R*9.80665*D^2/(18*n+sqrt(0.75*0.4*R*9.80665*D^3)))/60
+! The Ferguson and Church formula, right for sand and silt.
+? 7.98
+|Cyclone separator|Find the grain size a cyclone catches|cyclone
+Q Gas flow [m³/h] 3000; D Body size [m] 0.6; s Dust density [kg/m³] 2000; u Gas thickness [mPa·s] 0.018
+: b = D*0.2
+: v = Q/3600/(D*0.5*b)
+d Catches half of the grains of [µm] = sqrt(9*u/1000*b/(2*PI*6*v*s))*1e6
+V Speed at the inlet [m/s] = v
+? 3.337
+|Filter press|Find the filter area and time|filtration
+V Slurry each batch [m³] 5; c Dry solids [kg/m³] 60; s Solids in the cake [%] 35; r Cake density [kg/m³] 1250; t Cake thickness [mm] 30
+A Filter area [m²] = V*c/(s/100)/r/(t/1000)*2
+C Cake volume [L] = V*c/(s/100)/r*1000
+? 45.71
+|Safety valve size!|Find the opening of a gas safety valve|relief-valve-size
+W Gas to let out [kg/h] 5000; P Set pressure [bar] 10; M Molar mass [g/mol] 29; T Temperature [°C] 100
+: p = (P*1.1+1.013)*100
+: C = 0.03948*sqrt(1.4*(2/2.4)^(2.4/0.4))
+A Opening [mm²] = W/(C*0.975*p)*sqrt((T+273.15)/M)
+! The API 520 formula for gas with a heat ratio of 1.4. A qualified engineer must choose the valve.
+|Lower explosive limit!|Find the danger limit of a gas mix|lel flammability-limit
+g Share of each gas in the fuel [%] #80, 15, 5; l Lower limit of each [%] #5, 3, 2.1
+: ok = need(g.length===l.length, "Give one limit for each gas.")
+L Lower limit of the mix [%] = sum(g)/sum(g.map((x,i)=>x/l[i]))
+p In parts in a million [ppm] = sum(g)/sum(g.map((x,i)=>x/l[i]))*1e4
+? 4.268
+|Gas leak rate!|Find how fast gas escapes through a hole|gas-leak choked-flow
+d Hole size [mm] 5; P Pressure [bar] 10; T Temperature [°C] 20; g Gas {Air:0|Natural gas:1|Hydrogen:2|Carbon dioxide:3|Propane:4}
+: q = [[28.97,1.4],[16.04,1.31],[2.016,1.41],[44.01,1.29],[44.1,1.13]][g]
+: p = (P+1.01325)*1e5
+m Gas lost [kg/h] = 0.62*PI*(d/2000)^2*p*sqrt(q[1]*q[0]/1000/(8.314462618*(T+273.15))*(2/(q[1]+1))^((q[1]+1)/(q[1]-1)))*3600
+? 113.8

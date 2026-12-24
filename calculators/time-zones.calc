@@ -1,0 +1,1712 @@
+// Time zones: written by a script from a table of zones. Summer time comes from the browser, for the date picked.
+@time-zones.north-america compass #1d4ed8
+est-to-cst-converter|EST to CST converter|Turn Eastern time into Central time, or back again, with summer time worked out for the date|est-to-cst est-to-ct et-to-cst cst-to-est cst-to-est-converter ct-to-est
+k Direction {Eastern time to Central time:0|Central time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Chicago"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Central time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Central time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Central time = Eastern time + the difference on that date
+est-to-mst-converter|EST to MST converter|Turn Eastern time into Mountain time, or back again, with summer time worked out for the date|est-to-mst est-to-mt et-to-mst mst-to-est mst-to-est-converter mt-to-est
+k Direction {Eastern time to Mountain time:0|Mountain time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Denver"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Mountain time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Mountain time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Mountain time = Eastern time + the difference on that date
+est-to-pst-converter|EST to PST converter|Turn Eastern time into Pacific time, or back again, with summer time worked out for the date|est-to-pst est-to-pt et-to-pst pst-to-est pst-to-est-converter pt-to-est
+k Direction {Eastern time to Pacific time:0|Pacific time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Los_Angeles"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pacific time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Pacific time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pacific time = Eastern time + the difference on that date
+est-to-hst-converter|EST to HST converter|Turn Eastern time into Hawaii time, or back again, with summer time worked out for the date|est-to-hst est-to-hawaii-time et-to-hst hst-to-est hst-to-est-converter hawaii-time-to-est
+k Direction {Eastern time to Hawaii time:0|Hawaii time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Pacific/Honolulu"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Hawaii time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Hawaii time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Hawaii time = Eastern time + the difference on that date
+est-to-alaska-time-converter|EST to Alaska time converter|Turn Eastern time into Alaska time, or back again, with summer time worked out for the date|est-to-alaska-time est-to-akst et-to-alaska-time alaska-time-to-est alaska-time-to-est-converter akst-to-est
+k Direction {Eastern time to Alaska time:0|Alaska time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Anchorage"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Alaska time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Alaska time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Alaska time = Eastern time + the difference on that date
+est-to-atlantic-time-converter|EST to Atlantic time converter|Turn Eastern time into Atlantic time, or back again, with summer time worked out for the date|est-to-atlantic-time est-to-adt et-to-atlantic-time atlantic-time-to-est atlantic-time-to-est-converter adt-to-est
+k Direction {Eastern time to Atlantic time:0|Atlantic time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Halifax"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Atlantic time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Atlantic time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Atlantic time = Eastern time + the difference on that date
+est-to-mexico-time-converter|EST to Mexico time converter|Turn Eastern time into Mexico City time, or back again, with summer time worked out for the date|est-to-mexico-time est-to-mexico-city-time et-to-mexico-time mexico-time-to-est mexico-time-to-est-converter mexico-city-time-to-est
+k Direction {Eastern time to Mexico City time:0|Mexico City time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Mexico_City"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Mexico City time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Mexico City time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Mexico City time = Eastern time + the difference on that date
+cst-to-mst-converter|CST to MST converter|Turn Central time into Mountain time, or back again, with summer time worked out for the date|cst-to-mst cst-to-mt ct-to-mst mst-to-cst mst-to-cst-converter mt-to-cst
+k Direction {Central time to Mountain time:0|Mountain time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","America/Denver"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Mountain time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Mountain time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Mountain time = Central time + the difference on that date
+cst-to-pst-converter|CST to PST converter|Turn Central time into Pacific time, or back again, with summer time worked out for the date|cst-to-pst cst-to-pt ct-to-pst pst-to-cst pst-to-cst-converter pt-to-cst
+k Direction {Central time to Pacific time:0|Pacific time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","America/Los_Angeles"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pacific time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Pacific time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pacific time = Central time + the difference on that date
+cst-to-hst-converter|CST to HST converter|Turn Central time into Hawaii time, or back again, with summer time worked out for the date|cst-to-hst cst-to-hawaii-time ct-to-hst hst-to-cst hst-to-cst-converter hawaii-time-to-cst
+k Direction {Central time to Hawaii time:0|Hawaii time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Pacific/Honolulu"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Hawaii time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Hawaii time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Hawaii time = Central time + the difference on that date
+mst-to-pst-converter|MST to PST converter|Turn Mountain time into Pacific time, or back again, with summer time worked out for the date|mst-to-pst mst-to-pt mt-to-pst pst-to-mst pst-to-mst-converter pt-to-mst
+k Direction {Mountain time to Pacific time:0|Pacific time to Mountain time:1}; t Time @09:00; d Date @today
+: a = ["America/Denver","America/Los_Angeles"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pacific time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Mountain time`; })()
+table Through the day = table(["Mountain time","Pacific time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pacific time = Mountain time + the difference on that date
+pst-to-hst-converter|PST to HST converter|Turn Pacific time into Hawaii time, or back again, with summer time worked out for the date|pst-to-hst pst-to-hawaii-time pt-to-hst hst-to-pst hst-to-pst-converter hawaii-time-to-pst
+k Direction {Pacific time to Hawaii time:0|Hawaii time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Pacific/Honolulu"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Hawaii time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Hawaii time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Hawaii time = Pacific time + the difference on that date
+pst-to-alaska-time-converter|PST to Alaska time converter|Turn Pacific time into Alaska time, or back again, with summer time worked out for the date|pst-to-alaska-time pst-to-akst pt-to-alaska-time alaska-time-to-pst alaska-time-to-pst-converter akst-to-pst
+k Direction {Pacific time to Alaska time:0|Alaska time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","America/Anchorage"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Alaska time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Alaska time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Alaska time = Pacific time + the difference on that date
+pst-to-mexico-time-converter|PST to Mexico time converter|Turn Pacific time into Mexico City time, or back again, with summer time worked out for the date|pst-to-mexico-time pst-to-mexico-city-time pt-to-mexico-time mexico-time-to-pst mexico-time-to-pst-converter mexico-city-time-to-pst
+k Direction {Pacific time to Mexico City time:0|Mexico City time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","America/Mexico_City"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Mexico City time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Mexico City time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Mexico City time = Pacific time + the difference on that date
+@time-zones.from-us-time compass #0369a1
+est-to-gmt-converter|EST to GMT converter|Turn Eastern time into GMT, or back again, with summer time worked out for the date|est-to-gmt est-to-utc et-to-gmt gmt-to-est gmt-to-est-converter utc-to-est
+k Direction {Eastern time to GMT:0|GMT to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Etc/UTC"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `GMT is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","GMT"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ GMT = Eastern time + the difference on that date
+est-to-uk-time-converter|EST to UK time converter|Turn Eastern time into UK time, or back again, with summer time worked out for the date|est-to-uk-time est-to-bst et-to-uk-time uk-time-to-est uk-time-to-est-converter bst-to-est
+k Direction {Eastern time to UK time:0|UK time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Europe/London"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `UK time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","UK time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ UK time = Eastern time + the difference on that date
+est-to-cet-converter|EST to CET converter|Turn Eastern time into Central European time, or back again, with summer time worked out for the date|est-to-cet est-to-cest et-to-cet cet-to-est cet-to-est-converter cest-to-est
+k Direction {Eastern time to Central European time:0|Central European time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Europe/Paris"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Central European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Central European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Central European time = Eastern time + the difference on that date
+est-to-ist-converter|EST to IST converter|Turn Eastern time into India time, or back again, with summer time worked out for the date|est-to-ist est-to-india-time et-to-ist ist-to-est ist-to-est-converter india-time-to-est
+k Direction {Eastern time to India time:0|India time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Kolkata"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `India time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","India time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ India time = Eastern time + the difference on that date
+est-to-pkt-converter|EST to PKT converter|Turn Eastern time into Pakistan time, or back again, with summer time worked out for the date|est-to-pkt est-to-pakistan-time et-to-pkt pkt-to-est pkt-to-est-converter pakistan-time-to-est
+k Direction {Eastern time to Pakistan time:0|Pakistan time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Karachi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pakistan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Pakistan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pakistan time = Eastern time + the difference on that date
+est-to-jst-converter|EST to JST converter|Turn Eastern time into Japan time, or back again, with summer time worked out for the date|est-to-jst est-to-japan-time et-to-jst jst-to-est jst-to-est-converter japan-time-to-est
+k Direction {Eastern time to Japan time:0|Japan time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = Eastern time + the difference on that date
+est-to-kst-converter|EST to KST converter|Turn Eastern time into Korea time, or back again, with summer time worked out for the date|est-to-kst est-to-korea-time et-to-kst kst-to-est kst-to-est-converter korea-time-to-est
+k Direction {Eastern time to Korea time:0|Korea time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Seoul"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Korea time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Korea time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Korea time = Eastern time + the difference on that date
+est-to-china-time-converter|EST to China time converter|Turn Eastern time into China time, or back again, with summer time worked out for the date|est-to-china-time est-to-beijing-time et-to-china-time china-time-to-est china-time-to-est-converter beijing-time-to-est
+k Direction {Eastern time to China time:0|China time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = Eastern time + the difference on that date
+est-to-hkt-converter|EST to HKT converter|Turn Eastern time into Hong Kong time, or back again, with summer time worked out for the date|est-to-hkt est-to-hong-kong-time et-to-hkt hkt-to-est hkt-to-est-converter hong-kong-time-to-est
+k Direction {Eastern time to Hong Kong time:0|Hong Kong time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Hong_Kong"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Hong Kong time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Hong Kong time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Hong Kong time = Eastern time + the difference on that date
+est-to-sgt-converter|EST to SGT converter|Turn Eastern time into Singapore time, or back again, with summer time worked out for the date|est-to-sgt est-to-singapore-time et-to-sgt sgt-to-est sgt-to-est-converter singapore-time-to-est
+k Direction {Eastern time to Singapore time:0|Singapore time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Singapore"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Singapore time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Singapore time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Singapore time = Eastern time + the difference on that date
+est-to-pht-converter|EST to PHT converter|Turn Eastern time into Philippine time, or back again, with summer time worked out for the date|est-to-pht est-to-philippine-time et-to-pht pht-to-est pht-to-est-converter philippine-time-to-est
+k Direction {Eastern time to Philippine time:0|Philippine time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = Eastern time + the difference on that date
+est-to-aest-converter|EST to AEST converter|Turn Eastern time into Sydney time, or back again, with summer time worked out for the date|est-to-aest est-to-aedt et-to-aest aest-to-est aest-to-est-converter aedt-to-est
+k Direction {Eastern time to Sydney time:0|Sydney time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = Eastern time + the difference on that date
+est-to-nzst-converter|EST to NZST converter|Turn Eastern time into New Zealand time, or back again, with summer time worked out for the date|est-to-nzst est-to-nzdt et-to-nzst nzst-to-est nzst-to-est-converter nzdt-to-est
+k Direction {Eastern time to New Zealand time:0|New Zealand time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Pacific/Auckland"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `New Zealand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","New Zealand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ New Zealand time = Eastern time + the difference on that date
+est-to-dubai-time-converter|EST to Dubai time converter|Turn Eastern time into Dubai time, or back again, with summer time worked out for the date|est-to-dubai-time est-to-gst et-to-dubai-time dubai-time-to-est dubai-time-to-est-converter gst-to-est
+k Direction {Eastern time to Dubai time:0|Dubai time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Dubai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Dubai time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Dubai time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Dubai time = Eastern time + the difference on that date
+est-to-saudi-time-converter|EST to Saudi time converter|Turn Eastern time into Saudi time, or back again, with summer time worked out for the date|est-to-saudi-time est-to-riyadh-time et-to-saudi-time saudi-time-to-est saudi-time-to-est-converter riyadh-time-to-est
+k Direction {Eastern time to Saudi time:0|Saudi time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Riyadh"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Saudi time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Saudi time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Saudi time = Eastern time + the difference on that date
+est-to-msk-converter|EST to Moscow time converter|Turn Eastern time into Moscow time, or back again, with summer time worked out for the date|est-to-msk est-to-moscow-time et-to-msk msk-to-est msk-to-est-converter moscow-time-to-est
+k Direction {Eastern time to Moscow time:0|Moscow time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Europe/Moscow"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Moscow time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Moscow time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Moscow time = Eastern time + the difference on that date
+est-to-brazil-time-converter|EST to Brazil time converter|Turn Eastern time into Brazil time, or back again, with summer time worked out for the date|est-to-brazil-time est-to-brt et-to-brazil-time brazil-time-to-est brazil-time-to-est-converter brt-to-est
+k Direction {Eastern time to Brazil time:0|Brazil time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Sao_Paulo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Brazil time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Brazil time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Brazil time = Eastern time + the difference on that date
+est-to-argentina-time-converter|EST to Argentina time converter|Turn Eastern time into Argentina time, or back again, with summer time worked out for the date|est-to-argentina-time et-to-argentina-time argentina-time-to-est argentina-time-to-est-converter
+k Direction {Eastern time to Argentina time:0|Argentina time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Argentina/Buenos_Aires"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Argentina time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Argentina time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Argentina time = Eastern time + the difference on that date
+est-to-colombia-time-converter|EST to Colombia time converter|Turn Eastern time into Colombia time, or back again, with summer time worked out for the date|est-to-colombia-time est-to-bogota-time et-to-colombia-time colombia-time-to-est colombia-time-to-est-converter bogota-time-to-est
+k Direction {Eastern time to Colombia time:0|Colombia time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","America/Bogota"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Colombia time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Colombia time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Colombia time = Eastern time + the difference on that date
+est-to-nigeria-time-converter|EST to Nigeria time converter|Turn Eastern time into Nigeria time, or back again, with summer time worked out for the date|est-to-nigeria-time est-to-wat et-to-nigeria-time nigeria-time-to-est nigeria-time-to-est-converter wat-to-est
+k Direction {Eastern time to Nigeria time:0|Nigeria time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Africa/Lagos"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Nigeria time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Nigeria time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Nigeria time = Eastern time + the difference on that date
+est-to-sast-converter|EST to SAST converter|Turn Eastern time into South Africa time, or back again, with summer time worked out for the date|est-to-sast est-to-south-africa-time et-to-sast sast-to-est sast-to-est-converter south-africa-time-to-est
+k Direction {Eastern time to South Africa time:0|South Africa time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Africa/Johannesburg"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `South Africa time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","South Africa time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ South Africa time = Eastern time + the difference on that date
+est-to-kenya-time-converter|EST to Kenya time converter|Turn Eastern time into Kenya time, or back again, with summer time worked out for the date|est-to-kenya-time est-to-eat et-to-kenya-time kenya-time-to-est kenya-time-to-est-converter eat-to-est
+k Direction {Eastern time to Kenya time:0|Kenya time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Africa/Nairobi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Kenya time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Kenya time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Kenya time = Eastern time + the difference on that date
+est-to-eet-converter|EST to EET converter|Turn Eastern time into Eastern European time, or back again, with summer time worked out for the date|est-to-eet est-to-eest et-to-eet eet-to-est eet-to-est-converter eest-to-est
+k Direction {Eastern time to Eastern European time:0|Eastern European time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Europe/Athens"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Eastern European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Eastern European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Eastern European time = Eastern time + the difference on that date
+est-to-turkey-time-converter|EST to Turkey time converter|Turn Eastern time into Turkey time, or back again, with summer time worked out for the date|est-to-turkey-time est-to-trt et-to-turkey-time turkey-time-to-est turkey-time-to-est-converter trt-to-est
+k Direction {Eastern time to Turkey time:0|Turkey time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Europe/Istanbul"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Turkey time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Turkey time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Turkey time = Eastern time + the difference on that date
+est-to-bangladesh-time-converter|EST to Bangladesh time converter|Turn Eastern time into Bangladesh time, or back again, with summer time worked out for the date|est-to-bangladesh-time est-to-bdt et-to-bangladesh-time bangladesh-time-to-est bangladesh-time-to-est-converter bdt-to-est
+k Direction {Eastern time to Bangladesh time:0|Bangladesh time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Dhaka"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Bangladesh time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Bangladesh time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Bangladesh time = Eastern time + the difference on that date
+est-to-israel-time-converter|EST to Israel time converter|Turn Eastern time into Israel time, or back again, with summer time worked out for the date|est-to-israel-time et-to-israel-time israel-time-to-est israel-time-to-est-converter
+k Direction {Eastern time to Israel time:0|Israel time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Jerusalem"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Israel time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Israel time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Israel time = Eastern time + the difference on that date
+est-to-egypt-time-converter|EST to Egypt time converter|Turn Eastern time into Egypt time, or back again, with summer time worked out for the date|est-to-egypt-time est-to-cairo-time et-to-egypt-time egypt-time-to-est egypt-time-to-est-converter cairo-time-to-est
+k Direction {Eastern time to Egypt time:0|Egypt time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Africa/Cairo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Egypt time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Egypt time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Egypt time = Eastern time + the difference on that date
+est-to-thailand-time-converter|EST to Thailand time converter|Turn Eastern time into Thailand time, or back again, with summer time worked out for the date|est-to-thailand-time est-to-ict et-to-thailand-time thailand-time-to-est thailand-time-to-est-converter ict-to-est
+k Direction {Eastern time to Thailand time:0|Thailand time to Eastern time:1}; t Time @09:00; d Date @today
+: a = ["America/New_York","Asia/Bangkok"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Thailand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Eastern time`; })()
+table Through the day = table(["Eastern time","Thailand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Thailand time = Eastern time + the difference on that date
+cst-to-gmt-converter|CST to GMT converter|Turn Central time into GMT, or back again, with summer time worked out for the date|cst-to-gmt cst-to-utc ct-to-gmt gmt-to-cst gmt-to-cst-converter utc-to-cst
+k Direction {Central time to GMT:0|GMT to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Etc/UTC"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `GMT is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","GMT"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ GMT = Central time + the difference on that date
+cst-to-uk-time-converter|CST to UK time converter|Turn Central time into UK time, or back again, with summer time worked out for the date|cst-to-uk-time cst-to-bst ct-to-uk-time uk-time-to-cst uk-time-to-cst-converter bst-to-cst
+k Direction {Central time to UK time:0|UK time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Europe/London"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `UK time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","UK time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ UK time = Central time + the difference on that date
+cst-to-cet-converter|CST to CET converter|Turn Central time into Central European time, or back again, with summer time worked out for the date|cst-to-cet cst-to-cest ct-to-cet cet-to-cst cet-to-cst-converter cest-to-cst
+k Direction {Central time to Central European time:0|Central European time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Europe/Paris"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Central European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Central European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Central European time = Central time + the difference on that date
+cst-to-ist-converter|CST to IST converter|Turn Central time into India time, or back again, with summer time worked out for the date|cst-to-ist cst-to-india-time ct-to-ist ist-to-cst ist-to-cst-converter india-time-to-cst
+k Direction {Central time to India time:0|India time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Asia/Kolkata"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `India time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","India time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ India time = Central time + the difference on that date
+cst-to-pht-converter|CST to PHT converter|Turn Central time into Philippine time, or back again, with summer time worked out for the date|cst-to-pht cst-to-philippine-time ct-to-pht pht-to-cst pht-to-cst-converter philippine-time-to-cst
+k Direction {Central time to Philippine time:0|Philippine time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = Central time + the difference on that date
+cst-to-jst-converter|CST to JST converter|Turn Central time into Japan time, or back again, with summer time worked out for the date|cst-to-jst cst-to-japan-time ct-to-jst jst-to-cst jst-to-cst-converter japan-time-to-cst
+k Direction {Central time to Japan time:0|Japan time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = Central time + the difference on that date
+cst-to-aest-converter|CST to AEST converter|Turn Central time into Sydney time, or back again, with summer time worked out for the date|cst-to-aest cst-to-aedt ct-to-aest aest-to-cst aest-to-cst-converter aedt-to-cst
+k Direction {Central time to Sydney time:0|Sydney time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = Central time + the difference on that date
+cst-to-pkt-converter|CST to PKT converter|Turn Central time into Pakistan time, or back again, with summer time worked out for the date|cst-to-pkt cst-to-pakistan-time ct-to-pkt pkt-to-cst pkt-to-cst-converter pakistan-time-to-cst
+k Direction {Central time to Pakistan time:0|Pakistan time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Asia/Karachi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pakistan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","Pakistan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pakistan time = Central time + the difference on that date
+cst-to-china-time-converter|CST to China time converter|Turn Central time into China time, or back again, with summer time worked out for the date|cst-to-china-time cst-to-beijing-time ct-to-china-time china-time-to-cst china-time-to-cst-converter beijing-time-to-cst
+k Direction {Central time to China time:0|China time to Central time:1}; t Time @09:00; d Date @today
+: a = ["America/Chicago","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central time`; })()
+table Through the day = table(["Central time","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = Central time + the difference on that date
+mst-to-gmt-converter|MST to GMT converter|Turn Mountain time into GMT, or back again, with summer time worked out for the date|mst-to-gmt mst-to-utc mt-to-gmt gmt-to-mst gmt-to-mst-converter utc-to-mst
+k Direction {Mountain time to GMT:0|GMT to Mountain time:1}; t Time @09:00; d Date @today
+: a = ["America/Denver","Etc/UTC"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `GMT is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Mountain time`; })()
+table Through the day = table(["Mountain time","GMT"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ GMT = Mountain time + the difference on that date
+mst-to-uk-time-converter|MST to UK time converter|Turn Mountain time into UK time, or back again, with summer time worked out for the date|mst-to-uk-time mst-to-bst mt-to-uk-time uk-time-to-mst uk-time-to-mst-converter bst-to-mst
+k Direction {Mountain time to UK time:0|UK time to Mountain time:1}; t Time @09:00; d Date @today
+: a = ["America/Denver","Europe/London"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `UK time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Mountain time`; })()
+table Through the day = table(["Mountain time","UK time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ UK time = Mountain time + the difference on that date
+mst-to-cet-converter|MST to CET converter|Turn Mountain time into Central European time, or back again, with summer time worked out for the date|mst-to-cet mst-to-cest mt-to-cet cet-to-mst cet-to-mst-converter cest-to-mst
+k Direction {Mountain time to Central European time:0|Central European time to Mountain time:1}; t Time @09:00; d Date @today
+: a = ["America/Denver","Europe/Paris"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Central European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Mountain time`; })()
+table Through the day = table(["Mountain time","Central European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Central European time = Mountain time + the difference on that date
+mst-to-ist-converter|MST to IST converter|Turn Mountain time into India time, or back again, with summer time worked out for the date|mst-to-ist mst-to-india-time mt-to-ist ist-to-mst ist-to-mst-converter india-time-to-mst
+k Direction {Mountain time to India time:0|India time to Mountain time:1}; t Time @09:00; d Date @today
+: a = ["America/Denver","Asia/Kolkata"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `India time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Mountain time`; })()
+table Through the day = table(["Mountain time","India time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ India time = Mountain time + the difference on that date
+pst-to-gmt-converter|PST to GMT converter|Turn Pacific time into GMT, or back again, with summer time worked out for the date|pst-to-gmt pst-to-utc pt-to-gmt gmt-to-pst gmt-to-pst-converter utc-to-pst
+k Direction {Pacific time to GMT:0|GMT to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Etc/UTC"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `GMT is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","GMT"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ GMT = Pacific time + the difference on that date
+pst-to-uk-time-converter|PST to UK time converter|Turn Pacific time into UK time, or back again, with summer time worked out for the date|pst-to-uk-time pst-to-bst pt-to-uk-time uk-time-to-pst uk-time-to-pst-converter bst-to-pst
+k Direction {Pacific time to UK time:0|UK time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Europe/London"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `UK time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","UK time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ UK time = Pacific time + the difference on that date
+pst-to-cet-converter|PST to CET converter|Turn Pacific time into Central European time, or back again, with summer time worked out for the date|pst-to-cet pst-to-cest pt-to-cet cet-to-pst cet-to-pst-converter cest-to-pst
+k Direction {Pacific time to Central European time:0|Central European time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Europe/Paris"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Central European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Central European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Central European time = Pacific time + the difference on that date
+pst-to-ist-converter|PST to IST converter|Turn Pacific time into India time, or back again, with summer time worked out for the date|pst-to-ist pst-to-india-time pt-to-ist ist-to-pst ist-to-pst-converter india-time-to-pst
+k Direction {Pacific time to India time:0|India time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Kolkata"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `India time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","India time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ India time = Pacific time + the difference on that date
+pst-to-jst-converter|PST to JST converter|Turn Pacific time into Japan time, or back again, with summer time worked out for the date|pst-to-jst pst-to-japan-time pt-to-jst jst-to-pst jst-to-pst-converter japan-time-to-pst
+k Direction {Pacific time to Japan time:0|Japan time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = Pacific time + the difference on that date
+pst-to-kst-converter|PST to KST converter|Turn Pacific time into Korea time, or back again, with summer time worked out for the date|pst-to-kst pst-to-korea-time pt-to-kst kst-to-pst kst-to-pst-converter korea-time-to-pst
+k Direction {Pacific time to Korea time:0|Korea time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Seoul"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Korea time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Korea time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Korea time = Pacific time + the difference on that date
+pst-to-china-time-converter|PST to China time converter|Turn Pacific time into China time, or back again, with summer time worked out for the date|pst-to-china-time pst-to-beijing-time pt-to-china-time china-time-to-pst china-time-to-pst-converter beijing-time-to-pst
+k Direction {Pacific time to China time:0|China time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = Pacific time + the difference on that date
+pst-to-hkt-converter|PST to HKT converter|Turn Pacific time into Hong Kong time, or back again, with summer time worked out for the date|pst-to-hkt pst-to-hong-kong-time pt-to-hkt hkt-to-pst hkt-to-pst-converter hong-kong-time-to-pst
+k Direction {Pacific time to Hong Kong time:0|Hong Kong time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Hong_Kong"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Hong Kong time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Hong Kong time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Hong Kong time = Pacific time + the difference on that date
+pst-to-sgt-converter|PST to SGT converter|Turn Pacific time into Singapore time, or back again, with summer time worked out for the date|pst-to-sgt pst-to-singapore-time pt-to-sgt sgt-to-pst sgt-to-pst-converter singapore-time-to-pst
+k Direction {Pacific time to Singapore time:0|Singapore time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Singapore"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Singapore time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Singapore time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Singapore time = Pacific time + the difference on that date
+pst-to-pht-converter|PST to PHT converter|Turn Pacific time into Philippine time, or back again, with summer time worked out for the date|pst-to-pht pst-to-philippine-time pt-to-pht pht-to-pst pht-to-pst-converter philippine-time-to-pst
+k Direction {Pacific time to Philippine time:0|Philippine time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = Pacific time + the difference on that date
+pst-to-aest-converter|PST to AEST converter|Turn Pacific time into Sydney time, or back again, with summer time worked out for the date|pst-to-aest pst-to-aedt pt-to-aest aest-to-pst aest-to-pst-converter aedt-to-pst
+k Direction {Pacific time to Sydney time:0|Sydney time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = Pacific time + the difference on that date
+pst-to-nzst-converter|PST to NZST converter|Turn Pacific time into New Zealand time, or back again, with summer time worked out for the date|pst-to-nzst pst-to-nzdt pt-to-nzst nzst-to-pst nzst-to-pst-converter nzdt-to-pst
+k Direction {Pacific time to New Zealand time:0|New Zealand time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Pacific/Auckland"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `New Zealand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","New Zealand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ New Zealand time = Pacific time + the difference on that date
+pst-to-dubai-time-converter|PST to Dubai time converter|Turn Pacific time into Dubai time, or back again, with summer time worked out for the date|pst-to-dubai-time pst-to-gst pt-to-dubai-time dubai-time-to-pst dubai-time-to-pst-converter gst-to-pst
+k Direction {Pacific time to Dubai time:0|Dubai time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Dubai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Dubai time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Dubai time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Dubai time = Pacific time + the difference on that date
+pst-to-msk-converter|PST to Moscow time converter|Turn Pacific time into Moscow time, or back again, with summer time worked out for the date|pst-to-msk pst-to-moscow-time pt-to-msk msk-to-pst msk-to-pst-converter moscow-time-to-pst
+k Direction {Pacific time to Moscow time:0|Moscow time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Europe/Moscow"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Moscow time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Moscow time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Moscow time = Pacific time + the difference on that date
+pst-to-brazil-time-converter|PST to Brazil time converter|Turn Pacific time into Brazil time, or back again, with summer time worked out for the date|pst-to-brazil-time pst-to-brt pt-to-brazil-time brazil-time-to-pst brazil-time-to-pst-converter brt-to-pst
+k Direction {Pacific time to Brazil time:0|Brazil time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","America/Sao_Paulo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Brazil time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Brazil time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Brazil time = Pacific time + the difference on that date
+pst-to-eet-converter|PST to EET converter|Turn Pacific time into Eastern European time, or back again, with summer time worked out for the date|pst-to-eet pst-to-eest pt-to-eet eet-to-pst eet-to-pst-converter eest-to-pst
+k Direction {Pacific time to Eastern European time:0|Eastern European time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Europe/Athens"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Eastern European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Eastern European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Eastern European time = Pacific time + the difference on that date
+pst-to-israel-time-converter|PST to Israel time converter|Turn Pacific time into Israel time, or back again, with summer time worked out for the date|pst-to-israel-time pt-to-israel-time israel-time-to-pst israel-time-to-pst-converter
+k Direction {Pacific time to Israel time:0|Israel time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Jerusalem"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Israel time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Israel time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Israel time = Pacific time + the difference on that date
+pst-to-vietnam-time-converter|PST to Vietnam time converter|Turn Pacific time into Vietnam time, or back again, with summer time worked out for the date|pst-to-vietnam-time pt-to-vietnam-time vietnam-time-to-pst vietnam-time-to-pst-converter
+k Direction {Pacific time to Vietnam time:0|Vietnam time to Pacific time:1}; t Time @09:00; d Date @today
+: a = ["America/Los_Angeles","Asia/Ho_Chi_Minh"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Vietnam time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pacific time`; })()
+table Through the day = table(["Pacific time","Vietnam time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Vietnam time = Pacific time + the difference on that date
+@time-zones.from-gmt-and-uk-time clock #0f766e
+gmt-to-ist-converter|GMT to IST converter|Turn GMT into India time, or back again, with summer time worked out for the date|gmt-to-ist gmt-to-india-time utc-to-ist ist-to-gmt ist-to-gmt-converter india-time-to-gmt
+k Direction {GMT to India time:0|India time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Kolkata"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `India time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","India time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ India time = GMT + the difference on that date
+gmt-to-cet-converter|GMT to CET converter|Turn GMT into Central European time, or back again, with summer time worked out for the date|gmt-to-cet gmt-to-cest utc-to-cet cet-to-gmt cet-to-gmt-converter cest-to-gmt
+k Direction {GMT to Central European time:0|Central European time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Europe/Paris"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Central European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Central European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Central European time = GMT + the difference on that date
+gmt-to-jst-converter|GMT to JST converter|Turn GMT into Japan time, or back again, with summer time worked out for the date|gmt-to-jst gmt-to-japan-time utc-to-jst jst-to-gmt jst-to-gmt-converter japan-time-to-gmt
+k Direction {GMT to Japan time:0|Japan time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = GMT + the difference on that date
+gmt-to-kst-converter|GMT to KST converter|Turn GMT into Korea time, or back again, with summer time worked out for the date|gmt-to-kst gmt-to-korea-time utc-to-kst kst-to-gmt kst-to-gmt-converter korea-time-to-gmt
+k Direction {GMT to Korea time:0|Korea time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Seoul"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Korea time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Korea time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Korea time = GMT + the difference on that date
+gmt-to-sgt-converter|GMT to SGT converter|Turn GMT into Singapore time, or back again, with summer time worked out for the date|gmt-to-sgt gmt-to-singapore-time utc-to-sgt sgt-to-gmt sgt-to-gmt-converter singapore-time-to-gmt
+k Direction {GMT to Singapore time:0|Singapore time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Singapore"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Singapore time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Singapore time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Singapore time = GMT + the difference on that date
+gmt-to-china-time-converter|GMT to China time converter|Turn GMT into China time, or back again, with summer time worked out for the date|gmt-to-china-time gmt-to-beijing-time utc-to-china-time china-time-to-gmt china-time-to-gmt-converter beijing-time-to-gmt
+k Direction {GMT to China time:0|China time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = GMT + the difference on that date
+gmt-to-dubai-time-converter|GMT to Dubai time converter|Turn GMT into Dubai time, or back again, with summer time worked out for the date|gmt-to-dubai-time gmt-to-gst utc-to-dubai-time dubai-time-to-gmt dubai-time-to-gmt-converter gst-to-gmt
+k Direction {GMT to Dubai time:0|Dubai time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Dubai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Dubai time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Dubai time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Dubai time = GMT + the difference on that date
+gmt-to-pkt-converter|GMT to PKT converter|Turn GMT into Pakistan time, or back again, with summer time worked out for the date|gmt-to-pkt gmt-to-pakistan-time utc-to-pkt pkt-to-gmt pkt-to-gmt-converter pakistan-time-to-gmt
+k Direction {GMT to Pakistan time:0|Pakistan time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Karachi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pakistan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Pakistan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pakistan time = GMT + the difference on that date
+gmt-to-bangladesh-time-converter|GMT to Bangladesh time converter|Turn GMT into Bangladesh time, or back again, with summer time worked out for the date|gmt-to-bangladesh-time gmt-to-bdt utc-to-bangladesh-time bangladesh-time-to-gmt bangladesh-time-to-gmt-converter bdt-to-gmt
+k Direction {GMT to Bangladesh time:0|Bangladesh time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Dhaka"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Bangladesh time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Bangladesh time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Bangladesh time = GMT + the difference on that date
+gmt-to-aest-converter|GMT to AEST converter|Turn GMT into Sydney time, or back again, with summer time worked out for the date|gmt-to-aest gmt-to-aedt utc-to-aest aest-to-gmt aest-to-gmt-converter aedt-to-gmt
+k Direction {GMT to Sydney time:0|Sydney time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = GMT + the difference on that date
+gmt-to-nzst-converter|GMT to NZST converter|Turn GMT into New Zealand time, or back again, with summer time worked out for the date|gmt-to-nzst gmt-to-nzdt utc-to-nzst nzst-to-gmt nzst-to-gmt-converter nzdt-to-gmt
+k Direction {GMT to New Zealand time:0|New Zealand time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Pacific/Auckland"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `New Zealand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","New Zealand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ New Zealand time = GMT + the difference on that date
+gmt-to-msk-converter|GMT to Moscow time converter|Turn GMT into Moscow time, or back again, with summer time worked out for the date|gmt-to-msk gmt-to-moscow-time utc-to-msk msk-to-gmt msk-to-gmt-converter moscow-time-to-gmt
+k Direction {GMT to Moscow time:0|Moscow time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Europe/Moscow"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Moscow time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Moscow time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Moscow time = GMT + the difference on that date
+gmt-to-kenya-time-converter|GMT to Kenya time converter|Turn GMT into Kenya time, or back again, with summer time worked out for the date|gmt-to-kenya-time gmt-to-eat utc-to-kenya-time kenya-time-to-gmt kenya-time-to-gmt-converter eat-to-gmt
+k Direction {GMT to Kenya time:0|Kenya time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Africa/Nairobi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Kenya time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Kenya time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Kenya time = GMT + the difference on that date
+gmt-to-pht-converter|GMT to PHT converter|Turn GMT into Philippine time, or back again, with summer time worked out for the date|gmt-to-pht gmt-to-philippine-time utc-to-pht pht-to-gmt pht-to-gmt-converter philippine-time-to-gmt
+k Direction {GMT to Philippine time:0|Philippine time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = GMT + the difference on that date
+gmt-to-brazil-time-converter|GMT to Brazil time converter|Turn GMT into Brazil time, or back again, with summer time worked out for the date|gmt-to-brazil-time gmt-to-brt utc-to-brazil-time brazil-time-to-gmt brazil-time-to-gmt-converter brt-to-gmt
+k Direction {GMT to Brazil time:0|Brazil time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","America/Sao_Paulo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Brazil time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Brazil time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Brazil time = GMT + the difference on that date
+gmt-to-nepal-time-converter|GMT to Nepal time converter|Turn GMT into Nepal time, or back again, with summer time worked out for the date|gmt-to-nepal-time gmt-to-npt utc-to-nepal-time nepal-time-to-gmt nepal-time-to-gmt-converter npt-to-gmt
+k Direction {GMT to Nepal time:0|Nepal time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Asia/Kathmandu"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Nepal time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","Nepal time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Nepal time = GMT + the difference on that date
+gmt-to-uk-time-converter|GMT to UK time converter|Turn GMT into UK time, or back again, with summer time worked out for the date|gmt-to-uk-time gmt-to-bst utc-to-uk-time uk-time-to-gmt uk-time-to-gmt-converter bst-to-gmt
+k Direction {GMT to UK time:0|UK time to GMT:1}; t Time @09:00; d Date @today
+: a = ["Etc/UTC","Europe/London"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `UK time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} GMT`; })()
+table Through the day = table(["GMT","UK time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ UK time = GMT + the difference on that date
+uk-time-to-ist-converter|UK time to IST converter|Turn UK time into India time, or back again, with summer time worked out for the date|uk-time-to-ist uk-time-to-india-time bst-to-ist ist-to-uk-time ist-to-uk-time-converter india-time-to-uk-time
+k Direction {UK time to India time:0|India time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Kolkata"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `India time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","India time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ India time = UK time + the difference on that date
+uk-time-to-cet-converter|UK time to CET converter|Turn UK time into Central European time, or back again, with summer time worked out for the date|uk-time-to-cet uk-time-to-cest bst-to-cet cet-to-uk-time cet-to-uk-time-converter cest-to-uk-time
+k Direction {UK time to Central European time:0|Central European time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Europe/Paris"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Central European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Central European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Central European time = UK time + the difference on that date
+uk-time-to-dubai-time-converter|UK time to Dubai time converter|Turn UK time into Dubai time, or back again, with summer time worked out for the date|uk-time-to-dubai-time uk-time-to-gst bst-to-dubai-time dubai-time-to-uk-time dubai-time-to-uk-time-converter gst-to-uk-time
+k Direction {UK time to Dubai time:0|Dubai time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Dubai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Dubai time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Dubai time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Dubai time = UK time + the difference on that date
+uk-time-to-pkt-converter|UK time to PKT converter|Turn UK time into Pakistan time, or back again, with summer time worked out for the date|uk-time-to-pkt uk-time-to-pakistan-time bst-to-pkt pkt-to-uk-time pkt-to-uk-time-converter pakistan-time-to-uk-time
+k Direction {UK time to Pakistan time:0|Pakistan time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Karachi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pakistan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Pakistan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pakistan time = UK time + the difference on that date
+uk-time-to-sgt-converter|UK time to SGT converter|Turn UK time into Singapore time, or back again, with summer time worked out for the date|uk-time-to-sgt uk-time-to-singapore-time bst-to-sgt sgt-to-uk-time sgt-to-uk-time-converter singapore-time-to-uk-time
+k Direction {UK time to Singapore time:0|Singapore time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Singapore"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Singapore time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Singapore time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Singapore time = UK time + the difference on that date
+uk-time-to-hkt-converter|UK time to HKT converter|Turn UK time into Hong Kong time, or back again, with summer time worked out for the date|uk-time-to-hkt uk-time-to-hong-kong-time bst-to-hkt hkt-to-uk-time hkt-to-uk-time-converter hong-kong-time-to-uk-time
+k Direction {UK time to Hong Kong time:0|Hong Kong time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Hong_Kong"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Hong Kong time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Hong Kong time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Hong Kong time = UK time + the difference on that date
+uk-time-to-china-time-converter|UK time to China time converter|Turn UK time into China time, or back again, with summer time worked out for the date|uk-time-to-china-time uk-time-to-beijing-time bst-to-china-time china-time-to-uk-time china-time-to-uk-time-converter beijing-time-to-uk-time
+k Direction {UK time to China time:0|China time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = UK time + the difference on that date
+uk-time-to-jst-converter|UK time to JST converter|Turn UK time into Japan time, or back again, with summer time worked out for the date|uk-time-to-jst uk-time-to-japan-time bst-to-jst jst-to-uk-time jst-to-uk-time-converter japan-time-to-uk-time
+k Direction {UK time to Japan time:0|Japan time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = UK time + the difference on that date
+uk-time-to-aest-converter|UK time to AEST converter|Turn UK time into Sydney time, or back again, with summer time worked out for the date|uk-time-to-aest uk-time-to-aedt bst-to-aest aest-to-uk-time aest-to-uk-time-converter aedt-to-uk-time
+k Direction {UK time to Sydney time:0|Sydney time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = UK time + the difference on that date
+uk-time-to-nzst-converter|UK time to NZST converter|Turn UK time into New Zealand time, or back again, with summer time worked out for the date|uk-time-to-nzst uk-time-to-nzdt bst-to-nzst nzst-to-uk-time nzst-to-uk-time-converter nzdt-to-uk-time
+k Direction {UK time to New Zealand time:0|New Zealand time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Pacific/Auckland"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `New Zealand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","New Zealand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ New Zealand time = UK time + the difference on that date
+uk-time-to-sast-converter|UK time to SAST converter|Turn UK time into South Africa time, or back again, with summer time worked out for the date|uk-time-to-sast uk-time-to-south-africa-time bst-to-sast sast-to-uk-time sast-to-uk-time-converter south-africa-time-to-uk-time
+k Direction {UK time to South Africa time:0|South Africa time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Africa/Johannesburg"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `South Africa time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","South Africa time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ South Africa time = UK time + the difference on that date
+uk-time-to-nigeria-time-converter|UK time to Nigeria time converter|Turn UK time into Nigeria time, or back again, with summer time worked out for the date|uk-time-to-nigeria-time uk-time-to-wat bst-to-nigeria-time nigeria-time-to-uk-time nigeria-time-to-uk-time-converter wat-to-uk-time
+k Direction {UK time to Nigeria time:0|Nigeria time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Africa/Lagos"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Nigeria time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Nigeria time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Nigeria time = UK time + the difference on that date
+uk-time-to-kenya-time-converter|UK time to Kenya time converter|Turn UK time into Kenya time, or back again, with summer time worked out for the date|uk-time-to-kenya-time uk-time-to-eat bst-to-kenya-time kenya-time-to-uk-time kenya-time-to-uk-time-converter eat-to-uk-time
+k Direction {UK time to Kenya time:0|Kenya time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Africa/Nairobi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Kenya time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Kenya time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Kenya time = UK time + the difference on that date
+uk-time-to-bangladesh-time-converter|UK time to Bangladesh time converter|Turn UK time into Bangladesh time, or back again, with summer time worked out for the date|uk-time-to-bangladesh-time uk-time-to-bdt bst-to-bangladesh-time bangladesh-time-to-uk-time bangladesh-time-to-uk-time-converter bdt-to-uk-time
+k Direction {UK time to Bangladesh time:0|Bangladesh time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Dhaka"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Bangladesh time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Bangladesh time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Bangladesh time = UK time + the difference on that date
+uk-time-to-turkey-time-converter|UK time to Turkey time converter|Turn UK time into Turkey time, or back again, with summer time worked out for the date|uk-time-to-turkey-time uk-time-to-trt bst-to-turkey-time turkey-time-to-uk-time turkey-time-to-uk-time-converter trt-to-uk-time
+k Direction {UK time to Turkey time:0|Turkey time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Europe/Istanbul"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Turkey time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Turkey time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Turkey time = UK time + the difference on that date
+uk-time-to-thailand-time-converter|UK time to Thailand time converter|Turn UK time into Thailand time, or back again, with summer time worked out for the date|uk-time-to-thailand-time uk-time-to-ict bst-to-thailand-time thailand-time-to-uk-time thailand-time-to-uk-time-converter ict-to-uk-time
+k Direction {UK time to Thailand time:0|Thailand time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Bangkok"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Thailand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Thailand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Thailand time = UK time + the difference on that date
+uk-time-to-sri-lanka-time-converter|UK time to Sri Lanka time converter|Turn UK time into Sri Lanka time, or back again, with summer time worked out for the date|uk-time-to-sri-lanka-time bst-to-sri-lanka-time sri-lanka-time-to-uk-time sri-lanka-time-to-uk-time-converter
+k Direction {UK time to Sri Lanka time:0|Sri Lanka time to UK time:1}; t Time @09:00; d Date @today
+: a = ["Europe/London","Asia/Colombo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sri Lanka time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} UK time`; })()
+table Through the day = table(["UK time","Sri Lanka time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sri Lanka time = UK time + the difference on that date
+@time-zones.from-europe-time clock #7c3aed
+cet-to-ist-converter|CET to IST converter|Turn Central European time into India time, or back again, with summer time worked out for the date|cet-to-ist cet-to-india-time cest-to-ist ist-to-cet ist-to-cet-converter india-time-to-cet
+k Direction {Central European time to India time:0|India time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Kolkata"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `India time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","India time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ India time = Central European time + the difference on that date
+cet-to-dubai-time-converter|CET to Dubai time converter|Turn Central European time into Dubai time, or back again, with summer time worked out for the date|cet-to-dubai-time cet-to-gst cest-to-dubai-time dubai-time-to-cet dubai-time-to-cet-converter gst-to-cet
+k Direction {Central European time to Dubai time:0|Dubai time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Dubai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Dubai time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Dubai time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Dubai time = Central European time + the difference on that date
+cet-to-china-time-converter|CET to China time converter|Turn Central European time into China time, or back again, with summer time worked out for the date|cet-to-china-time cet-to-beijing-time cest-to-china-time china-time-to-cet china-time-to-cet-converter beijing-time-to-cet
+k Direction {Central European time to China time:0|China time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = Central European time + the difference on that date
+cet-to-jst-converter|CET to JST converter|Turn Central European time into Japan time, or back again, with summer time worked out for the date|cet-to-jst cet-to-japan-time cest-to-jst jst-to-cet jst-to-cet-converter japan-time-to-cet
+k Direction {Central European time to Japan time:0|Japan time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = Central European time + the difference on that date
+cet-to-sgt-converter|CET to SGT converter|Turn Central European time into Singapore time, or back again, with summer time worked out for the date|cet-to-sgt cet-to-singapore-time cest-to-sgt sgt-to-cet sgt-to-cet-converter singapore-time-to-cet
+k Direction {Central European time to Singapore time:0|Singapore time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Singapore"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Singapore time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Singapore time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Singapore time = Central European time + the difference on that date
+cet-to-pkt-converter|CET to PKT converter|Turn Central European time into Pakistan time, or back again, with summer time worked out for the date|cet-to-pkt cet-to-pakistan-time cest-to-pkt pkt-to-cet pkt-to-cet-converter pakistan-time-to-cet
+k Direction {Central European time to Pakistan time:0|Pakistan time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Karachi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pakistan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Pakistan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pakistan time = Central European time + the difference on that date
+cet-to-brazil-time-converter|CET to Brazil time converter|Turn Central European time into Brazil time, or back again, with summer time worked out for the date|cet-to-brazil-time cet-to-brt cest-to-brazil-time brazil-time-to-cet brazil-time-to-cet-converter brt-to-cet
+k Direction {Central European time to Brazil time:0|Brazil time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","America/Sao_Paulo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Brazil time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Brazil time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Brazil time = Central European time + the difference on that date
+cet-to-msk-converter|CET to Moscow time converter|Turn Central European time into Moscow time, or back again, with summer time worked out for the date|cet-to-msk cet-to-moscow-time cest-to-msk msk-to-cet msk-to-cet-converter moscow-time-to-cet
+k Direction {Central European time to Moscow time:0|Moscow time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Europe/Moscow"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Moscow time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Moscow time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Moscow time = Central European time + the difference on that date
+cet-to-aest-converter|CET to AEST converter|Turn Central European time into Sydney time, or back again, with summer time worked out for the date|cet-to-aest cet-to-aedt cest-to-aest aest-to-cet aest-to-cet-converter aedt-to-cet
+k Direction {Central European time to Sydney time:0|Sydney time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = Central European time + the difference on that date
+cet-to-sast-converter|CET to SAST converter|Turn Central European time into South Africa time, or back again, with summer time worked out for the date|cet-to-sast cet-to-south-africa-time cest-to-sast sast-to-cet sast-to-cet-converter south-africa-time-to-cet
+k Direction {Central European time to South Africa time:0|South Africa time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Africa/Johannesburg"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `South Africa time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","South Africa time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ South Africa time = Central European time + the difference on that date
+cet-to-eet-converter|CET to EET converter|Turn Central European time into Eastern European time, or back again, with summer time worked out for the date|cet-to-eet cet-to-eest cest-to-eet eet-to-cet eet-to-cet-converter eest-to-cet
+k Direction {Central European time to Eastern European time:0|Eastern European time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Europe/Athens"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Eastern European time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Eastern European time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Eastern European time = Central European time + the difference on that date
+cet-to-pht-converter|CET to PHT converter|Turn Central European time into Philippine time, or back again, with summer time worked out for the date|cet-to-pht cet-to-philippine-time cest-to-pht pht-to-cet pht-to-cet-converter philippine-time-to-cet
+k Direction {Central European time to Philippine time:0|Philippine time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = Central European time + the difference on that date
+cet-to-thailand-time-converter|CET to Thailand time converter|Turn Central European time into Thailand time, or back again, with summer time worked out for the date|cet-to-thailand-time cet-to-ict cest-to-thailand-time thailand-time-to-cet thailand-time-to-cet-converter ict-to-cet
+k Direction {Central European time to Thailand time:0|Thailand time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Bangkok"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Thailand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Thailand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Thailand time = Central European time + the difference on that date
+cet-to-kst-converter|CET to KST converter|Turn Central European time into Korea time, or back again, with summer time worked out for the date|cet-to-kst cet-to-korea-time cest-to-kst kst-to-cet kst-to-cet-converter korea-time-to-cet
+k Direction {Central European time to Korea time:0|Korea time to Central European time:1}; t Time @09:00; d Date @today
+: a = ["Europe/Paris","Asia/Seoul"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Korea time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Central European time`; })()
+table Through the day = table(["Central European time","Korea time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Korea time = Central European time + the difference on that date
+@time-zones.from-asia-time clock #b45309
+ist-to-dubai-time-converter|IST to Dubai time converter|Turn India time into Dubai time, or back again, with summer time worked out for the date|ist-to-dubai-time ist-to-gst india-time-to-dubai-time dubai-time-to-ist dubai-time-to-ist-converter gst-to-ist
+k Direction {India time to Dubai time:0|Dubai time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Dubai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Dubai time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Dubai time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Dubai time = India time + the difference on that date
+ist-to-sgt-converter|IST to SGT converter|Turn India time into Singapore time, or back again, with summer time worked out for the date|ist-to-sgt ist-to-singapore-time india-time-to-sgt sgt-to-ist sgt-to-ist-converter singapore-time-to-ist
+k Direction {India time to Singapore time:0|Singapore time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Singapore"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Singapore time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Singapore time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Singapore time = India time + the difference on that date
+ist-to-aest-converter|IST to AEST converter|Turn India time into Sydney time, or back again, with summer time worked out for the date|ist-to-aest ist-to-aedt india-time-to-aest aest-to-ist aest-to-ist-converter aedt-to-ist
+k Direction {India time to Sydney time:0|Sydney time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = India time + the difference on that date
+ist-to-jst-converter|IST to JST converter|Turn India time into Japan time, or back again, with summer time worked out for the date|ist-to-jst ist-to-japan-time india-time-to-jst jst-to-ist jst-to-ist-converter japan-time-to-ist
+k Direction {India time to Japan time:0|Japan time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = India time + the difference on that date
+ist-to-china-time-converter|IST to China time converter|Turn India time into China time, or back again, with summer time worked out for the date|ist-to-china-time ist-to-beijing-time india-time-to-china-time china-time-to-ist china-time-to-ist-converter beijing-time-to-ist
+k Direction {India time to China time:0|China time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = India time + the difference on that date
+ist-to-hkt-converter|IST to HKT converter|Turn India time into Hong Kong time, or back again, with summer time worked out for the date|ist-to-hkt ist-to-hong-kong-time india-time-to-hkt hkt-to-ist hkt-to-ist-converter hong-kong-time-to-ist
+k Direction {India time to Hong Kong time:0|Hong Kong time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Hong_Kong"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Hong Kong time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Hong Kong time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Hong Kong time = India time + the difference on that date
+ist-to-nzst-converter|IST to NZST converter|Turn India time into New Zealand time, or back again, with summer time worked out for the date|ist-to-nzst ist-to-nzdt india-time-to-nzst nzst-to-ist nzst-to-ist-converter nzdt-to-ist
+k Direction {India time to New Zealand time:0|New Zealand time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Pacific/Auckland"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `New Zealand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","New Zealand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ New Zealand time = India time + the difference on that date
+ist-to-bangladesh-time-converter|IST to Bangladesh time converter|Turn India time into Bangladesh time, or back again, with summer time worked out for the date|ist-to-bangladesh-time ist-to-bdt india-time-to-bangladesh-time bangladesh-time-to-ist bangladesh-time-to-ist-converter bdt-to-ist
+k Direction {India time to Bangladesh time:0|Bangladesh time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Dhaka"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Bangladesh time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Bangladesh time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Bangladesh time = India time + the difference on that date
+ist-to-nepal-time-converter|IST to Nepal time converter|Turn India time into Nepal time, or back again, with summer time worked out for the date|ist-to-nepal-time ist-to-npt india-time-to-nepal-time nepal-time-to-ist nepal-time-to-ist-converter npt-to-ist
+k Direction {India time to Nepal time:0|Nepal time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Kathmandu"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Nepal time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Nepal time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Nepal time = India time + the difference on that date
+ist-to-saudi-time-converter|IST to Saudi time converter|Turn India time into Saudi time, or back again, with summer time worked out for the date|ist-to-saudi-time ist-to-riyadh-time india-time-to-saudi-time saudi-time-to-ist saudi-time-to-ist-converter riyadh-time-to-ist
+k Direction {India time to Saudi time:0|Saudi time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Riyadh"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Saudi time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Saudi time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Saudi time = India time + the difference on that date
+ist-to-msk-converter|IST to Moscow time converter|Turn India time into Moscow time, or back again, with summer time worked out for the date|ist-to-msk ist-to-moscow-time india-time-to-msk msk-to-ist msk-to-ist-converter moscow-time-to-ist
+k Direction {India time to Moscow time:0|Moscow time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Europe/Moscow"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Moscow time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Moscow time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Moscow time = India time + the difference on that date
+ist-to-pht-converter|IST to PHT converter|Turn India time into Philippine time, or back again, with summer time worked out for the date|ist-to-pht ist-to-philippine-time india-time-to-pht pht-to-ist pht-to-ist-converter philippine-time-to-ist
+k Direction {India time to Philippine time:0|Philippine time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = India time + the difference on that date
+ist-to-jakarta-time-converter|IST to Jakarta time converter|Turn India time into Jakarta time, or back again, with summer time worked out for the date|ist-to-jakarta-time ist-to-wib india-time-to-jakarta-time jakarta-time-to-ist jakarta-time-to-ist-converter wib-to-ist
+k Direction {India time to Jakarta time:0|Jakarta time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Jakarta"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Jakarta time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Jakarta time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Jakarta time = India time + the difference on that date
+ist-to-thailand-time-converter|IST to Thailand time converter|Turn India time into Thailand time, or back again, with summer time worked out for the date|ist-to-thailand-time ist-to-ict india-time-to-thailand-time thailand-time-to-ist thailand-time-to-ist-converter ict-to-ist
+k Direction {India time to Thailand time:0|Thailand time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Bangkok"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Thailand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Thailand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Thailand time = India time + the difference on that date
+ist-to-sast-converter|IST to SAST converter|Turn India time into South Africa time, or back again, with summer time worked out for the date|ist-to-sast ist-to-south-africa-time india-time-to-sast sast-to-ist sast-to-ist-converter south-africa-time-to-ist
+k Direction {India time to South Africa time:0|South Africa time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Africa/Johannesburg"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `South Africa time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","South Africa time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ South Africa time = India time + the difference on that date
+ist-to-kenya-time-converter|IST to Kenya time converter|Turn India time into Kenya time, or back again, with summer time worked out for the date|ist-to-kenya-time ist-to-eat india-time-to-kenya-time kenya-time-to-ist kenya-time-to-ist-converter eat-to-ist
+k Direction {India time to Kenya time:0|Kenya time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Africa/Nairobi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Kenya time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Kenya time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Kenya time = India time + the difference on that date
+ist-to-kst-converter|IST to KST converter|Turn India time into Korea time, or back again, with summer time worked out for the date|ist-to-kst ist-to-korea-time india-time-to-kst kst-to-ist kst-to-ist-converter korea-time-to-ist
+k Direction {India time to Korea time:0|Korea time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Seoul"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Korea time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Korea time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Korea time = India time + the difference on that date
+ist-to-pkt-converter|IST to PKT converter|Turn India time into Pakistan time, or back again, with summer time worked out for the date|ist-to-pkt ist-to-pakistan-time india-time-to-pkt pkt-to-ist pkt-to-ist-converter pakistan-time-to-ist
+k Direction {India time to Pakistan time:0|Pakistan time to India time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Kolkata","Asia/Karachi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pakistan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} India time`; })()
+table Through the day = table(["India time","Pakistan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pakistan time = India time + the difference on that date
+dubai-time-to-sgt-converter|Dubai time to SGT converter|Turn Dubai time into Singapore time, or back again, with summer time worked out for the date|dubai-time-to-sgt dubai-time-to-singapore-time gst-to-sgt sgt-to-dubai-time sgt-to-dubai-time-converter singapore-time-to-dubai-time
+k Direction {Dubai time to Singapore time:0|Singapore time to Dubai time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Dubai","Asia/Singapore"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Singapore time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Dubai time`; })()
+table Through the day = table(["Dubai time","Singapore time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Singapore time = Dubai time + the difference on that date
+dubai-time-to-pht-converter|Dubai time to PHT converter|Turn Dubai time into Philippine time, or back again, with summer time worked out for the date|dubai-time-to-pht dubai-time-to-philippine-time gst-to-pht pht-to-dubai-time pht-to-dubai-time-converter philippine-time-to-dubai-time
+k Direction {Dubai time to Philippine time:0|Philippine time to Dubai time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Dubai","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Dubai time`; })()
+table Through the day = table(["Dubai time","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = Dubai time + the difference on that date
+dubai-time-to-pkt-converter|Dubai time to PKT converter|Turn Dubai time into Pakistan time, or back again, with summer time worked out for the date|dubai-time-to-pkt dubai-time-to-pakistan-time gst-to-pkt pkt-to-dubai-time pkt-to-dubai-time-converter pakistan-time-to-dubai-time
+k Direction {Dubai time to Pakistan time:0|Pakistan time to Dubai time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Dubai","Asia/Karachi"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Pakistan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Dubai time`; })()
+table Through the day = table(["Dubai time","Pakistan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Pakistan time = Dubai time + the difference on that date
+sgt-to-jst-converter|SGT to JST converter|Turn Singapore time into Japan time, or back again, with summer time worked out for the date|sgt-to-jst sgt-to-japan-time singapore-time-to-jst jst-to-sgt jst-to-sgt-converter japan-time-to-sgt
+k Direction {Singapore time to Japan time:0|Japan time to Singapore time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Singapore","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Singapore time`; })()
+table Through the day = table(["Singapore time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = Singapore time + the difference on that date
+sgt-to-jakarta-time-converter|SGT to Jakarta time converter|Turn Singapore time into Jakarta time, or back again, with summer time worked out for the date|sgt-to-jakarta-time sgt-to-wib singapore-time-to-jakarta-time jakarta-time-to-sgt jakarta-time-to-sgt-converter wib-to-sgt
+k Direction {Singapore time to Jakarta time:0|Jakarta time to Singapore time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Singapore","Asia/Jakarta"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Jakarta time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Singapore time`; })()
+table Through the day = table(["Singapore time","Jakarta time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Jakarta time = Singapore time + the difference on that date
+sgt-to-aest-converter|SGT to AEST converter|Turn Singapore time into Sydney time, or back again, with summer time worked out for the date|sgt-to-aest sgt-to-aedt singapore-time-to-aest aest-to-sgt aest-to-sgt-converter aedt-to-sgt
+k Direction {Singapore time to Sydney time:0|Sydney time to Singapore time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Singapore","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Singapore time`; })()
+table Through the day = table(["Singapore time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = Singapore time + the difference on that date
+jst-to-china-time-converter|JST to China time converter|Turn Japan time into China time, or back again, with summer time worked out for the date|jst-to-china-time jst-to-beijing-time japan-time-to-china-time china-time-to-jst china-time-to-jst-converter beijing-time-to-jst
+k Direction {Japan time to China time:0|China time to Japan time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Tokyo","Asia/Shanghai"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `China time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Japan time`; })()
+table Through the day = table(["Japan time","China time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ China time = Japan time + the difference on that date
+jst-to-pht-converter|JST to PHT converter|Turn Japan time into Philippine time, or back again, with summer time worked out for the date|jst-to-pht jst-to-philippine-time japan-time-to-pht pht-to-jst pht-to-jst-converter philippine-time-to-jst
+k Direction {Japan time to Philippine time:0|Philippine time to Japan time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Tokyo","Asia/Manila"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Philippine time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Japan time`; })()
+table Through the day = table(["Japan time","Philippine time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Philippine time = Japan time + the difference on that date
+jst-to-aest-converter|JST to AEST converter|Turn Japan time into Sydney time, or back again, with summer time worked out for the date|jst-to-aest jst-to-aedt japan-time-to-aest aest-to-jst aest-to-jst-converter aedt-to-jst
+k Direction {Japan time to Sydney time:0|Sydney time to Japan time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Tokyo","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Japan time`; })()
+table Through the day = table(["Japan time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = Japan time + the difference on that date
+china-time-to-aest-converter|China time to AEST converter|Turn China time into Sydney time, or back again, with summer time worked out for the date|china-time-to-aest china-time-to-aedt beijing-time-to-aest aest-to-china-time aest-to-china-time-converter aedt-to-china-time
+k Direction {China time to Sydney time:0|Sydney time to China time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Shanghai","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} China time`; })()
+table Through the day = table(["China time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = China time + the difference on that date
+pht-to-aest-converter|PHT to AEST converter|Turn Philippine time into Sydney time, or back again, with summer time worked out for the date|pht-to-aest pht-to-aedt philippine-time-to-aest aest-to-pht aest-to-pht-converter aedt-to-pht
+k Direction {Philippine time to Sydney time:0|Sydney time to Philippine time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Manila","Australia/Sydney"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Sydney time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Philippine time`; })()
+table Through the day = table(["Philippine time","Sydney time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Sydney time = Philippine time + the difference on that date
+pht-to-saudi-time-converter|PHT to Saudi time converter|Turn Philippine time into Saudi time, or back again, with summer time worked out for the date|pht-to-saudi-time pht-to-riyadh-time philippine-time-to-saudi-time saudi-time-to-pht saudi-time-to-pht-converter riyadh-time-to-pht
+k Direction {Philippine time to Saudi time:0|Saudi time to Philippine time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Manila","Asia/Riyadh"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Saudi time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Philippine time`; })()
+table Through the day = table(["Philippine time","Saudi time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Saudi time = Philippine time + the difference on that date
+pkt-to-saudi-time-converter|PKT to Saudi time converter|Turn Pakistan time into Saudi time, or back again, with summer time worked out for the date|pkt-to-saudi-time pkt-to-riyadh-time pakistan-time-to-saudi-time saudi-time-to-pkt saudi-time-to-pkt-converter riyadh-time-to-pkt
+k Direction {Pakistan time to Saudi time:0|Saudi time to Pakistan time:1}; t Time @09:00; d Date @today
+: a = ["Asia/Karachi","Asia/Riyadh"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Saudi time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Pakistan time`; })()
+table Through the day = table(["Pakistan time","Saudi time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Saudi time = Pakistan time + the difference on that date
+@time-zones.from-pacific-time clock #be185d
+aest-to-nzst-converter|AEST to NZST converter|Turn Sydney time into New Zealand time, or back again, with summer time worked out for the date|aest-to-nzst aest-to-nzdt aedt-to-nzst nzst-to-aest nzst-to-aest-converter nzdt-to-aest
+k Direction {Sydney time to New Zealand time:0|New Zealand time to Sydney time:1}; t Time @09:00; d Date @today
+: a = ["Australia/Sydney","Pacific/Auckland"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `New Zealand time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Sydney time`; })()
+table Through the day = table(["Sydney time","New Zealand time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ New Zealand time = Sydney time + the difference on that date
+aest-to-awst-converter|AEST to AWST converter|Turn Sydney time into Perth time, or back again, with summer time worked out for the date|aest-to-awst aest-to-perth-time aedt-to-awst awst-to-aest awst-to-aest-converter perth-time-to-aest
+k Direction {Sydney time to Perth time:0|Perth time to Sydney time:1}; t Time @09:00; d Date @today
+: a = ["Australia/Sydney","Australia/Perth"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Perth time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} Sydney time`; })()
+table Through the day = table(["Sydney time","Perth time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Perth time = Sydney time + the difference on that date
+nzst-to-jst-converter|NZST to JST converter|Turn New Zealand time into Japan time, or back again, with summer time worked out for the date|nzst-to-jst nzst-to-japan-time nzdt-to-jst jst-to-nzst jst-to-nzst-converter japan-time-to-nzst
+k Direction {New Zealand time to Japan time:0|Japan time to New Zealand time:1}; t Time @09:00; d Date @today
+: a = ["Pacific/Auckland","Asia/Tokyo"]
+: z = zoned(d,t,a[k],a[1-k])
+: g = zoned(d,"12:00",a[0],a[1]).ahead
+r Time there = clock(z.m)
+w Date there = longDate(z.day)
+h Difference = g===0 ? "None on this date" : `Japan time is ${hm(abs(g))} ${g>0 ? "ahead" : "behind"}`
+o Office hours both share, 9 to 17 = abs(g)>=480 && abs(g)<=960 ? "None" : (()=>{ const q=mod(g+720,1440)-720, s=max(540,540-q), e=min(1020,1020-q); return `${clock(s).slice(0,5)} to ${clock(e).slice(0,5)} New Zealand time`; })()
+table Through the day = table(["New Zealand time","Japan time"],Array.from({length:24},(_,i)=>[clock(i*60).slice(0,5),clock(i*60+g).slice(0,5)+(i*60+g>=1440 ? ", next day" : i*60+g<0 ? ", day before" : "")]))
+~ Japan time = New Zealand time + the difference on that date
