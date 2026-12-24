@@ -34,6 +34,12 @@ const cod = () => import("./code_tools/code-tools.jsx");
 const mdt = () => import("./markdown_tools/md-tools.jsx");
 const xls = () => import("./excel_tools/excel-tools.jsx");
 const wrd = () => import("./docs_tools/word-tools.jsx");
+const wrm = () => import("./word_tools/word-more.jsx");
+const arc = () => import("./files_tools/archive-tools.jsx");
+const lnk = () => import("./share_tools/link-tools.jsx");
+const fil = () => import("./files_tools/file-tools.jsx");
+const ppt = () => import("./ppt_tools/ppt-tools.jsx");
+const prs = () => import("./ppt_tools/presenter.jsx");
 const ast = () => import("./astrology_tools/astro-tools.jsx");
 const cal = () => import("./calc-tools.jsx");
 const bio = () => import("./biology_tools/bio-tools.jsx");
@@ -57,6 +63,9 @@ const sim = () => import("./simulator_tools/sim-tools.jsx");
 const astro = () => import("./astrology_tools/astro-pages.jsx");
 const csv = () => import("./csv_tools/csv-tools.jsx");
 const cln = () => import("./csv_tools/table-cleaner.jsx");
+const xlc = () => import("./excel_tools/excel-converters.jsx");
+const xlp = () => import("./excel_tools/excel-power.jsx");
+const xlt = () => import("./excel_tools/excel-templates.jsx");
 const ped = () => import("./editor_tools/pdf-editor.jsx");
 const ied = () => import("./editor_tools/image-editor.jsx");
 const dat = () => import("./data_tools/data-tools.jsx");
@@ -366,6 +375,89 @@ const TOOLS = {
   "json-to-excel": pick(xls, "JsonToExcel"),
   "merge-excel": pick(xls, "MergeExcel"),
   "split-excel": pick(xls, "SplitExcel"),
+  "excel-to-markdown": pick(xlc, "ExcelToMarkdown"),
+  "excel-pivot-table": pick(xlp, "ExcelPivot"),
+  "excel-append": pick(xlp, "ExcelAppend"),
+  "excel-merge-tables": pick(xlp, "ExcelMergeTables"),
+  "excel-unpivot": pick(xlp, "ExcelUnpivot"),
+  "excel-group-by": pick(xlp, "ExcelGroupBy"),
+  "excel-filter-clean": pick(xlp, "ExcelFilterClean"),
+  "excel-template-invoice": pick(xlt, "ExcelTemplate"),
+  "excel-template-budget": pick(xlt, "ExcelTemplate"),
+  "excel-template-attendance": pick(xlt, "ExcelTemplate"),
+  "excel-template-salary-slip": pick(xlt, "ExcelTemplate"),
+  "excel-template-stock-list": pick(xlt, "ExcelTemplate"),
+  "excel-template-sales-report": pick(xlt, "ExcelTemplate"),
+  "excel-template-todo-list": pick(xlt, "ExcelTemplate"),
+  "excel-fit-to-a4": pick(() => import("./excel_tools/excel-fit-a4.jsx"), "ExcelFitA4"),
+  "excel-editor": pick(() => import("./excel_tools/excel-editor.jsx"), "ExcelEditor"),
+  "excel-data-cleaner": pick(cln, "TableCleaner"),
+  "excel-to-pdf": pick(xlc, "ExcelToPdf"),
+  "excel-to-html": pick(xlc, "ExcelToHtml"),
+  "excel-to-xml": pick(xlc, "ExcelToXml"),
+  "excel-to-sql": pick(xlc, "ExcelToSql"),
+  "xls-to-xlsx": pick(xlc, "XlsToXlsx"),
+  "excel-case-changer": pick(() => import("./excel_tools/case-changer.jsx"), "CaseChanger"),
+  "word-find-replace": pick(wrm, "WordFindReplace"),
+  "word-compare": pick(wrm, "WordCompare"),
+  "word-to-pdf": pick(wrm, "WordToPdf"),
+  "markdown-to-word": pick(wrm, "MarkdownToWord"),
+  "html-to-word": pick(wrm, "HtmlToWord"),
+  "word-merge": pick(wrm, "WordMerge"),
+  "word-case-changer": pick(wrm, "WordCaseChanger"),
+  "word-extract-images": pick(wrm, "WordExtractImages"),
+  "word-template-resume": pick(wrm, "WordTemplate"),
+  "word-template-cover-letter": pick(wrm, "WordTemplate"),
+  "word-template-letter": pick(wrm, "WordTemplate"),
+  "word-template-invoice": pick(wrm, "WordTemplate"),
+  "word-template-meeting-minutes": pick(wrm, "WordTemplate"),
+  "word-template-report": pick(wrm, "WordTemplate"),
+  "powerpoint-presenter": pick(prs, "PptPresenter"),
+  "powerpoint-viewer": pick(ppt, "PptViewer"),
+  "powerpoint-stats": pick(ppt, "PptStats"),
+  "powerpoint-find-replace": pick(ppt, "PptFindReplace"),
+  "powerpoint-to-text": pick(ppt, "PptToText"),
+  "powerpoint-to-markdown": pick(ppt, "PptToMarkdown"),
+  "powerpoint-to-pdf": pick(ppt, "PptToPdf"),
+  "text-to-powerpoint": pick(ppt, "TextToPpt"),
+  "images-to-powerpoint": pick(ppt, "ImagesToPpt"),
+  "powerpoint-merge": pick(ppt, "PptMerge"),
+  "powerpoint-split": pick(ppt, "PptSplit"),
+  "powerpoint-slide-organiser": pick(ppt, "PptOrganiser"),
+  "powerpoint-extract-images": pick(ppt, "PptExtractImages"),
+  "powerpoint-case-changer": pick(ppt, "PptCaseChanger"),
+  "powerpoint-template-business-pitch": pick(ppt, "PptTemplate"),
+  "powerpoint-template-project-report": pick(ppt, "PptTemplate"),
+  "powerpoint-template-lesson-plan": pick(ppt, "PptTemplate"),
+  "powerpoint-template-portfolio": pick(ppt, "PptTemplate"),
+  "powerpoint-template-meeting-agenda": pick(ppt, "PptTemplate"),
+  "zip-creator": pick(fil, "ZipCreator"),
+  "zip-extractor": pick(fil, "ZipExtractor"),
+  "zip-viewer": pick(fil, "ZipViewer"),
+  "zip-editor": pick(fil, "ZipEditor"),
+  "zip-merge": pick(fil, "ZipMerge"),
+  "zip-splitter": pick(fil, "ZipSplitter"),
+  "gzip-compress": pick(fil, "GzipCompress"),
+  "gzip-decompress": pick(fil, "GzipDecompress"),
+  "tar-extractor": pick(fil, "TarExtractor"),
+  "file-encryptor": pick(fil, "FileEncryptor"),
+  "file-decryptor": pick(fil, "FileDecryptor"),
+  "file-checksum": pick(fil, "FileChecksum"),
+  "file-splitter": pick(fil, "FileSplitter"),
+  "file-joiner": pick(fil, "FileJoiner"),
+  "duplicate-file-finder": pick(fil, "DuplicateFinder"),
+  "bulk-file-rename": pick(fil, "BulkRename"),
+  "file-type-checker": pick(fil, "FileTypeChecker"),
+  "file-to-base64": pick(fil, "FileBase64"),
+  "7z-creator": pick(arc, "SevenZipCreator"),
+  "7z-extractor": pick(arc, "SevenZipExtractor"),
+  "rar-extractor": pick(arc, "RarExtractor"),
+  "archive-extractor": pick(arc, "ArchiveExtractor"),
+  "archive-converter": pick(arc, "ArchiveConverter"),
+  "text-share": pick(lnk, "TextShare"),
+  "local-chat": pick(lnk, "LocalChat"),
+  "video-call": pick(lnk, "VideoCall"),
+  "screen-share": pick(lnk, "ScreenShare"),
   "word-viewer": pick(wrd, "WordViewer"),
   "word-to-text": pick(wrd, "WordToText"),
   "word-to-html": pick(wrd, "WordToHtml"),
