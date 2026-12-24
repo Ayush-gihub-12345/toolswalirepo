@@ -5,6 +5,7 @@ import { CopyButton, ErrorNote } from "../../kit.jsx";
 import { saveBlob } from "../../utils.js";
 import Result, { Waiting } from "../../Result.jsx";
 import DataTable from "../DataTable";
+import OlderWorking from "../../calc/OlderWorking.jsx";
 import { fieldClass, labelClass } from "../ui/field-styles.js";
 import { GooglePreview, SharePreview } from "./Previews";
 
@@ -101,7 +102,11 @@ function Input({ f, value, set, base }) {
 
 const start = (spec) => Object.fromEntries(spec.fields.map((f) => [f.k, f.d ?? (f.t === "check" ? false : f.t === "pick" ? (Array.isArray(f.o[0]) ? f.o[0][0] : f.o[0]) : "")]));
 
-export default function CreatorTool({ spec }) {
+// Fields for the working: numbers as numbers, choices with the words shown for them.
+const typed = (v) => Object.fromEntries(Object.entries(v).map(([k, x]) => [k, String(x).trim() !== "" && Number.isFinite(Number(x)) ? Number(x) : x === "" ? 0 : x]));
+const named = (f) => ({ k: f.k, l: f.l, u: /%/.test(f.l) ? "%" : "", names: f.t === "pick" && Array.isArray(f.o[0]) ? Object.fromEntries(f.o) : undefined });
+
+export default function CreatorTool({ spec, id }) {
   const base = useId(), run = useRef(0);
   const [v, setV] = useState(() => start(spec));
   const [got, setGot] = useState({ blocks: null, error: "", busy: false, step: "" });
@@ -138,6 +143,7 @@ export default function CreatorTool({ spec }) {
       <div ref={out} className="qt-under min-w-0" aria-live="polite" aria-busy={got.busy}>
         {got.busy ? <Waiting>{got.step || "Working…"}</Waiting> : got.error ? <ErrorNote>{got.error}</ErrorNote> : got.blocks ? <Blocks blocks={got.blocks} /> : <Waiting>{spec.empty || "Your answer will show here."}</Waiting>}
       </div>
+      {id && got.blocks && !got.busy && !got.error && <OlderWorking id={id} inputs={spec.fields.map(named)} values={typed(v)} results={JSON.stringify(got.blocks)} />}
     </div>
   );
 }

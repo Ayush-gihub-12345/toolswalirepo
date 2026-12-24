@@ -86,7 +86,7 @@ function put(b, v) {
   Object.getOwnPropertyDescriptor(kind.prototype, "value").set.call(b, v); b.dispatchEvent(new Event(b.tagName === "SELECT" ? "change" : "input", { bubbles: true })); if (b.tagName !== "SELECT") b.dispatchEvent(new Event("change", { bubbles: true }));
 }
 const SPECIAL = {
-  "vin-decoder": ["1HGCM82633A004352"], "json-formatter": [JSON_TEXT], "regex-tester": ["\\d+"], "mac-address": ["00:1A:2B:3C:4D:5E"], "equation-balancer": ["C3H8 + O2 -> CO2 + H2O"], "tyre-size-decoder": ["205/55R16"], base64: ["Hello, world"],
+  "vin-decoder": ["1HGCM82633A004352"], "json-formatter": [JSON_TEXT], "regex-tester": ["\\d+"], "mac-address": ["00:1A:2B:3C:4D:5E"], "equation-balancer": ["C3H8 + O2 -> CO2 + H2O"], "tyre-size-decoder": ["205/55R16"], "zakat-calculator": ["70", "0.9", "2000", "8000", "3000", "0", "500", "20", "100", "1500"], base64: ["Hello, world"],
 };
 
 export async function fillExample(panel, id) {
@@ -110,5 +110,5 @@ export async function fillExample(panel, id) {
   }
   if (!changed) { const s = boxes.find((b) => b.tagName === "SELECT" && b.options.length > 1); if (s) { const was = s.value; put(s, s.options[(s.selectedIndex + 1) % s.options.length].value); await wait(120); if (panel.querySelector("[role=alert]")) put(s, was); } } // a choice that does not suit the numbers is taken back
   await wait(60);
-  const go = [...panel.querySelectorAll("button")].find((b) => !b.disabled && (b.type === "submit" || /btn-primary/.test(b.className)) && !LEAVE.test(b.textContent)); go?.click();
+  const go = panel.querySelector("[data-go]") || [...panel.querySelectorAll("button")].find((b) => !b.disabled && (b.type === "submit" || /btn-primary/.test(b.className)) && !LEAVE.test(b.textContent)); go?.click();
 }

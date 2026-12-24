@@ -10,7 +10,7 @@ import { VEHICLE } from "./vehicle-specs.js";
 import "../keyboard_tools/keyboard.css";
 import "./vehicle.css";
 
-export default function VehicleTool({ id }) { return <CreatorTool key={id} spec={VEHICLE[id]} />; }
+export default function VehicleTool({ id }) { return <CreatorTool key={id} id={id} spec={VEHICLE[id]} />; }
 
 const TONES = { red: "Stop", amber: "Soon", green: "Information", blue: "Information" };
 export function DashboardLights() {

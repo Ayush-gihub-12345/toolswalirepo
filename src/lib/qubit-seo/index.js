@@ -1,6 +1,8 @@
 // Search and sharing details for QubitTools: the live address, page titles, category intros, each tool's steps and
 // questions, and the structured data (schema.org JSON-LD) that tells search engines what a page is.
 // Everything here is also shown on the page. The titles and lines made for search results are in titles.js.
+import { isCalculator } from "../qubit/loader-scene.js";
+import { verbOf } from "../qubit/verb.js";
 import { TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { ALL_TOOLS } from "@/lib/qubit-tools-all";
 import { calcSeo } from "./calc";
@@ -61,6 +63,8 @@ export const CAT_SEO = {
   statistics: { title: "Statistics tools: probability, distributions, charts, odds and tests", intro: "Work out probabilities and odds, flip coins and roll dice, find chances on the normal, binomial, Poisson and other distributions, draw histograms, box plots and pie charts, build frequency tables, test with chi-square, ANOVA and confidence intervals, and explore famous paradoxes with live simulations." },
   data: { title: "Data tools: JSON, XML, YAML, TOML and CSV converters", intro: "Convert between JSON and XML, YAML, TOML, CSV and query strings, decode JWT tokens, make hashes, test regular expressions and compare two texts." },
   excel: { title: "Excel tools: view, convert, merge and split spreadsheets", intro: "Open XLSX, ODS and CSV files without Excel, convert to and from CSV and JSON, and merge or split workbooks." },
+  powerpoint: { title: "PowerPoint tools: open, convert, merge and split PPTX", intro: "Read presentations without PowerPoint, turn them into text, Markdown or PDF, join, split and reorder slides, and make new ones from an outline or a template." },
+  files: { title: "ZIP and file tools: create, extract, encrypt, split and rename", intro: "Make and open ZIP, GZIP and TAR files, lock files with a password, split and join large files, find duplicates and rename in bulk." },
   word: { title: "Word tools: open, convert and create DOCX files", intro: "Read Word files without Word, turn them into text, HTML or Markdown, make a new .docx and count what's in it." },
   calculators: { title: "Online calculators: percentage, EMI, BMI, age and more", intro: "Everyday maths in one place: percentages, loan EMIs, discounts, tips, interest, age, BMI and a full scientific calculator." },
   finance: { title: "Finance calculators: loans, pay, tax, shares and business", intro: "Work out mortgages, loans and card debt, plan savings and retirement, check pay, overtime and tax, compare shares, bonds and options, and find the margins, ratios and value of a business. Amounts follow the currency of your country." },
@@ -165,12 +169,16 @@ export const categoryById = (id) => TOOL_CATEGORIES.find((c) => c.id === id) || 
 export const pageTitle = (title) => (title.length + 13 <= 65 ? `${title} | ${QT_NAME}` : title);
 
 // A tool's title, three steps and questions. A tool without its own copy still gets a sensible title and steps.
+const LIVE = /, which (updates|changes) as you type(, and copy it)?/;
+/** Calculators work the answer out when their button is pressed, so their steps say so. */
+const pressed = (t, seo) => (isCalculator(t) && seo.steps.some((s) => LIVE.test(s)) ? { ...seo, steps: seo.steps.map((s) => (LIVE.test(s) ? `Press ${verbOf(t)}, or Enter in the last box. ${s.replace(LIVE, " and copy it")}` : s)) } : seo);
+
 export function toolSeo(t) {
   const own = TOOL_SEO[t.id];
-  if (own) return own;
+  if (own) return pressed(t, own);
   if (t.file) return calcSeo(t);
   // A second name of an older tool: the same steps and questions under its own name.
-  if (t.like && TOOL_SEO[t.like]) return { ...TOOL_SEO[t.like], title: `${t.name} online` };
+  if (t.like && TOOL_SEO[t.like]) return pressed(t, { ...TOOL_SEO[t.like], title: `${t.name} online` });
   return {
     title: `${t.name} online`,
     steps: [`Open ${t.name}.`, "Add your file or type what you need.", "Copy or download the result."],

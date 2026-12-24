@@ -9,6 +9,7 @@ import { DATE_FORMATS, KINDS, RULES, changeCells, clean, dateOrder, guessKind, s
 import { Dropzone, ErrorNote, Field, Panel, Segmented, Toggle, textareaCls, useJob } from "../kit.jsx";
 import { copyText, saveBlob } from "../utils.js";
 import { ANY_ACCEPT, bookBlob, isSheetFile, loadXlsx, readSheets, sheetFromRows } from "../excel_tools/excel-tools.jsx";
+import { Fold } from "../excel_tools/shared.jsx";
 import { useSteps } from "../editor_tools/use-steps.js";
 
 const SAMPLE = `Full name,Email,Phone,City,Joined,Amount,Paid
@@ -46,7 +47,7 @@ export function TableCleaner() {
         <textarea aria-label="Rows to clean up" className={textareaCls} style={{ minHeight: 130 }} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} placeholder={"name,city\nravi KUMAR,pune"} />
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" disabled={!text.trim()} onClick={() => openText(text, "table.csv")}>Open these rows</button>
-          <button type="button" className="btn btn-soft" onClick={() => openText(SAMPLE, "sample.csv")}>Try a sample table</button>
+          <button type="button" className="btn btn-soft" onClick={() => openText(SAMPLE, "sample.csv")}>Load example</button>
         </div>
       </Panel>
     </div>
@@ -136,7 +137,7 @@ function Sheet({ src, setSrc, close }) {
         <p className="min-w-0 flex-1 basis-full truncate sm:basis-0"><b>{src.name}</b> <span className="text-muted">{rows.length.toLocaleString()} rows, {head.length} columns</span></p>
         {src.sheets.length > 1 && <select className="input !w-auto" aria-label="Sheet" value={src.at} onChange={(e) => setSrc({ ...src, at: Number(e.target.value) })}>{src.sheets.map((s, i) => <option key={s.name} value={i}>{s.name}</option>)}</select>}
         <Toggle checked={src.header} onChange={(header) => setSrc({ ...src, header })}>First row holds the column names</Toggle>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={close}>Open another file</button>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={close}>Remove file</button>
       </div>
 
       <section className="tc-box" aria-labelledby="tc-1">
@@ -213,6 +214,7 @@ function Sheet({ src, setSrc, close }) {
         )}
       </div>
 
+      <Fold>
       <div className="tc-wrap" tabIndex={0} role="region" aria-label="Your table">
         <table className="tc-table">
           <thead><tr>
@@ -242,6 +244,7 @@ function Sheet({ src, setSrc, close }) {
           </tbody>
         </table>
       </div>
+      </Fold>
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-muted">Double-click a cell or a column name to type in it.</p>
         {lines.length > limit && <button type="button" className="btn btn-soft btn-sm" onClick={() => setLimit(limit + 300)}>Show more ({(lines.length - limit).toLocaleString()} rows below)</button>}

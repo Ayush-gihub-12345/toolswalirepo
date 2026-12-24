@@ -8,7 +8,7 @@ import { RECIPES, STEPS, newStep, runSteps } from "@/lib/qubit/text-steps.js";
 import { AUTOMATION } from "./automation-specs.js";
 import "./automation.css";
 
-export default function AutomationTool({ id }) { return <CreatorTool key={id} spec={AUTOMATION[id]} />; }
+export default function AutomationTool({ id }) { return <CreatorTool key={id} id={id} spec={AUTOMATION[id]} />; }
 
 const KEY = "qubit-text-workflow", START = RECIPES["Clean a list"].map(([id, set]) => newStep(id, set)), SAMPLE = "banana\n Apple\n\ncherry\nbanana\nMango \n\napple";
 const count = (t) => (t ? t.split("\n").length : 0);

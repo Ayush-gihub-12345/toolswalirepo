@@ -543,3 +543,87 @@ select:not([multiple]) { cursor: pointer; }
 @supports not selector(::-webkit-scrollbar) { .ed-tools, .ed-thumbs, .ed-room, .tc-wrap { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 28%, transparent) transparent; } }
 .ed-tools .pill { padding-inline: .8rem; }
 @media (max-width: 767px) { .ed-tools { padding-bottom: .5rem; } .ed-top > p { flex-basis: 100%; } }
+
+/* ─── The loader in the answer's place (components_qubittools/loader) ────────────── */
+/* A calculator's button, and its answer until the button is pressed (CalcGate) */
+.qt-gate { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.25rem; width: 100%; grid-column: 1 / -1; }
+.qt-gate .btn { min-width: 9rem; } .qt-bar > .qt-gate { width: auto; margin-top: 1.65rem; }
+.qt-gate-ask { font-size: .9rem; font-weight: 600; } .qt-gate-ask:empty { display: none; }
+@media (max-width: 639px) { .qt-gate .btn { width: 100%; } }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out > *, .qt-panel:is([data-gate="closed"], [data-gate="busy"]) :is([data-after], .qt-steps, .qt-steps-host) { display: none; }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out > .qt-out-head { display: flex; } .qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out-head > :not(h2) { display: none; }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) :is([role="alert"], [class*="dc2626"], [aria-live]:not(.qt-out, .qt-out *, .qt-gate *, :has(input, select, textarea, .qt-gate, .qt-out))) { display: none; }
+.qt-gate + .al { position: relative; min-height: 10rem; grid-column: 1 / -1; }
+.qt-panel:is([data-gate="closed"], [data-gate="busy"]) .qt-out::after { content: attr(data-hint); display: block; color: var(--muted); } .qt-panel[data-gate="closed"] .qt-out:has(> .qt-out-head)::after { padding: 1.25rem; }
+.qt-out[data-busy] { position: relative; min-height: 13.5rem; }
+.qt-out[data-busy] > :not(.al, .qt-out-head), .qt-out[data-busy] > .qt-out-head > :not(h2) { opacity: 0; pointer-events: none; }
+.al { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; max-height: 22rem; padding: 1rem; border: 0 !important; color: var(--tool, var(--qt-accent)); }
+.qt-out-head ~ .al { top: 3.25rem; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"], [data-theme="custom"]) .al { color: color-mix(in srgb, var(--tool, var(--qt-accent)) 50%, var(--fg)); }
+.al svg { width: 11rem; height: 5.5rem; overflow: hidden; }
+.al-words { max-width: 100%; color: var(--fg); font-weight: 600; text-align: center; }
+.al-words::before { content: attr(data-words); }
+.al-line { width: 9rem; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.al-line::before { content: ""; display: block; height: 100%; border-radius: 3px; background: currentColor; transform-origin: 0 50%; animation: al-fill 2s cubic-bezier(.3, .1, .3, 1) both; }
+[dir="rtl"] .al-line::before { transform-origin: 100% 50%; }
+.al-soft { fill: color-mix(in srgb, currentColor 16%, transparent); }
+@keyframes al-fill { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .al-spin { animation: al-spin 1.6s linear infinite; } .al-slow { animation-duration: 4.8s; } .al-back { animation-direction: reverse; animation-duration: 1.03s; }
+  .al-bob { animation: al-bob .9s ease-in-out infinite; }
+  .al-drop { animation: al-drop .45s cubic-bezier(.3, 1.3, .5, 1) both; }
+  .al-draw { stroke-dasharray: 100; animation: al-draw 1.3s ease-in-out infinite; } .al-once { animation-iteration-count: 1; }
+  .al-tilt { animation: al-tilt 1.6s ease-in-out infinite alternate; } .al-sway { animation: al-tilt 1.3s ease-in-out infinite alternate; }
+  .al-rise { transform-box: fill-box; animation: al-rise 1.1s ease-out infinite both; } .al-fall { animation: al-fall .8s ease-in infinite both; }
+  .al-slide { animation: al-slide 1.8s ease-in-out infinite alternate; } .al-flow { animation: al-flow .8s linear infinite; }
+  .al-flash { animation: al-flash .7s ease-in-out infinite; } .al-fly { animation: al-bob 1.3s ease-in-out infinite; } .al-rush { animation: al-rush .7s linear infinite both; }
+  .al-sprout { animation: al-sprout .8s cubic-bezier(.3, 1.3, .5, 1) both; } .al-lid { animation: al-lid .45s ease-in-out infinite alternate; }
+  .al-step { animation: al-step 1.4s ease-out infinite both; } .al-lift { animation: al-lift .9s ease-in-out infinite alternate; }
+  .al-grow { animation: al-grow .9s ease-out both; } .al-drip { animation: al-drip .9s ease-in-out infinite alternate; } .al-ring { animation: al-ring 1.2s ease-out infinite both; }
+  .al-roll { transform-box: fill-box; transform-origin: center; animation: al-roll .9s ease-in-out infinite; }
+  .al-beat { transform-origin: 64px 34px; animation: al-beat .8s ease-in-out infinite; }
+}
+.al svg [style*="--d"] { animation-delay: var(--d); }
+@keyframes al-spin { to { transform: rotate(360deg); } }
+@keyframes al-bob { 50% { transform: translateY(-6px); } }
+@keyframes al-drop { from { opacity: 0; transform: translateY(-26px); } }
+@keyframes al-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes al-tilt { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes al-rise { from { opacity: 0; transform: translateY(3px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-9px); } }
+@keyframes al-fall { from { opacity: 0; transform: translate(2px, -4px); } 40% { opacity: 1; } to { opacity: 0; transform: translate(-3px, 9px); } }
+@keyframes al-slide { to { transform: translateX(88px); } }
+@keyframes al-flow { to { transform: translateX(32px); } }
+@keyframes al-flash { 50% { opacity: .35; } }
+@keyframes al-rush { from { opacity: 0; transform: translateX(8px); } 50% { opacity: .7; } to { opacity: 0; transform: translateX(-14px); } }
+@keyframes al-sprout { from { opacity: 0; transform: scale(0); } }
+@keyframes al-lid { to { transform: rotate(5deg) translateY(-2px); } }
+@keyframes al-step { from { opacity: 0; } 20%, 60% { opacity: 1; } to { opacity: .1; } }
+@keyframes al-lift { from { transform: translateY(8px); } to { transform: translateY(-8px); } }
+@keyframes al-grow { from { transform: scaleY(0); } }
+@keyframes al-drip { to { transform: translateY(6px); } }
+@keyframes al-ring { from { opacity: 1; transform: scale(.2); } to { opacity: 0; transform: scale(1); } }
+@keyframes al-roll { 50% { transform: translateY(-9px) rotate(180deg); } to { transform: rotate(360deg); } }
+@keyframes al-beat { 30% { transform: scale(1.14); } }
+
+/* The logic and the working under a calculator's answer. It waits for the loader, then the steps come in one after another. */
+.qt-steps { padding: 1.25rem; } .qt-steps-host { grid-column: 1 / -1; } .qt-steps-host:empty { display: none; } :not(.grid, .qt-flow) > .qt-steps-host { margin-top: 1.5rem; }
+.qt-steps > h2 { font-size: 1.125rem; font-weight: 700; }
+.qt-steps-intro { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+.qt-steps > ol { margin-top: 1.1rem; counter-reset: step; }
+.qt-steps li { position: relative; padding: 0 0 1.4rem 2.75rem; counter-increment: step; }
+.qt-steps li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: -.1rem; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: color-mix(in srgb, var(--tool) 20%, var(--surface)); color: color-mix(in srgb, var(--tool) 78%, var(--fg)); font-size: .85rem; font-weight: 700; }
+.qt-steps li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: .85rem; top: 2rem; bottom: .35rem; width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--tool) 20%, transparent); }
+[dir="rtl"] .qt-steps li { padding: 0 2.75rem 1.4rem 0; }
+.qt-steps li:last-child { padding-bottom: 0; }
+.qt-steps .qt-last::before { background: var(--tool); color: #fff; }
+.qt-steps h3 { font-size: 1rem; font-weight: 700; line-height: 1.55; }
+.qt-steps li p { margin-top: .3rem; overflow-wrap: anywhere; line-height: 1.6; }
+.qt-logic, .qt-why { color: var(--muted); }
+.qt-sum, .qt-got { font-variant-numeric: tabular-nums; }
+.qt-got b { font-weight: 700; } .qt-last .qt-got { font-size: 1.25rem; } .qt-last .qt-got b { color: color-mix(in srgb, var(--tool) 78%, var(--fg)); }
+.qt-steps sup { font-size: .72em; line-height: 0; }
+.qt-given { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin-top: .35rem; } .qt-given > div { display: flex; flex-wrap: wrap; gap: .45rem; min-width: 0; } .qt-given dt { color: var(--muted); } .qt-given dd { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.qt-panel:has(.qt-out[data-busy]) .qt-steps { display: none; }
+@media (prefers-reduced-motion: no-preference) { .qt-steps li { animation: qt-step-in .4s ease-out both; animation-delay: calc(min(var(--i), 9) * .16s); } }
+@keyframes qt-step-in { from { opacity: 0; transform: translateY(8px); } }
+@media print { .qt-steps li { animation: none; break-inside: avoid; } }

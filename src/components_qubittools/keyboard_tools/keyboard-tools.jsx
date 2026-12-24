@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CopyButton, Panel, Segmented, Toggle } from "../kit.jsx";
 import { saveBlob } from "../utils.js";
 import { CODES, LANGS, PHONETIC, back, guesses, hinglish, layout, press, writeText } from "@/lib/qubit/keyboards.js";
@@ -20,8 +20,9 @@ function useBox(first = "") {
     const el = box.current, a = el ? el.selectionStart : text.length, b = el ? el.selectionEnd : text.length, head = fn(text.slice(0, a), a !== b);
     at.current = head.length; setText(head + text.slice(b));
   };
-  useEffect(() => { if (at.current == null || !box.current) return; box.current.setSelectionRange(at.current, at.current); at.current = null; }, [text]);
-  return { text, setText, box, put };
+  // Before the next key press, so that fast typing does not land in the wrong place.
+  useLayoutEffect(() => { if (at.current == null || !box.current) return; box.current.setSelectionRange(at.current, at.current); at.current = null; }, [text]);
+  return { text, setText, box, put, at };
 }
 const wordsIn = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
 function Under({ text, name, clear }) {
@@ -82,13 +83,13 @@ const TIPS = {
 };
 const INDIC_TIPS = ["Long vowels: aa, ee, oo. Short ones: a, i, u.", "Capitals give the hard letters: T ट, D ड, N ण, L ळ, Sh ष.", "M gives the dot (ं), H gives ः, ~ gives ँ.", "Pick another spelling from the row of suggestions."];
 export function PhoneticTyping({ id }) {
-  const lang = id.replace(/^english-to-|-typing$/g, ""), info = LANGS.find((l) => l.id === lang), { text, setText, box, put } = useBox(), [pos, setPos] = useState(0);
+  const lang = id.replace(/^english-to-|-typing$/g, ""), info = LANGS.find((l) => l.id === lang), { text, setText, box, put, at: cursor } = useBox(), [pos, setPos] = useState(0);
   // The English letters just before the cursor are the word being written.
   const word = /[A-Za-z~'-]*$/.exec(text.slice(0, pos))[0].replace(/^['-]+/, ""), list = useMemo(() => (word ? guesses(word, lang) : []), [word, lang]);
   const track = (e) => setPos(e.target.selectionStart);
   const change = (e) => {
     const el = e.target, at = el.selectionStart, head = el.value.slice(0, at), m = /([A-Za-z~'-]*[A-Za-z~])([^A-Za-z~'-]+)$/.exec(head);
-    if (m && el.value.length > text.length) { const done = head.slice(0, m.index) + writeText(m[1], lang) + (m[2] === "." && !["tamil", "telugu", "kannada", "malayalam", "gujarati", "vietnamese"].includes(lang) ? (lang === "japanese" ? "。" : "।") : m[2]), tail = el.value.slice(at); setText(done + tail); setPos(done.length); requestAnimationFrame(() => el.setSelectionRange(done.length, done.length)); return; }
+    if (m && el.value.length > text.length) { const done = head.slice(0, m.index) + writeText(m[1], lang) + (m[2] === "." && !["tamil", "telugu", "kannada", "malayalam", "gujarati", "vietnamese"].includes(lang) ? (lang === "japanese" ? "。" : "।") : m[2]), tail = el.value.slice(at); cursor.current = done.length; setText(done + tail); setPos(done.length); return; }
     setText(el.value); setPos(at);
   };
   const choose = (w) => { const el = box.current; put((h) => `${h.slice(0, h.length - word.length)}${w} `); el?.focus(); setPos(pos - word.length + w.length + 1); };

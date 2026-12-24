@@ -6,6 +6,32 @@ import { subsIn } from "./qubit-tools.js";
 import { allToolsIn } from "./qubit-tools-all.js";
 
 export const HEADINGS = {
+  files: {
+    zip: ["ZIP", "zip-creator zip-extractor zip-viewer zip-editor zip-merge zip-splitter"],
+    archives: ["7z, RAR and more", "7z-creator 7z-extractor rar-extractor archive-extractor archive-converter"],
+    squeeze: ["Compress", "gzip-compress gzip-decompress tar-extractor"],
+    protect: ["Protect", "file-encryptor file-decryptor file-checksum"],
+    manage: ["File tools", "file-splitter file-joiner duplicate-file-finder bulk-file-rename file-type-checker file-to-base64"],
+  },
+  powerpoint: {
+    view: ["Present and view", "powerpoint-presenter powerpoint-viewer powerpoint-stats powerpoint-find-replace"],
+    turn: ["Convert", "powerpoint-to-text powerpoint-to-markdown powerpoint-to-pdf text-to-powerpoint images-to-powerpoint"],
+    edit: ["Combine and edit", "powerpoint-merge powerpoint-split powerpoint-slide-organiser powerpoint-extract-images powerpoint-case-changer"],
+    templates: ["Templates", "powerpoint-template-business-pitch powerpoint-template-project-report powerpoint-template-lesson-plan powerpoint-template-portfolio powerpoint-template-meeting-agenda"],
+  },
+  word: {
+    view: ["View and check", "word-viewer word-stats word-find-replace word-compare"],
+    turn: ["Convert", "word-to-text word-to-html word-to-markdown text-to-word word-to-pdf markdown-to-word html-to-word"],
+    edit: ["Combine and edit", "word-merge word-case-changer word-extract-images"],
+    templates: ["Templates", "word-template-resume word-template-cover-letter word-template-letter word-template-invoice word-template-meeting-minutes word-template-report"],
+  },
+  excel: {
+    edit: ["View, edit and print", "excel-viewer excel-editor excel-case-changer excel-data-cleaner excel-fit-to-a4"],
+    turn: ["Convert", "excel-to-csv csv-to-excel excel-to-json json-to-excel excel-to-pdf excel-to-html excel-to-xml excel-to-sql excel-to-markdown xls-to-xlsx"],
+    join: ["Combine and split", "merge-excel split-excel"],
+    query: ["Power Query and pivot", "excel-pivot-table excel-append excel-merge-tables excel-unpivot excel-group-by excel-filter-clean"],
+    templates: ["Templates", "excel-template-invoice excel-template-budget excel-template-attendance excel-template-salary-slip excel-template-stock-list excel-template-sales-report excel-template-todo-list"],
+  },
   pdf: {
     pages: ["Pages", "merge-pdf split-pdf remove-pages rotate-pdf reverse-pdf-pages reorder-pdf-pages insert-blank-pages-pdf crop-pdf pdf-page-size-resizer pdf-pages-per-sheet"],
     turn: ["Convert", "jpg-to-pdf pdf-to-jpg pdf-to-text"],

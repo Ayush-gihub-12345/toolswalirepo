@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown } from "./icons.jsx";
 import { loadFormula } from "./registry";
-import { inCurrency, runFormula, sampleInputs } from "./formula";
+import { inCurrency, runFormula, sampleInputs, typedInputs } from "./formula";
 import Loading from "./Loading";
 import { sentence } from "./sentence";
 import DataTable from "./DataTable.jsx";
@@ -9,6 +9,7 @@ import PieChartCard from "./PieChartCard.jsx";
 import LineChartCard from "./LineChartCard.jsx";
 import ResultActions from "./ResultActions";
 import Result from "../Result.jsx";
+import OlderWorking from "../calc/OlderWorking.jsx";
 
 const field = "input";
 const quiet = "btn btn-soft btn-sm";
@@ -33,6 +34,8 @@ export default function FormulaTool({ id, symbol }) {
   const shown = useMemo(() => (def?.inputs || []).filter((i) => !i.showWhen || values[i.showWhen.id] === i.showWhen.value), [def, values]);
   const missing = shown.filter((i) => i.required && !filled(values[i.id]));
   const result = useMemo(() => (def && !missing.length ? runFormula(def, values) : null), [def, values]); // eslint-disable-line react-hooks/exhaustive-deps
+  const inputs = useMemo(() => (def?.inputs || []).map((i) => ({ k: i.id, l: i.label, u: i.suffix })), [def]);
+  const typed = useMemo(() => (def ? typedInputs(def.inputs, values) : {}), [def, values]);
   if (failed) return <p className="text-sm text-[#dc2626]">The tool could not be loaded. Check your connection and reload the page.</p>;
   if (!def) return <Loading />;
 
@@ -101,6 +104,7 @@ export default function FormulaTool({ id, symbol }) {
               </div>
             )}
       </Result>
+      {result && !error && !missing.length && <OlderWorking id={id} inputs={inputs} values={typed} results={JSON.stringify(result)} />}
     </div>
   );
 }

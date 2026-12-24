@@ -198,6 +198,15 @@ export function textToBlocks(text) {
       blocks.push({ type: "li", ordered: true, list, runs: inlineRuns(m[2]) });
       continue;
     }
+    // | a | b | rows next to each other make one table; the |---| line under the heading is only punctuation.
+    if (/^\s*\|.*\|\s*$/.test(line)) {
+      flush();
+      if (/^[\s|:-]+$/.test(line)) continue;
+      const cells = line.trim().slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+      const last = blocks[blocks.length - 1];
+      if (last?.type === "table") last.rows.push(cells); else blocks.push({ type: "table", rows: [cells] });
+      continue;
+    }
     para.push(line.trim());
   }
   flush();
@@ -219,6 +228,12 @@ export function buildDocx(blocks, { font = "Calibri", size = 11, title = "" } = 
   const half = Math.round(Math.min(Math.max(size, 8), 24) * 2);
   const lists = [...new Set(blocks.filter((b) => b.type === "li" && b.ordered).map((b) => b.list))];
   const body = blocks.map((b) => {
+    if (b.type === "table") {
+      const cols = Math.max(...b.rows.map((r) => r.length)), w = Math.floor(9000 / cols);
+      const edge = ["top", "left", "bottom", "right", "insideH", "insideV"].map((e) => `<w:${e} w:val="single" w:sz="4" w:color="999999"/>`).join("");
+      const rows = b.rows.map((r, i) => `<w:tr>${Array.from({ length: cols }, (_, c) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${i ? "" : '<w:shd w:val="clear" w:color="auto" w:fill="DCE6F5"/>'}</w:tcPr><w:p><w:pPr><w:spacing w:after="0"/></w:pPr>${inlineRuns(r[c] || "").map((x) => runXml(i ? x : { ...x, bold: true })).join("")}</w:p></w:tc>`).join("")}</w:tr>`).join("");
+      return `<w:tbl><w:tblPr><w:tblW w:w="${w * cols}" w:type="dxa"/><w:tblBorders>${edge}</w:tblBorders></w:tblPr><w:tblGrid>${`<w:gridCol w:w="${w}"/>`.repeat(cols)}</w:tblGrid>${rows}</w:tbl><w:p/>`;
+    }
     if (b.type === "break") return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
     if (b.type === "h") return `<w:p><w:pPr><w:pStyle w:val="Heading${b.level}"/></w:pPr>${b.runs.map(runXml).join("")}</w:p>`;
     if (b.type === "li") {

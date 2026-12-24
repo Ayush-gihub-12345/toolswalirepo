@@ -9,4 +9,5 @@ Self-hosted libraries for QubitTools (loaded lazily, only on the tool that needs
 - Tone.js 15.1.22 (MIT)          Tone.js (+ tone-LICENSE.txt)   synths, drums, effects and scheduling for the music instrument tools (Music instruments)
 - SheetJS 0.18.12 (Apache-2.0)   xlsx.full.min.js (+ xlsx-LICENSE.txt)   read and write Excel, ODS and CSV files (Excel tools)
 - mammoth 1.13.1 (BSD-2-Clause)   mammoth.browser.min.js (+ mammoth-LICENSE.txt)   read .docx files (Word tools)
+- 7z-wasm 1.2.0 (7-Zip: LGPL + unRAR restriction)   7zz.umd.js, 7zz.wasm (+ 7z-LICENSE.txt), run by our 7z-run.js and 7z-worker.js   7z and RAR tools
 All work happens in the visitor's browser; files are never uploaded.

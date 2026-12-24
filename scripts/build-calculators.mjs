@@ -185,8 +185,12 @@ function body(c) {
   const steps = c.steps.map((s) => (Array.isArray(s) ? `const _${s[0]} = ${js(s[1])};` : `const ${js(s)};`));
   // An answer can be used by the lines after it under its own letter, unless an input has that letter.
   const lines = steps.map((l, i) => { const s = c.steps[i]; return Array.isArray(s) && s[0] !== "table" && !c.in.some((x) => x.k === s[0]) ? l.replace(`_${s[0]}`, s[0]) : l; });
-  return `({ ${args} }) => { ${lines.join(" ")} return [${c.out.map((o) => (o.k === "table" || c.in.some((x) => x.k === o.k) ? `_${o.k}` : o.k)).join(", ")}]; }`;
+  // `see` is given every value named on the way, for the step-by-step working (calc/working.js).
+  const named = c.steps.map((x) => (Array.isArray(x) ? (c.in.some((i) => i.k === x[0]) || x[0] === "table" ? `_${x[0]}` : x[0]) : x.match(/^(\w+) =(?!=)/)?.[1])).filter((n) => n && n !== "_table");
+  return `({ ${args} }, see) => { ${lines.join(" ")} see?.({ ${[...new Set(named)].join(", ")} }); return [${c.out.map((o) => (o.k === "table" || c.in.some((x) => x.k === o.k) ? `_${o.k}` : o.k)).join(", ")}]; }`;
 }
+// The formulas as they were written, for the working. Tables and long code have none.
+const how = (c) => c.steps.map((x) => (Array.isArray(x) ? x : [x.match(/^(\w+) =(?!=)/)?.[1], x.replace(/^\w+ =\s*/, "")])).filter(([k, x]) => k && k !== "table" && x.length < 400);
 const names = (code, set, mine) => { const seen = new Set(code.replace(/"[^"]*"|'[^']*'/g, "").match(/(?<![.\w$])[A-Za-z_]\w*/g) || []); return set.filter((n) => seen.has(n) && !mine.has(n)); };
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function pretty(c) {
@@ -225,7 +229,7 @@ for (const p of parsed) {
     try { new Function(`return ${body(c)}`); return true; } catch (e) { bad(c.where, `${c.id}: ${e.message}`); return false; }
   });
   const same = twins.filter((t) => ids.get(t.id) === t.where && good.some((c) => c.id === t.base)).map((t) => sameAs(good.find((c) => c.id === t.base), t));
-  const defs = good.map((c) => `  ${JSON.stringify(c.id)}: {\n    in: ${JSON.stringify(c.in)},\n    out: ${JSON.stringify(c.out.map(({ x, ...o }) => o))},${c.note ? `\n    note: ${JSON.stringify(c.note)},` : ""}\n    calc: ${body(c)},\n  },`);
+  const defs = good.map((c) => `  ${JSON.stringify(c.id)}: {\n    in: ${JSON.stringify(c.in)},\n    out: ${JSON.stringify(c.out.map(({ x, ...o }) => o))},${c.note ? `\n    note: ${JSON.stringify(c.note)},` : ""}\n    how: ${JSON.stringify(how(c))},${c.f ? `\n    f: ${JSON.stringify(pretty(c))},` : ""}\n    calc: ${body(c)},\n  },`);
   // Names are looked up per calculator, so an input called `sum` in one does not hide the helper from another.
   const lib1 = new Set(), math1 = new Set();
   good.forEach((c) => { const b = body(c), mine = new Set([...c.in.map((i) => i.k), ...[...b.matchAll(/const (?:\{([^}]*)\}|\[([^\]]*)\]|(\w+)) =/g)].flatMap((m) => (m[1] || m[2] || m[3]).split(",").map((x) => x.trim()))]); names(b, LIB, mine).forEach((n) => lib1.add(n)); names(b, MATH, mine).forEach((n) => !LIB.includes(n) && math1.add(n)); });

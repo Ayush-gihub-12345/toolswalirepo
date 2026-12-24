@@ -15,7 +15,7 @@ import { asBlob, drawQr, saveBlob, uid } from "../utils.js";
 
 const ROOM_MS = 10 * 60 * 1000;
 
-async function api(action, body) {
+export async function api(action, body) {
   try {
     const res = await fetch("/api/qubit/room", { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", body: JSON.stringify({ action, ...body }) });
     let data = null;
@@ -25,10 +25,10 @@ async function api(action, body) {
     return { ok: false, status: 0, data: null };
   }
 }
-const roomProblem = (status) => (status === 503 ? "Sending by code is not available right now. Please try again later." : status === 429 ? "Too many tries. Wait a few minutes and try again." : status === 0 ? "Could not reach the server. Check your connection and try again." : "Something went wrong. Please try again.");
+export const roomProblem = (status) => (status === 503 ? "Sending by code is not available right now. Please try again later." : status === 429 ? "Too many tries. Wait a few minutes and try again." : status === 0 ? "Could not reach the server. Check your connection and try again." : "Something went wrong. Please try again.");
 const clock = (ms) => `${Math.floor(Math.max(0, ms) / 60000)}:${String(Math.floor((Math.max(0, ms) % 60000) / 1000)).padStart(2, "0")}`;
 
-function gathered(pc, ms = 5000) {
+export function gathered(pc, ms = 5000) {
   return new Promise((resolve) => {
     if (pc.iceGatheringState === "complete") return resolve();
     const done = () => { pc.removeEventListener("icegatheringstatechange", on); clearTimeout(timer); resolve(); };
@@ -38,7 +38,7 @@ function gathered(pc, ms = 5000) {
   });
 }
 
-function PinCard({ pin, left, joined }) {
+export function PinCard({ pin, left, joined, tip = "On the other device open this page, choose Receive files and type this code, or scan the QR code." }) {
   const qr = useRef(null);
   useEffect(() => { if (pin && qr.current) drawQr(qr.current, `qubit:${pin}`, { size: 360 }); }, [pin]);
   return (
@@ -47,7 +47,7 @@ function PinCard({ pin, left, joined }) {
         <div className="grid gap-3">
           <p className="font-mono text-5xl font-bold tracking-[0.18em] tabular-nums" data-testid="pin" aria-label={`Your code is ${pin.split("").join(" ")}`}>{pin}</p>
           <div className="flex flex-wrap items-center gap-2"><CopyButton text={pin} label="Copy code" /><span className="text-muted text-sm tabular-nums">Expires in {clock(left)}</span></div>
-          <p className="text-muted text-sm" role="status">{joined ? "A device is connecting…" : "On the other device open this page, choose Receive files and type this code, or scan the QR code."}</p>
+          <p className="text-muted text-sm" role="status">{joined ? "A device is connecting…" : tip}</p>
         </div>
         <canvas ref={qr} className="aspect-square w-[min(100%,200px)] justify-self-center rounded-xl border border-[var(--line)] [image-rendering:pixelated]" aria-label="QR code of your code" />
       </div>
