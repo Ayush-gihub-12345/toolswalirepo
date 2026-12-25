@@ -36,6 +36,7 @@ import { WEB_CAT_SEO, WEB_TOOLS_TEXT } from "./tools-sites.js";
 import { homeMeta } from "./titles.js";
 import { KIT_CAT_SEO, kitSeo } from "./kits.js";
 import { KIT_CAT_SEO2, kitSeo2 } from "./kits2.js";
+import { KIT_CAT_SEO3, kitSeo3 } from "./kits3.js";
 
 export { QT_ORIGIN };
 export const QT_NAME = "QubitTools";
@@ -56,6 +57,7 @@ export const CAT_SEO = {
   ...WEB_CAT_SEO,
   ...KIT_CAT_SEO,
   ...KIT_CAT_SEO2,
+  ...KIT_CAT_SEO3,
   "land-units": { title: "Land units: bigha, acre, katha, kanal and guntha by state", intro: "A bigha in Bihar is three times a bigha in Himachal Pradesh. Choose your state and convert bigha, biswa, katha, kanal, marla, guntha, cent and acre, measure an uneven plot, divide land into shares, or read British and American deeds." },
   "virtual-lab": { title: "Virtual lab: physics, chemistry and biology experiments online", intro: "Do the whole practical on screen. Choose your apparatus, carry out each step, read the instruments yourself, work out the result, answer viva questions and print your report." },
   moon: { title: "Moon tools: phase, moonrise, eclipses, photography and simulators", intro: "See the Moon's phase for any date, find moonrise where you live, plan a photograph, work out your weight up there, track eclipses and play with animated simulators. Positions are worked out in your browser." },
@@ -188,7 +190,7 @@ export function toolSeo(t) {
   const own = TOOL_SEO[t.id];
   if (own) return pressed(t, own);
   if (t.file) return calcSeo(t);
-  if (t.kit) return kitSeo2(t) || kitSeo(t);
+  if (t.kit) return kitSeo3(t) || kitSeo2(t) || kitSeo(t);
   // A second name of an older tool: the same steps and questions under its own name.
   if (t.like && TOOL_SEO[t.like]) return pressed(t, { ...TOOL_SEO[t.like], title: `${t.name} online` });
   return {

@@ -46,13 +46,14 @@ describe("tool search copy", () => {
 
 describe("search results", () => {
   const meta = [homeMeta(ALL_TOOLS.length), ABOUT_META, ...TOOL_CATEGORIES.map((c) => CAT_META[c.id]), ...ALL_TOOLS.map((t) => ({ title: toolTitle(t), description: toolDescription(t, toolSeo(t).steps) }))];
+  // Building the search copy for every tool takes a while now there are tens of thousands of them.
   it("say free in every title and line, and fit the space Google gives them", () => {
     for (const m of meta) {
       expect(m.title).toMatch(FREE); expect(m.description, m.title).toMatch(FREE);
       expect(m.title.length, m.title).toBeLessThanOrEqual(68); expect(m.description.length, m.description).toBeLessThanOrEqual(170); expect(m.description.length, m.title).toBeGreaterThan(50);
       expect(`${m.title} ${m.description}`).not.toMatch(/undefined|\s{2}|our server|movie/);
     }
-  });
+  }, 60000);
   it("never use one title twice", () => expect(new Set(meta.map((m) => m.title)).size).toBe(meta.length));
   it("stay serious on serious subjects", () => { for (const t of ALL_TOOLS.filter((x) => x.cat === "health")) expect(toolDescription(t, toolSeo(t).steps), t.id).not.toMatch(/your brain|fuss|get on with/i); });
 });

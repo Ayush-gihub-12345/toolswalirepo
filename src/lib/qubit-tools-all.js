@@ -4,9 +4,10 @@ import { QUBIT_TOOLS } from "./qubit-tools.js";
 import { CALC_TOOLS } from "./qubit-tools-calc.js";
 import { KIT_TOOLS } from "./qubit-tools-kits.js";
 import { KIT_TOOLS2 } from "./qubit-tools-kits2.js";
+import { KIT_TOOLS3 } from "./qubit-tools-kits3.js";
 import { ALIASES } from "./qubit-tools-alias.js";
 
-export const ALL_TOOLS = [...QUBIT_TOOLS, ...CALC_TOOLS, ...KIT_TOOLS, ...KIT_TOOLS2];
+export const ALL_TOOLS = [...QUBIT_TOOLS, ...CALC_TOOLS, ...KIT_TOOLS, ...KIT_TOOLS2, ...KIT_TOOLS3];
 const BY_ID = new Map(ALL_TOOLS.map((t) => [t.id, t]));
 export const anyTool = (id) => BY_ID.get(id) || null;
 /** The tool another address leads to: "sin-1-calculator" is the arcsine calculator. */
