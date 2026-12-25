@@ -8,9 +8,9 @@ import { targetSize, formatBytes, swapExt } from "@/lib/qubit/image-math.js";
 import { QUBIT_TOOLS, TOOL_CATEGORIES, SUB_CATEGORIES, subsIn, toolById, toolsIn, searchTools } from "@/lib/qubit-tools.js";
 
 describe("registry", () => {
-  it("has 2437 tools with unique ids in known categories", () => {
-    expect(QUBIT_TOOLS).toHaveLength(2437);
-    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(2437);
+  it("has 2645 tools with unique ids in known categories", () => {
+    expect(QUBIT_TOOLS).toHaveLength(2645);
+    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(2645);
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     for (const t of QUBIT_TOOLS) expect(cats.has(t.cat)).toBe(true);
     expect(toolsIn("pdf")).toHaveLength(25);
@@ -18,7 +18,7 @@ describe("registry", () => {
     expect(toolsIn("csv")).toHaveLength(18);
     expect(toolsIn("network")).toHaveLength(17);
     expect(toolsIn("code")).toHaveLength(1);
-    expect(toolsIn("finance")).toHaveLength(76);
+    expect(toolsIn("finance")).toHaveLength(78);
     expect(toolsIn("youtube")).toHaveLength(133);
     expect(toolsIn("gaming")).toHaveLength(71);
     expect(QUBIT_TOOLS.some((t) => /movie|tmdb|tv show/i.test(t.name))).toBe(false);
@@ -36,16 +36,19 @@ describe("registry", () => {
     expect(toolsIn("powerpoint")).toHaveLength(19);
     expect(toolsIn("files")).toHaveLength(23);
     expect(toolsIn("data")).toHaveLength(14);
-    expect(toolsIn("video")).toHaveLength(24);
+    expect(toolsIn("video")).toHaveLength(25);
     expect(toolsIn("image")).toHaveLength(33);
-    expect(toolsIn("simulators")).toHaveLength(14);
+    expect(toolsIn("simulators")).toHaveLength(34);
+    expect(toolsIn("moon")).toHaveLength(40);
+    expect(toolsIn("land-units")).toHaveLength(108);
+    expect(toolsIn("virtual-lab")).toHaveLength(20);
     expect(toolById("merge-pdf").name).toBe("Merge PDF");
     expect(toolById("nope")).toBeNull();
   });
   it("searches names, text and keywords", () => {
     expect(searchTools("merge").map((t) => t.id)).toContain("merge-pdf");
     expect(searchTools("jpeg").map((t) => t.id)).toContain("convert-image");
-    expect(searchTools("")).toHaveLength(2437);
+    expect(searchTools("")).toHaveLength(2645);
     expect(searchTools("fast.com").map((t) => t.id)).toContain("speed-test");
     expect(searchTools("nslookup").map((t) => t.id)).toContain("dns-lookup");
     expect(searchTools("zzzz")).toHaveLength(0);
@@ -428,9 +431,9 @@ describe("sub-categories", () => {
     for (const x of SUB_CATEGORIES) expect(TOOL_CATEGORIES.some((c) => c.id === x.cat), x.id).toBe(true);
     for (const t of QUBIT_TOOLS.filter((t) => t.sub)) expect(SUB_CATEGORIES.some((x) => x.id === t.sub && x.cat === t.cat), t.id).toBe(true);
   });
-  it("gathers the 14 simulators in four groups of their own", () => {
-    expect(subsIn("simulators").map((x) => x.id)).toEqual(["sim-chance", "sim-physics", "sim-money", "sim-cs"]);
-    expect(subsIn("simulators").map((x) => QUBIT_TOOLS.filter((t) => t.sub === x.id).length)).toEqual([4, 4, 3, 3]);
+  it("gathers the 34 simulators in nine groups of their own", () => {
+    expect(subsIn("simulators").map((x) => x.id)).toEqual(["sim-chance", "sim-physics", "sim-money", "sim-cs", "sim-bench-mech", "sim-bench-optics", "sim-bench-elec", "sim-bench-chem", "sim-bench-bio"]);
+    expect(subsIn("simulators").map((x) => QUBIT_TOOLS.filter((t) => t.sub === x.id).length)).toEqual([4, 4, 3, 3, 5, 4, 4, 4, 3]);
     expect(toolById("cpu-scheduling-simulator")?.cat).toBe("simulators");
   });
   it("puts all 39 probability and odds tools in one group under Statistics", () => {

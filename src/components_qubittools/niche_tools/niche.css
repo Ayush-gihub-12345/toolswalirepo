@@ -1,0 +1,28 @@
+.nx { display: grid; gap: 1.1rem; min-width: 0; }
+.nx > * { min-width: 0; }
+.nx-ask { display: grid; gap: .9rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.nx-ask > * { min-width: 0; }
+.nx-wide { grid-column: 1 / -1; }
+.nx textarea.input { min-height: 8.5rem; width: 100%; resize: vertical; padding: .7rem .9rem; line-height: 1.5; }
+.nx-checks { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.nx-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .75rem; }
+.nx-paper { overflow: auto; max-height: 46rem; border: 1px solid var(--line-strong); border-radius: .75rem; background: #fff; box-shadow: 0 14px 34px -22px rgba(0, 0, 0, .5); }
+.nx-big { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.nx-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+.nx-row > label { flex: 1 1 9rem; min-width: 0; }
+.nx-item { padding: .8rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--bg); }
+.nx-meter { height: .9rem; border-radius: 99px; overflow: hidden; background: var(--surface-2); }
+.nx-meter i { display: block; height: 100%; background: var(--tool); border-radius: 99px; transition: width .5s; }
+.nx-meter[data-bad] i { background: #dc2626; }
+.nx-cards { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+.nx-peek { min-height: 5rem; padding: .8rem; border: 2px dashed var(--line-strong); border-radius: 1rem; background: var(--bg); color: var(--fg); text-align: center; cursor: pointer; }
+.nx-peek[aria-pressed="true"] { border-style: solid; border-color: var(--tool); background: color-mix(in srgb, var(--tool) 12%, var(--bg)); }
+.nx-peek b { display: block; font-size: 1.15rem; }
+.nx-prompt { position: relative; height: 26rem; overflow: hidden; border-radius: 1rem; background: #000; color: #fff; cursor: pointer; }
+.nx-prompt:fullscreen { height: 100vh; border-radius: 0; }
+.nx-prompt > div { padding: 9rem 8% 14rem; font-weight: 600; line-height: 1.45; white-space: pre-wrap; will-change: transform; }
+.nx-prompt::after { content: ""; position: absolute; left: 0; top: 9rem; border: .7rem solid transparent; border-left-color: #facc15; }
+.nx-ruler { overflow-x: auto; border-radius: .6rem; background: #fef3c7; }
+.nx-ruler svg, .nx-bank { display: block; }
+.nx-bank { border: 2px solid var(--tool); border-radius: .6rem; background: color-mix(in srgb, var(--tool) 16%, var(--bg)); max-width: none; }
+.nx-tree { display: block; width: 100%; max-width: 30rem; margin: auto; }

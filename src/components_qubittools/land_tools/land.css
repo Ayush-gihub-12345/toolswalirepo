@@ -1,0 +1,24 @@
+.ld-grid { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); }
+.ld-grid > div { padding: .65rem .85rem; border: 1px solid var(--line-strong); border-radius: .8rem; background: var(--surface); min-width: 0; }
+.ld-grid > [data-local] { border-color: color-mix(in srgb, var(--tool) 55%, var(--line)); background: color-mix(in srgb, var(--tool) 9%, var(--surface)); }
+.ld-grid span { display: block; font-size: .75rem; color: var(--muted); font-weight: 600; }
+.ld-grid b { font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ld-note { display: flex; gap: .55rem; padding: .7rem .9rem; border-radius: .8rem; background: var(--surface-2); font-size: .875rem; }
+.ld-note svg { flex: none; margin-top: .15rem; }
+.ld-two { display: grid; gap: 1.25rem; align-items: center; margin-bottom: 1rem; }
+.ld-two > * { min-width: 0; }
+.ld-two svg { width: 100%; max-width: 19rem; margin: auto; }
+@media (min-width: 700px) { .ld-two { grid-template-columns: 19rem 1fr; } }
+.ld-bar { display: flex; height: 2.25rem; overflow: hidden; border-radius: .8rem; background: var(--surface-2); }
+.ld-bar i { transition: width .4s; }
+.ld-bars { display: grid; gap: .6rem; }
+.ld-bars > div { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto; gap: .75rem; align-items: center; font-size: .875rem; }
+.ld-bars i { height: .85rem; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.ld-bars i b { display: block; height: 100%; border-radius: 99px; background: var(--tool); animation: ld-grow .7s ease-out both; }
+.ld-bars em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .ld-bars > div { grid-template-columns: 1fr auto; } .ld-bars i { grid-column: 1 / -1; grid-row: 2; } }
+.ld-squares { display: grid; gap: 1rem; align-items: end; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); font-size: .8125rem; }
+.ld-squares > div { display: grid; align-content: end; gap: .3rem; }
+.ld-squares i { display: block; aspect-ratio: 1; border-radius: .3rem; opacity: .85; transition: width .4s; }
+@keyframes ld-grow { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .ld-bars i b { animation: none; } }

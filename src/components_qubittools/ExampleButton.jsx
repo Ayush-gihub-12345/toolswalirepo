@@ -20,7 +20,7 @@ export default function ExampleButton({ id }) {
       frame = 0; const boxes = [...p.querySelectorAll(BOX)];
       for (const b of boxes) if (b.type !== "file" && !first.has(b)) first.set(b, b.value);
       const choices = !boxes.length && [...p.querySelectorAll("[role=radiogroup],fieldset")].some((g) => g.querySelector("[role=radio],input[type=radio]") && !g.querySelector("[aria-checked=true],input:checked"));
-      setOn(!p.querySelector("[data-editor=open]") && (boxes.length > 0 || choices) && ![...p.querySelectorAll("button")].some((b) => OWN.test(b.textContent)));
+      setOn(!p.querySelector("[data-editor=open], .qm, .vl, .vx, .nx") && (boxes.length > 0 || choices) && ![...p.querySelectorAll("button")].some((b) => OWN.test(b.textContent)));
     };
     look();
     const watch = new MutationObserver(() => { frame ||= requestAnimationFrame(look); });

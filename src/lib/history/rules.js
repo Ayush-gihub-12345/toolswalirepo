@@ -3,8 +3,8 @@
 export const KEEP = 300; // calculations kept for one person
 const FIELDS = 40, VALUE = 1500, CUT = 200, ENTRY = 6000;
 
-// Tools whose boxes hold secrets, and tests where the typing is the point. A panel with a password box is left out too.
-const SKIP = /^(password|passphrase|hash-generator|jwt-)|typing-(speed-)?(test|lessons|game)|flashcards?$/;
+// Tools whose boxes hold secrets or other people's names, and tests where the typing is the point. A panel with a password box is left out too.
+const SKIP = /^(password|passphrase|hash-generator|jwt-)|typing-(speed-)?(test|lessons|game)|flashcards?$|^(wifi-card-maker|secret-santa-generator|rent-receipt-generator|teleprompter|name-badge-maker|staff-rota-maker|chore-rota-maker)$/;
 export const skipTool = (id) => SKIP.test(id);
 
 const str = (x, max) => (typeof x === "string" ? x : typeof x === "number" ? String(x) : "").replace(/\0/g, "").slice(0, max);

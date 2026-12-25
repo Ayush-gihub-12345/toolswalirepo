@@ -2,6 +2,10 @@
 // files are never uploaded. `icon` is a name from components/Icon, `tone` the card colour.
 import { MORE_TOOLS } from "./qubit-tools-more.js";
 import { SIM_TOOLS } from "./qubit-tools-sim.js";
+import { LAND_CATEGORY, LAND_SUBS, LAND_TOOLS } from "./qubit-tools-land.js";
+import { NICHE_TOOLS } from "./qubit-tools-niche.js";
+import { MOON_TOOLS, MOON_SUBS } from "./qubit-tools-moon.js";
+import { VLAB_TOOLS, VLAB_SUBS, BENCH_TOOLS, BENCH_SUBS } from "./qubit-tools-vlab.js";
 import { ASTRO_TOOLS, ASTRO_SUBS } from "./qubit-tools-astro.js";
 import { CHART_TOOLS, CHART_SUBS } from "./qubit-tools-charts.js";
 import { TAROT_TOOLS, TAROT_SUBS } from "./qubit-tools-tarot.js";
@@ -79,6 +83,9 @@ export const TOOL_CATEGORIES = [
   { id: "music", label: "Music instruments", about: "Piano, synthesizer, drum machine, guitar, chord player, scale finder and theremin" },
   { id: "css", label: "CSS tools", about: "Gradients, shadows, border radius, fluid type, unit converter, minifier and flexbox" },
   { id: "code", label: "Code", about: "Write and run code in your browser" },
+  LAND_CATEGORY,
+  { id: "virtual-lab", label: "Virtual lab", about: "Physics, chemistry and biology experiments with a lab bench, meters, readings and graphs", icon: "lightbulb", tone: "#0d9488" },
+  { id: "moon", label: "Moon tools", about: "Animated Moon phase, moonrise, eclipses, photography, gravity and simulators", icon: "moon", tone: "#4f46e5" },
   { id: "simulators", label: "Simulators", about: "Random walks, Game of Life, orbits, pendulums, investing futures and CPU, memory and sorting simulators", icon: "activity", tone: "#0891b2" },
   { id: "food-calories", label: "Food calories", about: "Calories, protein, carbs and fat by food", icon: "heart", tone: "#d97706" },
   { id: "calories-burned", label: "Calories burned", about: "Energy used by chores, sports, dance and classes", icon: "flame", tone: "#dc2626" },
@@ -161,6 +168,10 @@ export const SUB_CATEGORIES = [
   { id: "sim-physics", cat: "simulators", label: "Physics", about: "Throws, pendulums, planets and collisions", icon: "zap" },
   { id: "sim-money", cat: "simulators", label: "Money", about: "Thousands of made-up futures for investing, share prices and paying off debt", icon: "trendingUp" },
   { id: "sim-cs", cat: "simulators", label: "Computer science", about: "CPU scheduling, page replacement and disk scheduling, step by step", icon: "gauge" },
+  ...LAND_SUBS,
+  ...VLAB_SUBS,
+  ...BENCH_SUBS,
+  ...MOON_SUBS,
   ...FAITH_SUBS,
   ...LAB_SUBS,
   ...WORLD_SUBS,
@@ -561,6 +572,11 @@ export const QUBIT_TOOLS = [
   { id: "video-collage-maker", cat: "video", name: "Video collage maker", about: "Play several clips and pictures in one frame and save the result as a new video.", icon: "layers", tone: "#ea580c", keywords: "video collage grid split screen combine clips mosaic side by side record webm mp4" },
   { id: "video-crop-resize", cat: "video", name: "Video crop and resize", about: "Cut the picture to a shape and size, such as 9:16 for Shorts, and trim the length.", icon: "target", tone: "#0891b2", keywords: "video crop resize aspect ratio trim 9:16 shorts reels instagram 1080 webm mp4 reframe" },
   ...SIM_TOOLS,
+  ...NICHE_TOOLS,
+  ...LAND_TOOLS,
+  ...MOON_TOOLS,
+  ...VLAB_TOOLS,
+  ...BENCH_TOOLS,
   ...HORO_TOOLS,
   ...FAITH_TOOLS,
   ...LAB_TOOLS,

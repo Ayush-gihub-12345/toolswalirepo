@@ -1,7 +1,8 @@
 // Which little picture moves in the answer's place while a calculator "works", and the words under it.
 const KIND = new Set(["calculators", "conversion", "finance", "health", "math", "statistics"]);
 /** Calculators get the loader. Tools for files, texts, tests and lookups do not. */
-export const isCalculator = (t) => !!t.file || KIND.has(t.cat) || /calculator|estimator/i.test(`${t.id} ${t.name}`);
+// The Moon tools, and those marked live, answer as you type, so they take neither the button nor the loader.
+export const isCalculator = (t) => t.cat !== "moon" && !t.live && (!!t.file || KIND.has(t.cat) || /calculator|estimator/i.test(`${t.id} ${t.name}`));
 
 // The first line whose word is in the tool's address decides; if none is, its category does.
 const WORDS = `

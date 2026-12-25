@@ -73,12 +73,13 @@ export const HEADINGS = {
   },
   productivity: {
     timers: ["Timers and clocks", "stopwatch countdown-timer pomodoro-timer world-clock time-tracker timesheet-hours meeting-time-planner"],
-    plan: ["Plan and organise", "todo-list habit-tracker notepad kanban-board eisenhower-matrix time-block-planner weekly-time-budget focus-hours"],
+    plan: ["Plan and organise", "todo-list habit-tracker notepad kanban-board eisenhower-matrix time-block-planner weekly-time-budget focus-hours long-weekend-planner staff-rota-maker"],
     decide: ["Decide and rank", "decision-wheel decision-matrix rice-score ice-score time-value"],
-    projects: ["Projects and meetings", "meeting-cost task-estimate working-days project-deadline sprint-capacity project-progress-forecaster email-time-cost"],
+    projects: ["Projects and meetings", "meeting-cost task-estimate working-days project-deadline sprint-capacity project-progress-forecaster email-time-cost name-badge-maker"],
     words: ["Typing and speaking", "words-per-minute speaking-time"],
   },
   education: {
+    print: ["Worksheets and games to print", "maths-worksheet-maker handwriting-sheet-maker word-search-maker bingo-card-maker graph-paper-maker"],
     grades: ["Grades and GPA", "final-grade class-attendance weighted-grade letter-grade grade-curve semester-gpa-planner cumulative-gpa class-rank-percentile test-score-percentage sat-act-score percentile-rank grade-distribution-analyzer exam-difficulty-index multiple-choice-guessing"],
     study: ["Study and homework", "exam-time-per-question spaced-repetition-scheduler study-time-planner pomodoro-study-session homework-time-estimator study-break language-fluency-hours-estimator flashcard-daily-goal vocabulary-quiz-generator credit-hour-study-time semester-weeks-remaining class-schedule-conflict-checker"],
     writing: ["Essays and notes", "word-count-to-pages essay-word-count-planner citation-generator essay-typing-time-estimator lecture-note-taking-speed"],
@@ -98,7 +99,7 @@ export const HEADINGS = {
   video: {
     edit: ["Edit", "video-trimmer video-merger video-crop-resize video-speed-changer rotate-video reverse-video loop-video mute-video compress-video vertical-video-maker"],
     add: ["Add to a video", "add-text-to-video add-subtitles-to-video add-music-to-video add-logo-to-video video-filters"],
-    make: ["Record and make", "screen-recorder webcam-recorder photo-slideshow-maker audio-visualizer-video-maker video-collage-maker"],
+    make: ["Record and make", "screen-recorder webcam-recorder photo-slideshow-maker audio-visualizer-video-maker video-collage-maker teleprompter"],
     save: ["Save parts and convert", "video-to-screenshot video-to-gif video-to-audio subtitle-converter"],
   },
   calendars: {
@@ -224,8 +225,8 @@ export const HEADINGS = {
   "material-properties": { "expansion": "Heat expansion", "heating": "Heat to warm a material", "light": "Light in a material", "sound": "Sound in a material", "resistance": "Wire resistance" },
   "countdowns": { "holidays": "Holidays and special days", "months-and-seasons": "Months and seasons" },
   ecology: { "food-carbon": "Carbon footprint of food", "water-footprint": "Water footprint", footprint: "Carbon and waste", energy: "Clean energy", water: "Water", nature: "Nature" },
-  sports: { running: "Running", cycling: "Cycling", triathlon: "Swimming and triathlon", strength: "Strength", heart: "Heart rate and fitness", calories: "Calories burned", outdoor: "Outdoor and water sports", stats: "Scores and statistics" },
-  everyday: { time: "Time", dates: "Dates and countdowns", age: "Age and birthdays", home: "Home", shopping: "Shopping and prices", sizes: "Clothes and body sizes", sewing: "Sewing and crafts", reading: "Reading, screens and tests", work: "Work and shipping", fun: "Seasons, nature and fun" },
+  sports: { fixtures: ["Fixtures", "round-robin-schedule-maker"], running: "Running", cycling: "Cycling", triathlon: "Swimming and triathlon", strength: "Strength", heart: "Heart rate and fitness", calories: "Calories burned", outdoor: "Outdoor and water sports", stats: "Scores and statistics" },
+  everyday: { time: "Time", dates: ["Dates, trips and countdowns", "schengen-90-180 packing-list-maker"], age: "Age and birthdays", home: ["Home", "chore-rota-maker online-ruler"], shopping: "Shopping and prices", sizes: "Clothes and body sizes", sewing: "Sewing and crafts", reading: "Reading, screens and tests", work: "Work and shipping", fun: ["Seasons, nature and fun", "secret-santa-generator raffle-ticket-maker family-relationship-finder"] },
   health: {
     body: ["Body measurements", "blood-pressure-category-checker"],
     nutrition: "Food and energy",
@@ -292,7 +293,7 @@ export const HEADINGS = {
     distributions: "Distributions and plots",
   },
   finance: {
-    homes: ["Homes and mortgages", "mortgage amortization mortgage-calculator-uk mortgage-amortization mortgage-payoff canadian-mortgage fha-loan va-mortgage home-equity-loan heloc house-affordability down-payment refinance rent rent-vs-buy real-estate rental-property"],
+    homes: ["Homes and mortgages", "rent-receipt-generator mortgage amortization mortgage-calculator-uk mortgage-amortization mortgage-payoff canadian-mortgage fha-loan va-mortgage home-equity-loan heloc house-affordability down-payment refinance rent rent-vs-buy real-estate rental-property"],
     loans: ["Loans, cars and cards", "auto-lease lease cash-back-or-low-interest"],
     saving: ["Saving and retirement", "savings-goal compound-interest interest finance present-value future-value retirement 401k roth-ira ira rmd pension social-security annuity annuity-payout cd monte-carlo-retirement-simulator college-cost inflation budget"],
     stocks: ["Investing and shares", "investment cagr average-return mutual-fund sip roi"],
@@ -300,7 +301,7 @@ export const HEADINGS = {
     metals: "Gold, silver and coins",
     pay: ["Pay and work", "salary take-home-paycheck"],
     tax: "Tax",
-    profit: ["Prices, costs and profit", "margin commission depreciation"],
+    profit: ["Prices, costs and profit", "margin commission depreciation group-expense-settler"],
     growth: "Growth, customers and marketing",
     ratios: "Company ratios",
     value: ["Company value and cash flow", "irr payback-period"],

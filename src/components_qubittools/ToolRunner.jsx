@@ -9,6 +9,10 @@ import { CHECK_PAGES, HORO_PAGES, YEAR_PAGES } from "@/lib/qubit-tools-horoscope
 import { PANCHANG_PAGES } from "@/lib/qubit-tools-faith.js";
 import { ELEMENT_TOOLS, idsOf } from "@/lib/qubit-tools-lab.js";
 import { worldIds } from "@/lib/qubit-tools-world.js";
+import { LAND_TOOLS } from "@/lib/qubit-tools-land.js";
+import { NICHE_TOOLS } from "@/lib/qubit-tools-niche.js";
+import { MOON_TOOLS } from "@/lib/qubit-tools-moon.js";
+import { BENCH_TOOLS, VLAB_TOOLS } from "@/lib/qubit-tools-vlab.js";
 
 // While a tool's code loads: the rough shape of a tool (a work area and a button) instead of a line of text.
 const Loading = () => (
@@ -118,6 +122,11 @@ const WORLD = {
   ...same(["road-sign-quiz", "road-rules-quiz", "ramayana-quiz", "mahabharata-quiz", "bible-quiz", "world-religions-quiz"], pick(qzt, "KnowledgeQuiz")),
 };
 const TOOLS = {
+  ...same(VLAB_TOOLS.map((t) => t.id), dynamic(() => import("./vlab_tools/vlab-tools.jsx"), { ssr: false, loading: Loading })),
+  ...same(BENCH_TOOLS.map((t) => t.id), dynamic(() => import("./simulator_tools/bench-sim.jsx"), { ssr: false, loading: Loading })),
+  ...same(LAND_TOOLS.map((t) => t.id), dynamic(() => import("./land_tools/land-tools.jsx"), { ssr: false, loading: Loading })),
+  ...same(NICHE_TOOLS.map((t) => t.id), dynamic(() => import("./niche_tools/niche-tools.jsx"), { ssr: false, loading: Loading })),
+  ...same(MOON_TOOLS.map((t) => t.id), dynamic(() => import("./moon_tools/moon-tools.jsx"), { ssr: false, loading: Loading })),
   ...LAB,
   ...WORLD,
   ...Object.fromEntries(PANCHANG_PAGES.map((id) => [id, PanchangScreen])),

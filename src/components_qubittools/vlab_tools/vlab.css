@@ -1,0 +1,45 @@
+.vx { display: grid; gap: 1rem; min-width: 0; }
+.vx > * { min-width: 0; }
+.vx h2 { font-size: 1.125rem; font-weight: 800; }
+.vx h3 { font-weight: 800; }
+.vx-aim { padding: .75rem 1rem; border-radius: .9rem; border-left: 4px solid var(--tool); background: color-mix(in srgb, var(--tool) 10%, transparent); }
+.vx-aim b { margin-right: .4rem; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.vx-steps { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vx-steps li { display: flex; flex: 1 1 8rem; align-items: center; gap: .5rem; padding: .45rem .75rem; border-radius: 999px; border: 1px solid var(--line); font-size: .875rem; font-weight: 700; color: var(--muted); }
+.vx-steps li span { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--surface-2); }
+.vx-steps li[data-on] { border-color: var(--tool); color: var(--fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tool) 22%, transparent); }
+.vx-steps li[data-on] span, .vx-steps li[data-done] span { background: var(--tool); color: #fff; }
+.vx-card { display: grid; align-content: start; gap: .85rem; min-width: 0; padding: 1.1rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--surface); animation: vx-rise .35s ease-out both; }
+.vx-shelf { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.vx-shelf button[aria-pressed="true"][data-wrong] { border-color: #dc2626; background: rgba(220, 38, 38, .14); }
+.vx-shelf button { min-height: 3.75rem; padding: .5rem; border: 2px dashed var(--line-strong); border-radius: 1rem; background: var(--bg); color: var(--fg); font-weight: 700; cursor: pointer; transition: translate .15s, border-color .15s; }
+.vx-shelf button:hover { translate: 0 -3px; }
+.vx-shelf button[aria-pressed="true"] { border-style: solid; border-color: var(--tool); background: color-mix(in srgb, var(--tool) 14%, var(--bg)); box-shadow: 0 10px 22px -14px var(--tool); }
+.vx-room { display: grid; gap: 1rem; align-items: start; }
+@media (min-width: 900px) { .vx-room { grid-template-columns: minmax(0, 1fr) 22rem; } }
+.vx-bench { position: relative; overflow: hidden; border-radius: 1.25rem; padding: .5rem;
+  background: linear-gradient(rgba(148, 163, 184, .08) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(148, 163, 184, .08) 1px, transparent 1px) 0 0 / 28px 28px, radial-gradient(120% 100% at 50% 0%, #1e293b, #0b1120); }
+.vx-bench svg { display: block; width: 100%; height: auto; transition: opacity .4s; }
+.vx-bench p { position: absolute; inset: auto 0 1rem; text-align: center; color: #e2e8f0; font-weight: 700; }
+/* The bench's own meters and stopwatch would give the reading away: the student reads the instrument instead. */
+.vx-bench .sim-meter { display: none; }
+.vx-instrument { display: grid; gap: .4rem; justify-items: center; margin: 0; }
+.vx-instrument figcaption { font-size: .8125rem; font-weight: 700; }
+.vx-instrument svg { width: 100%; max-width: 20rem; height: auto; }
+.vx-digits { width: 100%; padding: .9rem; border-radius: .9rem; background: #020617; color: #4ade80; font-size: 2rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.vx-digits span { font-size: .9rem; color: #94a3b8; }
+.vx-needle { rotate: var(--a); animation: vx-swing 1.1s cubic-bezier(.3, 1.5, .5, 1); transition: rotate .5s; }
+.vx-pointer { transition: translate .5s; }
+.vx-level { height: .6rem; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.vx-level i { display: block; height: 100%; background: var(--tool); transition: width .2s; }
+.vx-note { padding: .6rem .85rem; border-radius: .75rem; background: rgba(245, 158, 11, .14); border: 1px solid rgba(245, 158, 11, .45); font-size: .875rem; font-weight: 600; }
+.vx-notes { display: grid; gap: 1rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.vx-option { min-height: 2.5rem; padding: .35rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.vx-option[data-mark="right"] { border-color: #16a34a; background: rgba(22, 163, 74, .16); font-weight: 700; }
+.vx-option[data-mark="wrong"] { border-color: #dc2626; background: rgba(220, 38, 38, .14); }
+.vx-report header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; border-bottom: 2px solid var(--fg); padding-bottom: .6rem; }
+.vx-mark b { font-size: 2.25rem; color: color-mix(in srgb, var(--tool) 75%, var(--fg)); }
+@keyframes vx-rise { from { opacity: 0; translate: 0 10px; } }
+@keyframes vx-swing { from { rotate: -120deg; } }
+@media print { body * { visibility: hidden; } .vx-report, .vx-report * { visibility: visible; } .vx-report { position: absolute; inset: 0 0 auto 0; border: 0; animation: none; } .vx-hide-print { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .vx * { animation: none !important; transition: none !important; } }
