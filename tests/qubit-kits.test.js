@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { KIT_SUBS, KIT_TOOLS } from "@/lib/qubit-tools-kits.js";
+import { kitSubs, kitTools } from "@/lib/qubit-tools-kits.js";
 import { KIT_COUNTS, KIT_TOTAL } from "@/lib/qubit-tools-kits-count.js";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
+
+const ALL_TOOLS_ = allTools();
 import { ALIASES } from "@/lib/qubit-tools-alias";
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { toolSeo } from "@/lib/qubit-seo";
@@ -19,30 +21,33 @@ import { random } from "@/lib/qubit-kits/paper.js";
 import { batches, cleanPath, numbered } from "@/lib/qubit/folder-share.js";
 import { KIT_CATEGORIES } from "@/lib/qubit-tools-kit-cats.js";
 
-const of = (kit) => KIT_TOOLS.filter((t) => t.kit === kit);
+const KIT_TOOLS_ = kitTools();
+const KIT_SUBS_ = kitSubs();
+
+const of = (kit) => KIT_TOOLS_.filter((t) => t.kit === kit);
 const sound = (text) => expect(text).not.toMatch(/NaN|undefined|Infinity/);
 
 describe("kit registry", () => {
   it("adds 9600 tools with their own addresses and names", () => {
-    expect(KIT_TOOLS).toHaveLength(9600);
-    expect(new Set(ALL_TOOLS.map((t) => t.id)).size).toBe(ALL_TOOLS.length);
-    const others = new Set(ALL_TOOLS.filter((t) => !t.kit).map((t) => t.name.toLowerCase()));
-    const names = KIT_TOOLS.map((t) => t.name.toLowerCase());
+    expect(KIT_TOOLS_).toHaveLength(9600);
+    expect(new Set(ALL_TOOLS_.map((t) => t.id)).size).toBe(ALL_TOOLS_.length);
+    const others = new Set(ALL_TOOLS_.filter((t) => !t.kit).map((t) => t.name.toLowerCase()));
+    const names = KIT_TOOLS_.map((t) => t.name.toLowerCase());
     expect(new Set(names).size).toBe(names.length);
     expect(names.filter((n) => others.has(n))).toEqual([]);
-    expect(KIT_TOOLS.filter((t) => Object.hasOwn(ALIASES, t.id)).map((t) => t.id)).toEqual([]);
+    expect(KIT_TOOLS_.filter((t) => Object.hasOwn(ALIASES, t.id)).map((t) => t.id)).toEqual([]);
   });
   it("puts them in known kinds, with counts that are up to date", () => {
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     expect(cats.size).toBe(TOOL_CATEGORIES.length);
-    for (const t of KIT_TOOLS) expect(cats.has(t.cat), t.id).toBe(true);
-    expect(KIT_TOTAL).toBe(KIT_TOOLS.length); // run node scripts/build-kits.mjs
-    for (const c of Object.keys(KIT_COUNTS)) expect(KIT_COUNTS[c], c).toBe(KIT_TOOLS.filter((t) => t.cat === c).length);
+    for (const t of KIT_TOOLS_) expect(cats.has(t.cat), t.id).toBe(true);
+    expect(KIT_TOTAL).toBe(KIT_TOOLS_.length); // run node scripts/build-kits.mjs
+    for (const c of Object.keys(KIT_COUNTS)) expect(KIT_COUNTS[c], c).toBe(KIT_TOOLS_.filter((t) => t.cat === c).length);
     for (const c of KIT_CATEGORIES) expect(KIT_COUNTS[c.id], c.id).toBeGreaterThan(0);
-    expect(new Set(KIT_SUBS.map((s) => s.id)).size).toBe(KIT_SUBS.length);
+    expect(new Set(KIT_SUBS_.map((s) => s.id)).size).toBe(KIT_SUBS_.length);
   });
   it("gives every tool a page, steps and questions", () => {
-    for (const t of KIT_TOOLS) {
+    for (const t of KIT_TOOLS_) {
       const s = toolSeo(t);
       expect(s.steps, t.id).toHaveLength(3);
       expect(s.faq.length, t.id).toBeGreaterThanOrEqual(2);

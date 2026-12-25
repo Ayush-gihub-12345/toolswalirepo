@@ -4,7 +4,7 @@
 import { isCalculator } from "../qubit/loader-scene.js";
 import { verbOf } from "../qubit/verb.js";
 import { TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
 import { calcSeo } from "./calc";
 import { QT_ORIGIN } from "./origin";
 import { DOC_SEO } from "./tools-docs";
@@ -37,6 +37,7 @@ import { homeMeta } from "./titles.js";
 import { KIT_CAT_SEO, kitSeo } from "./kits.js";
 import { KIT_CAT_SEO2, kitSeo2 } from "./kits2.js";
 import { KIT_CAT_SEO3, kitSeo3 } from "./kits3.js";
+import { KIT_CAT_SEO4, kitSeo4 } from "./kits4.js";
 
 export { QT_ORIGIN };
 export const QT_NAME = "QubitTools";
@@ -58,6 +59,7 @@ export const CAT_SEO = {
   ...KIT_CAT_SEO,
   ...KIT_CAT_SEO2,
   ...KIT_CAT_SEO3,
+  ...KIT_CAT_SEO4,
   "land-units": { title: "Land units: bigha, acre, katha, kanal and guntha by state", intro: "A bigha in Bihar is three times a bigha in Himachal Pradesh. Choose your state and convert bigha, biswa, katha, kanal, marla, guntha, cent and acre, measure an uneven plot, divide land into shares, or read British and American deeds." },
   "virtual-lab": { title: "Virtual lab: physics, chemistry and biology experiments online", intro: "Do the whole practical on screen. Choose your apparatus, carry out each step, read the instruments yourself, work out the result, answer viva questions and print your report." },
   moon: { title: "Moon tools: phase, moonrise, eclipses, photography and simulators", intro: "See the Moon's phase for any date, find moonrise where you live, plan a photograph, work out your weight up there, track eclipses and play with animated simulators. Positions are worked out in your browser." },
@@ -190,7 +192,7 @@ export function toolSeo(t) {
   const own = TOOL_SEO[t.id];
   if (own) return pressed(t, own);
   if (t.file) return calcSeo(t);
-  if (t.kit) return kitSeo3(t) || kitSeo2(t) || kitSeo(t);
+  if (t.kit) return kitSeo4(t) || kitSeo3(t) || kitSeo2(t) || kitSeo(t);
   // A second name of an older tool: the same steps and questions under its own name.
   if (t.like && TOOL_SEO[t.like]) return pressed(t, { ...TOOL_SEO[t.like], title: `${t.name} online` });
   return {
@@ -283,7 +285,7 @@ export function homeJsonLd() {
         ...SITE_REF,
         alternateName: ["Qubit Tools", "qubittools.bookqubit.com"],
         inLanguage: "en",
-        description: homeMeta(ALL_TOOLS.length).description,
+        description: homeMeta(allTools().length).description,
         publisher: ORG_REF,
       },
       {

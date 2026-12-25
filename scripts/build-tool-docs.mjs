@@ -3,14 +3,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { CAT_GROUPS } from "../src/lib/qubit-tools-groups.js";
 import { headingsIn } from "../src/lib/qubit-tools-subs.js";
-import { ALL_TOOLS } from "../src/lib/qubit-tools-all.js";
+import { allTools } from "../src/lib/qubit-tools-all.js";
 
 const EMOJI = { files: "📁", money: "💰", health: "🩺", science: "🔬", engineering: "🔧", home: "🏡", text: "📝", code: "💻", web: "🌐", media: "🎬", faith: "✨" };
 const n = (x) => x.toLocaleString("en-US");
 const safe = (s) => s.replace(/\s+/g, " ").replace(/([\\*_`<[\]])/g, "\\$1").trim();
 const cats = CAT_GROUPS.flatMap((g) => g.cats.map((c) => ({ ...c, group: g, heads: headingsIn(c.id) }))).map((c) => ({ ...c, total: c.heads.reduce((s, h) => s + h.tools.length, 0) }));
 const listed = cats.reduce((s, c) => s + c.total, 0);
-if (listed !== ALL_TOOLS.length) throw new Error(`Listed ${listed} tools, but the site has ${ALL_TOOLS.length}.`);
+if (listed !== allTools().length) throw new Error(`Listed ${listed} tools, but the site has ${allTools().length}.`);
 
 const md = ["<!-- Made by scripts/build-tool-docs.mjs. Do not edit by hand. -->", "", "# 🧰 QubitTools: all tools", "", `**${n(listed)} tools** in **${cats.length} categories**`, "", "## Contents", ""];
 for (const g of CAT_GROUPS) md.push(`**${EMOJI[g.id] || "🧰"} ${g.label}**`, "", cats.filter((c) => c.group === g).map((c) => `[${c.label}](#${c.id}) (${n(c.total)})`).join(" · "), "");

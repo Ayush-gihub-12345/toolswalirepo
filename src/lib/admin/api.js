@@ -1,5 +1,6 @@
 // What the admin pages can ask for and change. The route checks who is asking (gate.js) before any of this runs.
-import { anyTool, ALL_TOOLS } from "../qubit-tools-all";
+import { anyTool } from "../qubit-tools-all";
+import { TOOL_TOTAL } from "../qubit-tools-kits-count";
 import { THEMES } from "../theme-list";
 import { changes } from "./settings";
 import { clean, remember } from "./site";
@@ -23,7 +24,7 @@ async function status(env) {
       throw shown(/quota|rateLimit/i.test(why) ? "Today's lookups are used up. They start again at midnight Pacific time." : `Google refused the key (error ${r.status}).`);
     }),
   ]);
-  return { database, youtube, tools: ALL_TOOLS.length, copy: process.env.NEXT_PUBLIC_APP_ENV === "dev" ? "Test site" : process.env.NODE_ENV === "development" ? "This computer" : "Live site" };
+  return { database, youtube, tools: TOOL_TOTAL, copy: process.env.NEXT_PUBLIC_APP_ENV === "dev" ? "Test site" : process.env.NODE_ENV === "development" ? "This computer" : "Live site" };
 }
 
 const KEYS = ["popular", "announcement", "maintenance", "theme", "currency"];

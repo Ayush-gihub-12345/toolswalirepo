@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/Logo";
 import { THEMES, TOOL_CATEGORIES } from "@/lib/qubit-tools";
-import { ALL_TOOLS, anyTool } from "@/lib/qubit-tools-all";
+import { anyTool } from "@/lib/qubit-tools-all";
+import { TOOL_TOTAL } from "@/lib/qubit-tools-kits-count";
 
 // QubitTools' footer: who we are, then the way into every part of the site: popular tools,
 // every kind of tool, the tool sets, and the pages about QubitTools.
@@ -16,7 +17,7 @@ export default function ToolsFooter({ section, home, mainHref, site }) {
           <Link href={home} prefetch={false} className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--fg)]">
             <BrandMark app={section.id} size={34} />{section.name}
           </Link>
-          <p className="mt-3 text-sm text-[var(--muted)]">{(ALL_TOOLS.length - site.off.length).toLocaleString("en-US")} tools in {TOOL_CATEGORIES.length} categories, for PDFs, pictures, text, maths and more.</p>
+          <p className="mt-3 text-sm text-[var(--muted)]">{(TOOL_TOTAL - site.off.length).toLocaleString("en-US")} tools in {TOOL_CATEGORIES.length} categories, for PDFs, pictures, text, maths and more.</p>
           <p className="mt-3 hidden items-center gap-2 text-sm text-[var(--muted)] md:flex">
             Press <kbd className="rounded-md border border-[var(--line-strong)] bg-[var(--bg)] px-1.5 text-xs text-[var(--fg)]">/</kbd> on any page to search.
           </p>

@@ -8,12 +8,13 @@ import CategoryView from "@/components_qubittools/CategoryView";
 import JsonLd from "@/components_qubittools/JsonLd";
 import { TOOL_CATEGORIES, THEMES, themeById, toolById } from "@/lib/qubit-tools";
 import { CAT_GROUPS } from "@/lib/qubit-tools-groups";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
+import { TOOL_TOTAL } from "@/lib/qubit-tools-kits-count";
 import { siteSettings } from "@/lib/admin/site";
 import { homeJsonLd, qtUrl, shareMeta } from "@/lib/qubit-seo";
 import { homeMeta } from "@/lib/qubit-seo/titles.js";
 
-const { title: TITLE, description: DESCRIPTION } = homeMeta(ALL_TOOLS.length);
+const { title: TITLE, description: DESCRIPTION } = homeMeta(TOOL_TOTAL);
 
 // Every language copy of the hub points to the English home as its main address. A tool set (?for=) is a view of
 // the hub, so it points there too.
@@ -29,7 +30,7 @@ export default async function QubitToolsPage({ searchParams }) {
   const cat = TOOL_CATEGORIES.find((c) => c.id === sp.cat) || null;
   const theme = themeById(sp.for);
   const themeIds = theme ? theme.tools.filter((id) => toolById(id)) : null;
-  const { off } = await siteSettings(), shown = ALL_TOOLS.filter((t) => !off.includes(t.id)), count = {};
+  const { off } = await siteSettings(), shown = allTools().filter((t) => !off.includes(t.id)), count = {};
   for (const t of shown) count[t.cat] = (count[t.cat] || 0) + 1;
 
   // Kinds of tools have their own address now (/qubittools/pdf); old ?cat= links move there for good.

@@ -13,7 +13,7 @@ const GROUPS = [
   { id: "code", label: "Developer", cats: ["developer", "automation", "code", "css", "data", "utility", "network", "cyber-security", "dsa", "command-reference", "characters", "screen-sizes"] },
   { id: "web", label: "Web and SEO", cats: ["seo", "backlinks", "website-research", "rankings", "website-health", "content-marketing", "online-ads", "local-seo", "social-media", "email-marketing", "structured-data", "web-analytics", "online-store", "copywriting"] },
   { id: "media", label: "Media and games", tab: "Media", cats: ["paint", "youtube", "gaming", "audio", "audio-convert", "sfx", "music"] },
-  { id: "faith", label: "Faith and stars", tab: "Faith", cats: ["hindu", "islamic", "religions", "calendars", "panchang", "horoscopes", "astrology", "vedic-astrology", "chinese-astrology", "mayan-astrology", "numerology", "tarot", "palmistry", "vastu", "gem-astrology"] },
+  { id: "faith", label: "Faith and stars", tab: "Faith", cats: ["hindu", "islamic", "religions", "calendars", "panchang", "horoscopes", "astrology", "vedic-astrology", "chinese-astrology", "mayan-astrology", "numerology", "tarot", "palmistry", "vastu", "gem-astrology", "festival-dates", "faith-calendars", "rudraksha", "prayer-times-cities"] },
 ];
 const placed = new Set(GROUPS.flatMap((g) => g.cats));
 export const CAT_GROUPS = GROUPS.map((g, i) => ({

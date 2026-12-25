@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all.js";
+import { allTools } from "@/lib/qubit-tools-all.js";
+const ALL_TOOLS_ = allTools();
 import { isCalculator } from "@/lib/qubit/loader-scene.js";
 import { verbOf } from "@/lib/qubit/verb.js";
 import { toolSeo } from "@/lib/qubit-seo";
@@ -18,7 +19,7 @@ describe("a calculator's button", () => {
   });
   it("is told in the steps on the page, which no longer say the answer updates while typing", () => {
     let told = 0;
-    for (const t of ALL_TOOLS.filter(isCalculator)) {
+    for (const t of ALL_TOOLS_.filter(isCalculator)) {
       const text = toolSeo(t).steps.join(" ");
       expect(text, t.id).not.toMatch(/(updates|changes) as you type/);
       if (text.includes(`Press ${verbOf(t)}, or Enter in the last box`)) told++;

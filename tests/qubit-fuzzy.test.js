@@ -1,8 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { ALL_TOOLS } from "../src/lib/qubit-tools-all.js";
+import { allTools } from "../src/lib/qubit-tools-all.js";
+const ALL_TOOLS_ = allTools();
 import { distance, findTools } from "../src/lib/qubit/fuzzy.js";
 
-const find = (q, n = 8) => findTools(q, ALL_TOOLS, n), top = (q) => find(q).list[0]?.id;
+const find = (q, n = 8) => findTools(q, ALL_TOOLS_, n), top = (q) => find(q).list[0]?.id;
 describe("fuzzy search", () => {
   it("counts slips, with two swapped letters as one", () => { expect(distance("merge", "merge")).toBe(0); expect(distance("mrege", "merge")).toBe(1); expect(distance("tarrot", "tarot")).toBe(1); expect(distance("abc", "xyz", 1)).toBe(2); expect(distance("calcu", "calculator", 1, true)).toBe(0); });
   it("finds tools with a slip in the word", () => {

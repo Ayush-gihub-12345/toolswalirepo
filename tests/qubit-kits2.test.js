@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { KIT_SUBS2, KIT_TOOLS2, skipped } from "@/lib/qubit-tools-kits2.js";
+import { kitSubs2, kitTools2, skipped } from "@/lib/qubit-tools-kits2.js";
 import { KIT2_KINDS, KIT_COUNTS2, KIT_TOTAL2 } from "@/lib/qubit-tools-kits-count.js";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
+
+const ALL_TOOLS_ = allTools();
 import { ALIASES } from "@/lib/qubit-tools-alias";
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { toolSeo } from "@/lib/qubit-seo";
@@ -16,29 +18,32 @@ import { OCR_LANGS } from "@/lib/qubit-kits/ocr.js";
 import { FORM_SPECS, kbRange, sizeOf } from "@/lib/qubit-kits/sign.js";
 import { braSize, footLength, shoeSize, sisterSizes } from "@/lib/qubit-kits/sizes.js";
 
-const of = (kit) => KIT_TOOLS2.filter((t) => t.kit === kit);
+const KIT_TOOLS2_ = kitTools2();
+const KIT_SUBS2_ = kitSubs2();
+
+const of = (kit) => KIT_TOOLS2_.filter((t) => t.kit === kit);
 const sane = (v) => expect(String(v)).not.toMatch(/NaN|undefined|Infinity/);
 const near = (a, b, tol) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol);
 
 describe("second kit registry", () => {
   it("adds 10,100 tools with their own addresses and names", () => {
-    expect(KIT_TOOLS2).toHaveLength(10100);
-    expect(KIT_TOTAL2).toBe(KIT_TOOLS2.length); // run node scripts/build-kits.mjs
-    expect(new Set(ALL_TOOLS.map((t) => t.id)).size).toBe(ALL_TOOLS.length);
+    expect(KIT_TOOLS2_).toHaveLength(10100);
+    expect(KIT_TOTAL2).toBe(KIT_TOOLS2_.length); // run node scripts/build-kits.mjs
+    expect(new Set(ALL_TOOLS_.map((t) => t.id)).size).toBe(ALL_TOOLS_.length);
     // No kit tool may take a name another tool already uses. (A handful of older calculators share a name with each
     // other; that is left as it is, because their addresses and search titles still differ.)
-    const others = new Set(ALL_TOOLS.filter((t) => !t.kit).map((t) => t.name.toLowerCase()));
-    const mine = KIT_TOOLS2.map((t) => t.name.toLowerCase());
+    const others = new Set(ALL_TOOLS_.filter((t) => !t.kit).map((t) => t.name.toLowerCase()));
+    const mine = KIT_TOOLS2_.map((t) => t.name.toLowerCase());
     expect(new Set(mine).size).toBe(mine.length);
     expect(mine.filter((n) => others.has(n))).toEqual([]);
-    for (const t of KIT_TOOLS2) expect(Object.hasOwn(ALIASES, t.id), t.id).toBe(false);
+    for (const t of KIT_TOOLS2_) expect(Object.hasOwn(ALIASES, t.id), t.id).toBe(false);
   });
   it("never takes an address the calculators already answer", () => {
     expect(skipped.length).toBeGreaterThan(0);
-    for (const id of skipped) expect(KIT_TOOLS2.some((t) => t.id === id), id).toBe(false);
+    for (const id of skipped) expect(KIT_TOOLS2_.some((t) => t.id === id), id).toBe(false);
   });
   it("fits the space a search result gives", () => {
-    for (const t of KIT_TOOLS2) {
+    for (const t of KIT_TOOLS2_) {
       expect(t.name.length, t.id).toBeLessThanOrEqual(62);
       expect(t.about.length, t.id).toBeGreaterThanOrEqual(45);
       expect(t.about.length, t.id).toBeLessThanOrEqual(150);
@@ -47,18 +52,18 @@ describe("second kit registry", () => {
   });
   it("puts every tool in a known kind, with a screen and counts that match", () => {
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
-    for (const t of KIT_TOOLS2) { expect(cats.has(t.cat), t.id).toBe(true); expect(KIT2_KINDS.includes(t.kit), t.kit).toBe(true); }
-    for (const [cat, n] of Object.entries(KIT_COUNTS2)) expect(n, cat).toBe(KIT_TOOLS2.filter((t) => t.cat === cat).length);
-    expect(new Set(KIT_SUBS2.map((s) => s.id)).size).toBe(KIT_SUBS2.length);
+    for (const t of KIT_TOOLS2_) { expect(cats.has(t.cat), t.id).toBe(true); expect(KIT2_KINDS.includes(t.kit), t.kit).toBe(true); }
+    for (const [cat, n] of Object.entries(KIT_COUNTS2)) expect(n, cat).toBe(KIT_TOOLS2_.filter((t) => t.cat === cat).length);
+    expect(new Set(KIT_SUBS2_.map((s) => s.id)).size).toBe(KIT_SUBS2_.length);
   });
   it("gives every tool a page with steps and questions", () => {
-    for (const t of KIT_TOOLS2) {
+    for (const t of KIT_TOOLS2_) {
       const s = toolSeo(t);
       expect(s.steps, t.id).toHaveLength(3);
       expect(s.faq.length, t.id).toBeGreaterThanOrEqual(2);
     }
     for (const id of ["gram-to-tola-converter", "22k-gold-purity-and-hallmark", "us-ring-size-7-in-uk", "ruby-oval-carat-weight", "1-carat-round-diamond-size", "english-ocr", "wav-to-mp3", "dd-to-utm-converter", "utm-zone-43n", "epsg-4326", "hair-colour-7-1", "uk-shoe-size-8", "34c-bra-size", "ssc-photo-resize"]) {
-      expect(KIT_TOOLS2.some((t) => t.id === id), id).toBe(true);
+      expect(KIT_TOOLS2_.some((t) => t.id === id), id).toBe(true);
       expect(pageRoute(`/${id}`).rewrite, id).toBe(`/en/qubittools/${id}`);
     }
   });
@@ -72,7 +77,7 @@ describe("second kit registry", () => {
     for (const [id, g] of Object.entries(GUIDES)) { expect(g.rows.length, id).toBeGreaterThan(0); for (const [a, b] of g.rows) { expect(a, id).toBeTruthy(); expect(b, id).toBeTruthy(); } }
     // The kinds whose pages are driven by the formula table; the file-handling screens carry their own code.
     const driven = ["jewelCalc", "ringTool", "gemGuide", "hairTool", "skinTool", "beautyTool", "geoTool", "braTool"];
-    const used = KIT_TOOLS2.filter((t) => driven.includes(t.kit)).map((t) => t.p.tool);
+    const used = KIT_TOOLS2_.filter((t) => driven.includes(t.kit)).map((t) => t.p.tool);
     expect(used.length).toBeGreaterThan(100);
     for (const id of used) expect(FORMULAS[id] || GUIDES[id], id).toBeTruthy();
   });

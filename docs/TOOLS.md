@@ -2,7 +2,7 @@
 
 # 🧰 QubitTools: all tools
 
-**50,019 tools** in **174 categories**
+**51,019 tools** in **178 categories**
 
 ## Contents
 
@@ -48,7 +48,7 @@
 
 **✨ Faith and stars**
 
-[Hindu tools](#hindu) (16) · [Islamic tools](#islamic) (9) · [Other religions](#religions) (27) · [Calendars](#calendars) (9) · [Panchang](#panchang) (24) · [Horoscopes](#horoscopes) (9) · [Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (123) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113) · [Tarot](#tarot) (121) · [Palmistry](#palmistry) (22) · [Vastu and feng shui](#vastu) (5) · [Gemstone astrology](#gem-astrology) (79)
+[Hindu tools](#hindu) (16) · [Islamic tools](#islamic) (9) · [Other religions](#religions) (27) · [Calendars](#calendars) (9) · [Panchang](#panchang) (24) · [Horoscopes](#horoscopes) (9) · [Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (123) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113) · [Tarot](#tarot) (121) · [Palmistry](#palmistry) (22) · [Vastu and feng shui](#vastu) (5) · [Gemstone astrology](#gem-astrology) (79) · [Festival dates](#festival-dates) (812) · [Festival calendars](#faith-calendars) (136) · [Rudraksha](#rudraksha) (21) · [Prayer times by city](#prayer-times-cities) (31)
 
 ---
 
@@ -53689,5 +53689,1079 @@
 - Gem certificate reader
 - Gemstone price calculator
 - Gemstone ring metal weight
+
+[↑ Contents](#contents)
+
+<a id="festival-dates"></a>
+
+## Festival dates (812)
+
+### Hindu festivals
+
+- Makar Sankranti and Pongal 2024 date
+- Vasant Panchami 2024 date
+- Maha Shivaratri 2024 date
+- Holika Dahan 2024 date
+- Holi 2024 date
+- Ugadi / Gudi Padwa 2024 date
+- Rama Navami 2024 date
+- Hanuman Jayanti 2024 date
+- Akshaya Tritiya 2024 date
+- Jagannath Rath Yatra 2024 date
+- Guru Purnima 2024 date
+- Nag Panchami 2024 date
+- Raksha Bandhan 2024 date
+- Krishna Janmashtami 2024 date
+- Ganesh Chaturthi 2024 date
+- Sharad Navratri begins 2024 date
+- Dussehra 2024 date
+- Karwa Chauth 2024 date
+- Dhanteras 2024 date
+- Naraka Chaturdashi 2024 date
+- Diwali 2024 date
+- Govardhan Puja 2024 date
+- Bhai Dooj 2024 date
+- Chhath Puja 2024 date
+- Dev Uthani Ekadashi 2024 date
+- Kartik Purnima 2024 date
+- Makar Sankranti and Pongal 2025 date
+- Vasant Panchami 2025 date
+- Maha Shivaratri 2025 date
+- Holika Dahan 2025 date
+- Holi 2025 date
+- Ugadi / Gudi Padwa 2025 date
+- Rama Navami 2025 date
+- Hanuman Jayanti 2025 date
+- Akshaya Tritiya 2025 date
+- Jagannath Rath Yatra 2025 date
+- Guru Purnima 2025 date
+- Nag Panchami 2025 date
+- Raksha Bandhan 2025 date
+- Krishna Janmashtami 2025 date
+- Ganesh Chaturthi 2025 date
+- Sharad Navratri begins 2025 date
+- Dussehra 2025 date
+- Karwa Chauth 2025 date
+- Dhanteras 2025 date
+- Naraka Chaturdashi 2025 date
+- Diwali 2025 date
+- Govardhan Puja 2025 date
+- Bhai Dooj 2025 date
+- Chhath Puja 2025 date
+- Dev Uthani Ekadashi 2025 date
+- Kartik Purnima 2025 date
+- Makar Sankranti and Pongal 2026 date
+- Vasant Panchami 2026 date
+- Maha Shivaratri 2026 date
+- Holika Dahan 2026 date
+- Holi 2026 date
+- Ugadi / Gudi Padwa 2026 date
+- Rama Navami 2026 date
+- Hanuman Jayanti 2026 date
+- Akshaya Tritiya 2026 date
+- Jagannath Rath Yatra 2026 date
+- Guru Purnima 2026 date
+- Nag Panchami 2026 date
+- Raksha Bandhan 2026 date
+- Krishna Janmashtami 2026 date
+- Ganesh Chaturthi 2026 date
+- Sharad Navratri begins 2026 date
+- Dussehra 2026 date
+- Karwa Chauth 2026 date
+- Dhanteras 2026 date
+- Naraka Chaturdashi 2026 date
+- Diwali 2026 date
+- Govardhan Puja 2026 date
+- Bhai Dooj 2026 date
+- Chhath Puja 2026 date
+- Dev Uthani Ekadashi 2026 date
+- Kartik Purnima 2026 date
+- Makar Sankranti and Pongal 2027 date
+- Vasant Panchami 2027 date
+- Maha Shivaratri 2027 date
+- Holika Dahan 2027 date
+- Holi 2027 date
+- Ugadi / Gudi Padwa 2027 date
+- Rama Navami 2027 date
+- Hanuman Jayanti 2027 date
+- Akshaya Tritiya 2027 date
+- Jagannath Rath Yatra 2027 date
+- Guru Purnima 2027 date
+- Nag Panchami 2027 date
+- Raksha Bandhan 2027 date
+- Krishna Janmashtami 2027 date
+- Ganesh Chaturthi 2027 date
+- Sharad Navratri begins 2027 date
+- Dussehra 2027 date
+- Karwa Chauth 2027 date
+- Dhanteras 2027 date
+- Naraka Chaturdashi 2027 date
+- Diwali 2027 date
+- Govardhan Puja 2027 date
+- Bhai Dooj 2027 date
+- Chhath Puja 2027 date
+- Dev Uthani Ekadashi 2027 date
+- Kartik Purnima 2027 date
+- Makar Sankranti and Pongal 2028 date
+- Vasant Panchami 2028 date
+- Maha Shivaratri 2028 date
+- Holika Dahan 2028 date
+- Holi 2028 date
+- Ugadi / Gudi Padwa 2028 date
+- Rama Navami 2028 date
+- Hanuman Jayanti 2028 date
+- Akshaya Tritiya 2028 date
+- Jagannath Rath Yatra 2028 date
+- Guru Purnima 2028 date
+- Nag Panchami 2028 date
+- Raksha Bandhan 2028 date
+- Krishna Janmashtami 2028 date
+- Ganesh Chaturthi 2028 date
+- Sharad Navratri begins 2028 date
+- Dussehra 2028 date
+- Karwa Chauth 2028 date
+- Dhanteras 2028 date
+- Naraka Chaturdashi 2028 date
+- Diwali 2028 date
+- Govardhan Puja 2028 date
+- Bhai Dooj 2028 date
+- Chhath Puja 2028 date
+- Dev Uthani Ekadashi 2028 date
+- Kartik Purnima 2028 date
+- Makar Sankranti and Pongal 2029 date
+- Vasant Panchami 2029 date
+- Maha Shivaratri 2029 date
+- Holika Dahan 2029 date
+- Holi 2029 date
+- Ugadi / Gudi Padwa 2029 date
+- Rama Navami 2029 date
+- Hanuman Jayanti 2029 date
+- Akshaya Tritiya 2029 date
+- Jagannath Rath Yatra 2029 date
+- Guru Purnima 2029 date
+- Nag Panchami 2029 date
+- Raksha Bandhan 2029 date
+- Krishna Janmashtami 2029 date
+- Ganesh Chaturthi 2029 date
+- Sharad Navratri begins 2029 date
+- Dussehra 2029 date
+- Karwa Chauth 2029 date
+- Dhanteras 2029 date
+- Naraka Chaturdashi 2029 date
+- Diwali 2029 date
+- Govardhan Puja 2029 date
+- Bhai Dooj 2029 date
+- Chhath Puja 2029 date
+- Dev Uthani Ekadashi 2029 date
+- Kartik Purnima 2029 date
+- Makar Sankranti and Pongal 2030 date
+- Vasant Panchami 2030 date
+- Maha Shivaratri 2030 date
+- Holika Dahan 2030 date
+- Holi 2030 date
+- Ugadi / Gudi Padwa 2030 date
+- Rama Navami 2030 date
+- Hanuman Jayanti 2030 date
+- Akshaya Tritiya 2030 date
+- Jagannath Rath Yatra 2030 date
+- Guru Purnima 2030 date
+- Nag Panchami 2030 date
+- Raksha Bandhan 2030 date
+- Krishna Janmashtami 2030 date
+- Ganesh Chaturthi 2030 date
+- Sharad Navratri begins 2030 date
+- Dussehra 2030 date
+- Karwa Chauth 2030 date
+- Dhanteras 2030 date
+- Naraka Chaturdashi 2030 date
+- Diwali 2030 date
+- Govardhan Puja 2030 date
+- Bhai Dooj 2030 date
+- Chhath Puja 2030 date
+- Dev Uthani Ekadashi 2030 date
+- Kartik Purnima 2030 date
+- Makar Sankranti and Pongal 2031 date
+- Vasant Panchami 2031 date
+- Maha Shivaratri 2031 date
+- Holika Dahan 2031 date
+- Holi 2031 date
+- Ugadi / Gudi Padwa 2031 date
+- Rama Navami 2031 date
+- Hanuman Jayanti 2031 date
+- Akshaya Tritiya 2031 date
+- Jagannath Rath Yatra 2031 date
+- Guru Purnima 2031 date
+- Nag Panchami 2031 date
+- Raksha Bandhan 2031 date
+- Krishna Janmashtami 2031 date
+- Ganesh Chaturthi 2031 date
+- Sharad Navratri begins 2031 date
+- Dussehra 2031 date
+- Karwa Chauth 2031 date
+- Dhanteras 2031 date
+- Naraka Chaturdashi 2031 date
+- Diwali 2031 date
+- Govardhan Puja 2031 date
+- Bhai Dooj 2031 date
+- Chhath Puja 2031 date
+- Dev Uthani Ekadashi 2031 date
+- Kartik Purnima 2031 date
+- Makar Sankranti and Pongal 2032 date
+- Vasant Panchami 2032 date
+- Maha Shivaratri 2032 date
+- Holika Dahan 2032 date
+- Holi 2032 date
+- Ugadi / Gudi Padwa 2032 date
+- Rama Navami 2032 date
+- Hanuman Jayanti 2032 date
+- Akshaya Tritiya 2032 date
+- Jagannath Rath Yatra 2032 date
+- Guru Purnima 2032 date
+- Nag Panchami 2032 date
+- Raksha Bandhan 2032 date
+- Krishna Janmashtami 2032 date
+- Ganesh Chaturthi 2032 date
+- Sharad Navratri begins 2032 date
+- Dussehra 2032 date
+- Karwa Chauth 2032 date
+- Dhanteras 2032 date
+- Naraka Chaturdashi 2032 date
+- Diwali 2032 date
+- Govardhan Puja 2032 date
+- Bhai Dooj 2032 date
+- Chhath Puja 2032 date
+- Dev Uthani Ekadashi 2032 date
+- Kartik Purnima 2032 date
+- Makar Sankranti and Pongal 2033 date
+- Vasant Panchami 2033 date
+- Maha Shivaratri 2033 date
+- Holika Dahan 2033 date
+- Holi 2033 date
+- Ugadi / Gudi Padwa 2033 date
+- Rama Navami 2033 date
+- Hanuman Jayanti 2033 date
+- Akshaya Tritiya 2033 date
+- Jagannath Rath Yatra 2033 date
+- Guru Purnima 2033 date
+- Nag Panchami 2033 date
+- Raksha Bandhan 2033 date
+- Krishna Janmashtami 2033 date
+- Ganesh Chaturthi 2033 date
+- Sharad Navratri begins 2033 date
+- Dussehra 2033 date
+- Karwa Chauth 2033 date
+- Dhanteras 2033 date
+- Naraka Chaturdashi 2033 date
+- Diwali 2033 date
+- Govardhan Puja 2033 date
+- Bhai Dooj 2033 date
+- Chhath Puja 2033 date
+- Dev Uthani Ekadashi 2033 date
+- Kartik Purnima 2033 date
+- Makar Sankranti and Pongal 2034 date
+- Vasant Panchami 2034 date
+- Maha Shivaratri 2034 date
+- Holika Dahan 2034 date
+- Holi 2034 date
+- Ugadi / Gudi Padwa 2034 date
+- Rama Navami 2034 date
+- Hanuman Jayanti 2034 date
+- Akshaya Tritiya 2034 date
+- Jagannath Rath Yatra 2034 date
+- Guru Purnima 2034 date
+- Nag Panchami 2034 date
+- Raksha Bandhan 2034 date
+- Krishna Janmashtami 2034 date
+- Ganesh Chaturthi 2034 date
+- Sharad Navratri begins 2034 date
+- Dussehra 2034 date
+- Karwa Chauth 2034 date
+- Dhanteras 2034 date
+- Naraka Chaturdashi 2034 date
+- Diwali 2034 date
+- Govardhan Puja 2034 date
+- Bhai Dooj 2034 date
+- Chhath Puja 2034 date
+- Dev Uthani Ekadashi 2034 date
+- Kartik Purnima 2034 date
+- Makar Sankranti and Pongal 2035 date
+- Vasant Panchami 2035 date
+- Maha Shivaratri 2035 date
+- Holika Dahan 2035 date
+- Holi 2035 date
+- Ugadi / Gudi Padwa 2035 date
+- Rama Navami 2035 date
+- Hanuman Jayanti 2035 date
+- Akshaya Tritiya 2035 date
+- Jagannath Rath Yatra 2035 date
+- Guru Purnima 2035 date
+- Nag Panchami 2035 date
+- Raksha Bandhan 2035 date
+- Krishna Janmashtami 2035 date
+- Ganesh Chaturthi 2035 date
+- Sharad Navratri begins 2035 date
+- Dussehra 2035 date
+- Karwa Chauth 2035 date
+- Dhanteras 2035 date
+- Naraka Chaturdashi 2035 date
+- Diwali 2035 date
+- Govardhan Puja 2035 date
+- Bhai Dooj 2035 date
+- Chhath Puja 2035 date
+- Dev Uthani Ekadashi 2035 date
+- Kartik Purnima 2035 date
+
+### Muslim festivals
+
+- First day of Ramadan 2024 date
+- Laylat al-Qadr 2024 date
+- Eid al-Fitr 2024 date
+- Day of Arafah 2024 date
+- Eid al-Adha 2024 date
+- Islamic New Year 2024 date
+- Day of Ashura 2024 date
+- Mawlid 2024 date
+- Isra and Mi'raj 2024 date
+- Mid-Sha'ban 2024 date
+- First day of Ramadan 2025 date
+- Laylat al-Qadr 2025 date
+- Eid al-Fitr 2025 date
+- Day of Arafah 2025 date
+- Eid al-Adha 2025 date
+- Islamic New Year 2025 date
+- Day of Ashura 2025 date
+- Mawlid 2025 date
+- Isra and Mi'raj 2025 date
+- Mid-Sha'ban 2025 date
+- First day of Ramadan 2026 date
+- Laylat al-Qadr 2026 date
+- Eid al-Fitr 2026 date
+- Day of Arafah 2026 date
+- Eid al-Adha 2026 date
+- Islamic New Year 2026 date
+- Day of Ashura 2026 date
+- Mawlid 2026 date
+- Isra and Mi'raj 2026 date
+- Mid-Sha'ban 2026 date
+- First day of Ramadan 2027 date
+- Laylat al-Qadr 2027 date
+- Eid al-Fitr 2027 date
+- Day of Arafah 2027 date
+- Eid al-Adha 2027 date
+- Islamic New Year 2027 date
+- Day of Ashura 2027 date
+- Mawlid 2027 date
+- Isra and Mi'raj 2027 date
+- Mid-Sha'ban 2027 date
+- First day of Ramadan 2028 date
+- Laylat al-Qadr 2028 date
+- Eid al-Fitr 2028 date
+- Day of Arafah 2028 date
+- Eid al-Adha 2028 date
+- Islamic New Year 2028 date
+- Day of Ashura 2028 date
+- Mawlid 2028 date
+- Isra and Mi'raj 2028 date
+- Mid-Sha'ban 2028 date
+- First day of Ramadan 2029 date
+- Laylat al-Qadr 2029 date
+- Eid al-Fitr 2029 date
+- Day of Arafah 2029 date
+- Eid al-Adha 2029 date
+- Islamic New Year 2029 date
+- Day of Ashura 2029 date
+- Mawlid 2029 date
+- Isra and Mi'raj 2029 date
+- Mid-Sha'ban 2029 date
+- First day of Ramadan 2030 date
+- Laylat al-Qadr 2030 date
+- Eid al-Fitr 2030 date
+- Day of Arafah 2030 date
+- Eid al-Adha 2030 date
+- Islamic New Year 2030 date
+- Day of Ashura 2030 date
+- Mawlid 2030 date
+- Isra and Mi'raj 2030 date
+- Mid-Sha'ban 2030 date
+- First day of Ramadan 2031 date
+- Laylat al-Qadr 2031 date
+- Eid al-Fitr 2031 date
+- Day of Arafah 2031 date
+- Eid al-Adha 2031 date
+- Islamic New Year 2031 date
+- Day of Ashura 2031 date
+- Mawlid 2031 date
+- Isra and Mi'raj 2031 date
+- Mid-Sha'ban 2031 date
+- First day of Ramadan 2032 date
+- Laylat al-Qadr 2032 date
+- Eid al-Fitr 2032 date
+- Day of Arafah 2032 date
+- Eid al-Adha 2032 date
+- Islamic New Year 2032 date
+- Day of Ashura 2032 date
+- Mawlid 2032 date
+- Isra and Mi'raj 2032 date
+- Mid-Sha'ban 2032 date
+- First day of Ramadan 2033 date
+- Laylat al-Qadr 2033 date
+- Eid al-Fitr 2033 date
+- Day of Arafah 2033 date
+- Eid al-Adha 2033 date
+- Islamic New Year 2033 date
+- Day of Ashura 2033 date
+- Mawlid 2033 date
+- Isra and Mi'raj 2033 date
+- Mid-Sha'ban 2033 date
+- First day of Ramadan 2034 date
+- Laylat al-Qadr 2034 date
+- Eid al-Fitr 2034 date
+- Day of Arafah 2034 date
+- Eid al-Adha 2034 date
+- Islamic New Year 2034 date
+- Day of Ashura 2034 date
+- Mawlid 2034 date
+- Isra and Mi'raj 2034 date
+- Mid-Sha'ban 2034 date
+- First day of Ramadan 2035 date
+- Laylat al-Qadr 2035 date
+- Eid al-Fitr 2035 date
+- Day of Arafah 2035 date
+- Eid al-Adha 2035 date
+- Islamic New Year 2035 date
+- Day of Ashura 2035 date
+- Mawlid 2035 date
+- Isra and Mi'raj 2035 date
+- Mid-Sha'ban 2035 date
+
+### Christian festivals
+
+- Ash Wednesday 2024 date
+- Good Friday 2024 date
+- Easter Sunday 2024 date
+- Orthodox Easter 2024 date
+- Pentecost 2024 date
+- Christmas Day 2024 date
+- Ash Wednesday 2025 date
+- Good Friday 2025 date
+- Easter Sunday 2025 date
+- Orthodox Easter 2025 date
+- Pentecost 2025 date
+- Christmas Day 2025 date
+- Ash Wednesday 2026 date
+- Good Friday 2026 date
+- Easter Sunday 2026 date
+- Orthodox Easter 2026 date
+- Pentecost 2026 date
+- Christmas Day 2026 date
+- Ash Wednesday 2027 date
+- Good Friday 2027 date
+- Easter Sunday 2027 date
+- Orthodox Easter 2027 date
+- Pentecost 2027 date
+- Christmas Day 2027 date
+- Ash Wednesday 2028 date
+- Good Friday 2028 date
+- Easter Sunday 2028 date
+- Orthodox Easter 2028 date
+- Pentecost 2028 date
+- Christmas Day 2028 date
+- Ash Wednesday 2029 date
+- Good Friday 2029 date
+- Easter Sunday 2029 date
+- Orthodox Easter 2029 date
+- Pentecost 2029 date
+- Christmas Day 2029 date
+- Ash Wednesday 2030 date
+- Good Friday 2030 date
+- Easter Sunday 2030 date
+- Orthodox Easter 2030 date
+- Pentecost 2030 date
+- Christmas Day 2030 date
+- Ash Wednesday 2031 date
+- Good Friday 2031 date
+- Easter Sunday 2031 date
+- Orthodox Easter 2031 date
+- Pentecost 2031 date
+- Christmas Day 2031 date
+- Ash Wednesday 2032 date
+- Good Friday 2032 date
+- Easter Sunday 2032 date
+- Orthodox Easter 2032 date
+- Pentecost 2032 date
+- Christmas Day 2032 date
+- Ash Wednesday 2033 date
+- Good Friday 2033 date
+- Easter Sunday 2033 date
+- Orthodox Easter 2033 date
+- Pentecost 2033 date
+- Christmas Day 2033 date
+- Ash Wednesday 2034 date
+- Good Friday 2034 date
+- Easter Sunday 2034 date
+- Orthodox Easter 2034 date
+- Pentecost 2034 date
+- Christmas Day 2034 date
+- Ash Wednesday 2035 date
+- Good Friday 2035 date
+- Easter Sunday 2035 date
+- Orthodox Easter 2035 date
+- Pentecost 2035 date
+- Christmas Day 2035 date
+
+### Sikh festivals
+
+- Birthday of Guru Gobind Singh 2024 date
+- Hola Mohalla 2024 date
+- Sikh new year 2024 date
+- Vaisakhi, birth of the Khalsa 2024 date
+- Martyrdom of Guru Arjan Dev 2024 date
+- Bandi Chhor Divas 2024 date
+- Guru Nanak Jayanti 2024 date
+- Martyrdom of Guru Tegh Bahadur 2024 date
+- Birthday of Guru Gobind Singh 2025 date
+- Hola Mohalla 2025 date
+- Sikh new year 2025 date
+- Vaisakhi, birth of the Khalsa 2025 date
+- Martyrdom of Guru Arjan Dev 2025 date
+- Bandi Chhor Divas 2025 date
+- Guru Nanak Jayanti 2025 date
+- Martyrdom of Guru Tegh Bahadur 2025 date
+- Birthday of Guru Gobind Singh 2026 date
+- Hola Mohalla 2026 date
+- Sikh new year 2026 date
+- Vaisakhi, birth of the Khalsa 2026 date
+- Martyrdom of Guru Arjan Dev 2026 date
+- Bandi Chhor Divas 2026 date
+- Guru Nanak Jayanti 2026 date
+- Martyrdom of Guru Tegh Bahadur 2026 date
+- Birthday of Guru Gobind Singh 2027 date
+- Hola Mohalla 2027 date
+- Sikh new year 2027 date
+- Vaisakhi, birth of the Khalsa 2027 date
+- Martyrdom of Guru Arjan Dev 2027 date
+- Bandi Chhor Divas 2027 date
+- Guru Nanak Jayanti 2027 date
+- Martyrdom of Guru Tegh Bahadur 2027 date
+- Birthday of Guru Gobind Singh 2028 date
+- Hola Mohalla 2028 date
+- Sikh new year 2028 date
+- Vaisakhi, birth of the Khalsa 2028 date
+- Martyrdom of Guru Arjan Dev 2028 date
+- Bandi Chhor Divas 2028 date
+- Guru Nanak Jayanti 2028 date
+- Martyrdom of Guru Tegh Bahadur 2028 date
+- Birthday of Guru Gobind Singh 2029 date
+- Hola Mohalla 2029 date
+- Sikh new year 2029 date
+- Vaisakhi, birth of the Khalsa 2029 date
+- Martyrdom of Guru Arjan Dev 2029 date
+- Bandi Chhor Divas 2029 date
+- Guru Nanak Jayanti 2029 date
+- Martyrdom of Guru Tegh Bahadur 2029 date
+- Birthday of Guru Gobind Singh 2030 date
+- Hola Mohalla 2030 date
+- Sikh new year 2030 date
+- Vaisakhi, birth of the Khalsa 2030 date
+- Martyrdom of Guru Arjan Dev 2030 date
+- Bandi Chhor Divas 2030 date
+- Guru Nanak Jayanti 2030 date
+- Martyrdom of Guru Tegh Bahadur 2030 date
+- Birthday of Guru Gobind Singh 2031 date
+- Hola Mohalla 2031 date
+- Sikh new year 2031 date
+- Vaisakhi, birth of the Khalsa 2031 date
+- Martyrdom of Guru Arjan Dev 2031 date
+- Bandi Chhor Divas 2031 date
+- Guru Nanak Jayanti 2031 date
+- Martyrdom of Guru Tegh Bahadur 2031 date
+- Birthday of Guru Gobind Singh 2032 date
+- Hola Mohalla 2032 date
+- Sikh new year 2032 date
+- Vaisakhi, birth of the Khalsa 2032 date
+- Martyrdom of Guru Arjan Dev 2032 date
+- Bandi Chhor Divas 2032 date
+- Guru Nanak Jayanti 2032 date
+- Martyrdom of Guru Tegh Bahadur 2032 date
+- Birthday of Guru Gobind Singh 2033 date
+- Hola Mohalla 2033 date
+- Sikh new year 2033 date
+- Vaisakhi, birth of the Khalsa 2033 date
+- Martyrdom of Guru Arjan Dev 2033 date
+- Bandi Chhor Divas 2033 date
+- Guru Nanak Jayanti 2033 date
+- Martyrdom of Guru Tegh Bahadur 2033 date
+- Birthday of Guru Gobind Singh 2034 date
+- Hola Mohalla 2034 date
+- Sikh new year 2034 date
+- Vaisakhi, birth of the Khalsa 2034 date
+- Martyrdom of Guru Arjan Dev 2034 date
+- Bandi Chhor Divas 2034 date
+- Guru Nanak Jayanti 2034 date
+- Martyrdom of Guru Tegh Bahadur 2034 date
+- Birthday of Guru Gobind Singh 2035 date
+- Hola Mohalla 2035 date
+- Sikh new year 2035 date
+- Vaisakhi, birth of the Khalsa 2035 date
+- Martyrdom of Guru Arjan Dev 2035 date
+- Bandi Chhor Divas 2035 date
+- Guru Nanak Jayanti 2035 date
+- Martyrdom of Guru Tegh Bahadur 2035 date
+
+### Jewish festivals
+
+- Purim 2024 date
+- Passover begins 2024 date
+- Shavuot 2024 date
+- Tisha B'Av 2024 date
+- Rosh Hashanah 2024 date
+- Yom Kippur 2024 date
+- Sukkot begins 2024 date
+- Hanukkah begins 2024 date
+- Purim 2025 date
+- Passover begins 2025 date
+- Shavuot 2025 date
+- Tisha B'Av 2025 date
+- Rosh Hashanah 2025 date
+- Yom Kippur 2025 date
+- Sukkot begins 2025 date
+- Hanukkah begins 2025 date
+- Purim 2026 date
+- Passover begins 2026 date
+- Shavuot 2026 date
+- Tisha B'Av 2026 date
+- Rosh Hashanah 2026 date
+- Yom Kippur 2026 date
+- Sukkot begins 2026 date
+- Hanukkah begins 2026 date
+- Purim 2027 date
+- Passover begins 2027 date
+- Shavuot 2027 date
+- Tisha B'Av 2027 date
+- Rosh Hashanah 2027 date
+- Yom Kippur 2027 date
+- Sukkot begins 2027 date
+- Hanukkah begins 2027 date
+- Purim 2028 date
+- Passover begins 2028 date
+- Shavuot 2028 date
+- Tisha B'Av 2028 date
+- Rosh Hashanah 2028 date
+- Yom Kippur 2028 date
+- Sukkot begins 2028 date
+- Hanukkah begins 2028 date
+- Purim 2029 date
+- Passover begins 2029 date
+- Shavuot 2029 date
+- Tisha B'Av 2029 date
+- Rosh Hashanah 2029 date
+- Yom Kippur 2029 date
+- Sukkot begins 2029 date
+- Hanukkah begins 2029 date
+- Purim 2030 date
+- Passover begins 2030 date
+- Shavuot 2030 date
+- Tisha B'Av 2030 date
+- Rosh Hashanah 2030 date
+- Yom Kippur 2030 date
+- Sukkot begins 2030 date
+- Hanukkah begins 2030 date
+- Purim 2031 date
+- Passover begins 2031 date
+- Shavuot 2031 date
+- Tisha B'Av 2031 date
+- Rosh Hashanah 2031 date
+- Yom Kippur 2031 date
+- Sukkot begins 2031 date
+- Hanukkah begins 2031 date
+- Purim 2032 date
+- Passover begins 2032 date
+- Shavuot 2032 date
+- Tisha B'Av 2032 date
+- Rosh Hashanah 2032 date
+- Yom Kippur 2032 date
+- Sukkot begins 2032 date
+- Hanukkah begins 2032 date
+- Purim 2033 date
+- Passover begins 2033 date
+- Shavuot 2033 date
+- Tisha B'Av 2033 date
+- Rosh Hashanah 2033 date
+- Yom Kippur 2033 date
+- Sukkot begins 2033 date
+- Hanukkah begins 2033 date
+- Purim 2034 date
+- Passover begins 2034 date
+- Shavuot 2034 date
+- Tisha B'Av 2034 date
+- Rosh Hashanah 2034 date
+- Yom Kippur 2034 date
+- Sukkot begins 2034 date
+- Hanukkah begins 2034 date
+- Purim 2035 date
+- Passover begins 2035 date
+- Shavuot 2035 date
+- Tisha B'Av 2035 date
+- Rosh Hashanah 2035 date
+- Yom Kippur 2035 date
+- Sukkot begins 2035 date
+- Hanukkah begins 2035 date
+
+### Jain festivals
+
+- Mahavir Jayanti 2024 date
+- Samvatsari 2024 date
+- Anant Chaturdashi 2024 date
+- Mahavira Nirvana 2024 date
+- Gyan Panchami 2024 date
+- Maun Ekadashi 2024 date
+- Mahavir Jayanti 2025 date
+- Samvatsari 2025 date
+- Anant Chaturdashi 2025 date
+- Mahavira Nirvana 2025 date
+- Gyan Panchami 2025 date
+- Maun Ekadashi 2025 date
+- Mahavir Jayanti 2026 date
+- Samvatsari 2026 date
+- Anant Chaturdashi 2026 date
+- Mahavira Nirvana 2026 date
+- Gyan Panchami 2026 date
+- Maun Ekadashi 2026 date
+- Mahavir Jayanti 2027 date
+- Samvatsari 2027 date
+- Anant Chaturdashi 2027 date
+- Mahavira Nirvana 2027 date
+- Gyan Panchami 2027 date
+- Maun Ekadashi 2027 date
+- Mahavir Jayanti 2028 date
+- Samvatsari 2028 date
+- Anant Chaturdashi 2028 date
+- Mahavira Nirvana 2028 date
+- Gyan Panchami 2028 date
+- Maun Ekadashi 2028 date
+- Mahavir Jayanti 2029 date
+- Samvatsari 2029 date
+- Anant Chaturdashi 2029 date
+- Mahavira Nirvana 2029 date
+- Gyan Panchami 2029 date
+- Maun Ekadashi 2029 date
+- Mahavir Jayanti 2030 date
+- Samvatsari 2030 date
+- Anant Chaturdashi 2030 date
+- Mahavira Nirvana 2030 date
+- Gyan Panchami 2030 date
+- Maun Ekadashi 2030 date
+- Mahavir Jayanti 2031 date
+- Samvatsari 2031 date
+- Anant Chaturdashi 2031 date
+- Mahavira Nirvana 2031 date
+- Gyan Panchami 2031 date
+- Maun Ekadashi 2031 date
+- Mahavir Jayanti 2032 date
+- Samvatsari 2032 date
+- Anant Chaturdashi 2032 date
+- Mahavira Nirvana 2032 date
+- Gyan Panchami 2032 date
+- Maun Ekadashi 2032 date
+- Mahavir Jayanti 2033 date
+- Samvatsari 2033 date
+- Anant Chaturdashi 2033 date
+- Mahavira Nirvana 2033 date
+- Gyan Panchami 2033 date
+- Maun Ekadashi 2033 date
+- Mahavir Jayanti 2034 date
+- Samvatsari 2034 date
+- Anant Chaturdashi 2034 date
+- Mahavira Nirvana 2034 date
+- Gyan Panchami 2034 date
+- Maun Ekadashi 2034 date
+- Mahavir Jayanti 2035 date
+- Samvatsari 2035 date
+- Anant Chaturdashi 2035 date
+- Mahavira Nirvana 2035 date
+- Gyan Panchami 2035 date
+- Maun Ekadashi 2035 date
+
+### Buddhist festivals
+
+- Buddha Purnima 2024 date
+- Bodhi Day 2024 date
+- Buddha Purnima 2025 date
+- Bodhi Day 2025 date
+- Buddha Purnima 2026 date
+- Bodhi Day 2026 date
+- Buddha Purnima 2027 date
+- Bodhi Day 2027 date
+- Buddha Purnima 2028 date
+- Bodhi Day 2028 date
+- Buddha Purnima 2029 date
+- Bodhi Day 2029 date
+- Buddha Purnima 2030 date
+- Bodhi Day 2030 date
+- Buddha Purnima 2031 date
+- Bodhi Day 2031 date
+- Buddha Purnima 2032 date
+- Bodhi Day 2032 date
+- Buddha Purnima 2033 date
+- Bodhi Day 2033 date
+- Buddha Purnima 2034 date
+- Bodhi Day 2034 date
+
+### Parsi and Baha'i festivals
+
+- Navroz 2024 date
+- Parsi New Year 2024 date
+- Navroz 2025 date
+- Parsi New Year 2025 date
+- Navroz 2026 date
+- Parsi New Year 2026 date
+- Navroz 2027 date
+- Parsi New Year 2027 date
+- Navroz 2028 date
+- Parsi New Year 2028 date
+- Navroz 2029 date
+- Parsi New Year 2029 date
+- Navroz 2030 date
+- Parsi New Year 2030 date
+- Navroz 2031 date
+- Parsi New Year 2031 date
+- Navroz 2032 date
+- Parsi New Year 2032 date
+- Navroz 2033 date
+- Parsi New Year 2033 date
+- Navroz 2034 date
+- Parsi New Year 2034 date
+
+[↑ Contents](#contents)
+
+<a id="faith-calendars"></a>
+
+## Festival calendars (136)
+
+### Hindu festivals
+
+- Hindu festivals in 2024
+- Hindu festivals in 2025
+- Hindu festivals in 2026
+- Hindu festivals in 2027
+- Hindu festivals in 2028
+- Hindu festivals in 2029
+- Hindu festivals in 2030
+- Hindu festivals in 2031
+- Hindu festivals in 2032
+- Hindu festivals in 2033
+- Hindu festivals in 2034
+- Hindu festivals in 2035
+- Hindu festivals in 2036
+- Hindu festivals in 2037
+- Hindu festivals in 2038
+- Hindu festivals in 2039
+- Hindu festivals in 2040
+
+### Muslim festivals
+
+- Muslim festivals in 2024
+- Muslim festivals in 2025
+- Muslim festivals in 2026
+- Muslim festivals in 2027
+- Muslim festivals in 2028
+- Muslim festivals in 2029
+- Muslim festivals in 2030
+- Muslim festivals in 2031
+- Muslim festivals in 2032
+- Muslim festivals in 2033
+- Muslim festivals in 2034
+- Muslim festivals in 2035
+- Muslim festivals in 2036
+- Muslim festivals in 2037
+- Muslim festivals in 2038
+- Muslim festivals in 2039
+- Muslim festivals in 2040
+
+### Christian festivals
+
+- Christian festivals in 2024
+- Christian festivals in 2025
+- Christian festivals in 2026
+- Christian festivals in 2027
+- Christian festivals in 2028
+- Christian festivals in 2029
+- Christian festivals in 2030
+- Christian festivals in 2031
+- Christian festivals in 2032
+- Christian festivals in 2033
+- Christian festivals in 2034
+- Christian festivals in 2035
+- Christian festivals in 2036
+- Christian festivals in 2037
+- Christian festivals in 2038
+- Christian festivals in 2039
+- Christian festivals in 2040
+
+### Sikh festivals
+
+- Sikh festivals in 2024
+- Sikh festivals in 2025
+- Sikh festivals in 2026
+- Sikh festivals in 2027
+- Sikh festivals in 2028
+- Sikh festivals in 2029
+- Sikh festivals in 2030
+- Sikh festivals in 2031
+- Sikh festivals in 2032
+- Sikh festivals in 2033
+- Sikh festivals in 2034
+- Sikh festivals in 2035
+- Sikh festivals in 2036
+- Sikh festivals in 2037
+- Sikh festivals in 2038
+- Sikh festivals in 2039
+- Sikh festivals in 2040
+
+### Jewish festivals
+
+- Jewish festivals in 2024
+- Jewish festivals in 2025
+- Jewish festivals in 2026
+- Jewish festivals in 2027
+- Jewish festivals in 2028
+- Jewish festivals in 2029
+- Jewish festivals in 2030
+- Jewish festivals in 2031
+- Jewish festivals in 2032
+- Jewish festivals in 2033
+- Jewish festivals in 2034
+- Jewish festivals in 2035
+- Jewish festivals in 2036
+- Jewish festivals in 2037
+- Jewish festivals in 2038
+- Jewish festivals in 2039
+- Jewish festivals in 2040
+
+### Jain festivals
+
+- Jain festivals in 2024
+- Jain festivals in 2025
+- Jain festivals in 2026
+- Jain festivals in 2027
+- Jain festivals in 2028
+- Jain festivals in 2029
+- Jain festivals in 2030
+- Jain festivals in 2031
+- Jain festivals in 2032
+- Jain festivals in 2033
+- Jain festivals in 2034
+- Jain festivals in 2035
+- Jain festivals in 2036
+- Jain festivals in 2037
+- Jain festivals in 2038
+- Jain festivals in 2039
+- Jain festivals in 2040
+
+### Buddhist festivals
+
+- Buddhist festivals in 2024
+- Buddhist festivals in 2025
+- Buddhist festivals in 2026
+- Buddhist festivals in 2027
+- Buddhist festivals in 2028
+- Buddhist festivals in 2029
+- Buddhist festivals in 2030
+- Buddhist festivals in 2031
+- Buddhist festivals in 2032
+- Buddhist festivals in 2033
+- Buddhist festivals in 2034
+- Buddhist festivals in 2035
+- Buddhist festivals in 2036
+- Buddhist festivals in 2037
+- Buddhist festivals in 2038
+- Buddhist festivals in 2039
+- Buddhist festivals in 2040
+
+### Parsi and Baha'i festivals
+
+- Parsi and Baha'i festivals in 2024
+- Parsi and Baha'i festivals in 2025
+- Parsi and Baha'i festivals in 2026
+- Parsi and Baha'i festivals in 2027
+- Parsi and Baha'i festivals in 2028
+- Parsi and Baha'i festivals in 2029
+- Parsi and Baha'i festivals in 2030
+- Parsi and Baha'i festivals in 2031
+- Parsi and Baha'i festivals in 2032
+- Parsi and Baha'i festivals in 2033
+- Parsi and Baha'i festivals in 2034
+- Parsi and Baha'i festivals in 2035
+- Parsi and Baha'i festivals in 2036
+- Parsi and Baha'i festivals in 2037
+- Parsi and Baha'i festivals in 2038
+- Parsi and Baha'i festivals in 2039
+- Parsi and Baha'i festivals in 2040
+
+[↑ Contents](#contents)
+
+<a id="rudraksha"></a>
+
+## Rudraksha (21)
+
+- 1 mukhi rudraksha
+- 2 mukhi rudraksha
+- 3 mukhi rudraksha
+- 4 mukhi rudraksha
+- 5 mukhi rudraksha
+- 6 mukhi rudraksha
+- 7 mukhi rudraksha
+- 8 mukhi rudraksha
+- 9 mukhi rudraksha
+- 10 mukhi rudraksha
+- 11 mukhi rudraksha
+- 12 mukhi rudraksha
+- 13 mukhi rudraksha
+- 14 mukhi rudraksha
+- 15 mukhi rudraksha
+- 16 mukhi rudraksha
+- 17 mukhi rudraksha
+- 18 mukhi rudraksha
+- 19 mukhi rudraksha
+- 20 mukhi rudraksha
+- 21 mukhi rudraksha
+
+[↑ Contents](#contents)
+
+<a id="prayer-times-cities"></a>
+
+## Prayer times by city (31)
+
+- Prayer times in New Delhi
+- Prayer times in Mumbai
+- Prayer times in Kolkata
+- Prayer times in Chennai
+- Prayer times in Bengaluru
+- Prayer times in Hyderabad
+- Prayer times in Ahmedabad
+- Prayer times in Pune
+- Prayer times in Jaipur
+- Prayer times in Lucknow
+- Prayer times in Bhopal
+- Prayer times in Jabalpur
+- Prayer times in Varanasi
+- Prayer times in Patna
+- Prayer times in Kathmandu
+- Prayer times in Dhaka
+- Prayer times in Karachi
+- Prayer times in Dubai
+- Prayer times in Singapore
+- Prayer times in London
+- Prayer times in New York
+- Prayer times in Toronto
+- Prayer times in Sydney
+- Prayer times in Riyadh
+- Prayer times in Makkah
+- Prayer times in Madinah
+- Prayer times in Cairo
+- Prayer times in Istanbul
+- Prayer times in Lahore
+- Prayer times in Jakarta
+- Prayer times in Kuala Lumpur
 
 [↑ Contents](#contents)

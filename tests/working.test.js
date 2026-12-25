@@ -5,7 +5,8 @@ import { olderWorking, parse, shownIn, working } from "@/components_qubittools/c
 import { OLDER, SCREEN } from "@/components_qubittools/calc/older-steps.js";
 import { runFormula, sampleInputs, typedInputs } from "@/components_qubittools/more_tools/formula.js";
 import { FORMULA_GROUP, loadFormula } from "@/components_qubittools/more_tools/registry.js";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all.js";
+import { allTools } from "@/lib/qubit-tools-all.js";
+const ALL_TOOLS_ = allTools();
 
 const stepsOf = (def, over = {}) => {
   const typed = { ...startValues(def), ...over }, args = Object.fromEntries(def.in.map((i) => [i.k, readInput(i, typed[i.k], def.units?.[i.k])])); let seen;
@@ -50,7 +51,7 @@ it("covers nearly every calculator, and each ends on the calculator's own answer
 }, 60000);
 
 it("the older calculators' steps end on the results they show", async () => {
-  const ids = new Set(ALL_TOOLS.map((t) => t.id));
+  const ids = new Set(ALL_TOOLS_.map((t) => t.id));
   for (const id of [...Object.keys(OLDER), ...Object.keys(SCREEN)]) expect(ids.has(id), id).toBe(true);
   for (const s of Object.values(SCREEN)) for (const x of s.steps) expect(() => parse(x.x), x.x).not.toThrow();
   for (const [id, list] of Object.entries(OLDER)) {

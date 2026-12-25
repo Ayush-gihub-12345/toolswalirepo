@@ -1,5 +1,5 @@
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
 import { siteSettings } from "@/lib/admin/site";
 import { CONTENT_UPDATED, qtUrl } from "@/lib/qubit-seo";
 
@@ -15,7 +15,7 @@ export default async function sitemap() {
   return [
     page(qtUrl(), 1),
     ...TOOL_CATEGORIES.map((c) => page(qtUrl(`/${c.id}`), 0.8)),
-    ...ALL_TOOLS.filter((t) => !off.includes(t.id)).map((t) => page(qtUrl(`/${t.id}`), 0.7)),
+    ...allTools().filter((t) => !off.includes(t.id)).map((t) => page(qtUrl(`/${t.id}`), 0.7)),
     page(qtUrl("/about"), 0.3),
   ];
 }

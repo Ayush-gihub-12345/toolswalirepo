@@ -1,13 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { pageRoute } from "../src/lib/routing.js";
-import { ALL_TOOLS } from "../src/lib/qubit-tools-all.js";
+import { allTools } from "../src/lib/qubit-tools-all.js";
+const ALL_TOOLS_ = allTools();
 import { TOOL_CATEGORIES } from "../src/lib/qubit-tools.js";
 import { appHref } from "../src/lib/app-address.js";
 
 describe("pageRoute", () => {
   it("shows the hub at /", () => expect(pageRoute("/")).toEqual({ lang: "en", rewrite: "/en/qubittools" }));
   it("gives every page a short address", () => {
-    for (const id of ["about", ...TOOL_CATEGORIES.map((c) => c.id), ...ALL_TOOLS.map((t) => t.id)]) expect(pageRoute(`/${id}`), id).toEqual({ lang: "en", rewrite: `/en/qubittools/${id}` });
+    for (const id of ["about", ...TOOL_CATEGORIES.map((c) => c.id), ...ALL_TOOLS_.map((t) => t.id)]) expect(pageRoute(`/${id}`), id).toEqual({ lang: "en", rewrite: `/en/qubittools/${id}` });
   });
   it("moves the long addresses to the short ones", () => {
     expect(pageRoute("/en/qubittools").redirectPath).toBe("/");

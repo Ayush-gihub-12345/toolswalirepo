@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
+
+const ALL_TOOLS_ = allTools();
 import { QUBIT_TOOLS, toolById } from "@/lib/qubit-tools";
 import { isCalculator, sceneOf, wordsOf } from "@/lib/qubit/loader-scene.js";
 import React from "react";
@@ -9,7 +11,7 @@ const { SCENES } = await import("@/components_qubittools/loader/scenes.jsx");
 
 describe("the answer loader", () => {
   it("has a picture for every calculator, and uses each picture", () => {
-    const used = new Set(); for (const t of ALL_TOOLS) if (isCalculator(t)) { const s = sceneOf(t); if (!SCENES[s]) throw new Error(`${t.id}: ${s}`); used.add(s); }
+    const used = new Set(); for (const t of ALL_TOOLS_) if (isCalculator(t)) { const s = sceneOf(t); if (!SCENES[s]) throw new Error(`${t.id}: ${s}`); used.add(s); }
     expect([...used].sort()).toEqual(Object.keys(SCENES).sort());
   }, 30000);
   it("fits the sum", () => {
@@ -20,6 +22,6 @@ describe("the answer loader", () => {
   it("says what is being worked out", () => {
     expect(wordsOf("Salary calculator")).toBe("Working out salary"); expect(wordsOf("BMI calculator")).toBe("Working out BMI"); expect(wordsOf("Unit converter")).toBe("Converting"); expect(wordsOf("dBm to watts calculator")).toBe("Converting dBm to watts");
     expect(wordsOf("How many days until Christmas?")).toBe("Working it out");
-    for (const t of ALL_TOOLS) if (wordsOf(t.name).length > 52) throw new Error(t.name);
+    for (const t of ALL_TOOLS_) if (wordsOf(t.name).length > 52) throw new Error(t.name);
   }, 30000);
 });

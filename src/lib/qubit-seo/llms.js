@@ -2,7 +2,7 @@
 // tool, /llms-full.txt also lists every tool with its address and what it does.
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { CAT_GROUPS } from "@/lib/qubit-tools-groups";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
 import { CAT_SEO, CONTENT_UPDATED, qtUrl } from "@/lib/qubit-seo";
 
 const line = (s) => String(s).replace(/\s+/g, " ").trim();
@@ -20,7 +20,7 @@ function head(tools) {
 }
 
 export function llmsText(off = []) {
-  const tools = ALL_TOOLS.filter((t) => !off.includes(t.id)), by = group(tools);
+  const tools = allTools().filter((t) => !off.includes(t.id)), by = group(tools);
   const out = head(tools);
   for (const g of CAT_GROUPS) {
     out.push(`## ${g.label}`, "");
@@ -32,7 +32,7 @@ export function llmsText(off = []) {
 }
 
 export function llmsFullText(off = []) {
-  const tools = ALL_TOOLS.filter((t) => !off.includes(t.id)), by = group(tools);
+  const tools = allTools().filter((t) => !off.includes(t.id)), by = group(tools);
   const out = head(tools);
   for (const c of CAT_GROUPS.flatMap((g) => g.cats)) {
     out.push(`## ${c.label}`, "", ...(by.get(c.id) || []).map((t) => `- [${line(t.name)}](${qtUrl(`/${t.id}`)}): ${line(t.about)}`), "");

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
-import { ALL_TOOLS } from "@/lib/qubit-tools-all";
+import { allTools } from "@/lib/qubit-tools-all";
+
+const ALL_TOOLS_ = allTools();
 import { CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
 import { ABOUT_META, CAT_META, homeMeta, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
 import sitemap from "@/app/sitemap";
@@ -45,7 +47,7 @@ describe("tool search copy", () => {
 });
 
 describe("search results", () => {
-  const meta = [homeMeta(ALL_TOOLS.length), ABOUT_META, ...TOOL_CATEGORIES.map((c) => CAT_META[c.id]), ...ALL_TOOLS.map((t) => ({ title: toolTitle(t), description: toolDescription(t, toolSeo(t).steps) }))];
+  const meta = [homeMeta(ALL_TOOLS_.length), ABOUT_META, ...TOOL_CATEGORIES.map((c) => CAT_META[c.id]), ...ALL_TOOLS_.map((t) => ({ title: toolTitle(t), description: toolDescription(t, toolSeo(t).steps) }))];
   // Building the search copy for every tool takes a while now there are tens of thousands of them.
   it("say free in every title and line, and fit the space Google gives them", () => {
     for (const m of meta) {
@@ -55,7 +57,7 @@ describe("search results", () => {
     }
   }, 60000);
   it("never use one title twice", () => expect(new Set(meta.map((m) => m.title)).size).toBe(meta.length));
-  it("stay serious on serious subjects", () => { for (const t of ALL_TOOLS.filter((x) => x.cat === "health")) expect(toolDescription(t, toolSeo(t).steps), t.id).not.toMatch(/your brain|fuss|get on with/i); });
+  it("stay serious on serious subjects", () => { for (const t of ALL_TOOLS_.filter((x) => x.cat === "health")) expect(toolDescription(t, toolSeo(t).steps), t.id).not.toMatch(/your brain|fuss|get on with/i); });
 });
 
 describe("titles and addresses", () => {
@@ -100,7 +102,7 @@ describe("structured data", () => {
 describe("sitemap", () => {
   it("lists the hub, every kind, every tool and the about page once each", async () => {
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + ALL_TOOLS.length + 1);
+    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + ALL_TOOLS_.length + 1);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain(qtUrl("/pdf"));
     expect(urls).toContain(qtUrl("/merge-pdf"));

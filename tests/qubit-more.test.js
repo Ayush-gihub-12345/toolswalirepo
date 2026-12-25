@@ -9,7 +9,8 @@ import { isSearch, youtubeUrl } from "@/lib/qubit/youtube.js";
 import { fromOwnSite, makeCache } from "@/lib/qubit/own-site.js";
 import { COUNTRY_CODES } from "@/customization/regions/countries.js";
 import { currencyLabel } from "@/customization/regions/currencies.js";
-import { ALL_TOOLS, allToolsIn, anyTool } from "@/lib/qubit-tools-all.js";
+import { allTools, allToolsIn, anyTool } from "@/lib/qubit-tools-all.js";
+const ALL_TOOLS_ = allTools();
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 import { CALC_TOOLS } from "@/lib/qubit-tools-calc.js";
 import { ALIASES } from "@/lib/qubit-tools-alias.js";
@@ -42,7 +43,7 @@ describe("the added tools", () => {
   });
 
   it("say nothing about where data goes", () => {
-    for (const t of ALL_TOOLS) { expect(t.privacy, t.id).toBeUndefined(); expect(`${t.about} ${JSON.stringify(toolSeo(t))}`, t.id).not.toMatch(/\bour server|never leaves? (your|this)|not uploaded|nothing is (sent|uploaded|saved)|YouTube Data API/i); }
+    for (const t of ALL_TOOLS_) { expect(t.privacy, t.id).toBeUndefined(); expect(`${t.about} ${JSON.stringify(toolSeo(t))}`, t.id).not.toMatch(/\bour server|never leaves? (your|this)|not uploaded|nothing is (sent|uploaded|saved)|YouTube Data API/i); }
   });
 });
 
@@ -141,7 +142,7 @@ describe("the calculators", () => {
   const cases = JSON.parse(src("tests/calc-cases.json"));
   it("have one address each, a known category and an icon that exists", () => {
     const icons = src("src/components/Icon.jsx"), cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
-    expect(new Set(ALL_TOOLS.map((t) => t.id)).size).toBe(ALL_TOOLS.length);
+    expect(new Set(ALL_TOOLS_.map((t) => t.id)).size).toBe(ALL_TOOLS_.length);
     for (const t of CALC_TOOLS) {
       expect(cats.has(t.cat), t.id).toBe(true);
       expect(icons.includes(`\n  ${t.icon}:`), `${t.id}: ${t.icon}`).toBe(true);
