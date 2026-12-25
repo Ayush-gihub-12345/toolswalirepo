@@ -13,14 +13,16 @@ const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s 
 
 /**
  * One connection between two devices. `media(role)` gives the stream this side shows the other (or nothing),
- * `onData` receives text. Phases: idle, code, approve, connecting, open, ended.
+ * `onData` receives text of up to `max` letters and `onBinary` file bytes. Phases: idle, code, approve, connecting, open, ended.
  */
-function usePair({ media, onData }) {
+export function usePair({ media, onData, onBinary, max = MAX_TEXT }) {
   const [state, setState] = useState({ phase: "idle", pin: "", until: 0, joined: false, busy: false, error: "", local: null, remote: null });
   const ref = useRef({});
   const set = (patch) => setState((s) => ({ ...s, ...patch }));
   const data = useRef(onData);
   data.current = onData;
+  const binary = useRef(onBinary);
+  binary.current = onBinary;
 
   const stop = () => {
     const c = ref.current;
@@ -46,7 +48,8 @@ function usePair({ media, onData }) {
   const listen = (c, channel) => {
     c.channel = channel;
     channel.onopen = () => { clearTimeout(c.timer); set({ phase: "open", busy: false }); };
-    channel.onmessage = (e) => { if (typeof e.data === "string" && e.data.length <= MAX_TEXT) data.current?.(e.data); };
+    channel.binaryType = "arraybuffer";
+    channel.onmessage = (e) => { if (typeof e.data !== "string") binary.current?.(e.data); else if (e.data.length <= max) data.current?.(e.data); };
     channel.onclose = () => { if (ref.current === c) end("The other device left."); };
   };
   const addMedia = async (c, role) => {
@@ -125,11 +128,12 @@ function usePair({ media, onData }) {
   };
 
   const send = (text) => { if (ref.current.channel?.readyState === "open") { ref.current.channel.send(text.slice(0, MAX_TEXT)); return true; } return false; };
-  return { ...state, host, join, allow, reset, end, send };
+  const channel = () => ref.current.channel;
+  return { ...state, host, join, allow, reset, end, send, channel };
 }
 
 /** Everything up to the moment the two devices are connected; then `children`. */
-function Pairing({ pair, startLabel, joinLabel, options, warning, children }) {
+export function Pairing({ pair, startLabel, joinLabel, options, warning, children }) {
   const [mode, setMode] = useState("start");
   const [code, setCode] = useState("");
   const [scan, setScan] = useState(false);

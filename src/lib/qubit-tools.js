@@ -15,6 +15,8 @@ import { FAITH_TOOLS, FAITH_SUBS } from "./qubit-tools-faith.js";
 import { LAB_TOOLS, LAB_SUBS } from "./qubit-tools-lab.js";
 import { WORLD_TOOLS, WORLD_SUBS } from "./qubit-tools-world.js";
 import { WEB_CATEGORIES, WEB_SUBS } from "./qubit-tools-web.js";
+import { KIT_CATEGORIES } from "./qubit-tools-kit-cats.js";
+import { KIT_CATEGORIES2 } from "./qubit-tools-kit-cats2.js";
 
 export const TOOL_CATEGORIES = [
   { id: "pdf", label: "PDF", about: "Merge, split, compress and edit PDFs" },
@@ -134,6 +136,8 @@ export const TOOL_CATEGORIES = [
   { id: "astronomy", label: "Astronomy", about: "Telescopes, stars, the Sun, the Moon and spaceflight", icon: "star", tone: "#4f46e5" },
   { id: "weather", label: "Weather", about: "How it feels, rain, snow, wind and storms", icon: "snowflake", tone: "#0284c7" },
   { id: "earth-science", label: "Earth science", about: "Earthquakes, rocks, land and oceans", icon: "globe", tone: "#854d0e" },
+  ...KIT_CATEGORIES,
+  ...KIT_CATEGORIES2,
 ];
 
 // A group inside one kind of tool. Its tools carry `sub: "<id>"`, and the kind's page shows each group under its own heading.

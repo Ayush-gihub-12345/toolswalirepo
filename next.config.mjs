@@ -23,6 +23,9 @@ const ORIGIN = dev ? "https://qubittools-dev.toolsqubit.workers.dev" : "https://
 /** @type {import('next').NextConfig} */
 export default {
   devIndicators: false,
+  // QT_DIST puts the built files somewhere other than .next, so a build, or a second `next dev`, can run while the
+  // usual dev server keeps serving: QT_DIST=.next-alt npx next dev -p 3111
+  distDir: process.env.QT_DIST || ".next",
   // QT_LOCAL=1 runs a finished build on this computer, with its own files.
   assetPrefix: process.env.NODE_ENV === "production" && !process.env.QT_LOCAL ? ORIGIN : undefined,
   images: { unoptimized: true },

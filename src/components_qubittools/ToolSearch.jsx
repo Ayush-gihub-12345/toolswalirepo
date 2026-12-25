@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 import { CALC_TOTAL } from "@/lib/qubit-tools-count.js";
+import { KIT_TOTAL, KIT_TOTAL2 } from "@/lib/qubit-tools-kits-count.js";
 import { useAllTools } from "./use-all-tools";
 import { useSite } from "./site-context";
 import { count } from "./count";
@@ -61,7 +62,7 @@ export default function ToolSearch({ size = "header", focus = false, onPick }) {
     else if (e.key === "Escape" && !focus) { setOpen(false); input.current?.blur(); }
   };
   const showList = open && (list.length > 0 || q.trim());
-  const label = `Search ${(QUBIT_TOOLS.length + CALC_TOTAL - off.length).toLocaleString("en-US")} tools`;
+  const label = `Search ${(QUBIT_TOOLS.length + CALC_TOTAL + KIT_TOTAL + KIT_TOTAL2 - off.length).toLocaleString("en-US")} tools`;
   return (
     <div ref={box} className="relative w-full">
       <form role="search" onSubmit={(e) => e.preventDefault()} className="relative">

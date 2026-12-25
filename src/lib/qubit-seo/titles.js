@@ -12,6 +12,9 @@ export const homeMeta = (count) => {
 export const ABOUT_META = { title: "About QubitTools: one free toolbox, thousands of tools", description: "Meet the free toolbox behind the quick fix: every kind of tool on QubitTools, how many there are, and what each one can take off your to-do list." };
 
 // Category: title | description
+import { KIT_CAT_META } from "./kits.js";
+import { KIT_CAT_META2 } from "./kits2.js";
+
 const CATS = `
 pdf | Free PDF tools: merge, split and shrink without the sighing | Too big, too many, wrong way round? These free PDF tools join, split, shrink, turn and convert your pages in a few clicks.
 image | Free image tools: resize, compress and convert in a snap | Make photos smaller, just the right size or a whole new format. Free image tools for JPG, PNG and WebP, plus collages and favicons.
@@ -142,7 +145,7 @@ sleep | Free sleep sounds: rain, waves, white noise and calm | Rain on the roof,
 music | Free online instruments: piano, guitar, synth and drums | No band? No problem. Play a free piano, guitar, synth or drum machine right on your screen and find any chord.
 css | Free CSS generators: gradients, shadows, clamp and flexbox | Drag, tweak, copy. Free CSS tools for gradients, shadows, fluid type and flexbox that finally behaves.
 code | Run code online free: JavaScript, Lua, SQL and more | Got an idea and no setup? Write code, press Run and see what happens. Free, in several languages.`;
-export const CAT_META = Object.fromEntries(CATS.trim().split("\n").map((l) => { const [id, title, description] = l.split(" | "); return [id, { title, description }]; }));
+export const CAT_META = Object.fromEntries(`${CATS.trim()}\n${KIT_CAT_META.trim()}\n${KIT_CAT_META2.trim()}`.split("\n").map((l) => { const [id, title, description] = l.split(" | "); return [id, { title, description }]; }));
 
 // The tools most people look for. id | title
 const TOP = `

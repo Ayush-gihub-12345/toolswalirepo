@@ -2,29 +2,29 @@
 
 # 🧰 QubitTools: all tools
 
-**10,319 tools** in **129 categories**
+**30,019 tools** in **162 categories**
 
 ## Contents
 
 **📁 Files**
 
-[PDF](#pdf) (25) · [Image](#image) (33) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (6) · [Photo, screens and print](#photography) (78)
+[PDF](#pdf) (25) · [Image](#image) (33) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17)
 
 **💰 Money and work**
 
-[Finance](#finance) (605) · [Personal money](#personal-money) (25) · [Small business](#small-business) (36) · [Property investing](#property-investing) (25) · [Land units](#land-units) (108) · [HR and payroll](#hr-and-payroll) (32) · [Insurance](#insurance) (16) · [Trading](#trading) (21) · [Sales tax and VAT](#sales-tax-and-vat) (132) · [Calculators](#calculators) (38) · [Time zones](#time-zones) (155) · [Countdowns](#countdowns) (59) · [Everyday life](#everyday) (273) · [Country tools](#countries) (55) · [Vehicle tools](#vehicles) (62) · [Productivity](#productivity) (32)
+[Finance](#finance) (605) · [Personal money](#personal-money) (25) · [Small business](#small-business) (36) · [Property investing](#property-investing) (25) · [Land units](#land-units) (108) · [HR and payroll](#hr-and-payroll) (32) · [Insurance](#insurance) (16) · [Trading](#trading) (21) · [Sales tax and VAT](#sales-tax-and-vat) (132) · [Calculators](#calculators) (38) · [Time zones](#time-zones) (155) · [Countdowns](#countdowns) (59) · [Everyday life](#everyday) (273) · [Country tools](#countries) (55) · [Vehicle tools](#vehicles) (62) · [Productivity](#productivity) (32) · [Jewellery](#jewellery) (787) · [Gemstones](#gemstones) (1,980) · [Diamond sizes](#diamond-sizes) (3,637) · [Ring and bangle sizes](#ring-sizes) (751)
 
 **🩺 Health and living**
 
-[Health](#health) (388) · [Fitness](#fitness) (39) · [Medical scores](#medical-scores) (109) · [Lab results](#lab-results) (59) · [Nursing](#nursing) (33) · [Eyes and teeth](#eyes-and-teeth) (20) · [Vet tools](#vets) (15) · [Sports](#sports) (106) · [Food](#food) (72) · [Food calories](#food-calories) (212) · [Calories burned](#calories-burned) (158) · [Sleep sounds](#sleep) (7) · [Pets](#pets) (113) · [Love](#love) (5) · [Personality tests](#personality) (26) · [Ecology](#ecology) (91)
+[Health](#health) (388) · [Fitness](#fitness) (39) · [Medical scores](#medical-scores) (109) · [Lab results](#lab-results) (59) · [Nursing](#nursing) (33) · [Eyes and teeth](#eyes-and-teeth) (20) · [Vet tools](#vets) (15) · [Sports](#sports) (106) · [Food](#food) (72) · [Food calories](#food-calories) (212) · [Calories burned](#calories-burned) (158) · [Sleep sounds](#sleep) (7) · [Pets](#pets) (113) · [Love](#love) (5) · [Personality tests](#personality) (26) · [Ecology](#ecology) (91) · [Hair colour](#hair-colour) (534) · [Skincare](#skincare) (39) · [Beauty and dressing](#beauty) (29) · [Shoe sizes](#shoe-sizes) (374) · [Clothing size charts](#size-charts) (193) · [Bra sizes](#bra-sizes) (579) · [Tailoring](#tailoring) (35)
 
 **🔬 Maths and science**
 
-[Virtual lab](#virtual-lab) (20) · [Maths](#math) (784) · [Statistics](#statistics) (195) · [Conversion](#conversion) (862) · [Science units](#science-units) (201) · [Astronomy](#astronomy) (47) · [Weather](#weather) (35) · [Earth science](#earth-science) (34) · [Physics](#physics) (656) · [Chemistry](#chemistry) (108) · [Molar masses](#molar-masses) (191) · [Radioactive isotopes](#radioactive-isotopes) (83) · [Material properties](#material-properties) (132) · [Moon tools](#moon) (40) · [Periodic table](#periodic-table) (125) · [Biology](#biology) (111) · [Education](#education) (67) · [Electronics and computing](#electronics) (78) · [Simulators](#simulators) (34)
+[Virtual lab](#virtual-lab) (20) · [Maths](#math) (784) · [Statistics](#statistics) (195) · [Conversion](#conversion) (862) · [Science units](#science-units) (201) · [Astronomy](#astronomy) (47) · [Weather](#weather) (35) · [Earth science](#earth-science) (34) · [Maps and coordinates](#gis) (121) · [Map grids and EPSG codes](#map-grids) (164) · [Physics](#physics) (656) · [Chemistry](#chemistry) (108) · [Molar masses](#molar-masses) (191) · [Radioactive isotopes](#radioactive-isotopes) (83) · [Material properties](#material-properties) (132) · [Moon tools](#moon) (40) · [Periodic table](#periodic-table) (125) · [Biology](#biology) (111) · [Biotech](#biotech) (261) · [Education](#education) (67) · [Worksheets](#worksheets) (848) · [Electronics and computing](#electronics) (78) · [Electronic parts](#electronic-parts) (842) · [Simulators](#simulators) (34)
 
 **🔧 Engineering**
 
-[Civil engineering](#civil-engineering) (99) · [Electrical engineering](#electrical-engineering) (86) · [Mechanical engineering](#mechanical-engineering) (99) · [Manufacturing](#manufacturing) (46) · [3D printing](#3d-printing) (17) · [Heating and cooling](#heating-and-cooling) (37) · [Water and plumbing](#water-and-plumbing) (48) · [Radio and telecom](#radio-and-telecom) (33) · [Chemical engineering](#chemical-engineering) (20) · [Quality and logistics](#quality-and-logistics) (26) · [Aviation](#aviation) (26) · [Boating and marine](#boating-and-marine) (24) · [Surveying and maps](#surveying-and-maps) (23)
+[Gear drawings](#gear-drawings) (1,321) · [Sprocket drawings](#sprocket-drawings) (620) · [Bolt and nut drawings](#fastener-drawings) (482) · [Bearing and beam drawings](#part-drawings) (195) · [Hole tolerances](#hole-tolerances) (1,500) · [Shaft tolerances](#shaft-tolerances) (1,620) · [Civil engineering](#civil-engineering) (99) · [Electrical engineering](#electrical-engineering) (86) · [Mechanical engineering](#mechanical-engineering) (99) · [Manufacturing](#manufacturing) (46) · [3D printing](#3d-printing) (17) · [Heating and cooling](#heating-and-cooling) (37) · [Water and plumbing](#water-and-plumbing) (48) · [Radio and telecom](#radio-and-telecom) (33) · [Chemical engineering](#chemical-engineering) (20) · [Quality and logistics](#quality-and-logistics) (26) · [Aviation](#aviation) (26) · [Boating and marine](#boating-and-marine) (24) · [Surveying and maps](#surveying-and-maps) (23)
 
 **🏡 Home and garden**
 
@@ -36,7 +36,7 @@
 
 **💻 Developer**
 
-[Developer tools](#developer) (19) · [Automation](#automation) (27) · [Code](#code) (1) · [CSS tools](#css) (13) · [Data tools](#data) (14) · [Utilities](#utility) (6) · [Network](#network) (17) · [DSA visualizers](#dsa) (40)
+[Developer tools](#developer) (19) · [Automation](#automation) (27) · [Code](#code) (1) · [CSS tools](#css) (13) · [Data tools](#data) (14) · [Utilities](#utility) (6) · [Network](#network) (17) · [Cyber security](#cyber-security) (417) · [DSA visualizers](#dsa) (40)
 
 **🌐 Web and SEO**
 
@@ -44,11 +44,11 @@
 
 **🎬 Media and games**
 
-[YouTube tools](#youtube) (133) · [Gaming](#gaming) (88) · [Audio tools](#audio) (22) · [Sound effects](#sfx) (9) · [Music instruments](#music) (26)
+[Paint and colour](#paint) (478) · [YouTube tools](#youtube) (133) · [Gaming](#gaming) (88) · [Audio tools](#audio) (22) · [Audio converters](#audio-convert) (230) · [Sound effects](#sfx) (9) · [Music instruments](#music) (26)
 
 **✨ Faith and stars**
 
-[Hindu tools](#hindu) (16) · [Islamic tools](#islamic) (9) · [Other religions](#religions) (27) · [Calendars](#calendars) (9) · [Panchang](#panchang) (24) · [Horoscopes](#horoscopes) (9) · [Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (123) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113) · [Tarot](#tarot) (121) · [Palmistry](#palmistry) (22) · [Vastu and feng shui](#vastu) (5)
+[Hindu tools](#hindu) (16) · [Islamic tools](#islamic) (9) · [Other religions](#religions) (27) · [Calendars](#calendars) (9) · [Panchang](#panchang) (24) · [Horoscopes](#horoscopes) (9) · [Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (123) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113) · [Tarot](#tarot) (121) · [Palmistry](#palmistry) (22) · [Vastu and feng shui](#vastu) (5) · [Gemstone astrology](#gem-astrology) (79)
 
 ---
 
@@ -393,8 +393,9 @@
 
 <a id="share"></a>
 
-## Share (6)
+## Share (7)
 
+- Folder share (PC to PC on the same network)
 - Local Chat
 - Screen Viewer
 - Send files (device to device)
@@ -500,6 +501,1743 @@
 - Timecode to frames
 - Video file size calculator
 - Video frame size calculator
+
+[↑ Contents](#contents)
+
+<a id="templates"></a>
+
+## Templates (122)
+
+### Work and jobs
+
+- Job application letter template
+- Resignation letter template
+- Leave application template
+- Sick leave application template
+- Salary increase request template
+- Work from home request template
+- Experience certificate request template
+- Relieving letter request template
+- Interview thank you letter template
+- Job offer acceptance letter template
+- Job offer decline letter template
+- Recommendation letter template
+- Internship request letter template
+- Promotion request letter template
+- Complaint to HR template
+
+### Business
+
+- Business proposal letter template
+- Quotation letter template
+- Purchase order letter template
+- Payment reminder letter template
+- Final payment notice template
+- Complaint letter to a company template
+- Refund request letter template
+- Apology letter to a customer template
+- Welcome letter to a new client template
+- Price increase notice template
+- Partnership proposal letter template
+- Appointment request letter template
+- Meeting cancellation letter template
+- Supplier enquiry letter template
+- Purchase requisition form template
+- Visitor register entry template
+- Meeting minutes template
+- Incident report template
+- Customer feedback form template
+- Job order card template
+- Employee onboarding form template
+- Leave request form template
+- Timesheet template
+- Exit interview form template
+
+### Money and bills
+
+- Bank account closure letter template
+- Bank statement request letter template
+- Cheque book request letter template
+- Cheque stop payment letter template
+- Disputed charge letter template
+- Loan closure request letter template
+- Insurance claim letter template
+- Fee waiver request letter template
+- Payment plan request letter template
+- Invoice template
+- Cash receipt template
+- Rent receipt template
+- Salary slip template
+- Expense claim form template
+- Petty cash voucher template
+- Donation receipt template
+- Delivery challan template
+- Credit note template
+- Estimate template
+
+### Home and renting
+
+- Rent increase notice template
+- Notice to vacate from a tenant template
+- Deposit return request template
+- Repair request to a landlord template
+- Noise complaint letter template
+- Address change letter template
+- Utility connection request template
+- Meter reading complaint template
+- Rental agreement summary template
+- Property inspection report template
+- Home inventory list template
+- Household budget sheet template
+
+### School and college
+
+- School leave application template
+- Transfer certificate request template
+- Scholarship application letter template
+- Bonafide certificate request template
+- Fee concession request template
+- Admission enquiry letter template
+- Re-evaluation request letter template
+- College recommendation request template
+- Attendance sheet template
+- Lesson plan template
+- Lab report template
+- Book report template
+- Study timetable template
+
+### Personal and family
+
+- Invitation letter for a visa template
+- Permission letter for a child to travel template
+- Authorization letter template
+- Thank you letter template
+- Condolence letter template
+- Congratulations letter template
+- Invitation to a celebration template
+- Character certificate letter template
+- Police complaint for a lost item template
+- Request for public information template
+- Emergency contact card template
+- Medication schedule template
+- Pet care sheet template
+- Travel itinerary template
+- Event budget sheet template
+- Wedding guest entry template
+
+### Plans and checklists
+
+- Daily planner template
+- Weekly review template
+- Project kickoff checklist template
+- Project handover checklist template
+- Website launch checklist template
+- Software release checklist template
+- Event planning checklist template
+- Wedding checklist template
+- Moving house checklist template
+- Travel packing list template
+- Camping checklist template
+- Baby hospital bag template
+- New employee checklist template
+- Office closing checklist template
+- Kitchen cleaning checklist template
+- Car service checklist template
+- Home safety checklist template
+- Exam preparation checklist template
+- Interview preparation checklist template
+- Data backup checklist template
+- Personal cyber safety checklist template
+- Server hardening checklist template
+- Phishing check list template
+
+[↑ Contents](#contents)
+
+<a id="printable-paper"></a>
+
+## Printable paper (325)
+
+### Graph paper
+
+- 1 mm graph paper (A4)
+- 1 mm graph paper (A5)
+- 1 mm graph paper (A3)
+- 1 mm graph paper (Letter)
+- 1 mm graph paper (Legal)
+- 2 mm graph paper (A4)
+- 2 mm graph paper (A5)
+- 2 mm graph paper (A3)
+- 2 mm graph paper (Letter)
+- 2 mm graph paper (Legal)
+- 4 mm graph paper (A4)
+- 4 mm graph paper (A5)
+- 4 mm graph paper (A3)
+- 4 mm graph paper (Letter)
+- 4 mm graph paper (Legal)
+- 5 mm graph paper (A4)
+- 5 mm graph paper (A5)
+- 5 mm graph paper (A3)
+- 5 mm graph paper (Letter)
+- 5 mm graph paper (Legal)
+- 6 mm graph paper (A4)
+- 6 mm graph paper (A5)
+- 6 mm graph paper (A3)
+- 6 mm graph paper (Letter)
+- 6 mm graph paper (Legal)
+- 7 mm graph paper (A4)
+- 7 mm graph paper (A5)
+- 7 mm graph paper (A3)
+- 7 mm graph paper (Letter)
+- 7 mm graph paper (Legal)
+- 8 mm graph paper (A4)
+- 8 mm graph paper (A5)
+- 8 mm graph paper (A3)
+- 8 mm graph paper (Letter)
+- 8 mm graph paper (Legal)
+- 10 mm graph paper (A4)
+- 10 mm graph paper (A5)
+- 10 mm graph paper (A3)
+- 10 mm graph paper (Letter)
+- 10 mm graph paper (Legal)
+- 12 mm graph paper (A4)
+- 12 mm graph paper (A5)
+- 12 mm graph paper (A3)
+- 12 mm graph paper (Letter)
+- 12 mm graph paper (Legal)
+- 15 mm graph paper (A4)
+- 15 mm graph paper (A5)
+- 15 mm graph paper (A3)
+- 15 mm graph paper (Letter)
+- 15 mm graph paper (Legal)
+- 20 mm graph paper (A4)
+- 20 mm graph paper (A5)
+- 20 mm graph paper (A3)
+- 20 mm graph paper (Letter)
+- 20 mm graph paper (Legal)
+- 25 mm graph paper (A4)
+- 25 mm graph paper (A5)
+- 25 mm graph paper (A3)
+- 25 mm graph paper (Letter)
+- 25 mm graph paper (Legal)
+
+### Dot grid paper
+
+- 3 mm dot grid paper (A4)
+- 3 mm dot grid paper (A5)
+- 3 mm dot grid paper (A3)
+- 3 mm dot grid paper (Letter)
+- 3 mm dot grid paper (Legal)
+- 4 mm dot grid paper (A4)
+- 4 mm dot grid paper (A5)
+- 4 mm dot grid paper (A3)
+- 4 mm dot grid paper (Letter)
+- 4 mm dot grid paper (Legal)
+- 5 mm dot grid paper (A4)
+- 5 mm dot grid paper (A5)
+- 5 mm dot grid paper (A3)
+- 5 mm dot grid paper (Letter)
+- 5 mm dot grid paper (Legal)
+- 6 mm dot grid paper (A4)
+- 6 mm dot grid paper (A5)
+- 6 mm dot grid paper (A3)
+- 6 mm dot grid paper (Letter)
+- 6 mm dot grid paper (Legal)
+- 7 mm dot grid paper (A4)
+- 7 mm dot grid paper (A5)
+- 7 mm dot grid paper (A3)
+- 7 mm dot grid paper (Letter)
+- 7 mm dot grid paper (Legal)
+- 8 mm dot grid paper (A4)
+- 8 mm dot grid paper (A5)
+- 8 mm dot grid paper (A3)
+- 8 mm dot grid paper (Letter)
+- 8 mm dot grid paper (Legal)
+- 10 mm dot grid paper (A4)
+- 10 mm dot grid paper (A5)
+- 10 mm dot grid paper (A3)
+- 10 mm dot grid paper (Letter)
+- 10 mm dot grid paper (Legal)
+
+### Lined paper
+
+- 5 mm lined paper (A4)
+- 5 mm lined paper (A5)
+- 5 mm lined paper (A3)
+- 5 mm lined paper (Letter)
+- 5 mm lined paper (Legal)
+- 6 mm lined paper (A4)
+- 6 mm lined paper (A5)
+- 6 mm lined paper (A3)
+- 6 mm lined paper (Letter)
+- 6 mm lined paper (Legal)
+- 7 mm lined paper (A4)
+- 7 mm lined paper (A5)
+- 7 mm lined paper (A3)
+- 7 mm lined paper (Letter)
+- 7 mm lined paper (Legal)
+- 8 mm lined paper (A4)
+- 8 mm lined paper (A5)
+- 8 mm lined paper (A3)
+- 8 mm lined paper (Letter)
+- 8 mm lined paper (Legal)
+- 9 mm lined paper (A4)
+- 9 mm lined paper (A5)
+- 9 mm lined paper (A3)
+- 9 mm lined paper (Letter)
+- 9 mm lined paper (Legal)
+- 10 mm lined paper (A4)
+- 10 mm lined paper (A5)
+- 10 mm lined paper (A3)
+- 10 mm lined paper (Letter)
+- 10 mm lined paper (Legal)
+- 12 mm lined paper (A4)
+- 12 mm lined paper (A5)
+- 12 mm lined paper (A3)
+- 12 mm lined paper (Letter)
+- 12 mm lined paper (Legal)
+- 15 mm lined paper (A4)
+- 15 mm lined paper (A5)
+- 15 mm lined paper (A3)
+- 15 mm lined paper (Letter)
+- 15 mm lined paper (Legal)
+
+### Isometric paper
+
+- 4 mm isometric paper (A4)
+- 4 mm isometric paper (A5)
+- 4 mm isometric paper (A3)
+- 4 mm isometric paper (Letter)
+- 4 mm isometric paper (Legal)
+- 5 mm isometric paper (A4)
+- 5 mm isometric paper (A5)
+- 5 mm isometric paper (A3)
+- 5 mm isometric paper (Letter)
+- 5 mm isometric paper (Legal)
+- 6 mm isometric paper (A4)
+- 6 mm isometric paper (A5)
+- 6 mm isometric paper (A3)
+- 6 mm isometric paper (Letter)
+- 6 mm isometric paper (Legal)
+- 8 mm isometric paper (A4)
+- 8 mm isometric paper (A5)
+- 8 mm isometric paper (A3)
+- 8 mm isometric paper (Letter)
+- 8 mm isometric paper (Legal)
+- 10 mm isometric paper (A4)
+- 10 mm isometric paper (A5)
+- 10 mm isometric paper (A3)
+- 10 mm isometric paper (Letter)
+- 10 mm isometric paper (Legal)
+- 15 mm isometric paper (A4)
+- 15 mm isometric paper (A5)
+- 15 mm isometric paper (A3)
+- 15 mm isometric paper (Letter)
+- 15 mm isometric paper (Legal)
+- 20 mm isometric paper (A4)
+- 20 mm isometric paper (A5)
+- 20 mm isometric paper (A3)
+- 20 mm isometric paper (Letter)
+- 20 mm isometric paper (Legal)
+
+### Isometric dot paper
+
+- 5 mm isometric dot paper (A4)
+- 5 mm isometric dot paper (A5)
+- 5 mm isometric dot paper (A3)
+- 5 mm isometric dot paper (Letter)
+- 5 mm isometric dot paper (Legal)
+- 8 mm isometric dot paper (A4)
+- 8 mm isometric dot paper (A5)
+- 8 mm isometric dot paper (A3)
+- 8 mm isometric dot paper (Letter)
+- 8 mm isometric dot paper (Legal)
+- 10 mm isometric dot paper (A4)
+- 10 mm isometric dot paper (A5)
+- 10 mm isometric dot paper (A3)
+- 10 mm isometric dot paper (Letter)
+- 10 mm isometric dot paper (Legal)
+- 15 mm isometric dot paper (A4)
+- 15 mm isometric dot paper (A5)
+- 15 mm isometric dot paper (A3)
+- 15 mm isometric dot paper (Letter)
+- 15 mm isometric dot paper (Legal)
+
+### Hexagonal paper
+
+- 4 mm hexagonal paper (A4)
+- 4 mm hexagonal paper (A5)
+- 4 mm hexagonal paper (A3)
+- 4 mm hexagonal paper (Letter)
+- 4 mm hexagonal paper (Legal)
+- 5 mm hexagonal paper (A4)
+- 5 mm hexagonal paper (A5)
+- 5 mm hexagonal paper (A3)
+- 5 mm hexagonal paper (Letter)
+- 5 mm hexagonal paper (Legal)
+- 6 mm hexagonal paper (A4)
+- 6 mm hexagonal paper (A5)
+- 6 mm hexagonal paper (A3)
+- 6 mm hexagonal paper (Letter)
+- 6 mm hexagonal paper (Legal)
+- 8 mm hexagonal paper (A4)
+- 8 mm hexagonal paper (A5)
+- 8 mm hexagonal paper (A3)
+- 8 mm hexagonal paper (Letter)
+- 8 mm hexagonal paper (Legal)
+- 10 mm hexagonal paper (A4)
+- 10 mm hexagonal paper (A5)
+- 10 mm hexagonal paper (A3)
+- 10 mm hexagonal paper (Letter)
+- 10 mm hexagonal paper (Legal)
+- 12 mm hexagonal paper (A4)
+- 12 mm hexagonal paper (A5)
+- 12 mm hexagonal paper (A3)
+- 12 mm hexagonal paper (Letter)
+- 12 mm hexagonal paper (Legal)
+- 15 mm hexagonal paper (A4)
+- 15 mm hexagonal paper (A5)
+- 15 mm hexagonal paper (A3)
+- 15 mm hexagonal paper (Letter)
+- 15 mm hexagonal paper (Legal)
+
+### Engineering squared paper
+
+- 1 mm engineering squared paper with bold lines (A4)
+- 1 mm engineering squared paper with bold lines (A5)
+- 1 mm engineering squared paper with bold lines (A3)
+- 1 mm engineering squared paper with bold lines (Letter)
+- 1 mm engineering squared paper with bold lines (Legal)
+- 2 mm engineering squared paper with bold lines (A4)
+- 2 mm engineering squared paper with bold lines (A5)
+- 2 mm engineering squared paper with bold lines (A3)
+- 2 mm engineering squared paper with bold lines (Letter)
+- 2 mm engineering squared paper with bold lines (Legal)
+- 5 mm engineering squared paper with bold lines (A4)
+- 5 mm engineering squared paper with bold lines (A5)
+- 5 mm engineering squared paper with bold lines (A3)
+- 5 mm engineering squared paper with bold lines (Letter)
+- 5 mm engineering squared paper with bold lines (Legal)
+
+### Cornell note paper
+
+- 6 mm cornell note paper (A4)
+- 6 mm cornell note paper (A5)
+- 6 mm cornell note paper (A3)
+- 6 mm cornell note paper (Letter)
+- 6 mm cornell note paper (Legal)
+- 7 mm cornell note paper (A4)
+- 7 mm cornell note paper (A5)
+- 7 mm cornell note paper (A3)
+- 7 mm cornell note paper (Letter)
+- 7 mm cornell note paper (Legal)
+- 8 mm cornell note paper (A4)
+- 8 mm cornell note paper (A5)
+- 8 mm cornell note paper (A3)
+- 8 mm cornell note paper (Letter)
+- 8 mm cornell note paper (Legal)
+
+### Music staff paper
+
+- 6 mm music staff paper (A4)
+- 6 mm music staff paper (A5)
+- 6 mm music staff paper (A3)
+- 6 mm music staff paper (Letter)
+- 6 mm music staff paper (Legal)
+- 8 mm music staff paper (A4)
+- 8 mm music staff paper (A5)
+- 8 mm music staff paper (A3)
+- 8 mm music staff paper (Letter)
+- 8 mm music staff paper (Legal)
+- 10 mm music staff paper (A4)
+- 10 mm music staff paper (A5)
+- 10 mm music staff paper (A3)
+- 10 mm music staff paper (Letter)
+- 10 mm music staff paper (Legal)
+
+### Calligraphy slant guide paper
+
+- 6 mm calligraphy slant guide paper (A4)
+- 6 mm calligraphy slant guide paper (A5)
+- 6 mm calligraphy slant guide paper (A3)
+- 6 mm calligraphy slant guide paper (Letter)
+- 6 mm calligraphy slant guide paper (Legal)
+- 8 mm calligraphy slant guide paper (A4)
+- 8 mm calligraphy slant guide paper (A5)
+- 8 mm calligraphy slant guide paper (A3)
+- 8 mm calligraphy slant guide paper (Letter)
+- 8 mm calligraphy slant guide paper (Legal)
+- 10 mm calligraphy slant guide paper (A4)
+- 10 mm calligraphy slant guide paper (A5)
+- 10 mm calligraphy slant guide paper (A3)
+- 10 mm calligraphy slant guide paper (Letter)
+- 10 mm calligraphy slant guide paper (Legal)
+- 12 mm calligraphy slant guide paper (A4)
+- 12 mm calligraphy slant guide paper (A5)
+- 12 mm calligraphy slant guide paper (A3)
+- 12 mm calligraphy slant guide paper (Letter)
+- 12 mm calligraphy slant guide paper (Legal)
+
+### Four-line handwriting paper
+
+- 8 mm four-line handwriting paper (A4)
+- 8 mm four-line handwriting paper (A5)
+- 8 mm four-line handwriting paper (A3)
+- 8 mm four-line handwriting paper (Letter)
+- 8 mm four-line handwriting paper (Legal)
+- 10 mm four-line handwriting paper (A4)
+- 10 mm four-line handwriting paper (A5)
+- 10 mm four-line handwriting paper (A3)
+- 10 mm four-line handwriting paper (Letter)
+- 10 mm four-line handwriting paper (Legal)
+- 12 mm four-line handwriting paper (A4)
+- 12 mm four-line handwriting paper (A5)
+- 12 mm four-line handwriting paper (A3)
+- 12 mm four-line handwriting paper (Letter)
+- 12 mm four-line handwriting paper (Legal)
+- 15 mm four-line handwriting paper (A4)
+- 15 mm four-line handwriting paper (A5)
+- 15 mm four-line handwriting paper (A3)
+- 15 mm four-line handwriting paper (Letter)
+- 15 mm four-line handwriting paper (Legal)
+
+### Polar graph paper
+
+- 5 mm polar graph paper (A4)
+- 5 mm polar graph paper (A5)
+- 5 mm polar graph paper (A3)
+- 5 mm polar graph paper (Letter)
+- 5 mm polar graph paper (Legal)
+- 10 mm polar graph paper (A4)
+- 10 mm polar graph paper (A5)
+- 10 mm polar graph paper (A3)
+- 10 mm polar graph paper (Letter)
+- 10 mm polar graph paper (Legal)
+- 15 mm polar graph paper (A4)
+- 15 mm polar graph paper (A5)
+- 15 mm polar graph paper (A3)
+- 15 mm polar graph paper (Letter)
+- 15 mm polar graph paper (Legal)
+
+[↑ Contents](#contents)
+
+<a id="printable-calendars"></a>
+
+## Printable calendars (481)
+
+### 2020s
+
+- 2024 year calendar to print
+- January 2024 calendar to print
+- February 2024 calendar to print
+- March 2024 calendar to print
+- April 2024 calendar to print
+- May 2024 calendar to print
+- June 2024 calendar to print
+- July 2024 calendar to print
+- August 2024 calendar to print
+- September 2024 calendar to print
+- October 2024 calendar to print
+- November 2024 calendar to print
+- December 2024 calendar to print
+- 2025 year calendar to print
+- January 2025 calendar to print
+- February 2025 calendar to print
+- March 2025 calendar to print
+- April 2025 calendar to print
+- May 2025 calendar to print
+- June 2025 calendar to print
+- July 2025 calendar to print
+- August 2025 calendar to print
+- September 2025 calendar to print
+- October 2025 calendar to print
+- November 2025 calendar to print
+- December 2025 calendar to print
+- 2026 year calendar to print
+- January 2026 calendar to print
+- February 2026 calendar to print
+- March 2026 calendar to print
+- April 2026 calendar to print
+- May 2026 calendar to print
+- June 2026 calendar to print
+- July 2026 calendar to print
+- August 2026 calendar to print
+- September 2026 calendar to print
+- October 2026 calendar to print
+- November 2026 calendar to print
+- December 2026 calendar to print
+- 2027 year calendar to print
+- January 2027 calendar to print
+- February 2027 calendar to print
+- March 2027 calendar to print
+- April 2027 calendar to print
+- May 2027 calendar to print
+- June 2027 calendar to print
+- July 2027 calendar to print
+- August 2027 calendar to print
+- September 2027 calendar to print
+- October 2027 calendar to print
+- November 2027 calendar to print
+- December 2027 calendar to print
+- 2028 year calendar to print
+- January 2028 calendar to print
+- February 2028 calendar to print
+- March 2028 calendar to print
+- April 2028 calendar to print
+- May 2028 calendar to print
+- June 2028 calendar to print
+- July 2028 calendar to print
+- August 2028 calendar to print
+- September 2028 calendar to print
+- October 2028 calendar to print
+- November 2028 calendar to print
+- December 2028 calendar to print
+- 2029 year calendar to print
+- January 2029 calendar to print
+- February 2029 calendar to print
+- March 2029 calendar to print
+- April 2029 calendar to print
+- May 2029 calendar to print
+- June 2029 calendar to print
+- July 2029 calendar to print
+- August 2029 calendar to print
+- September 2029 calendar to print
+- October 2029 calendar to print
+- November 2029 calendar to print
+- December 2029 calendar to print
+
+### 2030s
+
+- 2030 year calendar to print
+- January 2030 calendar to print
+- February 2030 calendar to print
+- March 2030 calendar to print
+- April 2030 calendar to print
+- May 2030 calendar to print
+- June 2030 calendar to print
+- July 2030 calendar to print
+- August 2030 calendar to print
+- September 2030 calendar to print
+- October 2030 calendar to print
+- November 2030 calendar to print
+- December 2030 calendar to print
+- 2031 year calendar to print
+- January 2031 calendar to print
+- February 2031 calendar to print
+- March 2031 calendar to print
+- April 2031 calendar to print
+- May 2031 calendar to print
+- June 2031 calendar to print
+- July 2031 calendar to print
+- August 2031 calendar to print
+- September 2031 calendar to print
+- October 2031 calendar to print
+- November 2031 calendar to print
+- December 2031 calendar to print
+- 2032 year calendar to print
+- January 2032 calendar to print
+- February 2032 calendar to print
+- March 2032 calendar to print
+- April 2032 calendar to print
+- May 2032 calendar to print
+- June 2032 calendar to print
+- July 2032 calendar to print
+- August 2032 calendar to print
+- September 2032 calendar to print
+- October 2032 calendar to print
+- November 2032 calendar to print
+- December 2032 calendar to print
+- 2033 year calendar to print
+- January 2033 calendar to print
+- February 2033 calendar to print
+- March 2033 calendar to print
+- April 2033 calendar to print
+- May 2033 calendar to print
+- June 2033 calendar to print
+- July 2033 calendar to print
+- August 2033 calendar to print
+- September 2033 calendar to print
+- October 2033 calendar to print
+- November 2033 calendar to print
+- December 2033 calendar to print
+- 2034 year calendar to print
+- January 2034 calendar to print
+- February 2034 calendar to print
+- March 2034 calendar to print
+- April 2034 calendar to print
+- May 2034 calendar to print
+- June 2034 calendar to print
+- July 2034 calendar to print
+- August 2034 calendar to print
+- September 2034 calendar to print
+- October 2034 calendar to print
+- November 2034 calendar to print
+- December 2034 calendar to print
+- 2035 year calendar to print
+- January 2035 calendar to print
+- February 2035 calendar to print
+- March 2035 calendar to print
+- April 2035 calendar to print
+- May 2035 calendar to print
+- June 2035 calendar to print
+- July 2035 calendar to print
+- August 2035 calendar to print
+- September 2035 calendar to print
+- October 2035 calendar to print
+- November 2035 calendar to print
+- December 2035 calendar to print
+- 2036 year calendar to print
+- January 2036 calendar to print
+- February 2036 calendar to print
+- March 2036 calendar to print
+- April 2036 calendar to print
+- May 2036 calendar to print
+- June 2036 calendar to print
+- July 2036 calendar to print
+- August 2036 calendar to print
+- September 2036 calendar to print
+- October 2036 calendar to print
+- November 2036 calendar to print
+- December 2036 calendar to print
+- 2037 year calendar to print
+- January 2037 calendar to print
+- February 2037 calendar to print
+- March 2037 calendar to print
+- April 2037 calendar to print
+- May 2037 calendar to print
+- June 2037 calendar to print
+- July 2037 calendar to print
+- August 2037 calendar to print
+- September 2037 calendar to print
+- October 2037 calendar to print
+- November 2037 calendar to print
+- December 2037 calendar to print
+- 2038 year calendar to print
+- January 2038 calendar to print
+- February 2038 calendar to print
+- March 2038 calendar to print
+- April 2038 calendar to print
+- May 2038 calendar to print
+- June 2038 calendar to print
+- July 2038 calendar to print
+- August 2038 calendar to print
+- September 2038 calendar to print
+- October 2038 calendar to print
+- November 2038 calendar to print
+- December 2038 calendar to print
+- 2039 year calendar to print
+- January 2039 calendar to print
+- February 2039 calendar to print
+- March 2039 calendar to print
+- April 2039 calendar to print
+- May 2039 calendar to print
+- June 2039 calendar to print
+- July 2039 calendar to print
+- August 2039 calendar to print
+- September 2039 calendar to print
+- October 2039 calendar to print
+- November 2039 calendar to print
+- December 2039 calendar to print
+
+### 2040s
+
+- 2040 year calendar to print
+- January 2040 calendar to print
+- February 2040 calendar to print
+- March 2040 calendar to print
+- April 2040 calendar to print
+- May 2040 calendar to print
+- June 2040 calendar to print
+- July 2040 calendar to print
+- August 2040 calendar to print
+- September 2040 calendar to print
+- October 2040 calendar to print
+- November 2040 calendar to print
+- December 2040 calendar to print
+- 2041 year calendar to print
+- January 2041 calendar to print
+- February 2041 calendar to print
+- March 2041 calendar to print
+- April 2041 calendar to print
+- May 2041 calendar to print
+- June 2041 calendar to print
+- July 2041 calendar to print
+- August 2041 calendar to print
+- September 2041 calendar to print
+- October 2041 calendar to print
+- November 2041 calendar to print
+- December 2041 calendar to print
+- 2042 year calendar to print
+- January 2042 calendar to print
+- February 2042 calendar to print
+- March 2042 calendar to print
+- April 2042 calendar to print
+- May 2042 calendar to print
+- June 2042 calendar to print
+- July 2042 calendar to print
+- August 2042 calendar to print
+- September 2042 calendar to print
+- October 2042 calendar to print
+- November 2042 calendar to print
+- December 2042 calendar to print
+- 2043 year calendar to print
+- January 2043 calendar to print
+- February 2043 calendar to print
+- March 2043 calendar to print
+- April 2043 calendar to print
+- May 2043 calendar to print
+- June 2043 calendar to print
+- July 2043 calendar to print
+- August 2043 calendar to print
+- September 2043 calendar to print
+- October 2043 calendar to print
+- November 2043 calendar to print
+- December 2043 calendar to print
+- 2044 year calendar to print
+- January 2044 calendar to print
+- February 2044 calendar to print
+- March 2044 calendar to print
+- April 2044 calendar to print
+- May 2044 calendar to print
+- June 2044 calendar to print
+- July 2044 calendar to print
+- August 2044 calendar to print
+- September 2044 calendar to print
+- October 2044 calendar to print
+- November 2044 calendar to print
+- December 2044 calendar to print
+- 2045 year calendar to print
+- January 2045 calendar to print
+- February 2045 calendar to print
+- March 2045 calendar to print
+- April 2045 calendar to print
+- May 2045 calendar to print
+- June 2045 calendar to print
+- July 2045 calendar to print
+- August 2045 calendar to print
+- September 2045 calendar to print
+- October 2045 calendar to print
+- November 2045 calendar to print
+- December 2045 calendar to print
+- 2046 year calendar to print
+- January 2046 calendar to print
+- February 2046 calendar to print
+- March 2046 calendar to print
+- April 2046 calendar to print
+- May 2046 calendar to print
+- June 2046 calendar to print
+- July 2046 calendar to print
+- August 2046 calendar to print
+- September 2046 calendar to print
+- October 2046 calendar to print
+- November 2046 calendar to print
+- December 2046 calendar to print
+- 2047 year calendar to print
+- January 2047 calendar to print
+- February 2047 calendar to print
+- March 2047 calendar to print
+- April 2047 calendar to print
+- May 2047 calendar to print
+- June 2047 calendar to print
+- July 2047 calendar to print
+- August 2047 calendar to print
+- September 2047 calendar to print
+- October 2047 calendar to print
+- November 2047 calendar to print
+- December 2047 calendar to print
+- 2048 year calendar to print
+- January 2048 calendar to print
+- February 2048 calendar to print
+- March 2048 calendar to print
+- April 2048 calendar to print
+- May 2048 calendar to print
+- June 2048 calendar to print
+- July 2048 calendar to print
+- August 2048 calendar to print
+- September 2048 calendar to print
+- October 2048 calendar to print
+- November 2048 calendar to print
+- December 2048 calendar to print
+- 2049 year calendar to print
+- January 2049 calendar to print
+- February 2049 calendar to print
+- March 2049 calendar to print
+- April 2049 calendar to print
+- May 2049 calendar to print
+- June 2049 calendar to print
+- July 2049 calendar to print
+- August 2049 calendar to print
+- September 2049 calendar to print
+- October 2049 calendar to print
+- November 2049 calendar to print
+- December 2049 calendar to print
+
+### 2050s
+
+- 2050 year calendar to print
+- January 2050 calendar to print
+- February 2050 calendar to print
+- March 2050 calendar to print
+- April 2050 calendar to print
+- May 2050 calendar to print
+- June 2050 calendar to print
+- July 2050 calendar to print
+- August 2050 calendar to print
+- September 2050 calendar to print
+- October 2050 calendar to print
+- November 2050 calendar to print
+- December 2050 calendar to print
+- 2051 year calendar to print
+- January 2051 calendar to print
+- February 2051 calendar to print
+- March 2051 calendar to print
+- April 2051 calendar to print
+- May 2051 calendar to print
+- June 2051 calendar to print
+- July 2051 calendar to print
+- August 2051 calendar to print
+- September 2051 calendar to print
+- October 2051 calendar to print
+- November 2051 calendar to print
+- December 2051 calendar to print
+- 2052 year calendar to print
+- January 2052 calendar to print
+- February 2052 calendar to print
+- March 2052 calendar to print
+- April 2052 calendar to print
+- May 2052 calendar to print
+- June 2052 calendar to print
+- July 2052 calendar to print
+- August 2052 calendar to print
+- September 2052 calendar to print
+- October 2052 calendar to print
+- November 2052 calendar to print
+- December 2052 calendar to print
+- 2053 year calendar to print
+- January 2053 calendar to print
+- February 2053 calendar to print
+- March 2053 calendar to print
+- April 2053 calendar to print
+- May 2053 calendar to print
+- June 2053 calendar to print
+- July 2053 calendar to print
+- August 2053 calendar to print
+- September 2053 calendar to print
+- October 2053 calendar to print
+- November 2053 calendar to print
+- December 2053 calendar to print
+- 2054 year calendar to print
+- January 2054 calendar to print
+- February 2054 calendar to print
+- March 2054 calendar to print
+- April 2054 calendar to print
+- May 2054 calendar to print
+- June 2054 calendar to print
+- July 2054 calendar to print
+- August 2054 calendar to print
+- September 2054 calendar to print
+- October 2054 calendar to print
+- November 2054 calendar to print
+- December 2054 calendar to print
+- 2055 year calendar to print
+- January 2055 calendar to print
+- February 2055 calendar to print
+- March 2055 calendar to print
+- April 2055 calendar to print
+- May 2055 calendar to print
+- June 2055 calendar to print
+- July 2055 calendar to print
+- August 2055 calendar to print
+- September 2055 calendar to print
+- October 2055 calendar to print
+- November 2055 calendar to print
+- December 2055 calendar to print
+- 2056 year calendar to print
+- January 2056 calendar to print
+- February 2056 calendar to print
+- March 2056 calendar to print
+- April 2056 calendar to print
+- May 2056 calendar to print
+- June 2056 calendar to print
+- July 2056 calendar to print
+- August 2056 calendar to print
+- September 2056 calendar to print
+- October 2056 calendar to print
+- November 2056 calendar to print
+- December 2056 calendar to print
+- 2057 year calendar to print
+- January 2057 calendar to print
+- February 2057 calendar to print
+- March 2057 calendar to print
+- April 2057 calendar to print
+- May 2057 calendar to print
+- June 2057 calendar to print
+- July 2057 calendar to print
+- August 2057 calendar to print
+- September 2057 calendar to print
+- October 2057 calendar to print
+- November 2057 calendar to print
+- December 2057 calendar to print
+- 2058 year calendar to print
+- January 2058 calendar to print
+- February 2058 calendar to print
+- March 2058 calendar to print
+- April 2058 calendar to print
+- May 2058 calendar to print
+- June 2058 calendar to print
+- July 2058 calendar to print
+- August 2058 calendar to print
+- September 2058 calendar to print
+- October 2058 calendar to print
+- November 2058 calendar to print
+- December 2058 calendar to print
+- 2059 year calendar to print
+- January 2059 calendar to print
+- February 2059 calendar to print
+- March 2059 calendar to print
+- April 2059 calendar to print
+- May 2059 calendar to print
+- June 2059 calendar to print
+- July 2059 calendar to print
+- August 2059 calendar to print
+- September 2059 calendar to print
+- October 2059 calendar to print
+- November 2059 calendar to print
+- December 2059 calendar to print
+
+### 2060s
+
+- 2060 year calendar to print
+- January 2060 calendar to print
+- February 2060 calendar to print
+- March 2060 calendar to print
+- April 2060 calendar to print
+- May 2060 calendar to print
+- June 2060 calendar to print
+- July 2060 calendar to print
+- August 2060 calendar to print
+- September 2060 calendar to print
+- October 2060 calendar to print
+- November 2060 calendar to print
+- December 2060 calendar to print
+
+[↑ Contents](#contents)
+
+<a id="generators"></a>
+
+## Generators (87)
+
+### Random pickers
+
+- Random animal generator
+- Random bird generator
+- Random fruit generator
+- Random vegetable generator
+- Random dish generator
+- Random country generator
+- Random city generator
+- Random colour generator
+- Random sport generator
+- Random hobby generator
+- Random film genre generator
+- Random school subject generator
+- Random boy name generator
+- Random girl name generator
+- Random surname generator
+- Random pet name generator
+- Random superpower generator
+- Random team name generator
+- Random yes or no generator
+- Random truth question generator
+- Random dare generator
+- Random writing prompt generator
+- Random drawing prompt generator
+- Random icebreaker question generator
+- Random exercise generator
+- Random chore generator
+- Random dinner idea generator
+
+### Test data
+
+- Test data generator: Full name
+- Test data generator: First name
+- Test data generator: Email address (example.com)
+- Test data generator: Username
+- Test data generator: Phone number (fictional)
+- Test data generator: Street address
+- Test data generator: City
+- Test data generator: Country
+- Test data generator: Company name
+- Test data generator: Job title
+- Test data generator: Date
+- Test data generator: Time
+- Test data generator: ISO date and time
+- Test data generator: Date of birth
+- Test data generator: Whole number
+- Test data generator: Decimal number
+- Test data generator: Price
+- Test data generator: True or false
+- Test data generator: Hex colour
+- Test data generator: IPv4 address (documentation range)
+- Test data generator: IPv6 address (documentation range)
+- Test data generator: MAC address
+- Test data generator: Web address (example.com)
+- Test data generator: Domain name (.example)
+- Test data generator: UUID version 4
+- Test data generator: Product SKU
+- Test data generator: Order ID
+- Test data generator: Invoice number
+- Test data generator: Latitude
+- Test data generator: Longitude
+- Test data generator: Percentage
+- Test data generator: Word
+- Test data generator: Sentence
+- Test data generator: Paragraph
+- Test data generator: Postal code
+- Test data generator: Six-digit code
+
+### Background patterns
+
+- Stripes pattern generator
+- Diagonal pattern generator
+- Polka pattern generator
+- Checks pattern generator
+- Grid pattern generator
+- Zigzag pattern generator
+- Waves pattern generator
+- Triangles pattern generator
+- Hexagons pattern generator
+- Circles pattern generator
+- Crosses pattern generator
+- Diamonds pattern generator
+- Scales pattern generator
+- Bricks pattern generator
+- Stars pattern generator
+- Confetti pattern generator
+- Rings pattern generator
+- Dashes pattern generator
+- Arrows pattern generator
+- Herringbone pattern generator
+
+### Retail barcodes
+
+- EAN-13 barcode generator
+- UPC-A barcode generator
+- EAN-8 barcode generator
+- ITF-14 barcode generator
+
+[↑ Contents](#contents)
+
+<a id="esign"></a>
+
+## Sign and stamp (115)
+
+### Signing
+
+- Sign a PDF
+- Signature request sheet
+- Signature maker
+- Signature from a photo
+- Initials stamp maker
+- Date stamp for PDFs
+- Company stamp maker
+- Fill in and sign a form
+- Witness and attestation block
+- Sign every page
+- Flatten a signed PDF
+- Signature field checker
+
+### Photographs for forms
+
+- SSC exams (CGL, CHSL, MTS, GD): photo resizer
+- UPSC Civil Services: photo resizer
+- IBPS bank exams: photo resizer
+- SBI recruitment: photo resizer
+- Railway (RRB) exams: photo resizer
+- NEET UG: photo resizer
+- JEE Main: photo resizer
+- CUET UG and PG: photo resizer
+- GATE: photo resizer
+- CAT (IIM): photo resizer
+- CLAT: photo resizer
+- NDA and NA: photo resizer
+- AFCAT: photo resizer
+- CAPF and CISF: photo resizer
+- State police recruitment: photo resizer
+- CTET and state teacher eligibility tests: photo resizer
+- UGC NET: photo resizer
+- ICAI (CA) exams: photo resizer
+- ICSI (CS) exams: photo resizer
+- Indian passport application: photo resizer
+- PAN card application: photo resizer
+- Aadhaar update forms: photo resizer
+- Voter ID (Form 6): photo resizer
+- Driving licence (Sarathi): photo resizer
+- National Scholarship Portal: photo resizer
+- EPFO forms: photo resizer
+- RPSC (Rajasthan): photo resizer
+- MPSC (Maharashtra): photo resizer
+- BPSC (Bihar): photo resizer
+- UPPSC (Uttar Pradesh): photo resizer
+- WBPSC (West Bengal): photo resizer
+- TNPSC (Tamil Nadu): photo resizer
+- KPSC (Karnataka): photo resizer
+- APPSC (Andhra Pradesh): photo resizer
+- TSPSC (Telangana): photo resizer
+- GPSC (Gujarat): photo resizer
+- HPSC (Haryana): photo resizer
+- Punjab state recruitment: photo resizer
+- DSSSB (Delhi): photo resizer
+- KVS and NVS: photo resizer
+- ISRO recruitment: photo resizer
+- DRDO and CEPTAM: photo resizer
+- NTPC and PSU recruitment: photo resizer
+
+### Signatures for forms
+
+- SSC exams (CGL, CHSL, MTS, GD): signature resizer
+- UPSC Civil Services: signature resizer
+- IBPS bank exams: signature resizer
+- SBI recruitment: signature resizer
+- Railway (RRB) exams: signature resizer
+- NEET UG: signature resizer
+- JEE Main: signature resizer
+- CUET UG and PG: signature resizer
+- GATE: signature resizer
+- CAT (IIM): signature resizer
+- CLAT: signature resizer
+- NDA and NA: signature resizer
+- AFCAT: signature resizer
+- CAPF and CISF: signature resizer
+- State police recruitment: signature resizer
+- CTET and state teacher eligibility tests: signature resizer
+- UGC NET: signature resizer
+- ICAI (CA) exams: signature resizer
+- ICSI (CS) exams: signature resizer
+- Indian passport application: signature resizer
+- PAN card application: signature resizer
+- Aadhaar update forms: signature resizer
+- Voter ID (Form 6): signature resizer
+- Driving licence (Sarathi): signature resizer
+- National Scholarship Portal: signature resizer
+- EPFO forms: signature resizer
+- RPSC (Rajasthan): signature resizer
+- MPSC (Maharashtra): signature resizer
+- BPSC (Bihar): signature resizer
+- UPPSC (Uttar Pradesh): signature resizer
+- WBPSC (West Bengal): signature resizer
+- TNPSC (Tamil Nadu): signature resizer
+- KPSC (Karnataka): signature resizer
+- APPSC (Andhra Pradesh): signature resizer
+- TSPSC (Telangana): signature resizer
+- GPSC (Gujarat): signature resizer
+- HPSC (Haryana): signature resizer
+- Punjab state recruitment: signature resizer
+- DSSSB (Delhi): signature resizer
+- KVS and NVS: signature resizer
+- ISRO recruitment: signature resizer
+- DRDO and CEPTAM: signature resizer
+- NTPC and PSU recruitment: signature resizer
+
+### Photograph sizes
+
+- Passport (India, 2 × 2 in) photo maker
+- Passport (United States) photo maker
+- Passport (United Kingdom) photo maker
+- Passport (Schengen and EU) photo maker
+- Passport (Canada) photo maker
+- Passport (Australia) photo maker
+- Passport (China) photo maker
+- Passport (Japan) photo maker
+- Visa (United States, DS-160) photo maker
+- Visa (Schengen) photo maker
+- OCI card photo maker
+- PAN card photo photo maker
+- Aadhaar enrolment photo photo maker
+- Stamp size photo photo maker
+- Postcard size photo photo maker
+- Passport size (Indian studio, 35 × 45) photo maker
+- Indian driving licence photo maker
+
+[↑ Contents](#contents)
+
+<a id="ocr"></a>
+
+## OCR: picture to text (436)
+
+### Pictures to text
+
+- Afrikaans OCR: picture to text
+- Amharic OCR: picture to text
+- Arabic OCR: picture to text
+- Assamese OCR: picture to text
+- Azerbaijani OCR: picture to text
+- Belarusian OCR: picture to text
+- Bengali OCR: picture to text
+- Tibetan OCR: picture to text
+- Bosnian OCR: picture to text
+- Breton OCR: picture to text
+- Bulgarian OCR: picture to text
+- Catalan OCR: picture to text
+- Cebuano OCR: picture to text
+- Czech OCR: picture to text
+- Chinese (simplified) OCR: picture to text
+- Chinese (traditional) OCR: picture to text
+- Cherokee OCR: picture to text
+- Corsican OCR: picture to text
+- Welsh OCR: picture to text
+- Danish OCR: picture to text
+- German OCR: picture to text
+- Divehi OCR: picture to text
+- Dzongkha OCR: picture to text
+- Greek OCR: picture to text
+- English OCR: picture to text
+- Esperanto OCR: picture to text
+- Estonian OCR: picture to text
+- Basque OCR: picture to text
+- Persian OCR: picture to text
+- Finnish OCR: picture to text
+- French OCR: picture to text
+- Frisian OCR: picture to text
+- Scottish Gaelic OCR: picture to text
+- Irish OCR: picture to text
+- Galician OCR: picture to text
+- Gujarati OCR: picture to text
+- Haitian Creole OCR: picture to text
+- Hebrew OCR: picture to text
+- Hindi OCR: picture to text
+- Croatian OCR: picture to text
+- Hungarian OCR: picture to text
+- Armenian OCR: picture to text
+- Inuktitut OCR: picture to text
+- Indonesian OCR: picture to text
+- Icelandic OCR: picture to text
+- Italian OCR: picture to text
+- Javanese OCR: picture to text
+- Japanese OCR: picture to text
+- Kannada OCR: picture to text
+- Georgian OCR: picture to text
+- Kazakh OCR: picture to text
+- Khmer OCR: picture to text
+- Kyrgyz OCR: picture to text
+- Korean OCR: picture to text
+- Kurdish OCR: picture to text
+- Lao OCR: picture to text
+- Latin OCR: picture to text
+- Latvian OCR: picture to text
+- Lithuanian OCR: picture to text
+- Luxembourgish OCR: picture to text
+- Malayalam OCR: picture to text
+- Marathi OCR: picture to text
+- Macedonian OCR: picture to text
+- Maltese OCR: picture to text
+- Mongolian OCR: picture to text
+- Maori OCR: picture to text
+- Malay OCR: picture to text
+- Burmese OCR: picture to text
+- Nepali OCR: picture to text
+- Dutch OCR: picture to text
+- Norwegian OCR: picture to text
+- Occitan OCR: picture to text
+- Odia OCR: picture to text
+- Punjabi OCR: picture to text
+- Polish OCR: picture to text
+- Portuguese OCR: picture to text
+- Pashto OCR: picture to text
+- Quechua OCR: picture to text
+- Romanian OCR: picture to text
+- Russian OCR: picture to text
+- Sanskrit OCR: picture to text
+- Sinhala OCR: picture to text
+- Slovak OCR: picture to text
+- Slovenian OCR: picture to text
+- Sindhi OCR: picture to text
+- Spanish OCR: picture to text
+- Albanian OCR: picture to text
+- Serbian OCR: picture to text
+- Sundanese OCR: picture to text
+- Swahili OCR: picture to text
+- Swedish OCR: picture to text
+- Syriac OCR: picture to text
+- Tamil OCR: picture to text
+- Tatar OCR: picture to text
+- Telugu OCR: picture to text
+- Tajik OCR: picture to text
+- Thai OCR: picture to text
+- Tigrinya OCR: picture to text
+- Tongan OCR: picture to text
+- Turkish OCR: picture to text
+- Uyghur OCR: picture to text
+- Ukrainian OCR: picture to text
+- Urdu OCR: picture to text
+- Uzbek OCR: picture to text
+- Vietnamese OCR: picture to text
+- Yiddish OCR: picture to text
+- Yoruba OCR: picture to text
+
+### PDFs to text
+
+- Afrikaans PDF OCR
+- Amharic PDF OCR
+- Arabic PDF OCR
+- Assamese PDF OCR
+- Azerbaijani PDF OCR
+- Belarusian PDF OCR
+- Bengali PDF OCR
+- Tibetan PDF OCR
+- Bosnian PDF OCR
+- Breton PDF OCR
+- Bulgarian PDF OCR
+- Catalan PDF OCR
+- Cebuano PDF OCR
+- Czech PDF OCR
+- Chinese (simplified) PDF OCR
+- Chinese (traditional) PDF OCR
+- Cherokee PDF OCR
+- Corsican PDF OCR
+- Welsh PDF OCR
+- Danish PDF OCR
+- German PDF OCR
+- Divehi PDF OCR
+- Dzongkha PDF OCR
+- Greek PDF OCR
+- English PDF OCR
+- Esperanto PDF OCR
+- Estonian PDF OCR
+- Basque PDF OCR
+- Persian PDF OCR
+- Finnish PDF OCR
+- French PDF OCR
+- Frisian PDF OCR
+- Scottish Gaelic PDF OCR
+- Irish PDF OCR
+- Galician PDF OCR
+- Gujarati PDF OCR
+- Haitian Creole PDF OCR
+- Hebrew PDF OCR
+- Hindi PDF OCR
+- Croatian PDF OCR
+- Hungarian PDF OCR
+- Armenian PDF OCR
+- Inuktitut PDF OCR
+- Indonesian PDF OCR
+- Icelandic PDF OCR
+- Italian PDF OCR
+- Javanese PDF OCR
+- Japanese PDF OCR
+- Kannada PDF OCR
+- Georgian PDF OCR
+- Kazakh PDF OCR
+- Khmer PDF OCR
+- Kyrgyz PDF OCR
+- Korean PDF OCR
+- Kurdish PDF OCR
+- Lao PDF OCR
+- Latin PDF OCR
+- Latvian PDF OCR
+- Lithuanian PDF OCR
+- Luxembourgish PDF OCR
+- Malayalam PDF OCR
+- Marathi PDF OCR
+- Macedonian PDF OCR
+- Maltese PDF OCR
+- Mongolian PDF OCR
+- Maori PDF OCR
+- Malay PDF OCR
+- Burmese PDF OCR
+- Nepali PDF OCR
+- Dutch PDF OCR
+- Norwegian PDF OCR
+- Occitan PDF OCR
+- Odia PDF OCR
+- Punjabi PDF OCR
+- Polish PDF OCR
+- Portuguese PDF OCR
+- Pashto PDF OCR
+- Quechua PDF OCR
+- Romanian PDF OCR
+- Russian PDF OCR
+- Sanskrit PDF OCR
+- Sinhala PDF OCR
+- Slovak PDF OCR
+- Slovenian PDF OCR
+- Sindhi PDF OCR
+- Spanish PDF OCR
+- Albanian PDF OCR
+- Serbian PDF OCR
+- Sundanese PDF OCR
+- Swahili PDF OCR
+- Swedish PDF OCR
+- Syriac PDF OCR
+- Tamil PDF OCR
+- Tatar PDF OCR
+- Telugu PDF OCR
+- Tajik PDF OCR
+- Thai PDF OCR
+- Tigrinya PDF OCR
+- Tongan PDF OCR
+- Turkish PDF OCR
+- Uyghur PDF OCR
+- Ukrainian PDF OCR
+- Urdu PDF OCR
+- Uzbek PDF OCR
+- Vietnamese PDF OCR
+- Yiddish PDF OCR
+- Yoruba PDF OCR
+
+### Pictures to Word
+
+- Afrikaans OCR to Word
+- Amharic OCR to Word
+- Arabic OCR to Word
+- Assamese OCR to Word
+- Azerbaijani OCR to Word
+- Belarusian OCR to Word
+- Bengali OCR to Word
+- Tibetan OCR to Word
+- Bosnian OCR to Word
+- Breton OCR to Word
+- Bulgarian OCR to Word
+- Catalan OCR to Word
+- Cebuano OCR to Word
+- Czech OCR to Word
+- Chinese (simplified) OCR to Word
+- Chinese (traditional) OCR to Word
+- Cherokee OCR to Word
+- Corsican OCR to Word
+- Welsh OCR to Word
+- Danish OCR to Word
+- German OCR to Word
+- Divehi OCR to Word
+- Dzongkha OCR to Word
+- Greek OCR to Word
+- English OCR to Word
+- Esperanto OCR to Word
+- Estonian OCR to Word
+- Basque OCR to Word
+- Persian OCR to Word
+- Finnish OCR to Word
+- French OCR to Word
+- Frisian OCR to Word
+- Scottish Gaelic OCR to Word
+- Irish OCR to Word
+- Galician OCR to Word
+- Gujarati OCR to Word
+- Haitian Creole OCR to Word
+- Hebrew OCR to Word
+- Hindi OCR to Word
+- Croatian OCR to Word
+- Hungarian OCR to Word
+- Armenian OCR to Word
+- Inuktitut OCR to Word
+- Indonesian OCR to Word
+- Icelandic OCR to Word
+- Italian OCR to Word
+- Javanese OCR to Word
+- Japanese OCR to Word
+- Kannada OCR to Word
+- Georgian OCR to Word
+- Kazakh OCR to Word
+- Khmer OCR to Word
+- Kyrgyz OCR to Word
+- Korean OCR to Word
+- Kurdish OCR to Word
+- Lao OCR to Word
+- Latin OCR to Word
+- Latvian OCR to Word
+- Lithuanian OCR to Word
+- Luxembourgish OCR to Word
+- Malayalam OCR to Word
+- Marathi OCR to Word
+- Macedonian OCR to Word
+- Maltese OCR to Word
+- Mongolian OCR to Word
+- Maori OCR to Word
+- Malay OCR to Word
+- Burmese OCR to Word
+- Nepali OCR to Word
+- Dutch OCR to Word
+- Norwegian OCR to Word
+- Occitan OCR to Word
+- Odia OCR to Word
+- Punjabi OCR to Word
+- Polish OCR to Word
+- Portuguese OCR to Word
+- Pashto OCR to Word
+- Quechua OCR to Word
+- Romanian OCR to Word
+- Russian OCR to Word
+- Sanskrit OCR to Word
+- Sinhala OCR to Word
+- Slovak OCR to Word
+- Slovenian OCR to Word
+- Sindhi OCR to Word
+- Spanish OCR to Word
+- Albanian OCR to Word
+- Serbian OCR to Word
+- Sundanese OCR to Word
+- Swahili OCR to Word
+- Swedish OCR to Word
+- Syriac OCR to Word
+- Tamil OCR to Word
+- Tatar OCR to Word
+- Telugu OCR to Word
+- Tajik OCR to Word
+- Thai OCR to Word
+- Tigrinya OCR to Word
+- Tongan OCR to Word
+- Turkish OCR to Word
+- Uyghur OCR to Word
+- Ukrainian OCR to Word
+- Urdu OCR to Word
+- Uzbek OCR to Word
+- Vietnamese OCR to Word
+- Yiddish OCR to Word
+- Yoruba OCR to Word
+
+### Tables to a spreadsheet
+
+- Afrikaans table OCR to Excel
+- Amharic table OCR to Excel
+- Arabic table OCR to Excel
+- Assamese table OCR to Excel
+- Azerbaijani table OCR to Excel
+- Belarusian table OCR to Excel
+- Bengali table OCR to Excel
+- Tibetan table OCR to Excel
+- Bosnian table OCR to Excel
+- Breton table OCR to Excel
+- Bulgarian table OCR to Excel
+- Catalan table OCR to Excel
+- Cebuano table OCR to Excel
+- Czech table OCR to Excel
+- Chinese (simplified) table OCR to Excel
+- Chinese (traditional) table OCR to Excel
+- Cherokee table OCR to Excel
+- Corsican table OCR to Excel
+- Welsh table OCR to Excel
+- Danish table OCR to Excel
+- German table OCR to Excel
+- Divehi table OCR to Excel
+- Dzongkha table OCR to Excel
+- Greek table OCR to Excel
+- English table OCR to Excel
+- Esperanto table OCR to Excel
+- Estonian table OCR to Excel
+- Basque table OCR to Excel
+- Persian table OCR to Excel
+- Finnish table OCR to Excel
+- French table OCR to Excel
+- Frisian table OCR to Excel
+- Scottish Gaelic table OCR to Excel
+- Irish table OCR to Excel
+- Galician table OCR to Excel
+- Gujarati table OCR to Excel
+- Haitian Creole table OCR to Excel
+- Hebrew table OCR to Excel
+- Hindi table OCR to Excel
+- Croatian table OCR to Excel
+- Hungarian table OCR to Excel
+- Armenian table OCR to Excel
+- Inuktitut table OCR to Excel
+- Indonesian table OCR to Excel
+- Icelandic table OCR to Excel
+- Italian table OCR to Excel
+- Javanese table OCR to Excel
+- Japanese table OCR to Excel
+- Kannada table OCR to Excel
+- Georgian table OCR to Excel
+- Kazakh table OCR to Excel
+- Khmer table OCR to Excel
+- Kyrgyz table OCR to Excel
+- Korean table OCR to Excel
+- Kurdish table OCR to Excel
+- Lao table OCR to Excel
+- Latin table OCR to Excel
+- Latvian table OCR to Excel
+- Lithuanian table OCR to Excel
+- Luxembourgish table OCR to Excel
+- Malayalam table OCR to Excel
+- Marathi table OCR to Excel
+- Macedonian table OCR to Excel
+- Maltese table OCR to Excel
+- Mongolian table OCR to Excel
+- Maori table OCR to Excel
+- Malay table OCR to Excel
+- Burmese table OCR to Excel
+- Nepali table OCR to Excel
+- Dutch table OCR to Excel
+- Norwegian table OCR to Excel
+- Occitan table OCR to Excel
+- Odia table OCR to Excel
+- Punjabi table OCR to Excel
+- Polish table OCR to Excel
+- Portuguese table OCR to Excel
+- Pashto table OCR to Excel
+- Quechua table OCR to Excel
+- Romanian table OCR to Excel
+- Russian table OCR to Excel
+- Sanskrit table OCR to Excel
+- Sinhala table OCR to Excel
+- Slovak table OCR to Excel
+- Slovenian table OCR to Excel
+- Sindhi table OCR to Excel
+- Spanish table OCR to Excel
+- Albanian table OCR to Excel
+- Serbian table OCR to Excel
+- Sundanese table OCR to Excel
+- Swahili table OCR to Excel
+- Swedish table OCR to Excel
+- Syriac table OCR to Excel
+- Tamil table OCR to Excel
+- Tatar table OCR to Excel
+- Telugu table OCR to Excel
+- Tajik table OCR to Excel
+- Thai table OCR to Excel
+- Tigrinya table OCR to Excel
+- Tongan table OCR to Excel
+- Turkish table OCR to Excel
+- Uyghur table OCR to Excel
+- Ukrainian table OCR to Excel
+- Urdu table OCR to Excel
+- Uzbek table OCR to Excel
+- Vietnamese table OCR to Excel
+- Yiddish table OCR to Excel
+- Yoruba table OCR to Excel
+
+### By the shape of the text
+
+- OCR for a page of text, found automatically
+- OCR for one block of text
+- OCR for columns of text of different sizes
+- OCR for a page, with the writing direction worked out
+- OCR for scattered text, in no order
+- OCR for a single line
+- OCR for a single word
+- OCR for one line, with no page analysis
+
+[↑ Contents](#contents)
+
+<a id="dxf-tools"></a>
+
+## DXF and DWG tools (17)
+
+- DXF viewer
+- DXF to SVG converter
+- DXF to PNG converter
+- DXF to PDF converter
+- DXF to G-code converter
+- DXF measure tool
+- DXF layer list
+- DXF entity counter
+- DXF text extractor
+- DXF size and bounding box
+- DXF unit checker
+- DXF scale changer
+- DXF layer splitter
+- DXF cleaner
+- DWG version checker
+- DXF version checker
+- SVG to DXF converter
 
 [↑ Contents](#contents)
 
@@ -2460,6 +4198,7269 @@
 
 [↑ Contents](#contents)
 
+<a id="jewellery"></a>
+
+## Jewellery (787)
+
+### Jewellers' weights
+
+- Gram to milligram converter
+- Gram to kilogram converter
+- Gram to carat converter
+- Gram to point converter
+- Gram to tola converter
+- Gram to bhori converter
+- Gram to sovereign converter
+- Gram to pavan converter
+- Gram to baht converter
+- Gram to tael (Hong Kong) converter
+- Gram to tael (Taiwan) converter
+- Gram to chi converter
+- Gram to luong converter
+- Gram to don converter
+- Gram to momme converter
+- Gram to mithqal converter
+- Gram to dirham (jewellery) converter
+- Gram to troy ounce converter
+- Gram to pennyweight converter
+- Gram to grain converter
+- Gram to troy pound converter
+- Gram to avoirdupois ounce converter
+- Milligram to gram converter
+- Milligram to carat converter
+- Milligram to ratti converter
+- Milligram to tola converter
+- Milligram to troy ounce converter
+- Kilogram to gram converter
+- Kilogram to carat converter
+- Kilogram to ratti converter
+- Kilogram to tola converter
+- Kilogram to troy ounce converter
+- Carat to gram converter
+- Carat to milligram converter
+- Carat to kilogram converter
+- Carat to point converter
+- Carat to masha converter
+- Carat to tola converter
+- Carat to bhori converter
+- Carat to sovereign converter
+- Carat to pavan converter
+- Carat to baht converter
+- Carat to tael (Hong Kong) converter
+- Carat to tael (Taiwan) converter
+- Carat to chi converter
+- Carat to luong converter
+- Carat to don converter
+- Carat to momme converter
+- Carat to mithqal converter
+- Carat to dirham (jewellery) converter
+- Carat to troy ounce converter
+- Carat to pennyweight converter
+- Carat to grain converter
+- Carat to troy pound converter
+- Carat to avoirdupois ounce converter
+- Point to gram converter
+- Point to carat converter
+- Point to ratti converter
+- Point to tola converter
+- Point to troy ounce converter
+- Ratti to milligram converter
+- Ratti to kilogram converter
+- Ratti to point converter
+- Ratti to masha converter
+- Ratti to tola converter
+- Ratti to bhori converter
+- Ratti to sovereign converter
+- Ratti to pavan converter
+- Ratti to baht converter
+- Ratti to tael (Hong Kong) converter
+- Ratti to tael (Taiwan) converter
+- Ratti to chi converter
+- Ratti to luong converter
+- Ratti to don converter
+- Ratti to momme converter
+- Ratti to mithqal converter
+- Ratti to dirham (jewellery) converter
+- Ratti to troy ounce converter
+- Ratti to pennyweight converter
+- Ratti to grain converter
+- Ratti to troy pound converter
+- Ratti to avoirdupois ounce converter
+- Masha to carat converter
+- Masha to ratti converter
+- Masha to tola converter
+- Masha to troy ounce converter
+- Tola to milligram converter
+- Tola to kilogram converter
+- Tola to carat converter
+- Tola to point converter
+- Tola to ratti converter
+- Tola to masha converter
+- Tola to bhori converter
+- Tola to sovereign converter
+- Tola to pavan converter
+- Tola to baht converter
+- Tola to tael (Hong Kong) converter
+- Tola to tael (Taiwan) converter
+- Tola to chi converter
+- Tola to luong converter
+- Tola to don converter
+- Tola to momme converter
+- Tola to mithqal converter
+- Tola to dirham (jewellery) converter
+- Tola to pennyweight converter
+- Tola to grain converter
+- Tola to troy pound converter
+- Tola to avoirdupois ounce converter
+- Bhori to gram converter
+- Bhori to carat converter
+- Bhori to ratti converter
+- Bhori to tola converter
+- Bhori to troy ounce converter
+- Sovereign to gram converter
+- Sovereign to carat converter
+- Sovereign to ratti converter
+- Sovereign to tola converter
+- Sovereign to troy ounce converter
+- Pavan to gram converter
+- Pavan to carat converter
+- Pavan to ratti converter
+- Pavan to tola converter
+- Pavan to troy ounce converter
+- Baht to gram converter
+- Baht to carat converter
+- Baht to ratti converter
+- Baht to tola converter
+- Baht to troy ounce converter
+- Tael (Hong Kong) to gram converter
+- Tael (Hong Kong) to carat converter
+- Tael (Hong Kong) to ratti converter
+- Tael (Hong Kong) to tola converter
+- Tael (Hong Kong) to troy ounce converter
+- Tael (Taiwan) to gram converter
+- Tael (Taiwan) to carat converter
+- Tael (Taiwan) to ratti converter
+- Tael (Taiwan) to tola converter
+- Tael (Taiwan) to troy ounce converter
+- Chi to gram converter
+- Chi to carat converter
+- Chi to ratti converter
+- Chi to tola converter
+- Chi to troy ounce converter
+- Luong to gram converter
+- Luong to carat converter
+- Luong to ratti converter
+- Luong to tola converter
+- Luong to troy ounce converter
+- Don to gram converter
+- Don to carat converter
+- Don to ratti converter
+- Don to tola converter
+- Don to troy ounce converter
+- Momme to gram converter
+- Momme to carat converter
+- Momme to ratti converter
+- Momme to tola converter
+- Momme to troy ounce converter
+- Mithqal to gram converter
+- Mithqal to carat converter
+- Mithqal to ratti converter
+- Mithqal to tola converter
+- Mithqal to troy ounce converter
+- Dirham (jewellery) to gram converter
+- Dirham (jewellery) to carat converter
+- Dirham (jewellery) to ratti converter
+- Dirham (jewellery) to tola converter
+- Dirham (jewellery) to troy ounce converter
+- Troy ounce to gram converter
+- Troy ounce to milligram converter
+- Troy ounce to kilogram converter
+- Troy ounce to carat converter
+- Troy ounce to point converter
+- Troy ounce to ratti converter
+- Troy ounce to masha converter
+- Troy ounce to tola converter
+- Troy ounce to bhori converter
+- Troy ounce to sovereign converter
+- Troy ounce to pavan converter
+- Troy ounce to baht converter
+- Troy ounce to tael (Hong Kong) converter
+- Troy ounce to tael (Taiwan) converter
+- Troy ounce to chi converter
+- Troy ounce to luong converter
+- Troy ounce to don converter
+- Troy ounce to momme converter
+- Troy ounce to mithqal converter
+- Troy ounce to dirham (jewellery) converter
+- Troy ounce to pennyweight converter
+- Troy ounce to grain converter
+- Troy ounce to troy pound converter
+- Troy ounce to avoirdupois ounce converter
+- Pennyweight to gram converter
+- Pennyweight to carat converter
+- Pennyweight to ratti converter
+- Pennyweight to tola converter
+- Pennyweight to troy ounce converter
+- Grain to gram converter
+- Grain to carat converter
+- Grain to ratti converter
+- Grain to tola converter
+- Grain to troy ounce converter
+- Troy pound to gram converter
+- Troy pound to carat converter
+- Troy pound to ratti converter
+- Troy pound to tola converter
+- Troy pound to troy ounce converter
+- Avoirdupois ounce to gram converter
+- Avoirdupois ounce to carat converter
+- Avoirdupois ounce to ratti converter
+- Avoirdupois ounce to tola converter
+- Avoirdupois ounce to troy ounce converter
+
+### Gold purity
+
+- 24K gold purity and hallmark
+- 22K gold purity and hallmark
+- 21K gold purity and hallmark
+- 20K gold purity and hallmark
+- 18K gold purity and hallmark
+- 14K gold purity and hallmark
+- 10K gold purity and hallmark
+- 9K gold purity and hallmark
+- 24K vs 22K gold
+- 24K vs 21K gold
+- 24K vs 20K gold
+- 24K vs 18K gold
+- 24K vs 14K gold
+- 24K vs 10K gold
+- 24K vs 9K gold
+- 22K vs 21K gold
+- 22K vs 20K gold
+- 22K vs 18K gold
+- 22K vs 14K gold
+- 22K vs 10K gold
+- 22K vs 9K gold
+- 21K vs 20K gold
+- 21K vs 18K gold
+- 21K vs 14K gold
+- 21K vs 10K gold
+- 21K vs 9K gold
+- 20K vs 18K gold
+- 20K vs 14K gold
+- 20K vs 10K gold
+- 20K vs 9K gold
+- 18K vs 14K gold
+- 18K vs 10K gold
+- 18K vs 9K gold
+- 14K vs 10K gold
+- 14K vs 9K gold
+- 10K vs 9K gold
+
+### Gold and silver value
+
+- 24K gold price per gram calculator
+- 24K gold price per kilogram calculator
+- 24K gold price per masha calculator
+- 24K gold price per tola calculator
+- 24K gold price per bhori calculator
+- 24K gold price per sovereign calculator
+- 24K gold price per pavan calculator
+- 24K gold price per baht calculator
+- 24K gold price per troy ounce calculator
+- 24K gold price per pennyweight calculator
+- 22K gold price per gram calculator
+- 22K gold price per kilogram calculator
+- 22K gold price per masha calculator
+- 22K gold price per tola calculator
+- 22K gold price per bhori calculator
+- 22K gold price per sovereign calculator
+- 22K gold price per pavan calculator
+- 22K gold price per baht calculator
+- 22K gold price per troy ounce calculator
+- 22K gold price per pennyweight calculator
+- 21K gold price per gram calculator
+- 21K gold price per kilogram calculator
+- 21K gold price per masha calculator
+- 21K gold price per tola calculator
+- 21K gold price per bhori calculator
+- 21K gold price per sovereign calculator
+- 21K gold price per pavan calculator
+- 21K gold price per baht calculator
+- 21K gold price per troy ounce calculator
+- 21K gold price per pennyweight calculator
+- 20K gold price per gram calculator
+- 20K gold price per kilogram calculator
+- 20K gold price per masha calculator
+- 20K gold price per tola calculator
+- 20K gold price per bhori calculator
+- 20K gold price per sovereign calculator
+- 20K gold price per pavan calculator
+- 20K gold price per baht calculator
+- 20K gold price per troy ounce calculator
+- 20K gold price per pennyweight calculator
+- 18K gold price per gram calculator
+- 18K gold price per kilogram calculator
+- 18K gold price per masha calculator
+- 18K gold price per tola calculator
+- 18K gold price per bhori calculator
+- 18K gold price per sovereign calculator
+- 18K gold price per pavan calculator
+- 18K gold price per baht calculator
+- 18K gold price per troy ounce calculator
+- 18K gold price per pennyweight calculator
+- 14K gold price per gram calculator
+- 14K gold price per kilogram calculator
+- 14K gold price per masha calculator
+- 14K gold price per tola calculator
+- 14K gold price per bhori calculator
+- 14K gold price per sovereign calculator
+- 14K gold price per pavan calculator
+- 14K gold price per baht calculator
+- 14K gold price per troy ounce calculator
+- 14K gold price per pennyweight calculator
+- 10K gold price per gram calculator
+- 10K gold price per kilogram calculator
+- 10K gold price per masha calculator
+- 10K gold price per tola calculator
+- 10K gold price per bhori calculator
+- 10K gold price per sovereign calculator
+- 10K gold price per pavan calculator
+- 10K gold price per baht calculator
+- 10K gold price per troy ounce calculator
+- 10K gold price per pennyweight calculator
+- 9K gold price per gram calculator
+- 9K gold price per kilogram calculator
+- 9K gold price per masha calculator
+- 9K gold price per tola calculator
+- 9K gold price per bhori calculator
+- 9K gold price per sovereign calculator
+- 9K gold price per pavan calculator
+- 9K gold price per baht calculator
+- 9K gold price per troy ounce calculator
+- 9K gold price per pennyweight calculator
+- Fine silver price per gram
+- Fine silver price per kilogram
+- Fine silver price per tola
+- Fine silver price per baht
+- Fine silver price per troy ounce
+- Fine silver price per pennyweight
+- Sterling silver price per gram
+- Sterling silver price per kilogram
+- Sterling silver price per tola
+- Sterling silver price per baht
+- Sterling silver price per troy ounce
+- Sterling silver price per pennyweight
+- Coin silver price per gram
+- Coin silver price per kilogram
+- Coin silver price per tola
+- Coin silver price per baht
+- Coin silver price per troy ounce
+- Coin silver price per pennyweight
+- Platinum price per gram
+- Platinum price per kilogram
+- Platinum price per tola
+- Platinum price per baht
+- Platinum price per troy ounce
+- Platinum price per pennyweight
+- Palladium price per gram
+- Palladium price per kilogram
+- Palladium price per tola
+- Palladium price per baht
+- Palladium price per troy ounce
+- Palladium price per pennyweight
+
+### Hallmarks by country
+
+- India gold hallmark guide
+- United Kingdom gold hallmark guide
+- United States gold hallmark guide
+- Switzerland gold hallmark guide
+- France gold hallmark guide
+- Italy gold hallmark guide
+- China gold hallmark guide
+- Turkey gold hallmark guide
+- UAE gold hallmark guide
+- Russia gold hallmark guide
+- Netherlands gold hallmark guide
+- Portugal gold hallmark guide
+
+### Metal weight
+
+- 24K gold (999) wire weight calculator
+- 24K gold (999) sheet weight calculator
+- 24K gold (999) tube weight calculator
+- 24K gold (999) bar weight calculator
+- 24K gold (999) beads weight calculator
+- 22K gold (916) wire weight calculator
+- 22K gold (916) sheet weight calculator
+- 22K gold (916) tube weight calculator
+- 22K gold (916) bar weight calculator
+- 22K gold (916) beads weight calculator
+- 21K gold (875) wire weight calculator
+- 21K gold (875) sheet weight calculator
+- 21K gold (875) tube weight calculator
+- 21K gold (875) bar weight calculator
+- 21K gold (875) beads weight calculator
+- 20K gold (833) wire weight calculator
+- 20K gold (833) sheet weight calculator
+- 20K gold (833) tube weight calculator
+- 20K gold (833) bar weight calculator
+- 20K gold (833) beads weight calculator
+- 18K gold (750) wire weight calculator
+- 18K gold (750) sheet weight calculator
+- 18K gold (750) tube weight calculator
+- 18K gold (750) bar weight calculator
+- 18K gold (750) beads weight calculator
+- 14K gold (585) wire weight calculator
+- 14K gold (585) sheet weight calculator
+- 14K gold (585) tube weight calculator
+- 14K gold (585) bar weight calculator
+- 14K gold (585) beads weight calculator
+- 10K gold (417) wire weight calculator
+- 10K gold (417) sheet weight calculator
+- 10K gold (417) tube weight calculator
+- 10K gold (417) bar weight calculator
+- 10K gold (417) beads weight calculator
+- 9K gold (375) wire weight calculator
+- 9K gold (375) sheet weight calculator
+- 9K gold (375) tube weight calculator
+- 9K gold (375) bar weight calculator
+- 9K gold (375) beads weight calculator
+- Fine silver (999) wire weight calculator
+- Fine silver (999) sheet weight calculator
+- Fine silver (999) tube weight calculator
+- Fine silver (999) bar weight calculator
+- Fine silver (999) beads weight calculator
+- Sterling silver (925) wire weight calculator
+- Sterling silver (925) sheet weight calculator
+- Sterling silver (925) tube weight calculator
+- Sterling silver (925) bar weight calculator
+- Sterling silver (925) beads weight calculator
+- Coin silver (900) wire weight calculator
+- Coin silver (900) sheet weight calculator
+- Coin silver (900) tube weight calculator
+- Coin silver (900) bar weight calculator
+- Coin silver (900) beads weight calculator
+- Platinum (950) wire weight calculator
+- Platinum (950) sheet weight calculator
+- Platinum (950) tube weight calculator
+- Platinum (950) bar weight calculator
+- Platinum (950) beads weight calculator
+- Palladium (950) wire weight calculator
+- Palladium (950) sheet weight calculator
+- Palladium (950) tube weight calculator
+- Palladium (950) bar weight calculator
+- Palladium (950) beads weight calculator
+- Rhodium wire weight calculator
+- Rhodium sheet weight calculator
+- Rhodium tube weight calculator
+- Rhodium bar weight calculator
+- Rhodium beads weight calculator
+- Nickel silver wire weight calculator
+- Nickel silver sheet weight calculator
+- Nickel silver tube weight calculator
+- Nickel silver bar weight calculator
+- Nickel silver beads weight calculator
+
+### Casting
+
+- 24K gold (999) casting weight from wax
+- 22K gold (916) casting weight from wax
+- 21K gold (875) casting weight from wax
+- 20K gold (833) casting weight from wax
+- 18K gold (750) casting weight from wax
+- 14K gold (585) casting weight from wax
+- 10K gold (417) casting weight from wax
+- 9K gold (375) casting weight from wax
+- Fine silver (999) casting weight from wax
+- Sterling silver (925) casting weight from wax
+- Coin silver (900) casting weight from wax
+- Platinum (950) casting weight from wax
+- Palladium (950) casting weight from wax
+- Rhodium casting weight from wax
+- Nickel silver casting weight from wax
+
+### Alloys
+
+- 22K yellow gold alloy mixer
+- 21K yellow gold alloy mixer
+- 18K yellow gold alloy mixer
+- 18K rose gold alloy mixer
+- 18K pink gold alloy mixer
+- 18K white (palladium) gold alloy mixer
+- 18K green gold alloy mixer
+- 14K yellow gold alloy mixer
+- 14K rose gold alloy mixer
+- 14K white (nickel) gold alloy mixer
+- 10K yellow gold alloy mixer
+- 9K yellow gold alloy mixer
+
+### Plating
+
+- Gold plating time calculator
+- Rhodium plating time calculator
+- Silver plating time calculator
+- Nickel plating time calculator
+- Copper plating time calculator
+- Palladium plating time calculator
+- Ruthenium plating time calculator
+
+### Stone settings
+
+- Bezel setting size calculator
+- Prong (4 claws) setting size calculator
+- Prong (6 claws) setting size calculator
+- Channel setting size calculator
+- Pavé setting size calculator
+- Flush (gypsy) setting size calculator
+- Tension setting size calculator
+- Halo setting size calculator
+- Cluster setting size calculator
+- Invisible setting size calculator
+
+### Wire and sheet gauge
+
+- 2 gauge wire and sheet size
+- 3 gauge wire and sheet size
+- 4 gauge wire and sheet size
+- 5 gauge wire and sheet size
+- 6 gauge wire and sheet size
+- 7 gauge wire and sheet size
+- 8 gauge wire and sheet size
+- 9 gauge wire and sheet size
+- 10 gauge wire and sheet size
+- 11 gauge wire and sheet size
+- 12 gauge wire and sheet size
+- 13 gauge wire and sheet size
+- 14 gauge wire and sheet size
+- 15 gauge wire and sheet size
+- 16 gauge wire and sheet size
+- 17 gauge wire and sheet size
+- 18 gauge wire and sheet size
+- 19 gauge wire and sheet size
+- 20 gauge wire and sheet size
+- 21 gauge wire and sheet size
+- 22 gauge wire and sheet size
+- 23 gauge wire and sheet size
+- 24 gauge wire and sheet size
+- 25 gauge wire and sheet size
+- 26 gauge wire and sheet size
+- 27 gauge wire and sheet size
+- 28 gauge wire and sheet size
+- 29 gauge wire and sheet size
+- 30 gauge wire and sheet size
+- 31 gauge wire and sheet size
+- 32 gauge wire and sheet size
+
+### Chains
+
+- Cable chain weight calculator
+- Curb chain weight calculator
+- Figaro chain weight calculator
+- Rope chain weight calculator
+- Box chain weight calculator
+- Snake chain weight calculator
+- Singapore chain weight calculator
+- Wheat chain weight calculator
+- Byzantine chain weight calculator
+- Mariner chain weight calculator
+- Bead chain weight calculator
+- Herringbone chain weight calculator
+- Rolo chain weight calculator
+- Franco chain weight calculator
+- Omega chain weight calculator
+- Collar chain length guide
+- Choker chain length guide
+- Princess chain length guide
+- Matinee chain length guide
+- Opera chain length guide
+- Rope chain length guide
+- Bracelet (small) chain length guide
+- Bracelet (medium) chain length guide
+- Bracelet (large) chain length guide
+- Anklet (small) chain length guide
+- Anklet (medium) chain length guide
+- Anklet (large) chain length guide
+
+### Chain weight by metal
+
+- 24K gold cable chain weight
+- 22K gold cable chain weight
+- 21K gold cable chain weight
+- 20K gold cable chain weight
+- 18K gold cable chain weight
+- 14K gold cable chain weight
+- 10K gold cable chain weight
+- 9K gold cable chain weight
+- Fine silver cable chain weight
+- Sterling silver cable chain weight
+- Coin silver cable chain weight
+- Platinum cable chain weight
+- Palladium cable chain weight
+- Nickel silver cable chain weight
+- 24K gold curb chain weight
+- 22K gold curb chain weight
+- 21K gold curb chain weight
+- 20K gold curb chain weight
+- 18K gold curb chain weight
+- 14K gold curb chain weight
+- 10K gold curb chain weight
+- 9K gold curb chain weight
+- Fine silver curb chain weight
+- Sterling silver curb chain weight
+- Coin silver curb chain weight
+- Platinum curb chain weight
+- Palladium curb chain weight
+- Nickel silver curb chain weight
+- 24K gold figaro chain weight
+- 22K gold figaro chain weight
+- 21K gold figaro chain weight
+- 20K gold figaro chain weight
+- 18K gold figaro chain weight
+- 14K gold figaro chain weight
+- 10K gold figaro chain weight
+- 9K gold figaro chain weight
+- Fine silver figaro chain weight
+- Sterling silver figaro chain weight
+- Coin silver figaro chain weight
+- Platinum figaro chain weight
+- Palladium figaro chain weight
+- Nickel silver figaro chain weight
+- 24K gold rope chain weight
+- 22K gold rope chain weight
+- 21K gold rope chain weight
+- 20K gold rope chain weight
+- 18K gold rope chain weight
+- 14K gold rope chain weight
+- 10K gold rope chain weight
+- 9K gold rope chain weight
+- Fine silver rope chain weight
+- Sterling silver rope chain weight
+- Coin silver rope chain weight
+- Platinum rope chain weight
+- Palladium rope chain weight
+- Nickel silver rope chain weight
+- 24K gold box chain weight
+- 22K gold box chain weight
+- 21K gold box chain weight
+- 20K gold box chain weight
+- 18K gold box chain weight
+- 14K gold box chain weight
+- 10K gold box chain weight
+- 9K gold box chain weight
+- Fine silver box chain weight
+- Sterling silver box chain weight
+- Coin silver box chain weight
+- Platinum box chain weight
+- Palladium box chain weight
+- Nickel silver box chain weight
+- 24K gold snake chain weight
+- 22K gold snake chain weight
+- 21K gold snake chain weight
+- 20K gold snake chain weight
+- 18K gold snake chain weight
+- 14K gold snake chain weight
+- 10K gold snake chain weight
+- 9K gold snake chain weight
+- Fine silver snake chain weight
+- Sterling silver snake chain weight
+- Coin silver snake chain weight
+- Platinum snake chain weight
+- Palladium snake chain weight
+- Nickel silver snake chain weight
+- 24K gold singapore chain weight
+- 22K gold singapore chain weight
+- 21K gold singapore chain weight
+- 20K gold singapore chain weight
+- 18K gold singapore chain weight
+- 14K gold singapore chain weight
+- 10K gold singapore chain weight
+- 9K gold singapore chain weight
+- Fine silver singapore chain weight
+- Sterling silver singapore chain weight
+- Coin silver singapore chain weight
+- Platinum singapore chain weight
+- Palladium singapore chain weight
+- Nickel silver singapore chain weight
+- 24K gold wheat chain weight
+- 22K gold wheat chain weight
+- 21K gold wheat chain weight
+- 20K gold wheat chain weight
+- 18K gold wheat chain weight
+- 14K gold wheat chain weight
+- 10K gold wheat chain weight
+- 9K gold wheat chain weight
+- Fine silver wheat chain weight
+- Sterling silver wheat chain weight
+- Coin silver wheat chain weight
+- Platinum wheat chain weight
+- Palladium wheat chain weight
+- Nickel silver wheat chain weight
+- 24K gold byzantine chain weight
+- 22K gold byzantine chain weight
+- 21K gold byzantine chain weight
+- 20K gold byzantine chain weight
+- 18K gold byzantine chain weight
+- 14K gold byzantine chain weight
+- 10K gold byzantine chain weight
+- 9K gold byzantine chain weight
+- Fine silver byzantine chain weight
+- Sterling silver byzantine chain weight
+- Coin silver byzantine chain weight
+- Platinum byzantine chain weight
+- Palladium byzantine chain weight
+- Nickel silver byzantine chain weight
+- 24K gold mariner chain weight
+- 22K gold mariner chain weight
+- 21K gold mariner chain weight
+- 20K gold mariner chain weight
+- 18K gold mariner chain weight
+- 14K gold mariner chain weight
+- 10K gold mariner chain weight
+- 9K gold mariner chain weight
+- Fine silver mariner chain weight
+- Sterling silver mariner chain weight
+- Coin silver mariner chain weight
+- Platinum mariner chain weight
+- Palladium mariner chain weight
+- Nickel silver mariner chain weight
+- 24K gold bead chain weight
+- 22K gold bead chain weight
+- 21K gold bead chain weight
+- 20K gold bead chain weight
+- 18K gold bead chain weight
+- 14K gold bead chain weight
+- 10K gold bead chain weight
+- 9K gold bead chain weight
+- Fine silver bead chain weight
+- Sterling silver bead chain weight
+- Coin silver bead chain weight
+- Platinum bead chain weight
+- Palladium bead chain weight
+- Nickel silver bead chain weight
+- 24K gold herringbone chain weight
+- 22K gold herringbone chain weight
+- 21K gold herringbone chain weight
+- 20K gold herringbone chain weight
+- 18K gold herringbone chain weight
+- 14K gold herringbone chain weight
+- 10K gold herringbone chain weight
+- 9K gold herringbone chain weight
+- Fine silver herringbone chain weight
+- Sterling silver herringbone chain weight
+- Coin silver herringbone chain weight
+- Platinum herringbone chain weight
+- Palladium herringbone chain weight
+- Nickel silver herringbone chain weight
+- 24K gold rolo chain weight
+- 22K gold rolo chain weight
+- 21K gold rolo chain weight
+- 20K gold rolo chain weight
+- 18K gold rolo chain weight
+- 14K gold rolo chain weight
+- 10K gold rolo chain weight
+- 9K gold rolo chain weight
+- Fine silver rolo chain weight
+- Sterling silver rolo chain weight
+- Coin silver rolo chain weight
+- Platinum rolo chain weight
+- Palladium rolo chain weight
+- Nickel silver rolo chain weight
+- 24K gold franco chain weight
+- 22K gold franco chain weight
+- 21K gold franco chain weight
+- 20K gold franco chain weight
+- 18K gold franco chain weight
+- 14K gold franco chain weight
+- 10K gold franco chain weight
+- 9K gold franco chain weight
+- Fine silver franco chain weight
+- Sterling silver franco chain weight
+- Coin silver franco chain weight
+- Platinum franco chain weight
+- Palladium franco chain weight
+- Nickel silver franco chain weight
+- 24K gold omega chain weight
+- 22K gold omega chain weight
+- 21K gold omega chain weight
+- 20K gold omega chain weight
+- 18K gold omega chain weight
+- 14K gold omega chain weight
+- 10K gold omega chain weight
+- 9K gold omega chain weight
+- Fine silver omega chain weight
+- Sterling silver omega chain weight
+- Coin silver omega chain weight
+- Platinum omega chain weight
+- Palladium omega chain weight
+- Nickel silver omega chain weight
+
+### At the bench and the counter
+
+- Making charges calculator
+- Gold jewellery bill checker
+- Gold loan amount calculator
+- Scrap gold melt value
+- Old gold exchange calculator
+- Gold purity from weight in water
+- Karat raising and lowering
+- Silver value calculator
+- Platinum value calculator
+- Net gold weight calculator
+- Wastage and loss calculator
+- Solder quantity calculator
+- Jump ring aspect ratio
+- Chainmaille ring count
+- Bead count for a strand
+- Knotted strand length
+- Pearl strand calculator
+- Bail and pendant size guide
+- Ring metal weight calculator
+- Bangle metal weight calculator
+- Earring wire length calculator
+- Ring resizing metal calculator
+- Engraving cost estimator
+- Polishing time estimator
+- Stone count and price
+- Mixed karat average purity
+- Hallmarking charge calculator
+- Jewellery stock value
+- Gold savings scheme calculator
+- Gold against a fixed deposit
+
+[↑ Contents](#contents)
+
+<a id="gemstones"></a>
+
+## Gemstones (1,980)
+
+### Stone by stone
+
+- Diamond: hardness, density and care
+- Ruby: hardness, density and care
+- Blue sapphire: hardness, density and care
+- Yellow sapphire: hardness, density and care
+- Pink sapphire: hardness, density and care
+- White sapphire: hardness, density and care
+- Padparadscha sapphire: hardness, density and care
+- Star sapphire: hardness, density and care
+- Star ruby: hardness, density and care
+- Emerald: hardness, density and care
+- Aquamarine: hardness, density and care
+- Morganite: hardness, density and care
+- Heliodor: hardness, density and care
+- Goshenite: hardness, density and care
+- Red beryl: hardness, density and care
+- Alexandrite: hardness, density and care
+- Cat's eye chrysoberyl: hardness, density and care
+- Chrysoberyl: hardness, density and care
+- Tsavorite garnet: hardness, density and care
+- Demantoid garnet: hardness, density and care
+- Rhodolite garnet: hardness, density and care
+- Almandine garnet: hardness, density and care
+- Pyrope garnet: hardness, density and care
+- Spessartite garnet: hardness, density and care
+- Hessonite garnet: hardness, density and care
+- Amethyst: hardness, density and care
+- Citrine: hardness, density and care
+- Ametrine: hardness, density and care
+- Rose quartz: hardness, density and care
+- Smoky quartz: hardness, density and care
+- Rock crystal: hardness, density and care
+- Rutilated quartz: hardness, density and care
+- Aventurine: hardness, density and care
+- Chalcedony: hardness, density and care
+- Carnelian: hardness, density and care
+- Chrysoprase: hardness, density and care
+- Onyx: hardness, density and care
+- Agate: hardness, density and care
+- Bloodstone: hardness, density and care
+- Jasper: hardness, density and care
+- Tiger's eye: hardness, density and care
+- Opal (white): hardness, density and care
+- Opal (black): hardness, density and care
+- Fire opal: hardness, density and care
+- Boulder opal: hardness, density and care
+- Pearl (saltwater): hardness, density and care
+- Pearl (freshwater): hardness, density and care
+- South Sea pearl: hardness, density and care
+- Tahitian pearl: hardness, density and care
+- Akoya pearl: hardness, density and care
+- Coral: hardness, density and care
+- Amber: hardness, density and care
+- Jet: hardness, density and care
+- Ivory (fossil): hardness, density and care
+- Jadeite jade: hardness, density and care
+- Nephrite jade: hardness, density and care
+- Lapis lazuli: hardness, density and care
+- Turquoise: hardness, density and care
+- Malachite: hardness, density and care
+- Azurite: hardness, density and care
+- Rhodochrosite: hardness, density and care
+- Rhodonite: hardness, density and care
+- Sodalite: hardness, density and care
+- Amazonite: hardness, density and care
+- Moonstone: hardness, density and care
+- Labradorite: hardness, density and care
+- Sunstone: hardness, density and care
+- Spinel (red): hardness, density and care
+- Spinel (blue): hardness, density and care
+- Spinel (pink): hardness, density and care
+- Tanzanite: hardness, density and care
+- Zoisite: hardness, density and care
+- Iolite: hardness, density and care
+- Peridot: hardness, density and care
+- Zircon (blue): hardness, density and care
+- Zircon (white): hardness, density and care
+- Topaz (blue): hardness, density and care
+- Topaz (imperial): hardness, density and care
+- Topaz (white): hardness, density and care
+- Tourmaline (green): hardness, density and care
+- Tourmaline (pink): hardness, density and care
+- Tourmaline (blue): hardness, density and care
+- Paraiba tourmaline: hardness, density and care
+- Watermelon tourmaline: hardness, density and care
+- Kunzite: hardness, density and care
+- Hiddenite: hardness, density and care
+- Apatite: hardness, density and care
+- Fluorite: hardness, density and care
+- Sphene: hardness, density and care
+- Benitoite: hardness, density and care
+- Danburite: hardness, density and care
+- Scapolite: hardness, density and care
+- Andalusite: hardness, density and care
+- Prehnite: hardness, density and care
+- Larimar: hardness, density and care
+- Charoite: hardness, density and care
+- Sugilite: hardness, density and care
+- Serpentine: hardness, density and care
+- Obsidian: hardness, density and care
+- Moldavite: hardness, density and care
+- Hematite: hardness, density and care
+- Pyrite: hardness, density and care
+- Marcasite (jewellery): hardness, density and care
+- Kyanite: hardness, density and care
+- Cubic zirconia: hardness, density and care
+- Moissanite: hardness, density and care
+- Lab-grown diamond: hardness, density and care
+- Lab-grown ruby: hardness, density and care
+- Lab-grown emerald: hardness, density and care
+- Glass (paste): hardness, density and care
+
+### Weight from measurements
+
+- Diamond round carat weight
+- Diamond oval carat weight
+- Diamond cushion carat weight
+- Diamond emerald carat weight
+- Diamond asscher carat weight
+- Diamond princess carat weight
+- Diamond radiant carat weight
+- Diamond pear carat weight
+- Diamond marquise carat weight
+- Diamond heart carat weight
+- Diamond trillion carat weight
+- Diamond baguette carat weight
+- Diamond tapered baguette carat weight
+- Diamond cabochon (round) carat weight
+- Diamond cabochon (oval) carat weight
+- Diamond briolette carat weight
+- Ruby round carat weight
+- Ruby oval carat weight
+- Ruby cushion carat weight
+- Ruby emerald carat weight
+- Ruby asscher carat weight
+- Ruby princess carat weight
+- Ruby radiant carat weight
+- Ruby pear carat weight
+- Ruby marquise carat weight
+- Ruby heart carat weight
+- Ruby trillion carat weight
+- Ruby baguette carat weight
+- Ruby tapered baguette carat weight
+- Ruby cabochon (round) carat weight
+- Ruby cabochon (oval) carat weight
+- Ruby briolette carat weight
+- Blue sapphire round carat weight
+- Blue sapphire oval carat weight
+- Blue sapphire cushion carat weight
+- Blue sapphire emerald carat weight
+- Blue sapphire asscher carat weight
+- Blue sapphire princess carat weight
+- Blue sapphire radiant carat weight
+- Blue sapphire pear carat weight
+- Blue sapphire marquise carat weight
+- Blue sapphire heart carat weight
+- Blue sapphire trillion carat weight
+- Blue sapphire baguette carat weight
+- Blue sapphire tapered baguette carat weight
+- Blue sapphire cabochon (round) carat weight
+- Blue sapphire cabochon (oval) carat weight
+- Blue sapphire briolette carat weight
+- Yellow sapphire round carat weight
+- Yellow sapphire oval carat weight
+- Yellow sapphire cushion carat weight
+- Yellow sapphire emerald carat weight
+- Yellow sapphire asscher carat weight
+- Yellow sapphire princess carat weight
+- Yellow sapphire radiant carat weight
+- Yellow sapphire pear carat weight
+- Yellow sapphire marquise carat weight
+- Yellow sapphire heart carat weight
+- Yellow sapphire trillion carat weight
+- Yellow sapphire baguette carat weight
+- Yellow sapphire tapered baguette carat weight
+- Yellow sapphire cabochon (round) carat weight
+- Yellow sapphire cabochon (oval) carat weight
+- Yellow sapphire briolette carat weight
+- Pink sapphire round carat weight
+- Pink sapphire oval carat weight
+- Pink sapphire cushion carat weight
+- Pink sapphire emerald carat weight
+- Pink sapphire asscher carat weight
+- Pink sapphire princess carat weight
+- Pink sapphire radiant carat weight
+- Pink sapphire pear carat weight
+- Pink sapphire marquise carat weight
+- Pink sapphire heart carat weight
+- Pink sapphire trillion carat weight
+- Pink sapphire baguette carat weight
+- Pink sapphire tapered baguette carat weight
+- Pink sapphire cabochon (round) carat weight
+- Pink sapphire cabochon (oval) carat weight
+- Pink sapphire briolette carat weight
+- White sapphire round carat weight
+- White sapphire oval carat weight
+- White sapphire cushion carat weight
+- White sapphire emerald carat weight
+- White sapphire asscher carat weight
+- White sapphire princess carat weight
+- White sapphire radiant carat weight
+- White sapphire pear carat weight
+- White sapphire marquise carat weight
+- White sapphire heart carat weight
+- White sapphire trillion carat weight
+- White sapphire baguette carat weight
+- White sapphire tapered baguette carat weight
+- White sapphire cabochon (round) carat weight
+- White sapphire cabochon (oval) carat weight
+- White sapphire briolette carat weight
+- Padparadscha sapphire round carat weight
+- Padparadscha sapphire oval carat weight
+- Padparadscha sapphire cushion carat weight
+- Padparadscha sapphire emerald carat weight
+- Padparadscha sapphire asscher carat weight
+- Padparadscha sapphire princess carat weight
+- Padparadscha sapphire radiant carat weight
+- Padparadscha sapphire pear carat weight
+- Padparadscha sapphire marquise carat weight
+- Padparadscha sapphire heart carat weight
+- Padparadscha sapphire trillion carat weight
+- Padparadscha sapphire baguette carat weight
+- Padparadscha sapphire tapered baguette carat weight
+- Padparadscha sapphire cabochon (round) carat weight
+- Padparadscha sapphire cabochon (oval) carat weight
+- Padparadscha sapphire briolette carat weight
+- Star sapphire round carat weight
+- Star sapphire oval carat weight
+- Star sapphire cushion carat weight
+- Star sapphire emerald carat weight
+- Star sapphire asscher carat weight
+- Star sapphire princess carat weight
+- Star sapphire radiant carat weight
+- Star sapphire pear carat weight
+- Star sapphire marquise carat weight
+- Star sapphire heart carat weight
+- Star sapphire trillion carat weight
+- Star sapphire baguette carat weight
+- Star sapphire tapered baguette carat weight
+- Star sapphire cabochon (round) carat weight
+- Star sapphire cabochon (oval) carat weight
+- Star sapphire briolette carat weight
+- Star ruby round carat weight
+- Star ruby oval carat weight
+- Star ruby cushion carat weight
+- Star ruby emerald carat weight
+- Star ruby asscher carat weight
+- Star ruby princess carat weight
+- Star ruby radiant carat weight
+- Star ruby pear carat weight
+- Star ruby marquise carat weight
+- Star ruby heart carat weight
+- Star ruby trillion carat weight
+- Star ruby baguette carat weight
+- Star ruby tapered baguette carat weight
+- Star ruby cabochon (round) carat weight
+- Star ruby cabochon (oval) carat weight
+- Star ruby briolette carat weight
+- Emerald round carat weight
+- Emerald oval carat weight
+- Emerald cushion carat weight
+- Emerald emerald carat weight
+- Emerald asscher carat weight
+- Emerald princess carat weight
+- Emerald radiant carat weight
+- Emerald pear carat weight
+- Emerald marquise carat weight
+- Emerald heart carat weight
+- Emerald trillion carat weight
+- Emerald baguette carat weight
+- Emerald tapered baguette carat weight
+- Emerald cabochon (round) carat weight
+- Emerald cabochon (oval) carat weight
+- Emerald briolette carat weight
+- Aquamarine round carat weight
+- Aquamarine oval carat weight
+- Aquamarine cushion carat weight
+- Aquamarine emerald carat weight
+- Aquamarine asscher carat weight
+- Aquamarine princess carat weight
+- Aquamarine radiant carat weight
+- Aquamarine pear carat weight
+- Aquamarine marquise carat weight
+- Aquamarine heart carat weight
+- Aquamarine trillion carat weight
+- Aquamarine baguette carat weight
+- Aquamarine tapered baguette carat weight
+- Aquamarine cabochon (round) carat weight
+- Aquamarine cabochon (oval) carat weight
+- Aquamarine briolette carat weight
+- Morganite round carat weight
+- Morganite oval carat weight
+- Morganite cushion carat weight
+- Morganite emerald carat weight
+- Morganite asscher carat weight
+- Morganite princess carat weight
+- Morganite radiant carat weight
+- Morganite pear carat weight
+- Morganite marquise carat weight
+- Morganite heart carat weight
+- Morganite trillion carat weight
+- Morganite baguette carat weight
+- Morganite tapered baguette carat weight
+- Morganite cabochon (round) carat weight
+- Morganite cabochon (oval) carat weight
+- Morganite briolette carat weight
+- Heliodor round carat weight
+- Heliodor oval carat weight
+- Heliodor cushion carat weight
+- Heliodor emerald carat weight
+- Heliodor asscher carat weight
+- Heliodor princess carat weight
+- Heliodor radiant carat weight
+- Heliodor pear carat weight
+- Heliodor marquise carat weight
+- Heliodor heart carat weight
+- Heliodor trillion carat weight
+- Heliodor baguette carat weight
+- Heliodor tapered baguette carat weight
+- Heliodor cabochon (round) carat weight
+- Heliodor cabochon (oval) carat weight
+- Heliodor briolette carat weight
+- Goshenite round carat weight
+- Goshenite oval carat weight
+- Goshenite cushion carat weight
+- Goshenite emerald carat weight
+- Goshenite asscher carat weight
+- Goshenite princess carat weight
+- Goshenite radiant carat weight
+- Goshenite pear carat weight
+- Goshenite marquise carat weight
+- Goshenite heart carat weight
+- Goshenite trillion carat weight
+- Goshenite baguette carat weight
+- Goshenite tapered baguette carat weight
+- Goshenite cabochon (round) carat weight
+- Goshenite cabochon (oval) carat weight
+- Goshenite briolette carat weight
+- Red beryl round carat weight
+- Red beryl oval carat weight
+- Red beryl cushion carat weight
+- Red beryl emerald carat weight
+- Red beryl asscher carat weight
+- Red beryl princess carat weight
+- Red beryl radiant carat weight
+- Red beryl pear carat weight
+- Red beryl marquise carat weight
+- Red beryl heart carat weight
+- Red beryl trillion carat weight
+- Red beryl baguette carat weight
+- Red beryl tapered baguette carat weight
+- Red beryl cabochon (round) carat weight
+- Red beryl cabochon (oval) carat weight
+- Red beryl briolette carat weight
+- Alexandrite round carat weight
+- Alexandrite oval carat weight
+- Alexandrite cushion carat weight
+- Alexandrite emerald carat weight
+- Alexandrite asscher carat weight
+- Alexandrite princess carat weight
+- Alexandrite radiant carat weight
+- Alexandrite pear carat weight
+- Alexandrite marquise carat weight
+- Alexandrite heart carat weight
+- Alexandrite trillion carat weight
+- Alexandrite baguette carat weight
+- Alexandrite tapered baguette carat weight
+- Alexandrite cabochon (round) carat weight
+- Alexandrite cabochon (oval) carat weight
+- Alexandrite briolette carat weight
+- Cat's eye chrysoberyl round carat weight
+- Cat's eye chrysoberyl oval carat weight
+- Cat's eye chrysoberyl cushion carat weight
+- Cat's eye chrysoberyl emerald carat weight
+- Cat's eye chrysoberyl asscher carat weight
+- Cat's eye chrysoberyl princess carat weight
+- Cat's eye chrysoberyl radiant carat weight
+- Cat's eye chrysoberyl pear carat weight
+- Cat's eye chrysoberyl marquise carat weight
+- Cat's eye chrysoberyl heart carat weight
+- Cat's eye chrysoberyl trillion carat weight
+- Cat's eye chrysoberyl baguette carat weight
+- Cat's eye chrysoberyl tapered baguette carat weight
+- Cat's eye chrysoberyl cabochon (round) carat weight
+- Cat's eye chrysoberyl cabochon (oval) carat weight
+- Cat's eye chrysoberyl briolette carat weight
+- Chrysoberyl round carat weight
+- Chrysoberyl oval carat weight
+- Chrysoberyl cushion carat weight
+- Chrysoberyl emerald carat weight
+- Chrysoberyl asscher carat weight
+- Chrysoberyl princess carat weight
+- Chrysoberyl radiant carat weight
+- Chrysoberyl pear carat weight
+- Chrysoberyl marquise carat weight
+- Chrysoberyl heart carat weight
+- Chrysoberyl trillion carat weight
+- Chrysoberyl baguette carat weight
+- Chrysoberyl tapered baguette carat weight
+- Chrysoberyl cabochon (round) carat weight
+- Chrysoberyl cabochon (oval) carat weight
+- Chrysoberyl briolette carat weight
+- Tsavorite garnet round carat weight
+- Tsavorite garnet oval carat weight
+- Tsavorite garnet cushion carat weight
+- Tsavorite garnet emerald carat weight
+- Tsavorite garnet asscher carat weight
+- Tsavorite garnet princess carat weight
+- Tsavorite garnet radiant carat weight
+- Tsavorite garnet pear carat weight
+- Tsavorite garnet marquise carat weight
+- Tsavorite garnet heart carat weight
+- Tsavorite garnet trillion carat weight
+- Tsavorite garnet baguette carat weight
+- Tsavorite garnet tapered baguette carat weight
+- Tsavorite garnet cabochon (round) carat weight
+- Tsavorite garnet cabochon (oval) carat weight
+- Tsavorite garnet briolette carat weight
+- Demantoid garnet round carat weight
+- Demantoid garnet oval carat weight
+- Demantoid garnet cushion carat weight
+- Demantoid garnet emerald carat weight
+- Demantoid garnet asscher carat weight
+- Demantoid garnet princess carat weight
+- Demantoid garnet radiant carat weight
+- Demantoid garnet pear carat weight
+- Demantoid garnet marquise carat weight
+- Demantoid garnet heart carat weight
+- Demantoid garnet trillion carat weight
+- Demantoid garnet baguette carat weight
+- Demantoid garnet tapered baguette carat weight
+- Demantoid garnet cabochon (round) carat weight
+- Demantoid garnet cabochon (oval) carat weight
+- Demantoid garnet briolette carat weight
+- Rhodolite garnet round carat weight
+- Rhodolite garnet oval carat weight
+- Rhodolite garnet cushion carat weight
+- Rhodolite garnet emerald carat weight
+- Rhodolite garnet asscher carat weight
+- Rhodolite garnet princess carat weight
+- Rhodolite garnet radiant carat weight
+- Rhodolite garnet pear carat weight
+- Rhodolite garnet marquise carat weight
+- Rhodolite garnet heart carat weight
+- Rhodolite garnet trillion carat weight
+- Rhodolite garnet baguette carat weight
+- Rhodolite garnet tapered baguette carat weight
+- Rhodolite garnet cabochon (round) carat weight
+- Rhodolite garnet cabochon (oval) carat weight
+- Rhodolite garnet briolette carat weight
+- Almandine garnet round carat weight
+- Almandine garnet oval carat weight
+- Almandine garnet cushion carat weight
+- Almandine garnet emerald carat weight
+- Almandine garnet asscher carat weight
+- Almandine garnet princess carat weight
+- Almandine garnet radiant carat weight
+- Almandine garnet pear carat weight
+- Almandine garnet marquise carat weight
+- Almandine garnet heart carat weight
+- Almandine garnet trillion carat weight
+- Almandine garnet baguette carat weight
+- Almandine garnet tapered baguette carat weight
+- Almandine garnet cabochon (round) carat weight
+- Almandine garnet cabochon (oval) carat weight
+- Almandine garnet briolette carat weight
+- Pyrope garnet round carat weight
+- Pyrope garnet oval carat weight
+- Pyrope garnet cushion carat weight
+- Pyrope garnet emerald carat weight
+- Pyrope garnet asscher carat weight
+- Pyrope garnet princess carat weight
+- Pyrope garnet radiant carat weight
+- Pyrope garnet pear carat weight
+- Pyrope garnet marquise carat weight
+- Pyrope garnet heart carat weight
+- Pyrope garnet trillion carat weight
+- Pyrope garnet baguette carat weight
+- Pyrope garnet tapered baguette carat weight
+- Pyrope garnet cabochon (round) carat weight
+- Pyrope garnet cabochon (oval) carat weight
+- Pyrope garnet briolette carat weight
+- Spessartite garnet round carat weight
+- Spessartite garnet oval carat weight
+- Spessartite garnet cushion carat weight
+- Spessartite garnet emerald carat weight
+- Spessartite garnet asscher carat weight
+- Spessartite garnet princess carat weight
+- Spessartite garnet radiant carat weight
+- Spessartite garnet pear carat weight
+- Spessartite garnet marquise carat weight
+- Spessartite garnet heart carat weight
+- Spessartite garnet trillion carat weight
+- Spessartite garnet baguette carat weight
+- Spessartite garnet tapered baguette carat weight
+- Spessartite garnet cabochon (round) carat weight
+- Spessartite garnet cabochon (oval) carat weight
+- Spessartite garnet briolette carat weight
+- Hessonite garnet round carat weight
+- Hessonite garnet oval carat weight
+- Hessonite garnet cushion carat weight
+- Hessonite garnet emerald carat weight
+- Hessonite garnet asscher carat weight
+- Hessonite garnet princess carat weight
+- Hessonite garnet radiant carat weight
+- Hessonite garnet pear carat weight
+- Hessonite garnet marquise carat weight
+- Hessonite garnet heart carat weight
+- Hessonite garnet trillion carat weight
+- Hessonite garnet baguette carat weight
+- Hessonite garnet tapered baguette carat weight
+- Hessonite garnet cabochon (round) carat weight
+- Hessonite garnet cabochon (oval) carat weight
+- Hessonite garnet briolette carat weight
+- Amethyst round carat weight
+- Amethyst oval carat weight
+- Amethyst cushion carat weight
+- Amethyst emerald carat weight
+- Amethyst asscher carat weight
+- Amethyst princess carat weight
+- Amethyst radiant carat weight
+- Amethyst pear carat weight
+- Amethyst marquise carat weight
+- Amethyst heart carat weight
+- Amethyst trillion carat weight
+- Amethyst baguette carat weight
+- Amethyst tapered baguette carat weight
+- Amethyst cabochon (round) carat weight
+- Amethyst cabochon (oval) carat weight
+- Amethyst briolette carat weight
+- Citrine round carat weight
+- Citrine oval carat weight
+- Citrine cushion carat weight
+- Citrine emerald carat weight
+- Citrine asscher carat weight
+- Citrine princess carat weight
+- Citrine radiant carat weight
+- Citrine pear carat weight
+- Citrine marquise carat weight
+- Citrine heart carat weight
+- Citrine trillion carat weight
+- Citrine baguette carat weight
+- Citrine tapered baguette carat weight
+- Citrine cabochon (round) carat weight
+- Citrine cabochon (oval) carat weight
+- Citrine briolette carat weight
+- Ametrine round carat weight
+- Ametrine oval carat weight
+- Ametrine cushion carat weight
+- Ametrine emerald carat weight
+- Ametrine asscher carat weight
+- Ametrine princess carat weight
+- Ametrine radiant carat weight
+- Ametrine pear carat weight
+- Ametrine marquise carat weight
+- Ametrine heart carat weight
+- Ametrine trillion carat weight
+- Ametrine baguette carat weight
+- Ametrine tapered baguette carat weight
+- Ametrine cabochon (round) carat weight
+- Ametrine cabochon (oval) carat weight
+- Ametrine briolette carat weight
+- Rose quartz round carat weight
+- Rose quartz oval carat weight
+- Rose quartz cushion carat weight
+- Rose quartz emerald carat weight
+- Rose quartz asscher carat weight
+- Rose quartz princess carat weight
+- Rose quartz radiant carat weight
+- Rose quartz pear carat weight
+- Rose quartz marquise carat weight
+- Rose quartz heart carat weight
+- Rose quartz trillion carat weight
+- Rose quartz baguette carat weight
+- Rose quartz tapered baguette carat weight
+- Rose quartz cabochon (round) carat weight
+- Rose quartz cabochon (oval) carat weight
+- Rose quartz briolette carat weight
+- Smoky quartz round carat weight
+- Smoky quartz oval carat weight
+- Smoky quartz cushion carat weight
+- Smoky quartz emerald carat weight
+- Smoky quartz asscher carat weight
+- Smoky quartz princess carat weight
+- Smoky quartz radiant carat weight
+- Smoky quartz pear carat weight
+- Smoky quartz marquise carat weight
+- Smoky quartz heart carat weight
+- Smoky quartz trillion carat weight
+- Smoky quartz baguette carat weight
+- Smoky quartz tapered baguette carat weight
+- Smoky quartz cabochon (round) carat weight
+- Smoky quartz cabochon (oval) carat weight
+- Smoky quartz briolette carat weight
+- Rock crystal round carat weight
+- Rock crystal oval carat weight
+- Rock crystal cushion carat weight
+- Rock crystal emerald carat weight
+- Rock crystal asscher carat weight
+- Rock crystal princess carat weight
+- Rock crystal radiant carat weight
+- Rock crystal pear carat weight
+- Rock crystal marquise carat weight
+- Rock crystal heart carat weight
+- Rock crystal trillion carat weight
+- Rock crystal baguette carat weight
+- Rock crystal tapered baguette carat weight
+- Rock crystal cabochon (round) carat weight
+- Rock crystal cabochon (oval) carat weight
+- Rock crystal briolette carat weight
+- Rutilated quartz round carat weight
+- Rutilated quartz oval carat weight
+- Rutilated quartz cushion carat weight
+- Rutilated quartz emerald carat weight
+- Rutilated quartz asscher carat weight
+- Rutilated quartz princess carat weight
+- Rutilated quartz radiant carat weight
+- Rutilated quartz pear carat weight
+- Rutilated quartz marquise carat weight
+- Rutilated quartz heart carat weight
+- Rutilated quartz trillion carat weight
+- Rutilated quartz baguette carat weight
+- Rutilated quartz tapered baguette carat weight
+- Rutilated quartz cabochon (round) carat weight
+- Rutilated quartz cabochon (oval) carat weight
+- Rutilated quartz briolette carat weight
+- Aventurine round carat weight
+- Aventurine oval carat weight
+- Aventurine cushion carat weight
+- Aventurine emerald carat weight
+- Aventurine asscher carat weight
+- Aventurine princess carat weight
+- Aventurine radiant carat weight
+- Aventurine pear carat weight
+- Aventurine marquise carat weight
+- Aventurine heart carat weight
+- Aventurine trillion carat weight
+- Aventurine baguette carat weight
+- Aventurine tapered baguette carat weight
+- Aventurine cabochon (round) carat weight
+- Aventurine cabochon (oval) carat weight
+- Aventurine briolette carat weight
+- Chalcedony round carat weight
+- Chalcedony oval carat weight
+- Chalcedony cushion carat weight
+- Chalcedony emerald carat weight
+- Chalcedony asscher carat weight
+- Chalcedony princess carat weight
+- Chalcedony radiant carat weight
+- Chalcedony pear carat weight
+- Chalcedony marquise carat weight
+- Chalcedony heart carat weight
+- Chalcedony trillion carat weight
+- Chalcedony baguette carat weight
+- Chalcedony tapered baguette carat weight
+- Chalcedony cabochon (round) carat weight
+- Chalcedony cabochon (oval) carat weight
+- Chalcedony briolette carat weight
+- Carnelian round carat weight
+- Carnelian oval carat weight
+- Carnelian cushion carat weight
+- Carnelian emerald carat weight
+- Carnelian asscher carat weight
+- Carnelian princess carat weight
+- Carnelian radiant carat weight
+- Carnelian pear carat weight
+- Carnelian marquise carat weight
+- Carnelian heart carat weight
+- Carnelian trillion carat weight
+- Carnelian baguette carat weight
+- Carnelian tapered baguette carat weight
+- Carnelian cabochon (round) carat weight
+- Carnelian cabochon (oval) carat weight
+- Carnelian briolette carat weight
+- Chrysoprase round carat weight
+- Chrysoprase oval carat weight
+- Chrysoprase cushion carat weight
+- Chrysoprase emerald carat weight
+- Chrysoprase asscher carat weight
+- Chrysoprase princess carat weight
+- Chrysoprase radiant carat weight
+- Chrysoprase pear carat weight
+- Chrysoprase marquise carat weight
+- Chrysoprase heart carat weight
+- Chrysoprase trillion carat weight
+- Chrysoprase baguette carat weight
+- Chrysoprase tapered baguette carat weight
+- Chrysoprase cabochon (round) carat weight
+- Chrysoprase cabochon (oval) carat weight
+- Chrysoprase briolette carat weight
+- Onyx round carat weight
+- Onyx oval carat weight
+- Onyx cushion carat weight
+- Onyx emerald carat weight
+- Onyx asscher carat weight
+- Onyx princess carat weight
+- Onyx radiant carat weight
+- Onyx pear carat weight
+- Onyx marquise carat weight
+- Onyx heart carat weight
+- Onyx trillion carat weight
+- Onyx baguette carat weight
+- Onyx tapered baguette carat weight
+- Onyx cabochon (round) carat weight
+- Onyx cabochon (oval) carat weight
+- Onyx briolette carat weight
+- Agate round carat weight
+- Agate oval carat weight
+- Agate cushion carat weight
+- Agate emerald carat weight
+- Agate asscher carat weight
+- Agate princess carat weight
+- Agate radiant carat weight
+- Agate pear carat weight
+- Agate marquise carat weight
+- Agate heart carat weight
+- Agate trillion carat weight
+- Agate baguette carat weight
+- Agate tapered baguette carat weight
+- Agate cabochon (round) carat weight
+- Agate cabochon (oval) carat weight
+- Agate briolette carat weight
+- Bloodstone round carat weight
+- Bloodstone oval carat weight
+- Bloodstone cushion carat weight
+- Bloodstone emerald carat weight
+- Bloodstone asscher carat weight
+- Bloodstone princess carat weight
+- Bloodstone radiant carat weight
+- Bloodstone pear carat weight
+- Bloodstone marquise carat weight
+- Bloodstone heart carat weight
+- Bloodstone trillion carat weight
+- Bloodstone baguette carat weight
+- Bloodstone tapered baguette carat weight
+- Bloodstone cabochon (round) carat weight
+- Bloodstone cabochon (oval) carat weight
+- Bloodstone briolette carat weight
+- Jasper round carat weight
+- Jasper oval carat weight
+- Jasper cushion carat weight
+- Jasper emerald carat weight
+- Jasper asscher carat weight
+- Jasper princess carat weight
+- Jasper radiant carat weight
+- Jasper pear carat weight
+- Jasper marquise carat weight
+- Jasper heart carat weight
+- Jasper trillion carat weight
+- Jasper baguette carat weight
+- Jasper tapered baguette carat weight
+- Jasper cabochon (round) carat weight
+- Jasper cabochon (oval) carat weight
+- Jasper briolette carat weight
+- Tiger's eye round carat weight
+- Tiger's eye oval carat weight
+- Tiger's eye cushion carat weight
+- Tiger's eye emerald carat weight
+- Tiger's eye asscher carat weight
+- Tiger's eye princess carat weight
+- Tiger's eye radiant carat weight
+- Tiger's eye pear carat weight
+- Tiger's eye marquise carat weight
+- Tiger's eye heart carat weight
+- Tiger's eye trillion carat weight
+- Tiger's eye baguette carat weight
+- Tiger's eye tapered baguette carat weight
+- Tiger's eye cabochon (round) carat weight
+- Tiger's eye cabochon (oval) carat weight
+- Tiger's eye briolette carat weight
+- Opal (white) round carat weight
+- Opal (white) oval carat weight
+- Opal (white) cushion carat weight
+- Opal (white) emerald carat weight
+- Opal (white) asscher carat weight
+- Opal (white) princess carat weight
+- Opal (white) radiant carat weight
+- Opal (white) pear carat weight
+- Opal (white) marquise carat weight
+- Opal (white) heart carat weight
+- Opal (white) trillion carat weight
+- Opal (white) baguette carat weight
+- Opal (white) tapered baguette carat weight
+- Opal (white) cabochon (round) carat weight
+- Opal (white) cabochon (oval) carat weight
+- Opal (white) briolette carat weight
+- Opal (black) round carat weight
+- Opal (black) oval carat weight
+- Opal (black) cushion carat weight
+- Opal (black) emerald carat weight
+- Opal (black) asscher carat weight
+- Opal (black) princess carat weight
+- Opal (black) radiant carat weight
+- Opal (black) pear carat weight
+- Opal (black) marquise carat weight
+- Opal (black) heart carat weight
+- Opal (black) trillion carat weight
+- Opal (black) baguette carat weight
+- Opal (black) tapered baguette carat weight
+- Opal (black) cabochon (round) carat weight
+- Opal (black) cabochon (oval) carat weight
+- Opal (black) briolette carat weight
+- Fire opal round carat weight
+- Fire opal oval carat weight
+- Fire opal cushion carat weight
+- Fire opal emerald carat weight
+- Fire opal asscher carat weight
+- Fire opal princess carat weight
+- Fire opal radiant carat weight
+- Fire opal pear carat weight
+- Fire opal marquise carat weight
+- Fire opal heart carat weight
+- Fire opal trillion carat weight
+- Fire opal baguette carat weight
+- Fire opal tapered baguette carat weight
+- Fire opal cabochon (round) carat weight
+- Fire opal cabochon (oval) carat weight
+- Fire opal briolette carat weight
+- Boulder opal round carat weight
+- Boulder opal oval carat weight
+- Boulder opal cushion carat weight
+- Boulder opal emerald carat weight
+- Boulder opal asscher carat weight
+- Boulder opal princess carat weight
+- Boulder opal radiant carat weight
+- Boulder opal pear carat weight
+- Boulder opal marquise carat weight
+- Boulder opal heart carat weight
+- Boulder opal trillion carat weight
+- Boulder opal baguette carat weight
+- Boulder opal tapered baguette carat weight
+- Boulder opal cabochon (round) carat weight
+- Boulder opal cabochon (oval) carat weight
+- Boulder opal briolette carat weight
+- Pearl (saltwater) round carat weight
+- Pearl (saltwater) oval carat weight
+- Pearl (saltwater) cushion carat weight
+- Pearl (saltwater) emerald carat weight
+- Pearl (saltwater) asscher carat weight
+- Pearl (saltwater) princess carat weight
+- Pearl (saltwater) radiant carat weight
+- Pearl (saltwater) pear carat weight
+- Pearl (saltwater) marquise carat weight
+- Pearl (saltwater) heart carat weight
+- Pearl (saltwater) trillion carat weight
+- Pearl (saltwater) baguette carat weight
+- Pearl (saltwater) tapered baguette carat weight
+- Pearl (saltwater) cabochon (round) carat weight
+- Pearl (saltwater) cabochon (oval) carat weight
+- Pearl (saltwater) briolette carat weight
+- Pearl (freshwater) round carat weight
+- Pearl (freshwater) oval carat weight
+- Pearl (freshwater) cushion carat weight
+- Pearl (freshwater) emerald carat weight
+- Pearl (freshwater) asscher carat weight
+- Pearl (freshwater) princess carat weight
+- Pearl (freshwater) radiant carat weight
+- Pearl (freshwater) pear carat weight
+- Pearl (freshwater) marquise carat weight
+- Pearl (freshwater) heart carat weight
+- Pearl (freshwater) trillion carat weight
+- Pearl (freshwater) baguette carat weight
+- Pearl (freshwater) tapered baguette carat weight
+- Pearl (freshwater) cabochon (round) carat weight
+- Pearl (freshwater) cabochon (oval) carat weight
+- Pearl (freshwater) briolette carat weight
+- South Sea pearl round carat weight
+- South Sea pearl oval carat weight
+- South Sea pearl cushion carat weight
+- South Sea pearl emerald carat weight
+- South Sea pearl asscher carat weight
+- South Sea pearl princess carat weight
+- South Sea pearl radiant carat weight
+- South Sea pearl pear carat weight
+- South Sea pearl marquise carat weight
+- South Sea pearl heart carat weight
+- South Sea pearl trillion carat weight
+- South Sea pearl baguette carat weight
+- South Sea pearl tapered baguette carat weight
+- South Sea pearl cabochon (round) carat weight
+- South Sea pearl cabochon (oval) carat weight
+- South Sea pearl briolette carat weight
+- Tahitian pearl round carat weight
+- Tahitian pearl oval carat weight
+- Tahitian pearl cushion carat weight
+- Tahitian pearl emerald carat weight
+- Tahitian pearl asscher carat weight
+- Tahitian pearl princess carat weight
+- Tahitian pearl radiant carat weight
+- Tahitian pearl pear carat weight
+- Tahitian pearl marquise carat weight
+- Tahitian pearl heart carat weight
+- Tahitian pearl trillion carat weight
+- Tahitian pearl baguette carat weight
+- Tahitian pearl tapered baguette carat weight
+- Tahitian pearl cabochon (round) carat weight
+- Tahitian pearl cabochon (oval) carat weight
+- Tahitian pearl briolette carat weight
+- Akoya pearl round carat weight
+- Akoya pearl oval carat weight
+- Akoya pearl cushion carat weight
+- Akoya pearl emerald carat weight
+- Akoya pearl asscher carat weight
+- Akoya pearl princess carat weight
+- Akoya pearl radiant carat weight
+- Akoya pearl pear carat weight
+- Akoya pearl marquise carat weight
+- Akoya pearl heart carat weight
+- Akoya pearl trillion carat weight
+- Akoya pearl baguette carat weight
+- Akoya pearl tapered baguette carat weight
+- Akoya pearl cabochon (round) carat weight
+- Akoya pearl cabochon (oval) carat weight
+- Akoya pearl briolette carat weight
+- Coral round carat weight
+- Coral oval carat weight
+- Coral cushion carat weight
+- Coral emerald carat weight
+- Coral asscher carat weight
+- Coral princess carat weight
+- Coral radiant carat weight
+- Coral pear carat weight
+- Coral marquise carat weight
+- Coral heart carat weight
+- Coral trillion carat weight
+- Coral baguette carat weight
+- Coral tapered baguette carat weight
+- Coral cabochon (round) carat weight
+- Coral cabochon (oval) carat weight
+- Coral briolette carat weight
+- Amber round carat weight
+- Amber oval carat weight
+- Amber cushion carat weight
+- Amber emerald carat weight
+- Amber asscher carat weight
+- Amber princess carat weight
+- Amber radiant carat weight
+- Amber pear carat weight
+- Amber marquise carat weight
+- Amber heart carat weight
+- Amber trillion carat weight
+- Amber baguette carat weight
+- Amber tapered baguette carat weight
+- Amber cabochon (round) carat weight
+- Amber cabochon (oval) carat weight
+- Amber briolette carat weight
+- Jet round carat weight
+- Jet oval carat weight
+- Jet cushion carat weight
+- Jet emerald carat weight
+- Jet asscher carat weight
+- Jet princess carat weight
+- Jet radiant carat weight
+- Jet pear carat weight
+- Jet marquise carat weight
+- Jet heart carat weight
+- Jet trillion carat weight
+- Jet baguette carat weight
+- Jet tapered baguette carat weight
+- Jet cabochon (round) carat weight
+- Jet cabochon (oval) carat weight
+- Jet briolette carat weight
+- Ivory (fossil) round carat weight
+- Ivory (fossil) oval carat weight
+- Ivory (fossil) cushion carat weight
+- Ivory (fossil) emerald carat weight
+- Ivory (fossil) asscher carat weight
+- Ivory (fossil) princess carat weight
+- Ivory (fossil) radiant carat weight
+- Ivory (fossil) pear carat weight
+- Ivory (fossil) marquise carat weight
+- Ivory (fossil) heart carat weight
+- Ivory (fossil) trillion carat weight
+- Ivory (fossil) baguette carat weight
+- Ivory (fossil) tapered baguette carat weight
+- Ivory (fossil) cabochon (round) carat weight
+- Ivory (fossil) cabochon (oval) carat weight
+- Ivory (fossil) briolette carat weight
+- Jadeite jade round carat weight
+- Jadeite jade oval carat weight
+- Jadeite jade cushion carat weight
+- Jadeite jade emerald carat weight
+- Jadeite jade asscher carat weight
+- Jadeite jade princess carat weight
+- Jadeite jade radiant carat weight
+- Jadeite jade pear carat weight
+- Jadeite jade marquise carat weight
+- Jadeite jade heart carat weight
+- Jadeite jade trillion carat weight
+- Jadeite jade baguette carat weight
+- Jadeite jade tapered baguette carat weight
+- Jadeite jade cabochon (round) carat weight
+- Jadeite jade cabochon (oval) carat weight
+- Jadeite jade briolette carat weight
+- Nephrite jade round carat weight
+- Nephrite jade oval carat weight
+- Nephrite jade cushion carat weight
+- Nephrite jade emerald carat weight
+- Nephrite jade asscher carat weight
+- Nephrite jade princess carat weight
+- Nephrite jade radiant carat weight
+- Nephrite jade pear carat weight
+- Nephrite jade marquise carat weight
+- Nephrite jade heart carat weight
+- Nephrite jade trillion carat weight
+- Nephrite jade baguette carat weight
+- Nephrite jade tapered baguette carat weight
+- Nephrite jade cabochon (round) carat weight
+- Nephrite jade cabochon (oval) carat weight
+- Nephrite jade briolette carat weight
+- Lapis lazuli round carat weight
+- Lapis lazuli oval carat weight
+- Lapis lazuli cushion carat weight
+- Lapis lazuli emerald carat weight
+- Lapis lazuli asscher carat weight
+- Lapis lazuli princess carat weight
+- Lapis lazuli radiant carat weight
+- Lapis lazuli pear carat weight
+- Lapis lazuli marquise carat weight
+- Lapis lazuli heart carat weight
+- Lapis lazuli trillion carat weight
+- Lapis lazuli baguette carat weight
+- Lapis lazuli tapered baguette carat weight
+- Lapis lazuli cabochon (round) carat weight
+- Lapis lazuli cabochon (oval) carat weight
+- Lapis lazuli briolette carat weight
+- Turquoise round carat weight
+- Turquoise oval carat weight
+- Turquoise cushion carat weight
+- Turquoise emerald carat weight
+- Turquoise asscher carat weight
+- Turquoise princess carat weight
+- Turquoise radiant carat weight
+- Turquoise pear carat weight
+- Turquoise marquise carat weight
+- Turquoise heart carat weight
+- Turquoise trillion carat weight
+- Turquoise baguette carat weight
+- Turquoise tapered baguette carat weight
+- Turquoise cabochon (round) carat weight
+- Turquoise cabochon (oval) carat weight
+- Turquoise briolette carat weight
+- Malachite round carat weight
+- Malachite oval carat weight
+- Malachite cushion carat weight
+- Malachite emerald carat weight
+- Malachite asscher carat weight
+- Malachite princess carat weight
+- Malachite radiant carat weight
+- Malachite pear carat weight
+- Malachite marquise carat weight
+- Malachite heart carat weight
+- Malachite trillion carat weight
+- Malachite baguette carat weight
+- Malachite tapered baguette carat weight
+- Malachite cabochon (round) carat weight
+- Malachite cabochon (oval) carat weight
+- Malachite briolette carat weight
+- Azurite round carat weight
+- Azurite oval carat weight
+- Azurite cushion carat weight
+- Azurite emerald carat weight
+- Azurite asscher carat weight
+- Azurite princess carat weight
+- Azurite radiant carat weight
+- Azurite pear carat weight
+- Azurite marquise carat weight
+- Azurite heart carat weight
+- Azurite trillion carat weight
+- Azurite baguette carat weight
+- Azurite tapered baguette carat weight
+- Azurite cabochon (round) carat weight
+- Azurite cabochon (oval) carat weight
+- Azurite briolette carat weight
+- Rhodochrosite round carat weight
+- Rhodochrosite oval carat weight
+- Rhodochrosite cushion carat weight
+- Rhodochrosite emerald carat weight
+- Rhodochrosite asscher carat weight
+- Rhodochrosite princess carat weight
+- Rhodochrosite radiant carat weight
+- Rhodochrosite pear carat weight
+- Rhodochrosite marquise carat weight
+- Rhodochrosite heart carat weight
+- Rhodochrosite trillion carat weight
+- Rhodochrosite baguette carat weight
+- Rhodochrosite tapered baguette carat weight
+- Rhodochrosite cabochon (round) carat weight
+- Rhodochrosite cabochon (oval) carat weight
+- Rhodochrosite briolette carat weight
+- Rhodonite round carat weight
+- Rhodonite oval carat weight
+- Rhodonite cushion carat weight
+- Rhodonite emerald carat weight
+- Rhodonite asscher carat weight
+- Rhodonite princess carat weight
+- Rhodonite radiant carat weight
+- Rhodonite pear carat weight
+- Rhodonite marquise carat weight
+- Rhodonite heart carat weight
+- Rhodonite trillion carat weight
+- Rhodonite baguette carat weight
+- Rhodonite tapered baguette carat weight
+- Rhodonite cabochon (round) carat weight
+- Rhodonite cabochon (oval) carat weight
+- Rhodonite briolette carat weight
+- Sodalite round carat weight
+- Sodalite oval carat weight
+- Sodalite cushion carat weight
+- Sodalite emerald carat weight
+- Sodalite asscher carat weight
+- Sodalite princess carat weight
+- Sodalite radiant carat weight
+- Sodalite pear carat weight
+- Sodalite marquise carat weight
+- Sodalite heart carat weight
+- Sodalite trillion carat weight
+- Sodalite baguette carat weight
+- Sodalite tapered baguette carat weight
+- Sodalite cabochon (round) carat weight
+- Sodalite cabochon (oval) carat weight
+- Sodalite briolette carat weight
+- Amazonite round carat weight
+- Amazonite oval carat weight
+- Amazonite cushion carat weight
+- Amazonite emerald carat weight
+- Amazonite asscher carat weight
+- Amazonite princess carat weight
+- Amazonite radiant carat weight
+- Amazonite pear carat weight
+- Amazonite marquise carat weight
+- Amazonite heart carat weight
+- Amazonite trillion carat weight
+- Amazonite baguette carat weight
+- Amazonite tapered baguette carat weight
+- Amazonite cabochon (round) carat weight
+- Amazonite cabochon (oval) carat weight
+- Amazonite briolette carat weight
+- Moonstone round carat weight
+- Moonstone oval carat weight
+- Moonstone cushion carat weight
+- Moonstone emerald carat weight
+- Moonstone asscher carat weight
+- Moonstone princess carat weight
+- Moonstone radiant carat weight
+- Moonstone pear carat weight
+- Moonstone marquise carat weight
+- Moonstone heart carat weight
+- Moonstone trillion carat weight
+- Moonstone baguette carat weight
+- Moonstone tapered baguette carat weight
+- Moonstone cabochon (round) carat weight
+- Moonstone cabochon (oval) carat weight
+- Moonstone briolette carat weight
+- Labradorite round carat weight
+- Labradorite oval carat weight
+- Labradorite cushion carat weight
+- Labradorite emerald carat weight
+- Labradorite asscher carat weight
+- Labradorite princess carat weight
+- Labradorite radiant carat weight
+- Labradorite pear carat weight
+- Labradorite marquise carat weight
+- Labradorite heart carat weight
+- Labradorite trillion carat weight
+- Labradorite baguette carat weight
+- Labradorite tapered baguette carat weight
+- Labradorite cabochon (round) carat weight
+- Labradorite cabochon (oval) carat weight
+- Labradorite briolette carat weight
+- Sunstone round carat weight
+- Sunstone oval carat weight
+- Sunstone cushion carat weight
+- Sunstone emerald carat weight
+- Sunstone asscher carat weight
+- Sunstone princess carat weight
+- Sunstone radiant carat weight
+- Sunstone pear carat weight
+- Sunstone marquise carat weight
+- Sunstone heart carat weight
+- Sunstone trillion carat weight
+- Sunstone baguette carat weight
+- Sunstone tapered baguette carat weight
+- Sunstone cabochon (round) carat weight
+- Sunstone cabochon (oval) carat weight
+- Sunstone briolette carat weight
+- Spinel (red) round carat weight
+- Spinel (red) oval carat weight
+- Spinel (red) cushion carat weight
+- Spinel (red) emerald carat weight
+- Spinel (red) asscher carat weight
+- Spinel (red) princess carat weight
+- Spinel (red) radiant carat weight
+- Spinel (red) pear carat weight
+- Spinel (red) marquise carat weight
+- Spinel (red) heart carat weight
+- Spinel (red) trillion carat weight
+- Spinel (red) baguette carat weight
+- Spinel (red) tapered baguette carat weight
+- Spinel (red) cabochon (round) carat weight
+- Spinel (red) cabochon (oval) carat weight
+- Spinel (red) briolette carat weight
+- Spinel (blue) round carat weight
+- Spinel (blue) oval carat weight
+- Spinel (blue) cushion carat weight
+- Spinel (blue) emerald carat weight
+- Spinel (blue) asscher carat weight
+- Spinel (blue) princess carat weight
+- Spinel (blue) radiant carat weight
+- Spinel (blue) pear carat weight
+- Spinel (blue) marquise carat weight
+- Spinel (blue) heart carat weight
+- Spinel (blue) trillion carat weight
+- Spinel (blue) baguette carat weight
+- Spinel (blue) tapered baguette carat weight
+- Spinel (blue) cabochon (round) carat weight
+- Spinel (blue) cabochon (oval) carat weight
+- Spinel (blue) briolette carat weight
+- Spinel (pink) round carat weight
+- Spinel (pink) oval carat weight
+- Spinel (pink) cushion carat weight
+- Spinel (pink) emerald carat weight
+- Spinel (pink) asscher carat weight
+- Spinel (pink) princess carat weight
+- Spinel (pink) radiant carat weight
+- Spinel (pink) pear carat weight
+- Spinel (pink) marquise carat weight
+- Spinel (pink) heart carat weight
+- Spinel (pink) trillion carat weight
+- Spinel (pink) baguette carat weight
+- Spinel (pink) tapered baguette carat weight
+- Spinel (pink) cabochon (round) carat weight
+- Spinel (pink) cabochon (oval) carat weight
+- Spinel (pink) briolette carat weight
+- Tanzanite round carat weight
+- Tanzanite oval carat weight
+- Tanzanite cushion carat weight
+- Tanzanite emerald carat weight
+- Tanzanite asscher carat weight
+- Tanzanite princess carat weight
+- Tanzanite radiant carat weight
+- Tanzanite pear carat weight
+- Tanzanite marquise carat weight
+- Tanzanite heart carat weight
+- Tanzanite trillion carat weight
+- Tanzanite baguette carat weight
+- Tanzanite tapered baguette carat weight
+- Tanzanite cabochon (round) carat weight
+- Tanzanite cabochon (oval) carat weight
+- Tanzanite briolette carat weight
+- Zoisite round carat weight
+- Zoisite oval carat weight
+- Zoisite cushion carat weight
+- Zoisite emerald carat weight
+- Zoisite asscher carat weight
+- Zoisite princess carat weight
+- Zoisite radiant carat weight
+- Zoisite pear carat weight
+- Zoisite marquise carat weight
+- Zoisite heart carat weight
+- Zoisite trillion carat weight
+- Zoisite baguette carat weight
+- Zoisite tapered baguette carat weight
+- Zoisite cabochon (round) carat weight
+- Zoisite cabochon (oval) carat weight
+- Zoisite briolette carat weight
+- Iolite round carat weight
+- Iolite oval carat weight
+- Iolite cushion carat weight
+- Iolite emerald carat weight
+- Iolite asscher carat weight
+- Iolite princess carat weight
+- Iolite radiant carat weight
+- Iolite pear carat weight
+- Iolite marquise carat weight
+- Iolite heart carat weight
+- Iolite trillion carat weight
+- Iolite baguette carat weight
+- Iolite tapered baguette carat weight
+- Iolite cabochon (round) carat weight
+- Iolite cabochon (oval) carat weight
+- Iolite briolette carat weight
+- Peridot round carat weight
+- Peridot oval carat weight
+- Peridot cushion carat weight
+- Peridot emerald carat weight
+- Peridot asscher carat weight
+- Peridot princess carat weight
+- Peridot radiant carat weight
+- Peridot pear carat weight
+- Peridot marquise carat weight
+- Peridot heart carat weight
+- Peridot trillion carat weight
+- Peridot baguette carat weight
+- Peridot tapered baguette carat weight
+- Peridot cabochon (round) carat weight
+- Peridot cabochon (oval) carat weight
+- Peridot briolette carat weight
+- Zircon (blue) round carat weight
+- Zircon (blue) oval carat weight
+- Zircon (blue) cushion carat weight
+- Zircon (blue) emerald carat weight
+- Zircon (blue) asscher carat weight
+- Zircon (blue) princess carat weight
+- Zircon (blue) radiant carat weight
+- Zircon (blue) pear carat weight
+- Zircon (blue) marquise carat weight
+- Zircon (blue) heart carat weight
+- Zircon (blue) trillion carat weight
+- Zircon (blue) baguette carat weight
+- Zircon (blue) tapered baguette carat weight
+- Zircon (blue) cabochon (round) carat weight
+- Zircon (blue) cabochon (oval) carat weight
+- Zircon (blue) briolette carat weight
+- Zircon (white) round carat weight
+- Zircon (white) oval carat weight
+- Zircon (white) cushion carat weight
+- Zircon (white) emerald carat weight
+- Zircon (white) asscher carat weight
+- Zircon (white) princess carat weight
+- Zircon (white) radiant carat weight
+- Zircon (white) pear carat weight
+- Zircon (white) marquise carat weight
+- Zircon (white) heart carat weight
+- Zircon (white) trillion carat weight
+- Zircon (white) baguette carat weight
+- Zircon (white) tapered baguette carat weight
+- Zircon (white) cabochon (round) carat weight
+- Zircon (white) cabochon (oval) carat weight
+- Zircon (white) briolette carat weight
+- Topaz (blue) round carat weight
+- Topaz (blue) oval carat weight
+- Topaz (blue) cushion carat weight
+- Topaz (blue) emerald carat weight
+- Topaz (blue) asscher carat weight
+- Topaz (blue) princess carat weight
+- Topaz (blue) radiant carat weight
+- Topaz (blue) pear carat weight
+- Topaz (blue) marquise carat weight
+- Topaz (blue) heart carat weight
+- Topaz (blue) trillion carat weight
+- Topaz (blue) baguette carat weight
+- Topaz (blue) tapered baguette carat weight
+- Topaz (blue) cabochon (round) carat weight
+- Topaz (blue) cabochon (oval) carat weight
+- Topaz (blue) briolette carat weight
+- Topaz (imperial) round carat weight
+- Topaz (imperial) oval carat weight
+- Topaz (imperial) cushion carat weight
+- Topaz (imperial) emerald carat weight
+- Topaz (imperial) asscher carat weight
+- Topaz (imperial) princess carat weight
+- Topaz (imperial) radiant carat weight
+- Topaz (imperial) pear carat weight
+- Topaz (imperial) marquise carat weight
+- Topaz (imperial) heart carat weight
+- Topaz (imperial) trillion carat weight
+- Topaz (imperial) baguette carat weight
+- Topaz (imperial) tapered baguette carat weight
+- Topaz (imperial) cabochon (round) carat weight
+- Topaz (imperial) cabochon (oval) carat weight
+- Topaz (imperial) briolette carat weight
+- Topaz (white) round carat weight
+- Topaz (white) oval carat weight
+- Topaz (white) cushion carat weight
+- Topaz (white) emerald carat weight
+- Topaz (white) asscher carat weight
+- Topaz (white) princess carat weight
+- Topaz (white) radiant carat weight
+- Topaz (white) pear carat weight
+- Topaz (white) marquise carat weight
+- Topaz (white) heart carat weight
+- Topaz (white) trillion carat weight
+- Topaz (white) baguette carat weight
+- Topaz (white) tapered baguette carat weight
+- Topaz (white) cabochon (round) carat weight
+- Topaz (white) cabochon (oval) carat weight
+- Topaz (white) briolette carat weight
+- Tourmaline (green) round carat weight
+- Tourmaline (green) oval carat weight
+- Tourmaline (green) cushion carat weight
+- Tourmaline (green) emerald carat weight
+- Tourmaline (green) asscher carat weight
+- Tourmaline (green) princess carat weight
+- Tourmaline (green) radiant carat weight
+- Tourmaline (green) pear carat weight
+- Tourmaline (green) marquise carat weight
+- Tourmaline (green) heart carat weight
+- Tourmaline (green) trillion carat weight
+- Tourmaline (green) baguette carat weight
+- Tourmaline (green) tapered baguette carat weight
+- Tourmaline (green) cabochon (round) carat weight
+- Tourmaline (green) cabochon (oval) carat weight
+- Tourmaline (green) briolette carat weight
+- Tourmaline (pink) round carat weight
+- Tourmaline (pink) oval carat weight
+- Tourmaline (pink) cushion carat weight
+- Tourmaline (pink) emerald carat weight
+- Tourmaline (pink) asscher carat weight
+- Tourmaline (pink) princess carat weight
+- Tourmaline (pink) radiant carat weight
+- Tourmaline (pink) pear carat weight
+- Tourmaline (pink) marquise carat weight
+- Tourmaline (pink) heart carat weight
+- Tourmaline (pink) trillion carat weight
+- Tourmaline (pink) baguette carat weight
+- Tourmaline (pink) tapered baguette carat weight
+- Tourmaline (pink) cabochon (round) carat weight
+- Tourmaline (pink) cabochon (oval) carat weight
+- Tourmaline (pink) briolette carat weight
+- Tourmaline (blue) round carat weight
+- Tourmaline (blue) oval carat weight
+- Tourmaline (blue) cushion carat weight
+- Tourmaline (blue) emerald carat weight
+- Tourmaline (blue) asscher carat weight
+- Tourmaline (blue) princess carat weight
+- Tourmaline (blue) radiant carat weight
+- Tourmaline (blue) pear carat weight
+- Tourmaline (blue) marquise carat weight
+- Tourmaline (blue) heart carat weight
+- Tourmaline (blue) trillion carat weight
+- Tourmaline (blue) baguette carat weight
+- Tourmaline (blue) tapered baguette carat weight
+- Tourmaline (blue) cabochon (round) carat weight
+- Tourmaline (blue) cabochon (oval) carat weight
+- Tourmaline (blue) briolette carat weight
+- Paraiba tourmaline round carat weight
+- Paraiba tourmaline oval carat weight
+- Paraiba tourmaline cushion carat weight
+- Paraiba tourmaline emerald carat weight
+- Paraiba tourmaline asscher carat weight
+- Paraiba tourmaline princess carat weight
+- Paraiba tourmaline radiant carat weight
+- Paraiba tourmaline pear carat weight
+- Paraiba tourmaline marquise carat weight
+- Paraiba tourmaline heart carat weight
+- Paraiba tourmaline trillion carat weight
+- Paraiba tourmaline baguette carat weight
+- Paraiba tourmaline tapered baguette carat weight
+- Paraiba tourmaline cabochon (round) carat weight
+- Paraiba tourmaline cabochon (oval) carat weight
+- Paraiba tourmaline briolette carat weight
+- Watermelon tourmaline round carat weight
+- Watermelon tourmaline oval carat weight
+- Watermelon tourmaline cushion carat weight
+- Watermelon tourmaline emerald carat weight
+- Watermelon tourmaline asscher carat weight
+- Watermelon tourmaline princess carat weight
+- Watermelon tourmaline radiant carat weight
+- Watermelon tourmaline pear carat weight
+- Watermelon tourmaline marquise carat weight
+- Watermelon tourmaline heart carat weight
+- Watermelon tourmaline trillion carat weight
+- Watermelon tourmaline baguette carat weight
+- Watermelon tourmaline tapered baguette carat weight
+- Watermelon tourmaline cabochon (round) carat weight
+- Watermelon tourmaline cabochon (oval) carat weight
+- Watermelon tourmaline briolette carat weight
+- Kunzite round carat weight
+- Kunzite oval carat weight
+- Kunzite cushion carat weight
+- Kunzite emerald carat weight
+- Kunzite asscher carat weight
+- Kunzite princess carat weight
+- Kunzite radiant carat weight
+- Kunzite pear carat weight
+- Kunzite marquise carat weight
+- Kunzite heart carat weight
+- Kunzite trillion carat weight
+- Kunzite baguette carat weight
+- Kunzite tapered baguette carat weight
+- Kunzite cabochon (round) carat weight
+- Kunzite cabochon (oval) carat weight
+- Kunzite briolette carat weight
+- Hiddenite round carat weight
+- Hiddenite oval carat weight
+- Hiddenite cushion carat weight
+- Hiddenite emerald carat weight
+- Hiddenite asscher carat weight
+- Hiddenite princess carat weight
+- Hiddenite radiant carat weight
+- Hiddenite pear carat weight
+- Hiddenite marquise carat weight
+- Hiddenite heart carat weight
+- Hiddenite trillion carat weight
+- Hiddenite baguette carat weight
+- Hiddenite tapered baguette carat weight
+- Hiddenite cabochon (round) carat weight
+- Hiddenite cabochon (oval) carat weight
+- Hiddenite briolette carat weight
+- Apatite round carat weight
+- Apatite oval carat weight
+- Apatite cushion carat weight
+- Apatite emerald carat weight
+- Apatite asscher carat weight
+- Apatite princess carat weight
+- Apatite radiant carat weight
+- Apatite pear carat weight
+- Apatite marquise carat weight
+- Apatite heart carat weight
+- Apatite trillion carat weight
+- Apatite baguette carat weight
+- Apatite tapered baguette carat weight
+- Apatite cabochon (round) carat weight
+- Apatite cabochon (oval) carat weight
+- Apatite briolette carat weight
+- Fluorite round carat weight
+- Fluorite oval carat weight
+- Fluorite cushion carat weight
+- Fluorite emerald carat weight
+- Fluorite asscher carat weight
+- Fluorite princess carat weight
+- Fluorite radiant carat weight
+- Fluorite pear carat weight
+- Fluorite marquise carat weight
+- Fluorite heart carat weight
+- Fluorite trillion carat weight
+- Fluorite baguette carat weight
+- Fluorite tapered baguette carat weight
+- Fluorite cabochon (round) carat weight
+- Fluorite cabochon (oval) carat weight
+- Fluorite briolette carat weight
+- Sphene round carat weight
+- Sphene oval carat weight
+- Sphene cushion carat weight
+- Sphene emerald carat weight
+- Sphene asscher carat weight
+- Sphene princess carat weight
+- Sphene radiant carat weight
+- Sphene pear carat weight
+- Sphene marquise carat weight
+- Sphene heart carat weight
+- Sphene trillion carat weight
+- Sphene baguette carat weight
+- Sphene tapered baguette carat weight
+- Sphene cabochon (round) carat weight
+- Sphene cabochon (oval) carat weight
+- Sphene briolette carat weight
+- Benitoite round carat weight
+- Benitoite oval carat weight
+- Benitoite cushion carat weight
+- Benitoite emerald carat weight
+- Benitoite asscher carat weight
+- Benitoite princess carat weight
+- Benitoite radiant carat weight
+- Benitoite pear carat weight
+- Benitoite marquise carat weight
+- Benitoite heart carat weight
+- Benitoite trillion carat weight
+- Benitoite baguette carat weight
+- Benitoite tapered baguette carat weight
+- Benitoite cabochon (round) carat weight
+- Benitoite cabochon (oval) carat weight
+- Benitoite briolette carat weight
+- Danburite round carat weight
+- Danburite oval carat weight
+- Danburite cushion carat weight
+- Danburite emerald carat weight
+- Danburite asscher carat weight
+- Danburite princess carat weight
+- Danburite radiant carat weight
+- Danburite pear carat weight
+- Danburite marquise carat weight
+- Danburite heart carat weight
+- Danburite trillion carat weight
+- Danburite baguette carat weight
+- Danburite tapered baguette carat weight
+- Danburite cabochon (round) carat weight
+- Danburite cabochon (oval) carat weight
+- Danburite briolette carat weight
+- Scapolite round carat weight
+- Scapolite oval carat weight
+- Scapolite cushion carat weight
+- Scapolite emerald carat weight
+- Scapolite asscher carat weight
+- Scapolite princess carat weight
+- Scapolite radiant carat weight
+- Scapolite pear carat weight
+- Scapolite marquise carat weight
+- Scapolite heart carat weight
+- Scapolite trillion carat weight
+- Scapolite baguette carat weight
+- Scapolite tapered baguette carat weight
+- Scapolite cabochon (round) carat weight
+- Scapolite cabochon (oval) carat weight
+- Scapolite briolette carat weight
+- Andalusite round carat weight
+- Andalusite oval carat weight
+- Andalusite cushion carat weight
+- Andalusite emerald carat weight
+- Andalusite asscher carat weight
+- Andalusite princess carat weight
+- Andalusite radiant carat weight
+- Andalusite pear carat weight
+- Andalusite marquise carat weight
+- Andalusite heart carat weight
+- Andalusite trillion carat weight
+- Andalusite baguette carat weight
+- Andalusite tapered baguette carat weight
+- Andalusite cabochon (round) carat weight
+- Andalusite cabochon (oval) carat weight
+- Andalusite briolette carat weight
+- Prehnite round carat weight
+- Prehnite oval carat weight
+- Prehnite cushion carat weight
+- Prehnite emerald carat weight
+- Prehnite asscher carat weight
+- Prehnite princess carat weight
+- Prehnite radiant carat weight
+- Prehnite pear carat weight
+- Prehnite marquise carat weight
+- Prehnite heart carat weight
+- Prehnite trillion carat weight
+- Prehnite baguette carat weight
+- Prehnite tapered baguette carat weight
+- Prehnite cabochon (round) carat weight
+- Prehnite cabochon (oval) carat weight
+- Prehnite briolette carat weight
+- Larimar round carat weight
+- Larimar oval carat weight
+- Larimar cushion carat weight
+- Larimar emerald carat weight
+- Larimar asscher carat weight
+- Larimar princess carat weight
+- Larimar radiant carat weight
+- Larimar pear carat weight
+- Larimar marquise carat weight
+- Larimar heart carat weight
+- Larimar trillion carat weight
+- Larimar baguette carat weight
+- Larimar tapered baguette carat weight
+- Larimar cabochon (round) carat weight
+- Larimar cabochon (oval) carat weight
+- Larimar briolette carat weight
+- Charoite round carat weight
+- Charoite oval carat weight
+- Charoite cushion carat weight
+- Charoite emerald carat weight
+- Charoite asscher carat weight
+- Charoite princess carat weight
+- Charoite radiant carat weight
+- Charoite pear carat weight
+- Charoite marquise carat weight
+- Charoite heart carat weight
+- Charoite trillion carat weight
+- Charoite baguette carat weight
+- Charoite tapered baguette carat weight
+- Charoite cabochon (round) carat weight
+- Charoite cabochon (oval) carat weight
+- Charoite briolette carat weight
+- Sugilite round carat weight
+- Sugilite oval carat weight
+- Sugilite cushion carat weight
+- Sugilite emerald carat weight
+- Sugilite asscher carat weight
+- Sugilite princess carat weight
+- Sugilite radiant carat weight
+- Sugilite pear carat weight
+- Sugilite marquise carat weight
+- Sugilite heart carat weight
+- Sugilite trillion carat weight
+- Sugilite baguette carat weight
+- Sugilite tapered baguette carat weight
+- Sugilite cabochon (round) carat weight
+- Sugilite cabochon (oval) carat weight
+- Sugilite briolette carat weight
+- Serpentine round carat weight
+- Serpentine oval carat weight
+- Serpentine cushion carat weight
+- Serpentine emerald carat weight
+- Serpentine asscher carat weight
+- Serpentine princess carat weight
+- Serpentine radiant carat weight
+- Serpentine pear carat weight
+- Serpentine marquise carat weight
+- Serpentine heart carat weight
+- Serpentine trillion carat weight
+- Serpentine baguette carat weight
+- Serpentine tapered baguette carat weight
+- Serpentine cabochon (round) carat weight
+- Serpentine cabochon (oval) carat weight
+- Serpentine briolette carat weight
+- Obsidian round carat weight
+- Obsidian oval carat weight
+- Obsidian cushion carat weight
+- Obsidian emerald carat weight
+- Obsidian asscher carat weight
+- Obsidian princess carat weight
+- Obsidian radiant carat weight
+- Obsidian pear carat weight
+- Obsidian marquise carat weight
+- Obsidian heart carat weight
+- Obsidian trillion carat weight
+- Obsidian baguette carat weight
+- Obsidian tapered baguette carat weight
+- Obsidian cabochon (round) carat weight
+- Obsidian cabochon (oval) carat weight
+- Obsidian briolette carat weight
+- Moldavite round carat weight
+- Moldavite oval carat weight
+- Moldavite cushion carat weight
+- Moldavite emerald carat weight
+- Moldavite asscher carat weight
+- Moldavite princess carat weight
+- Moldavite radiant carat weight
+- Moldavite pear carat weight
+- Moldavite marquise carat weight
+- Moldavite heart carat weight
+- Moldavite trillion carat weight
+- Moldavite baguette carat weight
+- Moldavite tapered baguette carat weight
+- Moldavite cabochon (round) carat weight
+- Moldavite cabochon (oval) carat weight
+- Moldavite briolette carat weight
+- Hematite round carat weight
+- Hematite oval carat weight
+- Hematite cushion carat weight
+- Hematite emerald carat weight
+- Hematite asscher carat weight
+- Hematite princess carat weight
+- Hematite radiant carat weight
+- Hematite pear carat weight
+- Hematite marquise carat weight
+- Hematite heart carat weight
+- Hematite trillion carat weight
+- Hematite baguette carat weight
+- Hematite tapered baguette carat weight
+- Hematite cabochon (round) carat weight
+- Hematite cabochon (oval) carat weight
+- Hematite briolette carat weight
+- Pyrite round carat weight
+- Pyrite oval carat weight
+- Pyrite cushion carat weight
+- Pyrite emerald carat weight
+- Pyrite asscher carat weight
+- Pyrite princess carat weight
+- Pyrite radiant carat weight
+- Pyrite pear carat weight
+- Pyrite marquise carat weight
+- Pyrite heart carat weight
+- Pyrite trillion carat weight
+- Pyrite baguette carat weight
+- Pyrite tapered baguette carat weight
+- Pyrite cabochon (round) carat weight
+- Pyrite cabochon (oval) carat weight
+- Pyrite briolette carat weight
+- Marcasite (jewellery) round carat weight
+- Marcasite (jewellery) oval carat weight
+- Marcasite (jewellery) cushion carat weight
+- Marcasite (jewellery) emerald carat weight
+- Marcasite (jewellery) asscher carat weight
+- Marcasite (jewellery) princess carat weight
+- Marcasite (jewellery) radiant carat weight
+- Marcasite (jewellery) pear carat weight
+- Marcasite (jewellery) marquise carat weight
+- Marcasite (jewellery) heart carat weight
+- Marcasite (jewellery) trillion carat weight
+- Marcasite (jewellery) baguette carat weight
+- Marcasite (jewellery) tapered baguette carat weight
+- Marcasite (jewellery) cabochon (round) carat weight
+- Marcasite (jewellery) cabochon (oval) carat weight
+- Marcasite (jewellery) briolette carat weight
+- Kyanite round carat weight
+- Kyanite oval carat weight
+- Kyanite cushion carat weight
+- Kyanite emerald carat weight
+- Kyanite asscher carat weight
+- Kyanite princess carat weight
+- Kyanite radiant carat weight
+- Kyanite pear carat weight
+- Kyanite marquise carat weight
+- Kyanite heart carat weight
+- Kyanite trillion carat weight
+- Kyanite baguette carat weight
+- Kyanite tapered baguette carat weight
+- Kyanite cabochon (round) carat weight
+- Kyanite cabochon (oval) carat weight
+- Kyanite briolette carat weight
+- Cubic zirconia round carat weight
+- Cubic zirconia oval carat weight
+- Cubic zirconia cushion carat weight
+- Cubic zirconia emerald carat weight
+- Cubic zirconia asscher carat weight
+- Cubic zirconia princess carat weight
+- Cubic zirconia radiant carat weight
+- Cubic zirconia pear carat weight
+- Cubic zirconia marquise carat weight
+- Cubic zirconia heart carat weight
+- Cubic zirconia trillion carat weight
+- Cubic zirconia baguette carat weight
+- Cubic zirconia tapered baguette carat weight
+- Cubic zirconia cabochon (round) carat weight
+- Cubic zirconia cabochon (oval) carat weight
+- Cubic zirconia briolette carat weight
+- Moissanite round carat weight
+- Moissanite oval carat weight
+- Moissanite cushion carat weight
+- Moissanite emerald carat weight
+- Moissanite asscher carat weight
+- Moissanite princess carat weight
+- Moissanite radiant carat weight
+- Moissanite pear carat weight
+- Moissanite marquise carat weight
+- Moissanite heart carat weight
+- Moissanite trillion carat weight
+- Moissanite baguette carat weight
+- Moissanite tapered baguette carat weight
+- Moissanite cabochon (round) carat weight
+- Moissanite cabochon (oval) carat weight
+- Moissanite briolette carat weight
+- Lab-grown diamond round carat weight
+- Lab-grown diamond oval carat weight
+- Lab-grown diamond cushion carat weight
+- Lab-grown diamond emerald carat weight
+- Lab-grown diamond asscher carat weight
+- Lab-grown diamond princess carat weight
+- Lab-grown diamond radiant carat weight
+- Lab-grown diamond pear carat weight
+- Lab-grown diamond marquise carat weight
+- Lab-grown diamond heart carat weight
+- Lab-grown diamond trillion carat weight
+- Lab-grown diamond baguette carat weight
+- Lab-grown diamond tapered baguette carat weight
+- Lab-grown diamond cabochon (round) carat weight
+- Lab-grown diamond cabochon (oval) carat weight
+- Lab-grown diamond briolette carat weight
+- Lab-grown ruby round carat weight
+- Lab-grown ruby oval carat weight
+- Lab-grown ruby cushion carat weight
+- Lab-grown ruby emerald carat weight
+- Lab-grown ruby asscher carat weight
+- Lab-grown ruby princess carat weight
+- Lab-grown ruby radiant carat weight
+- Lab-grown ruby pear carat weight
+- Lab-grown ruby marquise carat weight
+- Lab-grown ruby heart carat weight
+- Lab-grown ruby trillion carat weight
+- Lab-grown ruby baguette carat weight
+- Lab-grown ruby tapered baguette carat weight
+- Lab-grown ruby cabochon (round) carat weight
+- Lab-grown ruby cabochon (oval) carat weight
+- Lab-grown ruby briolette carat weight
+- Lab-grown emerald round carat weight
+- Lab-grown emerald oval carat weight
+- Lab-grown emerald cushion carat weight
+- Lab-grown emerald emerald carat weight
+- Lab-grown emerald asscher carat weight
+- Lab-grown emerald princess carat weight
+- Lab-grown emerald radiant carat weight
+- Lab-grown emerald pear carat weight
+- Lab-grown emerald marquise carat weight
+- Lab-grown emerald heart carat weight
+- Lab-grown emerald trillion carat weight
+- Lab-grown emerald baguette carat weight
+- Lab-grown emerald tapered baguette carat weight
+- Lab-grown emerald cabochon (round) carat weight
+- Lab-grown emerald cabochon (oval) carat weight
+- Lab-grown emerald briolette carat weight
+- Glass (paste) round carat weight
+- Glass (paste) oval carat weight
+- Glass (paste) cushion carat weight
+- Glass (paste) emerald carat weight
+- Glass (paste) asscher carat weight
+- Glass (paste) princess carat weight
+- Glass (paste) radiant carat weight
+- Glass (paste) pear carat weight
+- Glass (paste) marquise carat weight
+- Glass (paste) heart carat weight
+- Glass (paste) trillion carat weight
+- Glass (paste) baguette carat weight
+- Glass (paste) tapered baguette carat weight
+- Glass (paste) cabochon (round) carat weight
+- Glass (paste) cabochon (oval) carat weight
+- Glass (paste) briolette carat weight
+
+### Cleaning and care
+
+- Can you clean diamond in an ultrasonic?
+- Can you clean ruby in an ultrasonic?
+- Can you clean blue sapphire in an ultrasonic?
+- Can you clean yellow sapphire in an ultrasonic?
+- Can you clean pink sapphire in an ultrasonic?
+- Can you clean white sapphire in an ultrasonic?
+- Can you clean padparadscha sapphire in an ultrasonic?
+- Can you clean star sapphire in an ultrasonic?
+- Can you clean star ruby in an ultrasonic?
+- Can you clean emerald in an ultrasonic?
+- Can you clean aquamarine in an ultrasonic?
+- Can you clean morganite in an ultrasonic?
+- Can you clean heliodor in an ultrasonic?
+- Can you clean goshenite in an ultrasonic?
+- Can you clean red beryl in an ultrasonic?
+- Can you clean alexandrite in an ultrasonic?
+- Can you clean cat's eye chrysoberyl in an ultrasonic?
+- Can you clean chrysoberyl in an ultrasonic?
+- Can you clean tsavorite garnet in an ultrasonic?
+- Can you clean demantoid garnet in an ultrasonic?
+- Can you clean rhodolite garnet in an ultrasonic?
+- Can you clean almandine garnet in an ultrasonic?
+- Can you clean pyrope garnet in an ultrasonic?
+- Can you clean spessartite garnet in an ultrasonic?
+- Can you clean hessonite garnet in an ultrasonic?
+- Can you clean amethyst in an ultrasonic?
+- Can you clean citrine in an ultrasonic?
+- Can you clean ametrine in an ultrasonic?
+- Can you clean rose quartz in an ultrasonic?
+- Can you clean smoky quartz in an ultrasonic?
+- Can you clean rock crystal in an ultrasonic?
+- Can you clean rutilated quartz in an ultrasonic?
+- Can you clean aventurine in an ultrasonic?
+- Can you clean chalcedony in an ultrasonic?
+- Can you clean carnelian in an ultrasonic?
+- Can you clean chrysoprase in an ultrasonic?
+- Can you clean onyx in an ultrasonic?
+- Can you clean agate in an ultrasonic?
+- Can you clean bloodstone in an ultrasonic?
+- Can you clean jasper in an ultrasonic?
+- Can you clean tiger's eye in an ultrasonic?
+- Can you clean opal (white) in an ultrasonic?
+- Can you clean opal (black) in an ultrasonic?
+- Can you clean fire opal in an ultrasonic?
+- Can you clean boulder opal in an ultrasonic?
+- Can you clean pearl (saltwater) in an ultrasonic?
+- Can you clean pearl (freshwater) in an ultrasonic?
+- Can you clean south sea pearl in an ultrasonic?
+- Can you clean tahitian pearl in an ultrasonic?
+- Can you clean akoya pearl in an ultrasonic?
+- Can you clean coral in an ultrasonic?
+- Can you clean amber in an ultrasonic?
+- Can you clean jet in an ultrasonic?
+- Can you clean ivory (fossil) in an ultrasonic?
+- Can you clean jadeite jade in an ultrasonic?
+- Can you clean nephrite jade in an ultrasonic?
+- Can you clean lapis lazuli in an ultrasonic?
+- Can you clean turquoise in an ultrasonic?
+- Can you clean malachite in an ultrasonic?
+- Can you clean azurite in an ultrasonic?
+- Can you clean rhodochrosite in an ultrasonic?
+- Can you clean rhodonite in an ultrasonic?
+- Can you clean sodalite in an ultrasonic?
+- Can you clean amazonite in an ultrasonic?
+- Can you clean moonstone in an ultrasonic?
+- Can you clean labradorite in an ultrasonic?
+- Can you clean sunstone in an ultrasonic?
+- Can you clean spinel (red) in an ultrasonic?
+- Can you clean spinel (blue) in an ultrasonic?
+- Can you clean spinel (pink) in an ultrasonic?
+- Can you clean tanzanite in an ultrasonic?
+- Can you clean zoisite in an ultrasonic?
+- Can you clean iolite in an ultrasonic?
+- Can you clean peridot in an ultrasonic?
+- Can you clean zircon (blue) in an ultrasonic?
+- Can you clean zircon (white) in an ultrasonic?
+- Can you clean topaz (blue) in an ultrasonic?
+- Can you clean topaz (imperial) in an ultrasonic?
+- Can you clean topaz (white) in an ultrasonic?
+- Can you clean tourmaline (green) in an ultrasonic?
+- Can you clean tourmaline (pink) in an ultrasonic?
+- Can you clean tourmaline (blue) in an ultrasonic?
+- Can you clean paraiba tourmaline in an ultrasonic?
+- Can you clean watermelon tourmaline in an ultrasonic?
+- Can you clean kunzite in an ultrasonic?
+- Can you clean hiddenite in an ultrasonic?
+- Can you clean apatite in an ultrasonic?
+- Can you clean fluorite in an ultrasonic?
+- Can you clean sphene in an ultrasonic?
+- Can you clean benitoite in an ultrasonic?
+- Can you clean danburite in an ultrasonic?
+- Can you clean scapolite in an ultrasonic?
+- Can you clean andalusite in an ultrasonic?
+- Can you clean prehnite in an ultrasonic?
+- Can you clean larimar in an ultrasonic?
+- Can you clean charoite in an ultrasonic?
+- Can you clean sugilite in an ultrasonic?
+- Can you clean serpentine in an ultrasonic?
+- Can you clean obsidian in an ultrasonic?
+- Can you clean moldavite in an ultrasonic?
+- Can you clean hematite in an ultrasonic?
+- Can you clean pyrite in an ultrasonic?
+- Can you clean marcasite (jewellery) in an ultrasonic?
+- Can you clean kyanite in an ultrasonic?
+- Can you clean cubic zirconia in an ultrasonic?
+- Can you clean moissanite in an ultrasonic?
+- Can you clean lab-grown diamond in an ultrasonic?
+- Can you clean lab-grown ruby in an ultrasonic?
+- Can you clean lab-grown emerald in an ultrasonic?
+- Can you clean glass (paste) in an ultrasonic?
+
+[↑ Contents](#contents)
+
+<a id="diamond-sizes"></a>
+
+## Diamond sizes (3,637)
+
+### Clarity grades
+
+- Diamond clarity FL explained
+- Diamond clarity IF explained
+- Diamond clarity VVS1 explained
+- Diamond clarity VVS2 explained
+- Diamond clarity VS1 explained
+- Diamond clarity VS2 explained
+- Diamond clarity SI1 explained
+- Diamond clarity SI2 explained
+- Diamond clarity I1 explained
+- Diamond clarity I2 explained
+- Diamond clarity I3 explained
+
+### Colour grades
+
+- Diamond colour D explained
+- Diamond colour E explained
+- Diamond colour F explained
+- Diamond colour G explained
+- Diamond colour H explained
+- Diamond colour I explained
+- Diamond colour J explained
+- Diamond colour K explained
+- Diamond colour L explained
+- Diamond colour M explained
+- Diamond colour N explained
+- Diamond colour O explained
+- Diamond colour P explained
+- Diamond colour Q explained
+- Diamond colour R explained
+- Diamond colour S explained
+- Diamond colour T explained
+- Diamond colour U explained
+- Diamond colour V explained
+- Diamond colour W explained
+- Diamond colour X explained
+- Diamond colour Y explained
+- Diamond colour Z explained
+
+### Carat to millimetres
+
+- 0.01 carat round diamond size
+- 0.01 carat oval diamond size
+- 0.01 carat cushion diamond size
+- 0.01 carat emerald diamond size
+- 0.01 carat asscher diamond size
+- 0.01 carat princess diamond size
+- 0.01 carat radiant diamond size
+- 0.01 carat pear diamond size
+- 0.01 carat marquise diamond size
+- 0.01 carat heart diamond size
+- 0.01 carat trillion diamond size
+- 0.01 carat baguette diamond size
+- 0.01 carat tapered baguette diamond size
+- 0.01 carat cabochon (round) diamond size
+- 0.01 carat cabochon (oval) diamond size
+- 0.01 carat briolette diamond size
+- 0.02 carat round diamond size
+- 0.02 carat oval diamond size
+- 0.02 carat cushion diamond size
+- 0.02 carat emerald diamond size
+- 0.02 carat asscher diamond size
+- 0.02 carat princess diamond size
+- 0.02 carat radiant diamond size
+- 0.02 carat pear diamond size
+- 0.02 carat marquise diamond size
+- 0.02 carat heart diamond size
+- 0.02 carat trillion diamond size
+- 0.02 carat baguette diamond size
+- 0.02 carat tapered baguette diamond size
+- 0.02 carat cabochon (round) diamond size
+- 0.02 carat cabochon (oval) diamond size
+- 0.02 carat briolette diamond size
+- 0.03 carat round diamond size
+- 0.03 carat oval diamond size
+- 0.03 carat cushion diamond size
+- 0.03 carat emerald diamond size
+- 0.03 carat asscher diamond size
+- 0.03 carat princess diamond size
+- 0.03 carat radiant diamond size
+- 0.03 carat pear diamond size
+- 0.03 carat marquise diamond size
+- 0.03 carat heart diamond size
+- 0.03 carat trillion diamond size
+- 0.03 carat baguette diamond size
+- 0.03 carat tapered baguette diamond size
+- 0.03 carat cabochon (round) diamond size
+- 0.03 carat cabochon (oval) diamond size
+- 0.03 carat briolette diamond size
+- 0.04 carat round diamond size
+- 0.04 carat oval diamond size
+- 0.04 carat cushion diamond size
+- 0.04 carat emerald diamond size
+- 0.04 carat asscher diamond size
+- 0.04 carat princess diamond size
+- 0.04 carat radiant diamond size
+- 0.04 carat pear diamond size
+- 0.04 carat marquise diamond size
+- 0.04 carat heart diamond size
+- 0.04 carat trillion diamond size
+- 0.04 carat baguette diamond size
+- 0.04 carat tapered baguette diamond size
+- 0.04 carat cabochon (round) diamond size
+- 0.04 carat cabochon (oval) diamond size
+- 0.04 carat briolette diamond size
+- 0.05 carat round diamond size
+- 0.05 carat oval diamond size
+- 0.05 carat cushion diamond size
+- 0.05 carat emerald diamond size
+- 0.05 carat asscher diamond size
+- 0.05 carat princess diamond size
+- 0.05 carat radiant diamond size
+- 0.05 carat pear diamond size
+- 0.05 carat marquise diamond size
+- 0.05 carat heart diamond size
+- 0.05 carat trillion diamond size
+- 0.05 carat baguette diamond size
+- 0.05 carat tapered baguette diamond size
+- 0.05 carat cabochon (round) diamond size
+- 0.05 carat cabochon (oval) diamond size
+- 0.05 carat briolette diamond size
+- 0.06 carat round diamond size
+- 0.06 carat oval diamond size
+- 0.06 carat cushion diamond size
+- 0.06 carat emerald diamond size
+- 0.06 carat asscher diamond size
+- 0.06 carat princess diamond size
+- 0.06 carat radiant diamond size
+- 0.06 carat pear diamond size
+- 0.06 carat marquise diamond size
+- 0.06 carat heart diamond size
+- 0.06 carat trillion diamond size
+- 0.06 carat baguette diamond size
+- 0.06 carat tapered baguette diamond size
+- 0.06 carat cabochon (round) diamond size
+- 0.06 carat cabochon (oval) diamond size
+- 0.06 carat briolette diamond size
+- 0.07 carat round diamond size
+- 0.07 carat oval diamond size
+- 0.07 carat cushion diamond size
+- 0.07 carat emerald diamond size
+- 0.07 carat asscher diamond size
+- 0.07 carat princess diamond size
+- 0.07 carat radiant diamond size
+- 0.07 carat pear diamond size
+- 0.07 carat marquise diamond size
+- 0.07 carat heart diamond size
+- 0.07 carat trillion diamond size
+- 0.07 carat baguette diamond size
+- 0.07 carat tapered baguette diamond size
+- 0.07 carat cabochon (round) diamond size
+- 0.07 carat cabochon (oval) diamond size
+- 0.07 carat briolette diamond size
+- 0.08 carat round diamond size
+- 0.08 carat oval diamond size
+- 0.08 carat cushion diamond size
+- 0.08 carat emerald diamond size
+- 0.08 carat asscher diamond size
+- 0.08 carat princess diamond size
+- 0.08 carat radiant diamond size
+- 0.08 carat pear diamond size
+- 0.08 carat marquise diamond size
+- 0.08 carat heart diamond size
+- 0.08 carat trillion diamond size
+- 0.08 carat baguette diamond size
+- 0.08 carat tapered baguette diamond size
+- 0.08 carat cabochon (round) diamond size
+- 0.08 carat cabochon (oval) diamond size
+- 0.08 carat briolette diamond size
+- 0.09 carat round diamond size
+- 0.09 carat oval diamond size
+- 0.09 carat cushion diamond size
+- 0.09 carat emerald diamond size
+- 0.09 carat asscher diamond size
+- 0.09 carat princess diamond size
+- 0.09 carat radiant diamond size
+- 0.09 carat pear diamond size
+- 0.09 carat marquise diamond size
+- 0.09 carat heart diamond size
+- 0.09 carat trillion diamond size
+- 0.09 carat baguette diamond size
+- 0.09 carat tapered baguette diamond size
+- 0.09 carat cabochon (round) diamond size
+- 0.09 carat cabochon (oval) diamond size
+- 0.09 carat briolette diamond size
+- 0.1 carat round diamond size
+- 0.1 carat oval diamond size
+- 0.1 carat cushion diamond size
+- 0.1 carat emerald diamond size
+- 0.1 carat asscher diamond size
+- 0.1 carat princess diamond size
+- 0.1 carat radiant diamond size
+- 0.1 carat pear diamond size
+- 0.1 carat marquise diamond size
+- 0.1 carat heart diamond size
+- 0.1 carat trillion diamond size
+- 0.1 carat baguette diamond size
+- 0.1 carat tapered baguette diamond size
+- 0.1 carat cabochon (round) diamond size
+- 0.1 carat cabochon (oval) diamond size
+- 0.1 carat briolette diamond size
+- 0.11 carat round diamond size
+- 0.11 carat oval diamond size
+- 0.11 carat cushion diamond size
+- 0.11 carat emerald diamond size
+- 0.11 carat asscher diamond size
+- 0.11 carat princess diamond size
+- 0.11 carat radiant diamond size
+- 0.11 carat pear diamond size
+- 0.11 carat marquise diamond size
+- 0.11 carat heart diamond size
+- 0.11 carat trillion diamond size
+- 0.11 carat baguette diamond size
+- 0.11 carat tapered baguette diamond size
+- 0.11 carat cabochon (round) diamond size
+- 0.11 carat cabochon (oval) diamond size
+- 0.11 carat briolette diamond size
+- 0.12 carat round diamond size
+- 0.12 carat oval diamond size
+- 0.12 carat cushion diamond size
+- 0.12 carat emerald diamond size
+- 0.12 carat asscher diamond size
+- 0.12 carat princess diamond size
+- 0.12 carat radiant diamond size
+- 0.12 carat pear diamond size
+- 0.12 carat marquise diamond size
+- 0.12 carat heart diamond size
+- 0.12 carat trillion diamond size
+- 0.12 carat baguette diamond size
+- 0.12 carat tapered baguette diamond size
+- 0.12 carat cabochon (round) diamond size
+- 0.12 carat cabochon (oval) diamond size
+- 0.12 carat briolette diamond size
+- 0.13 carat round diamond size
+- 0.13 carat oval diamond size
+- 0.13 carat cushion diamond size
+- 0.13 carat emerald diamond size
+- 0.13 carat asscher diamond size
+- 0.13 carat princess diamond size
+- 0.13 carat radiant diamond size
+- 0.13 carat pear diamond size
+- 0.13 carat marquise diamond size
+- 0.13 carat heart diamond size
+- 0.13 carat trillion diamond size
+- 0.13 carat baguette diamond size
+- 0.13 carat tapered baguette diamond size
+- 0.13 carat cabochon (round) diamond size
+- 0.13 carat cabochon (oval) diamond size
+- 0.13 carat briolette diamond size
+- 0.14 carat round diamond size
+- 0.14 carat oval diamond size
+- 0.14 carat cushion diamond size
+- 0.14 carat emerald diamond size
+- 0.14 carat asscher diamond size
+- 0.14 carat princess diamond size
+- 0.14 carat radiant diamond size
+- 0.14 carat pear diamond size
+- 0.14 carat marquise diamond size
+- 0.14 carat heart diamond size
+- 0.14 carat trillion diamond size
+- 0.14 carat baguette diamond size
+- 0.14 carat tapered baguette diamond size
+- 0.14 carat cabochon (round) diamond size
+- 0.14 carat cabochon (oval) diamond size
+- 0.14 carat briolette diamond size
+- 0.15 carat round diamond size
+- 0.15 carat oval diamond size
+- 0.15 carat cushion diamond size
+- 0.15 carat emerald diamond size
+- 0.15 carat asscher diamond size
+- 0.15 carat princess diamond size
+- 0.15 carat radiant diamond size
+- 0.15 carat pear diamond size
+- 0.15 carat marquise diamond size
+- 0.15 carat heart diamond size
+- 0.15 carat trillion diamond size
+- 0.15 carat baguette diamond size
+- 0.15 carat tapered baguette diamond size
+- 0.15 carat cabochon (round) diamond size
+- 0.15 carat cabochon (oval) diamond size
+- 0.15 carat briolette diamond size
+- 0.16 carat round diamond size
+- 0.16 carat oval diamond size
+- 0.16 carat cushion diamond size
+- 0.16 carat emerald diamond size
+- 0.16 carat asscher diamond size
+- 0.16 carat princess diamond size
+- 0.16 carat radiant diamond size
+- 0.16 carat pear diamond size
+- 0.16 carat marquise diamond size
+- 0.16 carat heart diamond size
+- 0.16 carat trillion diamond size
+- 0.16 carat baguette diamond size
+- 0.16 carat tapered baguette diamond size
+- 0.16 carat cabochon (round) diamond size
+- 0.16 carat cabochon (oval) diamond size
+- 0.16 carat briolette diamond size
+- 0.17 carat round diamond size
+- 0.17 carat oval diamond size
+- 0.17 carat cushion diamond size
+- 0.17 carat emerald diamond size
+- 0.17 carat asscher diamond size
+- 0.17 carat princess diamond size
+- 0.17 carat radiant diamond size
+- 0.17 carat pear diamond size
+- 0.17 carat marquise diamond size
+- 0.17 carat heart diamond size
+- 0.17 carat trillion diamond size
+- 0.17 carat baguette diamond size
+- 0.17 carat tapered baguette diamond size
+- 0.17 carat cabochon (round) diamond size
+- 0.17 carat cabochon (oval) diamond size
+- 0.17 carat briolette diamond size
+- 0.18 carat round diamond size
+- 0.18 carat oval diamond size
+- 0.18 carat cushion diamond size
+- 0.18 carat emerald diamond size
+- 0.18 carat asscher diamond size
+- 0.18 carat princess diamond size
+- 0.18 carat radiant diamond size
+- 0.18 carat pear diamond size
+- 0.18 carat marquise diamond size
+- 0.18 carat heart diamond size
+- 0.18 carat trillion diamond size
+- 0.18 carat baguette diamond size
+- 0.18 carat tapered baguette diamond size
+- 0.18 carat cabochon (round) diamond size
+- 0.18 carat cabochon (oval) diamond size
+- 0.18 carat briolette diamond size
+- 0.19 carat round diamond size
+- 0.19 carat oval diamond size
+- 0.19 carat cushion diamond size
+- 0.19 carat emerald diamond size
+- 0.19 carat asscher diamond size
+- 0.19 carat princess diamond size
+- 0.19 carat radiant diamond size
+- 0.19 carat pear diamond size
+- 0.19 carat marquise diamond size
+- 0.19 carat heart diamond size
+- 0.19 carat trillion diamond size
+- 0.19 carat baguette diamond size
+- 0.19 carat tapered baguette diamond size
+- 0.19 carat cabochon (round) diamond size
+- 0.19 carat cabochon (oval) diamond size
+- 0.19 carat briolette diamond size
+- 0.2 carat round diamond size
+- 0.2 carat oval diamond size
+- 0.2 carat cushion diamond size
+- 0.2 carat emerald diamond size
+- 0.2 carat asscher diamond size
+- 0.2 carat princess diamond size
+- 0.2 carat radiant diamond size
+- 0.2 carat pear diamond size
+- 0.2 carat marquise diamond size
+- 0.2 carat heart diamond size
+- 0.2 carat trillion diamond size
+- 0.2 carat baguette diamond size
+- 0.2 carat tapered baguette diamond size
+- 0.2 carat cabochon (round) diamond size
+- 0.2 carat cabochon (oval) diamond size
+- 0.2 carat briolette diamond size
+- 0.21 carat round diamond size
+- 0.21 carat oval diamond size
+- 0.21 carat cushion diamond size
+- 0.21 carat emerald diamond size
+- 0.21 carat asscher diamond size
+- 0.21 carat princess diamond size
+- 0.21 carat radiant diamond size
+- 0.21 carat pear diamond size
+- 0.21 carat marquise diamond size
+- 0.21 carat heart diamond size
+- 0.21 carat trillion diamond size
+- 0.21 carat baguette diamond size
+- 0.21 carat tapered baguette diamond size
+- 0.21 carat cabochon (round) diamond size
+- 0.21 carat cabochon (oval) diamond size
+- 0.21 carat briolette diamond size
+- 0.22 carat round diamond size
+- 0.22 carat oval diamond size
+- 0.22 carat cushion diamond size
+- 0.22 carat emerald diamond size
+- 0.22 carat asscher diamond size
+- 0.22 carat princess diamond size
+- 0.22 carat radiant diamond size
+- 0.22 carat pear diamond size
+- 0.22 carat marquise diamond size
+- 0.22 carat heart diamond size
+- 0.22 carat trillion diamond size
+- 0.22 carat baguette diamond size
+- 0.22 carat tapered baguette diamond size
+- 0.22 carat cabochon (round) diamond size
+- 0.22 carat cabochon (oval) diamond size
+- 0.22 carat briolette diamond size
+- 0.23 carat round diamond size
+- 0.23 carat oval diamond size
+- 0.23 carat cushion diamond size
+- 0.23 carat emerald diamond size
+- 0.23 carat asscher diamond size
+- 0.23 carat princess diamond size
+- 0.23 carat radiant diamond size
+- 0.23 carat pear diamond size
+- 0.23 carat marquise diamond size
+- 0.23 carat heart diamond size
+- 0.23 carat trillion diamond size
+- 0.23 carat baguette diamond size
+- 0.23 carat tapered baguette diamond size
+- 0.23 carat cabochon (round) diamond size
+- 0.23 carat cabochon (oval) diamond size
+- 0.23 carat briolette diamond size
+- 0.24 carat round diamond size
+- 0.24 carat oval diamond size
+- 0.24 carat cushion diamond size
+- 0.24 carat emerald diamond size
+- 0.24 carat asscher diamond size
+- 0.24 carat princess diamond size
+- 0.24 carat radiant diamond size
+- 0.24 carat pear diamond size
+- 0.24 carat marquise diamond size
+- 0.24 carat heart diamond size
+- 0.24 carat trillion diamond size
+- 0.24 carat baguette diamond size
+- 0.24 carat tapered baguette diamond size
+- 0.24 carat cabochon (round) diamond size
+- 0.24 carat cabochon (oval) diamond size
+- 0.24 carat briolette diamond size
+- 0.25 carat round diamond size
+- 0.25 carat oval diamond size
+- 0.25 carat cushion diamond size
+- 0.25 carat emerald diamond size
+- 0.25 carat asscher diamond size
+- 0.25 carat princess diamond size
+- 0.25 carat radiant diamond size
+- 0.25 carat pear diamond size
+- 0.25 carat marquise diamond size
+- 0.25 carat heart diamond size
+- 0.25 carat trillion diamond size
+- 0.25 carat baguette diamond size
+- 0.25 carat tapered baguette diamond size
+- 0.25 carat cabochon (round) diamond size
+- 0.25 carat cabochon (oval) diamond size
+- 0.25 carat briolette diamond size
+- 0.26 carat round diamond size
+- 0.26 carat oval diamond size
+- 0.26 carat cushion diamond size
+- 0.26 carat emerald diamond size
+- 0.26 carat asscher diamond size
+- 0.26 carat princess diamond size
+- 0.26 carat radiant diamond size
+- 0.26 carat pear diamond size
+- 0.26 carat marquise diamond size
+- 0.26 carat heart diamond size
+- 0.26 carat trillion diamond size
+- 0.26 carat baguette diamond size
+- 0.26 carat tapered baguette diamond size
+- 0.26 carat cabochon (round) diamond size
+- 0.26 carat cabochon (oval) diamond size
+- 0.26 carat briolette diamond size
+- 0.27 carat round diamond size
+- 0.27 carat oval diamond size
+- 0.27 carat cushion diamond size
+- 0.27 carat emerald diamond size
+- 0.27 carat asscher diamond size
+- 0.27 carat princess diamond size
+- 0.27 carat radiant diamond size
+- 0.27 carat pear diamond size
+- 0.27 carat marquise diamond size
+- 0.27 carat heart diamond size
+- 0.27 carat trillion diamond size
+- 0.27 carat baguette diamond size
+- 0.27 carat tapered baguette diamond size
+- 0.27 carat cabochon (round) diamond size
+- 0.27 carat cabochon (oval) diamond size
+- 0.27 carat briolette diamond size
+- 0.28 carat round diamond size
+- 0.28 carat oval diamond size
+- 0.28 carat cushion diamond size
+- 0.28 carat emerald diamond size
+- 0.28 carat asscher diamond size
+- 0.28 carat princess diamond size
+- 0.28 carat radiant diamond size
+- 0.28 carat pear diamond size
+- 0.28 carat marquise diamond size
+- 0.28 carat heart diamond size
+- 0.28 carat trillion diamond size
+- 0.28 carat baguette diamond size
+- 0.28 carat tapered baguette diamond size
+- 0.28 carat cabochon (round) diamond size
+- 0.28 carat cabochon (oval) diamond size
+- 0.28 carat briolette diamond size
+- 0.29 carat round diamond size
+- 0.29 carat oval diamond size
+- 0.29 carat cushion diamond size
+- 0.29 carat emerald diamond size
+- 0.29 carat asscher diamond size
+- 0.29 carat princess diamond size
+- 0.29 carat radiant diamond size
+- 0.29 carat pear diamond size
+- 0.29 carat marquise diamond size
+- 0.29 carat heart diamond size
+- 0.29 carat trillion diamond size
+- 0.29 carat baguette diamond size
+- 0.29 carat tapered baguette diamond size
+- 0.29 carat cabochon (round) diamond size
+- 0.29 carat cabochon (oval) diamond size
+- 0.29 carat briolette diamond size
+- 0.3 carat round diamond size
+- 0.3 carat oval diamond size
+- 0.3 carat cushion diamond size
+- 0.3 carat emerald diamond size
+- 0.3 carat asscher diamond size
+- 0.3 carat princess diamond size
+- 0.3 carat radiant diamond size
+- 0.3 carat pear diamond size
+- 0.3 carat marquise diamond size
+- 0.3 carat heart diamond size
+- 0.3 carat trillion diamond size
+- 0.3 carat baguette diamond size
+- 0.3 carat tapered baguette diamond size
+- 0.3 carat cabochon (round) diamond size
+- 0.3 carat cabochon (oval) diamond size
+- 0.3 carat briolette diamond size
+- 0.31 carat round diamond size
+- 0.31 carat oval diamond size
+- 0.31 carat cushion diamond size
+- 0.31 carat emerald diamond size
+- 0.31 carat asscher diamond size
+- 0.31 carat princess diamond size
+- 0.31 carat radiant diamond size
+- 0.31 carat pear diamond size
+- 0.31 carat marquise diamond size
+- 0.31 carat heart diamond size
+- 0.31 carat trillion diamond size
+- 0.31 carat baguette diamond size
+- 0.31 carat tapered baguette diamond size
+- 0.31 carat cabochon (round) diamond size
+- 0.31 carat cabochon (oval) diamond size
+- 0.31 carat briolette diamond size
+- 0.32 carat round diamond size
+- 0.32 carat oval diamond size
+- 0.32 carat cushion diamond size
+- 0.32 carat emerald diamond size
+- 0.32 carat asscher diamond size
+- 0.32 carat princess diamond size
+- 0.32 carat radiant diamond size
+- 0.32 carat pear diamond size
+- 0.32 carat marquise diamond size
+- 0.32 carat heart diamond size
+- 0.32 carat trillion diamond size
+- 0.32 carat baguette diamond size
+- 0.32 carat tapered baguette diamond size
+- 0.32 carat cabochon (round) diamond size
+- 0.32 carat cabochon (oval) diamond size
+- 0.32 carat briolette diamond size
+- 0.33 carat round diamond size
+- 0.33 carat oval diamond size
+- 0.33 carat cushion diamond size
+- 0.33 carat emerald diamond size
+- 0.33 carat asscher diamond size
+- 0.33 carat princess diamond size
+- 0.33 carat radiant diamond size
+- 0.33 carat pear diamond size
+- 0.33 carat marquise diamond size
+- 0.33 carat heart diamond size
+- 0.33 carat trillion diamond size
+- 0.33 carat baguette diamond size
+- 0.33 carat tapered baguette diamond size
+- 0.33 carat cabochon (round) diamond size
+- 0.33 carat cabochon (oval) diamond size
+- 0.33 carat briolette diamond size
+- 0.34 carat round diamond size
+- 0.34 carat oval diamond size
+- 0.34 carat cushion diamond size
+- 0.34 carat emerald diamond size
+- 0.34 carat asscher diamond size
+- 0.34 carat princess diamond size
+- 0.34 carat radiant diamond size
+- 0.34 carat pear diamond size
+- 0.34 carat marquise diamond size
+- 0.34 carat heart diamond size
+- 0.34 carat trillion diamond size
+- 0.34 carat baguette diamond size
+- 0.34 carat tapered baguette diamond size
+- 0.34 carat cabochon (round) diamond size
+- 0.34 carat cabochon (oval) diamond size
+- 0.34 carat briolette diamond size
+- 0.35 carat round diamond size
+- 0.35 carat oval diamond size
+- 0.35 carat cushion diamond size
+- 0.35 carat emerald diamond size
+- 0.35 carat asscher diamond size
+- 0.35 carat princess diamond size
+- 0.35 carat radiant diamond size
+- 0.35 carat pear diamond size
+- 0.35 carat marquise diamond size
+- 0.35 carat heart diamond size
+- 0.35 carat trillion diamond size
+- 0.35 carat baguette diamond size
+- 0.35 carat tapered baguette diamond size
+- 0.35 carat cabochon (round) diamond size
+- 0.35 carat cabochon (oval) diamond size
+- 0.35 carat briolette diamond size
+- 0.36 carat round diamond size
+- 0.36 carat oval diamond size
+- 0.36 carat cushion diamond size
+- 0.36 carat emerald diamond size
+- 0.36 carat asscher diamond size
+- 0.36 carat princess diamond size
+- 0.36 carat radiant diamond size
+- 0.36 carat pear diamond size
+- 0.36 carat marquise diamond size
+- 0.36 carat heart diamond size
+- 0.36 carat trillion diamond size
+- 0.36 carat baguette diamond size
+- 0.36 carat tapered baguette diamond size
+- 0.36 carat cabochon (round) diamond size
+- 0.36 carat cabochon (oval) diamond size
+- 0.36 carat briolette diamond size
+- 0.37 carat round diamond size
+- 0.37 carat oval diamond size
+- 0.37 carat cushion diamond size
+- 0.37 carat emerald diamond size
+- 0.37 carat asscher diamond size
+- 0.37 carat princess diamond size
+- 0.37 carat radiant diamond size
+- 0.37 carat pear diamond size
+- 0.37 carat marquise diamond size
+- 0.37 carat heart diamond size
+- 0.37 carat trillion diamond size
+- 0.37 carat baguette diamond size
+- 0.37 carat tapered baguette diamond size
+- 0.37 carat cabochon (round) diamond size
+- 0.37 carat cabochon (oval) diamond size
+- 0.37 carat briolette diamond size
+- 0.38 carat round diamond size
+- 0.38 carat oval diamond size
+- 0.38 carat cushion diamond size
+- 0.38 carat emerald diamond size
+- 0.38 carat asscher diamond size
+- 0.38 carat princess diamond size
+- 0.38 carat radiant diamond size
+- 0.38 carat pear diamond size
+- 0.38 carat marquise diamond size
+- 0.38 carat heart diamond size
+- 0.38 carat trillion diamond size
+- 0.38 carat baguette diamond size
+- 0.38 carat tapered baguette diamond size
+- 0.38 carat cabochon (round) diamond size
+- 0.38 carat cabochon (oval) diamond size
+- 0.38 carat briolette diamond size
+- 0.39 carat round diamond size
+- 0.39 carat oval diamond size
+- 0.39 carat cushion diamond size
+- 0.39 carat emerald diamond size
+- 0.39 carat asscher diamond size
+- 0.39 carat princess diamond size
+- 0.39 carat radiant diamond size
+- 0.39 carat pear diamond size
+- 0.39 carat marquise diamond size
+- 0.39 carat heart diamond size
+- 0.39 carat trillion diamond size
+- 0.39 carat baguette diamond size
+- 0.39 carat tapered baguette diamond size
+- 0.39 carat cabochon (round) diamond size
+- 0.39 carat cabochon (oval) diamond size
+- 0.39 carat briolette diamond size
+- 0.4 carat round diamond size
+- 0.4 carat oval diamond size
+- 0.4 carat cushion diamond size
+- 0.4 carat emerald diamond size
+- 0.4 carat asscher diamond size
+- 0.4 carat princess diamond size
+- 0.4 carat radiant diamond size
+- 0.4 carat pear diamond size
+- 0.4 carat marquise diamond size
+- 0.4 carat heart diamond size
+- 0.4 carat trillion diamond size
+- 0.4 carat baguette diamond size
+- 0.4 carat tapered baguette diamond size
+- 0.4 carat cabochon (round) diamond size
+- 0.4 carat cabochon (oval) diamond size
+- 0.4 carat briolette diamond size
+- 0.41 carat round diamond size
+- 0.41 carat oval diamond size
+- 0.41 carat cushion diamond size
+- 0.41 carat emerald diamond size
+- 0.41 carat asscher diamond size
+- 0.41 carat princess diamond size
+- 0.41 carat radiant diamond size
+- 0.41 carat pear diamond size
+- 0.41 carat marquise diamond size
+- 0.41 carat heart diamond size
+- 0.41 carat trillion diamond size
+- 0.41 carat baguette diamond size
+- 0.41 carat tapered baguette diamond size
+- 0.41 carat cabochon (round) diamond size
+- 0.41 carat cabochon (oval) diamond size
+- 0.41 carat briolette diamond size
+- 0.42 carat round diamond size
+- 0.42 carat oval diamond size
+- 0.42 carat cushion diamond size
+- 0.42 carat emerald diamond size
+- 0.42 carat asscher diamond size
+- 0.42 carat princess diamond size
+- 0.42 carat radiant diamond size
+- 0.42 carat pear diamond size
+- 0.42 carat marquise diamond size
+- 0.42 carat heart diamond size
+- 0.42 carat trillion diamond size
+- 0.42 carat baguette diamond size
+- 0.42 carat tapered baguette diamond size
+- 0.42 carat cabochon (round) diamond size
+- 0.42 carat cabochon (oval) diamond size
+- 0.42 carat briolette diamond size
+- 0.43 carat round diamond size
+- 0.43 carat oval diamond size
+- 0.43 carat cushion diamond size
+- 0.43 carat emerald diamond size
+- 0.43 carat asscher diamond size
+- 0.43 carat princess diamond size
+- 0.43 carat radiant diamond size
+- 0.43 carat pear diamond size
+- 0.43 carat marquise diamond size
+- 0.43 carat heart diamond size
+- 0.43 carat trillion diamond size
+- 0.43 carat baguette diamond size
+- 0.43 carat tapered baguette diamond size
+- 0.43 carat cabochon (round) diamond size
+- 0.43 carat cabochon (oval) diamond size
+- 0.43 carat briolette diamond size
+- 0.44 carat round diamond size
+- 0.44 carat oval diamond size
+- 0.44 carat cushion diamond size
+- 0.44 carat emerald diamond size
+- 0.44 carat asscher diamond size
+- 0.44 carat princess diamond size
+- 0.44 carat radiant diamond size
+- 0.44 carat pear diamond size
+- 0.44 carat marquise diamond size
+- 0.44 carat heart diamond size
+- 0.44 carat trillion diamond size
+- 0.44 carat baguette diamond size
+- 0.44 carat tapered baguette diamond size
+- 0.44 carat cabochon (round) diamond size
+- 0.44 carat cabochon (oval) diamond size
+- 0.44 carat briolette diamond size
+- 0.45 carat round diamond size
+- 0.45 carat oval diamond size
+- 0.45 carat cushion diamond size
+- 0.45 carat emerald diamond size
+- 0.45 carat asscher diamond size
+- 0.45 carat princess diamond size
+- 0.45 carat radiant diamond size
+- 0.45 carat pear diamond size
+- 0.45 carat marquise diamond size
+- 0.45 carat heart diamond size
+- 0.45 carat trillion diamond size
+- 0.45 carat baguette diamond size
+- 0.45 carat tapered baguette diamond size
+- 0.45 carat cabochon (round) diamond size
+- 0.45 carat cabochon (oval) diamond size
+- 0.45 carat briolette diamond size
+- 0.46 carat round diamond size
+- 0.46 carat oval diamond size
+- 0.46 carat cushion diamond size
+- 0.46 carat emerald diamond size
+- 0.46 carat asscher diamond size
+- 0.46 carat princess diamond size
+- 0.46 carat radiant diamond size
+- 0.46 carat pear diamond size
+- 0.46 carat marquise diamond size
+- 0.46 carat heart diamond size
+- 0.46 carat trillion diamond size
+- 0.46 carat baguette diamond size
+- 0.46 carat tapered baguette diamond size
+- 0.46 carat cabochon (round) diamond size
+- 0.46 carat cabochon (oval) diamond size
+- 0.46 carat briolette diamond size
+- 0.47 carat round diamond size
+- 0.47 carat oval diamond size
+- 0.47 carat cushion diamond size
+- 0.47 carat emerald diamond size
+- 0.47 carat asscher diamond size
+- 0.47 carat princess diamond size
+- 0.47 carat radiant diamond size
+- 0.47 carat pear diamond size
+- 0.47 carat marquise diamond size
+- 0.47 carat heart diamond size
+- 0.47 carat trillion diamond size
+- 0.47 carat baguette diamond size
+- 0.47 carat tapered baguette diamond size
+- 0.47 carat cabochon (round) diamond size
+- 0.47 carat cabochon (oval) diamond size
+- 0.47 carat briolette diamond size
+- 0.48 carat round diamond size
+- 0.48 carat oval diamond size
+- 0.48 carat cushion diamond size
+- 0.48 carat emerald diamond size
+- 0.48 carat asscher diamond size
+- 0.48 carat princess diamond size
+- 0.48 carat radiant diamond size
+- 0.48 carat pear diamond size
+- 0.48 carat marquise diamond size
+- 0.48 carat heart diamond size
+- 0.48 carat trillion diamond size
+- 0.48 carat baguette diamond size
+- 0.48 carat tapered baguette diamond size
+- 0.48 carat cabochon (round) diamond size
+- 0.48 carat cabochon (oval) diamond size
+- 0.48 carat briolette diamond size
+- 0.49 carat round diamond size
+- 0.49 carat oval diamond size
+- 0.49 carat cushion diamond size
+- 0.49 carat emerald diamond size
+- 0.49 carat asscher diamond size
+- 0.49 carat princess diamond size
+- 0.49 carat radiant diamond size
+- 0.49 carat pear diamond size
+- 0.49 carat marquise diamond size
+- 0.49 carat heart diamond size
+- 0.49 carat trillion diamond size
+- 0.49 carat baguette diamond size
+- 0.49 carat tapered baguette diamond size
+- 0.49 carat cabochon (round) diamond size
+- 0.49 carat cabochon (oval) diamond size
+- 0.49 carat briolette diamond size
+- 0.5 carat round diamond size
+- 0.5 carat oval diamond size
+- 0.5 carat cushion diamond size
+- 0.5 carat emerald diamond size
+- 0.5 carat asscher diamond size
+- 0.5 carat princess diamond size
+- 0.5 carat radiant diamond size
+- 0.5 carat pear diamond size
+- 0.5 carat marquise diamond size
+- 0.5 carat heart diamond size
+- 0.5 carat trillion diamond size
+- 0.5 carat baguette diamond size
+- 0.5 carat tapered baguette diamond size
+- 0.5 carat cabochon (round) diamond size
+- 0.5 carat cabochon (oval) diamond size
+- 0.5 carat briolette diamond size
+- 0.51 carat round diamond size
+- 0.51 carat oval diamond size
+- 0.51 carat cushion diamond size
+- 0.51 carat emerald diamond size
+- 0.51 carat asscher diamond size
+- 0.51 carat princess diamond size
+- 0.51 carat radiant diamond size
+- 0.51 carat pear diamond size
+- 0.51 carat marquise diamond size
+- 0.51 carat heart diamond size
+- 0.51 carat trillion diamond size
+- 0.51 carat baguette diamond size
+- 0.51 carat tapered baguette diamond size
+- 0.51 carat cabochon (round) diamond size
+- 0.51 carat cabochon (oval) diamond size
+- 0.51 carat briolette diamond size
+- 0.52 carat round diamond size
+- 0.52 carat oval diamond size
+- 0.52 carat cushion diamond size
+- 0.52 carat emerald diamond size
+- 0.52 carat asscher diamond size
+- 0.52 carat princess diamond size
+- 0.52 carat radiant diamond size
+- 0.52 carat pear diamond size
+- 0.52 carat marquise diamond size
+- 0.52 carat heart diamond size
+- 0.52 carat trillion diamond size
+- 0.52 carat baguette diamond size
+- 0.52 carat tapered baguette diamond size
+- 0.52 carat cabochon (round) diamond size
+- 0.52 carat cabochon (oval) diamond size
+- 0.52 carat briolette diamond size
+- 0.53 carat round diamond size
+- 0.53 carat oval diamond size
+- 0.53 carat cushion diamond size
+- 0.53 carat emerald diamond size
+- 0.53 carat asscher diamond size
+- 0.53 carat princess diamond size
+- 0.53 carat radiant diamond size
+- 0.53 carat pear diamond size
+- 0.53 carat marquise diamond size
+- 0.53 carat heart diamond size
+- 0.53 carat trillion diamond size
+- 0.53 carat baguette diamond size
+- 0.53 carat tapered baguette diamond size
+- 0.53 carat cabochon (round) diamond size
+- 0.53 carat cabochon (oval) diamond size
+- 0.53 carat briolette diamond size
+- 0.54 carat round diamond size
+- 0.54 carat oval diamond size
+- 0.54 carat cushion diamond size
+- 0.54 carat emerald diamond size
+- 0.54 carat asscher diamond size
+- 0.54 carat princess diamond size
+- 0.54 carat radiant diamond size
+- 0.54 carat pear diamond size
+- 0.54 carat marquise diamond size
+- 0.54 carat heart diamond size
+- 0.54 carat trillion diamond size
+- 0.54 carat baguette diamond size
+- 0.54 carat tapered baguette diamond size
+- 0.54 carat cabochon (round) diamond size
+- 0.54 carat cabochon (oval) diamond size
+- 0.54 carat briolette diamond size
+- 0.55 carat round diamond size
+- 0.55 carat oval diamond size
+- 0.55 carat cushion diamond size
+- 0.55 carat emerald diamond size
+- 0.55 carat asscher diamond size
+- 0.55 carat princess diamond size
+- 0.55 carat radiant diamond size
+- 0.55 carat pear diamond size
+- 0.55 carat marquise diamond size
+- 0.55 carat heart diamond size
+- 0.55 carat trillion diamond size
+- 0.55 carat baguette diamond size
+- 0.55 carat tapered baguette diamond size
+- 0.55 carat cabochon (round) diamond size
+- 0.55 carat cabochon (oval) diamond size
+- 0.55 carat briolette diamond size
+- 0.56 carat round diamond size
+- 0.56 carat oval diamond size
+- 0.56 carat cushion diamond size
+- 0.56 carat emerald diamond size
+- 0.56 carat asscher diamond size
+- 0.56 carat princess diamond size
+- 0.56 carat radiant diamond size
+- 0.56 carat pear diamond size
+- 0.56 carat marquise diamond size
+- 0.56 carat heart diamond size
+- 0.56 carat trillion diamond size
+- 0.56 carat baguette diamond size
+- 0.56 carat tapered baguette diamond size
+- 0.56 carat cabochon (round) diamond size
+- 0.56 carat cabochon (oval) diamond size
+- 0.56 carat briolette diamond size
+- 0.57 carat round diamond size
+- 0.57 carat oval diamond size
+- 0.57 carat cushion diamond size
+- 0.57 carat emerald diamond size
+- 0.57 carat asscher diamond size
+- 0.57 carat princess diamond size
+- 0.57 carat radiant diamond size
+- 0.57 carat pear diamond size
+- 0.57 carat marquise diamond size
+- 0.57 carat heart diamond size
+- 0.57 carat trillion diamond size
+- 0.57 carat baguette diamond size
+- 0.57 carat tapered baguette diamond size
+- 0.57 carat cabochon (round) diamond size
+- 0.57 carat cabochon (oval) diamond size
+- 0.57 carat briolette diamond size
+- 0.58 carat round diamond size
+- 0.58 carat oval diamond size
+- 0.58 carat cushion diamond size
+- 0.58 carat emerald diamond size
+- 0.58 carat asscher diamond size
+- 0.58 carat princess diamond size
+- 0.58 carat radiant diamond size
+- 0.58 carat pear diamond size
+- 0.58 carat marquise diamond size
+- 0.58 carat heart diamond size
+- 0.58 carat trillion diamond size
+- 0.58 carat baguette diamond size
+- 0.58 carat tapered baguette diamond size
+- 0.58 carat cabochon (round) diamond size
+- 0.58 carat cabochon (oval) diamond size
+- 0.58 carat briolette diamond size
+- 0.59 carat round diamond size
+- 0.59 carat oval diamond size
+- 0.59 carat cushion diamond size
+- 0.59 carat emerald diamond size
+- 0.59 carat asscher diamond size
+- 0.59 carat princess diamond size
+- 0.59 carat radiant diamond size
+- 0.59 carat pear diamond size
+- 0.59 carat marquise diamond size
+- 0.59 carat heart diamond size
+- 0.59 carat trillion diamond size
+- 0.59 carat baguette diamond size
+- 0.59 carat tapered baguette diamond size
+- 0.59 carat cabochon (round) diamond size
+- 0.59 carat cabochon (oval) diamond size
+- 0.59 carat briolette diamond size
+- 0.6 carat round diamond size
+- 0.6 carat oval diamond size
+- 0.6 carat cushion diamond size
+- 0.6 carat emerald diamond size
+- 0.6 carat asscher diamond size
+- 0.6 carat princess diamond size
+- 0.6 carat radiant diamond size
+- 0.6 carat pear diamond size
+- 0.6 carat marquise diamond size
+- 0.6 carat heart diamond size
+- 0.6 carat trillion diamond size
+- 0.6 carat baguette diamond size
+- 0.6 carat tapered baguette diamond size
+- 0.6 carat cabochon (round) diamond size
+- 0.6 carat cabochon (oval) diamond size
+- 0.6 carat briolette diamond size
+- 0.61 carat round diamond size
+- 0.61 carat oval diamond size
+- 0.61 carat cushion diamond size
+- 0.61 carat emerald diamond size
+- 0.61 carat asscher diamond size
+- 0.61 carat princess diamond size
+- 0.61 carat radiant diamond size
+- 0.61 carat pear diamond size
+- 0.61 carat marquise diamond size
+- 0.61 carat heart diamond size
+- 0.61 carat trillion diamond size
+- 0.61 carat baguette diamond size
+- 0.61 carat tapered baguette diamond size
+- 0.61 carat cabochon (round) diamond size
+- 0.61 carat cabochon (oval) diamond size
+- 0.61 carat briolette diamond size
+- 0.62 carat round diamond size
+- 0.62 carat oval diamond size
+- 0.62 carat cushion diamond size
+- 0.62 carat emerald diamond size
+- 0.62 carat asscher diamond size
+- 0.62 carat princess diamond size
+- 0.62 carat radiant diamond size
+- 0.62 carat pear diamond size
+- 0.62 carat marquise diamond size
+- 0.62 carat heart diamond size
+- 0.62 carat trillion diamond size
+- 0.62 carat baguette diamond size
+- 0.62 carat tapered baguette diamond size
+- 0.62 carat cabochon (round) diamond size
+- 0.62 carat cabochon (oval) diamond size
+- 0.62 carat briolette diamond size
+- 0.63 carat round diamond size
+- 0.63 carat oval diamond size
+- 0.63 carat cushion diamond size
+- 0.63 carat emerald diamond size
+- 0.63 carat asscher diamond size
+- 0.63 carat princess diamond size
+- 0.63 carat radiant diamond size
+- 0.63 carat pear diamond size
+- 0.63 carat marquise diamond size
+- 0.63 carat heart diamond size
+- 0.63 carat trillion diamond size
+- 0.63 carat baguette diamond size
+- 0.63 carat tapered baguette diamond size
+- 0.63 carat cabochon (round) diamond size
+- 0.63 carat cabochon (oval) diamond size
+- 0.63 carat briolette diamond size
+- 0.64 carat round diamond size
+- 0.64 carat oval diamond size
+- 0.64 carat cushion diamond size
+- 0.64 carat emerald diamond size
+- 0.64 carat asscher diamond size
+- 0.64 carat princess diamond size
+- 0.64 carat radiant diamond size
+- 0.64 carat pear diamond size
+- 0.64 carat marquise diamond size
+- 0.64 carat heart diamond size
+- 0.64 carat trillion diamond size
+- 0.64 carat baguette diamond size
+- 0.64 carat tapered baguette diamond size
+- 0.64 carat cabochon (round) diamond size
+- 0.64 carat cabochon (oval) diamond size
+- 0.64 carat briolette diamond size
+- 0.65 carat round diamond size
+- 0.65 carat oval diamond size
+- 0.65 carat cushion diamond size
+- 0.65 carat emerald diamond size
+- 0.65 carat asscher diamond size
+- 0.65 carat princess diamond size
+- 0.65 carat radiant diamond size
+- 0.65 carat pear diamond size
+- 0.65 carat marquise diamond size
+- 0.65 carat heart diamond size
+- 0.65 carat trillion diamond size
+- 0.65 carat baguette diamond size
+- 0.65 carat tapered baguette diamond size
+- 0.65 carat cabochon (round) diamond size
+- 0.65 carat cabochon (oval) diamond size
+- 0.65 carat briolette diamond size
+- 0.66 carat round diamond size
+- 0.66 carat oval diamond size
+- 0.66 carat cushion diamond size
+- 0.66 carat emerald diamond size
+- 0.66 carat asscher diamond size
+- 0.66 carat princess diamond size
+- 0.66 carat radiant diamond size
+- 0.66 carat pear diamond size
+- 0.66 carat marquise diamond size
+- 0.66 carat heart diamond size
+- 0.66 carat trillion diamond size
+- 0.66 carat baguette diamond size
+- 0.66 carat tapered baguette diamond size
+- 0.66 carat cabochon (round) diamond size
+- 0.66 carat cabochon (oval) diamond size
+- 0.66 carat briolette diamond size
+- 0.67 carat round diamond size
+- 0.67 carat oval diamond size
+- 0.67 carat cushion diamond size
+- 0.67 carat emerald diamond size
+- 0.67 carat asscher diamond size
+- 0.67 carat princess diamond size
+- 0.67 carat radiant diamond size
+- 0.67 carat pear diamond size
+- 0.67 carat marquise diamond size
+- 0.67 carat heart diamond size
+- 0.67 carat trillion diamond size
+- 0.67 carat baguette diamond size
+- 0.67 carat tapered baguette diamond size
+- 0.67 carat cabochon (round) diamond size
+- 0.67 carat cabochon (oval) diamond size
+- 0.67 carat briolette diamond size
+- 0.68 carat round diamond size
+- 0.68 carat oval diamond size
+- 0.68 carat cushion diamond size
+- 0.68 carat emerald diamond size
+- 0.68 carat asscher diamond size
+- 0.68 carat princess diamond size
+- 0.68 carat radiant diamond size
+- 0.68 carat pear diamond size
+- 0.68 carat marquise diamond size
+- 0.68 carat heart diamond size
+- 0.68 carat trillion diamond size
+- 0.68 carat baguette diamond size
+- 0.68 carat tapered baguette diamond size
+- 0.68 carat cabochon (round) diamond size
+- 0.68 carat cabochon (oval) diamond size
+- 0.68 carat briolette diamond size
+- 0.69 carat round diamond size
+- 0.69 carat oval diamond size
+- 0.69 carat cushion diamond size
+- 0.69 carat emerald diamond size
+- 0.69 carat asscher diamond size
+- 0.69 carat princess diamond size
+- 0.69 carat radiant diamond size
+- 0.69 carat pear diamond size
+- 0.69 carat marquise diamond size
+- 0.69 carat heart diamond size
+- 0.69 carat trillion diamond size
+- 0.69 carat baguette diamond size
+- 0.69 carat tapered baguette diamond size
+- 0.69 carat cabochon (round) diamond size
+- 0.69 carat cabochon (oval) diamond size
+- 0.69 carat briolette diamond size
+- 0.7 carat round diamond size
+- 0.7 carat oval diamond size
+- 0.7 carat cushion diamond size
+- 0.7 carat emerald diamond size
+- 0.7 carat asscher diamond size
+- 0.7 carat princess diamond size
+- 0.7 carat radiant diamond size
+- 0.7 carat pear diamond size
+- 0.7 carat marquise diamond size
+- 0.7 carat heart diamond size
+- 0.7 carat trillion diamond size
+- 0.7 carat baguette diamond size
+- 0.7 carat tapered baguette diamond size
+- 0.7 carat cabochon (round) diamond size
+- 0.7 carat cabochon (oval) diamond size
+- 0.7 carat briolette diamond size
+- 0.71 carat round diamond size
+- 0.71 carat oval diamond size
+- 0.71 carat cushion diamond size
+- 0.71 carat emerald diamond size
+- 0.71 carat asscher diamond size
+- 0.71 carat princess diamond size
+- 0.71 carat radiant diamond size
+- 0.71 carat pear diamond size
+- 0.71 carat marquise diamond size
+- 0.71 carat heart diamond size
+- 0.71 carat trillion diamond size
+- 0.71 carat baguette diamond size
+- 0.71 carat tapered baguette diamond size
+- 0.71 carat cabochon (round) diamond size
+- 0.71 carat cabochon (oval) diamond size
+- 0.71 carat briolette diamond size
+- 0.72 carat round diamond size
+- 0.72 carat oval diamond size
+- 0.72 carat cushion diamond size
+- 0.72 carat emerald diamond size
+- 0.72 carat asscher diamond size
+- 0.72 carat princess diamond size
+- 0.72 carat radiant diamond size
+- 0.72 carat pear diamond size
+- 0.72 carat marquise diamond size
+- 0.72 carat heart diamond size
+- 0.72 carat trillion diamond size
+- 0.72 carat baguette diamond size
+- 0.72 carat tapered baguette diamond size
+- 0.72 carat cabochon (round) diamond size
+- 0.72 carat cabochon (oval) diamond size
+- 0.72 carat briolette diamond size
+- 0.73 carat round diamond size
+- 0.73 carat oval diamond size
+- 0.73 carat cushion diamond size
+- 0.73 carat emerald diamond size
+- 0.73 carat asscher diamond size
+- 0.73 carat princess diamond size
+- 0.73 carat radiant diamond size
+- 0.73 carat pear diamond size
+- 0.73 carat marquise diamond size
+- 0.73 carat heart diamond size
+- 0.73 carat trillion diamond size
+- 0.73 carat baguette diamond size
+- 0.73 carat tapered baguette diamond size
+- 0.73 carat cabochon (round) diamond size
+- 0.73 carat cabochon (oval) diamond size
+- 0.73 carat briolette diamond size
+- 0.74 carat round diamond size
+- 0.74 carat oval diamond size
+- 0.74 carat cushion diamond size
+- 0.74 carat emerald diamond size
+- 0.74 carat asscher diamond size
+- 0.74 carat princess diamond size
+- 0.74 carat radiant diamond size
+- 0.74 carat pear diamond size
+- 0.74 carat marquise diamond size
+- 0.74 carat heart diamond size
+- 0.74 carat trillion diamond size
+- 0.74 carat baguette diamond size
+- 0.74 carat tapered baguette diamond size
+- 0.74 carat cabochon (round) diamond size
+- 0.74 carat cabochon (oval) diamond size
+- 0.74 carat briolette diamond size
+- 0.75 carat round diamond size
+- 0.75 carat oval diamond size
+- 0.75 carat cushion diamond size
+- 0.75 carat emerald diamond size
+- 0.75 carat asscher diamond size
+- 0.75 carat princess diamond size
+- 0.75 carat radiant diamond size
+- 0.75 carat pear diamond size
+- 0.75 carat marquise diamond size
+- 0.75 carat heart diamond size
+- 0.75 carat trillion diamond size
+- 0.75 carat baguette diamond size
+- 0.75 carat tapered baguette diamond size
+- 0.75 carat cabochon (round) diamond size
+- 0.75 carat cabochon (oval) diamond size
+- 0.75 carat briolette diamond size
+- 0.76 carat round diamond size
+- 0.76 carat oval diamond size
+- 0.76 carat cushion diamond size
+- 0.76 carat emerald diamond size
+- 0.76 carat asscher diamond size
+- 0.76 carat princess diamond size
+- 0.76 carat radiant diamond size
+- 0.76 carat pear diamond size
+- 0.76 carat marquise diamond size
+- 0.76 carat heart diamond size
+- 0.76 carat trillion diamond size
+- 0.76 carat baguette diamond size
+- 0.76 carat tapered baguette diamond size
+- 0.76 carat cabochon (round) diamond size
+- 0.76 carat cabochon (oval) diamond size
+- 0.76 carat briolette diamond size
+- 0.77 carat round diamond size
+- 0.77 carat oval diamond size
+- 0.77 carat cushion diamond size
+- 0.77 carat emerald diamond size
+- 0.77 carat asscher diamond size
+- 0.77 carat princess diamond size
+- 0.77 carat radiant diamond size
+- 0.77 carat pear diamond size
+- 0.77 carat marquise diamond size
+- 0.77 carat heart diamond size
+- 0.77 carat trillion diamond size
+- 0.77 carat baguette diamond size
+- 0.77 carat tapered baguette diamond size
+- 0.77 carat cabochon (round) diamond size
+- 0.77 carat cabochon (oval) diamond size
+- 0.77 carat briolette diamond size
+- 0.78 carat round diamond size
+- 0.78 carat oval diamond size
+- 0.78 carat cushion diamond size
+- 0.78 carat emerald diamond size
+- 0.78 carat asscher diamond size
+- 0.78 carat princess diamond size
+- 0.78 carat radiant diamond size
+- 0.78 carat pear diamond size
+- 0.78 carat marquise diamond size
+- 0.78 carat heart diamond size
+- 0.78 carat trillion diamond size
+- 0.78 carat baguette diamond size
+- 0.78 carat tapered baguette diamond size
+- 0.78 carat cabochon (round) diamond size
+- 0.78 carat cabochon (oval) diamond size
+- 0.78 carat briolette diamond size
+- 0.79 carat round diamond size
+- 0.79 carat oval diamond size
+- 0.79 carat cushion diamond size
+- 0.79 carat emerald diamond size
+- 0.79 carat asscher diamond size
+- 0.79 carat princess diamond size
+- 0.79 carat radiant diamond size
+- 0.79 carat pear diamond size
+- 0.79 carat marquise diamond size
+- 0.79 carat heart diamond size
+- 0.79 carat trillion diamond size
+- 0.79 carat baguette diamond size
+- 0.79 carat tapered baguette diamond size
+- 0.79 carat cabochon (round) diamond size
+- 0.79 carat cabochon (oval) diamond size
+- 0.79 carat briolette diamond size
+- 0.8 carat round diamond size
+- 0.8 carat oval diamond size
+- 0.8 carat cushion diamond size
+- 0.8 carat emerald diamond size
+- 0.8 carat asscher diamond size
+- 0.8 carat princess diamond size
+- 0.8 carat radiant diamond size
+- 0.8 carat pear diamond size
+- 0.8 carat marquise diamond size
+- 0.8 carat heart diamond size
+- 0.8 carat trillion diamond size
+- 0.8 carat baguette diamond size
+- 0.8 carat tapered baguette diamond size
+- 0.8 carat cabochon (round) diamond size
+- 0.8 carat cabochon (oval) diamond size
+- 0.8 carat briolette diamond size
+- 0.81 carat round diamond size
+- 0.81 carat oval diamond size
+- 0.81 carat cushion diamond size
+- 0.81 carat emerald diamond size
+- 0.81 carat asscher diamond size
+- 0.81 carat princess diamond size
+- 0.81 carat radiant diamond size
+- 0.81 carat pear diamond size
+- 0.81 carat marquise diamond size
+- 0.81 carat heart diamond size
+- 0.81 carat trillion diamond size
+- 0.81 carat baguette diamond size
+- 0.81 carat tapered baguette diamond size
+- 0.81 carat cabochon (round) diamond size
+- 0.81 carat cabochon (oval) diamond size
+- 0.81 carat briolette diamond size
+- 0.82 carat round diamond size
+- 0.82 carat oval diamond size
+- 0.82 carat cushion diamond size
+- 0.82 carat emerald diamond size
+- 0.82 carat asscher diamond size
+- 0.82 carat princess diamond size
+- 0.82 carat radiant diamond size
+- 0.82 carat pear diamond size
+- 0.82 carat marquise diamond size
+- 0.82 carat heart diamond size
+- 0.82 carat trillion diamond size
+- 0.82 carat baguette diamond size
+- 0.82 carat tapered baguette diamond size
+- 0.82 carat cabochon (round) diamond size
+- 0.82 carat cabochon (oval) diamond size
+- 0.82 carat briolette diamond size
+- 0.83 carat round diamond size
+- 0.83 carat oval diamond size
+- 0.83 carat cushion diamond size
+- 0.83 carat emerald diamond size
+- 0.83 carat asscher diamond size
+- 0.83 carat princess diamond size
+- 0.83 carat radiant diamond size
+- 0.83 carat pear diamond size
+- 0.83 carat marquise diamond size
+- 0.83 carat heart diamond size
+- 0.83 carat trillion diamond size
+- 0.83 carat baguette diamond size
+- 0.83 carat tapered baguette diamond size
+- 0.83 carat cabochon (round) diamond size
+- 0.83 carat cabochon (oval) diamond size
+- 0.83 carat briolette diamond size
+- 0.84 carat round diamond size
+- 0.84 carat oval diamond size
+- 0.84 carat cushion diamond size
+- 0.84 carat emerald diamond size
+- 0.84 carat asscher diamond size
+- 0.84 carat princess diamond size
+- 0.84 carat radiant diamond size
+- 0.84 carat pear diamond size
+- 0.84 carat marquise diamond size
+- 0.84 carat heart diamond size
+- 0.84 carat trillion diamond size
+- 0.84 carat baguette diamond size
+- 0.84 carat tapered baguette diamond size
+- 0.84 carat cabochon (round) diamond size
+- 0.84 carat cabochon (oval) diamond size
+- 0.84 carat briolette diamond size
+- 0.85 carat round diamond size
+- 0.85 carat oval diamond size
+- 0.85 carat cushion diamond size
+- 0.85 carat emerald diamond size
+- 0.85 carat asscher diamond size
+- 0.85 carat princess diamond size
+- 0.85 carat radiant diamond size
+- 0.85 carat pear diamond size
+- 0.85 carat marquise diamond size
+- 0.85 carat heart diamond size
+- 0.85 carat trillion diamond size
+- 0.85 carat baguette diamond size
+- 0.85 carat tapered baguette diamond size
+- 0.85 carat cabochon (round) diamond size
+- 0.85 carat cabochon (oval) diamond size
+- 0.85 carat briolette diamond size
+- 0.86 carat round diamond size
+- 0.86 carat oval diamond size
+- 0.86 carat cushion diamond size
+- 0.86 carat emerald diamond size
+- 0.86 carat asscher diamond size
+- 0.86 carat princess diamond size
+- 0.86 carat radiant diamond size
+- 0.86 carat pear diamond size
+- 0.86 carat marquise diamond size
+- 0.86 carat heart diamond size
+- 0.86 carat trillion diamond size
+- 0.86 carat baguette diamond size
+- 0.86 carat tapered baguette diamond size
+- 0.86 carat cabochon (round) diamond size
+- 0.86 carat cabochon (oval) diamond size
+- 0.86 carat briolette diamond size
+- 0.87 carat round diamond size
+- 0.87 carat oval diamond size
+- 0.87 carat cushion diamond size
+- 0.87 carat emerald diamond size
+- 0.87 carat asscher diamond size
+- 0.87 carat princess diamond size
+- 0.87 carat radiant diamond size
+- 0.87 carat pear diamond size
+- 0.87 carat marquise diamond size
+- 0.87 carat heart diamond size
+- 0.87 carat trillion diamond size
+- 0.87 carat baguette diamond size
+- 0.87 carat tapered baguette diamond size
+- 0.87 carat cabochon (round) diamond size
+- 0.87 carat cabochon (oval) diamond size
+- 0.87 carat briolette diamond size
+- 0.88 carat round diamond size
+- 0.88 carat oval diamond size
+- 0.88 carat cushion diamond size
+- 0.88 carat emerald diamond size
+- 0.88 carat asscher diamond size
+- 0.88 carat princess diamond size
+- 0.88 carat radiant diamond size
+- 0.88 carat pear diamond size
+- 0.88 carat marquise diamond size
+- 0.88 carat heart diamond size
+- 0.88 carat trillion diamond size
+- 0.88 carat baguette diamond size
+- 0.88 carat tapered baguette diamond size
+- 0.88 carat cabochon (round) diamond size
+- 0.88 carat cabochon (oval) diamond size
+- 0.88 carat briolette diamond size
+- 0.89 carat round diamond size
+- 0.89 carat oval diamond size
+- 0.89 carat cushion diamond size
+- 0.89 carat emerald diamond size
+- 0.89 carat asscher diamond size
+- 0.89 carat princess diamond size
+- 0.89 carat radiant diamond size
+- 0.89 carat pear diamond size
+- 0.89 carat marquise diamond size
+- 0.89 carat heart diamond size
+- 0.89 carat trillion diamond size
+- 0.89 carat baguette diamond size
+- 0.89 carat tapered baguette diamond size
+- 0.89 carat cabochon (round) diamond size
+- 0.89 carat cabochon (oval) diamond size
+- 0.89 carat briolette diamond size
+- 0.9 carat round diamond size
+- 0.9 carat oval diamond size
+- 0.9 carat cushion diamond size
+- 0.9 carat emerald diamond size
+- 0.9 carat asscher diamond size
+- 0.9 carat princess diamond size
+- 0.9 carat radiant diamond size
+- 0.9 carat pear diamond size
+- 0.9 carat marquise diamond size
+- 0.9 carat heart diamond size
+- 0.9 carat trillion diamond size
+- 0.9 carat baguette diamond size
+- 0.9 carat tapered baguette diamond size
+- 0.9 carat cabochon (round) diamond size
+- 0.9 carat cabochon (oval) diamond size
+- 0.9 carat briolette diamond size
+- 0.91 carat round diamond size
+- 0.91 carat oval diamond size
+- 0.91 carat cushion diamond size
+- 0.91 carat emerald diamond size
+- 0.91 carat asscher diamond size
+- 0.91 carat princess diamond size
+- 0.91 carat radiant diamond size
+- 0.91 carat pear diamond size
+- 0.91 carat marquise diamond size
+- 0.91 carat heart diamond size
+- 0.91 carat trillion diamond size
+- 0.91 carat baguette diamond size
+- 0.91 carat tapered baguette diamond size
+- 0.91 carat cabochon (round) diamond size
+- 0.91 carat cabochon (oval) diamond size
+- 0.91 carat briolette diamond size
+- 0.92 carat round diamond size
+- 0.92 carat oval diamond size
+- 0.92 carat cushion diamond size
+- 0.92 carat emerald diamond size
+- 0.92 carat asscher diamond size
+- 0.92 carat princess diamond size
+- 0.92 carat radiant diamond size
+- 0.92 carat pear diamond size
+- 0.92 carat marquise diamond size
+- 0.92 carat heart diamond size
+- 0.92 carat trillion diamond size
+- 0.92 carat baguette diamond size
+- 0.92 carat tapered baguette diamond size
+- 0.92 carat cabochon (round) diamond size
+- 0.92 carat cabochon (oval) diamond size
+- 0.92 carat briolette diamond size
+- 0.93 carat round diamond size
+- 0.93 carat oval diamond size
+- 0.93 carat cushion diamond size
+- 0.93 carat emerald diamond size
+- 0.93 carat asscher diamond size
+- 0.93 carat princess diamond size
+- 0.93 carat radiant diamond size
+- 0.93 carat pear diamond size
+- 0.93 carat marquise diamond size
+- 0.93 carat heart diamond size
+- 0.93 carat trillion diamond size
+- 0.93 carat baguette diamond size
+- 0.93 carat tapered baguette diamond size
+- 0.93 carat cabochon (round) diamond size
+- 0.93 carat cabochon (oval) diamond size
+- 0.93 carat briolette diamond size
+- 0.94 carat round diamond size
+- 0.94 carat oval diamond size
+- 0.94 carat cushion diamond size
+- 0.94 carat emerald diamond size
+- 0.94 carat asscher diamond size
+- 0.94 carat princess diamond size
+- 0.94 carat radiant diamond size
+- 0.94 carat pear diamond size
+- 0.94 carat marquise diamond size
+- 0.94 carat heart diamond size
+- 0.94 carat trillion diamond size
+- 0.94 carat baguette diamond size
+- 0.94 carat tapered baguette diamond size
+- 0.94 carat cabochon (round) diamond size
+- 0.94 carat cabochon (oval) diamond size
+- 0.94 carat briolette diamond size
+- 0.95 carat round diamond size
+- 0.95 carat oval diamond size
+- 0.95 carat cushion diamond size
+- 0.95 carat emerald diamond size
+- 0.95 carat asscher diamond size
+- 0.95 carat princess diamond size
+- 0.95 carat radiant diamond size
+- 0.95 carat pear diamond size
+- 0.95 carat marquise diamond size
+- 0.95 carat heart diamond size
+- 0.95 carat trillion diamond size
+- 0.95 carat baguette diamond size
+- 0.95 carat tapered baguette diamond size
+- 0.95 carat cabochon (round) diamond size
+- 0.95 carat cabochon (oval) diamond size
+- 0.95 carat briolette diamond size
+- 0.96 carat round diamond size
+- 0.96 carat oval diamond size
+- 0.96 carat cushion diamond size
+- 0.96 carat emerald diamond size
+- 0.96 carat asscher diamond size
+- 0.96 carat princess diamond size
+- 0.96 carat radiant diamond size
+- 0.96 carat pear diamond size
+- 0.96 carat marquise diamond size
+- 0.96 carat heart diamond size
+- 0.96 carat trillion diamond size
+- 0.96 carat baguette diamond size
+- 0.96 carat tapered baguette diamond size
+- 0.96 carat cabochon (round) diamond size
+- 0.96 carat cabochon (oval) diamond size
+- 0.96 carat briolette diamond size
+- 0.97 carat round diamond size
+- 0.97 carat oval diamond size
+- 0.97 carat cushion diamond size
+- 0.97 carat emerald diamond size
+- 0.97 carat asscher diamond size
+- 0.97 carat princess diamond size
+- 0.97 carat radiant diamond size
+- 0.97 carat pear diamond size
+- 0.97 carat marquise diamond size
+- 0.97 carat heart diamond size
+- 0.97 carat trillion diamond size
+- 0.97 carat baguette diamond size
+- 0.97 carat tapered baguette diamond size
+- 0.97 carat cabochon (round) diamond size
+- 0.97 carat cabochon (oval) diamond size
+- 0.97 carat briolette diamond size
+- 0.98 carat round diamond size
+- 0.98 carat oval diamond size
+- 0.98 carat cushion diamond size
+- 0.98 carat emerald diamond size
+- 0.98 carat asscher diamond size
+- 0.98 carat princess diamond size
+- 0.98 carat radiant diamond size
+- 0.98 carat pear diamond size
+- 0.98 carat marquise diamond size
+- 0.98 carat heart diamond size
+- 0.98 carat trillion diamond size
+- 0.98 carat baguette diamond size
+- 0.98 carat tapered baguette diamond size
+- 0.98 carat cabochon (round) diamond size
+- 0.98 carat cabochon (oval) diamond size
+- 0.98 carat briolette diamond size
+- 0.99 carat round diamond size
+- 0.99 carat oval diamond size
+- 0.99 carat cushion diamond size
+- 0.99 carat emerald diamond size
+- 0.99 carat asscher diamond size
+- 0.99 carat princess diamond size
+- 0.99 carat radiant diamond size
+- 0.99 carat pear diamond size
+- 0.99 carat marquise diamond size
+- 0.99 carat heart diamond size
+- 0.99 carat trillion diamond size
+- 0.99 carat baguette diamond size
+- 0.99 carat tapered baguette diamond size
+- 0.99 carat cabochon (round) diamond size
+- 0.99 carat cabochon (oval) diamond size
+- 0.99 carat briolette diamond size
+- 1 carat round diamond size
+- 1 carat oval diamond size
+- 1 carat cushion diamond size
+- 1 carat emerald diamond size
+- 1 carat asscher diamond size
+- 1 carat princess diamond size
+- 1 carat radiant diamond size
+- 1 carat pear diamond size
+- 1 carat marquise diamond size
+- 1 carat heart diamond size
+- 1 carat trillion diamond size
+- 1 carat baguette diamond size
+- 1 carat tapered baguette diamond size
+- 1 carat cabochon (round) diamond size
+- 1 carat cabochon (oval) diamond size
+- 1 carat briolette diamond size
+- 1.01 carat round diamond size
+- 1.01 carat oval diamond size
+- 1.01 carat cushion diamond size
+- 1.01 carat emerald diamond size
+- 1.01 carat asscher diamond size
+- 1.01 carat princess diamond size
+- 1.01 carat radiant diamond size
+- 1.01 carat pear diamond size
+- 1.01 carat marquise diamond size
+- 1.01 carat heart diamond size
+- 1.01 carat trillion diamond size
+- 1.01 carat baguette diamond size
+- 1.01 carat tapered baguette diamond size
+- 1.01 carat cabochon (round) diamond size
+- 1.01 carat cabochon (oval) diamond size
+- 1.01 carat briolette diamond size
+- 1.02 carat round diamond size
+- 1.02 carat oval diamond size
+- 1.02 carat cushion diamond size
+- 1.02 carat emerald diamond size
+- 1.02 carat asscher diamond size
+- 1.02 carat princess diamond size
+- 1.02 carat radiant diamond size
+- 1.02 carat pear diamond size
+- 1.02 carat marquise diamond size
+- 1.02 carat heart diamond size
+- 1.02 carat trillion diamond size
+- 1.02 carat baguette diamond size
+- 1.02 carat tapered baguette diamond size
+- 1.02 carat cabochon (round) diamond size
+- 1.02 carat cabochon (oval) diamond size
+- 1.02 carat briolette diamond size
+- 1.03 carat round diamond size
+- 1.03 carat oval diamond size
+- 1.03 carat cushion diamond size
+- 1.03 carat emerald diamond size
+- 1.03 carat asscher diamond size
+- 1.03 carat princess diamond size
+- 1.03 carat radiant diamond size
+- 1.03 carat pear diamond size
+- 1.03 carat marquise diamond size
+- 1.03 carat heart diamond size
+- 1.03 carat trillion diamond size
+- 1.03 carat baguette diamond size
+- 1.03 carat tapered baguette diamond size
+- 1.03 carat cabochon (round) diamond size
+- 1.03 carat cabochon (oval) diamond size
+- 1.03 carat briolette diamond size
+- 1.04 carat round diamond size
+- 1.04 carat oval diamond size
+- 1.04 carat cushion diamond size
+- 1.04 carat emerald diamond size
+- 1.04 carat asscher diamond size
+- 1.04 carat princess diamond size
+- 1.04 carat radiant diamond size
+- 1.04 carat pear diamond size
+- 1.04 carat marquise diamond size
+- 1.04 carat heart diamond size
+- 1.04 carat trillion diamond size
+- 1.04 carat baguette diamond size
+- 1.04 carat tapered baguette diamond size
+- 1.04 carat cabochon (round) diamond size
+- 1.04 carat cabochon (oval) diamond size
+- 1.04 carat briolette diamond size
+- 1.05 carat round diamond size
+- 1.05 carat oval diamond size
+- 1.05 carat cushion diamond size
+- 1.05 carat emerald diamond size
+- 1.05 carat asscher diamond size
+- 1.05 carat princess diamond size
+- 1.05 carat radiant diamond size
+- 1.05 carat pear diamond size
+- 1.05 carat marquise diamond size
+- 1.05 carat heart diamond size
+- 1.05 carat trillion diamond size
+- 1.05 carat baguette diamond size
+- 1.05 carat tapered baguette diamond size
+- 1.05 carat cabochon (round) diamond size
+- 1.05 carat cabochon (oval) diamond size
+- 1.05 carat briolette diamond size
+- 1.06 carat round diamond size
+- 1.06 carat oval diamond size
+- 1.06 carat cushion diamond size
+- 1.06 carat emerald diamond size
+- 1.06 carat asscher diamond size
+- 1.06 carat princess diamond size
+- 1.06 carat radiant diamond size
+- 1.06 carat pear diamond size
+- 1.06 carat marquise diamond size
+- 1.06 carat heart diamond size
+- 1.06 carat trillion diamond size
+- 1.06 carat baguette diamond size
+- 1.06 carat tapered baguette diamond size
+- 1.06 carat cabochon (round) diamond size
+- 1.06 carat cabochon (oval) diamond size
+- 1.06 carat briolette diamond size
+- 1.07 carat round diamond size
+- 1.07 carat oval diamond size
+- 1.07 carat cushion diamond size
+- 1.07 carat emerald diamond size
+- 1.07 carat asscher diamond size
+- 1.07 carat princess diamond size
+- 1.07 carat radiant diamond size
+- 1.07 carat pear diamond size
+- 1.07 carat marquise diamond size
+- 1.07 carat heart diamond size
+- 1.07 carat trillion diamond size
+- 1.07 carat baguette diamond size
+- 1.07 carat tapered baguette diamond size
+- 1.07 carat cabochon (round) diamond size
+- 1.07 carat cabochon (oval) diamond size
+- 1.07 carat briolette diamond size
+- 1.08 carat round diamond size
+- 1.08 carat oval diamond size
+- 1.08 carat cushion diamond size
+- 1.08 carat emerald diamond size
+- 1.08 carat asscher diamond size
+- 1.08 carat princess diamond size
+- 1.08 carat radiant diamond size
+- 1.08 carat pear diamond size
+- 1.08 carat marquise diamond size
+- 1.08 carat heart diamond size
+- 1.08 carat trillion diamond size
+- 1.08 carat baguette diamond size
+- 1.08 carat tapered baguette diamond size
+- 1.08 carat cabochon (round) diamond size
+- 1.08 carat cabochon (oval) diamond size
+- 1.08 carat briolette diamond size
+- 1.09 carat round diamond size
+- 1.09 carat oval diamond size
+- 1.09 carat cushion diamond size
+- 1.09 carat emerald diamond size
+- 1.09 carat asscher diamond size
+- 1.09 carat princess diamond size
+- 1.09 carat radiant diamond size
+- 1.09 carat pear diamond size
+- 1.09 carat marquise diamond size
+- 1.09 carat heart diamond size
+- 1.09 carat trillion diamond size
+- 1.09 carat baguette diamond size
+- 1.09 carat tapered baguette diamond size
+- 1.09 carat cabochon (round) diamond size
+- 1.09 carat cabochon (oval) diamond size
+- 1.09 carat briolette diamond size
+- 1.1 carat round diamond size
+- 1.1 carat oval diamond size
+- 1.1 carat cushion diamond size
+- 1.1 carat emerald diamond size
+- 1.1 carat asscher diamond size
+- 1.1 carat princess diamond size
+- 1.1 carat radiant diamond size
+- 1.1 carat pear diamond size
+- 1.1 carat marquise diamond size
+- 1.1 carat heart diamond size
+- 1.1 carat trillion diamond size
+- 1.1 carat baguette diamond size
+- 1.1 carat tapered baguette diamond size
+- 1.1 carat cabochon (round) diamond size
+- 1.1 carat cabochon (oval) diamond size
+- 1.1 carat briolette diamond size
+- 1.11 carat round diamond size
+- 1.11 carat oval diamond size
+- 1.11 carat cushion diamond size
+- 1.11 carat emerald diamond size
+- 1.11 carat asscher diamond size
+- 1.11 carat princess diamond size
+- 1.11 carat radiant diamond size
+- 1.11 carat pear diamond size
+- 1.11 carat marquise diamond size
+- 1.11 carat heart diamond size
+- 1.11 carat trillion diamond size
+- 1.11 carat baguette diamond size
+- 1.11 carat tapered baguette diamond size
+- 1.11 carat cabochon (round) diamond size
+- 1.11 carat cabochon (oval) diamond size
+- 1.11 carat briolette diamond size
+- 1.12 carat round diamond size
+- 1.12 carat oval diamond size
+- 1.12 carat cushion diamond size
+- 1.12 carat emerald diamond size
+- 1.12 carat asscher diamond size
+- 1.12 carat princess diamond size
+- 1.12 carat radiant diamond size
+- 1.12 carat pear diamond size
+- 1.12 carat marquise diamond size
+- 1.12 carat heart diamond size
+- 1.12 carat trillion diamond size
+- 1.12 carat baguette diamond size
+- 1.12 carat tapered baguette diamond size
+- 1.12 carat cabochon (round) diamond size
+- 1.12 carat cabochon (oval) diamond size
+- 1.12 carat briolette diamond size
+- 1.13 carat round diamond size
+- 1.13 carat oval diamond size
+- 1.13 carat cushion diamond size
+- 1.13 carat emerald diamond size
+- 1.13 carat asscher diamond size
+- 1.13 carat princess diamond size
+- 1.13 carat radiant diamond size
+- 1.13 carat pear diamond size
+- 1.13 carat marquise diamond size
+- 1.13 carat heart diamond size
+- 1.13 carat trillion diamond size
+- 1.13 carat baguette diamond size
+- 1.13 carat tapered baguette diamond size
+- 1.13 carat cabochon (round) diamond size
+- 1.13 carat cabochon (oval) diamond size
+- 1.13 carat briolette diamond size
+- 1.14 carat round diamond size
+- 1.14 carat oval diamond size
+- 1.14 carat cushion diamond size
+- 1.14 carat emerald diamond size
+- 1.14 carat asscher diamond size
+- 1.14 carat princess diamond size
+- 1.14 carat radiant diamond size
+- 1.14 carat pear diamond size
+- 1.14 carat marquise diamond size
+- 1.14 carat heart diamond size
+- 1.14 carat trillion diamond size
+- 1.14 carat baguette diamond size
+- 1.14 carat tapered baguette diamond size
+- 1.14 carat cabochon (round) diamond size
+- 1.14 carat cabochon (oval) diamond size
+- 1.14 carat briolette diamond size
+- 1.15 carat round diamond size
+- 1.15 carat oval diamond size
+- 1.15 carat cushion diamond size
+- 1.15 carat emerald diamond size
+- 1.15 carat asscher diamond size
+- 1.15 carat princess diamond size
+- 1.15 carat radiant diamond size
+- 1.15 carat pear diamond size
+- 1.15 carat marquise diamond size
+- 1.15 carat heart diamond size
+- 1.15 carat trillion diamond size
+- 1.15 carat baguette diamond size
+- 1.15 carat tapered baguette diamond size
+- 1.15 carat cabochon (round) diamond size
+- 1.15 carat cabochon (oval) diamond size
+- 1.15 carat briolette diamond size
+- 1.16 carat round diamond size
+- 1.16 carat oval diamond size
+- 1.16 carat cushion diamond size
+- 1.16 carat emerald diamond size
+- 1.16 carat asscher diamond size
+- 1.16 carat princess diamond size
+- 1.16 carat radiant diamond size
+- 1.16 carat pear diamond size
+- 1.16 carat marquise diamond size
+- 1.16 carat heart diamond size
+- 1.16 carat trillion diamond size
+- 1.16 carat baguette diamond size
+- 1.16 carat tapered baguette diamond size
+- 1.16 carat cabochon (round) diamond size
+- 1.16 carat cabochon (oval) diamond size
+- 1.16 carat briolette diamond size
+- 1.17 carat round diamond size
+- 1.17 carat oval diamond size
+- 1.17 carat cushion diamond size
+- 1.17 carat emerald diamond size
+- 1.17 carat asscher diamond size
+- 1.17 carat princess diamond size
+- 1.17 carat radiant diamond size
+- 1.17 carat pear diamond size
+- 1.17 carat marquise diamond size
+- 1.17 carat heart diamond size
+- 1.17 carat trillion diamond size
+- 1.17 carat baguette diamond size
+- 1.17 carat tapered baguette diamond size
+- 1.17 carat cabochon (round) diamond size
+- 1.17 carat cabochon (oval) diamond size
+- 1.17 carat briolette diamond size
+- 1.18 carat round diamond size
+- 1.18 carat oval diamond size
+- 1.18 carat cushion diamond size
+- 1.18 carat emerald diamond size
+- 1.18 carat asscher diamond size
+- 1.18 carat princess diamond size
+- 1.18 carat radiant diamond size
+- 1.18 carat pear diamond size
+- 1.18 carat marquise diamond size
+- 1.18 carat heart diamond size
+- 1.18 carat trillion diamond size
+- 1.18 carat baguette diamond size
+- 1.18 carat tapered baguette diamond size
+- 1.18 carat cabochon (round) diamond size
+- 1.18 carat cabochon (oval) diamond size
+- 1.18 carat briolette diamond size
+- 1.19 carat round diamond size
+- 1.19 carat oval diamond size
+- 1.19 carat cushion diamond size
+- 1.19 carat emerald diamond size
+- 1.19 carat asscher diamond size
+- 1.19 carat princess diamond size
+- 1.19 carat radiant diamond size
+- 1.19 carat pear diamond size
+- 1.19 carat marquise diamond size
+- 1.19 carat heart diamond size
+- 1.19 carat trillion diamond size
+- 1.19 carat baguette diamond size
+- 1.19 carat tapered baguette diamond size
+- 1.19 carat cabochon (round) diamond size
+- 1.19 carat cabochon (oval) diamond size
+- 1.19 carat briolette diamond size
+- 1.2 carat round diamond size
+- 1.2 carat oval diamond size
+- 1.2 carat cushion diamond size
+- 1.2 carat emerald diamond size
+- 1.2 carat asscher diamond size
+- 1.2 carat princess diamond size
+- 1.2 carat radiant diamond size
+- 1.2 carat pear diamond size
+- 1.2 carat marquise diamond size
+- 1.2 carat heart diamond size
+- 1.2 carat trillion diamond size
+- 1.2 carat baguette diamond size
+- 1.2 carat tapered baguette diamond size
+- 1.2 carat cabochon (round) diamond size
+- 1.2 carat cabochon (oval) diamond size
+- 1.2 carat briolette diamond size
+- 1.21 carat round diamond size
+- 1.21 carat oval diamond size
+- 1.21 carat cushion diamond size
+- 1.21 carat emerald diamond size
+- 1.21 carat asscher diamond size
+- 1.21 carat princess diamond size
+- 1.21 carat radiant diamond size
+- 1.21 carat pear diamond size
+- 1.21 carat marquise diamond size
+- 1.21 carat heart diamond size
+- 1.21 carat trillion diamond size
+- 1.21 carat baguette diamond size
+- 1.21 carat tapered baguette diamond size
+- 1.21 carat cabochon (round) diamond size
+- 1.21 carat cabochon (oval) diamond size
+- 1.21 carat briolette diamond size
+- 1.22 carat round diamond size
+- 1.22 carat oval diamond size
+- 1.22 carat cushion diamond size
+- 1.22 carat emerald diamond size
+- 1.22 carat asscher diamond size
+- 1.22 carat princess diamond size
+- 1.22 carat radiant diamond size
+- 1.22 carat pear diamond size
+- 1.22 carat marquise diamond size
+- 1.22 carat heart diamond size
+- 1.22 carat trillion diamond size
+- 1.22 carat baguette diamond size
+- 1.22 carat tapered baguette diamond size
+- 1.22 carat cabochon (round) diamond size
+- 1.22 carat cabochon (oval) diamond size
+- 1.22 carat briolette diamond size
+- 1.23 carat round diamond size
+- 1.23 carat oval diamond size
+- 1.23 carat cushion diamond size
+- 1.23 carat emerald diamond size
+- 1.23 carat asscher diamond size
+- 1.23 carat princess diamond size
+- 1.23 carat radiant diamond size
+- 1.23 carat pear diamond size
+- 1.23 carat marquise diamond size
+- 1.23 carat heart diamond size
+- 1.23 carat trillion diamond size
+- 1.23 carat baguette diamond size
+- 1.23 carat tapered baguette diamond size
+- 1.23 carat cabochon (round) diamond size
+- 1.23 carat cabochon (oval) diamond size
+- 1.23 carat briolette diamond size
+- 1.24 carat round diamond size
+- 1.24 carat oval diamond size
+- 1.24 carat cushion diamond size
+- 1.24 carat emerald diamond size
+- 1.24 carat asscher diamond size
+- 1.24 carat princess diamond size
+- 1.24 carat radiant diamond size
+- 1.24 carat pear diamond size
+- 1.24 carat marquise diamond size
+- 1.24 carat heart diamond size
+- 1.24 carat trillion diamond size
+- 1.24 carat baguette diamond size
+- 1.24 carat tapered baguette diamond size
+- 1.24 carat cabochon (round) diamond size
+- 1.24 carat cabochon (oval) diamond size
+- 1.24 carat briolette diamond size
+- 1.25 carat round diamond size
+- 1.25 carat oval diamond size
+- 1.25 carat cushion diamond size
+- 1.25 carat emerald diamond size
+- 1.25 carat asscher diamond size
+- 1.25 carat princess diamond size
+- 1.25 carat radiant diamond size
+- 1.25 carat pear diamond size
+- 1.25 carat marquise diamond size
+- 1.25 carat heart diamond size
+- 1.25 carat trillion diamond size
+- 1.25 carat baguette diamond size
+- 1.25 carat tapered baguette diamond size
+- 1.25 carat cabochon (round) diamond size
+- 1.25 carat cabochon (oval) diamond size
+- 1.25 carat briolette diamond size
+- 1.26 carat round diamond size
+- 1.26 carat oval diamond size
+- 1.26 carat cushion diamond size
+- 1.26 carat emerald diamond size
+- 1.26 carat asscher diamond size
+- 1.26 carat princess diamond size
+- 1.26 carat radiant diamond size
+- 1.26 carat pear diamond size
+- 1.26 carat marquise diamond size
+- 1.26 carat heart diamond size
+- 1.26 carat trillion diamond size
+- 1.26 carat baguette diamond size
+- 1.26 carat tapered baguette diamond size
+- 1.26 carat cabochon (round) diamond size
+- 1.26 carat cabochon (oval) diamond size
+- 1.26 carat briolette diamond size
+- 1.27 carat round diamond size
+- 1.27 carat oval diamond size
+- 1.27 carat cushion diamond size
+- 1.27 carat emerald diamond size
+- 1.27 carat asscher diamond size
+- 1.27 carat princess diamond size
+- 1.27 carat radiant diamond size
+- 1.27 carat pear diamond size
+- 1.27 carat marquise diamond size
+- 1.27 carat heart diamond size
+- 1.27 carat trillion diamond size
+- 1.27 carat baguette diamond size
+- 1.27 carat tapered baguette diamond size
+- 1.27 carat cabochon (round) diamond size
+- 1.27 carat cabochon (oval) diamond size
+- 1.27 carat briolette diamond size
+- 1.28 carat round diamond size
+- 1.28 carat oval diamond size
+- 1.28 carat cushion diamond size
+- 1.28 carat emerald diamond size
+- 1.28 carat asscher diamond size
+- 1.28 carat princess diamond size
+- 1.28 carat radiant diamond size
+- 1.28 carat pear diamond size
+- 1.28 carat marquise diamond size
+- 1.28 carat heart diamond size
+- 1.28 carat trillion diamond size
+- 1.28 carat baguette diamond size
+- 1.28 carat tapered baguette diamond size
+- 1.28 carat cabochon (round) diamond size
+- 1.28 carat cabochon (oval) diamond size
+- 1.28 carat briolette diamond size
+- 1.29 carat round diamond size
+- 1.29 carat oval diamond size
+- 1.29 carat cushion diamond size
+- 1.29 carat emerald diamond size
+- 1.29 carat asscher diamond size
+- 1.29 carat princess diamond size
+- 1.29 carat radiant diamond size
+- 1.29 carat pear diamond size
+- 1.29 carat marquise diamond size
+- 1.29 carat heart diamond size
+- 1.29 carat trillion diamond size
+- 1.29 carat baguette diamond size
+- 1.29 carat tapered baguette diamond size
+- 1.29 carat cabochon (round) diamond size
+- 1.29 carat cabochon (oval) diamond size
+- 1.29 carat briolette diamond size
+- 1.3 carat round diamond size
+- 1.3 carat oval diamond size
+- 1.3 carat cushion diamond size
+- 1.3 carat emerald diamond size
+- 1.3 carat asscher diamond size
+- 1.3 carat princess diamond size
+- 1.3 carat radiant diamond size
+- 1.3 carat pear diamond size
+- 1.3 carat marquise diamond size
+- 1.3 carat heart diamond size
+- 1.3 carat trillion diamond size
+- 1.3 carat baguette diamond size
+- 1.3 carat tapered baguette diamond size
+- 1.3 carat cabochon (round) diamond size
+- 1.3 carat cabochon (oval) diamond size
+- 1.3 carat briolette diamond size
+- 1.31 carat round diamond size
+- 1.31 carat oval diamond size
+- 1.31 carat cushion diamond size
+- 1.31 carat emerald diamond size
+- 1.31 carat asscher diamond size
+- 1.31 carat princess diamond size
+- 1.31 carat radiant diamond size
+- 1.31 carat pear diamond size
+- 1.31 carat marquise diamond size
+- 1.31 carat heart diamond size
+- 1.31 carat trillion diamond size
+- 1.31 carat baguette diamond size
+- 1.31 carat tapered baguette diamond size
+- 1.31 carat cabochon (round) diamond size
+- 1.31 carat cabochon (oval) diamond size
+- 1.31 carat briolette diamond size
+- 1.32 carat round diamond size
+- 1.32 carat oval diamond size
+- 1.32 carat cushion diamond size
+- 1.32 carat emerald diamond size
+- 1.32 carat asscher diamond size
+- 1.32 carat princess diamond size
+- 1.32 carat radiant diamond size
+- 1.32 carat pear diamond size
+- 1.32 carat marquise diamond size
+- 1.32 carat heart diamond size
+- 1.32 carat trillion diamond size
+- 1.32 carat baguette diamond size
+- 1.32 carat tapered baguette diamond size
+- 1.32 carat cabochon (round) diamond size
+- 1.32 carat cabochon (oval) diamond size
+- 1.32 carat briolette diamond size
+- 1.33 carat round diamond size
+- 1.33 carat oval diamond size
+- 1.33 carat cushion diamond size
+- 1.33 carat emerald diamond size
+- 1.33 carat asscher diamond size
+- 1.33 carat princess diamond size
+- 1.33 carat radiant diamond size
+- 1.33 carat pear diamond size
+- 1.33 carat marquise diamond size
+- 1.33 carat heart diamond size
+- 1.33 carat trillion diamond size
+- 1.33 carat baguette diamond size
+- 1.33 carat tapered baguette diamond size
+- 1.33 carat cabochon (round) diamond size
+- 1.33 carat cabochon (oval) diamond size
+- 1.33 carat briolette diamond size
+- 1.34 carat round diamond size
+- 1.34 carat oval diamond size
+- 1.34 carat cushion diamond size
+- 1.34 carat emerald diamond size
+- 1.34 carat asscher diamond size
+- 1.34 carat princess diamond size
+- 1.34 carat radiant diamond size
+- 1.34 carat pear diamond size
+- 1.34 carat marquise diamond size
+- 1.34 carat heart diamond size
+- 1.34 carat trillion diamond size
+- 1.34 carat baguette diamond size
+- 1.34 carat tapered baguette diamond size
+- 1.34 carat cabochon (round) diamond size
+- 1.34 carat cabochon (oval) diamond size
+- 1.34 carat briolette diamond size
+- 1.35 carat round diamond size
+- 1.35 carat oval diamond size
+- 1.35 carat cushion diamond size
+- 1.35 carat emerald diamond size
+- 1.35 carat asscher diamond size
+- 1.35 carat princess diamond size
+- 1.35 carat radiant diamond size
+- 1.35 carat pear diamond size
+- 1.35 carat marquise diamond size
+- 1.35 carat heart diamond size
+- 1.35 carat trillion diamond size
+- 1.35 carat baguette diamond size
+- 1.35 carat tapered baguette diamond size
+- 1.35 carat cabochon (round) diamond size
+- 1.35 carat cabochon (oval) diamond size
+- 1.35 carat briolette diamond size
+- 1.36 carat round diamond size
+- 1.36 carat oval diamond size
+- 1.36 carat cushion diamond size
+- 1.36 carat emerald diamond size
+- 1.36 carat asscher diamond size
+- 1.36 carat princess diamond size
+- 1.36 carat radiant diamond size
+- 1.36 carat pear diamond size
+- 1.36 carat marquise diamond size
+- 1.36 carat heart diamond size
+- 1.36 carat trillion diamond size
+- 1.36 carat baguette diamond size
+- 1.36 carat tapered baguette diamond size
+- 1.36 carat cabochon (round) diamond size
+- 1.36 carat cabochon (oval) diamond size
+- 1.36 carat briolette diamond size
+- 1.37 carat round diamond size
+- 1.37 carat oval diamond size
+- 1.37 carat cushion diamond size
+- 1.37 carat emerald diamond size
+- 1.37 carat asscher diamond size
+- 1.37 carat princess diamond size
+- 1.37 carat radiant diamond size
+- 1.37 carat pear diamond size
+- 1.37 carat marquise diamond size
+- 1.37 carat heart diamond size
+- 1.37 carat trillion diamond size
+- 1.37 carat baguette diamond size
+- 1.37 carat tapered baguette diamond size
+- 1.37 carat cabochon (round) diamond size
+- 1.37 carat cabochon (oval) diamond size
+- 1.37 carat briolette diamond size
+- 1.38 carat round diamond size
+- 1.38 carat oval diamond size
+- 1.38 carat cushion diamond size
+- 1.38 carat emerald diamond size
+- 1.38 carat asscher diamond size
+- 1.38 carat princess diamond size
+- 1.38 carat radiant diamond size
+- 1.38 carat pear diamond size
+- 1.38 carat marquise diamond size
+- 1.38 carat heart diamond size
+- 1.38 carat trillion diamond size
+- 1.38 carat baguette diamond size
+- 1.38 carat tapered baguette diamond size
+- 1.38 carat cabochon (round) diamond size
+- 1.38 carat cabochon (oval) diamond size
+- 1.38 carat briolette diamond size
+- 1.39 carat round diamond size
+- 1.39 carat oval diamond size
+- 1.39 carat cushion diamond size
+- 1.39 carat emerald diamond size
+- 1.39 carat asscher diamond size
+- 1.39 carat princess diamond size
+- 1.39 carat radiant diamond size
+- 1.39 carat pear diamond size
+- 1.39 carat marquise diamond size
+- 1.39 carat heart diamond size
+- 1.39 carat trillion diamond size
+- 1.39 carat baguette diamond size
+- 1.39 carat tapered baguette diamond size
+- 1.39 carat cabochon (round) diamond size
+- 1.39 carat cabochon (oval) diamond size
+- 1.39 carat briolette diamond size
+- 1.4 carat round diamond size
+- 1.4 carat oval diamond size
+- 1.4 carat cushion diamond size
+- 1.4 carat emerald diamond size
+- 1.4 carat asscher diamond size
+- 1.4 carat princess diamond size
+- 1.4 carat radiant diamond size
+- 1.4 carat pear diamond size
+- 1.4 carat marquise diamond size
+- 1.4 carat heart diamond size
+- 1.4 carat trillion diamond size
+- 1.4 carat baguette diamond size
+- 1.4 carat tapered baguette diamond size
+- 1.4 carat cabochon (round) diamond size
+- 1.4 carat cabochon (oval) diamond size
+- 1.4 carat briolette diamond size
+- 1.41 carat round diamond size
+- 1.41 carat oval diamond size
+- 1.41 carat cushion diamond size
+- 1.41 carat emerald diamond size
+- 1.41 carat asscher diamond size
+- 1.41 carat princess diamond size
+- 1.41 carat radiant diamond size
+- 1.41 carat pear diamond size
+- 1.41 carat marquise diamond size
+- 1.41 carat heart diamond size
+- 1.41 carat trillion diamond size
+- 1.41 carat baguette diamond size
+- 1.41 carat tapered baguette diamond size
+- 1.41 carat cabochon (round) diamond size
+- 1.41 carat cabochon (oval) diamond size
+- 1.41 carat briolette diamond size
+- 1.42 carat round diamond size
+- 1.42 carat oval diamond size
+- 1.42 carat cushion diamond size
+- 1.42 carat emerald diamond size
+- 1.42 carat asscher diamond size
+- 1.42 carat princess diamond size
+- 1.42 carat radiant diamond size
+- 1.42 carat pear diamond size
+- 1.42 carat marquise diamond size
+- 1.42 carat heart diamond size
+- 1.42 carat trillion diamond size
+- 1.42 carat baguette diamond size
+- 1.42 carat tapered baguette diamond size
+- 1.42 carat cabochon (round) diamond size
+- 1.42 carat cabochon (oval) diamond size
+- 1.42 carat briolette diamond size
+- 1.43 carat round diamond size
+- 1.43 carat oval diamond size
+- 1.43 carat cushion diamond size
+- 1.43 carat emerald diamond size
+- 1.43 carat asscher diamond size
+- 1.43 carat princess diamond size
+- 1.43 carat radiant diamond size
+- 1.43 carat pear diamond size
+- 1.43 carat marquise diamond size
+- 1.43 carat heart diamond size
+- 1.43 carat trillion diamond size
+- 1.43 carat baguette diamond size
+- 1.43 carat tapered baguette diamond size
+- 1.43 carat cabochon (round) diamond size
+- 1.43 carat cabochon (oval) diamond size
+- 1.43 carat briolette diamond size
+- 1.44 carat round diamond size
+- 1.44 carat oval diamond size
+- 1.44 carat cushion diamond size
+- 1.44 carat emerald diamond size
+- 1.44 carat asscher diamond size
+- 1.44 carat princess diamond size
+- 1.44 carat radiant diamond size
+- 1.44 carat pear diamond size
+- 1.44 carat marquise diamond size
+- 1.44 carat heart diamond size
+- 1.44 carat trillion diamond size
+- 1.44 carat baguette diamond size
+- 1.44 carat tapered baguette diamond size
+- 1.44 carat cabochon (round) diamond size
+- 1.44 carat cabochon (oval) diamond size
+- 1.44 carat briolette diamond size
+- 1.45 carat round diamond size
+- 1.45 carat oval diamond size
+- 1.45 carat cushion diamond size
+- 1.45 carat emerald diamond size
+- 1.45 carat asscher diamond size
+- 1.45 carat princess diamond size
+- 1.45 carat radiant diamond size
+- 1.45 carat pear diamond size
+- 1.45 carat marquise diamond size
+- 1.45 carat heart diamond size
+- 1.45 carat trillion diamond size
+- 1.45 carat baguette diamond size
+- 1.45 carat tapered baguette diamond size
+- 1.45 carat cabochon (round) diamond size
+- 1.45 carat cabochon (oval) diamond size
+- 1.45 carat briolette diamond size
+- 1.46 carat round diamond size
+- 1.46 carat oval diamond size
+- 1.46 carat cushion diamond size
+- 1.46 carat emerald diamond size
+- 1.46 carat asscher diamond size
+- 1.46 carat princess diamond size
+- 1.46 carat radiant diamond size
+- 1.46 carat pear diamond size
+- 1.46 carat marquise diamond size
+- 1.46 carat heart diamond size
+- 1.46 carat trillion diamond size
+- 1.46 carat baguette diamond size
+- 1.46 carat tapered baguette diamond size
+- 1.46 carat cabochon (round) diamond size
+- 1.46 carat cabochon (oval) diamond size
+- 1.46 carat briolette diamond size
+- 1.47 carat round diamond size
+- 1.47 carat oval diamond size
+- 1.47 carat cushion diamond size
+- 1.47 carat emerald diamond size
+- 1.47 carat asscher diamond size
+- 1.47 carat princess diamond size
+- 1.47 carat radiant diamond size
+- 1.47 carat pear diamond size
+- 1.47 carat marquise diamond size
+- 1.47 carat heart diamond size
+- 1.47 carat trillion diamond size
+- 1.47 carat baguette diamond size
+- 1.47 carat tapered baguette diamond size
+- 1.47 carat cabochon (round) diamond size
+- 1.47 carat cabochon (oval) diamond size
+- 1.47 carat briolette diamond size
+- 1.48 carat round diamond size
+- 1.48 carat oval diamond size
+- 1.48 carat cushion diamond size
+- 1.48 carat emerald diamond size
+- 1.48 carat asscher diamond size
+- 1.48 carat princess diamond size
+- 1.48 carat radiant diamond size
+- 1.48 carat pear diamond size
+- 1.48 carat marquise diamond size
+- 1.48 carat heart diamond size
+- 1.48 carat trillion diamond size
+- 1.48 carat baguette diamond size
+- 1.48 carat tapered baguette diamond size
+- 1.48 carat cabochon (round) diamond size
+- 1.48 carat cabochon (oval) diamond size
+- 1.48 carat briolette diamond size
+- 1.49 carat round diamond size
+- 1.49 carat oval diamond size
+- 1.49 carat cushion diamond size
+- 1.49 carat emerald diamond size
+- 1.49 carat asscher diamond size
+- 1.49 carat princess diamond size
+- 1.49 carat radiant diamond size
+- 1.49 carat pear diamond size
+- 1.49 carat marquise diamond size
+- 1.49 carat heart diamond size
+- 1.49 carat trillion diamond size
+- 1.49 carat baguette diamond size
+- 1.49 carat tapered baguette diamond size
+- 1.49 carat cabochon (round) diamond size
+- 1.49 carat cabochon (oval) diamond size
+- 1.49 carat briolette diamond size
+- 1.5 carat round diamond size
+- 1.5 carat oval diamond size
+- 1.5 carat cushion diamond size
+- 1.5 carat emerald diamond size
+- 1.5 carat asscher diamond size
+- 1.5 carat princess diamond size
+- 1.5 carat radiant diamond size
+- 1.5 carat pear diamond size
+- 1.5 carat marquise diamond size
+- 1.5 carat heart diamond size
+- 1.5 carat trillion diamond size
+- 1.5 carat baguette diamond size
+- 1.5 carat tapered baguette diamond size
+- 1.5 carat cabochon (round) diamond size
+- 1.5 carat cabochon (oval) diamond size
+- 1.5 carat briolette diamond size
+- 1.51 carat round diamond size
+- 1.51 carat oval diamond size
+- 1.51 carat cushion diamond size
+- 1.51 carat emerald diamond size
+- 1.51 carat asscher diamond size
+- 1.51 carat princess diamond size
+- 1.51 carat radiant diamond size
+- 1.51 carat pear diamond size
+- 1.51 carat marquise diamond size
+- 1.51 carat heart diamond size
+- 1.51 carat trillion diamond size
+- 1.51 carat baguette diamond size
+- 1.51 carat tapered baguette diamond size
+- 1.51 carat cabochon (round) diamond size
+- 1.51 carat cabochon (oval) diamond size
+- 1.51 carat briolette diamond size
+- 1.52 carat round diamond size
+- 1.52 carat oval diamond size
+- 1.52 carat cushion diamond size
+- 1.52 carat emerald diamond size
+- 1.52 carat asscher diamond size
+- 1.52 carat princess diamond size
+- 1.52 carat radiant diamond size
+- 1.52 carat pear diamond size
+- 1.52 carat marquise diamond size
+- 1.52 carat heart diamond size
+- 1.52 carat trillion diamond size
+- 1.52 carat baguette diamond size
+- 1.52 carat tapered baguette diamond size
+- 1.52 carat cabochon (round) diamond size
+- 1.52 carat cabochon (oval) diamond size
+- 1.52 carat briolette diamond size
+- 1.53 carat round diamond size
+- 1.53 carat oval diamond size
+- 1.53 carat cushion diamond size
+- 1.53 carat emerald diamond size
+- 1.53 carat asscher diamond size
+- 1.53 carat princess diamond size
+- 1.53 carat radiant diamond size
+- 1.53 carat pear diamond size
+- 1.53 carat marquise diamond size
+- 1.53 carat heart diamond size
+- 1.53 carat trillion diamond size
+- 1.53 carat baguette diamond size
+- 1.53 carat tapered baguette diamond size
+- 1.53 carat cabochon (round) diamond size
+- 1.53 carat cabochon (oval) diamond size
+- 1.53 carat briolette diamond size
+- 1.54 carat round diamond size
+- 1.54 carat oval diamond size
+- 1.54 carat cushion diamond size
+- 1.54 carat emerald diamond size
+- 1.54 carat asscher diamond size
+- 1.54 carat princess diamond size
+- 1.54 carat radiant diamond size
+- 1.54 carat pear diamond size
+- 1.54 carat marquise diamond size
+- 1.54 carat heart diamond size
+- 1.54 carat trillion diamond size
+- 1.54 carat baguette diamond size
+- 1.54 carat tapered baguette diamond size
+- 1.54 carat cabochon (round) diamond size
+- 1.54 carat cabochon (oval) diamond size
+- 1.54 carat briolette diamond size
+- 1.55 carat round diamond size
+- 1.55 carat oval diamond size
+- 1.55 carat cushion diamond size
+- 1.55 carat emerald diamond size
+- 1.55 carat asscher diamond size
+- 1.55 carat princess diamond size
+- 1.55 carat radiant diamond size
+- 1.55 carat pear diamond size
+- 1.55 carat marquise diamond size
+- 1.55 carat heart diamond size
+- 1.55 carat trillion diamond size
+- 1.55 carat baguette diamond size
+- 1.55 carat tapered baguette diamond size
+- 1.55 carat cabochon (round) diamond size
+- 1.55 carat cabochon (oval) diamond size
+- 1.55 carat briolette diamond size
+- 1.56 carat round diamond size
+- 1.56 carat oval diamond size
+- 1.56 carat cushion diamond size
+- 1.56 carat emerald diamond size
+- 1.56 carat asscher diamond size
+- 1.56 carat princess diamond size
+- 1.56 carat radiant diamond size
+- 1.56 carat pear diamond size
+- 1.56 carat marquise diamond size
+- 1.56 carat heart diamond size
+- 1.56 carat trillion diamond size
+- 1.56 carat baguette diamond size
+- 1.56 carat tapered baguette diamond size
+- 1.56 carat cabochon (round) diamond size
+- 1.56 carat cabochon (oval) diamond size
+- 1.56 carat briolette diamond size
+- 1.57 carat round diamond size
+- 1.57 carat oval diamond size
+- 1.57 carat cushion diamond size
+- 1.57 carat emerald diamond size
+- 1.57 carat asscher diamond size
+- 1.57 carat princess diamond size
+- 1.57 carat radiant diamond size
+- 1.57 carat pear diamond size
+- 1.57 carat marquise diamond size
+- 1.57 carat heart diamond size
+- 1.57 carat trillion diamond size
+- 1.57 carat baguette diamond size
+- 1.57 carat tapered baguette diamond size
+- 1.57 carat cabochon (round) diamond size
+- 1.57 carat cabochon (oval) diamond size
+- 1.57 carat briolette diamond size
+- 1.58 carat round diamond size
+- 1.58 carat oval diamond size
+- 1.58 carat cushion diamond size
+- 1.58 carat emerald diamond size
+- 1.58 carat asscher diamond size
+- 1.58 carat princess diamond size
+- 1.58 carat radiant diamond size
+- 1.58 carat pear diamond size
+- 1.58 carat marquise diamond size
+- 1.58 carat heart diamond size
+- 1.58 carat trillion diamond size
+- 1.58 carat baguette diamond size
+- 1.58 carat tapered baguette diamond size
+- 1.58 carat cabochon (round) diamond size
+- 1.58 carat cabochon (oval) diamond size
+- 1.58 carat briolette diamond size
+- 1.59 carat round diamond size
+- 1.59 carat oval diamond size
+- 1.59 carat cushion diamond size
+- 1.59 carat emerald diamond size
+- 1.59 carat asscher diamond size
+- 1.59 carat princess diamond size
+- 1.59 carat radiant diamond size
+- 1.59 carat pear diamond size
+- 1.59 carat marquise diamond size
+- 1.59 carat heart diamond size
+- 1.59 carat trillion diamond size
+- 1.59 carat baguette diamond size
+- 1.59 carat tapered baguette diamond size
+- 1.59 carat cabochon (round) diamond size
+- 1.59 carat cabochon (oval) diamond size
+- 1.59 carat briolette diamond size
+- 1.6 carat round diamond size
+- 1.6 carat oval diamond size
+- 1.6 carat cushion diamond size
+- 1.6 carat emerald diamond size
+- 1.6 carat asscher diamond size
+- 1.6 carat princess diamond size
+- 1.6 carat radiant diamond size
+- 1.6 carat pear diamond size
+- 1.6 carat marquise diamond size
+- 1.6 carat heart diamond size
+- 1.6 carat trillion diamond size
+- 1.6 carat baguette diamond size
+- 1.6 carat tapered baguette diamond size
+- 1.6 carat cabochon (round) diamond size
+- 1.6 carat cabochon (oval) diamond size
+- 1.6 carat briolette diamond size
+- 1.61 carat round diamond size
+- 1.61 carat oval diamond size
+- 1.61 carat cushion diamond size
+- 1.61 carat emerald diamond size
+- 1.61 carat asscher diamond size
+- 1.61 carat princess diamond size
+- 1.61 carat radiant diamond size
+- 1.61 carat pear diamond size
+- 1.61 carat marquise diamond size
+- 1.61 carat heart diamond size
+- 1.61 carat trillion diamond size
+- 1.61 carat baguette diamond size
+- 1.61 carat tapered baguette diamond size
+- 1.61 carat cabochon (round) diamond size
+- 1.61 carat cabochon (oval) diamond size
+- 1.61 carat briolette diamond size
+- 1.62 carat round diamond size
+- 1.62 carat oval diamond size
+- 1.62 carat cushion diamond size
+- 1.62 carat emerald diamond size
+- 1.62 carat asscher diamond size
+- 1.62 carat princess diamond size
+- 1.62 carat radiant diamond size
+- 1.62 carat pear diamond size
+- 1.62 carat marquise diamond size
+- 1.62 carat heart diamond size
+- 1.62 carat trillion diamond size
+- 1.62 carat baguette diamond size
+- 1.62 carat tapered baguette diamond size
+- 1.62 carat cabochon (round) diamond size
+- 1.62 carat cabochon (oval) diamond size
+- 1.62 carat briolette diamond size
+- 1.63 carat round diamond size
+- 1.63 carat oval diamond size
+- 1.63 carat cushion diamond size
+- 1.63 carat emerald diamond size
+- 1.63 carat asscher diamond size
+- 1.63 carat princess diamond size
+- 1.63 carat radiant diamond size
+- 1.63 carat pear diamond size
+- 1.63 carat marquise diamond size
+- 1.63 carat heart diamond size
+- 1.63 carat trillion diamond size
+- 1.63 carat baguette diamond size
+- 1.63 carat tapered baguette diamond size
+- 1.63 carat cabochon (round) diamond size
+- 1.63 carat cabochon (oval) diamond size
+- 1.63 carat briolette diamond size
+- 1.64 carat round diamond size
+- 1.64 carat oval diamond size
+- 1.64 carat cushion diamond size
+- 1.64 carat emerald diamond size
+- 1.64 carat asscher diamond size
+- 1.64 carat princess diamond size
+- 1.64 carat radiant diamond size
+- 1.64 carat pear diamond size
+- 1.64 carat marquise diamond size
+- 1.64 carat heart diamond size
+- 1.64 carat trillion diamond size
+- 1.64 carat baguette diamond size
+- 1.64 carat tapered baguette diamond size
+- 1.64 carat cabochon (round) diamond size
+- 1.64 carat cabochon (oval) diamond size
+- 1.64 carat briolette diamond size
+- 1.65 carat round diamond size
+- 1.65 carat oval diamond size
+- 1.65 carat cushion diamond size
+- 1.65 carat emerald diamond size
+- 1.65 carat asscher diamond size
+- 1.65 carat princess diamond size
+- 1.65 carat radiant diamond size
+- 1.65 carat pear diamond size
+- 1.65 carat marquise diamond size
+- 1.65 carat heart diamond size
+- 1.65 carat trillion diamond size
+- 1.65 carat baguette diamond size
+- 1.65 carat tapered baguette diamond size
+- 1.65 carat cabochon (round) diamond size
+- 1.65 carat cabochon (oval) diamond size
+- 1.65 carat briolette diamond size
+- 1.66 carat round diamond size
+- 1.66 carat oval diamond size
+- 1.66 carat cushion diamond size
+- 1.66 carat emerald diamond size
+- 1.66 carat asscher diamond size
+- 1.66 carat princess diamond size
+- 1.66 carat radiant diamond size
+- 1.66 carat pear diamond size
+- 1.66 carat marquise diamond size
+- 1.66 carat heart diamond size
+- 1.66 carat trillion diamond size
+- 1.66 carat baguette diamond size
+- 1.66 carat tapered baguette diamond size
+- 1.66 carat cabochon (round) diamond size
+- 1.66 carat cabochon (oval) diamond size
+- 1.66 carat briolette diamond size
+- 1.67 carat round diamond size
+- 1.67 carat oval diamond size
+- 1.67 carat cushion diamond size
+- 1.67 carat emerald diamond size
+- 1.67 carat asscher diamond size
+- 1.67 carat princess diamond size
+- 1.67 carat radiant diamond size
+- 1.67 carat pear diamond size
+- 1.67 carat marquise diamond size
+- 1.67 carat heart diamond size
+- 1.67 carat trillion diamond size
+- 1.67 carat baguette diamond size
+- 1.67 carat tapered baguette diamond size
+- 1.67 carat cabochon (round) diamond size
+- 1.67 carat cabochon (oval) diamond size
+- 1.67 carat briolette diamond size
+- 1.68 carat round diamond size
+- 1.68 carat oval diamond size
+- 1.68 carat cushion diamond size
+- 1.68 carat emerald diamond size
+- 1.68 carat asscher diamond size
+- 1.68 carat princess diamond size
+- 1.68 carat radiant diamond size
+- 1.68 carat pear diamond size
+- 1.68 carat marquise diamond size
+- 1.68 carat heart diamond size
+- 1.68 carat trillion diamond size
+- 1.68 carat baguette diamond size
+- 1.68 carat tapered baguette diamond size
+- 1.68 carat cabochon (round) diamond size
+- 1.68 carat cabochon (oval) diamond size
+- 1.68 carat briolette diamond size
+- 1.69 carat round diamond size
+- 1.69 carat oval diamond size
+- 1.69 carat cushion diamond size
+- 1.69 carat emerald diamond size
+- 1.69 carat asscher diamond size
+- 1.69 carat princess diamond size
+- 1.69 carat radiant diamond size
+- 1.69 carat pear diamond size
+- 1.69 carat marquise diamond size
+- 1.69 carat heart diamond size
+- 1.69 carat trillion diamond size
+- 1.69 carat baguette diamond size
+- 1.69 carat tapered baguette diamond size
+- 1.69 carat cabochon (round) diamond size
+- 1.69 carat cabochon (oval) diamond size
+- 1.69 carat briolette diamond size
+- 1.7 carat round diamond size
+- 1.7 carat oval diamond size
+- 1.7 carat cushion diamond size
+- 1.7 carat emerald diamond size
+- 1.7 carat asscher diamond size
+- 1.7 carat princess diamond size
+- 1.7 carat radiant diamond size
+- 1.7 carat pear diamond size
+- 1.7 carat marquise diamond size
+- 1.7 carat heart diamond size
+- 1.7 carat trillion diamond size
+- 1.7 carat baguette diamond size
+- 1.7 carat tapered baguette diamond size
+- 1.7 carat cabochon (round) diamond size
+- 1.7 carat cabochon (oval) diamond size
+- 1.7 carat briolette diamond size
+- 1.71 carat round diamond size
+- 1.71 carat oval diamond size
+- 1.71 carat cushion diamond size
+- 1.71 carat emerald diamond size
+- 1.71 carat asscher diamond size
+- 1.71 carat princess diamond size
+- 1.71 carat radiant diamond size
+- 1.71 carat pear diamond size
+- 1.71 carat marquise diamond size
+- 1.71 carat heart diamond size
+- 1.71 carat trillion diamond size
+- 1.71 carat baguette diamond size
+- 1.71 carat tapered baguette diamond size
+- 1.71 carat cabochon (round) diamond size
+- 1.71 carat cabochon (oval) diamond size
+- 1.71 carat briolette diamond size
+- 1.72 carat round diamond size
+- 1.72 carat oval diamond size
+- 1.72 carat cushion diamond size
+- 1.72 carat emerald diamond size
+- 1.72 carat asscher diamond size
+- 1.72 carat princess diamond size
+- 1.72 carat radiant diamond size
+- 1.72 carat pear diamond size
+- 1.72 carat marquise diamond size
+- 1.72 carat heart diamond size
+- 1.72 carat trillion diamond size
+- 1.72 carat baguette diamond size
+- 1.72 carat tapered baguette diamond size
+- 1.72 carat cabochon (round) diamond size
+- 1.72 carat cabochon (oval) diamond size
+- 1.72 carat briolette diamond size
+- 1.73 carat round diamond size
+- 1.73 carat oval diamond size
+- 1.73 carat cushion diamond size
+- 1.73 carat emerald diamond size
+- 1.73 carat asscher diamond size
+- 1.73 carat princess diamond size
+- 1.73 carat radiant diamond size
+- 1.73 carat pear diamond size
+- 1.73 carat marquise diamond size
+- 1.73 carat heart diamond size
+- 1.73 carat trillion diamond size
+- 1.73 carat baguette diamond size
+- 1.73 carat tapered baguette diamond size
+- 1.73 carat cabochon (round) diamond size
+- 1.73 carat cabochon (oval) diamond size
+- 1.73 carat briolette diamond size
+- 1.74 carat round diamond size
+- 1.74 carat oval diamond size
+- 1.74 carat cushion diamond size
+- 1.74 carat emerald diamond size
+- 1.74 carat asscher diamond size
+- 1.74 carat princess diamond size
+- 1.74 carat radiant diamond size
+- 1.74 carat pear diamond size
+- 1.74 carat marquise diamond size
+- 1.74 carat heart diamond size
+- 1.74 carat trillion diamond size
+- 1.74 carat baguette diamond size
+- 1.74 carat tapered baguette diamond size
+- 1.74 carat cabochon (round) diamond size
+- 1.74 carat cabochon (oval) diamond size
+- 1.74 carat briolette diamond size
+- 1.75 carat round diamond size
+- 1.75 carat oval diamond size
+- 1.75 carat cushion diamond size
+- 1.75 carat emerald diamond size
+- 1.75 carat asscher diamond size
+- 1.75 carat princess diamond size
+- 1.75 carat radiant diamond size
+- 1.75 carat pear diamond size
+- 1.75 carat marquise diamond size
+- 1.75 carat heart diamond size
+- 1.75 carat trillion diamond size
+- 1.75 carat baguette diamond size
+- 1.75 carat tapered baguette diamond size
+- 1.75 carat cabochon (round) diamond size
+- 1.75 carat cabochon (oval) diamond size
+- 1.75 carat briolette diamond size
+- 1.76 carat round diamond size
+- 1.76 carat oval diamond size
+- 1.76 carat cushion diamond size
+- 1.76 carat emerald diamond size
+- 1.76 carat asscher diamond size
+- 1.76 carat princess diamond size
+- 1.76 carat radiant diamond size
+- 1.76 carat pear diamond size
+- 1.76 carat marquise diamond size
+- 1.76 carat heart diamond size
+- 1.76 carat trillion diamond size
+- 1.76 carat baguette diamond size
+- 1.76 carat tapered baguette diamond size
+- 1.76 carat cabochon (round) diamond size
+- 1.76 carat cabochon (oval) diamond size
+- 1.76 carat briolette diamond size
+- 1.77 carat round diamond size
+- 1.77 carat oval diamond size
+- 1.77 carat cushion diamond size
+- 1.77 carat emerald diamond size
+- 1.77 carat asscher diamond size
+- 1.77 carat princess diamond size
+- 1.77 carat radiant diamond size
+- 1.77 carat pear diamond size
+- 1.77 carat marquise diamond size
+- 1.77 carat heart diamond size
+- 1.77 carat trillion diamond size
+- 1.77 carat baguette diamond size
+- 1.77 carat tapered baguette diamond size
+- 1.77 carat cabochon (round) diamond size
+- 1.77 carat cabochon (oval) diamond size
+- 1.77 carat briolette diamond size
+- 1.78 carat round diamond size
+- 1.78 carat oval diamond size
+- 1.78 carat cushion diamond size
+- 1.78 carat emerald diamond size
+- 1.78 carat asscher diamond size
+- 1.78 carat princess diamond size
+- 1.78 carat radiant diamond size
+- 1.78 carat pear diamond size
+- 1.78 carat marquise diamond size
+- 1.78 carat heart diamond size
+- 1.78 carat trillion diamond size
+- 1.78 carat baguette diamond size
+- 1.78 carat tapered baguette diamond size
+- 1.78 carat cabochon (round) diamond size
+- 1.78 carat cabochon (oval) diamond size
+- 1.78 carat briolette diamond size
+- 1.79 carat round diamond size
+- 1.79 carat oval diamond size
+- 1.79 carat cushion diamond size
+- 1.79 carat emerald diamond size
+- 1.79 carat asscher diamond size
+- 1.79 carat princess diamond size
+- 1.79 carat radiant diamond size
+- 1.79 carat pear diamond size
+- 1.79 carat marquise diamond size
+- 1.79 carat heart diamond size
+- 1.79 carat trillion diamond size
+- 1.79 carat baguette diamond size
+- 1.79 carat tapered baguette diamond size
+- 1.79 carat cabochon (round) diamond size
+- 1.79 carat cabochon (oval) diamond size
+- 1.79 carat briolette diamond size
+- 1.8 carat round diamond size
+- 1.8 carat oval diamond size
+- 1.8 carat cushion diamond size
+- 1.8 carat emerald diamond size
+- 1.8 carat asscher diamond size
+- 1.8 carat princess diamond size
+- 1.8 carat radiant diamond size
+- 1.8 carat pear diamond size
+- 1.8 carat marquise diamond size
+- 1.8 carat heart diamond size
+- 1.8 carat trillion diamond size
+- 1.8 carat baguette diamond size
+- 1.8 carat tapered baguette diamond size
+- 1.8 carat cabochon (round) diamond size
+- 1.8 carat cabochon (oval) diamond size
+- 1.8 carat briolette diamond size
+- 1.81 carat round diamond size
+- 1.81 carat oval diamond size
+- 1.81 carat cushion diamond size
+- 1.81 carat emerald diamond size
+- 1.81 carat asscher diamond size
+- 1.81 carat princess diamond size
+- 1.81 carat radiant diamond size
+- 1.81 carat pear diamond size
+- 1.81 carat marquise diamond size
+- 1.81 carat heart diamond size
+- 1.81 carat trillion diamond size
+- 1.81 carat baguette diamond size
+- 1.81 carat tapered baguette diamond size
+- 1.81 carat cabochon (round) diamond size
+- 1.81 carat cabochon (oval) diamond size
+- 1.81 carat briolette diamond size
+- 1.82 carat round diamond size
+- 1.82 carat oval diamond size
+- 1.82 carat cushion diamond size
+- 1.82 carat emerald diamond size
+- 1.82 carat asscher diamond size
+- 1.82 carat princess diamond size
+- 1.82 carat radiant diamond size
+- 1.82 carat pear diamond size
+- 1.82 carat marquise diamond size
+- 1.82 carat heart diamond size
+- 1.82 carat trillion diamond size
+- 1.82 carat baguette diamond size
+- 1.82 carat tapered baguette diamond size
+- 1.82 carat cabochon (round) diamond size
+- 1.82 carat cabochon (oval) diamond size
+- 1.82 carat briolette diamond size
+- 1.83 carat round diamond size
+- 1.83 carat oval diamond size
+- 1.83 carat cushion diamond size
+- 1.83 carat emerald diamond size
+- 1.83 carat asscher diamond size
+- 1.83 carat princess diamond size
+- 1.83 carat radiant diamond size
+- 1.83 carat pear diamond size
+- 1.83 carat marquise diamond size
+- 1.83 carat heart diamond size
+- 1.83 carat trillion diamond size
+- 1.83 carat baguette diamond size
+- 1.83 carat tapered baguette diamond size
+- 1.83 carat cabochon (round) diamond size
+- 1.83 carat cabochon (oval) diamond size
+- 1.83 carat briolette diamond size
+- 1.84 carat round diamond size
+- 1.84 carat oval diamond size
+- 1.84 carat cushion diamond size
+- 1.84 carat emerald diamond size
+- 1.84 carat asscher diamond size
+- 1.84 carat princess diamond size
+- 1.84 carat radiant diamond size
+- 1.84 carat pear diamond size
+- 1.84 carat marquise diamond size
+- 1.84 carat heart diamond size
+- 1.84 carat trillion diamond size
+- 1.84 carat baguette diamond size
+- 1.84 carat tapered baguette diamond size
+- 1.84 carat cabochon (round) diamond size
+- 1.84 carat cabochon (oval) diamond size
+- 1.84 carat briolette diamond size
+- 1.85 carat round diamond size
+- 1.85 carat oval diamond size
+- 1.85 carat cushion diamond size
+- 1.85 carat emerald diamond size
+- 1.85 carat asscher diamond size
+- 1.85 carat princess diamond size
+- 1.85 carat radiant diamond size
+- 1.85 carat pear diamond size
+- 1.85 carat marquise diamond size
+- 1.85 carat heart diamond size
+- 1.85 carat trillion diamond size
+- 1.85 carat baguette diamond size
+- 1.85 carat tapered baguette diamond size
+- 1.85 carat cabochon (round) diamond size
+- 1.85 carat cabochon (oval) diamond size
+- 1.85 carat briolette diamond size
+- 1.86 carat round diamond size
+- 1.86 carat oval diamond size
+- 1.86 carat cushion diamond size
+- 1.86 carat emerald diamond size
+- 1.86 carat asscher diamond size
+- 1.86 carat princess diamond size
+- 1.86 carat radiant diamond size
+- 1.86 carat pear diamond size
+- 1.86 carat marquise diamond size
+- 1.86 carat heart diamond size
+- 1.86 carat trillion diamond size
+- 1.86 carat baguette diamond size
+- 1.86 carat tapered baguette diamond size
+- 1.86 carat cabochon (round) diamond size
+- 1.86 carat cabochon (oval) diamond size
+- 1.86 carat briolette diamond size
+- 1.87 carat round diamond size
+- 1.87 carat oval diamond size
+- 1.87 carat cushion diamond size
+- 1.87 carat emerald diamond size
+- 1.87 carat asscher diamond size
+- 1.87 carat princess diamond size
+- 1.87 carat radiant diamond size
+- 1.87 carat pear diamond size
+- 1.87 carat marquise diamond size
+- 1.87 carat heart diamond size
+- 1.87 carat trillion diamond size
+- 1.87 carat baguette diamond size
+- 1.87 carat tapered baguette diamond size
+- 1.87 carat cabochon (round) diamond size
+- 1.87 carat cabochon (oval) diamond size
+- 1.87 carat briolette diamond size
+- 1.88 carat round diamond size
+- 1.88 carat oval diamond size
+- 1.88 carat cushion diamond size
+- 1.88 carat emerald diamond size
+- 1.88 carat asscher diamond size
+- 1.88 carat princess diamond size
+- 1.88 carat radiant diamond size
+- 1.88 carat pear diamond size
+- 1.88 carat marquise diamond size
+- 1.88 carat heart diamond size
+- 1.88 carat trillion diamond size
+- 1.88 carat baguette diamond size
+- 1.88 carat tapered baguette diamond size
+- 1.88 carat cabochon (round) diamond size
+- 1.88 carat cabochon (oval) diamond size
+- 1.88 carat briolette diamond size
+- 1.89 carat round diamond size
+- 1.89 carat oval diamond size
+- 1.89 carat cushion diamond size
+- 1.89 carat emerald diamond size
+- 1.89 carat asscher diamond size
+- 1.89 carat princess diamond size
+- 1.89 carat radiant diamond size
+- 1.89 carat pear diamond size
+- 1.89 carat marquise diamond size
+- 1.89 carat heart diamond size
+- 1.89 carat trillion diamond size
+- 1.89 carat baguette diamond size
+- 1.89 carat tapered baguette diamond size
+- 1.89 carat cabochon (round) diamond size
+- 1.89 carat cabochon (oval) diamond size
+- 1.89 carat briolette diamond size
+- 1.9 carat round diamond size
+- 1.9 carat oval diamond size
+- 1.9 carat cushion diamond size
+- 1.9 carat emerald diamond size
+- 1.9 carat asscher diamond size
+- 1.9 carat princess diamond size
+- 1.9 carat radiant diamond size
+- 1.9 carat pear diamond size
+- 1.9 carat marquise diamond size
+- 1.9 carat heart diamond size
+- 1.9 carat trillion diamond size
+- 1.9 carat baguette diamond size
+- 1.9 carat tapered baguette diamond size
+- 1.9 carat cabochon (round) diamond size
+- 1.9 carat cabochon (oval) diamond size
+- 1.9 carat briolette diamond size
+- 1.91 carat round diamond size
+- 1.91 carat oval diamond size
+- 1.91 carat cushion diamond size
+- 1.91 carat emerald diamond size
+- 1.91 carat asscher diamond size
+- 1.91 carat princess diamond size
+- 1.91 carat radiant diamond size
+- 1.91 carat pear diamond size
+- 1.91 carat marquise diamond size
+- 1.91 carat heart diamond size
+- 1.91 carat trillion diamond size
+- 1.91 carat baguette diamond size
+- 1.91 carat tapered baguette diamond size
+- 1.91 carat cabochon (round) diamond size
+- 1.91 carat cabochon (oval) diamond size
+- 1.91 carat briolette diamond size
+- 1.92 carat round diamond size
+- 1.92 carat oval diamond size
+- 1.92 carat cushion diamond size
+- 1.92 carat emerald diamond size
+- 1.92 carat asscher diamond size
+- 1.92 carat princess diamond size
+- 1.92 carat radiant diamond size
+- 1.92 carat pear diamond size
+- 1.92 carat marquise diamond size
+- 1.92 carat heart diamond size
+- 1.92 carat trillion diamond size
+- 1.92 carat baguette diamond size
+- 1.92 carat tapered baguette diamond size
+- 1.92 carat cabochon (round) diamond size
+- 1.92 carat cabochon (oval) diamond size
+- 1.92 carat briolette diamond size
+- 1.93 carat round diamond size
+- 1.93 carat oval diamond size
+- 1.93 carat cushion diamond size
+- 1.93 carat emerald diamond size
+- 1.93 carat asscher diamond size
+- 1.93 carat princess diamond size
+- 1.93 carat radiant diamond size
+- 1.93 carat pear diamond size
+- 1.93 carat marquise diamond size
+- 1.93 carat heart diamond size
+- 1.93 carat trillion diamond size
+- 1.93 carat baguette diamond size
+- 1.93 carat tapered baguette diamond size
+- 1.93 carat cabochon (round) diamond size
+- 1.93 carat cabochon (oval) diamond size
+- 1.93 carat briolette diamond size
+- 1.94 carat round diamond size
+- 1.94 carat oval diamond size
+- 1.94 carat cushion diamond size
+- 1.94 carat emerald diamond size
+- 1.94 carat asscher diamond size
+- 1.94 carat princess diamond size
+- 1.94 carat radiant diamond size
+- 1.94 carat pear diamond size
+- 1.94 carat marquise diamond size
+- 1.94 carat heart diamond size
+- 1.94 carat trillion diamond size
+- 1.94 carat baguette diamond size
+- 1.94 carat tapered baguette diamond size
+- 1.94 carat cabochon (round) diamond size
+- 1.94 carat cabochon (oval) diamond size
+- 1.94 carat briolette diamond size
+- 1.95 carat round diamond size
+- 1.95 carat oval diamond size
+- 1.95 carat cushion diamond size
+- 1.95 carat emerald diamond size
+- 1.95 carat asscher diamond size
+- 1.95 carat princess diamond size
+- 1.95 carat radiant diamond size
+- 1.95 carat pear diamond size
+- 1.95 carat marquise diamond size
+- 1.95 carat heart diamond size
+- 1.95 carat trillion diamond size
+- 1.95 carat baguette diamond size
+- 1.95 carat tapered baguette diamond size
+- 1.95 carat cabochon (round) diamond size
+- 1.95 carat cabochon (oval) diamond size
+- 1.95 carat briolette diamond size
+- 1.96 carat round diamond size
+- 1.96 carat oval diamond size
+- 1.96 carat cushion diamond size
+- 1.96 carat emerald diamond size
+- 1.96 carat asscher diamond size
+- 1.96 carat princess diamond size
+- 1.96 carat radiant diamond size
+- 1.96 carat pear diamond size
+- 1.96 carat marquise diamond size
+- 1.96 carat heart diamond size
+- 1.96 carat trillion diamond size
+- 1.96 carat baguette diamond size
+- 1.96 carat tapered baguette diamond size
+- 1.96 carat cabochon (round) diamond size
+- 1.96 carat cabochon (oval) diamond size
+- 1.96 carat briolette diamond size
+- 1.97 carat round diamond size
+- 1.97 carat oval diamond size
+- 1.97 carat cushion diamond size
+- 1.97 carat emerald diamond size
+- 1.97 carat asscher diamond size
+- 1.97 carat princess diamond size
+- 1.97 carat radiant diamond size
+- 1.97 carat pear diamond size
+- 1.97 carat marquise diamond size
+- 1.97 carat heart diamond size
+- 1.97 carat trillion diamond size
+- 1.97 carat baguette diamond size
+- 1.97 carat tapered baguette diamond size
+- 1.97 carat cabochon (round) diamond size
+- 1.97 carat cabochon (oval) diamond size
+- 1.97 carat briolette diamond size
+- 1.98 carat round diamond size
+- 1.98 carat oval diamond size
+- 1.98 carat cushion diamond size
+- 1.98 carat emerald diamond size
+- 1.98 carat asscher diamond size
+- 1.98 carat princess diamond size
+- 1.98 carat radiant diamond size
+- 1.98 carat pear diamond size
+- 1.98 carat marquise diamond size
+- 1.98 carat heart diamond size
+- 1.98 carat trillion diamond size
+- 1.98 carat baguette diamond size
+- 1.98 carat tapered baguette diamond size
+- 1.98 carat cabochon (round) diamond size
+- 1.98 carat cabochon (oval) diamond size
+- 1.98 carat briolette diamond size
+- 1.99 carat round diamond size
+- 1.99 carat oval diamond size
+- 1.99 carat cushion diamond size
+- 1.99 carat emerald diamond size
+- 1.99 carat asscher diamond size
+- 1.99 carat princess diamond size
+- 1.99 carat radiant diamond size
+- 1.99 carat pear diamond size
+- 1.99 carat marquise diamond size
+- 1.99 carat heart diamond size
+- 1.99 carat trillion diamond size
+- 1.99 carat baguette diamond size
+- 1.99 carat tapered baguette diamond size
+- 1.99 carat cabochon (round) diamond size
+- 1.99 carat cabochon (oval) diamond size
+- 1.99 carat briolette diamond size
+- 2 carat round diamond size
+- 2 carat oval diamond size
+- 2 carat cushion diamond size
+- 2 carat emerald diamond size
+- 2 carat asscher diamond size
+- 2 carat princess diamond size
+- 2 carat radiant diamond size
+- 2 carat pear diamond size
+- 2 carat marquise diamond size
+- 2 carat heart diamond size
+- 2 carat trillion diamond size
+- 2 carat baguette diamond size
+- 2 carat tapered baguette diamond size
+- 2 carat cabochon (round) diamond size
+- 2 carat cabochon (oval) diamond size
+- 2 carat briolette diamond size
+- 2.01 carat round diamond size
+- 2.01 carat oval diamond size
+- 2.01 carat cushion diamond size
+- 2.01 carat emerald diamond size
+- 2.01 carat asscher diamond size
+- 2.01 carat princess diamond size
+- 2.01 carat radiant diamond size
+- 2.01 carat pear diamond size
+- 2.01 carat marquise diamond size
+- 2.01 carat heart diamond size
+- 2.01 carat trillion diamond size
+- 2.01 carat baguette diamond size
+- 2.01 carat tapered baguette diamond size
+- 2.01 carat cabochon (round) diamond size
+- 2.01 carat cabochon (oval) diamond size
+- 2.01 carat briolette diamond size
+- 2.02 carat round diamond size
+- 2.02 carat oval diamond size
+- 2.02 carat cushion diamond size
+- 2.02 carat emerald diamond size
+- 2.02 carat asscher diamond size
+- 2.02 carat princess diamond size
+- 2.02 carat radiant diamond size
+- 2.02 carat pear diamond size
+- 2.02 carat marquise diamond size
+- 2.02 carat heart diamond size
+- 2.02 carat trillion diamond size
+- 2.02 carat baguette diamond size
+- 2.02 carat tapered baguette diamond size
+- 2.02 carat cabochon (round) diamond size
+- 2.02 carat cabochon (oval) diamond size
+- 2.02 carat briolette diamond size
+- 2.03 carat round diamond size
+- 2.03 carat oval diamond size
+- 2.03 carat cushion diamond size
+- 2.03 carat emerald diamond size
+- 2.03 carat asscher diamond size
+- 2.03 carat princess diamond size
+- 2.03 carat radiant diamond size
+- 2.03 carat pear diamond size
+- 2.03 carat marquise diamond size
+- 2.03 carat heart diamond size
+- 2.03 carat trillion diamond size
+- 2.03 carat baguette diamond size
+- 2.03 carat tapered baguette diamond size
+- 2.03 carat cabochon (round) diamond size
+- 2.03 carat cabochon (oval) diamond size
+- 2.03 carat briolette diamond size
+- 2.04 carat round diamond size
+- 2.04 carat oval diamond size
+- 2.04 carat cushion diamond size
+- 2.04 carat emerald diamond size
+- 2.04 carat asscher diamond size
+- 2.04 carat princess diamond size
+- 2.04 carat radiant diamond size
+- 2.04 carat pear diamond size
+- 2.04 carat marquise diamond size
+- 2.04 carat heart diamond size
+- 2.04 carat trillion diamond size
+- 2.04 carat baguette diamond size
+- 2.04 carat tapered baguette diamond size
+- 2.04 carat cabochon (round) diamond size
+- 2.04 carat cabochon (oval) diamond size
+- 2.04 carat briolette diamond size
+- 2.05 carat round diamond size
+- 2.05 carat oval diamond size
+- 2.05 carat cushion diamond size
+- 2.05 carat emerald diamond size
+- 2.05 carat asscher diamond size
+- 2.05 carat princess diamond size
+- 2.05 carat radiant diamond size
+- 2.05 carat pear diamond size
+- 2.05 carat marquise diamond size
+- 2.05 carat heart diamond size
+- 2.05 carat trillion diamond size
+- 2.05 carat baguette diamond size
+- 2.05 carat tapered baguette diamond size
+- 2.05 carat cabochon (round) diamond size
+- 2.05 carat cabochon (oval) diamond size
+- 2.05 carat briolette diamond size
+- 2.06 carat round diamond size
+- 2.06 carat oval diamond size
+- 2.06 carat cushion diamond size
+- 2.06 carat emerald diamond size
+- 2.06 carat asscher diamond size
+- 2.06 carat princess diamond size
+- 2.06 carat radiant diamond size
+- 2.06 carat pear diamond size
+- 2.06 carat marquise diamond size
+- 2.06 carat heart diamond size
+- 2.06 carat trillion diamond size
+- 2.06 carat baguette diamond size
+- 2.06 carat tapered baguette diamond size
+- 2.06 carat cabochon (round) diamond size
+- 2.06 carat cabochon (oval) diamond size
+- 2.06 carat briolette diamond size
+- 2.07 carat round diamond size
+- 2.07 carat oval diamond size
+- 2.07 carat cushion diamond size
+- 2.07 carat emerald diamond size
+- 2.07 carat asscher diamond size
+- 2.07 carat princess diamond size
+- 2.07 carat radiant diamond size
+- 2.07 carat pear diamond size
+- 2.07 carat marquise diamond size
+- 2.07 carat heart diamond size
+- 2.07 carat trillion diamond size
+- 2.07 carat baguette diamond size
+- 2.07 carat tapered baguette diamond size
+- 2.07 carat cabochon (round) diamond size
+- 2.07 carat cabochon (oval) diamond size
+- 2.07 carat briolette diamond size
+- 2.08 carat round diamond size
+- 2.08 carat oval diamond size
+- 2.08 carat cushion diamond size
+- 2.08 carat emerald diamond size
+- 2.08 carat asscher diamond size
+- 2.08 carat princess diamond size
+- 2.08 carat radiant diamond size
+- 2.08 carat pear diamond size
+- 2.08 carat marquise diamond size
+- 2.08 carat heart diamond size
+- 2.08 carat trillion diamond size
+- 2.08 carat baguette diamond size
+- 2.08 carat tapered baguette diamond size
+- 2.08 carat cabochon (round) diamond size
+- 2.08 carat cabochon (oval) diamond size
+- 2.08 carat briolette diamond size
+- 2.09 carat round diamond size
+- 2.09 carat oval diamond size
+- 2.09 carat cushion diamond size
+- 2.09 carat emerald diamond size
+- 2.09 carat asscher diamond size
+- 2.09 carat princess diamond size
+- 2.09 carat radiant diamond size
+- 2.09 carat pear diamond size
+- 2.09 carat marquise diamond size
+- 2.09 carat heart diamond size
+- 2.09 carat trillion diamond size
+- 2.09 carat baguette diamond size
+- 2.09 carat tapered baguette diamond size
+- 2.09 carat cabochon (round) diamond size
+- 2.09 carat cabochon (oval) diamond size
+- 2.09 carat briolette diamond size
+- 2.1 carat round diamond size
+- 2.1 carat oval diamond size
+- 2.1 carat cushion diamond size
+- 2.1 carat emerald diamond size
+- 2.1 carat asscher diamond size
+- 2.1 carat princess diamond size
+- 2.1 carat radiant diamond size
+- 2.1 carat pear diamond size
+- 2.1 carat marquise diamond size
+- 2.1 carat heart diamond size
+- 2.1 carat trillion diamond size
+- 2.1 carat baguette diamond size
+- 2.1 carat tapered baguette diamond size
+- 2.1 carat cabochon (round) diamond size
+- 2.1 carat cabochon (oval) diamond size
+- 2.1 carat briolette diamond size
+- 2.11 carat round diamond size
+- 2.11 carat oval diamond size
+- 2.11 carat cushion diamond size
+- 2.11 carat emerald diamond size
+- 2.11 carat asscher diamond size
+- 2.11 carat princess diamond size
+- 2.11 carat radiant diamond size
+- 2.11 carat pear diamond size
+- 2.11 carat marquise diamond size
+- 2.11 carat heart diamond size
+- 2.11 carat trillion diamond size
+- 2.11 carat baguette diamond size
+- 2.11 carat tapered baguette diamond size
+- 2.11 carat cabochon (round) diamond size
+- 2.11 carat cabochon (oval) diamond size
+- 2.11 carat briolette diamond size
+- 2.12 carat round diamond size
+- 2.12 carat oval diamond size
+- 2.12 carat cushion diamond size
+- 2.12 carat emerald diamond size
+- 2.12 carat asscher diamond size
+- 2.12 carat princess diamond size
+- 2.12 carat radiant diamond size
+- 2.12 carat pear diamond size
+- 2.12 carat marquise diamond size
+- 2.12 carat heart diamond size
+- 2.12 carat trillion diamond size
+- 2.12 carat baguette diamond size
+- 2.12 carat tapered baguette diamond size
+- 2.12 carat cabochon (round) diamond size
+- 2.12 carat cabochon (oval) diamond size
+- 2.12 carat briolette diamond size
+- 2.13 carat round diamond size
+- 2.13 carat oval diamond size
+- 2.13 carat cushion diamond size
+- 2.13 carat emerald diamond size
+- 2.13 carat asscher diamond size
+- 2.13 carat princess diamond size
+- 2.13 carat radiant diamond size
+- 2.13 carat pear diamond size
+- 2.13 carat marquise diamond size
+- 2.13 carat heart diamond size
+- 2.13 carat trillion diamond size
+- 2.13 carat baguette diamond size
+- 2.13 carat tapered baguette diamond size
+- 2.13 carat cabochon (round) diamond size
+- 2.13 carat cabochon (oval) diamond size
+- 2.13 carat briolette diamond size
+- 2.14 carat round diamond size
+- 2.14 carat oval diamond size
+- 2.14 carat cushion diamond size
+- 2.14 carat emerald diamond size
+- 2.14 carat asscher diamond size
+- 2.14 carat princess diamond size
+- 2.14 carat radiant diamond size
+- 2.14 carat pear diamond size
+- 2.14 carat marquise diamond size
+- 2.14 carat heart diamond size
+- 2.14 carat trillion diamond size
+- 2.14 carat baguette diamond size
+- 2.14 carat tapered baguette diamond size
+- 2.14 carat cabochon (round) diamond size
+- 2.14 carat cabochon (oval) diamond size
+- 2.14 carat briolette diamond size
+- 2.15 carat round diamond size
+- 2.15 carat oval diamond size
+- 2.15 carat cushion diamond size
+- 2.15 carat emerald diamond size
+- 2.15 carat asscher diamond size
+- 2.15 carat princess diamond size
+- 2.15 carat radiant diamond size
+- 2.15 carat pear diamond size
+- 2.15 carat marquise diamond size
+- 2.15 carat heart diamond size
+- 2.15 carat trillion diamond size
+- 2.15 carat baguette diamond size
+- 2.15 carat tapered baguette diamond size
+- 2.15 carat cabochon (round) diamond size
+- 2.15 carat cabochon (oval) diamond size
+- 2.15 carat briolette diamond size
+- 2.16 carat round diamond size
+- 2.16 carat oval diamond size
+- 2.16 carat cushion diamond size
+- 2.16 carat emerald diamond size
+- 2.16 carat asscher diamond size
+- 2.16 carat princess diamond size
+- 2.16 carat radiant diamond size
+- 2.16 carat pear diamond size
+- 2.16 carat marquise diamond size
+- 2.16 carat heart diamond size
+- 2.16 carat trillion diamond size
+- 2.16 carat baguette diamond size
+- 2.16 carat tapered baguette diamond size
+- 2.16 carat cabochon (round) diamond size
+- 2.16 carat cabochon (oval) diamond size
+- 2.16 carat briolette diamond size
+- 2.17 carat round diamond size
+- 2.17 carat oval diamond size
+- 2.17 carat cushion diamond size
+- 2.17 carat emerald diamond size
+- 2.17 carat asscher diamond size
+- 2.17 carat princess diamond size
+- 2.17 carat radiant diamond size
+- 2.17 carat pear diamond size
+- 2.17 carat marquise diamond size
+- 2.17 carat heart diamond size
+- 2.17 carat trillion diamond size
+- 2.17 carat baguette diamond size
+- 2.17 carat tapered baguette diamond size
+- 2.17 carat cabochon (round) diamond size
+- 2.17 carat cabochon (oval) diamond size
+- 2.17 carat briolette diamond size
+- 2.18 carat round diamond size
+- 2.18 carat oval diamond size
+- 2.18 carat cushion diamond size
+- 2.18 carat emerald diamond size
+- 2.18 carat asscher diamond size
+- 2.18 carat princess diamond size
+- 2.18 carat radiant diamond size
+- 2.18 carat pear diamond size
+- 2.18 carat marquise diamond size
+- 2.18 carat heart diamond size
+- 2.18 carat trillion diamond size
+- 2.18 carat baguette diamond size
+- 2.18 carat tapered baguette diamond size
+- 2.18 carat cabochon (round) diamond size
+- 2.18 carat cabochon (oval) diamond size
+- 2.18 carat briolette diamond size
+- 2.19 carat round diamond size
+- 2.19 carat oval diamond size
+- 2.19 carat cushion diamond size
+- 2.19 carat emerald diamond size
+- 2.19 carat asscher diamond size
+- 2.19 carat princess diamond size
+- 2.19 carat radiant diamond size
+- 2.19 carat pear diamond size
+- 2.19 carat marquise diamond size
+- 2.19 carat heart diamond size
+- 2.19 carat trillion diamond size
+- 2.19 carat baguette diamond size
+- 2.19 carat tapered baguette diamond size
+- 2.19 carat cabochon (round) diamond size
+- 2.19 carat cabochon (oval) diamond size
+- 2.19 carat briolette diamond size
+- 2.2 carat round diamond size
+- 2.2 carat oval diamond size
+- 2.2 carat cushion diamond size
+- 2.2 carat emerald diamond size
+- 2.2 carat asscher diamond size
+- 2.2 carat princess diamond size
+- 2.2 carat radiant diamond size
+- 2.2 carat pear diamond size
+- 2.2 carat marquise diamond size
+- 2.2 carat heart diamond size
+- 2.2 carat trillion diamond size
+- 2.2 carat baguette diamond size
+- 2.2 carat tapered baguette diamond size
+- 2.2 carat cabochon (round) diamond size
+- 2.2 carat cabochon (oval) diamond size
+- 2.2 carat briolette diamond size
+- 2.21 carat round diamond size
+- 2.21 carat oval diamond size
+- 2.21 carat cushion diamond size
+- 2.21 carat emerald diamond size
+- 2.21 carat asscher diamond size
+- 2.21 carat princess diamond size
+- 2.21 carat radiant diamond size
+- 2.21 carat pear diamond size
+- 2.21 carat marquise diamond size
+- 2.21 carat heart diamond size
+- 2.21 carat trillion diamond size
+- 2.21 carat baguette diamond size
+- 2.21 carat tapered baguette diamond size
+- 2.21 carat cabochon (round) diamond size
+- 2.21 carat cabochon (oval) diamond size
+- 2.21 carat briolette diamond size
+- 2.22 carat round diamond size
+- 2.22 carat oval diamond size
+- 2.22 carat cushion diamond size
+- 2.22 carat emerald diamond size
+- 2.22 carat asscher diamond size
+- 2.22 carat princess diamond size
+- 2.22 carat radiant diamond size
+- 2.22 carat pear diamond size
+- 2.22 carat marquise diamond size
+- 2.22 carat heart diamond size
+- 2.22 carat trillion diamond size
+- 2.22 carat baguette diamond size
+- 2.22 carat tapered baguette diamond size
+- 2.22 carat cabochon (round) diamond size
+- 2.22 carat cabochon (oval) diamond size
+- 2.22 carat briolette diamond size
+- 2.23 carat round diamond size
+- 2.23 carat oval diamond size
+- 2.23 carat cushion diamond size
+- 2.23 carat emerald diamond size
+- 2.23 carat asscher diamond size
+- 2.23 carat princess diamond size
+- 2.23 carat radiant diamond size
+- 2.23 carat pear diamond size
+- 2.23 carat marquise diamond size
+- 2.23 carat heart diamond size
+- 2.23 carat trillion diamond size
+- 2.23 carat baguette diamond size
+- 2.23 carat tapered baguette diamond size
+- 2.23 carat cabochon (round) diamond size
+- 2.23 carat cabochon (oval) diamond size
+- 2.23 carat briolette diamond size
+- 2.24 carat round diamond size
+- 2.24 carat oval diamond size
+- 2.24 carat cushion diamond size
+- 2.24 carat emerald diamond size
+- 2.24 carat asscher diamond size
+- 2.24 carat princess diamond size
+- 2.24 carat radiant diamond size
+- 2.24 carat pear diamond size
+- 2.24 carat marquise diamond size
+- 2.24 carat heart diamond size
+- 2.24 carat trillion diamond size
+- 2.24 carat baguette diamond size
+- 2.24 carat tapered baguette diamond size
+- 2.24 carat cabochon (round) diamond size
+- 2.24 carat cabochon (oval) diamond size
+- 2.24 carat briolette diamond size
+- 2.25 carat round diamond size
+- 2.25 carat oval diamond size
+- 2.25 carat cushion diamond size
+- 2.25 carat emerald diamond size
+- 2.25 carat asscher diamond size
+- 2.25 carat princess diamond size
+- 2.25 carat radiant diamond size
+- 2.25 carat pear diamond size
+- 2.25 carat marquise diamond size
+- 2.25 carat heart diamond size
+- 2.25 carat trillion diamond size
+- 2.25 carat baguette diamond size
+- 2.25 carat tapered baguette diamond size
+- 2.25 carat cabochon (round) diamond size
+- 2.25 carat cabochon (oval) diamond size
+- 2.25 carat briolette diamond size
+- 2.26 carat round diamond size
+- 2.26 carat oval diamond size
+- 2.26 carat cushion diamond size
+
+[↑ Contents](#contents)
+
+<a id="ring-sizes"></a>
+
+## Ring and bangle sizes (751)
+
+### Ring size converters
+
+- US to UK ring size
+- US to Europe ring size
+- US to India ring size
+- US to Japan ring size
+- US to Switzerland ring size
+- UK to US ring size
+- UK to Europe ring size
+- UK to India ring size
+- UK to Japan ring size
+- UK to Switzerland ring size
+- Europe to US ring size
+- Europe to UK ring size
+- Europe to India ring size
+- Europe to Japan ring size
+- Europe to Switzerland ring size
+- India to US ring size
+- India to UK ring size
+- India to Europe ring size
+- India to Japan ring size
+- India to Switzerland ring size
+- Japan to US ring size
+- Japan to UK ring size
+- Japan to Europe ring size
+- Japan to India ring size
+- Japan to Switzerland ring size
+- Switzerland to US ring size
+- Switzerland to UK ring size
+- Switzerland to Europe ring size
+- Switzerland to India ring size
+- Switzerland to Japan ring size
+
+### A US size in other countries
+
+- US ring size 3 in UK, Ireland and Australia
+- US ring size 3 in Europe (ISO)
+- US ring size 3 in India
+- US ring size 3 in Japan, China and South America
+- US ring size 3 in Switzerland
+- US ring size 3.5 in UK, Ireland and Australia
+- US ring size 3.5 in Europe (ISO)
+- US ring size 3.5 in India
+- US ring size 3.5 in Japan, China and South America
+- US ring size 3.5 in Switzerland
+- US ring size 4 in UK, Ireland and Australia
+- US ring size 4 in Europe (ISO)
+- US ring size 4 in India
+- US ring size 4 in Japan, China and South America
+- US ring size 4 in Switzerland
+- US ring size 4.5 in UK, Ireland and Australia
+- US ring size 4.5 in Europe (ISO)
+- US ring size 4.5 in India
+- US ring size 4.5 in Japan, China and South America
+- US ring size 4.5 in Switzerland
+- US ring size 5 in UK, Ireland and Australia
+- US ring size 5 in Europe (ISO)
+- US ring size 5 in India
+- US ring size 5 in Japan, China and South America
+- US ring size 5 in Switzerland
+- US ring size 5.5 in UK, Ireland and Australia
+- US ring size 5.5 in Europe (ISO)
+- US ring size 5.5 in India
+- US ring size 5.5 in Japan, China and South America
+- US ring size 5.5 in Switzerland
+- US ring size 6 in UK, Ireland and Australia
+- US ring size 6 in Europe (ISO)
+- US ring size 6 in India
+- US ring size 6 in Japan, China and South America
+- US ring size 6 in Switzerland
+- US ring size 6.5 in UK, Ireland and Australia
+- US ring size 6.5 in Europe (ISO)
+- US ring size 6.5 in India
+- US ring size 6.5 in Japan, China and South America
+- US ring size 6.5 in Switzerland
+- US ring size 7 in UK, Ireland and Australia
+- US ring size 7 in Europe (ISO)
+- US ring size 7 in India
+- US ring size 7 in Japan, China and South America
+- US ring size 7 in Switzerland
+- US ring size 7.5 in UK, Ireland and Australia
+- US ring size 7.5 in Europe (ISO)
+- US ring size 7.5 in India
+- US ring size 7.5 in Japan, China and South America
+- US ring size 7.5 in Switzerland
+- US ring size 8 in UK, Ireland and Australia
+- US ring size 8 in Europe (ISO)
+- US ring size 8 in India
+- US ring size 8 in Japan, China and South America
+- US ring size 8 in Switzerland
+- US ring size 8.5 in UK, Ireland and Australia
+- US ring size 8.5 in Europe (ISO)
+- US ring size 8.5 in India
+- US ring size 8.5 in Japan, China and South America
+- US ring size 8.5 in Switzerland
+- US ring size 9 in UK, Ireland and Australia
+- US ring size 9 in Europe (ISO)
+- US ring size 9 in India
+- US ring size 9 in Japan, China and South America
+- US ring size 9 in Switzerland
+- US ring size 9.5 in UK, Ireland and Australia
+- US ring size 9.5 in Europe (ISO)
+- US ring size 9.5 in India
+- US ring size 9.5 in Japan, China and South America
+- US ring size 9.5 in Switzerland
+- US ring size 10 in UK, Ireland and Australia
+- US ring size 10 in Europe (ISO)
+- US ring size 10 in India
+- US ring size 10 in Japan, China and South America
+- US ring size 10 in Switzerland
+- US ring size 10.5 in UK, Ireland and Australia
+- US ring size 10.5 in Europe (ISO)
+- US ring size 10.5 in India
+- US ring size 10.5 in Japan, China and South America
+- US ring size 10.5 in Switzerland
+- US ring size 11 in UK, Ireland and Australia
+- US ring size 11 in Europe (ISO)
+- US ring size 11 in India
+- US ring size 11 in Japan, China and South America
+- US ring size 11 in Switzerland
+- US ring size 11.5 in UK, Ireland and Australia
+- US ring size 11.5 in Europe (ISO)
+- US ring size 11.5 in India
+- US ring size 11.5 in Japan, China and South America
+- US ring size 11.5 in Switzerland
+- US ring size 12 in UK, Ireland and Australia
+- US ring size 12 in Europe (ISO)
+- US ring size 12 in India
+- US ring size 12 in Japan, China and South America
+- US ring size 12 in Switzerland
+- US ring size 12.5 in UK, Ireland and Australia
+- US ring size 12.5 in Europe (ISO)
+- US ring size 12.5 in India
+- US ring size 12.5 in Japan, China and South America
+- US ring size 12.5 in Switzerland
+- US ring size 13 in UK, Ireland and Australia
+- US ring size 13 in Europe (ISO)
+- US ring size 13 in India
+- US ring size 13 in Japan, China and South America
+- US ring size 13 in Switzerland
+- US ring size 13.5 in UK, Ireland and Australia
+- US ring size 13.5 in Europe (ISO)
+- US ring size 13.5 in India
+- US ring size 13.5 in Japan, China and South America
+- US ring size 13.5 in Switzerland
+- US ring size 14 in UK, Ireland and Australia
+- US ring size 14 in Europe (ISO)
+- US ring size 14 in India
+- US ring size 14 in Japan, China and South America
+- US ring size 14 in Switzerland
+- US ring size 14.5 in UK, Ireland and Australia
+- US ring size 14.5 in Europe (ISO)
+- US ring size 14.5 in India
+- US ring size 14.5 in Japan, China and South America
+- US ring size 14.5 in Switzerland
+- US ring size 15 in UK, Ireland and Australia
+- US ring size 15 in Europe (ISO)
+- US ring size 15 in India
+- US ring size 15 in Japan, China and South America
+- US ring size 15 in Switzerland
+- US ring size 15.5 in UK, Ireland and Australia
+- US ring size 15.5 in Europe (ISO)
+- US ring size 15.5 in India
+- US ring size 15.5 in Japan, China and South America
+- US ring size 15.5 in Switzerland
+- US ring size 16 in UK, Ireland and Australia
+- US ring size 16 in Europe (ISO)
+- US ring size 16 in India
+- US ring size 16 in Japan, China and South America
+- US ring size 16 in Switzerland
+
+### A UK size in other countries
+
+- UK ring size F in US
+- UK ring size F in Europe
+- UK ring size F in India
+- UK ring size F in Japan
+- UK ring size F in Switzerland
+- UK ring size F½ in US
+- UK ring size F½ in Europe
+- UK ring size F½ in India
+- UK ring size F½ in Japan
+- UK ring size F½ in Switzerland
+- UK ring size H in US
+- UK ring size H in Europe
+- UK ring size H in India
+- UK ring size H in Japan
+- UK ring size H in Switzerland
+- UK ring size H½ in US
+- UK ring size H½ in Europe
+- UK ring size H½ in India
+- UK ring size H½ in Japan
+- UK ring size H½ in Switzerland
+- UK ring size J in US
+- UK ring size J in Europe
+- UK ring size J in India
+- UK ring size J in Japan
+- UK ring size J in Switzerland
+- UK ring size J½ in US
+- UK ring size J½ in Europe
+- UK ring size J½ in India
+- UK ring size J½ in Japan
+- UK ring size J½ in Switzerland
+- UK ring size L in US
+- UK ring size L in Europe
+- UK ring size L in India
+- UK ring size L in Japan
+- UK ring size L in Switzerland
+- UK ring size L½ in US
+- UK ring size L½ in Europe
+- UK ring size L½ in India
+- UK ring size L½ in Japan
+- UK ring size L½ in Switzerland
+- UK ring size N in US
+- UK ring size N in Europe
+- UK ring size N in India
+- UK ring size N in Japan
+- UK ring size N in Switzerland
+- UK ring size N½ in US
+- UK ring size N½ in Europe
+- UK ring size N½ in India
+- UK ring size N½ in Japan
+- UK ring size N½ in Switzerland
+- UK ring size P in US
+- UK ring size P in Europe
+- UK ring size P in India
+- UK ring size P in Japan
+- UK ring size P in Switzerland
+- UK ring size P½ in US
+- UK ring size P½ in Europe
+- UK ring size P½ in India
+- UK ring size P½ in Japan
+- UK ring size P½ in Switzerland
+- UK ring size R in US
+- UK ring size R in Europe
+- UK ring size R in India
+- UK ring size R in Japan
+- UK ring size R in Switzerland
+- UK ring size R½ in US
+- UK ring size R½ in Europe
+- UK ring size R½ in India
+- UK ring size R½ in Japan
+- UK ring size R½ in Switzerland
+- UK ring size T in US
+- UK ring size T in Europe
+- UK ring size T in India
+- UK ring size T in Japan
+- UK ring size T in Switzerland
+- UK ring size T½ in US
+- UK ring size T½ in Europe
+- UK ring size T½ in India
+- UK ring size T½ in Japan
+- UK ring size T½ in Switzerland
+- UK ring size V in US
+- UK ring size V in Europe
+- UK ring size V in India
+- UK ring size V in Japan
+- UK ring size V in Switzerland
+- UK ring size V½ in US
+- UK ring size V½ in Europe
+- UK ring size V½ in India
+- UK ring size V½ in Japan
+- UK ring size V½ in Switzerland
+- UK ring size X in US
+- UK ring size X in Europe
+- UK ring size X in India
+- UK ring size X in Japan
+- UK ring size X in Switzerland
+- UK ring size X½ in US
+- UK ring size X½ in Europe
+- UK ring size X½ in India
+- UK ring size X½ in Japan
+- UK ring size X½ in Switzerland
+- UK ring size Z in US
+- UK ring size Z in Europe
+- UK ring size Z in India
+- UK ring size Z in Japan
+- UK ring size Z in Switzerland
+- UK ring size Z½ in US
+- UK ring size Z½ in Europe
+- UK ring size Z½ in India
+- UK ring size Z½ in Japan
+- UK ring size Z½ in Switzerland
+- UK ring size Z+1 in US
+- UK ring size Z+1 in Europe
+- UK ring size Z+1 in India
+- UK ring size Z+1 in Japan
+- UK ring size Z+1 in Switzerland
+- UK ring size Z+2 in US
+- UK ring size Z+2 in Europe
+- UK ring size Z+2 in India
+- UK ring size Z+2 in Japan
+- UK ring size Z+2 in Switzerland
+- UK ring size Z+3 in US
+- UK ring size Z+3 in Europe
+- UK ring size Z+3 in India
+- UK ring size Z+3 in Japan
+- UK ring size Z+3 in Switzerland
+- UK ring size Z+4 in US
+- UK ring size Z+4 in Europe
+- UK ring size Z+4 in India
+- UK ring size Z+4 in Japan
+- UK ring size Z+4 in Switzerland
+- UK ring size Z+5 in US
+- UK ring size Z+5 in Europe
+- UK ring size Z+5 in India
+- UK ring size Z+5 in Japan
+- UK ring size Z+5 in Switzerland
+
+### A India size in other countries
+
+- India ring size 4 in US
+- India ring size 4 in UK
+- India ring size 4 in Europe
+- India ring size 4 in Japan
+- India ring size 4 in Switzerland
+- India ring size 5 in US
+- India ring size 5 in UK
+- India ring size 5 in Europe
+- India ring size 5 in Japan
+- India ring size 5 in Switzerland
+- India ring size 7 in US
+- India ring size 7 in UK
+- India ring size 7 in Europe
+- India ring size 7 in Japan
+- India ring size 7 in Switzerland
+- India ring size 8 in US
+- India ring size 8 in UK
+- India ring size 8 in Europe
+- India ring size 8 in Japan
+- India ring size 8 in Switzerland
+- India ring size 9 in US
+- India ring size 9 in UK
+- India ring size 9 in Europe
+- India ring size 9 in Japan
+- India ring size 9 in Switzerland
+- India ring size 10 in US
+- India ring size 10 in UK
+- India ring size 10 in Europe
+- India ring size 10 in Japan
+- India ring size 10 in Switzerland
+- India ring size 11 in US
+- India ring size 11 in UK
+- India ring size 11 in Europe
+- India ring size 11 in Japan
+- India ring size 11 in Switzerland
+- India ring size 12 in US
+- India ring size 12 in UK
+- India ring size 12 in Europe
+- India ring size 12 in Japan
+- India ring size 12 in Switzerland
+- India ring size 13 in US
+- India ring size 13 in UK
+- India ring size 13 in Europe
+- India ring size 13 in Japan
+- India ring size 13 in Switzerland
+- India ring size 14 in US
+- India ring size 14 in UK
+- India ring size 14 in Europe
+- India ring size 14 in Japan
+- India ring size 14 in Switzerland
+- India ring size 16 in US
+- India ring size 16 in UK
+- India ring size 16 in Europe
+- India ring size 16 in Japan
+- India ring size 16 in Switzerland
+- India ring size 17 in US
+- India ring size 17 in UK
+- India ring size 17 in Europe
+- India ring size 17 in Japan
+- India ring size 17 in Switzerland
+- India ring size 18 in US
+- India ring size 18 in UK
+- India ring size 18 in Europe
+- India ring size 18 in Japan
+- India ring size 18 in Switzerland
+- India ring size 19 in US
+- India ring size 19 in UK
+- India ring size 19 in Europe
+- India ring size 19 in Japan
+- India ring size 19 in Switzerland
+- India ring size 20 in US
+- India ring size 20 in UK
+- India ring size 20 in Europe
+- India ring size 20 in Japan
+- India ring size 20 in Switzerland
+- India ring size 22 in US
+- India ring size 22 in UK
+- India ring size 22 in Europe
+- India ring size 22 in Japan
+- India ring size 22 in Switzerland
+- India ring size 23 in US
+- India ring size 23 in UK
+- India ring size 23 in Europe
+- India ring size 23 in Japan
+- India ring size 23 in Switzerland
+- India ring size 24 in US
+- India ring size 24 in UK
+- India ring size 24 in Europe
+- India ring size 24 in Japan
+- India ring size 24 in Switzerland
+- India ring size 25 in US
+- India ring size 25 in UK
+- India ring size 25 in Europe
+- India ring size 25 in Japan
+- India ring size 25 in Switzerland
+- India ring size 26 in US
+- India ring size 26 in UK
+- India ring size 26 in Europe
+- India ring size 26 in Japan
+- India ring size 26 in Switzerland
+- India ring size 27 in US
+- India ring size 27 in UK
+- India ring size 27 in Europe
+- India ring size 27 in Japan
+- India ring size 27 in Switzerland
+- India ring size 28 in US
+- India ring size 28 in UK
+- India ring size 28 in Europe
+- India ring size 28 in Japan
+- India ring size 28 in Switzerland
+- India ring size 29 in US
+- India ring size 29 in UK
+- India ring size 29 in Europe
+- India ring size 29 in Japan
+- India ring size 29 in Switzerland
+- India ring size 30 in US
+- India ring size 30 in UK
+- India ring size 30 in Europe
+- India ring size 30 in Japan
+- India ring size 30 in Switzerland
+- India ring size 31 in US
+- India ring size 31 in UK
+- India ring size 31 in Europe
+- India ring size 31 in Japan
+- India ring size 31 in Switzerland
+- India ring size 32 in US
+- India ring size 32 in UK
+- India ring size 32 in Europe
+- India ring size 32 in Japan
+- India ring size 32 in Switzerland
+- India ring size 33 in US
+- India ring size 33 in UK
+- India ring size 33 in Europe
+- India ring size 33 in Japan
+- India ring size 33 in Switzerland
+
+### A Japan size in other countries
+
+- Japan ring size 4 in US
+- Japan ring size 4 in UK
+- Japan ring size 4 in Europe
+- Japan ring size 4 in India
+- Japan ring size 4 in Switzerland
+- Japan ring size 5 in US
+- Japan ring size 5 in UK
+- Japan ring size 5 in Europe
+- Japan ring size 5 in India
+- Japan ring size 5 in Switzerland
+- Japan ring size 7 in US
+- Japan ring size 7 in UK
+- Japan ring size 7 in Europe
+- Japan ring size 7 in India
+- Japan ring size 7 in Switzerland
+- Japan ring size 8 in US
+- Japan ring size 8 in UK
+- Japan ring size 8 in Europe
+- Japan ring size 8 in India
+- Japan ring size 8 in Switzerland
+- Japan ring size 9 in US
+- Japan ring size 9 in UK
+- Japan ring size 9 in Europe
+- Japan ring size 9 in India
+- Japan ring size 9 in Switzerland
+- Japan ring size 10 in US
+- Japan ring size 10 in UK
+- Japan ring size 10 in Europe
+- Japan ring size 10 in India
+- Japan ring size 10 in Switzerland
+- Japan ring size 11 in US
+- Japan ring size 11 in UK
+- Japan ring size 11 in Europe
+- Japan ring size 11 in India
+- Japan ring size 11 in Switzerland
+- Japan ring size 12 in US
+- Japan ring size 12 in UK
+- Japan ring size 12 in Europe
+- Japan ring size 12 in India
+- Japan ring size 12 in Switzerland
+- Japan ring size 13 in US
+- Japan ring size 13 in UK
+- Japan ring size 13 in Europe
+- Japan ring size 13 in India
+- Japan ring size 13 in Switzerland
+- Japan ring size 14 in US
+- Japan ring size 14 in UK
+- Japan ring size 14 in Europe
+- Japan ring size 14 in India
+- Japan ring size 14 in Switzerland
+- Japan ring size 16 in US
+- Japan ring size 16 in UK
+- Japan ring size 16 in Europe
+- Japan ring size 16 in India
+- Japan ring size 16 in Switzerland
+- Japan ring size 17 in US
+- Japan ring size 17 in UK
+- Japan ring size 17 in Europe
+- Japan ring size 17 in India
+- Japan ring size 17 in Switzerland
+- Japan ring size 18 in US
+- Japan ring size 18 in UK
+- Japan ring size 18 in Europe
+- Japan ring size 18 in India
+- Japan ring size 18 in Switzerland
+- Japan ring size 19 in US
+- Japan ring size 19 in UK
+- Japan ring size 19 in Europe
+- Japan ring size 19 in India
+- Japan ring size 19 in Switzerland
+- Japan ring size 20 in US
+- Japan ring size 20 in UK
+- Japan ring size 20 in Europe
+- Japan ring size 20 in India
+- Japan ring size 20 in Switzerland
+- Japan ring size 22 in US
+- Japan ring size 22 in UK
+- Japan ring size 22 in Europe
+- Japan ring size 22 in India
+- Japan ring size 22 in Switzerland
+- Japan ring size 23 in US
+- Japan ring size 23 in UK
+- Japan ring size 23 in Europe
+- Japan ring size 23 in India
+- Japan ring size 23 in Switzerland
+- Japan ring size 24 in US
+- Japan ring size 24 in UK
+- Japan ring size 24 in Europe
+- Japan ring size 24 in India
+- Japan ring size 24 in Switzerland
+- Japan ring size 25 in US
+- Japan ring size 25 in UK
+- Japan ring size 25 in Europe
+- Japan ring size 25 in India
+- Japan ring size 25 in Switzerland
+- Japan ring size 26 in US
+- Japan ring size 26 in UK
+- Japan ring size 26 in Europe
+- Japan ring size 26 in India
+- Japan ring size 26 in Switzerland
+- Japan ring size 27 in US
+- Japan ring size 27 in UK
+- Japan ring size 27 in Europe
+- Japan ring size 27 in India
+- Japan ring size 27 in Switzerland
+- Japan ring size 28 in US
+- Japan ring size 28 in UK
+- Japan ring size 28 in Europe
+- Japan ring size 28 in India
+- Japan ring size 28 in Switzerland
+- Japan ring size 29 in US
+- Japan ring size 29 in UK
+- Japan ring size 29 in Europe
+- Japan ring size 29 in India
+- Japan ring size 29 in Switzerland
+- Japan ring size 30 in US
+- Japan ring size 30 in UK
+- Japan ring size 30 in Europe
+- Japan ring size 30 in India
+- Japan ring size 30 in Switzerland
+- Japan ring size 31 in US
+- Japan ring size 31 in UK
+- Japan ring size 31 in Europe
+- Japan ring size 31 in India
+- Japan ring size 31 in Switzerland
+- Japan ring size 32 in US
+- Japan ring size 32 in UK
+- Japan ring size 32 in Europe
+- Japan ring size 32 in India
+- Japan ring size 32 in Switzerland
+- Japan ring size 33 in US
+- Japan ring size 33 in UK
+- Japan ring size 33 in Europe
+- Japan ring size 33 in India
+- Japan ring size 33 in Switzerland
+
+### A Switzerland size in other countries
+
+- Switzerland ring size 4.2 in US
+- Switzerland ring size 4.2 in UK
+- Switzerland ring size 4.2 in Europe
+- Switzerland ring size 4.2 in India
+- Switzerland ring size 4.2 in Japan
+- Switzerland ring size 5.5 in US
+- Switzerland ring size 5.5 in UK
+- Switzerland ring size 5.5 in Europe
+- Switzerland ring size 5.5 in India
+- Switzerland ring size 5.5 in Japan
+- Switzerland ring size 6.8 in US
+- Switzerland ring size 6.8 in UK
+- Switzerland ring size 6.8 in Europe
+- Switzerland ring size 6.8 in India
+- Switzerland ring size 6.8 in Japan
+- Switzerland ring size 8 in US
+- Switzerland ring size 8 in UK
+- Switzerland ring size 8 in Europe
+- Switzerland ring size 8 in India
+- Switzerland ring size 8 in Japan
+- Switzerland ring size 9.3 in US
+- Switzerland ring size 9.3 in UK
+- Switzerland ring size 9.3 in Europe
+- Switzerland ring size 9.3 in India
+- Switzerland ring size 9.3 in Japan
+- Switzerland ring size 10.6 in US
+- Switzerland ring size 10.6 in UK
+- Switzerland ring size 10.6 in Europe
+- Switzerland ring size 10.6 in India
+- Switzerland ring size 10.6 in Japan
+- Switzerland ring size 11.9 in US
+- Switzerland ring size 11.9 in UK
+- Switzerland ring size 11.9 in Europe
+- Switzerland ring size 11.9 in India
+- Switzerland ring size 11.9 in Japan
+- Switzerland ring size 13.1 in US
+- Switzerland ring size 13.1 in UK
+- Switzerland ring size 13.1 in Europe
+- Switzerland ring size 13.1 in India
+- Switzerland ring size 13.1 in Japan
+- Switzerland ring size 14.4 in US
+- Switzerland ring size 14.4 in UK
+- Switzerland ring size 14.4 in Europe
+- Switzerland ring size 14.4 in India
+- Switzerland ring size 14.4 in Japan
+- Switzerland ring size 15.7 in US
+- Switzerland ring size 15.7 in UK
+- Switzerland ring size 15.7 in Europe
+- Switzerland ring size 15.7 in India
+- Switzerland ring size 15.7 in Japan
+- Switzerland ring size 17 in US
+- Switzerland ring size 17 in UK
+- Switzerland ring size 17 in Europe
+- Switzerland ring size 17 in India
+- Switzerland ring size 17 in Japan
+- Switzerland ring size 18.3 in US
+- Switzerland ring size 18.3 in UK
+- Switzerland ring size 18.3 in Europe
+- Switzerland ring size 18.3 in India
+- Switzerland ring size 18.3 in Japan
+- Switzerland ring size 19.5 in US
+- Switzerland ring size 19.5 in UK
+- Switzerland ring size 19.5 in Europe
+- Switzerland ring size 19.5 in India
+- Switzerland ring size 19.5 in Japan
+- Switzerland ring size 20.8 in US
+- Switzerland ring size 20.8 in UK
+- Switzerland ring size 20.8 in Europe
+- Switzerland ring size 20.8 in India
+- Switzerland ring size 20.8 in Japan
+- Switzerland ring size 22.1 in US
+- Switzerland ring size 22.1 in UK
+- Switzerland ring size 22.1 in Europe
+- Switzerland ring size 22.1 in India
+- Switzerland ring size 22.1 in Japan
+- Switzerland ring size 23.4 in US
+- Switzerland ring size 23.4 in UK
+- Switzerland ring size 23.4 in Europe
+- Switzerland ring size 23.4 in India
+- Switzerland ring size 23.4 in Japan
+- Switzerland ring size 24.6 in US
+- Switzerland ring size 24.6 in UK
+- Switzerland ring size 24.6 in Europe
+- Switzerland ring size 24.6 in India
+- Switzerland ring size 24.6 in Japan
+- Switzerland ring size 25.9 in US
+- Switzerland ring size 25.9 in UK
+- Switzerland ring size 25.9 in Europe
+- Switzerland ring size 25.9 in India
+- Switzerland ring size 25.9 in Japan
+- Switzerland ring size 27.2 in US
+- Switzerland ring size 27.2 in UK
+- Switzerland ring size 27.2 in Europe
+- Switzerland ring size 27.2 in India
+- Switzerland ring size 27.2 in Japan
+- Switzerland ring size 28.5 in US
+- Switzerland ring size 28.5 in UK
+- Switzerland ring size 28.5 in Europe
+- Switzerland ring size 28.5 in India
+- Switzerland ring size 28.5 in Japan
+- Switzerland ring size 29.7 in US
+- Switzerland ring size 29.7 in UK
+- Switzerland ring size 29.7 in Europe
+- Switzerland ring size 29.7 in India
+- Switzerland ring size 29.7 in Japan
+- Switzerland ring size 31 in US
+- Switzerland ring size 31 in UK
+- Switzerland ring size 31 in Europe
+- Switzerland ring size 31 in India
+- Switzerland ring size 31 in Japan
+- Switzerland ring size 32.3 in US
+- Switzerland ring size 32.3 in UK
+- Switzerland ring size 32.3 in Europe
+- Switzerland ring size 32.3 in India
+- Switzerland ring size 32.3 in Japan
+- Switzerland ring size 33.6 in US
+- Switzerland ring size 33.6 in UK
+- Switzerland ring size 33.6 in Europe
+- Switzerland ring size 33.6 in India
+- Switzerland ring size 33.6 in Japan
+- Switzerland ring size 34.8 in US
+- Switzerland ring size 34.8 in UK
+- Switzerland ring size 34.8 in Europe
+- Switzerland ring size 34.8 in India
+- Switzerland ring size 34.8 in Japan
+- Switzerland ring size 36.1 in US
+- Switzerland ring size 36.1 in UK
+- Switzerland ring size 36.1 in Europe
+- Switzerland ring size 36.1 in India
+- Switzerland ring size 36.1 in Japan
+- Switzerland ring size 37.4 in US
+- Switzerland ring size 37.4 in UK
+- Switzerland ring size 37.4 in Europe
+- Switzerland ring size 37.4 in India
+- Switzerland ring size 37.4 in Japan
+
+### A size in millimetres
+
+- 44 mm ring size
+- 45 mm ring size
+- 46 mm ring size
+- 47 mm ring size
+- 48 mm ring size
+- 49 mm ring size
+- 50 mm ring size
+- 51 mm ring size
+- 52 mm ring size
+- 53 mm ring size
+- 54 mm ring size
+- 55 mm ring size
+- 56 mm ring size
+- 57 mm ring size
+- 58 mm ring size
+- 59 mm ring size
+- 60 mm ring size
+- 61 mm ring size
+- 62 mm ring size
+- 63 mm ring size
+- 64 mm ring size
+- 65 mm ring size
+- 66 mm ring size
+- 67 mm ring size
+- 68 mm ring size
+- 69 mm ring size
+- 70 mm ring size
+
+### Bangle sizes
+
+- 2-0 bangle size in cm and inches
+- 2-2 bangle size in cm and inches
+- 2-4 bangle size in cm and inches
+- 2-6 bangle size in cm and inches
+- 2-8 bangle size in cm and inches
+- 2-10 bangle size in cm and inches
+- 2-12 bangle size in cm and inches
+- 2-14 bangle size in cm and inches
+- 3-0 bangle size in cm and inches
+- 3-2 bangle size in cm and inches
+- 3-4 bangle size in cm and inches
+
+### Measuring and fitting
+
+- Ring size from a string or paper strip
+- Ring size from a ring you own
+- Ring resizing cost estimator
+- Wide band size adjuster
+- Ring size for a large knuckle
+- Bangle size from your hand
+- Bangle size from a bangle you own
+- Ring size for swollen fingers
+
+[↑ Contents](#contents)
+
 ---
 
 # 🩺 Health and living
@@ -4280,6 +13281,1909 @@
 - Predators and prey
 - Shannon index calculator
 - Tree benefits calculator
+
+[↑ Contents](#contents)
+
+<a id="hair-colour"></a>
+
+## Hair colour (534)
+
+### Hair colour levels
+
+- Hair colour level 1: black
+- Hair colour level 2: darkest brown
+- Hair colour level 3: dark brown
+- Hair colour level 4: medium brown
+- Hair colour level 5: light brown
+- Hair colour level 6: dark blonde
+- Hair colour level 7: medium blonde
+- Hair colour level 8: light blonde
+- Hair colour level 9: very light blonde
+- Hair colour level 10: lightest blonde
+
+### Shade numbers
+
+- Hair colour 1.0 explained
+- Hair colour 1.1 explained
+- Hair colour 1.2 explained
+- Hair colour 1.3 explained
+- Hair colour 1.4 explained
+- Hair colour 1.5 explained
+- Hair colour 1.6 explained
+- Hair colour 1.7 explained
+- Hair colour 2.0 explained
+- Hair colour 2.1 explained
+- Hair colour 2.2 explained
+- Hair colour 2.3 explained
+- Hair colour 2.4 explained
+- Hair colour 2.5 explained
+- Hair colour 2.6 explained
+- Hair colour 2.7 explained
+- Hair colour 3.0 explained
+- Hair colour 3.1 explained
+- Hair colour 3.2 explained
+- Hair colour 3.3 explained
+- Hair colour 3.4 explained
+- Hair colour 3.5 explained
+- Hair colour 3.6 explained
+- Hair colour 3.7 explained
+- Hair colour 4.0 explained
+- Hair colour 4.1 explained
+- Hair colour 4.2 explained
+- Hair colour 4.3 explained
+- Hair colour 4.4 explained
+- Hair colour 4.5 explained
+- Hair colour 4.6 explained
+- Hair colour 4.7 explained
+- Hair colour 5.0 explained
+- Hair colour 5.1 explained
+- Hair colour 5.2 explained
+- Hair colour 5.3 explained
+- Hair colour 5.4 explained
+- Hair colour 5.5 explained
+- Hair colour 5.6 explained
+- Hair colour 5.7 explained
+- Hair colour 6.0 explained
+- Hair colour 6.1 explained
+- Hair colour 6.2 explained
+- Hair colour 6.3 explained
+- Hair colour 6.4 explained
+- Hair colour 6.5 explained
+- Hair colour 6.6 explained
+- Hair colour 6.7 explained
+- Hair colour 7.0 explained
+- Hair colour 7.1 explained
+- Hair colour 7.2 explained
+- Hair colour 7.3 explained
+- Hair colour 7.4 explained
+- Hair colour 7.5 explained
+- Hair colour 7.6 explained
+- Hair colour 7.7 explained
+- Hair colour 8.0 explained
+- Hair colour 8.1 explained
+- Hair colour 8.2 explained
+- Hair colour 8.3 explained
+- Hair colour 8.4 explained
+- Hair colour 8.5 explained
+- Hair colour 8.6 explained
+- Hair colour 8.7 explained
+- Hair colour 9.0 explained
+- Hair colour 9.1 explained
+- Hair colour 9.2 explained
+- Hair colour 9.3 explained
+- Hair colour 9.4 explained
+- Hair colour 9.5 explained
+- Hair colour 9.6 explained
+- Hair colour 9.7 explained
+- Hair colour 10.0 explained
+- Hair colour 10.1 explained
+- Hair colour 10.2 explained
+- Hair colour 10.3 explained
+- Hair colour 10.4 explained
+- Hair colour 10.5 explained
+- Hair colour 10.6 explained
+- Hair colour 10.7 explained
+
+### Shades with two tones
+
+- Hair colour 1.12 explained
+- Hair colour 1.13 explained
+- Hair colour 1.14 explained
+- Hair colour 1.15 explained
+- Hair colour 1.16 explained
+- Hair colour 1.17 explained
+- Hair colour 1.21 explained
+- Hair colour 1.23 explained
+- Hair colour 1.24 explained
+- Hair colour 1.25 explained
+- Hair colour 1.26 explained
+- Hair colour 1.27 explained
+- Hair colour 1.31 explained
+- Hair colour 1.32 explained
+- Hair colour 1.34 explained
+- Hair colour 1.35 explained
+- Hair colour 1.36 explained
+- Hair colour 1.37 explained
+- Hair colour 1.41 explained
+- Hair colour 1.42 explained
+- Hair colour 1.43 explained
+- Hair colour 1.45 explained
+- Hair colour 1.46 explained
+- Hair colour 1.47 explained
+- Hair colour 1.51 explained
+- Hair colour 1.52 explained
+- Hair colour 1.53 explained
+- Hair colour 1.54 explained
+- Hair colour 1.56 explained
+- Hair colour 1.57 explained
+- Hair colour 1.61 explained
+- Hair colour 1.62 explained
+- Hair colour 1.63 explained
+- Hair colour 1.64 explained
+- Hair colour 1.65 explained
+- Hair colour 1.67 explained
+- Hair colour 1.71 explained
+- Hair colour 1.72 explained
+- Hair colour 1.73 explained
+- Hair colour 1.74 explained
+- Hair colour 1.75 explained
+- Hair colour 1.76 explained
+- Hair colour 2.12 explained
+- Hair colour 2.13 explained
+- Hair colour 2.14 explained
+- Hair colour 2.15 explained
+- Hair colour 2.16 explained
+- Hair colour 2.17 explained
+- Hair colour 2.21 explained
+- Hair colour 2.23 explained
+- Hair colour 2.24 explained
+- Hair colour 2.25 explained
+- Hair colour 2.26 explained
+- Hair colour 2.27 explained
+- Hair colour 2.31 explained
+- Hair colour 2.32 explained
+- Hair colour 2.34 explained
+- Hair colour 2.35 explained
+- Hair colour 2.36 explained
+- Hair colour 2.37 explained
+- Hair colour 2.41 explained
+- Hair colour 2.42 explained
+- Hair colour 2.43 explained
+- Hair colour 2.45 explained
+- Hair colour 2.46 explained
+- Hair colour 2.47 explained
+- Hair colour 2.51 explained
+- Hair colour 2.52 explained
+- Hair colour 2.53 explained
+- Hair colour 2.54 explained
+- Hair colour 2.56 explained
+- Hair colour 2.57 explained
+- Hair colour 2.61 explained
+- Hair colour 2.62 explained
+- Hair colour 2.63 explained
+- Hair colour 2.64 explained
+- Hair colour 2.65 explained
+- Hair colour 2.67 explained
+- Hair colour 2.71 explained
+- Hair colour 2.72 explained
+- Hair colour 2.73 explained
+- Hair colour 2.74 explained
+- Hair colour 2.75 explained
+- Hair colour 2.76 explained
+- Hair colour 3.12 explained
+- Hair colour 3.13 explained
+- Hair colour 3.14 explained
+- Hair colour 3.15 explained
+- Hair colour 3.16 explained
+- Hair colour 3.17 explained
+- Hair colour 3.21 explained
+- Hair colour 3.23 explained
+- Hair colour 3.24 explained
+- Hair colour 3.25 explained
+- Hair colour 3.26 explained
+- Hair colour 3.27 explained
+- Hair colour 3.31 explained
+- Hair colour 3.32 explained
+- Hair colour 3.34 explained
+- Hair colour 3.35 explained
+- Hair colour 3.36 explained
+- Hair colour 3.37 explained
+- Hair colour 3.41 explained
+- Hair colour 3.42 explained
+- Hair colour 3.43 explained
+- Hair colour 3.45 explained
+- Hair colour 3.46 explained
+- Hair colour 3.47 explained
+- Hair colour 3.51 explained
+- Hair colour 3.52 explained
+- Hair colour 3.53 explained
+- Hair colour 3.54 explained
+- Hair colour 3.56 explained
+- Hair colour 3.57 explained
+- Hair colour 3.61 explained
+- Hair colour 3.62 explained
+- Hair colour 3.63 explained
+- Hair colour 3.64 explained
+- Hair colour 3.65 explained
+- Hair colour 3.67 explained
+- Hair colour 3.71 explained
+- Hair colour 3.72 explained
+- Hair colour 3.73 explained
+- Hair colour 3.74 explained
+- Hair colour 3.75 explained
+- Hair colour 3.76 explained
+- Hair colour 4.12 explained
+- Hair colour 4.13 explained
+- Hair colour 4.14 explained
+- Hair colour 4.15 explained
+- Hair colour 4.16 explained
+- Hair colour 4.17 explained
+- Hair colour 4.21 explained
+- Hair colour 4.23 explained
+- Hair colour 4.24 explained
+- Hair colour 4.25 explained
+- Hair colour 4.26 explained
+- Hair colour 4.27 explained
+- Hair colour 4.31 explained
+- Hair colour 4.32 explained
+- Hair colour 4.34 explained
+- Hair colour 4.35 explained
+- Hair colour 4.36 explained
+- Hair colour 4.37 explained
+- Hair colour 4.41 explained
+- Hair colour 4.42 explained
+- Hair colour 4.43 explained
+- Hair colour 4.45 explained
+- Hair colour 4.46 explained
+- Hair colour 4.47 explained
+- Hair colour 4.51 explained
+- Hair colour 4.52 explained
+- Hair colour 4.53 explained
+- Hair colour 4.54 explained
+- Hair colour 4.56 explained
+- Hair colour 4.57 explained
+- Hair colour 4.61 explained
+- Hair colour 4.62 explained
+- Hair colour 4.63 explained
+- Hair colour 4.64 explained
+- Hair colour 4.65 explained
+- Hair colour 4.67 explained
+- Hair colour 4.71 explained
+- Hair colour 4.72 explained
+- Hair colour 4.73 explained
+- Hair colour 4.74 explained
+- Hair colour 4.75 explained
+- Hair colour 4.76 explained
+- Hair colour 5.12 explained
+- Hair colour 5.13 explained
+- Hair colour 5.14 explained
+- Hair colour 5.15 explained
+- Hair colour 5.16 explained
+- Hair colour 5.17 explained
+- Hair colour 5.21 explained
+- Hair colour 5.23 explained
+- Hair colour 5.24 explained
+- Hair colour 5.25 explained
+- Hair colour 5.26 explained
+- Hair colour 5.27 explained
+- Hair colour 5.31 explained
+- Hair colour 5.32 explained
+- Hair colour 5.34 explained
+- Hair colour 5.35 explained
+- Hair colour 5.36 explained
+- Hair colour 5.37 explained
+- Hair colour 5.41 explained
+- Hair colour 5.42 explained
+- Hair colour 5.43 explained
+- Hair colour 5.45 explained
+- Hair colour 5.46 explained
+- Hair colour 5.47 explained
+- Hair colour 5.51 explained
+- Hair colour 5.52 explained
+- Hair colour 5.53 explained
+- Hair colour 5.54 explained
+- Hair colour 5.56 explained
+- Hair colour 5.57 explained
+- Hair colour 5.61 explained
+- Hair colour 5.62 explained
+- Hair colour 5.63 explained
+- Hair colour 5.64 explained
+- Hair colour 5.65 explained
+- Hair colour 5.67 explained
+- Hair colour 5.71 explained
+- Hair colour 5.72 explained
+- Hair colour 5.73 explained
+- Hair colour 5.74 explained
+- Hair colour 5.75 explained
+- Hair colour 5.76 explained
+- Hair colour 6.12 explained
+- Hair colour 6.13 explained
+- Hair colour 6.14 explained
+- Hair colour 6.15 explained
+- Hair colour 6.16 explained
+- Hair colour 6.17 explained
+- Hair colour 6.21 explained
+- Hair colour 6.23 explained
+- Hair colour 6.24 explained
+- Hair colour 6.25 explained
+- Hair colour 6.26 explained
+- Hair colour 6.27 explained
+- Hair colour 6.31 explained
+- Hair colour 6.32 explained
+- Hair colour 6.34 explained
+- Hair colour 6.35 explained
+- Hair colour 6.36 explained
+- Hair colour 6.37 explained
+- Hair colour 6.41 explained
+- Hair colour 6.42 explained
+- Hair colour 6.43 explained
+- Hair colour 6.45 explained
+- Hair colour 6.46 explained
+- Hair colour 6.47 explained
+- Hair colour 6.51 explained
+- Hair colour 6.52 explained
+- Hair colour 6.53 explained
+- Hair colour 6.54 explained
+- Hair colour 6.56 explained
+- Hair colour 6.57 explained
+- Hair colour 6.61 explained
+- Hair colour 6.62 explained
+- Hair colour 6.63 explained
+- Hair colour 6.64 explained
+- Hair colour 6.65 explained
+- Hair colour 6.67 explained
+- Hair colour 6.71 explained
+- Hair colour 6.72 explained
+- Hair colour 6.73 explained
+- Hair colour 6.74 explained
+- Hair colour 6.75 explained
+- Hair colour 6.76 explained
+- Hair colour 7.12 explained
+- Hair colour 7.13 explained
+- Hair colour 7.14 explained
+- Hair colour 7.15 explained
+- Hair colour 7.16 explained
+- Hair colour 7.17 explained
+- Hair colour 7.21 explained
+- Hair colour 7.23 explained
+- Hair colour 7.24 explained
+- Hair colour 7.25 explained
+- Hair colour 7.26 explained
+- Hair colour 7.27 explained
+- Hair colour 7.31 explained
+- Hair colour 7.32 explained
+- Hair colour 7.34 explained
+- Hair colour 7.35 explained
+- Hair colour 7.36 explained
+- Hair colour 7.37 explained
+- Hair colour 7.41 explained
+- Hair colour 7.42 explained
+- Hair colour 7.43 explained
+- Hair colour 7.45 explained
+- Hair colour 7.46 explained
+- Hair colour 7.47 explained
+- Hair colour 7.51 explained
+- Hair colour 7.52 explained
+- Hair colour 7.53 explained
+- Hair colour 7.54 explained
+- Hair colour 7.56 explained
+- Hair colour 7.57 explained
+- Hair colour 7.61 explained
+- Hair colour 7.62 explained
+- Hair colour 7.63 explained
+- Hair colour 7.64 explained
+- Hair colour 7.65 explained
+- Hair colour 7.67 explained
+- Hair colour 7.71 explained
+- Hair colour 7.72 explained
+- Hair colour 7.73 explained
+- Hair colour 7.74 explained
+- Hair colour 7.75 explained
+- Hair colour 7.76 explained
+- Hair colour 8.12 explained
+- Hair colour 8.13 explained
+- Hair colour 8.14 explained
+- Hair colour 8.15 explained
+- Hair colour 8.16 explained
+- Hair colour 8.17 explained
+- Hair colour 8.21 explained
+- Hair colour 8.23 explained
+- Hair colour 8.24 explained
+- Hair colour 8.25 explained
+- Hair colour 8.26 explained
+- Hair colour 8.27 explained
+- Hair colour 8.31 explained
+- Hair colour 8.32 explained
+- Hair colour 8.34 explained
+- Hair colour 8.35 explained
+- Hair colour 8.36 explained
+- Hair colour 8.37 explained
+- Hair colour 8.41 explained
+- Hair colour 8.42 explained
+- Hair colour 8.43 explained
+- Hair colour 8.45 explained
+- Hair colour 8.46 explained
+- Hair colour 8.47 explained
+- Hair colour 8.51 explained
+- Hair colour 8.52 explained
+- Hair colour 8.53 explained
+- Hair colour 8.54 explained
+- Hair colour 8.56 explained
+- Hair colour 8.57 explained
+- Hair colour 8.61 explained
+- Hair colour 8.62 explained
+- Hair colour 8.63 explained
+- Hair colour 8.64 explained
+- Hair colour 8.65 explained
+- Hair colour 8.67 explained
+- Hair colour 8.71 explained
+- Hair colour 8.72 explained
+- Hair colour 8.73 explained
+- Hair colour 8.74 explained
+- Hair colour 8.75 explained
+- Hair colour 8.76 explained
+- Hair colour 9.12 explained
+- Hair colour 9.13 explained
+- Hair colour 9.14 explained
+- Hair colour 9.15 explained
+- Hair colour 9.16 explained
+- Hair colour 9.17 explained
+- Hair colour 9.21 explained
+- Hair colour 9.23 explained
+- Hair colour 9.24 explained
+- Hair colour 9.25 explained
+- Hair colour 9.26 explained
+- Hair colour 9.27 explained
+- Hair colour 9.31 explained
+- Hair colour 9.32 explained
+- Hair colour 9.34 explained
+- Hair colour 9.35 explained
+- Hair colour 9.36 explained
+- Hair colour 9.37 explained
+- Hair colour 9.41 explained
+- Hair colour 9.42 explained
+- Hair colour 9.43 explained
+- Hair colour 9.45 explained
+- Hair colour 9.46 explained
+- Hair colour 9.47 explained
+- Hair colour 9.51 explained
+- Hair colour 9.52 explained
+- Hair colour 9.53 explained
+- Hair colour 9.54 explained
+- Hair colour 9.56 explained
+- Hair colour 9.57 explained
+- Hair colour 9.61 explained
+- Hair colour 9.62 explained
+- Hair colour 9.63 explained
+- Hair colour 9.64 explained
+- Hair colour 9.65 explained
+- Hair colour 9.67 explained
+- Hair colour 9.71 explained
+- Hair colour 9.72 explained
+- Hair colour 9.73 explained
+- Hair colour 9.74 explained
+- Hair colour 9.75 explained
+- Hair colour 9.76 explained
+- Hair colour 10.12 explained
+- Hair colour 10.13 explained
+- Hair colour 10.14 explained
+- Hair colour 10.15 explained
+- Hair colour 10.16 explained
+- Hair colour 10.17 explained
+- Hair colour 10.21 explained
+- Hair colour 10.23 explained
+- Hair colour 10.24 explained
+- Hair colour 10.25 explained
+- Hair colour 10.26 explained
+- Hair colour 10.27 explained
+- Hair colour 10.31 explained
+- Hair colour 10.32 explained
+- Hair colour 10.34 explained
+- Hair colour 10.35 explained
+- Hair colour 10.36 explained
+- Hair colour 10.37 explained
+- Hair colour 10.41 explained
+- Hair colour 10.42 explained
+- Hair colour 10.43 explained
+- Hair colour 10.45 explained
+- Hair colour 10.46 explained
+- Hair colour 10.47 explained
+- Hair colour 10.51 explained
+- Hair colour 10.52 explained
+- Hair colour 10.53 explained
+- Hair colour 10.54 explained
+- Hair colour 10.56 explained
+- Hair colour 10.57 explained
+- Hair colour 10.61 explained
+- Hair colour 10.62 explained
+- Hair colour 10.63 explained
+- Hair colour 10.64 explained
+- Hair colour 10.65 explained
+- Hair colour 10.67 explained
+- Hair colour 10.71 explained
+- Hair colour 10.72 explained
+- Hair colour 10.73 explained
+- Hair colour 10.74 explained
+- Hair colour 10.75 explained
+- Hair colour 10.76 explained
+
+### Developer
+
+- 10 volume developer guide
+- 20 volume developer guide
+- 30 volume developer guide
+- 40 volume developer guide
+- 5 volume developer guide
+
+### Hair tools
+
+- Developer volume mixer
+- Hair colour formula calculator
+- Grey coverage mix calculator
+- Hair lift level calculator
+- Toner shade chooser
+- Bleach and developer mixer
+- Henna paste mixer
+- Indigo and henna mixer
+- Keratin treatment amount
+- Bond builder mixer
+- Hair porosity test guide
+- Hair wash day planner
+- Curl type finder
+- Hair density checker
+- Protein and moisture balance
+- Scalp oiling amount
+- Hair mask recipe mixer
+- Hair extension weight guide
+- Hair colour fade timer
+
+[↑ Contents](#contents)
+
+<a id="skincare"></a>
+
+## Skincare (39)
+
+### Active ingredients
+
+- Vitamin C (L-ascorbic acid) guide
+- Niacinamide guide
+- Retinol guide
+- Retinaldehyde guide
+- Tretinoin guide
+- Adapalene guide
+- Salicylic acid (BHA) guide
+- Glycolic acid (AHA) guide
+- Lactic acid (AHA) guide
+- Mandelic acid guide
+- Azelaic acid guide
+- Benzoyl peroxide guide
+- Hyaluronic acid guide
+- Ceramides guide
+- Peptides guide
+- Alpha arbutin guide
+- Kojic acid guide
+- Tranexamic acid guide
+- Zinc oxide (sunscreen) guide
+- Squalane guide
+- Panthenol guide
+- Centella (cica) guide
+- Urea guide
+- Glycerin guide
+
+### Skin tools
+
+- Skin type finder
+- Skincare routine order
+- Sunscreen reapply timer
+- Sunscreen amount calculator
+- Patch test planner
+- Acid layering checker
+- Pregnancy-safe skincare checker
+- Skin undertone finder
+- Foundation shade matcher
+- Colour season analysis
+- Product shelf life tracker
+- Moisturiser amount guide
+- Water for skin calculator
+- Sheet mask timer
+- Double cleanse planner
+
+[↑ Contents](#contents)
+
+<a id="beauty"></a>
+
+## Beauty and dressing (29)
+
+### Nail sizes
+
+- Press-on nail size 0
+- Press-on nail size 1
+- Press-on nail size 2
+- Press-on nail size 3
+- Press-on nail size 4
+- Press-on nail size 5
+- Press-on nail size 6
+- Press-on nail size 7
+- Press-on nail size 8
+- Press-on nail size 9
+- Press-on nail size 10
+
+### Beauty and dressing
+
+- Nail size finder
+- Nail polish coverage
+- Gel curing timer
+- Perfume strength guide
+- Perfume layering planner
+- Makeup expiry tracker
+- Eyebrow mapping tool
+- Lash extension length guide
+- Lip shape and liner guide
+- Hair removal timing planner
+- Bridal beauty timeline
+- Mehendi drying and darkness timer
+- Saree pleat calculator
+- Dupatta and stole length guide
+- Jewellery for your neckline
+- Heel height comfort guide
+- Body shape finder
+- Capsule wardrobe planner
+
+[↑ Contents](#contents)
+
+<a id="shoe-sizes"></a>
+
+## Shoe sizes (374)
+
+### Shoe size converters
+
+- UK to US men shoe size
+- UK to US women shoe size
+- UK to EU shoe size
+- UK to Japan (cm) shoe size
+- UK to Mexico shoe size
+- UK to Australia men shoe size
+- UK to Brazil shoe size
+- UK to India shoe size
+- US men to UK shoe size
+- US men to US women shoe size
+- US men to EU shoe size
+- US men to Japan (cm) shoe size
+- US men to Mexico shoe size
+- US men to Australia men shoe size
+- US men to Brazil shoe size
+- US men to India shoe size
+- US women to UK shoe size
+- US women to US men shoe size
+- US women to EU shoe size
+- US women to Japan (cm) shoe size
+- US women to Mexico shoe size
+- US women to Australia men shoe size
+- US women to Brazil shoe size
+- US women to India shoe size
+- EU to UK shoe size
+- EU to US men shoe size
+- EU to US women shoe size
+- EU to Japan (cm) shoe size
+- EU to Mexico shoe size
+- EU to Australia men shoe size
+- EU to Brazil shoe size
+- EU to India shoe size
+- Japan (cm) to UK shoe size
+- Japan (cm) to US men shoe size
+- Japan (cm) to US women shoe size
+- Japan (cm) to EU shoe size
+- Japan (cm) to Mexico shoe size
+- Japan (cm) to Australia men shoe size
+- Japan (cm) to Brazil shoe size
+- Japan (cm) to India shoe size
+- Mexico to UK shoe size
+- Mexico to US men shoe size
+- Mexico to US women shoe size
+- Mexico to EU shoe size
+- Mexico to Japan (cm) shoe size
+- Mexico to Australia men shoe size
+- Mexico to Brazil shoe size
+- Mexico to India shoe size
+- Australia men to UK shoe size
+- Australia men to US men shoe size
+- Australia men to US women shoe size
+- Australia men to EU shoe size
+- Australia men to Japan (cm) shoe size
+- Australia men to Mexico shoe size
+- Australia men to Brazil shoe size
+- Australia men to India shoe size
+- Brazil to UK shoe size
+- Brazil to US men shoe size
+- Brazil to US women shoe size
+- Brazil to EU shoe size
+- Brazil to Japan (cm) shoe size
+- Brazil to Mexico shoe size
+- Brazil to Australia men shoe size
+- Brazil to India shoe size
+- India to UK shoe size
+- India to US men shoe size
+- India to US women shoe size
+- India to EU shoe size
+- India to Japan (cm) shoe size
+- India to Mexico shoe size
+- India to Australia men shoe size
+- India to Brazil shoe size
+
+### One size in every country
+
+- UK shoe size 1
+- UK shoe size 1.5
+- UK shoe size 2
+- UK shoe size 2.5
+- UK shoe size 3
+- UK shoe size 3.5
+- UK shoe size 4
+- UK shoe size 4.5
+- UK shoe size 5
+- UK shoe size 5.5
+- UK shoe size 6
+- UK shoe size 6.5
+- UK shoe size 7
+- UK shoe size 7.5
+- UK shoe size 8
+- UK shoe size 8.5
+- UK shoe size 9
+- UK shoe size 9.5
+- UK shoe size 10
+- UK shoe size 10.5
+- UK shoe size 11
+- UK shoe size 11.5
+- UK shoe size 12
+- UK shoe size 12.5
+- UK shoe size 13
+- UK shoe size 13.5
+- UK shoe size 14
+- UK shoe size 14.5
+- UK shoe size 15
+- US men shoe size 2
+- US men shoe size 2.5
+- US men shoe size 3
+- US men shoe size 3.5
+- US men shoe size 4
+- US men shoe size 4.5
+- US men shoe size 5
+- US men shoe size 5.5
+- US men shoe size 6
+- US men shoe size 6.5
+- US men shoe size 7
+- US men shoe size 7.5
+- US men shoe size 8
+- US men shoe size 8.5
+- US men shoe size 9
+- US men shoe size 9.5
+- US men shoe size 10
+- US men shoe size 10.5
+- US men shoe size 11
+- US men shoe size 11.5
+- US men shoe size 12
+- US men shoe size 12.5
+- US men shoe size 13
+- US men shoe size 13.5
+- US men shoe size 14
+- US men shoe size 14.5
+- US men shoe size 15
+- US men shoe size 15.5
+- US men shoe size 16
+- US women shoe size 4
+- US women shoe size 4.5
+- US women shoe size 5
+- US women shoe size 5.5
+- US women shoe size 6
+- US women shoe size 6.5
+- US women shoe size 7
+- US women shoe size 7.5
+- US women shoe size 8
+- US women shoe size 8.5
+- US women shoe size 9
+- US women shoe size 9.5
+- US women shoe size 10
+- US women shoe size 10.5
+- US women shoe size 11
+- US women shoe size 11.5
+- US women shoe size 12
+- US women shoe size 12.5
+- US women shoe size 13
+- EU shoe size 33
+- EU shoe size 33.5
+- EU shoe size 34
+- EU shoe size 34.5
+- EU shoe size 35
+- EU shoe size 35.5
+- EU shoe size 36
+- EU shoe size 36.5
+- EU shoe size 37
+- EU shoe size 37.5
+- EU shoe size 38
+- EU shoe size 38.5
+- EU shoe size 39
+- EU shoe size 39.5
+- EU shoe size 40
+- EU shoe size 40.5
+- EU shoe size 41
+- EU shoe size 41.5
+- EU shoe size 42
+- EU shoe size 42.5
+- EU shoe size 43
+- EU shoe size 43.5
+- EU shoe size 44
+- EU shoe size 44.5
+- EU shoe size 45
+- EU shoe size 45.5
+- EU shoe size 46
+- EU shoe size 46.5
+- EU shoe size 47
+- EU shoe size 47.5
+- EU shoe size 48
+- EU shoe size 48.5
+- EU shoe size 49
+- EU shoe size 49.5
+- EU shoe size 50
+- Japan (cm) shoe size 20
+- Japan (cm) shoe size 20.5
+- Japan (cm) shoe size 21
+- Japan (cm) shoe size 21.5
+- Japan (cm) shoe size 22
+- Japan (cm) shoe size 22.5
+- Japan (cm) shoe size 23
+- Japan (cm) shoe size 23.5
+- Japan (cm) shoe size 24
+- Japan (cm) shoe size 24.5
+- Japan (cm) shoe size 25
+- Japan (cm) shoe size 25.5
+- Japan (cm) shoe size 26
+- Japan (cm) shoe size 26.5
+- Japan (cm) shoe size 27
+- Japan (cm) shoe size 27.5
+- Japan (cm) shoe size 28
+- Japan (cm) shoe size 28.5
+- Japan (cm) shoe size 29
+- Japan (cm) shoe size 29.5
+- Japan (cm) shoe size 30
+- Japan (cm) shoe size 30.5
+- Japan (cm) shoe size 31
+- Japan (cm) shoe size 31.5
+- Japan (cm) shoe size 32
+- India shoe size 1
+- India shoe size 1.5
+- India shoe size 2
+- India shoe size 2.5
+- India shoe size 3
+- India shoe size 3.5
+- India shoe size 4
+- India shoe size 4.5
+- India shoe size 5
+- India shoe size 5.5
+- India shoe size 6
+- India shoe size 6.5
+- India shoe size 7
+- India shoe size 7.5
+- India shoe size 8
+- India shoe size 8.5
+- India shoe size 9
+- India shoe size 9.5
+- India shoe size 10
+- India shoe size 10.5
+- India shoe size 11
+- India shoe size 11.5
+- India shoe size 12
+- India shoe size 12.5
+- India shoe size 13
+- India shoe size 13.5
+- India shoe size 14
+- India shoe size 14.5
+- India shoe size 15
+
+### Children's shoe sizes
+
+- Kids UK shoe size 0
+- Kids UK shoe size 0.5
+- Kids UK shoe size 1
+- Kids UK shoe size 1.5
+- Kids UK shoe size 2
+- Kids UK shoe size 2.5
+- Kids UK shoe size 3
+- Kids UK shoe size 3.5
+- Kids UK shoe size 4
+- Kids UK shoe size 4.5
+- Kids UK shoe size 5
+- Kids UK shoe size 5.5
+- Kids UK shoe size 6
+- Kids UK shoe size 6.5
+- Kids UK shoe size 7
+- Kids UK shoe size 7.5
+- Kids UK shoe size 8
+- Kids UK shoe size 8.5
+- Kids UK shoe size 9
+- Kids UK shoe size 9.5
+- Kids UK shoe size 10
+- Kids UK shoe size 10.5
+- Kids UK shoe size 11
+- Kids UK shoe size 11.5
+- Kids UK shoe size 12
+- Kids UK shoe size 12.5
+- Kids UK shoe size 13
+- Kids US men shoe size 1
+- Kids US men shoe size 1.5
+- Kids US men shoe size 2
+- Kids US men shoe size 2.5
+- Kids US men shoe size 3
+- Kids US men shoe size 3.5
+- Kids US men shoe size 4
+- Kids US men shoe size 4.5
+- Kids US men shoe size 5
+- Kids US men shoe size 5.5
+- Kids US men shoe size 6
+- Kids US men shoe size 6.5
+- Kids US men shoe size 7
+- Kids US men shoe size 7.5
+- Kids US men shoe size 8
+- Kids US men shoe size 8.5
+- Kids US men shoe size 9
+- Kids US men shoe size 9.5
+- Kids US men shoe size 10
+- Kids US men shoe size 10.5
+- Kids US men shoe size 11
+- Kids US men shoe size 11.5
+- Kids US men shoe size 12
+- Kids US men shoe size 12.5
+- Kids US men shoe size 13
+- Kids EU shoe size 16
+- Kids EU shoe size 17
+- Kids EU shoe size 18
+- Kids EU shoe size 19
+- Kids EU shoe size 20
+- Kids EU shoe size 21
+- Kids EU shoe size 22
+- Kids EU shoe size 23
+- Kids EU shoe size 24
+- Kids EU shoe size 25
+- Kids EU shoe size 26
+- Kids EU shoe size 27
+- Kids EU shoe size 28
+- Kids EU shoe size 29
+- Kids EU shoe size 30
+- Kids EU shoe size 31
+- Kids EU shoe size 32
+- Kids Japan (cm) shoe size 9
+- Kids Japan (cm) shoe size 9.5
+- Kids Japan (cm) shoe size 10
+- Kids Japan (cm) shoe size 10.5
+- Kids Japan (cm) shoe size 11
+- Kids Japan (cm) shoe size 11.5
+- Kids Japan (cm) shoe size 12
+- Kids Japan (cm) shoe size 12.5
+- Kids Japan (cm) shoe size 13
+- Kids Japan (cm) shoe size 13.5
+- Kids Japan (cm) shoe size 14
+- Kids Japan (cm) shoe size 14.5
+- Kids Japan (cm) shoe size 15
+- Kids Japan (cm) shoe size 15.5
+- Kids Japan (cm) shoe size 16
+- Kids Japan (cm) shoe size 16.5
+- Kids Japan (cm) shoe size 17
+- Kids Japan (cm) shoe size 17.5
+- Kids Japan (cm) shoe size 18
+- Kids Japan (cm) shoe size 18.5
+- Kids Japan (cm) shoe size 19
+- Kids Japan (cm) shoe size 19.5
+- Kids Japan (cm) shoe size 20
+
+### Brazilian and Mexican sizes
+
+- Brazil shoe size 33
+- Brazil shoe size 34
+- Brazil shoe size 35
+- Brazil shoe size 36
+- Brazil shoe size 37
+- Brazil shoe size 38
+- Brazil shoe size 39
+- Brazil shoe size 40
+- Brazil shoe size 41
+- Brazil shoe size 42
+- Brazil shoe size 43
+- Brazil shoe size 44
+- Brazil shoe size 45
+- Mexico shoe size 21
+- Mexico shoe size 21.5
+- Mexico shoe size 22
+- Mexico shoe size 22.5
+- Mexico shoe size 23
+- Mexico shoe size 23.5
+- Mexico shoe size 24
+- Mexico shoe size 24.5
+- Mexico shoe size 25
+- Mexico shoe size 25.5
+- Mexico shoe size 26
+- Mexico shoe size 26.5
+- Mexico shoe size 27
+- Mexico shoe size 27.5
+- Mexico shoe size 28
+- Mexico shoe size 28.5
+- Mexico shoe size 29
+- Mexico shoe size 29.5
+- Mexico shoe size 30
+- Mexico shoe size 30.5
+- Mexico shoe size 31
+
+### Shoe widths
+
+- Shoe width AAA explained
+- Shoe width AA explained
+- Shoe width A explained
+- Shoe width B explained
+- Shoe width C explained
+- Shoe width D explained
+- Shoe width E explained
+- Shoe width EE explained
+- Shoe width EEE explained
+- Shoe width EEEE explained
+
+[↑ Contents](#contents)
+
+<a id="size-charts"></a>
+
+## Clothing size charts (193)
+
+### Women's sizes
+
+- US dress size 0 measurements
+- UK dress size 2 measurements
+- EU dress size 30 measurements
+- Italy dress size 34 measurements
+- France dress size 32 measurements
+- India dress size 30 measurements
+- US dress size 2 measurements
+- UK dress size 4 measurements
+- EU dress size 32 measurements
+- Italy dress size 36 measurements
+- France dress size 34 measurements
+- India dress size 32 measurements
+- US dress size 4 measurements
+- UK dress size 6 measurements
+- EU dress size 34 measurements
+- Italy dress size 38 measurements
+- France dress size 36 measurements
+- India dress size 34 measurements
+- US dress size 6 measurements
+- UK dress size 8 measurements
+- EU dress size 36 measurements
+- Italy dress size 40 measurements
+- France dress size 38 measurements
+- India dress size 36 measurements
+- US dress size 8 measurements
+- UK dress size 10 measurements
+- EU dress size 38 measurements
+- Italy dress size 42 measurements
+- France dress size 40 measurements
+- India dress size 38 measurements
+- US dress size 10 measurements
+- UK dress size 12 measurements
+- EU dress size 40 measurements
+- Italy dress size 44 measurements
+- France dress size 42 measurements
+- India dress size 40 measurements
+- US dress size 12 measurements
+- UK dress size 14 measurements
+- EU dress size 42 measurements
+- Italy dress size 46 measurements
+- France dress size 44 measurements
+- India dress size 42 measurements
+- US dress size 14 measurements
+- UK dress size 16 measurements
+- EU dress size 44 measurements
+- Italy dress size 48 measurements
+- France dress size 46 measurements
+- India dress size 44 measurements
+- US dress size 16 measurements
+- UK dress size 18 measurements
+- EU dress size 46 measurements
+- Italy dress size 50 measurements
+- France dress size 48 measurements
+- India dress size 46 measurements
+- US dress size 18 measurements
+- UK dress size 20 measurements
+- EU dress size 48 measurements
+- Italy dress size 52 measurements
+- France dress size 50 measurements
+- India dress size 48 measurements
+- US dress size 20 measurements
+- UK dress size 22 measurements
+- EU dress size 50 measurements
+- Italy dress size 54 measurements
+- France dress size 52 measurements
+- India dress size 50 measurements
+- US dress size 22 measurements
+- UK dress size 24 measurements
+- EU dress size 52 measurements
+- Italy dress size 56 measurements
+- France dress size 54 measurements
+- India dress size 52 measurements
+- US dress size 24 measurements
+- UK dress size 26 measurements
+- EU dress size 54 measurements
+- Italy dress size 58 measurements
+- France dress size 56 measurements
+- India dress size 54 measurements
+
+### European sizes
+
+- EU size 32 in US
+- EU size 32 in UK
+- EU size 32 in Italy
+- EU size 32 in France
+- EU size 32 in India
+- EU size 34 in US
+- EU size 34 in UK
+- EU size 34 in Italy
+- EU size 34 in France
+- EU size 34 in India
+- EU size 36 in US
+- EU size 36 in UK
+- EU size 36 in Italy
+- EU size 36 in France
+- EU size 36 in India
+- EU size 38 in US
+- EU size 38 in UK
+- EU size 38 in Italy
+- EU size 38 in France
+- EU size 38 in India
+- EU size 40 in US
+- EU size 40 in UK
+- EU size 40 in Italy
+- EU size 40 in France
+- EU size 40 in India
+- EU size 42 in US
+- EU size 42 in UK
+- EU size 42 in Italy
+- EU size 42 in France
+- EU size 42 in India
+- EU size 44 in US
+- EU size 44 in UK
+- EU size 44 in Italy
+- EU size 44 in France
+- EU size 44 in India
+- EU size 46 in US
+- EU size 46 in UK
+- EU size 46 in Italy
+- EU size 46 in France
+- EU size 46 in India
+- EU size 48 in US
+- EU size 48 in UK
+- EU size 48 in Italy
+- EU size 48 in France
+- EU size 48 in India
+- EU size 50 in US
+- EU size 50 in UK
+- EU size 50 in Italy
+- EU size 50 in France
+- EU size 50 in India
+- EU size 52 in US
+- EU size 52 in UK
+- EU size 52 in Italy
+- EU size 52 in France
+- EU size 52 in India
+- EU size 54 in US
+- EU size 54 in UK
+- EU size 54 in Italy
+- EU size 54 in France
+- EU size 54 in India
+- EU size 56 in US
+- EU size 56 in UK
+- EU size 56 in Italy
+- EU size 56 in France
+- EU size 56 in India
+- EU size 58 in US
+- EU size 58 in UK
+- EU size 58 in Italy
+- EU size 58 in France
+- EU size 58 in India
+
+### Men's sizes
+
+- Men's shirt size 13.5 inch collar
+- Men's shirt size 14 inch collar
+- Men's shirt size 14.5 inch collar
+- Men's shirt size 15 inch collar
+- Men's shirt size 15.5 inch collar
+- Men's shirt size 16 inch collar
+- Men's shirt size 16.5 inch collar
+- Men's shirt size 17 inch collar
+- Men's shirt size 17.5 inch collar
+- Men's shirt size 18 inch collar
+- Men's shirt size 18.5 inch collar
+- Men's shirt size 19 inch collar
+
+### Children's sizes
+
+- Kids clothes size for 0-3 months
+- Kids clothes size for 3-6 months
+- Kids clothes size for 6-9 months
+- Kids clothes size for 9-12 months
+- Kids clothes size for 12-18 months
+- Kids clothes size for 18-24 months
+- Kids clothes size for 2-3 years
+- Kids clothes size for 3-4 years
+- Kids clothes size for 4-5 years
+- Kids clothes size for 5-6 years
+- Kids clothes size for 6-7 years
+- Kids clothes size for 7-8 years
+- Kids clothes size for 8-9 years
+- Kids clothes size for 9-10 years
+- Kids clothes size for 10-11 years
+- Kids clothes size for 11-12 years
+- Kids clothes size for 12-13 years
+- Kids clothes size for 13-14 years
+
+### Size charts
+
+- Dresses size chart
+- Tops and blouses size chart
+- Jeans (women) size chart
+- Skirts size chart
+- Coats and jackets (women) size chart
+- Shirts (men) size chart
+- Trousers (men) size chart
+- Suits and blazers (men) size chart
+- T-shirts size chart
+- Baby clothes size chart
+- Socks size chart
+- Gloves size chart
+- Hats and caps size chart
+- Rings size chart
+- Belts size chart
+
+[↑ Contents](#contents)
+
+<a id="bra-sizes"></a>
+
+## Bra sizes (579)
+
+### Band and cup
+
+- 28AA bra size
+- 28A bra size
+- 28B bra size
+- 28C bra size
+- 28D bra size
+- 28DD bra size
+- 28E bra size
+- 28F bra size
+- 28FF bra size
+- 28G bra size
+- 28GG bra size
+- 28H bra size
+- 28HH bra size
+- 28J bra size
+- 30AA bra size
+- 30A bra size
+- 30B bra size
+- 30C bra size
+- 30D bra size
+- 30DD bra size
+- 30E bra size
+- 30F bra size
+- 30FF bra size
+- 30G bra size
+- 30GG bra size
+- 30H bra size
+- 30HH bra size
+- 30J bra size
+- 32AA bra size
+- 32A bra size
+- 32B bra size
+- 32C bra size
+- 32D bra size
+- 32DD bra size
+- 32E bra size
+- 32F bra size
+- 32FF bra size
+- 32G bra size
+- 32GG bra size
+- 32H bra size
+- 32HH bra size
+- 32J bra size
+- 34AA bra size
+- 34A bra size
+- 34B bra size
+- 34C bra size
+- 34D bra size
+- 34DD bra size
+- 34E bra size
+- 34F bra size
+- 34FF bra size
+- 34G bra size
+- 34GG bra size
+- 34H bra size
+- 34HH bra size
+- 34J bra size
+- 36AA bra size
+- 36A bra size
+- 36B bra size
+- 36C bra size
+- 36D bra size
+- 36DD bra size
+- 36E bra size
+- 36F bra size
+- 36FF bra size
+- 36G bra size
+- 36GG bra size
+- 36H bra size
+- 36HH bra size
+- 36J bra size
+- 38AA bra size
+- 38A bra size
+- 38B bra size
+- 38C bra size
+- 38D bra size
+- 38DD bra size
+- 38E bra size
+- 38F bra size
+- 38FF bra size
+- 38G bra size
+- 38GG bra size
+- 38H bra size
+- 38HH bra size
+- 38J bra size
+- 40AA bra size
+- 40A bra size
+- 40B bra size
+- 40C bra size
+- 40D bra size
+- 40DD bra size
+- 40E bra size
+- 40F bra size
+- 40FF bra size
+- 40G bra size
+- 40GG bra size
+- 40H bra size
+- 40HH bra size
+- 40J bra size
+- 42AA bra size
+- 42A bra size
+- 42B bra size
+- 42C bra size
+- 42D bra size
+- 42DD bra size
+- 42E bra size
+- 42F bra size
+- 42FF bra size
+- 42G bra size
+- 42GG bra size
+- 42H bra size
+- 42HH bra size
+- 42J bra size
+- 44AA bra size
+- 44A bra size
+- 44B bra size
+- 44C bra size
+- 44D bra size
+- 44DD bra size
+- 44E bra size
+- 44F bra size
+- 44FF bra size
+- 44G bra size
+- 44GG bra size
+- 44H bra size
+- 44HH bra size
+- 44J bra size
+- 46AA bra size
+- 46A bra size
+- 46B bra size
+- 46C bra size
+- 46D bra size
+- 46DD bra size
+- 46E bra size
+- 46F bra size
+- 46FF bra size
+- 46G bra size
+- 46GG bra size
+- 46H bra size
+- 46HH bra size
+- 46J bra size
+- 48AA bra size
+- 48A bra size
+- 48B bra size
+- 48C bra size
+- 48D bra size
+- 48DD bra size
+- 48E bra size
+- 48F bra size
+- 48FF bra size
+- 48G bra size
+- 48GG bra size
+- 48H bra size
+- 48HH bra size
+- 48J bra size
+
+### European sizes
+
+- European bra size 60AA
+- European bra size 60A
+- European bra size 60B
+- European bra size 60C
+- European bra size 60D
+- European bra size 60E
+- European bra size 60F
+- European bra size 60G
+- European bra size 60H
+- European bra size 60I
+- European bra size 60J
+- European bra size 60K
+- European bra size 60L
+- European bra size 60M
+- European bra size 65AA
+- European bra size 65A
+- European bra size 65B
+- European bra size 65C
+- European bra size 65D
+- European bra size 65E
+- European bra size 65F
+- European bra size 65G
+- European bra size 65H
+- European bra size 65I
+- European bra size 65J
+- European bra size 65K
+- European bra size 65L
+- European bra size 65M
+- European bra size 70AA
+- European bra size 70A
+- European bra size 70B
+- European bra size 70C
+- European bra size 70D
+- European bra size 70E
+- European bra size 70F
+- European bra size 70G
+- European bra size 70H
+- European bra size 70I
+- European bra size 70J
+- European bra size 70K
+- European bra size 70L
+- European bra size 70M
+- European bra size 75AA
+- European bra size 75A
+- European bra size 75B
+- European bra size 75C
+- European bra size 75D
+- European bra size 75E
+- European bra size 75F
+- European bra size 75G
+- European bra size 75H
+- European bra size 75I
+- European bra size 75J
+- European bra size 75K
+- European bra size 75L
+- European bra size 75M
+- European bra size 80AA
+- European bra size 80A
+- European bra size 80B
+- European bra size 80C
+- European bra size 80D
+- European bra size 80E
+- European bra size 80F
+- European bra size 80G
+- European bra size 80H
+- European bra size 80I
+- European bra size 80J
+- European bra size 80K
+- European bra size 80L
+- European bra size 80M
+- European bra size 85AA
+- European bra size 85A
+- European bra size 85B
+- European bra size 85C
+- European bra size 85D
+- European bra size 85E
+- European bra size 85F
+- European bra size 85G
+- European bra size 85H
+- European bra size 85I
+- European bra size 85J
+- European bra size 85K
+- European bra size 85L
+- European bra size 85M
+- European bra size 90AA
+- European bra size 90A
+- European bra size 90B
+- European bra size 90C
+- European bra size 90D
+- European bra size 90E
+- European bra size 90F
+- European bra size 90G
+- European bra size 90H
+- European bra size 90I
+- European bra size 90J
+- European bra size 90K
+- European bra size 90L
+- European bra size 90M
+- European bra size 95AA
+- European bra size 95A
+- European bra size 95B
+- European bra size 95C
+- European bra size 95D
+- European bra size 95E
+- European bra size 95F
+- European bra size 95G
+- European bra size 95H
+- European bra size 95I
+- European bra size 95J
+- European bra size 95K
+- European bra size 95L
+- European bra size 95M
+- European bra size 100AA
+- European bra size 100A
+- European bra size 100B
+- European bra size 100C
+- European bra size 100D
+- European bra size 100E
+- European bra size 100F
+- European bra size 100G
+- European bra size 100H
+- European bra size 100I
+- European bra size 100J
+- European bra size 100K
+- European bra size 100L
+- European bra size 100M
+- European bra size 105AA
+- European bra size 105A
+- European bra size 105B
+- European bra size 105C
+- European bra size 105D
+- European bra size 105E
+- European bra size 105F
+- European bra size 105G
+- European bra size 105H
+- European bra size 105I
+- European bra size 105J
+- European bra size 105K
+- European bra size 105L
+- European bra size 105M
+
+### French sizes
+
+- French bra size 75AA
+- French bra size 75A
+- French bra size 75B
+- French bra size 75C
+- French bra size 75D
+- French bra size 75E
+- French bra size 75F
+- French bra size 75G
+- French bra size 75H
+- French bra size 75I
+- French bra size 75J
+- French bra size 75K
+- French bra size 75L
+- French bra size 75M
+- French bra size 80AA
+- French bra size 80A
+- French bra size 80B
+- French bra size 80C
+- French bra size 80D
+- French bra size 80E
+- French bra size 80F
+- French bra size 80G
+- French bra size 80H
+- French bra size 80I
+- French bra size 80J
+- French bra size 80K
+- French bra size 80L
+- French bra size 80M
+- French bra size 85AA
+- French bra size 85A
+- French bra size 85B
+- French bra size 85C
+- French bra size 85D
+- French bra size 85E
+- French bra size 85F
+- French bra size 85G
+- French bra size 85H
+- French bra size 85I
+- French bra size 85J
+- French bra size 85K
+- French bra size 85L
+- French bra size 85M
+- French bra size 90AA
+- French bra size 90A
+- French bra size 90B
+- French bra size 90C
+- French bra size 90D
+- French bra size 90E
+- French bra size 90F
+- French bra size 90G
+- French bra size 90H
+- French bra size 90I
+- French bra size 90J
+- French bra size 90K
+- French bra size 90L
+- French bra size 90M
+- French bra size 95AA
+- French bra size 95A
+- French bra size 95B
+- French bra size 95C
+- French bra size 95D
+- French bra size 95E
+- French bra size 95F
+- French bra size 95G
+- French bra size 95H
+- French bra size 95I
+- French bra size 95J
+- French bra size 95K
+- French bra size 95L
+- French bra size 95M
+- French bra size 100AA
+- French bra size 100A
+- French bra size 100B
+- French bra size 100C
+- French bra size 100D
+- French bra size 100E
+- French bra size 100F
+- French bra size 100G
+- French bra size 100H
+- French bra size 100I
+- French bra size 100J
+- French bra size 100K
+- French bra size 100L
+- French bra size 100M
+- French bra size 105AA
+- French bra size 105A
+- French bra size 105B
+- French bra size 105C
+- French bra size 105D
+- French bra size 105E
+- French bra size 105F
+- French bra size 105G
+- French bra size 105H
+- French bra size 105I
+- French bra size 105J
+- French bra size 105K
+- French bra size 105L
+- French bra size 105M
+- French bra size 110AA
+- French bra size 110A
+- French bra size 110B
+- French bra size 110C
+- French bra size 110D
+- French bra size 110E
+- French bra size 110F
+- French bra size 110G
+- French bra size 110H
+- French bra size 110I
+- French bra size 110J
+- French bra size 110K
+- French bra size 110L
+- French bra size 110M
+- French bra size 115AA
+- French bra size 115A
+- French bra size 115B
+- French bra size 115C
+- French bra size 115D
+- French bra size 115E
+- French bra size 115F
+- French bra size 115G
+- French bra size 115H
+- French bra size 115I
+- French bra size 115J
+- French bra size 115K
+- French bra size 115L
+- French bra size 115M
+- French bra size 120AA
+- French bra size 120A
+- French bra size 120B
+- French bra size 120C
+- French bra size 120D
+- French bra size 120E
+- French bra size 120F
+- French bra size 120G
+- French bra size 120H
+- French bra size 120I
+- French bra size 120J
+- French bra size 120K
+- French bra size 120L
+- French bra size 120M
+
+### Australian sizes
+
+- Australian bra size 6AA
+- Australian bra size 6A
+- Australian bra size 6B
+- Australian bra size 6C
+- Australian bra size 6D
+- Australian bra size 6DD
+- Australian bra size 6E
+- Australian bra size 6F
+- Australian bra size 6FF
+- Australian bra size 6G
+- Australian bra size 6GG
+- Australian bra size 6H
+- Australian bra size 6HH
+- Australian bra size 6J
+- Australian bra size 8AA
+- Australian bra size 8A
+- Australian bra size 8B
+- Australian bra size 8C
+- Australian bra size 8D
+- Australian bra size 8DD
+- Australian bra size 8E
+- Australian bra size 8F
+- Australian bra size 8FF
+- Australian bra size 8G
+- Australian bra size 8GG
+- Australian bra size 8H
+- Australian bra size 8HH
+- Australian bra size 8J
+- Australian bra size 10AA
+- Australian bra size 10A
+- Australian bra size 10B
+- Australian bra size 10C
+- Australian bra size 10D
+- Australian bra size 10DD
+- Australian bra size 10E
+- Australian bra size 10F
+- Australian bra size 10FF
+- Australian bra size 10G
+- Australian bra size 10GG
+- Australian bra size 10H
+- Australian bra size 10HH
+- Australian bra size 10J
+- Australian bra size 12AA
+- Australian bra size 12A
+- Australian bra size 12B
+- Australian bra size 12C
+- Australian bra size 12D
+- Australian bra size 12DD
+- Australian bra size 12E
+- Australian bra size 12F
+- Australian bra size 12FF
+- Australian bra size 12G
+- Australian bra size 12GG
+- Australian bra size 12H
+- Australian bra size 12HH
+- Australian bra size 12J
+- Australian bra size 14AA
+- Australian bra size 14A
+- Australian bra size 14B
+- Australian bra size 14C
+- Australian bra size 14D
+- Australian bra size 14DD
+- Australian bra size 14E
+- Australian bra size 14F
+- Australian bra size 14FF
+- Australian bra size 14G
+- Australian bra size 14GG
+- Australian bra size 14H
+- Australian bra size 14HH
+- Australian bra size 14J
+- Australian bra size 16AA
+- Australian bra size 16A
+- Australian bra size 16B
+- Australian bra size 16C
+- Australian bra size 16D
+- Australian bra size 16DD
+- Australian bra size 16E
+- Australian bra size 16F
+- Australian bra size 16FF
+- Australian bra size 16G
+- Australian bra size 16GG
+- Australian bra size 16H
+- Australian bra size 16HH
+- Australian bra size 16J
+- Australian bra size 18AA
+- Australian bra size 18A
+- Australian bra size 18B
+- Australian bra size 18C
+- Australian bra size 18D
+- Australian bra size 18DD
+- Australian bra size 18E
+- Australian bra size 18F
+- Australian bra size 18FF
+- Australian bra size 18G
+- Australian bra size 18GG
+- Australian bra size 18H
+- Australian bra size 18HH
+- Australian bra size 18J
+- Australian bra size 20AA
+- Australian bra size 20A
+- Australian bra size 20B
+- Australian bra size 20C
+- Australian bra size 20D
+- Australian bra size 20DD
+- Australian bra size 20E
+- Australian bra size 20F
+- Australian bra size 20FF
+- Australian bra size 20G
+- Australian bra size 20GG
+- Australian bra size 20H
+- Australian bra size 20HH
+- Australian bra size 20J
+- Australian bra size 22AA
+- Australian bra size 22A
+- Australian bra size 22B
+- Australian bra size 22C
+- Australian bra size 22D
+- Australian bra size 22DD
+- Australian bra size 22E
+- Australian bra size 22F
+- Australian bra size 22FF
+- Australian bra size 22G
+- Australian bra size 22GG
+- Australian bra size 22H
+- Australian bra size 22HH
+- Australian bra size 22J
+- Australian bra size 24AA
+- Australian bra size 24A
+- Australian bra size 24B
+- Australian bra size 24C
+- Australian bra size 24D
+- Australian bra size 24DD
+- Australian bra size 24E
+- Australian bra size 24F
+- Australian bra size 24FF
+- Australian bra size 24G
+- Australian bra size 24GG
+- Australian bra size 24H
+- Australian bra size 24HH
+- Australian bra size 24J
+
+### Fitting
+
+- Sister size finder
+- Bra size converter
+- Bra fit checker
+- Cup volume estimator
+- Bra strap and band length
+
+[↑ Contents](#contents)
+
+<a id="tailoring"></a>
+
+## Tailoring (35)
+
+### Measurements
+
+- Blouse (saree) measurements
+- Salwar kameez measurements
+- Anarkali measurements
+- Lehenga measurements
+- Kurti measurements
+- Churidar measurements
+- Palazzo measurements
+- Saree petticoat measurements
+- Men's kurta measurements
+- Sherwani measurements
+- Men's shirt measurements
+- Men's trousers measurements
+- Nehru jacket measurements
+- Gown measurements
+- Blazer (women) measurements
+- Dhoti measurements
+
+### Cloth needed
+
+- Cloth needed for a blouse (saree)
+- Cloth needed for a salwar kameez
+- Cloth needed for a anarkali
+- Cloth needed for a lehenga
+- Cloth needed for a kurti
+- Cloth needed for a churidar
+- Cloth needed for a palazzo
+- Cloth needed for a saree petticoat
+- Cloth needed for a men's kurta
+- Cloth needed for a sherwani
+- Cloth needed for a men's shirt
+- Cloth needed for a men's trousers
+- Cloth needed for a nehru jacket
+- Cloth needed for a gown
+- Cloth needed for a baby frock
+- Cloth needed for a cushion cover (16 in)
+- Cloth needed for a single bed sheet
+- Cloth needed for a double bed sheet
+- Cloth needed for a curtain (7 ft)
 
 [↑ Contents](#contents)
 
@@ -6732,6 +17636,324 @@
 
 [↑ Contents](#contents)
 
+<a id="gis"></a>
+
+## Maps and coordinates (121)
+
+### Coordinate converters
+
+- Decimal degrees to degrees, minutes and seconds converter
+- Decimal degrees to UTM converter
+- Decimal degrees to MGRS converter
+- Decimal degrees to geohash converter
+- Decimal degrees to Plus Code converter
+- Degrees, minutes and seconds to decimal degrees converter
+- Degrees, minutes and seconds to UTM converter
+- Degrees, minutes and seconds to MGRS converter
+- Degrees, minutes and seconds to geohash converter
+- Degrees, minutes and seconds to Plus Code converter
+- UTM to decimal degrees converter
+- UTM to degrees, minutes and seconds converter
+- UTM to MGRS converter
+- UTM to geohash converter
+- UTM to Plus Code converter
+- MGRS to decimal degrees converter
+- MGRS to degrees, minutes and seconds converter
+- MGRS to UTM converter
+- MGRS to geohash converter
+- MGRS to Plus Code converter
+- Geohash to decimal degrees converter
+- Geohash to degrees, minutes and seconds converter
+- Geohash to UTM converter
+- Geohash to MGRS converter
+- Geohash to Plus Code converter
+- Plus Code to decimal degrees converter
+- Plus Code to degrees, minutes and seconds converter
+- Plus Code to UTM converter
+- Plus Code to MGRS converter
+- Plus Code to geohash converter
+
+### Map file converters
+
+- GeoJSON to KML converter
+- GeoJSON to GPX converter
+- GeoJSON to WKT converter
+- GeoJSON to CSV converter
+- GeoJSON to TopoJSON converter
+- KML to GeoJSON converter
+- KML to GPX converter
+- KML to WKT converter
+- KML to CSV converter
+- KML to TopoJSON converter
+- GPX to GeoJSON converter
+- GPX to KML converter
+- GPX to WKT converter
+- GPX to CSV converter
+- GPX to TopoJSON converter
+- WKT to GeoJSON converter
+- WKT to KML converter
+- WKT to GPX converter
+- WKT to CSV converter
+- WKT to TopoJSON converter
+- CSV to GeoJSON converter
+- CSV to KML converter
+- CSV to GPX converter
+- CSV to WKT converter
+- CSV to TopoJSON converter
+- TopoJSON to GeoJSON converter
+- TopoJSON to KML converter
+- TopoJSON to GPX converter
+- TopoJSON to WKT converter
+- TopoJSON to CSV converter
+
+### Measuring and planning
+
+- Distance between two coordinates
+- Bearing between two points
+- Destination from a bearing
+- Area of a polygon on the map
+- Route length calculator
+- Bounding box of your data
+- Coordinate list cleaner
+- GPS accuracy explainer
+- Map scale to ground distance
+- Scale bar maker
+- Drone ground sample distance
+- Drone photo overlap planner
+- Contour interval chooser
+
+### Map zoom levels
+
+- Map zoom level 0
+- Map zoom level 1
+- Map zoom level 2
+- Map zoom level 3
+- Map zoom level 4
+- Map zoom level 5
+- Map zoom level 6
+- Map zoom level 7
+- Map zoom level 8
+- Map zoom level 9
+- Map zoom level 10
+- Map zoom level 11
+- Map zoom level 12
+- Map zoom level 13
+- Map zoom level 14
+- Map zoom level 15
+- Map zoom level 16
+- Map zoom level 17
+- Map zoom level 18
+- Map zoom level 19
+- Map zoom level 20
+- Map zoom level 21
+- Map zoom level 22
+
+### Map scales
+
+- Map scale 1:1
+- Map scale 1:2
+- Map scale 1:5
+- Map scale 1:10
+- Map scale 1:25
+- Map scale 1:50
+- Map scale 1:100
+- Map scale 1:250
+- Map scale 1:500
+- Map scale 1:1,000
+- Map scale 1:2,000
+- Map scale 1:2,500
+- Map scale 1:5,000
+- Map scale 1:10,000
+- Map scale 1:20,000
+- Map scale 1:25,000
+- Map scale 1:50,000
+- Map scale 1:100,000
+- Map scale 1:200,000
+- Map scale 1:250,000
+- Map scale 1:500,000
+- Map scale 1:1,000,000
+- Map scale 1:2,000,000
+- Map scale 1:5,000,000
+- Map scale 1:10,000,000
+
+[↑ Contents](#contents)
+
+<a id="map-grids"></a>
+
+## Map grids and EPSG codes (164)
+
+### UTM zones
+
+- UTM zone 1N
+- UTM zone 1S
+- UTM zone 2N
+- UTM zone 2S
+- UTM zone 3N
+- UTM zone 3S
+- UTM zone 4N
+- UTM zone 4S
+- UTM zone 5N
+- UTM zone 5S
+- UTM zone 6N
+- UTM zone 6S
+- UTM zone 7N
+- UTM zone 7S
+- UTM zone 8N
+- UTM zone 8S
+- UTM zone 9N
+- UTM zone 9S
+- UTM zone 10N
+- UTM zone 10S
+- UTM zone 11N
+- UTM zone 11S
+- UTM zone 12N
+- UTM zone 12S
+- UTM zone 13N
+- UTM zone 13S
+- UTM zone 14N
+- UTM zone 14S
+- UTM zone 15N
+- UTM zone 15S
+- UTM zone 16N
+- UTM zone 16S
+- UTM zone 17N
+- UTM zone 17S
+- UTM zone 18N
+- UTM zone 18S
+- UTM zone 19N
+- UTM zone 19S
+- UTM zone 20N
+- UTM zone 20S
+- UTM zone 21N
+- UTM zone 21S
+- UTM zone 22N
+- UTM zone 22S
+- UTM zone 23N
+- UTM zone 23S
+- UTM zone 24N
+- UTM zone 24S
+- UTM zone 25N
+- UTM zone 25S
+- UTM zone 26N
+- UTM zone 26S
+- UTM zone 27N
+- UTM zone 27S
+- UTM zone 28N
+- UTM zone 28S
+- UTM zone 29N
+- UTM zone 29S
+- UTM zone 30N
+- UTM zone 30S
+- UTM zone 31N
+- UTM zone 31S
+- UTM zone 32N
+- UTM zone 32S
+- UTM zone 33N
+- UTM zone 33S
+- UTM zone 34N
+- UTM zone 34S
+- UTM zone 35N
+- UTM zone 35S
+- UTM zone 36N
+- UTM zone 36S
+- UTM zone 37N
+- UTM zone 37S
+- UTM zone 38N
+- UTM zone 38S
+- UTM zone 39N
+- UTM zone 39S
+- UTM zone 40N
+- UTM zone 40S
+- UTM zone 41N
+- UTM zone 41S
+- UTM zone 42N
+- UTM zone 42S
+- UTM zone 43N
+- UTM zone 43S
+- UTM zone 44N
+- UTM zone 44S
+- UTM zone 45N
+- UTM zone 45S
+- UTM zone 46N
+- UTM zone 46S
+- UTM zone 47N
+- UTM zone 47S
+- UTM zone 48N
+- UTM zone 48S
+- UTM zone 49N
+- UTM zone 49S
+- UTM zone 50N
+- UTM zone 50S
+- UTM zone 51N
+- UTM zone 51S
+- UTM zone 52N
+- UTM zone 52S
+- UTM zone 53N
+- UTM zone 53S
+- UTM zone 54N
+- UTM zone 54S
+- UTM zone 55N
+- UTM zone 55S
+- UTM zone 56N
+- UTM zone 56S
+- UTM zone 57N
+- UTM zone 57S
+- UTM zone 58N
+- UTM zone 58S
+- UTM zone 59N
+- UTM zone 59S
+- UTM zone 60N
+- UTM zone 60S
+
+### EPSG codes
+
+- EPSG:4326 — WGS 84
+- EPSG:3857 — WGS 84 / Pseudo-Mercator
+- EPSG:4269 — NAD83
+- EPSG:4258 — ETRS89
+- EPSG:27700 — OSGB36 / British National Grid
+- EPSG:2157 — IRENET95 / Irish Transverse Mercator
+- EPSG:25832 — ETRS89 / UTM zone 32N
+- EPSG:25833 — ETRS89 / UTM zone 33N
+- EPSG:3035 — ETRS89 / LAEA Europe
+- EPSG:2154 — RGF93 / Lambert-93
+- EPSG:25830 — ETRS89 / UTM zone 30N
+- EPSG:32643 — WGS 84 / UTM zone 43N
+- EPSG:32644 — WGS 84 / UTM zone 44N
+- EPSG:24378 — Kalianpur 1975 / India zone I
+- EPSG:7755 — WGS 84 / India NSF LCC
+- EPSG:3826 — TWD97 / TM2 zone 121
+- EPSG:4490 — China Geodetic Coordinate System 2000
+- EPSG:4612 — JGD2000
+- EPSG:6668 — JGD2011
+- EPSG:5179 — Korea 2000 / Unified CS
+- EPSG:28355 — GDA94 / MGA zone 55
+- EPSG:7856 — GDA2020 / MGA zone 56
+- EPSG:2193 — NZGD2000 / New Zealand Transverse Mercator
+- EPSG:22195 — POSGAR 94 / Argentina zone 5
+- EPSG:31983 — SIRGAS 2000 / UTM zone 23S
+- EPSG:32733 — WGS 84 / UTM zone 33S
+- EPSG:2056 — CH1903+ / LV95
+- EPSG:31370 — Belge 1972 / Belgian Lambert 72
+- EPSG:28992 — Amersfoort / RD New
+- EPSG:3301 — Estonian Coordinate System of 1997
+- EPSG:3067 — ETRS89 / TM35FIN
+- EPSG:3006 — SWEREF99 TM
+- EPSG:102100 — WGS 84 / Pseudo-Mercator (Esri)
+- EPSG:5070 — NAD83 / Conus Albers
+- EPSG:26910 — NAD83 / UTM zone 10N
+- EPSG:32188 — NAD83 / MTM zone 8
+- EPSG:3978 — NAD83 / Canada Atlas Lambert
+- EPSG:4120 — Greek Geodetic Reference System 1987
+- EPSG:2100 — GGRS87 / Greek Grid
+- EPSG:32636 — WGS 84 / UTM zone 36N
+- EPSG:3414 — SVY21 / Singapore TM
+- EPSG:24547 — Kertau 1968 / UTM zone 47N
+- EPSG:32748 — WGS 84 / UTM zone 48S
+- EPSG:32647 — WGS 84 / UTM zone 47N
+
+[↑ Contents](#contents)
+
 <a id="physics"></a>
 
 ## Physics (656)
@@ -8391,6 +19613,294 @@
 
 [↑ Contents](#contents)
 
+<a id="biotech"></a>
+
+## Biotech (261)
+
+### Restriction enzymes
+
+- AatII restriction site finder
+- Acc65I restriction site finder
+- AclI restriction site finder
+- AfeI restriction site finder
+- AflII restriction site finder
+- AgeI restriction site finder
+- AluI restriction site finder
+- ApaI restriction site finder
+- ApaLI restriction site finder
+- AscI restriction site finder
+- AseI restriction site finder
+- AsiSI restriction site finder
+- AvrII restriction site finder
+- BamHI restriction site finder
+- BclI restriction site finder
+- BglII restriction site finder
+- BmtI restriction site finder
+- BsiWI restriction site finder
+- BspEI restriction site finder
+- BspHI restriction site finder
+- BsrGI restriction site finder
+- BssHII restriction site finder
+- BstBI restriction site finder
+- BstUI restriction site finder
+- ClaI restriction site finder
+- DpnII restriction site finder
+- DraI restriction site finder
+- EagI restriction site finder
+- EcoRI restriction site finder
+- EcoRV restriction site finder
+- FseI restriction site finder
+- FspI restriction site finder
+- HaeIII restriction site finder
+- HhaI restriction site finder
+- HindIII restriction site finder
+- HpaI restriction site finder
+- HpaII restriction site finder
+- KasI restriction site finder
+- KpnI restriction site finder
+- MboI restriction site finder
+- MfeI restriction site finder
+- MluI restriction site finder
+- MscI restriction site finder
+- MseI restriction site finder
+- MspI restriction site finder
+- NaeI restriction site finder
+- NarI restriction site finder
+- NcoI restriction site finder
+- NdeI restriction site finder
+- NgoMIV restriction site finder
+- NheI restriction site finder
+- NlaIII restriction site finder
+- NotI restriction site finder
+- NruI restriction site finder
+- NsiI restriction site finder
+- PacI restriction site finder
+- PciI restriction site finder
+- PmeI restriction site finder
+- PmlI restriction site finder
+- PsiI restriction site finder
+- PspOMI restriction site finder
+- PstI restriction site finder
+- PvuI restriction site finder
+- PvuII restriction site finder
+- RsaI restriction site finder
+- SacI restriction site finder
+- SacII restriction site finder
+- SalI restriction site finder
+- SbfI restriction site finder
+- ScaI restriction site finder
+- SmaI restriction site finder
+- SnaBI restriction site finder
+- SpeI restriction site finder
+- SphI restriction site finder
+- SrfI restriction site finder
+- SspI restriction site finder
+- StuI restriction site finder
+- SwaI restriction site finder
+- TaqI restriction site finder
+- XbaI restriction site finder
+- XhoI restriction site finder
+- XmaI restriction site finder
+- ZraI restriction site finder
+
+### Buffers, stains and media
+
+- PBS (1X) recipe maker
+- PBS (10X) recipe maker
+- PBS-T (0.05% Tween) recipe maker
+- TBS (10X) recipe maker
+- TBS-T (1X) recipe maker
+- TAE (50X) recipe maker
+- TBE (10X) recipe maker
+- TE buffer (1X) recipe maker
+- SSC (20X) recipe maker
+- SDS running buffer (10X) recipe maker
+- Towbin transfer buffer recipe maker
+- Ponceau S stain recipe maker
+- Coomassie staining solution recipe maker
+- Coomassie destain recipe maker
+- LB broth (Miller) recipe maker
+- LB broth (Lennox) recipe maker
+- LB agar recipe maker
+- 2xYT medium recipe maker
+- Terrific broth recipe maker
+- SOB medium recipe maker
+- SOC medium recipe maker
+- YPD broth recipe maker
+- YPD agar recipe maker
+- M9 salts (5X) recipe maker
+- Laemmli sample buffer (4X) recipe maker
+- DNA loading dye (6X) recipe maker
+- RIPA buffer recipe maker
+- Alkaline lysis solution 1 recipe maker
+- Alkaline lysis solution 2 recipe maker
+- Alkaline lysis solution 3 recipe maker
+- HEPES buffered saline (2X) recipe maker
+- Hanks balanced salt solution recipe maker
+- Ringer solution recipe maker
+- Citrate buffer for antigen retrieval recipe maker
+- Carbonate coating buffer recipe maker
+- Blocking buffer (5% milk) recipe maker
+- FACS staining buffer recipe maker
+- CTAB extraction buffer recipe maker
+- Trypan blue (0.4%) recipe maker
+- Crystal violet stain recipe maker
+
+### Cell culture vessels
+
+- 96-well plate (per well) cell seeding tool
+- 48-well plate (per well) cell seeding tool
+- 24-well plate (per well) cell seeding tool
+- 12-well plate (per well) cell seeding tool
+- 6-well plate (per well) cell seeding tool
+- 35 mm dish cell seeding tool
+- 60 mm dish cell seeding tool
+- 100 mm dish cell seeding tool
+- 150 mm dish cell seeding tool
+- T12.5 flask cell seeding tool
+- T25 flask cell seeding tool
+- T75 flask cell seeding tool
+- T150 flask cell seeding tool
+- T175 flask cell seeding tool
+- T225 flask cell seeding tool
+- 8-well chamber slide (per well) cell seeding tool
+- 384-well plate (per well) cell seeding tool
+- Roller bottle 850 cm² cell seeding tool
+
+### Antibiotic stocks
+
+- Ampicillin stock and working solution
+- Carbenicillin stock and working solution
+- Kanamycin stock and working solution
+- Chloramphenicol stock and working solution
+- Tetracycline stock and working solution
+- Streptomycin stock and working solution
+- Spectinomycin stock and working solution
+- Gentamicin stock and working solution
+- Erythromycin stock and working solution
+- Rifampicin stock and working solution
+- Zeocin stock and working solution
+- Puromycin stock and working solution
+- G418 (Geneticin) stock and working solution
+- Hygromycin B stock and working solution
+- Blasticidin S stock and working solution
+- Nourseothricin stock and working solution
+- Penicillin G stock and working solution
+- Amphotericin B stock and working solution
+- Cycloheximide stock and working solution
+- Nalidixic acid stock and working solution
+- Trimethoprim stock and working solution
+- Vancomycin stock and working solution
+
+### Codons
+
+- TTT codon meaning
+- TTC codon meaning
+- TTA codon meaning
+- TTG codon meaning
+- TCT codon meaning
+- TCC codon meaning
+- TCA codon meaning
+- TCG codon meaning
+- TAT codon meaning
+- TAC codon meaning
+- TAA codon meaning
+- TAG codon meaning
+- TGT codon meaning
+- TGC codon meaning
+- TGA codon meaning
+- TGG codon meaning
+- CTT codon meaning
+- CTC codon meaning
+- CTA codon meaning
+- CTG codon meaning
+- CCT codon meaning
+- CCC codon meaning
+- CCA codon meaning
+- CCG codon meaning
+- CAT codon meaning
+- CAC codon meaning
+- CAA codon meaning
+- CAG codon meaning
+- CGT codon meaning
+- CGC codon meaning
+- CGA codon meaning
+- CGG codon meaning
+- ATT codon meaning
+- ATC codon meaning
+- ATA codon meaning
+- ATG codon meaning
+- ACT codon meaning
+- ACC codon meaning
+- ACA codon meaning
+- ACG codon meaning
+- AAT codon meaning
+- AAC codon meaning
+- AAA codon meaning
+- AAG codon meaning
+- AGT codon meaning
+- AGC codon meaning
+- AGA codon meaning
+- AGG codon meaning
+- GTT codon meaning
+- GTC codon meaning
+- GTA codon meaning
+- GTG codon meaning
+- GCT codon meaning
+- GCC codon meaning
+- GCA codon meaning
+- GCG codon meaning
+- GAT codon meaning
+- GAC codon meaning
+- GAA codon meaning
+- GAG codon meaning
+- GGT codon meaning
+- GGC codon meaning
+- GGA codon meaning
+- GGG codon meaning
+
+### Amino acids
+
+- Alanine amino acid facts
+- Arginine amino acid facts
+- Asparagine amino acid facts
+- Aspartic acid amino acid facts
+- Cysteine amino acid facts
+- Glutamic acid amino acid facts
+- Glutamine amino acid facts
+- Glycine amino acid facts
+- Histidine amino acid facts
+- Isoleucine amino acid facts
+- Leucine amino acid facts
+- Lysine amino acid facts
+- Methionine amino acid facts
+- Phenylalanine amino acid facts
+- Proline amino acid facts
+- Serine amino acid facts
+- Threonine amino acid facts
+- Tryptophan amino acid facts
+- Tyrosine amino acid facts
+- Valine amino acid facts
+
+### Sequence tools
+
+- Reverse complement a DNA sequence
+- DNA complement maker
+- DNA to RNA transcriber
+- RNA to DNA converter
+- DNA to protein translator
+- Open reading frame finder
+- GC content and base counter
+- PCR primer melting temperature tool
+- Protein molecular weight from sequence
+- Protein extinction coefficient at 280 nm
+- FASTA formatter and cleaner
+- Random DNA sequence generator
+- Multi-enzyme restriction digest map
+- Codon usage counter
+
+[↑ Contents](#contents)
+
 <a id="education"></a>
 
 ## Education (67)
@@ -8479,6 +19989,911 @@
 - Scholarship budget calculator
 - Student loan repayment estimator
 - Textbook cost calculator
+
+[↑ Contents](#contents)
+
+<a id="worksheets"></a>
+
+## Worksheets (848)
+
+### Times tables
+
+- 2 times table worksheet
+- 3 times table worksheet
+- 4 times table worksheet
+- 5 times table worksheet
+- 6 times table worksheet
+- 7 times table worksheet
+- 8 times table worksheet
+- 9 times table worksheet
+- 10 times table worksheet
+- 11 times table worksheet
+- 12 times table worksheet
+- 13 times table worksheet
+- 14 times table worksheet
+- 15 times table worksheet
+- 16 times table worksheet
+- 17 times table worksheet
+- 18 times table worksheet
+- 19 times table worksheet
+- 20 times table worksheet
+- 21 times table worksheet
+- 22 times table worksheet
+- 23 times table worksheet
+- 24 times table worksheet
+- 25 times table worksheet
+- 26 times table worksheet
+- 27 times table worksheet
+- 28 times table worksheet
+- 29 times table worksheet
+- 30 times table worksheet
+- 31 times table worksheet
+- 32 times table worksheet
+- 33 times table worksheet
+- 34 times table worksheet
+- 35 times table worksheet
+- 36 times table worksheet
+- 37 times table worksheet
+- 38 times table worksheet
+- 39 times table worksheet
+- 40 times table worksheet
+- 41 times table worksheet
+- 42 times table worksheet
+- 43 times table worksheet
+- 44 times table worksheet
+- 45 times table worksheet
+- 46 times table worksheet
+- 47 times table worksheet
+- 48 times table worksheet
+- 49 times table worksheet
+- 50 times table worksheet
+- 51 times table worksheet
+- 52 times table worksheet
+- 53 times table worksheet
+- 54 times table worksheet
+- 55 times table worksheet
+- 56 times table worksheet
+- 57 times table worksheet
+- 58 times table worksheet
+- 59 times table worksheet
+- 60 times table worksheet
+- 61 times table worksheet
+- 62 times table worksheet
+- 63 times table worksheet
+- 64 times table worksheet
+- 65 times table worksheet
+- 66 times table worksheet
+- 67 times table worksheet
+- 68 times table worksheet
+- 69 times table worksheet
+- 70 times table worksheet
+- 71 times table worksheet
+- 72 times table worksheet
+- 73 times table worksheet
+- 74 times table worksheet
+- 75 times table worksheet
+- 76 times table worksheet
+- 77 times table worksheet
+- 78 times table worksheet
+- 79 times table worksheet
+- 80 times table worksheet
+- 81 times table worksheet
+- 82 times table worksheet
+- 83 times table worksheet
+- 84 times table worksheet
+- 85 times table worksheet
+- 86 times table worksheet
+- 87 times table worksheet
+- 88 times table worksheet
+- 89 times table worksheet
+- 90 times table worksheet
+- 91 times table worksheet
+- 92 times table worksheet
+- 93 times table worksheet
+- 94 times table worksheet
+- 95 times table worksheet
+- 96 times table worksheet
+- 97 times table worksheet
+- 98 times table worksheet
+- 99 times table worksheet
+- 100 times table worksheet
+
+### Divide by a number
+
+- Divide by 2 worksheet
+- Divide by 3 worksheet
+- Divide by 4 worksheet
+- Divide by 5 worksheet
+- Divide by 6 worksheet
+- Divide by 7 worksheet
+- Divide by 8 worksheet
+- Divide by 9 worksheet
+- Divide by 10 worksheet
+- Divide by 11 worksheet
+- Divide by 12 worksheet
+- Divide by 13 worksheet
+- Divide by 14 worksheet
+- Divide by 15 worksheet
+- Divide by 16 worksheet
+- Divide by 17 worksheet
+- Divide by 18 worksheet
+- Divide by 19 worksheet
+- Divide by 20 worksheet
+- Divide by 21 worksheet
+- Divide by 22 worksheet
+- Divide by 23 worksheet
+- Divide by 24 worksheet
+- Divide by 25 worksheet
+- Divide by 26 worksheet
+- Divide by 27 worksheet
+- Divide by 28 worksheet
+- Divide by 29 worksheet
+- Divide by 30 worksheet
+- Divide by 31 worksheet
+- Divide by 32 worksheet
+- Divide by 33 worksheet
+- Divide by 34 worksheet
+- Divide by 35 worksheet
+- Divide by 36 worksheet
+- Divide by 37 worksheet
+- Divide by 38 worksheet
+- Divide by 39 worksheet
+- Divide by 40 worksheet
+- Divide by 41 worksheet
+- Divide by 42 worksheet
+- Divide by 43 worksheet
+- Divide by 44 worksheet
+- Divide by 45 worksheet
+- Divide by 46 worksheet
+- Divide by 47 worksheet
+- Divide by 48 worksheet
+- Divide by 49 worksheet
+- Divide by 50 worksheet
+- Divide by 51 worksheet
+- Divide by 52 worksheet
+- Divide by 53 worksheet
+- Divide by 54 worksheet
+- Divide by 55 worksheet
+- Divide by 56 worksheet
+- Divide by 57 worksheet
+- Divide by 58 worksheet
+- Divide by 59 worksheet
+- Divide by 60 worksheet
+- Divide by 61 worksheet
+- Divide by 62 worksheet
+- Divide by 63 worksheet
+- Divide by 64 worksheet
+- Divide by 65 worksheet
+- Divide by 66 worksheet
+- Divide by 67 worksheet
+- Divide by 68 worksheet
+- Divide by 69 worksheet
+- Divide by 70 worksheet
+- Divide by 71 worksheet
+- Divide by 72 worksheet
+- Divide by 73 worksheet
+- Divide by 74 worksheet
+- Divide by 75 worksheet
+- Divide by 76 worksheet
+- Divide by 77 worksheet
+- Divide by 78 worksheet
+- Divide by 79 worksheet
+- Divide by 80 worksheet
+- Divide by 81 worksheet
+- Divide by 82 worksheet
+- Divide by 83 worksheet
+- Divide by 84 worksheet
+- Divide by 85 worksheet
+- Divide by 86 worksheet
+- Divide by 87 worksheet
+- Divide by 88 worksheet
+- Divide by 89 worksheet
+- Divide by 90 worksheet
+- Divide by 91 worksheet
+- Divide by 92 worksheet
+- Divide by 93 worksheet
+- Divide by 94 worksheet
+- Divide by 95 worksheet
+- Divide by 96 worksheet
+- Divide by 97 worksheet
+- Divide by 98 worksheet
+- Divide by 99 worksheet
+- Divide by 100 worksheet
+
+### Add a number
+
+- Adding 1 worksheet
+- Adding 2 worksheet
+- Adding 3 worksheet
+- Adding 4 worksheet
+- Adding 5 worksheet
+- Adding 6 worksheet
+- Adding 7 worksheet
+- Adding 8 worksheet
+- Adding 9 worksheet
+- Adding 10 worksheet
+- Adding 11 worksheet
+- Adding 12 worksheet
+- Adding 13 worksheet
+- Adding 14 worksheet
+- Adding 15 worksheet
+- Adding 16 worksheet
+- Adding 17 worksheet
+- Adding 18 worksheet
+- Adding 19 worksheet
+- Adding 20 worksheet
+- Adding 21 worksheet
+- Adding 22 worksheet
+- Adding 23 worksheet
+- Adding 24 worksheet
+- Adding 25 worksheet
+- Adding 26 worksheet
+- Adding 27 worksheet
+- Adding 28 worksheet
+- Adding 29 worksheet
+- Adding 30 worksheet
+- Adding 31 worksheet
+- Adding 32 worksheet
+- Adding 33 worksheet
+- Adding 34 worksheet
+- Adding 35 worksheet
+- Adding 36 worksheet
+- Adding 37 worksheet
+- Adding 38 worksheet
+- Adding 39 worksheet
+- Adding 40 worksheet
+- Adding 41 worksheet
+- Adding 42 worksheet
+- Adding 43 worksheet
+- Adding 44 worksheet
+- Adding 45 worksheet
+- Adding 46 worksheet
+- Adding 47 worksheet
+- Adding 48 worksheet
+- Adding 49 worksheet
+- Adding 50 worksheet
+- Adding 51 worksheet
+- Adding 52 worksheet
+- Adding 53 worksheet
+- Adding 54 worksheet
+- Adding 55 worksheet
+- Adding 56 worksheet
+- Adding 57 worksheet
+- Adding 58 worksheet
+- Adding 59 worksheet
+- Adding 60 worksheet
+- Adding 61 worksheet
+- Adding 62 worksheet
+- Adding 63 worksheet
+- Adding 64 worksheet
+- Adding 65 worksheet
+- Adding 66 worksheet
+- Adding 67 worksheet
+- Adding 68 worksheet
+- Adding 69 worksheet
+- Adding 70 worksheet
+- Adding 71 worksheet
+- Adding 72 worksheet
+- Adding 73 worksheet
+- Adding 74 worksheet
+- Adding 75 worksheet
+- Adding 76 worksheet
+- Adding 77 worksheet
+- Adding 78 worksheet
+- Adding 79 worksheet
+- Adding 80 worksheet
+- Adding 81 worksheet
+- Adding 82 worksheet
+- Adding 83 worksheet
+- Adding 84 worksheet
+- Adding 85 worksheet
+- Adding 86 worksheet
+- Adding 87 worksheet
+- Adding 88 worksheet
+- Adding 89 worksheet
+- Adding 90 worksheet
+- Adding 91 worksheet
+- Adding 92 worksheet
+- Adding 93 worksheet
+- Adding 94 worksheet
+- Adding 95 worksheet
+- Adding 96 worksheet
+- Adding 97 worksheet
+- Adding 98 worksheet
+- Adding 99 worksheet
+- Adding 100 worksheet
+
+### Subtract a number
+
+- Subtracting 1 worksheet
+- Subtracting 2 worksheet
+- Subtracting 3 worksheet
+- Subtracting 4 worksheet
+- Subtracting 5 worksheet
+- Subtracting 6 worksheet
+- Subtracting 7 worksheet
+- Subtracting 8 worksheet
+- Subtracting 9 worksheet
+- Subtracting 10 worksheet
+- Subtracting 11 worksheet
+- Subtracting 12 worksheet
+- Subtracting 13 worksheet
+- Subtracting 14 worksheet
+- Subtracting 15 worksheet
+- Subtracting 16 worksheet
+- Subtracting 17 worksheet
+- Subtracting 18 worksheet
+- Subtracting 19 worksheet
+- Subtracting 20 worksheet
+- Subtracting 21 worksheet
+- Subtracting 22 worksheet
+- Subtracting 23 worksheet
+- Subtracting 24 worksheet
+- Subtracting 25 worksheet
+- Subtracting 26 worksheet
+- Subtracting 27 worksheet
+- Subtracting 28 worksheet
+- Subtracting 29 worksheet
+- Subtracting 30 worksheet
+- Subtracting 31 worksheet
+- Subtracting 32 worksheet
+- Subtracting 33 worksheet
+- Subtracting 34 worksheet
+- Subtracting 35 worksheet
+- Subtracting 36 worksheet
+- Subtracting 37 worksheet
+- Subtracting 38 worksheet
+- Subtracting 39 worksheet
+- Subtracting 40 worksheet
+- Subtracting 41 worksheet
+- Subtracting 42 worksheet
+- Subtracting 43 worksheet
+- Subtracting 44 worksheet
+- Subtracting 45 worksheet
+- Subtracting 46 worksheet
+- Subtracting 47 worksheet
+- Subtracting 48 worksheet
+- Subtracting 49 worksheet
+- Subtracting 50 worksheet
+- Subtracting 51 worksheet
+- Subtracting 52 worksheet
+- Subtracting 53 worksheet
+- Subtracting 54 worksheet
+- Subtracting 55 worksheet
+- Subtracting 56 worksheet
+- Subtracting 57 worksheet
+- Subtracting 58 worksheet
+- Subtracting 59 worksheet
+- Subtracting 60 worksheet
+- Subtracting 61 worksheet
+- Subtracting 62 worksheet
+- Subtracting 63 worksheet
+- Subtracting 64 worksheet
+- Subtracting 65 worksheet
+- Subtracting 66 worksheet
+- Subtracting 67 worksheet
+- Subtracting 68 worksheet
+- Subtracting 69 worksheet
+- Subtracting 70 worksheet
+- Subtracting 71 worksheet
+- Subtracting 72 worksheet
+- Subtracting 73 worksheet
+- Subtracting 74 worksheet
+- Subtracting 75 worksheet
+- Subtracting 76 worksheet
+- Subtracting 77 worksheet
+- Subtracting 78 worksheet
+- Subtracting 79 worksheet
+- Subtracting 80 worksheet
+- Subtracting 81 worksheet
+- Subtracting 82 worksheet
+- Subtracting 83 worksheet
+- Subtracting 84 worksheet
+- Subtracting 85 worksheet
+- Subtracting 86 worksheet
+- Subtracting 87 worksheet
+- Subtracting 88 worksheet
+- Subtracting 89 worksheet
+- Subtracting 90 worksheet
+- Subtracting 91 worksheet
+- Subtracting 92 worksheet
+- Subtracting 93 worksheet
+- Subtracting 94 worksheet
+- Subtracting 95 worksheet
+- Subtracting 96 worksheet
+- Subtracting 97 worksheet
+- Subtracting 98 worksheet
+- Subtracting 99 worksheet
+- Subtracting 100 worksheet
+
+### Addition and subtraction
+
+- 1-digit addition worksheet
+- 1-digit addition worksheet, with carrying
+- 1-digit addition worksheet, without carrying
+- 2-digit addition worksheet
+- 2-digit addition worksheet, with carrying
+- 2-digit addition worksheet, without carrying
+- 3-digit addition worksheet
+- 3-digit addition worksheet, with carrying
+- 3-digit addition worksheet, without carrying
+- 4-digit addition worksheet
+- 4-digit addition worksheet, with carrying
+- 4-digit addition worksheet, without carrying
+- 5-digit addition worksheet
+- 5-digit addition worksheet, with carrying
+- 5-digit addition worksheet, without carrying
+- 6-digit addition worksheet
+- 6-digit addition worksheet, with carrying
+- 6-digit addition worksheet, without carrying
+- 1-digit subtraction worksheet
+- 1-digit subtraction worksheet, with borrowing
+- 1-digit subtraction worksheet, without borrowing
+- 2-digit subtraction worksheet
+- 2-digit subtraction worksheet, with borrowing
+- 2-digit subtraction worksheet, without borrowing
+- 3-digit subtraction worksheet
+- 3-digit subtraction worksheet, with borrowing
+- 3-digit subtraction worksheet, without borrowing
+- 4-digit subtraction worksheet
+- 4-digit subtraction worksheet, with borrowing
+- 4-digit subtraction worksheet, without borrowing
+- 5-digit subtraction worksheet
+- 5-digit subtraction worksheet, with borrowing
+- 5-digit subtraction worksheet, without borrowing
+- 6-digit subtraction worksheet
+- 6-digit subtraction worksheet, with borrowing
+- 6-digit subtraction worksheet, without borrowing
+
+### Multiplication and division
+
+- 1-digit by 1-digit multiplication worksheet
+- 1-digit by 2-digit multiplication worksheet
+- 1-digit by 3-digit multiplication worksheet
+- 2-digit by 1-digit multiplication worksheet
+- 2-digit by 2-digit multiplication worksheet
+- 2-digit by 3-digit multiplication worksheet
+- 3-digit by 1-digit multiplication worksheet
+- 3-digit by 2-digit multiplication worksheet
+- 3-digit by 3-digit multiplication worksheet
+- 4-digit by 1-digit multiplication worksheet
+- 4-digit by 2-digit multiplication worksheet
+- 4-digit by 3-digit multiplication worksheet
+- 2-digit by 1-digit division worksheet
+- 2-digit by 2-digit division worksheet
+- 3-digit by 1-digit division worksheet
+- 3-digit by 2-digit division worksheet
+- 4-digit by 1-digit division worksheet
+- 4-digit by 2-digit division worksheet
+- 5-digit by 1-digit division worksheet
+- 5-digit by 2-digit division worksheet
+
+### Fractions
+
+- Adding fractions worksheet, same denominators
+- Adding fractions worksheet, different denominators
+- Subtracting fractions worksheet, same denominators
+- Subtracting fractions worksheet, different denominators
+- Multiplying fractions worksheet, same denominators
+- Multiplying fractions worksheet, different denominators
+- Dividing fractions worksheet, same denominators
+- Dividing fractions worksheet, different denominators
+
+### Percentages
+
+- Find 1% of a number worksheet
+- Find 2% of a number worksheet
+- Find 3% of a number worksheet
+- Find 4% of a number worksheet
+- Find 5% of a number worksheet
+- Find 6% of a number worksheet
+- Find 7% of a number worksheet
+- Find 8% of a number worksheet
+- Find 9% of a number worksheet
+- Find 10% of a number worksheet
+- Find 11% of a number worksheet
+- Find 12% of a number worksheet
+- Find 13% of a number worksheet
+- Find 14% of a number worksheet
+- Find 15% of a number worksheet
+- Find 16% of a number worksheet
+- Find 17% of a number worksheet
+- Find 18% of a number worksheet
+- Find 19% of a number worksheet
+- Find 20% of a number worksheet
+- Find 21% of a number worksheet
+- Find 22% of a number worksheet
+- Find 23% of a number worksheet
+- Find 24% of a number worksheet
+- Find 25% of a number worksheet
+- Find 26% of a number worksheet
+- Find 27% of a number worksheet
+- Find 28% of a number worksheet
+- Find 29% of a number worksheet
+- Find 30% of a number worksheet
+- Find 31% of a number worksheet
+- Find 32% of a number worksheet
+- Find 33% of a number worksheet
+- Find 34% of a number worksheet
+- Find 35% of a number worksheet
+- Find 36% of a number worksheet
+- Find 37% of a number worksheet
+- Find 38% of a number worksheet
+- Find 39% of a number worksheet
+- Find 40% of a number worksheet
+- Find 41% of a number worksheet
+- Find 42% of a number worksheet
+- Find 43% of a number worksheet
+- Find 44% of a number worksheet
+- Find 45% of a number worksheet
+- Find 46% of a number worksheet
+- Find 47% of a number worksheet
+- Find 48% of a number worksheet
+- Find 49% of a number worksheet
+- Find 50% of a number worksheet
+- Find 51% of a number worksheet
+- Find 52% of a number worksheet
+- Find 53% of a number worksheet
+- Find 54% of a number worksheet
+- Find 55% of a number worksheet
+- Find 56% of a number worksheet
+- Find 57% of a number worksheet
+- Find 58% of a number worksheet
+- Find 59% of a number worksheet
+- Find 60% of a number worksheet
+- Find 61% of a number worksheet
+- Find 62% of a number worksheet
+- Find 63% of a number worksheet
+- Find 64% of a number worksheet
+- Find 65% of a number worksheet
+- Find 66% of a number worksheet
+- Find 67% of a number worksheet
+- Find 68% of a number worksheet
+- Find 69% of a number worksheet
+- Find 70% of a number worksheet
+- Find 71% of a number worksheet
+- Find 72% of a number worksheet
+- Find 73% of a number worksheet
+- Find 74% of a number worksheet
+- Find 75% of a number worksheet
+- Find 76% of a number worksheet
+- Find 77% of a number worksheet
+- Find 78% of a number worksheet
+- Find 79% of a number worksheet
+- Find 80% of a number worksheet
+- Find 81% of a number worksheet
+- Find 82% of a number worksheet
+- Find 83% of a number worksheet
+- Find 84% of a number worksheet
+- Find 85% of a number worksheet
+- Find 86% of a number worksheet
+- Find 87% of a number worksheet
+- Find 88% of a number worksheet
+- Find 89% of a number worksheet
+- Find 90% of a number worksheet
+- Find 91% of a number worksheet
+- Find 92% of a number worksheet
+- Find 93% of a number worksheet
+- Find 94% of a number worksheet
+- Find 95% of a number worksheet
+- Find 96% of a number worksheet
+- Find 97% of a number worksheet
+- Find 98% of a number worksheet
+- Find 99% of a number worksheet
+
+### Decimals
+
+- Adding decimals worksheet, 1 decimal place
+- Adding decimals worksheet, 2 decimal places
+- Adding decimals worksheet, 3 decimal places
+- Subtracting decimals worksheet, 1 decimal place
+- Subtracting decimals worksheet, 2 decimal places
+- Subtracting decimals worksheet, 3 decimal places
+- Multiplying decimals worksheet, 1 decimal place
+- Multiplying decimals worksheet, 2 decimal places
+- Multiplying decimals worksheet, 3 decimal places
+
+### Negative numbers
+
+- Adding negative numbers worksheet up to 10
+- Adding negative numbers worksheet up to 20
+- Adding negative numbers worksheet up to 50
+- Adding negative numbers worksheet up to 100
+- Subtracting negative numbers worksheet up to 10
+- Subtracting negative numbers worksheet up to 20
+- Subtracting negative numbers worksheet up to 50
+- Subtracting negative numbers worksheet up to 100
+- Multiplying negative numbers worksheet up to 10
+- Multiplying negative numbers worksheet up to 20
+- Multiplying negative numbers worksheet up to 50
+- Multiplying negative numbers worksheet up to 100
+
+### Squares, roots and cubes
+
+- Square numbers worksheet up to 10
+- Square numbers worksheet up to 12
+- Square numbers worksheet up to 20
+- Square numbers worksheet up to 30
+- Square numbers worksheet up to 50
+- Square numbers worksheet up to 100
+- Square roots worksheet up to 10
+- Square roots worksheet up to 12
+- Square roots worksheet up to 20
+- Square roots worksheet up to 30
+- Square roots worksheet up to 50
+- Square roots worksheet up to 100
+- Cube numbers worksheet up to 10
+- Cube numbers worksheet up to 12
+- Cube numbers worksheet up to 20
+- Cube numbers worksheet up to 30
+- Cube numbers worksheet up to 50
+- Cube numbers worksheet up to 100
+
+### Algebra
+
+- Order of operations worksheet
+- One-step equations worksheet
+- Two-step equations worksheet
+- Both-sides equations worksheet
+
+### Missing numbers
+
+- Missing number addition worksheet up to 10
+- Missing number addition worksheet up to 20
+- Missing number addition worksheet up to 50
+- Missing number addition worksheet up to 100
+- Missing number subtraction worksheet up to 10
+- Missing number subtraction worksheet up to 20
+- Missing number subtraction worksheet up to 50
+- Missing number subtraction worksheet up to 100
+- Missing number multiplication worksheet up to 10
+- Missing number multiplication worksheet up to 20
+- Missing number multiplication worksheet up to 50
+- Missing number multiplication worksheet up to 100
+
+### Number sense
+
+- Compare 1-digit numbers worksheet
+- Compare 2-digit numbers worksheet
+- Compare 3-digit numbers worksheet
+- Compare 4-digit numbers worksheet
+- Compare 5-digit numbers worksheet
+- Compare 6-digit numbers worksheet
+- Compare 7-digit numbers worksheet
+- Rounding to the nearest 10 worksheet
+- Rounding to the nearest 100 worksheet
+- Rounding to the nearest 1000 worksheet
+- Rounding to the nearest 10000 worksheet
+
+### Skip counting
+
+- Counting in 2s worksheet
+- Counting in 3s worksheet
+- Counting in 4s worksheet
+- Counting in 5s worksheet
+- Counting in 6s worksheet
+- Counting in 7s worksheet
+- Counting in 8s worksheet
+- Counting in 9s worksheet
+- Counting in 10s worksheet
+- Counting in 11s worksheet
+- Counting in 12s worksheet
+- Counting in 13s worksheet
+- Counting in 14s worksheet
+- Counting in 15s worksheet
+- Counting in 16s worksheet
+- Counting in 17s worksheet
+- Counting in 18s worksheet
+- Counting in 19s worksheet
+- Counting in 20s worksheet
+- Counting in 21s worksheet
+- Counting in 22s worksheet
+- Counting in 23s worksheet
+- Counting in 24s worksheet
+- Counting in 25s worksheet
+- Counting in 26s worksheet
+- Counting in 27s worksheet
+- Counting in 28s worksheet
+- Counting in 29s worksheet
+- Counting in 30s worksheet
+- Counting in 31s worksheet
+- Counting in 32s worksheet
+- Counting in 33s worksheet
+- Counting in 34s worksheet
+- Counting in 35s worksheet
+- Counting in 36s worksheet
+- Counting in 37s worksheet
+- Counting in 38s worksheet
+- Counting in 39s worksheet
+- Counting in 40s worksheet
+- Counting in 41s worksheet
+- Counting in 42s worksheet
+- Counting in 43s worksheet
+- Counting in 44s worksheet
+- Counting in 45s worksheet
+- Counting in 46s worksheet
+- Counting in 47s worksheet
+- Counting in 48s worksheet
+- Counting in 49s worksheet
+- Counting in 50s worksheet
+- Counting in 51s worksheet
+- Counting in 52s worksheet
+- Counting in 53s worksheet
+- Counting in 54s worksheet
+- Counting in 55s worksheet
+- Counting in 56s worksheet
+- Counting in 57s worksheet
+- Counting in 58s worksheet
+- Counting in 59s worksheet
+- Counting in 60s worksheet
+- Counting in 61s worksheet
+- Counting in 62s worksheet
+- Counting in 63s worksheet
+- Counting in 64s worksheet
+- Counting in 65s worksheet
+- Counting in 66s worksheet
+- Counting in 67s worksheet
+- Counting in 68s worksheet
+- Counting in 69s worksheet
+- Counting in 70s worksheet
+- Counting in 71s worksheet
+- Counting in 72s worksheet
+- Counting in 73s worksheet
+- Counting in 74s worksheet
+- Counting in 75s worksheet
+- Counting in 76s worksheet
+- Counting in 77s worksheet
+- Counting in 78s worksheet
+- Counting in 79s worksheet
+- Counting in 80s worksheet
+- Counting in 81s worksheet
+- Counting in 82s worksheet
+- Counting in 83s worksheet
+- Counting in 84s worksheet
+- Counting in 85s worksheet
+- Counting in 86s worksheet
+- Counting in 87s worksheet
+- Counting in 88s worksheet
+- Counting in 89s worksheet
+- Counting in 90s worksheet
+- Counting in 91s worksheet
+- Counting in 92s worksheet
+- Counting in 93s worksheet
+- Counting in 94s worksheet
+- Counting in 95s worksheet
+- Counting in 96s worksheet
+- Counting in 97s worksheet
+- Counting in 98s worksheet
+- Counting in 99s worksheet
+- Counting in 100s worksheet
+
+### Tracing sheets
+
+- Capital A letter tracing sheet
+- Small a letter tracing sheet
+- Capital B letter tracing sheet
+- Small b letter tracing sheet
+- Capital C letter tracing sheet
+- Small c letter tracing sheet
+- Capital D letter tracing sheet
+- Small d letter tracing sheet
+- Capital E letter tracing sheet
+- Small e letter tracing sheet
+- Capital F letter tracing sheet
+- Small f letter tracing sheet
+- Capital G letter tracing sheet
+- Small g letter tracing sheet
+- Capital H letter tracing sheet
+- Small h letter tracing sheet
+- Capital I letter tracing sheet
+- Small i letter tracing sheet
+- Capital J letter tracing sheet
+- Small j letter tracing sheet
+- Capital K letter tracing sheet
+- Small k letter tracing sheet
+- Capital L letter tracing sheet
+- Small l letter tracing sheet
+- Capital M letter tracing sheet
+- Small m letter tracing sheet
+- Capital N letter tracing sheet
+- Small n letter tracing sheet
+- Capital O letter tracing sheet
+- Small o letter tracing sheet
+- Capital P letter tracing sheet
+- Small p letter tracing sheet
+- Capital Q letter tracing sheet
+- Small q letter tracing sheet
+- Capital R letter tracing sheet
+- Small r letter tracing sheet
+- Capital S letter tracing sheet
+- Small s letter tracing sheet
+- Capital T letter tracing sheet
+- Small t letter tracing sheet
+- Capital U letter tracing sheet
+- Small u letter tracing sheet
+- Capital V letter tracing sheet
+- Small v letter tracing sheet
+- Capital W letter tracing sheet
+- Small w letter tracing sheet
+- Capital X letter tracing sheet
+- Small x letter tracing sheet
+- Capital Y letter tracing sheet
+- Small y letter tracing sheet
+- Capital Z letter tracing sheet
+- Small z letter tracing sheet
+- Number 0 tracing sheet
+- Number 1 tracing sheet
+- Number 2 tracing sheet
+- Number 3 tracing sheet
+- Number 4 tracing sheet
+- Number 5 tracing sheet
+- Number 6 tracing sheet
+- Number 7 tracing sheet
+- Number 8 tracing sheet
+- Number 9 tracing sheet
+- Number 10 tracing sheet
+- Number 11 tracing sheet
+- Number 12 tracing sheet
+- Number 13 tracing sheet
+- Number 14 tracing sheet
+- Number 15 tracing sheet
+- Number 16 tracing sheet
+- Number 17 tracing sheet
+- Number 18 tracing sheet
+- Number 19 tracing sheet
+- Number 20 tracing sheet
+
+### Hindi letter tracing
+
+- Hindi letter अ tracing sheet
+- Hindi letter आ tracing sheet
+- Hindi letter इ tracing sheet
+- Hindi letter ई tracing sheet
+- Hindi letter उ tracing sheet
+- Hindi letter ऊ tracing sheet
+- Hindi letter ऋ tracing sheet
+- Hindi letter ए tracing sheet
+- Hindi letter ऐ tracing sheet
+- Hindi letter ओ tracing sheet
+- Hindi letter औ tracing sheet
+- Hindi letter अं tracing sheet
+- Hindi letter अः tracing sheet
+- Hindi letter क tracing sheet
+- Hindi letter ख tracing sheet
+- Hindi letter ग tracing sheet
+- Hindi letter घ tracing sheet
+- Hindi letter ङ tracing sheet
+- Hindi letter च tracing sheet
+- Hindi letter छ tracing sheet
+- Hindi letter ज tracing sheet
+- Hindi letter झ tracing sheet
+- Hindi letter ञ tracing sheet
+- Hindi letter ट tracing sheet
+- Hindi letter ठ tracing sheet
+- Hindi letter ड tracing sheet
+- Hindi letter ढ tracing sheet
+- Hindi letter ण tracing sheet
+- Hindi letter त tracing sheet
+- Hindi letter थ tracing sheet
+- Hindi letter द tracing sheet
+- Hindi letter ध tracing sheet
+- Hindi letter न tracing sheet
+- Hindi letter प tracing sheet
+- Hindi letter फ tracing sheet
+- Hindi letter ब tracing sheet
+- Hindi letter भ tracing sheet
+- Hindi letter म tracing sheet
+- Hindi letter य tracing sheet
+- Hindi letter र tracing sheet
+- Hindi letter ल tracing sheet
+- Hindi letter व tracing sheet
+- Hindi letter श tracing sheet
+- Hindi letter ष tracing sheet
+- Hindi letter स tracing sheet
+- Hindi letter ह tracing sheet
+- Hindi letter क्ष tracing sheet
+- Hindi letter त्र tracing sheet
+- Hindi letter ज्ञ tracing sheet
 
 [↑ Contents](#contents)
 
@@ -8578,6 +20993,866 @@
 
 [↑ Contents](#contents)
 
+<a id="electronic-parts"></a>
+
+## Electronic parts (842)
+
+### Resistors (5%)
+
+- 1 Ω resistor colour code
+- 1.1 Ω resistor colour code
+- 1.2 Ω resistor colour code
+- 1.3 Ω resistor colour code
+- 1.5 Ω resistor colour code
+- 1.6 Ω resistor colour code
+- 1.8 Ω resistor colour code
+- 2 Ω resistor colour code
+- 2.2 Ω resistor colour code
+- 2.4 Ω resistor colour code
+- 2.7 Ω resistor colour code
+- 3 Ω resistor colour code
+- 3.3 Ω resistor colour code
+- 3.6 Ω resistor colour code
+- 3.9 Ω resistor colour code
+- 4.3 Ω resistor colour code
+- 4.7 Ω resistor colour code
+- 5.1 Ω resistor colour code
+- 5.6 Ω resistor colour code
+- 6.2 Ω resistor colour code
+- 6.8 Ω resistor colour code
+- 7.5 Ω resistor colour code
+- 8.2 Ω resistor colour code
+- 9.1 Ω resistor colour code
+- 10 Ω resistor colour code
+- 11 Ω resistor colour code
+- 12 Ω resistor colour code
+- 13 Ω resistor colour code
+- 15 Ω resistor colour code
+- 16 Ω resistor colour code
+- 18 Ω resistor colour code
+- 20 Ω resistor colour code
+- 22 Ω resistor colour code
+- 24 Ω resistor colour code
+- 27 Ω resistor colour code
+- 30 Ω resistor colour code
+- 33 Ω resistor colour code
+- 36 Ω resistor colour code
+- 39 Ω resistor colour code
+- 43 Ω resistor colour code
+- 47 Ω resistor colour code
+- 51 Ω resistor colour code
+- 56 Ω resistor colour code
+- 62 Ω resistor colour code
+- 68 Ω resistor colour code
+- 75 Ω resistor colour code
+- 82 Ω resistor colour code
+- 91 Ω resistor colour code
+- 100 Ω resistor colour code
+- 110 Ω resistor colour code
+- 120 Ω resistor colour code
+- 130 Ω resistor colour code
+- 150 Ω resistor colour code
+- 160 Ω resistor colour code
+- 180 Ω resistor colour code
+- 200 Ω resistor colour code
+- 220 Ω resistor colour code
+- 240 Ω resistor colour code
+- 270 Ω resistor colour code
+- 300 Ω resistor colour code
+- 330 Ω resistor colour code
+- 360 Ω resistor colour code
+- 390 Ω resistor colour code
+- 430 Ω resistor colour code
+- 470 Ω resistor colour code
+- 510 Ω resistor colour code
+- 560 Ω resistor colour code
+- 620 Ω resistor colour code
+- 680 Ω resistor colour code
+- 750 Ω resistor colour code
+- 820 Ω resistor colour code
+- 910 Ω resistor colour code
+- 1 kΩ resistor colour code
+- 1.1 kΩ resistor colour code
+- 1.2 kΩ resistor colour code
+- 1.3 kΩ resistor colour code
+- 1.5 kΩ resistor colour code
+- 1.6 kΩ resistor colour code
+- 1.8 kΩ resistor colour code
+- 2 kΩ resistor colour code
+- 2.2 kΩ resistor colour code
+- 2.4 kΩ resistor colour code
+- 2.7 kΩ resistor colour code
+- 3 kΩ resistor colour code
+- 3.3 kΩ resistor colour code
+- 3.6 kΩ resistor colour code
+- 3.9 kΩ resistor colour code
+- 4.3 kΩ resistor colour code
+- 4.7 kΩ resistor colour code
+- 5.1 kΩ resistor colour code
+- 5.6 kΩ resistor colour code
+- 6.2 kΩ resistor colour code
+- 6.8 kΩ resistor colour code
+- 7.5 kΩ resistor colour code
+- 8.2 kΩ resistor colour code
+- 9.1 kΩ resistor colour code
+- 10 kΩ resistor colour code
+- 11 kΩ resistor colour code
+- 12 kΩ resistor colour code
+- 13 kΩ resistor colour code
+- 15 kΩ resistor colour code
+- 16 kΩ resistor colour code
+- 18 kΩ resistor colour code
+- 20 kΩ resistor colour code
+- 22 kΩ resistor colour code
+- 24 kΩ resistor colour code
+- 27 kΩ resistor colour code
+- 30 kΩ resistor colour code
+- 33 kΩ resistor colour code
+- 36 kΩ resistor colour code
+- 39 kΩ resistor colour code
+- 43 kΩ resistor colour code
+- 47 kΩ resistor colour code
+- 51 kΩ resistor colour code
+- 56 kΩ resistor colour code
+- 62 kΩ resistor colour code
+- 68 kΩ resistor colour code
+- 75 kΩ resistor colour code
+- 82 kΩ resistor colour code
+- 91 kΩ resistor colour code
+- 100 kΩ resistor colour code
+- 110 kΩ resistor colour code
+- 120 kΩ resistor colour code
+- 130 kΩ resistor colour code
+- 150 kΩ resistor colour code
+- 160 kΩ resistor colour code
+- 180 kΩ resistor colour code
+- 200 kΩ resistor colour code
+- 220 kΩ resistor colour code
+- 240 kΩ resistor colour code
+- 270 kΩ resistor colour code
+- 300 kΩ resistor colour code
+- 330 kΩ resistor colour code
+- 360 kΩ resistor colour code
+- 390 kΩ resistor colour code
+- 430 kΩ resistor colour code
+- 470 kΩ resistor colour code
+- 510 kΩ resistor colour code
+- 560 kΩ resistor colour code
+- 620 kΩ resistor colour code
+- 680 kΩ resistor colour code
+- 750 kΩ resistor colour code
+- 820 kΩ resistor colour code
+- 910 kΩ resistor colour code
+- 1 MΩ resistor colour code
+- 1.1 MΩ resistor colour code
+- 1.2 MΩ resistor colour code
+- 1.3 MΩ resistor colour code
+- 1.5 MΩ resistor colour code
+- 1.6 MΩ resistor colour code
+- 1.8 MΩ resistor colour code
+- 2 MΩ resistor colour code
+- 2.2 MΩ resistor colour code
+- 2.4 MΩ resistor colour code
+- 2.7 MΩ resistor colour code
+- 3 MΩ resistor colour code
+- 3.3 MΩ resistor colour code
+- 3.6 MΩ resistor colour code
+- 3.9 MΩ resistor colour code
+- 4.3 MΩ resistor colour code
+- 4.7 MΩ resistor colour code
+- 5.1 MΩ resistor colour code
+- 5.6 MΩ resistor colour code
+- 6.2 MΩ resistor colour code
+- 6.8 MΩ resistor colour code
+- 7.5 MΩ resistor colour code
+- 8.2 MΩ resistor colour code
+- 9.1 MΩ resistor colour code
+- 10 MΩ resistor colour code
+
+### Precision resistors (1%)
+
+- 1.02 Ω 1% resistor colour code
+- 1.05 Ω 1% resistor colour code
+- 1.07 Ω 1% resistor colour code
+- 1.13 Ω 1% resistor colour code
+- 1.15 Ω 1% resistor colour code
+- 1.18 Ω 1% resistor colour code
+- 1.21 Ω 1% resistor colour code
+- 1.24 Ω 1% resistor colour code
+- 1.27 Ω 1% resistor colour code
+- 1.33 Ω 1% resistor colour code
+- 1.37 Ω 1% resistor colour code
+- 1.4 Ω 1% resistor colour code
+- 1.43 Ω 1% resistor colour code
+- 1.47 Ω 1% resistor colour code
+- 1.54 Ω 1% resistor colour code
+- 1.58 Ω 1% resistor colour code
+- 1.62 Ω 1% resistor colour code
+- 1.65 Ω 1% resistor colour code
+- 1.69 Ω 1% resistor colour code
+- 1.74 Ω 1% resistor colour code
+- 1.78 Ω 1% resistor colour code
+- 1.82 Ω 1% resistor colour code
+- 1.87 Ω 1% resistor colour code
+- 1.91 Ω 1% resistor colour code
+- 1.96 Ω 1% resistor colour code
+- 2.05 Ω 1% resistor colour code
+- 2.1 Ω 1% resistor colour code
+- 2.15 Ω 1% resistor colour code
+- 2.21 Ω 1% resistor colour code
+- 2.26 Ω 1% resistor colour code
+- 2.32 Ω 1% resistor colour code
+- 2.37 Ω 1% resistor colour code
+- 2.43 Ω 1% resistor colour code
+- 2.49 Ω 1% resistor colour code
+- 2.55 Ω 1% resistor colour code
+- 2.61 Ω 1% resistor colour code
+- 2.67 Ω 1% resistor colour code
+- 2.74 Ω 1% resistor colour code
+- 2.8 Ω 1% resistor colour code
+- 2.87 Ω 1% resistor colour code
+- 2.94 Ω 1% resistor colour code
+- 3.01 Ω 1% resistor colour code
+- 3.09 Ω 1% resistor colour code
+- 3.16 Ω 1% resistor colour code
+- 3.24 Ω 1% resistor colour code
+- 3.32 Ω 1% resistor colour code
+- 3.4 Ω 1% resistor colour code
+- 3.48 Ω 1% resistor colour code
+- 3.57 Ω 1% resistor colour code
+- 3.65 Ω 1% resistor colour code
+- 3.74 Ω 1% resistor colour code
+- 3.83 Ω 1% resistor colour code
+- 3.92 Ω 1% resistor colour code
+- 4.02 Ω 1% resistor colour code
+- 4.12 Ω 1% resistor colour code
+- 4.22 Ω 1% resistor colour code
+- 4.32 Ω 1% resistor colour code
+- 4.42 Ω 1% resistor colour code
+- 4.53 Ω 1% resistor colour code
+- 4.64 Ω 1% resistor colour code
+- 4.75 Ω 1% resistor colour code
+- 4.87 Ω 1% resistor colour code
+- 4.99 Ω 1% resistor colour code
+- 5.11 Ω 1% resistor colour code
+- 5.23 Ω 1% resistor colour code
+- 5.36 Ω 1% resistor colour code
+- 5.49 Ω 1% resistor colour code
+- 5.62 Ω 1% resistor colour code
+- 5.76 Ω 1% resistor colour code
+- 5.9 Ω 1% resistor colour code
+- 6.04 Ω 1% resistor colour code
+- 6.19 Ω 1% resistor colour code
+- 6.34 Ω 1% resistor colour code
+- 6.49 Ω 1% resistor colour code
+- 6.65 Ω 1% resistor colour code
+- 6.81 Ω 1% resistor colour code
+- 6.98 Ω 1% resistor colour code
+- 7.15 Ω 1% resistor colour code
+- 7.32 Ω 1% resistor colour code
+- 7.68 Ω 1% resistor colour code
+- 7.87 Ω 1% resistor colour code
+- 8.06 Ω 1% resistor colour code
+- 8.25 Ω 1% resistor colour code
+- 8.45 Ω 1% resistor colour code
+- 8.66 Ω 1% resistor colour code
+- 8.87 Ω 1% resistor colour code
+- 9.09 Ω 1% resistor colour code
+- 9.31 Ω 1% resistor colour code
+- 9.53 Ω 1% resistor colour code
+- 9.76 Ω 1% resistor colour code
+- 10.2 Ω 1% resistor colour code
+- 10.5 Ω 1% resistor colour code
+- 10.7 Ω 1% resistor colour code
+- 11.3 Ω 1% resistor colour code
+- 11.5 Ω 1% resistor colour code
+- 11.8 Ω 1% resistor colour code
+- 12.1 Ω 1% resistor colour code
+- 12.4 Ω 1% resistor colour code
+- 12.7 Ω 1% resistor colour code
+- 13.3 Ω 1% resistor colour code
+- 13.7 Ω 1% resistor colour code
+- 14 Ω 1% resistor colour code
+- 14.3 Ω 1% resistor colour code
+- 14.7 Ω 1% resistor colour code
+- 15.4 Ω 1% resistor colour code
+- 15.8 Ω 1% resistor colour code
+- 16.2 Ω 1% resistor colour code
+- 16.5 Ω 1% resistor colour code
+- 16.9 Ω 1% resistor colour code
+- 17.4 Ω 1% resistor colour code
+- 17.8 Ω 1% resistor colour code
+- 18.2 Ω 1% resistor colour code
+- 18.7 Ω 1% resistor colour code
+- 19.1 Ω 1% resistor colour code
+- 19.6 Ω 1% resistor colour code
+- 20.5 Ω 1% resistor colour code
+- 21 Ω 1% resistor colour code
+- 21.5 Ω 1% resistor colour code
+- 22.1 Ω 1% resistor colour code
+- 22.6 Ω 1% resistor colour code
+- 23.2 Ω 1% resistor colour code
+- 23.7 Ω 1% resistor colour code
+- 24.3 Ω 1% resistor colour code
+- 24.9 Ω 1% resistor colour code
+- 25.5 Ω 1% resistor colour code
+- 26.1 Ω 1% resistor colour code
+- 26.7 Ω 1% resistor colour code
+- 27.4 Ω 1% resistor colour code
+- 28 Ω 1% resistor colour code
+- 28.7 Ω 1% resistor colour code
+- 29.4 Ω 1% resistor colour code
+- 30.1 Ω 1% resistor colour code
+- 30.9 Ω 1% resistor colour code
+- 31.6 Ω 1% resistor colour code
+- 32.4 Ω 1% resistor colour code
+- 33.2 Ω 1% resistor colour code
+- 34 Ω 1% resistor colour code
+- 34.8 Ω 1% resistor colour code
+- 35.7 Ω 1% resistor colour code
+- 36.5 Ω 1% resistor colour code
+- 37.4 Ω 1% resistor colour code
+- 38.3 Ω 1% resistor colour code
+- 39.2 Ω 1% resistor colour code
+- 40.2 Ω 1% resistor colour code
+- 41.2 Ω 1% resistor colour code
+- 42.2 Ω 1% resistor colour code
+- 43.2 Ω 1% resistor colour code
+- 44.2 Ω 1% resistor colour code
+- 45.3 Ω 1% resistor colour code
+- 46.4 Ω 1% resistor colour code
+- 47.5 Ω 1% resistor colour code
+- 48.7 Ω 1% resistor colour code
+- 49.9 Ω 1% resistor colour code
+- 51.1 Ω 1% resistor colour code
+- 52.3 Ω 1% resistor colour code
+- 53.6 Ω 1% resistor colour code
+- 54.9 Ω 1% resistor colour code
+- 56.2 Ω 1% resistor colour code
+- 57.6 Ω 1% resistor colour code
+- 59 Ω 1% resistor colour code
+- 60.4 Ω 1% resistor colour code
+- 61.9 Ω 1% resistor colour code
+- 63.4 Ω 1% resistor colour code
+- 64.9 Ω 1% resistor colour code
+- 66.5 Ω 1% resistor colour code
+- 68.1 Ω 1% resistor colour code
+- 69.8 Ω 1% resistor colour code
+- 71.5 Ω 1% resistor colour code
+- 73.2 Ω 1% resistor colour code
+- 76.8 Ω 1% resistor colour code
+- 78.7 Ω 1% resistor colour code
+- 80.6 Ω 1% resistor colour code
+- 82.5 Ω 1% resistor colour code
+- 84.5 Ω 1% resistor colour code
+- 86.6 Ω 1% resistor colour code
+- 88.7 Ω 1% resistor colour code
+- 90.9 Ω 1% resistor colour code
+- 93.1 Ω 1% resistor colour code
+- 95.3 Ω 1% resistor colour code
+- 97.6 Ω 1% resistor colour code
+- 102 Ω 1% resistor colour code
+- 105 Ω 1% resistor colour code
+- 107 Ω 1% resistor colour code
+- 113 Ω 1% resistor colour code
+- 115 Ω 1% resistor colour code
+- 118 Ω 1% resistor colour code
+- 121 Ω 1% resistor colour code
+- 124 Ω 1% resistor colour code
+- 127 Ω 1% resistor colour code
+- 133 Ω 1% resistor colour code
+- 137 Ω 1% resistor colour code
+- 140 Ω 1% resistor colour code
+- 143 Ω 1% resistor colour code
+- 147 Ω 1% resistor colour code
+- 154 Ω 1% resistor colour code
+- 158 Ω 1% resistor colour code
+- 162 Ω 1% resistor colour code
+- 165 Ω 1% resistor colour code
+- 169 Ω 1% resistor colour code
+- 174 Ω 1% resistor colour code
+- 178 Ω 1% resistor colour code
+- 182 Ω 1% resistor colour code
+- 187 Ω 1% resistor colour code
+- 191 Ω 1% resistor colour code
+- 196 Ω 1% resistor colour code
+- 205 Ω 1% resistor colour code
+- 210 Ω 1% resistor colour code
+- 215 Ω 1% resistor colour code
+- 221 Ω 1% resistor colour code
+- 226 Ω 1% resistor colour code
+- 232 Ω 1% resistor colour code
+- 237 Ω 1% resistor colour code
+- 243 Ω 1% resistor colour code
+- 249 Ω 1% resistor colour code
+- 255 Ω 1% resistor colour code
+- 261 Ω 1% resistor colour code
+- 267 Ω 1% resistor colour code
+- 274 Ω 1% resistor colour code
+- 280 Ω 1% resistor colour code
+- 287 Ω 1% resistor colour code
+- 294 Ω 1% resistor colour code
+- 301 Ω 1% resistor colour code
+- 309 Ω 1% resistor colour code
+- 316 Ω 1% resistor colour code
+- 324 Ω 1% resistor colour code
+- 332 Ω 1% resistor colour code
+- 340 Ω 1% resistor colour code
+- 348 Ω 1% resistor colour code
+- 357 Ω 1% resistor colour code
+- 365 Ω 1% resistor colour code
+- 374 Ω 1% resistor colour code
+- 383 Ω 1% resistor colour code
+- 392 Ω 1% resistor colour code
+- 402 Ω 1% resistor colour code
+- 412 Ω 1% resistor colour code
+- 422 Ω 1% resistor colour code
+- 432 Ω 1% resistor colour code
+- 442 Ω 1% resistor colour code
+- 453 Ω 1% resistor colour code
+- 464 Ω 1% resistor colour code
+- 475 Ω 1% resistor colour code
+- 487 Ω 1% resistor colour code
+- 499 Ω 1% resistor colour code
+- 511 Ω 1% resistor colour code
+- 523 Ω 1% resistor colour code
+- 536 Ω 1% resistor colour code
+- 549 Ω 1% resistor colour code
+- 562 Ω 1% resistor colour code
+- 576 Ω 1% resistor colour code
+- 590 Ω 1% resistor colour code
+- 604 Ω 1% resistor colour code
+- 619 Ω 1% resistor colour code
+- 634 Ω 1% resistor colour code
+- 649 Ω 1% resistor colour code
+- 665 Ω 1% resistor colour code
+- 681 Ω 1% resistor colour code
+- 698 Ω 1% resistor colour code
+- 715 Ω 1% resistor colour code
+- 732 Ω 1% resistor colour code
+- 768 Ω 1% resistor colour code
+- 787 Ω 1% resistor colour code
+- 806 Ω 1% resistor colour code
+- 825 Ω 1% resistor colour code
+- 845 Ω 1% resistor colour code
+- 866 Ω 1% resistor colour code
+- 887 Ω 1% resistor colour code
+- 909 Ω 1% resistor colour code
+- 931 Ω 1% resistor colour code
+- 953 Ω 1% resistor colour code
+- 976 Ω 1% resistor colour code
+- 1.02 kΩ 1% resistor colour code
+- 1.05 kΩ 1% resistor colour code
+- 1.07 kΩ 1% resistor colour code
+- 1.13 kΩ 1% resistor colour code
+- 1.15 kΩ 1% resistor colour code
+- 1.18 kΩ 1% resistor colour code
+- 1.21 kΩ 1% resistor colour code
+- 1.24 kΩ 1% resistor colour code
+- 1.27 kΩ 1% resistor colour code
+- 1.33 kΩ 1% resistor colour code
+- 1.37 kΩ 1% resistor colour code
+- 1.4 kΩ 1% resistor colour code
+- 1.43 kΩ 1% resistor colour code
+- 1.47 kΩ 1% resistor colour code
+- 1.54 kΩ 1% resistor colour code
+- 1.58 kΩ 1% resistor colour code
+- 1.62 kΩ 1% resistor colour code
+- 1.65 kΩ 1% resistor colour code
+- 1.69 kΩ 1% resistor colour code
+- 1.74 kΩ 1% resistor colour code
+- 1.78 kΩ 1% resistor colour code
+- 1.82 kΩ 1% resistor colour code
+- 1.87 kΩ 1% resistor colour code
+- 1.91 kΩ 1% resistor colour code
+- 1.96 kΩ 1% resistor colour code
+- 2.05 kΩ 1% resistor colour code
+- 2.1 kΩ 1% resistor colour code
+- 2.15 kΩ 1% resistor colour code
+- 2.21 kΩ 1% resistor colour code
+- 2.26 kΩ 1% resistor colour code
+- 2.32 kΩ 1% resistor colour code
+- 2.37 kΩ 1% resistor colour code
+- 2.43 kΩ 1% resistor colour code
+- 2.49 kΩ 1% resistor colour code
+- 2.55 kΩ 1% resistor colour code
+- 2.61 kΩ 1% resistor colour code
+- 2.67 kΩ 1% resistor colour code
+- 2.74 kΩ 1% resistor colour code
+- 2.8 kΩ 1% resistor colour code
+- 2.87 kΩ 1% resistor colour code
+- 2.94 kΩ 1% resistor colour code
+- 3.01 kΩ 1% resistor colour code
+- 3.09 kΩ 1% resistor colour code
+- 3.16 kΩ 1% resistor colour code
+- 3.24 kΩ 1% resistor colour code
+- 3.32 kΩ 1% resistor colour code
+- 3.4 kΩ 1% resistor colour code
+- 3.48 kΩ 1% resistor colour code
+- 3.57 kΩ 1% resistor colour code
+- 3.65 kΩ 1% resistor colour code
+- 3.74 kΩ 1% resistor colour code
+- 3.83 kΩ 1% resistor colour code
+- 3.92 kΩ 1% resistor colour code
+- 4.02 kΩ 1% resistor colour code
+- 4.12 kΩ 1% resistor colour code
+- 4.22 kΩ 1% resistor colour code
+- 4.32 kΩ 1% resistor colour code
+- 4.42 kΩ 1% resistor colour code
+- 4.53 kΩ 1% resistor colour code
+- 4.64 kΩ 1% resistor colour code
+- 4.75 kΩ 1% resistor colour code
+- 4.87 kΩ 1% resistor colour code
+- 4.99 kΩ 1% resistor colour code
+- 5.11 kΩ 1% resistor colour code
+- 5.23 kΩ 1% resistor colour code
+- 5.36 kΩ 1% resistor colour code
+- 5.49 kΩ 1% resistor colour code
+- 5.62 kΩ 1% resistor colour code
+- 5.76 kΩ 1% resistor colour code
+- 5.9 kΩ 1% resistor colour code
+- 6.04 kΩ 1% resistor colour code
+- 6.19 kΩ 1% resistor colour code
+- 6.34 kΩ 1% resistor colour code
+- 6.49 kΩ 1% resistor colour code
+- 6.65 kΩ 1% resistor colour code
+- 6.81 kΩ 1% resistor colour code
+- 6.98 kΩ 1% resistor colour code
+- 7.15 kΩ 1% resistor colour code
+- 7.32 kΩ 1% resistor colour code
+- 7.68 kΩ 1% resistor colour code
+- 7.87 kΩ 1% resistor colour code
+- 8.06 kΩ 1% resistor colour code
+- 8.25 kΩ 1% resistor colour code
+- 8.45 kΩ 1% resistor colour code
+- 8.66 kΩ 1% resistor colour code
+- 8.87 kΩ 1% resistor colour code
+- 9.09 kΩ 1% resistor colour code
+- 9.31 kΩ 1% resistor colour code
+- 9.53 kΩ 1% resistor colour code
+- 9.76 kΩ 1% resistor colour code
+- 10.2 kΩ 1% resistor colour code
+- 10.5 kΩ 1% resistor colour code
+- 10.7 kΩ 1% resistor colour code
+- 11.3 kΩ 1% resistor colour code
+- 11.5 kΩ 1% resistor colour code
+- 11.8 kΩ 1% resistor colour code
+- 12.1 kΩ 1% resistor colour code
+- 12.4 kΩ 1% resistor colour code
+- 12.7 kΩ 1% resistor colour code
+- 13.3 kΩ 1% resistor colour code
+- 13.7 kΩ 1% resistor colour code
+- 14 kΩ 1% resistor colour code
+- 14.3 kΩ 1% resistor colour code
+- 14.7 kΩ 1% resistor colour code
+- 15.4 kΩ 1% resistor colour code
+- 15.8 kΩ 1% resistor colour code
+- 16.2 kΩ 1% resistor colour code
+- 16.5 kΩ 1% resistor colour code
+- 16.9 kΩ 1% resistor colour code
+- 17.4 kΩ 1% resistor colour code
+- 17.8 kΩ 1% resistor colour code
+- 18.2 kΩ 1% resistor colour code
+- 18.7 kΩ 1% resistor colour code
+- 19.1 kΩ 1% resistor colour code
+- 19.6 kΩ 1% resistor colour code
+- 20.5 kΩ 1% resistor colour code
+- 21 kΩ 1% resistor colour code
+- 21.5 kΩ 1% resistor colour code
+- 22.1 kΩ 1% resistor colour code
+- 22.6 kΩ 1% resistor colour code
+- 23.2 kΩ 1% resistor colour code
+- 23.7 kΩ 1% resistor colour code
+- 24.3 kΩ 1% resistor colour code
+- 24.9 kΩ 1% resistor colour code
+- 25.5 kΩ 1% resistor colour code
+- 26.1 kΩ 1% resistor colour code
+- 26.7 kΩ 1% resistor colour code
+- 27.4 kΩ 1% resistor colour code
+- 28 kΩ 1% resistor colour code
+- 28.7 kΩ 1% resistor colour code
+- 29.4 kΩ 1% resistor colour code
+- 30.1 kΩ 1% resistor colour code
+- 30.9 kΩ 1% resistor colour code
+- 31.6 kΩ 1% resistor colour code
+- 32.4 kΩ 1% resistor colour code
+- 33.2 kΩ 1% resistor colour code
+- 34 kΩ 1% resistor colour code
+- 34.8 kΩ 1% resistor colour code
+- 35.7 kΩ 1% resistor colour code
+- 36.5 kΩ 1% resistor colour code
+- 37.4 kΩ 1% resistor colour code
+- 38.3 kΩ 1% resistor colour code
+- 39.2 kΩ 1% resistor colour code
+- 40.2 kΩ 1% resistor colour code
+- 41.2 kΩ 1% resistor colour code
+- 42.2 kΩ 1% resistor colour code
+- 43.2 kΩ 1% resistor colour code
+- 44.2 kΩ 1% resistor colour code
+- 45.3 kΩ 1% resistor colour code
+- 46.4 kΩ 1% resistor colour code
+- 47.5 kΩ 1% resistor colour code
+- 48.7 kΩ 1% resistor colour code
+- 49.9 kΩ 1% resistor colour code
+- 51.1 kΩ 1% resistor colour code
+- 52.3 kΩ 1% resistor colour code
+- 53.6 kΩ 1% resistor colour code
+- 54.9 kΩ 1% resistor colour code
+- 56.2 kΩ 1% resistor colour code
+- 57.6 kΩ 1% resistor colour code
+- 59 kΩ 1% resistor colour code
+- 60.4 kΩ 1% resistor colour code
+- 61.9 kΩ 1% resistor colour code
+- 63.4 kΩ 1% resistor colour code
+- 64.9 kΩ 1% resistor colour code
+- 66.5 kΩ 1% resistor colour code
+- 68.1 kΩ 1% resistor colour code
+- 69.8 kΩ 1% resistor colour code
+- 71.5 kΩ 1% resistor colour code
+- 73.2 kΩ 1% resistor colour code
+- 76.8 kΩ 1% resistor colour code
+- 78.7 kΩ 1% resistor colour code
+- 80.6 kΩ 1% resistor colour code
+- 82.5 kΩ 1% resistor colour code
+- 84.5 kΩ 1% resistor colour code
+- 86.6 kΩ 1% resistor colour code
+- 88.7 kΩ 1% resistor colour code
+- 90.9 kΩ 1% resistor colour code
+- 93.1 kΩ 1% resistor colour code
+- 95.3 kΩ 1% resistor colour code
+- 97.6 kΩ 1% resistor colour code
+- 102 kΩ 1% resistor colour code
+- 105 kΩ 1% resistor colour code
+- 107 kΩ 1% resistor colour code
+- 113 kΩ 1% resistor colour code
+- 115 kΩ 1% resistor colour code
+- 118 kΩ 1% resistor colour code
+- 121 kΩ 1% resistor colour code
+- 124 kΩ 1% resistor colour code
+- 127 kΩ 1% resistor colour code
+- 133 kΩ 1% resistor colour code
+- 137 kΩ 1% resistor colour code
+- 140 kΩ 1% resistor colour code
+- 143 kΩ 1% resistor colour code
+- 147 kΩ 1% resistor colour code
+- 154 kΩ 1% resistor colour code
+- 158 kΩ 1% resistor colour code
+- 162 kΩ 1% resistor colour code
+- 165 kΩ 1% resistor colour code
+- 169 kΩ 1% resistor colour code
+- 174 kΩ 1% resistor colour code
+- 178 kΩ 1% resistor colour code
+- 182 kΩ 1% resistor colour code
+- 187 kΩ 1% resistor colour code
+- 191 kΩ 1% resistor colour code
+- 196 kΩ 1% resistor colour code
+- 205 kΩ 1% resistor colour code
+- 210 kΩ 1% resistor colour code
+- 215 kΩ 1% resistor colour code
+- 221 kΩ 1% resistor colour code
+- 226 kΩ 1% resistor colour code
+- 232 kΩ 1% resistor colour code
+- 237 kΩ 1% resistor colour code
+- 243 kΩ 1% resistor colour code
+- 249 kΩ 1% resistor colour code
+- 255 kΩ 1% resistor colour code
+- 261 kΩ 1% resistor colour code
+- 267 kΩ 1% resistor colour code
+- 274 kΩ 1% resistor colour code
+- 280 kΩ 1% resistor colour code
+- 287 kΩ 1% resistor colour code
+- 294 kΩ 1% resistor colour code
+- 301 kΩ 1% resistor colour code
+- 309 kΩ 1% resistor colour code
+- 316 kΩ 1% resistor colour code
+- 324 kΩ 1% resistor colour code
+- 332 kΩ 1% resistor colour code
+- 340 kΩ 1% resistor colour code
+- 348 kΩ 1% resistor colour code
+- 357 kΩ 1% resistor colour code
+- 365 kΩ 1% resistor colour code
+- 374 kΩ 1% resistor colour code
+- 383 kΩ 1% resistor colour code
+- 392 kΩ 1% resistor colour code
+- 402 kΩ 1% resistor colour code
+- 412 kΩ 1% resistor colour code
+- 422 kΩ 1% resistor colour code
+- 432 kΩ 1% resistor colour code
+- 442 kΩ 1% resistor colour code
+- 453 kΩ 1% resistor colour code
+- 464 kΩ 1% resistor colour code
+- 475 kΩ 1% resistor colour code
+- 487 kΩ 1% resistor colour code
+- 499 kΩ 1% resistor colour code
+- 511 kΩ 1% resistor colour code
+- 523 kΩ 1% resistor colour code
+- 536 kΩ 1% resistor colour code
+- 549 kΩ 1% resistor colour code
+- 562 kΩ 1% resistor colour code
+- 576 kΩ 1% resistor colour code
+- 590 kΩ 1% resistor colour code
+- 604 kΩ 1% resistor colour code
+- 619 kΩ 1% resistor colour code
+- 634 kΩ 1% resistor colour code
+- 649 kΩ 1% resistor colour code
+- 665 kΩ 1% resistor colour code
+- 681 kΩ 1% resistor colour code
+- 698 kΩ 1% resistor colour code
+- 715 kΩ 1% resistor colour code
+- 732 kΩ 1% resistor colour code
+- 768 kΩ 1% resistor colour code
+- 787 kΩ 1% resistor colour code
+- 806 kΩ 1% resistor colour code
+- 825 kΩ 1% resistor colour code
+- 845 kΩ 1% resistor colour code
+- 866 kΩ 1% resistor colour code
+- 887 kΩ 1% resistor colour code
+- 909 kΩ 1% resistor colour code
+- 931 kΩ 1% resistor colour code
+- 953 kΩ 1% resistor colour code
+- 976 kΩ 1% resistor colour code
+
+### Capacitors
+
+- 1 pF capacitor code
+- 1.2 pF capacitor code
+- 1.5 pF capacitor code
+- 1.8 pF capacitor code
+- 2.2 pF capacitor code
+- 2.7 pF capacitor code
+- 3.3 pF capacitor code
+- 3.9 pF capacitor code
+- 4.7 pF capacitor code
+- 5.6 pF capacitor code
+- 6.8 pF capacitor code
+- 8.2 pF capacitor code
+- 10 pF capacitor code
+- 12 pF capacitor code
+- 15 pF capacitor code
+- 18 pF capacitor code
+- 22 pF capacitor code
+- 27 pF capacitor code
+- 33 pF capacitor code
+- 39 pF capacitor code
+- 47 pF capacitor code
+- 56 pF capacitor code
+- 68 pF capacitor code
+- 82 pF capacitor code
+- 100 pF capacitor code
+- 120 pF capacitor code
+- 150 pF capacitor code
+- 180 pF capacitor code
+- 220 pF capacitor code
+- 270 pF capacitor code
+- 330 pF capacitor code
+- 390 pF capacitor code
+- 470 pF capacitor code
+- 560 pF capacitor code
+- 680 pF capacitor code
+- 820 pF capacitor code
+- 1 nF capacitor code
+- 1.2 nF capacitor code
+- 1.5 nF capacitor code
+- 1.8 nF capacitor code
+- 2.2 nF capacitor code
+- 2.7 nF capacitor code
+- 3.3 nF capacitor code
+- 3.9 nF capacitor code
+- 4.7 nF capacitor code
+- 5.6 nF capacitor code
+- 6.8 nF capacitor code
+- 8.2 nF capacitor code
+- 10 nF capacitor code
+- 12 nF capacitor code
+- 15 nF capacitor code
+- 18 nF capacitor code
+- 22 nF capacitor code
+- 27 nF capacitor code
+- 33 nF capacitor code
+- 39 nF capacitor code
+- 47 nF capacitor code
+- 56 nF capacitor code
+- 68 nF capacitor code
+- 82 nF capacitor code
+- 100 nF capacitor code
+- 120 nF capacitor code
+- 150 nF capacitor code
+- 180 nF capacitor code
+- 220 nF capacitor code
+- 270 nF capacitor code
+- 330 nF capacitor code
+- 390 nF capacitor code
+- 470 nF capacitor code
+- 560 nF capacitor code
+- 680 nF capacitor code
+- 820 nF capacitor code
+- 1 µF capacitor code
+- 1.2 µF capacitor code
+- 1.5 µF capacitor code
+- 1.8 µF capacitor code
+- 2.2 µF capacitor code
+- 2.7 µF capacitor code
+- 3.3 µF capacitor code
+- 3.9 µF capacitor code
+- 4.7 µF capacitor code
+- 5.6 µF capacitor code
+- 6.8 µF capacitor code
+- 8.2 µF capacitor code
+- 10 µF capacitor code
+
+### Inductors
+
+- 1 µH inductor colour code
+- 1.2 µH inductor colour code
+- 1.5 µH inductor colour code
+- 1.8 µH inductor colour code
+- 2.2 µH inductor colour code
+- 2.7 µH inductor colour code
+- 3.3 µH inductor colour code
+- 3.9 µH inductor colour code
+- 4.7 µH inductor colour code
+- 5.6 µH inductor colour code
+- 6.8 µH inductor colour code
+- 8.2 µH inductor colour code
+- 10 µH inductor colour code
+- 12 µH inductor colour code
+- 15 µH inductor colour code
+- 18 µH inductor colour code
+- 22 µH inductor colour code
+- 27 µH inductor colour code
+- 33 µH inductor colour code
+- 39 µH inductor colour code
+- 47 µH inductor colour code
+- 56 µH inductor colour code
+- 68 µH inductor colour code
+- 82 µH inductor colour code
+- 100 µH inductor colour code
+- 120 µH inductor colour code
+- 150 µH inductor colour code
+- 180 µH inductor colour code
+- 220 µH inductor colour code
+- 270 µH inductor colour code
+- 330 µH inductor colour code
+- 390 µH inductor colour code
+- 470 µH inductor colour code
+- 560 µH inductor colour code
+- 680 µH inductor colour code
+- 820 µH inductor colour code
+- 1 mH inductor colour code
+- 1.2 mH inductor colour code
+- 1.5 mH inductor colour code
+- 1.8 mH inductor colour code
+- 2.2 mH inductor colour code
+- 2.7 mH inductor colour code
+- 3.3 mH inductor colour code
+- 3.9 mH inductor colour code
+- 4.7 mH inductor colour code
+- 5.6 mH inductor colour code
+- 6.8 mH inductor colour code
+- 8.2 mH inductor colour code
+
+[↑ Contents](#contents)
+
 <a id="simulators"></a>
 
 ## Simulators (34)
@@ -8648,6 +21923,5936 @@
 ---
 
 # 🔧 Engineering
+
+<a id="gear-drawings"></a>
+
+## Gear drawings (1,321)
+
+### Module 0.5
+
+- Spur gear drawing: module 0.5, 10 teeth
+- Spur gear drawing: module 0.5, 11 teeth
+- Spur gear drawing: module 0.5, 12 teeth
+- Spur gear drawing: module 0.5, 13 teeth
+- Spur gear drawing: module 0.5, 14 teeth
+- Spur gear drawing: module 0.5, 15 teeth
+- Spur gear drawing: module 0.5, 16 teeth
+- Spur gear drawing: module 0.5, 17 teeth
+- Spur gear drawing: module 0.5, 18 teeth
+- Spur gear drawing: module 0.5, 19 teeth
+- Spur gear drawing: module 0.5, 20 teeth
+- Spur gear drawing: module 0.5, 21 teeth
+- Spur gear drawing: module 0.5, 22 teeth
+- Spur gear drawing: module 0.5, 23 teeth
+- Spur gear drawing: module 0.5, 24 teeth
+- Spur gear drawing: module 0.5, 25 teeth
+- Spur gear drawing: module 0.5, 26 teeth
+- Spur gear drawing: module 0.5, 27 teeth
+- Spur gear drawing: module 0.5, 28 teeth
+- Spur gear drawing: module 0.5, 29 teeth
+- Spur gear drawing: module 0.5, 30 teeth
+- Spur gear drawing: module 0.5, 31 teeth
+- Spur gear drawing: module 0.5, 32 teeth
+- Spur gear drawing: module 0.5, 33 teeth
+- Spur gear drawing: module 0.5, 34 teeth
+- Spur gear drawing: module 0.5, 35 teeth
+- Spur gear drawing: module 0.5, 36 teeth
+- Spur gear drawing: module 0.5, 37 teeth
+- Spur gear drawing: module 0.5, 38 teeth
+- Spur gear drawing: module 0.5, 39 teeth
+- Spur gear drawing: module 0.5, 40 teeth
+- Spur gear drawing: module 0.5, 41 teeth
+- Spur gear drawing: module 0.5, 42 teeth
+- Spur gear drawing: module 0.5, 43 teeth
+- Spur gear drawing: module 0.5, 44 teeth
+- Spur gear drawing: module 0.5, 45 teeth
+- Spur gear drawing: module 0.5, 46 teeth
+- Spur gear drawing: module 0.5, 47 teeth
+- Spur gear drawing: module 0.5, 48 teeth
+- Spur gear drawing: module 0.5, 49 teeth
+- Spur gear drawing: module 0.5, 50 teeth
+- Spur gear drawing: module 0.5, 51 teeth
+- Spur gear drawing: module 0.5, 52 teeth
+- Spur gear drawing: module 0.5, 53 teeth
+- Spur gear drawing: module 0.5, 54 teeth
+- Spur gear drawing: module 0.5, 55 teeth
+- Spur gear drawing: module 0.5, 56 teeth
+- Spur gear drawing: module 0.5, 57 teeth
+- Spur gear drawing: module 0.5, 58 teeth
+- Spur gear drawing: module 0.5, 59 teeth
+- Spur gear drawing: module 0.5, 60 teeth
+- Spur gear drawing: module 0.5, 61 teeth
+- Spur gear drawing: module 0.5, 62 teeth
+- Spur gear drawing: module 0.5, 63 teeth
+- Spur gear drawing: module 0.5, 64 teeth
+- Spur gear drawing: module 0.5, 65 teeth
+- Spur gear drawing: module 0.5, 66 teeth
+- Spur gear drawing: module 0.5, 67 teeth
+- Spur gear drawing: module 0.5, 68 teeth
+- Spur gear drawing: module 0.5, 69 teeth
+- Spur gear drawing: module 0.5, 70 teeth
+- Spur gear drawing: module 0.5, 71 teeth
+- Spur gear drawing: module 0.5, 72 teeth
+- Spur gear drawing: module 0.5, 73 teeth
+- Spur gear drawing: module 0.5, 74 teeth
+- Spur gear drawing: module 0.5, 75 teeth
+- Spur gear drawing: module 0.5, 76 teeth
+- Spur gear drawing: module 0.5, 77 teeth
+- Spur gear drawing: module 0.5, 78 teeth
+- Spur gear drawing: module 0.5, 79 teeth
+- Spur gear drawing: module 0.5, 80 teeth
+- Spur gear drawing: module 0.5, 81 teeth
+- Spur gear drawing: module 0.5, 82 teeth
+- Spur gear drawing: module 0.5, 83 teeth
+- Spur gear drawing: module 0.5, 84 teeth
+- Spur gear drawing: module 0.5, 85 teeth
+- Spur gear drawing: module 0.5, 86 teeth
+- Spur gear drawing: module 0.5, 87 teeth
+- Spur gear drawing: module 0.5, 88 teeth
+- Spur gear drawing: module 0.5, 89 teeth
+- Spur gear drawing: module 0.5, 90 teeth
+- Spur gear drawing: module 0.5, 91 teeth
+- Spur gear drawing: module 0.5, 92 teeth
+- Spur gear drawing: module 0.5, 93 teeth
+- Spur gear drawing: module 0.5, 94 teeth
+- Spur gear drawing: module 0.5, 95 teeth
+- Spur gear drawing: module 0.5, 96 teeth
+- Spur gear drawing: module 0.5, 97 teeth
+- Spur gear drawing: module 0.5, 98 teeth
+- Spur gear drawing: module 0.5, 99 teeth
+- Spur gear drawing: module 0.5, 100 teeth
+
+### Module 0.8
+
+- Spur gear drawing: module 0.8, 10 teeth
+- Spur gear drawing: module 0.8, 11 teeth
+- Spur gear drawing: module 0.8, 12 teeth
+- Spur gear drawing: module 0.8, 13 teeth
+- Spur gear drawing: module 0.8, 14 teeth
+- Spur gear drawing: module 0.8, 15 teeth
+- Spur gear drawing: module 0.8, 16 teeth
+- Spur gear drawing: module 0.8, 17 teeth
+- Spur gear drawing: module 0.8, 18 teeth
+- Spur gear drawing: module 0.8, 19 teeth
+- Spur gear drawing: module 0.8, 20 teeth
+- Spur gear drawing: module 0.8, 21 teeth
+- Spur gear drawing: module 0.8, 22 teeth
+- Spur gear drawing: module 0.8, 23 teeth
+- Spur gear drawing: module 0.8, 24 teeth
+- Spur gear drawing: module 0.8, 25 teeth
+- Spur gear drawing: module 0.8, 26 teeth
+- Spur gear drawing: module 0.8, 27 teeth
+- Spur gear drawing: module 0.8, 28 teeth
+- Spur gear drawing: module 0.8, 29 teeth
+- Spur gear drawing: module 0.8, 30 teeth
+- Spur gear drawing: module 0.8, 31 teeth
+- Spur gear drawing: module 0.8, 32 teeth
+- Spur gear drawing: module 0.8, 33 teeth
+- Spur gear drawing: module 0.8, 34 teeth
+- Spur gear drawing: module 0.8, 35 teeth
+- Spur gear drawing: module 0.8, 36 teeth
+- Spur gear drawing: module 0.8, 37 teeth
+- Spur gear drawing: module 0.8, 38 teeth
+- Spur gear drawing: module 0.8, 39 teeth
+- Spur gear drawing: module 0.8, 40 teeth
+- Spur gear drawing: module 0.8, 41 teeth
+- Spur gear drawing: module 0.8, 42 teeth
+- Spur gear drawing: module 0.8, 43 teeth
+- Spur gear drawing: module 0.8, 44 teeth
+- Spur gear drawing: module 0.8, 45 teeth
+- Spur gear drawing: module 0.8, 46 teeth
+- Spur gear drawing: module 0.8, 47 teeth
+- Spur gear drawing: module 0.8, 48 teeth
+- Spur gear drawing: module 0.8, 49 teeth
+- Spur gear drawing: module 0.8, 50 teeth
+- Spur gear drawing: module 0.8, 51 teeth
+- Spur gear drawing: module 0.8, 52 teeth
+- Spur gear drawing: module 0.8, 53 teeth
+- Spur gear drawing: module 0.8, 54 teeth
+- Spur gear drawing: module 0.8, 55 teeth
+- Spur gear drawing: module 0.8, 56 teeth
+- Spur gear drawing: module 0.8, 57 teeth
+- Spur gear drawing: module 0.8, 58 teeth
+- Spur gear drawing: module 0.8, 59 teeth
+- Spur gear drawing: module 0.8, 60 teeth
+- Spur gear drawing: module 0.8, 61 teeth
+- Spur gear drawing: module 0.8, 62 teeth
+- Spur gear drawing: module 0.8, 63 teeth
+- Spur gear drawing: module 0.8, 64 teeth
+- Spur gear drawing: module 0.8, 65 teeth
+- Spur gear drawing: module 0.8, 66 teeth
+- Spur gear drawing: module 0.8, 67 teeth
+- Spur gear drawing: module 0.8, 68 teeth
+- Spur gear drawing: module 0.8, 69 teeth
+- Spur gear drawing: module 0.8, 70 teeth
+- Spur gear drawing: module 0.8, 71 teeth
+- Spur gear drawing: module 0.8, 72 teeth
+- Spur gear drawing: module 0.8, 73 teeth
+- Spur gear drawing: module 0.8, 74 teeth
+- Spur gear drawing: module 0.8, 75 teeth
+- Spur gear drawing: module 0.8, 76 teeth
+- Spur gear drawing: module 0.8, 77 teeth
+- Spur gear drawing: module 0.8, 78 teeth
+- Spur gear drawing: module 0.8, 79 teeth
+- Spur gear drawing: module 0.8, 80 teeth
+- Spur gear drawing: module 0.8, 81 teeth
+- Spur gear drawing: module 0.8, 82 teeth
+- Spur gear drawing: module 0.8, 83 teeth
+- Spur gear drawing: module 0.8, 84 teeth
+- Spur gear drawing: module 0.8, 85 teeth
+- Spur gear drawing: module 0.8, 86 teeth
+- Spur gear drawing: module 0.8, 87 teeth
+- Spur gear drawing: module 0.8, 88 teeth
+- Spur gear drawing: module 0.8, 89 teeth
+- Spur gear drawing: module 0.8, 90 teeth
+- Spur gear drawing: module 0.8, 91 teeth
+- Spur gear drawing: module 0.8, 92 teeth
+- Spur gear drawing: module 0.8, 93 teeth
+- Spur gear drawing: module 0.8, 94 teeth
+- Spur gear drawing: module 0.8, 95 teeth
+- Spur gear drawing: module 0.8, 96 teeth
+- Spur gear drawing: module 0.8, 97 teeth
+- Spur gear drawing: module 0.8, 98 teeth
+- Spur gear drawing: module 0.8, 99 teeth
+- Spur gear drawing: module 0.8, 100 teeth
+
+### Module 1
+
+- Spur gear drawing: module 1, 10 teeth
+- Spur gear drawing: module 1, 11 teeth
+- Spur gear drawing: module 1, 12 teeth
+- Spur gear drawing: module 1, 13 teeth
+- Spur gear drawing: module 1, 14 teeth
+- Spur gear drawing: module 1, 15 teeth
+- Spur gear drawing: module 1, 16 teeth
+- Spur gear drawing: module 1, 17 teeth
+- Spur gear drawing: module 1, 18 teeth
+- Spur gear drawing: module 1, 19 teeth
+- Spur gear drawing: module 1, 20 teeth
+- Spur gear drawing: module 1, 21 teeth
+- Spur gear drawing: module 1, 22 teeth
+- Spur gear drawing: module 1, 23 teeth
+- Spur gear drawing: module 1, 24 teeth
+- Spur gear drawing: module 1, 25 teeth
+- Spur gear drawing: module 1, 26 teeth
+- Spur gear drawing: module 1, 27 teeth
+- Spur gear drawing: module 1, 28 teeth
+- Spur gear drawing: module 1, 29 teeth
+- Spur gear drawing: module 1, 30 teeth
+- Spur gear drawing: module 1, 31 teeth
+- Spur gear drawing: module 1, 32 teeth
+- Spur gear drawing: module 1, 33 teeth
+- Spur gear drawing: module 1, 34 teeth
+- Spur gear drawing: module 1, 35 teeth
+- Spur gear drawing: module 1, 36 teeth
+- Spur gear drawing: module 1, 37 teeth
+- Spur gear drawing: module 1, 38 teeth
+- Spur gear drawing: module 1, 39 teeth
+- Spur gear drawing: module 1, 40 teeth
+- Spur gear drawing: module 1, 41 teeth
+- Spur gear drawing: module 1, 42 teeth
+- Spur gear drawing: module 1, 43 teeth
+- Spur gear drawing: module 1, 44 teeth
+- Spur gear drawing: module 1, 45 teeth
+- Spur gear drawing: module 1, 46 teeth
+- Spur gear drawing: module 1, 47 teeth
+- Spur gear drawing: module 1, 48 teeth
+- Spur gear drawing: module 1, 49 teeth
+- Spur gear drawing: module 1, 50 teeth
+- Spur gear drawing: module 1, 51 teeth
+- Spur gear drawing: module 1, 52 teeth
+- Spur gear drawing: module 1, 53 teeth
+- Spur gear drawing: module 1, 54 teeth
+- Spur gear drawing: module 1, 55 teeth
+- Spur gear drawing: module 1, 56 teeth
+- Spur gear drawing: module 1, 57 teeth
+- Spur gear drawing: module 1, 58 teeth
+- Spur gear drawing: module 1, 59 teeth
+- Spur gear drawing: module 1, 60 teeth
+- Spur gear drawing: module 1, 61 teeth
+- Spur gear drawing: module 1, 62 teeth
+- Spur gear drawing: module 1, 63 teeth
+- Spur gear drawing: module 1, 64 teeth
+- Spur gear drawing: module 1, 65 teeth
+- Spur gear drawing: module 1, 66 teeth
+- Spur gear drawing: module 1, 67 teeth
+- Spur gear drawing: module 1, 68 teeth
+- Spur gear drawing: module 1, 69 teeth
+- Spur gear drawing: module 1, 70 teeth
+- Spur gear drawing: module 1, 71 teeth
+- Spur gear drawing: module 1, 72 teeth
+- Spur gear drawing: module 1, 73 teeth
+- Spur gear drawing: module 1, 74 teeth
+- Spur gear drawing: module 1, 75 teeth
+- Spur gear drawing: module 1, 76 teeth
+- Spur gear drawing: module 1, 77 teeth
+- Spur gear drawing: module 1, 78 teeth
+- Spur gear drawing: module 1, 79 teeth
+- Spur gear drawing: module 1, 80 teeth
+- Spur gear drawing: module 1, 81 teeth
+- Spur gear drawing: module 1, 82 teeth
+- Spur gear drawing: module 1, 83 teeth
+- Spur gear drawing: module 1, 84 teeth
+- Spur gear drawing: module 1, 85 teeth
+- Spur gear drawing: module 1, 86 teeth
+- Spur gear drawing: module 1, 87 teeth
+- Spur gear drawing: module 1, 88 teeth
+- Spur gear drawing: module 1, 89 teeth
+- Spur gear drawing: module 1, 90 teeth
+- Spur gear drawing: module 1, 91 teeth
+- Spur gear drawing: module 1, 92 teeth
+- Spur gear drawing: module 1, 93 teeth
+- Spur gear drawing: module 1, 94 teeth
+- Spur gear drawing: module 1, 95 teeth
+- Spur gear drawing: module 1, 96 teeth
+- Spur gear drawing: module 1, 97 teeth
+- Spur gear drawing: module 1, 98 teeth
+- Spur gear drawing: module 1, 99 teeth
+- Spur gear drawing: module 1, 100 teeth
+- Spur gear drawing: module 1, 101 teeth
+- Spur gear drawing: module 1, 102 teeth
+- Spur gear drawing: module 1, 103 teeth
+- Spur gear drawing: module 1, 104 teeth
+- Spur gear drawing: module 1, 105 teeth
+- Spur gear drawing: module 1, 106 teeth
+- Spur gear drawing: module 1, 107 teeth
+- Spur gear drawing: module 1, 108 teeth
+- Spur gear drawing: module 1, 109 teeth
+- Spur gear drawing: module 1, 110 teeth
+- Spur gear drawing: module 1, 111 teeth
+- Spur gear drawing: module 1, 112 teeth
+- Spur gear drawing: module 1, 113 teeth
+- Spur gear drawing: module 1, 114 teeth
+- Spur gear drawing: module 1, 115 teeth
+- Spur gear drawing: module 1, 116 teeth
+- Spur gear drawing: module 1, 117 teeth
+- Spur gear drawing: module 1, 118 teeth
+- Spur gear drawing: module 1, 119 teeth
+- Spur gear drawing: module 1, 120 teeth
+
+### Module 1.25
+
+- Spur gear drawing: module 1.25, 10 teeth
+- Spur gear drawing: module 1.25, 11 teeth
+- Spur gear drawing: module 1.25, 12 teeth
+- Spur gear drawing: module 1.25, 13 teeth
+- Spur gear drawing: module 1.25, 14 teeth
+- Spur gear drawing: module 1.25, 15 teeth
+- Spur gear drawing: module 1.25, 16 teeth
+- Spur gear drawing: module 1.25, 17 teeth
+- Spur gear drawing: module 1.25, 18 teeth
+- Spur gear drawing: module 1.25, 19 teeth
+- Spur gear drawing: module 1.25, 20 teeth
+- Spur gear drawing: module 1.25, 21 teeth
+- Spur gear drawing: module 1.25, 22 teeth
+- Spur gear drawing: module 1.25, 23 teeth
+- Spur gear drawing: module 1.25, 24 teeth
+- Spur gear drawing: module 1.25, 25 teeth
+- Spur gear drawing: module 1.25, 26 teeth
+- Spur gear drawing: module 1.25, 27 teeth
+- Spur gear drawing: module 1.25, 28 teeth
+- Spur gear drawing: module 1.25, 29 teeth
+- Spur gear drawing: module 1.25, 30 teeth
+- Spur gear drawing: module 1.25, 31 teeth
+- Spur gear drawing: module 1.25, 32 teeth
+- Spur gear drawing: module 1.25, 33 teeth
+- Spur gear drawing: module 1.25, 34 teeth
+- Spur gear drawing: module 1.25, 35 teeth
+- Spur gear drawing: module 1.25, 36 teeth
+- Spur gear drawing: module 1.25, 37 teeth
+- Spur gear drawing: module 1.25, 38 teeth
+- Spur gear drawing: module 1.25, 39 teeth
+- Spur gear drawing: module 1.25, 40 teeth
+- Spur gear drawing: module 1.25, 41 teeth
+- Spur gear drawing: module 1.25, 42 teeth
+- Spur gear drawing: module 1.25, 43 teeth
+- Spur gear drawing: module 1.25, 44 teeth
+- Spur gear drawing: module 1.25, 45 teeth
+- Spur gear drawing: module 1.25, 46 teeth
+- Spur gear drawing: module 1.25, 47 teeth
+- Spur gear drawing: module 1.25, 48 teeth
+- Spur gear drawing: module 1.25, 49 teeth
+- Spur gear drawing: module 1.25, 50 teeth
+- Spur gear drawing: module 1.25, 51 teeth
+- Spur gear drawing: module 1.25, 52 teeth
+- Spur gear drawing: module 1.25, 53 teeth
+- Spur gear drawing: module 1.25, 54 teeth
+- Spur gear drawing: module 1.25, 55 teeth
+- Spur gear drawing: module 1.25, 56 teeth
+- Spur gear drawing: module 1.25, 57 teeth
+- Spur gear drawing: module 1.25, 58 teeth
+- Spur gear drawing: module 1.25, 59 teeth
+- Spur gear drawing: module 1.25, 60 teeth
+- Spur gear drawing: module 1.25, 61 teeth
+- Spur gear drawing: module 1.25, 62 teeth
+- Spur gear drawing: module 1.25, 63 teeth
+- Spur gear drawing: module 1.25, 64 teeth
+- Spur gear drawing: module 1.25, 65 teeth
+- Spur gear drawing: module 1.25, 66 teeth
+- Spur gear drawing: module 1.25, 67 teeth
+- Spur gear drawing: module 1.25, 68 teeth
+- Spur gear drawing: module 1.25, 69 teeth
+- Spur gear drawing: module 1.25, 70 teeth
+- Spur gear drawing: module 1.25, 71 teeth
+- Spur gear drawing: module 1.25, 72 teeth
+- Spur gear drawing: module 1.25, 73 teeth
+- Spur gear drawing: module 1.25, 74 teeth
+- Spur gear drawing: module 1.25, 75 teeth
+- Spur gear drawing: module 1.25, 76 teeth
+- Spur gear drawing: module 1.25, 77 teeth
+- Spur gear drawing: module 1.25, 78 teeth
+- Spur gear drawing: module 1.25, 79 teeth
+- Spur gear drawing: module 1.25, 80 teeth
+- Spur gear drawing: module 1.25, 81 teeth
+- Spur gear drawing: module 1.25, 82 teeth
+- Spur gear drawing: module 1.25, 83 teeth
+- Spur gear drawing: module 1.25, 84 teeth
+- Spur gear drawing: module 1.25, 85 teeth
+- Spur gear drawing: module 1.25, 86 teeth
+- Spur gear drawing: module 1.25, 87 teeth
+- Spur gear drawing: module 1.25, 88 teeth
+- Spur gear drawing: module 1.25, 89 teeth
+- Spur gear drawing: module 1.25, 90 teeth
+- Spur gear drawing: module 1.25, 91 teeth
+- Spur gear drawing: module 1.25, 92 teeth
+- Spur gear drawing: module 1.25, 93 teeth
+- Spur gear drawing: module 1.25, 94 teeth
+- Spur gear drawing: module 1.25, 95 teeth
+- Spur gear drawing: module 1.25, 96 teeth
+- Spur gear drawing: module 1.25, 97 teeth
+- Spur gear drawing: module 1.25, 98 teeth
+- Spur gear drawing: module 1.25, 99 teeth
+- Spur gear drawing: module 1.25, 100 teeth
+
+### Module 1.5
+
+- Spur gear drawing: module 1.5, 10 teeth
+- Spur gear drawing: module 1.5, 11 teeth
+- Spur gear drawing: module 1.5, 12 teeth
+- Spur gear drawing: module 1.5, 13 teeth
+- Spur gear drawing: module 1.5, 14 teeth
+- Spur gear drawing: module 1.5, 15 teeth
+- Spur gear drawing: module 1.5, 16 teeth
+- Spur gear drawing: module 1.5, 17 teeth
+- Spur gear drawing: module 1.5, 18 teeth
+- Spur gear drawing: module 1.5, 19 teeth
+- Spur gear drawing: module 1.5, 20 teeth
+- Spur gear drawing: module 1.5, 21 teeth
+- Spur gear drawing: module 1.5, 22 teeth
+- Spur gear drawing: module 1.5, 23 teeth
+- Spur gear drawing: module 1.5, 24 teeth
+- Spur gear drawing: module 1.5, 25 teeth
+- Spur gear drawing: module 1.5, 26 teeth
+- Spur gear drawing: module 1.5, 27 teeth
+- Spur gear drawing: module 1.5, 28 teeth
+- Spur gear drawing: module 1.5, 29 teeth
+- Spur gear drawing: module 1.5, 30 teeth
+- Spur gear drawing: module 1.5, 31 teeth
+- Spur gear drawing: module 1.5, 32 teeth
+- Spur gear drawing: module 1.5, 33 teeth
+- Spur gear drawing: module 1.5, 34 teeth
+- Spur gear drawing: module 1.5, 35 teeth
+- Spur gear drawing: module 1.5, 36 teeth
+- Spur gear drawing: module 1.5, 37 teeth
+- Spur gear drawing: module 1.5, 38 teeth
+- Spur gear drawing: module 1.5, 39 teeth
+- Spur gear drawing: module 1.5, 40 teeth
+- Spur gear drawing: module 1.5, 41 teeth
+- Spur gear drawing: module 1.5, 42 teeth
+- Spur gear drawing: module 1.5, 43 teeth
+- Spur gear drawing: module 1.5, 44 teeth
+- Spur gear drawing: module 1.5, 45 teeth
+- Spur gear drawing: module 1.5, 46 teeth
+- Spur gear drawing: module 1.5, 47 teeth
+- Spur gear drawing: module 1.5, 48 teeth
+- Spur gear drawing: module 1.5, 49 teeth
+- Spur gear drawing: module 1.5, 50 teeth
+- Spur gear drawing: module 1.5, 51 teeth
+- Spur gear drawing: module 1.5, 52 teeth
+- Spur gear drawing: module 1.5, 53 teeth
+- Spur gear drawing: module 1.5, 54 teeth
+- Spur gear drawing: module 1.5, 55 teeth
+- Spur gear drawing: module 1.5, 56 teeth
+- Spur gear drawing: module 1.5, 57 teeth
+- Spur gear drawing: module 1.5, 58 teeth
+- Spur gear drawing: module 1.5, 59 teeth
+- Spur gear drawing: module 1.5, 60 teeth
+- Spur gear drawing: module 1.5, 61 teeth
+- Spur gear drawing: module 1.5, 62 teeth
+- Spur gear drawing: module 1.5, 63 teeth
+- Spur gear drawing: module 1.5, 64 teeth
+- Spur gear drawing: module 1.5, 65 teeth
+- Spur gear drawing: module 1.5, 66 teeth
+- Spur gear drawing: module 1.5, 67 teeth
+- Spur gear drawing: module 1.5, 68 teeth
+- Spur gear drawing: module 1.5, 69 teeth
+- Spur gear drawing: module 1.5, 70 teeth
+- Spur gear drawing: module 1.5, 71 teeth
+- Spur gear drawing: module 1.5, 72 teeth
+- Spur gear drawing: module 1.5, 73 teeth
+- Spur gear drawing: module 1.5, 74 teeth
+- Spur gear drawing: module 1.5, 75 teeth
+- Spur gear drawing: module 1.5, 76 teeth
+- Spur gear drawing: module 1.5, 77 teeth
+- Spur gear drawing: module 1.5, 78 teeth
+- Spur gear drawing: module 1.5, 79 teeth
+- Spur gear drawing: module 1.5, 80 teeth
+- Spur gear drawing: module 1.5, 81 teeth
+- Spur gear drawing: module 1.5, 82 teeth
+- Spur gear drawing: module 1.5, 83 teeth
+- Spur gear drawing: module 1.5, 84 teeth
+- Spur gear drawing: module 1.5, 85 teeth
+- Spur gear drawing: module 1.5, 86 teeth
+- Spur gear drawing: module 1.5, 87 teeth
+- Spur gear drawing: module 1.5, 88 teeth
+- Spur gear drawing: module 1.5, 89 teeth
+- Spur gear drawing: module 1.5, 90 teeth
+- Spur gear drawing: module 1.5, 91 teeth
+- Spur gear drawing: module 1.5, 92 teeth
+- Spur gear drawing: module 1.5, 93 teeth
+- Spur gear drawing: module 1.5, 94 teeth
+- Spur gear drawing: module 1.5, 95 teeth
+- Spur gear drawing: module 1.5, 96 teeth
+- Spur gear drawing: module 1.5, 97 teeth
+- Spur gear drawing: module 1.5, 98 teeth
+- Spur gear drawing: module 1.5, 99 teeth
+- Spur gear drawing: module 1.5, 100 teeth
+- Spur gear drawing: module 1.5, 101 teeth
+- Spur gear drawing: module 1.5, 102 teeth
+- Spur gear drawing: module 1.5, 103 teeth
+- Spur gear drawing: module 1.5, 104 teeth
+- Spur gear drawing: module 1.5, 105 teeth
+- Spur gear drawing: module 1.5, 106 teeth
+- Spur gear drawing: module 1.5, 107 teeth
+- Spur gear drawing: module 1.5, 108 teeth
+- Spur gear drawing: module 1.5, 109 teeth
+- Spur gear drawing: module 1.5, 110 teeth
+- Spur gear drawing: module 1.5, 111 teeth
+- Spur gear drawing: module 1.5, 112 teeth
+- Spur gear drawing: module 1.5, 113 teeth
+- Spur gear drawing: module 1.5, 114 teeth
+- Spur gear drawing: module 1.5, 115 teeth
+- Spur gear drawing: module 1.5, 116 teeth
+- Spur gear drawing: module 1.5, 117 teeth
+- Spur gear drawing: module 1.5, 118 teeth
+- Spur gear drawing: module 1.5, 119 teeth
+- Spur gear drawing: module 1.5, 120 teeth
+
+### Module 2
+
+- Spur gear drawing: module 2, 10 teeth
+- Spur gear drawing: module 2, 11 teeth
+- Spur gear drawing: module 2, 12 teeth
+- Spur gear drawing: module 2, 13 teeth
+- Spur gear drawing: module 2, 14 teeth
+- Spur gear drawing: module 2, 15 teeth
+- Spur gear drawing: module 2, 16 teeth
+- Spur gear drawing: module 2, 17 teeth
+- Spur gear drawing: module 2, 18 teeth
+- Spur gear drawing: module 2, 19 teeth
+- Spur gear drawing: module 2, 20 teeth
+- Spur gear drawing: module 2, 21 teeth
+- Spur gear drawing: module 2, 22 teeth
+- Spur gear drawing: module 2, 23 teeth
+- Spur gear drawing: module 2, 24 teeth
+- Spur gear drawing: module 2, 25 teeth
+- Spur gear drawing: module 2, 26 teeth
+- Spur gear drawing: module 2, 27 teeth
+- Spur gear drawing: module 2, 28 teeth
+- Spur gear drawing: module 2, 29 teeth
+- Spur gear drawing: module 2, 30 teeth
+- Spur gear drawing: module 2, 31 teeth
+- Spur gear drawing: module 2, 32 teeth
+- Spur gear drawing: module 2, 33 teeth
+- Spur gear drawing: module 2, 34 teeth
+- Spur gear drawing: module 2, 35 teeth
+- Spur gear drawing: module 2, 36 teeth
+- Spur gear drawing: module 2, 37 teeth
+- Spur gear drawing: module 2, 38 teeth
+- Spur gear drawing: module 2, 39 teeth
+- Spur gear drawing: module 2, 40 teeth
+- Spur gear drawing: module 2, 41 teeth
+- Spur gear drawing: module 2, 42 teeth
+- Spur gear drawing: module 2, 43 teeth
+- Spur gear drawing: module 2, 44 teeth
+- Spur gear drawing: module 2, 45 teeth
+- Spur gear drawing: module 2, 46 teeth
+- Spur gear drawing: module 2, 47 teeth
+- Spur gear drawing: module 2, 48 teeth
+- Spur gear drawing: module 2, 49 teeth
+- Spur gear drawing: module 2, 50 teeth
+- Spur gear drawing: module 2, 51 teeth
+- Spur gear drawing: module 2, 52 teeth
+- Spur gear drawing: module 2, 53 teeth
+- Spur gear drawing: module 2, 54 teeth
+- Spur gear drawing: module 2, 55 teeth
+- Spur gear drawing: module 2, 56 teeth
+- Spur gear drawing: module 2, 57 teeth
+- Spur gear drawing: module 2, 58 teeth
+- Spur gear drawing: module 2, 59 teeth
+- Spur gear drawing: module 2, 60 teeth
+- Spur gear drawing: module 2, 61 teeth
+- Spur gear drawing: module 2, 62 teeth
+- Spur gear drawing: module 2, 63 teeth
+- Spur gear drawing: module 2, 64 teeth
+- Spur gear drawing: module 2, 65 teeth
+- Spur gear drawing: module 2, 66 teeth
+- Spur gear drawing: module 2, 67 teeth
+- Spur gear drawing: module 2, 68 teeth
+- Spur gear drawing: module 2, 69 teeth
+- Spur gear drawing: module 2, 70 teeth
+- Spur gear drawing: module 2, 71 teeth
+- Spur gear drawing: module 2, 72 teeth
+- Spur gear drawing: module 2, 73 teeth
+- Spur gear drawing: module 2, 74 teeth
+- Spur gear drawing: module 2, 75 teeth
+- Spur gear drawing: module 2, 76 teeth
+- Spur gear drawing: module 2, 77 teeth
+- Spur gear drawing: module 2, 78 teeth
+- Spur gear drawing: module 2, 79 teeth
+- Spur gear drawing: module 2, 80 teeth
+- Spur gear drawing: module 2, 81 teeth
+- Spur gear drawing: module 2, 82 teeth
+- Spur gear drawing: module 2, 83 teeth
+- Spur gear drawing: module 2, 84 teeth
+- Spur gear drawing: module 2, 85 teeth
+- Spur gear drawing: module 2, 86 teeth
+- Spur gear drawing: module 2, 87 teeth
+- Spur gear drawing: module 2, 88 teeth
+- Spur gear drawing: module 2, 89 teeth
+- Spur gear drawing: module 2, 90 teeth
+- Spur gear drawing: module 2, 91 teeth
+- Spur gear drawing: module 2, 92 teeth
+- Spur gear drawing: module 2, 93 teeth
+- Spur gear drawing: module 2, 94 teeth
+- Spur gear drawing: module 2, 95 teeth
+- Spur gear drawing: module 2, 96 teeth
+- Spur gear drawing: module 2, 97 teeth
+- Spur gear drawing: module 2, 98 teeth
+- Spur gear drawing: module 2, 99 teeth
+- Spur gear drawing: module 2, 100 teeth
+- Spur gear drawing: module 2, 101 teeth
+- Spur gear drawing: module 2, 102 teeth
+- Spur gear drawing: module 2, 103 teeth
+- Spur gear drawing: module 2, 104 teeth
+- Spur gear drawing: module 2, 105 teeth
+- Spur gear drawing: module 2, 106 teeth
+- Spur gear drawing: module 2, 107 teeth
+- Spur gear drawing: module 2, 108 teeth
+- Spur gear drawing: module 2, 109 teeth
+- Spur gear drawing: module 2, 110 teeth
+- Spur gear drawing: module 2, 111 teeth
+- Spur gear drawing: module 2, 112 teeth
+- Spur gear drawing: module 2, 113 teeth
+- Spur gear drawing: module 2, 114 teeth
+- Spur gear drawing: module 2, 115 teeth
+- Spur gear drawing: module 2, 116 teeth
+- Spur gear drawing: module 2, 117 teeth
+- Spur gear drawing: module 2, 118 teeth
+- Spur gear drawing: module 2, 119 teeth
+- Spur gear drawing: module 2, 120 teeth
+
+### Module 2.5
+
+- Spur gear drawing: module 2.5, 10 teeth
+- Spur gear drawing: module 2.5, 11 teeth
+- Spur gear drawing: module 2.5, 12 teeth
+- Spur gear drawing: module 2.5, 13 teeth
+- Spur gear drawing: module 2.5, 14 teeth
+- Spur gear drawing: module 2.5, 15 teeth
+- Spur gear drawing: module 2.5, 16 teeth
+- Spur gear drawing: module 2.5, 17 teeth
+- Spur gear drawing: module 2.5, 18 teeth
+- Spur gear drawing: module 2.5, 19 teeth
+- Spur gear drawing: module 2.5, 20 teeth
+- Spur gear drawing: module 2.5, 21 teeth
+- Spur gear drawing: module 2.5, 22 teeth
+- Spur gear drawing: module 2.5, 23 teeth
+- Spur gear drawing: module 2.5, 24 teeth
+- Spur gear drawing: module 2.5, 25 teeth
+- Spur gear drawing: module 2.5, 26 teeth
+- Spur gear drawing: module 2.5, 27 teeth
+- Spur gear drawing: module 2.5, 28 teeth
+- Spur gear drawing: module 2.5, 29 teeth
+- Spur gear drawing: module 2.5, 30 teeth
+- Spur gear drawing: module 2.5, 31 teeth
+- Spur gear drawing: module 2.5, 32 teeth
+- Spur gear drawing: module 2.5, 33 teeth
+- Spur gear drawing: module 2.5, 34 teeth
+- Spur gear drawing: module 2.5, 35 teeth
+- Spur gear drawing: module 2.5, 36 teeth
+- Spur gear drawing: module 2.5, 37 teeth
+- Spur gear drawing: module 2.5, 38 teeth
+- Spur gear drawing: module 2.5, 39 teeth
+- Spur gear drawing: module 2.5, 40 teeth
+- Spur gear drawing: module 2.5, 41 teeth
+- Spur gear drawing: module 2.5, 42 teeth
+- Spur gear drawing: module 2.5, 43 teeth
+- Spur gear drawing: module 2.5, 44 teeth
+- Spur gear drawing: module 2.5, 45 teeth
+- Spur gear drawing: module 2.5, 46 teeth
+- Spur gear drawing: module 2.5, 47 teeth
+- Spur gear drawing: module 2.5, 48 teeth
+- Spur gear drawing: module 2.5, 49 teeth
+- Spur gear drawing: module 2.5, 50 teeth
+- Spur gear drawing: module 2.5, 51 teeth
+- Spur gear drawing: module 2.5, 52 teeth
+- Spur gear drawing: module 2.5, 53 teeth
+- Spur gear drawing: module 2.5, 54 teeth
+- Spur gear drawing: module 2.5, 55 teeth
+- Spur gear drawing: module 2.5, 56 teeth
+- Spur gear drawing: module 2.5, 57 teeth
+- Spur gear drawing: module 2.5, 58 teeth
+- Spur gear drawing: module 2.5, 59 teeth
+- Spur gear drawing: module 2.5, 60 teeth
+- Spur gear drawing: module 2.5, 61 teeth
+- Spur gear drawing: module 2.5, 62 teeth
+- Spur gear drawing: module 2.5, 63 teeth
+- Spur gear drawing: module 2.5, 64 teeth
+- Spur gear drawing: module 2.5, 65 teeth
+- Spur gear drawing: module 2.5, 66 teeth
+- Spur gear drawing: module 2.5, 67 teeth
+- Spur gear drawing: module 2.5, 68 teeth
+- Spur gear drawing: module 2.5, 69 teeth
+- Spur gear drawing: module 2.5, 70 teeth
+- Spur gear drawing: module 2.5, 71 teeth
+- Spur gear drawing: module 2.5, 72 teeth
+- Spur gear drawing: module 2.5, 73 teeth
+- Spur gear drawing: module 2.5, 74 teeth
+- Spur gear drawing: module 2.5, 75 teeth
+- Spur gear drawing: module 2.5, 76 teeth
+- Spur gear drawing: module 2.5, 77 teeth
+- Spur gear drawing: module 2.5, 78 teeth
+- Spur gear drawing: module 2.5, 79 teeth
+- Spur gear drawing: module 2.5, 80 teeth
+- Spur gear drawing: module 2.5, 81 teeth
+- Spur gear drawing: module 2.5, 82 teeth
+- Spur gear drawing: module 2.5, 83 teeth
+- Spur gear drawing: module 2.5, 84 teeth
+- Spur gear drawing: module 2.5, 85 teeth
+- Spur gear drawing: module 2.5, 86 teeth
+- Spur gear drawing: module 2.5, 87 teeth
+- Spur gear drawing: module 2.5, 88 teeth
+- Spur gear drawing: module 2.5, 89 teeth
+- Spur gear drawing: module 2.5, 90 teeth
+- Spur gear drawing: module 2.5, 91 teeth
+- Spur gear drawing: module 2.5, 92 teeth
+- Spur gear drawing: module 2.5, 93 teeth
+- Spur gear drawing: module 2.5, 94 teeth
+- Spur gear drawing: module 2.5, 95 teeth
+- Spur gear drawing: module 2.5, 96 teeth
+- Spur gear drawing: module 2.5, 97 teeth
+- Spur gear drawing: module 2.5, 98 teeth
+- Spur gear drawing: module 2.5, 99 teeth
+- Spur gear drawing: module 2.5, 100 teeth
+- Spur gear drawing: module 2.5, 101 teeth
+- Spur gear drawing: module 2.5, 102 teeth
+- Spur gear drawing: module 2.5, 103 teeth
+- Spur gear drawing: module 2.5, 104 teeth
+- Spur gear drawing: module 2.5, 105 teeth
+- Spur gear drawing: module 2.5, 106 teeth
+- Spur gear drawing: module 2.5, 107 teeth
+- Spur gear drawing: module 2.5, 108 teeth
+- Spur gear drawing: module 2.5, 109 teeth
+- Spur gear drawing: module 2.5, 110 teeth
+- Spur gear drawing: module 2.5, 111 teeth
+- Spur gear drawing: module 2.5, 112 teeth
+- Spur gear drawing: module 2.5, 113 teeth
+- Spur gear drawing: module 2.5, 114 teeth
+- Spur gear drawing: module 2.5, 115 teeth
+- Spur gear drawing: module 2.5, 116 teeth
+- Spur gear drawing: module 2.5, 117 teeth
+- Spur gear drawing: module 2.5, 118 teeth
+- Spur gear drawing: module 2.5, 119 teeth
+- Spur gear drawing: module 2.5, 120 teeth
+
+### Module 3
+
+- Spur gear drawing: module 3, 10 teeth
+- Spur gear drawing: module 3, 11 teeth
+- Spur gear drawing: module 3, 12 teeth
+- Spur gear drawing: module 3, 13 teeth
+- Spur gear drawing: module 3, 14 teeth
+- Spur gear drawing: module 3, 15 teeth
+- Spur gear drawing: module 3, 16 teeth
+- Spur gear drawing: module 3, 17 teeth
+- Spur gear drawing: module 3, 18 teeth
+- Spur gear drawing: module 3, 19 teeth
+- Spur gear drawing: module 3, 20 teeth
+- Spur gear drawing: module 3, 21 teeth
+- Spur gear drawing: module 3, 22 teeth
+- Spur gear drawing: module 3, 23 teeth
+- Spur gear drawing: module 3, 24 teeth
+- Spur gear drawing: module 3, 25 teeth
+- Spur gear drawing: module 3, 26 teeth
+- Spur gear drawing: module 3, 27 teeth
+- Spur gear drawing: module 3, 28 teeth
+- Spur gear drawing: module 3, 29 teeth
+- Spur gear drawing: module 3, 30 teeth
+- Spur gear drawing: module 3, 31 teeth
+- Spur gear drawing: module 3, 32 teeth
+- Spur gear drawing: module 3, 33 teeth
+- Spur gear drawing: module 3, 34 teeth
+- Spur gear drawing: module 3, 35 teeth
+- Spur gear drawing: module 3, 36 teeth
+- Spur gear drawing: module 3, 37 teeth
+- Spur gear drawing: module 3, 38 teeth
+- Spur gear drawing: module 3, 39 teeth
+- Spur gear drawing: module 3, 40 teeth
+- Spur gear drawing: module 3, 41 teeth
+- Spur gear drawing: module 3, 42 teeth
+- Spur gear drawing: module 3, 43 teeth
+- Spur gear drawing: module 3, 44 teeth
+- Spur gear drawing: module 3, 45 teeth
+- Spur gear drawing: module 3, 46 teeth
+- Spur gear drawing: module 3, 47 teeth
+- Spur gear drawing: module 3, 48 teeth
+- Spur gear drawing: module 3, 49 teeth
+- Spur gear drawing: module 3, 50 teeth
+- Spur gear drawing: module 3, 51 teeth
+- Spur gear drawing: module 3, 52 teeth
+- Spur gear drawing: module 3, 53 teeth
+- Spur gear drawing: module 3, 54 teeth
+- Spur gear drawing: module 3, 55 teeth
+- Spur gear drawing: module 3, 56 teeth
+- Spur gear drawing: module 3, 57 teeth
+- Spur gear drawing: module 3, 58 teeth
+- Spur gear drawing: module 3, 59 teeth
+- Spur gear drawing: module 3, 60 teeth
+- Spur gear drawing: module 3, 61 teeth
+- Spur gear drawing: module 3, 62 teeth
+- Spur gear drawing: module 3, 63 teeth
+- Spur gear drawing: module 3, 64 teeth
+- Spur gear drawing: module 3, 65 teeth
+- Spur gear drawing: module 3, 66 teeth
+- Spur gear drawing: module 3, 67 teeth
+- Spur gear drawing: module 3, 68 teeth
+- Spur gear drawing: module 3, 69 teeth
+- Spur gear drawing: module 3, 70 teeth
+- Spur gear drawing: module 3, 71 teeth
+- Spur gear drawing: module 3, 72 teeth
+- Spur gear drawing: module 3, 73 teeth
+- Spur gear drawing: module 3, 74 teeth
+- Spur gear drawing: module 3, 75 teeth
+- Spur gear drawing: module 3, 76 teeth
+- Spur gear drawing: module 3, 77 teeth
+- Spur gear drawing: module 3, 78 teeth
+- Spur gear drawing: module 3, 79 teeth
+- Spur gear drawing: module 3, 80 teeth
+- Spur gear drawing: module 3, 81 teeth
+- Spur gear drawing: module 3, 82 teeth
+- Spur gear drawing: module 3, 83 teeth
+- Spur gear drawing: module 3, 84 teeth
+- Spur gear drawing: module 3, 85 teeth
+- Spur gear drawing: module 3, 86 teeth
+- Spur gear drawing: module 3, 87 teeth
+- Spur gear drawing: module 3, 88 teeth
+- Spur gear drawing: module 3, 89 teeth
+- Spur gear drawing: module 3, 90 teeth
+- Spur gear drawing: module 3, 91 teeth
+- Spur gear drawing: module 3, 92 teeth
+- Spur gear drawing: module 3, 93 teeth
+- Spur gear drawing: module 3, 94 teeth
+- Spur gear drawing: module 3, 95 teeth
+- Spur gear drawing: module 3, 96 teeth
+- Spur gear drawing: module 3, 97 teeth
+- Spur gear drawing: module 3, 98 teeth
+- Spur gear drawing: module 3, 99 teeth
+- Spur gear drawing: module 3, 100 teeth
+- Spur gear drawing: module 3, 101 teeth
+- Spur gear drawing: module 3, 102 teeth
+- Spur gear drawing: module 3, 103 teeth
+- Spur gear drawing: module 3, 104 teeth
+- Spur gear drawing: module 3, 105 teeth
+- Spur gear drawing: module 3, 106 teeth
+- Spur gear drawing: module 3, 107 teeth
+- Spur gear drawing: module 3, 108 teeth
+- Spur gear drawing: module 3, 109 teeth
+- Spur gear drawing: module 3, 110 teeth
+- Spur gear drawing: module 3, 111 teeth
+- Spur gear drawing: module 3, 112 teeth
+- Spur gear drawing: module 3, 113 teeth
+- Spur gear drawing: module 3, 114 teeth
+- Spur gear drawing: module 3, 115 teeth
+- Spur gear drawing: module 3, 116 teeth
+- Spur gear drawing: module 3, 117 teeth
+- Spur gear drawing: module 3, 118 teeth
+- Spur gear drawing: module 3, 119 teeth
+- Spur gear drawing: module 3, 120 teeth
+
+### Module 4
+
+- Spur gear drawing: module 4, 10 teeth
+- Spur gear drawing: module 4, 11 teeth
+- Spur gear drawing: module 4, 12 teeth
+- Spur gear drawing: module 4, 13 teeth
+- Spur gear drawing: module 4, 14 teeth
+- Spur gear drawing: module 4, 15 teeth
+- Spur gear drawing: module 4, 16 teeth
+- Spur gear drawing: module 4, 17 teeth
+- Spur gear drawing: module 4, 18 teeth
+- Spur gear drawing: module 4, 19 teeth
+- Spur gear drawing: module 4, 20 teeth
+- Spur gear drawing: module 4, 21 teeth
+- Spur gear drawing: module 4, 22 teeth
+- Spur gear drawing: module 4, 23 teeth
+- Spur gear drawing: module 4, 24 teeth
+- Spur gear drawing: module 4, 25 teeth
+- Spur gear drawing: module 4, 26 teeth
+- Spur gear drawing: module 4, 27 teeth
+- Spur gear drawing: module 4, 28 teeth
+- Spur gear drawing: module 4, 29 teeth
+- Spur gear drawing: module 4, 30 teeth
+- Spur gear drawing: module 4, 31 teeth
+- Spur gear drawing: module 4, 32 teeth
+- Spur gear drawing: module 4, 33 teeth
+- Spur gear drawing: module 4, 34 teeth
+- Spur gear drawing: module 4, 35 teeth
+- Spur gear drawing: module 4, 36 teeth
+- Spur gear drawing: module 4, 37 teeth
+- Spur gear drawing: module 4, 38 teeth
+- Spur gear drawing: module 4, 39 teeth
+- Spur gear drawing: module 4, 40 teeth
+- Spur gear drawing: module 4, 41 teeth
+- Spur gear drawing: module 4, 42 teeth
+- Spur gear drawing: module 4, 43 teeth
+- Spur gear drawing: module 4, 44 teeth
+- Spur gear drawing: module 4, 45 teeth
+- Spur gear drawing: module 4, 46 teeth
+- Spur gear drawing: module 4, 47 teeth
+- Spur gear drawing: module 4, 48 teeth
+- Spur gear drawing: module 4, 49 teeth
+- Spur gear drawing: module 4, 50 teeth
+- Spur gear drawing: module 4, 51 teeth
+- Spur gear drawing: module 4, 52 teeth
+- Spur gear drawing: module 4, 53 teeth
+- Spur gear drawing: module 4, 54 teeth
+- Spur gear drawing: module 4, 55 teeth
+- Spur gear drawing: module 4, 56 teeth
+- Spur gear drawing: module 4, 57 teeth
+- Spur gear drawing: module 4, 58 teeth
+- Spur gear drawing: module 4, 59 teeth
+- Spur gear drawing: module 4, 60 teeth
+- Spur gear drawing: module 4, 61 teeth
+- Spur gear drawing: module 4, 62 teeth
+- Spur gear drawing: module 4, 63 teeth
+- Spur gear drawing: module 4, 64 teeth
+- Spur gear drawing: module 4, 65 teeth
+- Spur gear drawing: module 4, 66 teeth
+- Spur gear drawing: module 4, 67 teeth
+- Spur gear drawing: module 4, 68 teeth
+- Spur gear drawing: module 4, 69 teeth
+- Spur gear drawing: module 4, 70 teeth
+- Spur gear drawing: module 4, 71 teeth
+- Spur gear drawing: module 4, 72 teeth
+- Spur gear drawing: module 4, 73 teeth
+- Spur gear drawing: module 4, 74 teeth
+- Spur gear drawing: module 4, 75 teeth
+- Spur gear drawing: module 4, 76 teeth
+- Spur gear drawing: module 4, 77 teeth
+- Spur gear drawing: module 4, 78 teeth
+- Spur gear drawing: module 4, 79 teeth
+- Spur gear drawing: module 4, 80 teeth
+- Spur gear drawing: module 4, 81 teeth
+- Spur gear drawing: module 4, 82 teeth
+- Spur gear drawing: module 4, 83 teeth
+- Spur gear drawing: module 4, 84 teeth
+- Spur gear drawing: module 4, 85 teeth
+- Spur gear drawing: module 4, 86 teeth
+- Spur gear drawing: module 4, 87 teeth
+- Spur gear drawing: module 4, 88 teeth
+- Spur gear drawing: module 4, 89 teeth
+- Spur gear drawing: module 4, 90 teeth
+- Spur gear drawing: module 4, 91 teeth
+- Spur gear drawing: module 4, 92 teeth
+- Spur gear drawing: module 4, 93 teeth
+- Spur gear drawing: module 4, 94 teeth
+- Spur gear drawing: module 4, 95 teeth
+- Spur gear drawing: module 4, 96 teeth
+- Spur gear drawing: module 4, 97 teeth
+- Spur gear drawing: module 4, 98 teeth
+- Spur gear drawing: module 4, 99 teeth
+- Spur gear drawing: module 4, 100 teeth
+- Spur gear drawing: module 4, 101 teeth
+- Spur gear drawing: module 4, 102 teeth
+- Spur gear drawing: module 4, 103 teeth
+- Spur gear drawing: module 4, 104 teeth
+- Spur gear drawing: module 4, 105 teeth
+- Spur gear drawing: module 4, 106 teeth
+- Spur gear drawing: module 4, 107 teeth
+- Spur gear drawing: module 4, 108 teeth
+- Spur gear drawing: module 4, 109 teeth
+- Spur gear drawing: module 4, 110 teeth
+- Spur gear drawing: module 4, 111 teeth
+- Spur gear drawing: module 4, 112 teeth
+- Spur gear drawing: module 4, 113 teeth
+- Spur gear drawing: module 4, 114 teeth
+- Spur gear drawing: module 4, 115 teeth
+- Spur gear drawing: module 4, 116 teeth
+- Spur gear drawing: module 4, 117 teeth
+- Spur gear drawing: module 4, 118 teeth
+- Spur gear drawing: module 4, 119 teeth
+
+### Module 5
+
+- Spur gear drawing: module 5, 10 teeth
+- Spur gear drawing: module 5, 11 teeth
+- Spur gear drawing: module 5, 12 teeth
+- Spur gear drawing: module 5, 13 teeth
+- Spur gear drawing: module 5, 14 teeth
+- Spur gear drawing: module 5, 15 teeth
+- Spur gear drawing: module 5, 16 teeth
+- Spur gear drawing: module 5, 17 teeth
+- Spur gear drawing: module 5, 18 teeth
+- Spur gear drawing: module 5, 19 teeth
+- Spur gear drawing: module 5, 20 teeth
+- Spur gear drawing: module 5, 21 teeth
+- Spur gear drawing: module 5, 22 teeth
+- Spur gear drawing: module 5, 23 teeth
+- Spur gear drawing: module 5, 24 teeth
+- Spur gear drawing: module 5, 25 teeth
+- Spur gear drawing: module 5, 26 teeth
+- Spur gear drawing: module 5, 27 teeth
+- Spur gear drawing: module 5, 28 teeth
+- Spur gear drawing: module 5, 29 teeth
+- Spur gear drawing: module 5, 30 teeth
+- Spur gear drawing: module 5, 31 teeth
+- Spur gear drawing: module 5, 32 teeth
+- Spur gear drawing: module 5, 33 teeth
+- Spur gear drawing: module 5, 34 teeth
+- Spur gear drawing: module 5, 35 teeth
+- Spur gear drawing: module 5, 36 teeth
+- Spur gear drawing: module 5, 37 teeth
+- Spur gear drawing: module 5, 38 teeth
+- Spur gear drawing: module 5, 39 teeth
+- Spur gear drawing: module 5, 40 teeth
+- Spur gear drawing: module 5, 41 teeth
+- Spur gear drawing: module 5, 42 teeth
+- Spur gear drawing: module 5, 43 teeth
+- Spur gear drawing: module 5, 44 teeth
+- Spur gear drawing: module 5, 45 teeth
+- Spur gear drawing: module 5, 46 teeth
+- Spur gear drawing: module 5, 47 teeth
+- Spur gear drawing: module 5, 48 teeth
+- Spur gear drawing: module 5, 49 teeth
+- Spur gear drawing: module 5, 50 teeth
+- Spur gear drawing: module 5, 51 teeth
+- Spur gear drawing: module 5, 52 teeth
+- Spur gear drawing: module 5, 53 teeth
+- Spur gear drawing: module 5, 54 teeth
+- Spur gear drawing: module 5, 55 teeth
+- Spur gear drawing: module 5, 56 teeth
+- Spur gear drawing: module 5, 57 teeth
+- Spur gear drawing: module 5, 58 teeth
+- Spur gear drawing: module 5, 59 teeth
+- Spur gear drawing: module 5, 60 teeth
+- Spur gear drawing: module 5, 61 teeth
+- Spur gear drawing: module 5, 62 teeth
+- Spur gear drawing: module 5, 63 teeth
+- Spur gear drawing: module 5, 64 teeth
+- Spur gear drawing: module 5, 65 teeth
+- Spur gear drawing: module 5, 66 teeth
+- Spur gear drawing: module 5, 67 teeth
+- Spur gear drawing: module 5, 68 teeth
+- Spur gear drawing: module 5, 69 teeth
+- Spur gear drawing: module 5, 70 teeth
+- Spur gear drawing: module 5, 71 teeth
+- Spur gear drawing: module 5, 72 teeth
+- Spur gear drawing: module 5, 73 teeth
+- Spur gear drawing: module 5, 74 teeth
+- Spur gear drawing: module 5, 75 teeth
+- Spur gear drawing: module 5, 76 teeth
+- Spur gear drawing: module 5, 77 teeth
+- Spur gear drawing: module 5, 78 teeth
+- Spur gear drawing: module 5, 79 teeth
+- Spur gear drawing: module 5, 80 teeth
+- Spur gear drawing: module 5, 81 teeth
+- Spur gear drawing: module 5, 82 teeth
+- Spur gear drawing: module 5, 83 teeth
+- Spur gear drawing: module 5, 84 teeth
+- Spur gear drawing: module 5, 85 teeth
+- Spur gear drawing: module 5, 86 teeth
+- Spur gear drawing: module 5, 87 teeth
+- Spur gear drawing: module 5, 88 teeth
+- Spur gear drawing: module 5, 89 teeth
+- Spur gear drawing: module 5, 90 teeth
+- Spur gear drawing: module 5, 91 teeth
+- Spur gear drawing: module 5, 92 teeth
+- Spur gear drawing: module 5, 93 teeth
+- Spur gear drawing: module 5, 94 teeth
+- Spur gear drawing: module 5, 95 teeth
+- Spur gear drawing: module 5, 96 teeth
+- Spur gear drawing: module 5, 97 teeth
+- Spur gear drawing: module 5, 98 teeth
+- Spur gear drawing: module 5, 99 teeth
+- Spur gear drawing: module 5, 100 teeth
+- Spur gear drawing: module 5, 101 teeth
+- Spur gear drawing: module 5, 102 teeth
+- Spur gear drawing: module 5, 103 teeth
+- Spur gear drawing: module 5, 104 teeth
+- Spur gear drawing: module 5, 105 teeth
+- Spur gear drawing: module 5, 106 teeth
+- Spur gear drawing: module 5, 107 teeth
+- Spur gear drawing: module 5, 108 teeth
+- Spur gear drawing: module 5, 109 teeth
+- Spur gear drawing: module 5, 110 teeth
+- Spur gear drawing: module 5, 111 teeth
+- Spur gear drawing: module 5, 112 teeth
+- Spur gear drawing: module 5, 113 teeth
+- Spur gear drawing: module 5, 114 teeth
+- Spur gear drawing: module 5, 115 teeth
+- Spur gear drawing: module 5, 116 teeth
+- Spur gear drawing: module 5, 117 teeth
+- Spur gear drawing: module 5, 118 teeth
+- Spur gear drawing: module 5, 119 teeth
+
+### Module 6
+
+- Spur gear drawing: module 6, 10 teeth
+- Spur gear drawing: module 6, 11 teeth
+- Spur gear drawing: module 6, 12 teeth
+- Spur gear drawing: module 6, 13 teeth
+- Spur gear drawing: module 6, 14 teeth
+- Spur gear drawing: module 6, 15 teeth
+- Spur gear drawing: module 6, 16 teeth
+- Spur gear drawing: module 6, 17 teeth
+- Spur gear drawing: module 6, 18 teeth
+- Spur gear drawing: module 6, 19 teeth
+- Spur gear drawing: module 6, 20 teeth
+- Spur gear drawing: module 6, 21 teeth
+- Spur gear drawing: module 6, 22 teeth
+- Spur gear drawing: module 6, 23 teeth
+- Spur gear drawing: module 6, 24 teeth
+- Spur gear drawing: module 6, 25 teeth
+- Spur gear drawing: module 6, 26 teeth
+- Spur gear drawing: module 6, 27 teeth
+- Spur gear drawing: module 6, 28 teeth
+- Spur gear drawing: module 6, 29 teeth
+- Spur gear drawing: module 6, 30 teeth
+- Spur gear drawing: module 6, 31 teeth
+- Spur gear drawing: module 6, 32 teeth
+- Spur gear drawing: module 6, 33 teeth
+- Spur gear drawing: module 6, 34 teeth
+- Spur gear drawing: module 6, 35 teeth
+- Spur gear drawing: module 6, 36 teeth
+- Spur gear drawing: module 6, 37 teeth
+- Spur gear drawing: module 6, 38 teeth
+- Spur gear drawing: module 6, 39 teeth
+- Spur gear drawing: module 6, 40 teeth
+- Spur gear drawing: module 6, 41 teeth
+- Spur gear drawing: module 6, 42 teeth
+- Spur gear drawing: module 6, 43 teeth
+- Spur gear drawing: module 6, 44 teeth
+- Spur gear drawing: module 6, 45 teeth
+- Spur gear drawing: module 6, 46 teeth
+- Spur gear drawing: module 6, 47 teeth
+- Spur gear drawing: module 6, 48 teeth
+- Spur gear drawing: module 6, 49 teeth
+- Spur gear drawing: module 6, 50 teeth
+- Spur gear drawing: module 6, 51 teeth
+- Spur gear drawing: module 6, 52 teeth
+- Spur gear drawing: module 6, 53 teeth
+- Spur gear drawing: module 6, 54 teeth
+- Spur gear drawing: module 6, 55 teeth
+- Spur gear drawing: module 6, 56 teeth
+- Spur gear drawing: module 6, 57 teeth
+- Spur gear drawing: module 6, 58 teeth
+- Spur gear drawing: module 6, 59 teeth
+- Spur gear drawing: module 6, 60 teeth
+- Spur gear drawing: module 6, 61 teeth
+- Spur gear drawing: module 6, 62 teeth
+- Spur gear drawing: module 6, 63 teeth
+- Spur gear drawing: module 6, 64 teeth
+- Spur gear drawing: module 6, 65 teeth
+- Spur gear drawing: module 6, 66 teeth
+- Spur gear drawing: module 6, 67 teeth
+- Spur gear drawing: module 6, 68 teeth
+- Spur gear drawing: module 6, 69 teeth
+- Spur gear drawing: module 6, 70 teeth
+- Spur gear drawing: module 6, 71 teeth
+- Spur gear drawing: module 6, 72 teeth
+- Spur gear drawing: module 6, 73 teeth
+- Spur gear drawing: module 6, 74 teeth
+- Spur gear drawing: module 6, 75 teeth
+- Spur gear drawing: module 6, 76 teeth
+- Spur gear drawing: module 6, 77 teeth
+- Spur gear drawing: module 6, 78 teeth
+- Spur gear drawing: module 6, 79 teeth
+- Spur gear drawing: module 6, 80 teeth
+- Spur gear drawing: module 6, 81 teeth
+- Spur gear drawing: module 6, 82 teeth
+- Spur gear drawing: module 6, 83 teeth
+- Spur gear drawing: module 6, 84 teeth
+- Spur gear drawing: module 6, 85 teeth
+- Spur gear drawing: module 6, 86 teeth
+- Spur gear drawing: module 6, 87 teeth
+- Spur gear drawing: module 6, 88 teeth
+- Spur gear drawing: module 6, 89 teeth
+- Spur gear drawing: module 6, 90 teeth
+- Spur gear drawing: module 6, 91 teeth
+- Spur gear drawing: module 6, 92 teeth
+- Spur gear drawing: module 6, 93 teeth
+- Spur gear drawing: module 6, 94 teeth
+- Spur gear drawing: module 6, 95 teeth
+- Spur gear drawing: module 6, 96 teeth
+- Spur gear drawing: module 6, 97 teeth
+- Spur gear drawing: module 6, 98 teeth
+- Spur gear drawing: module 6, 99 teeth
+- Spur gear drawing: module 6, 100 teeth
+
+### Module 8
+
+- Spur gear drawing: module 8, 10 teeth
+- Spur gear drawing: module 8, 11 teeth
+- Spur gear drawing: module 8, 12 teeth
+- Spur gear drawing: module 8, 13 teeth
+- Spur gear drawing: module 8, 14 teeth
+- Spur gear drawing: module 8, 15 teeth
+- Spur gear drawing: module 8, 16 teeth
+- Spur gear drawing: module 8, 17 teeth
+- Spur gear drawing: module 8, 18 teeth
+- Spur gear drawing: module 8, 19 teeth
+- Spur gear drawing: module 8, 20 teeth
+- Spur gear drawing: module 8, 21 teeth
+- Spur gear drawing: module 8, 22 teeth
+- Spur gear drawing: module 8, 23 teeth
+- Spur gear drawing: module 8, 24 teeth
+- Spur gear drawing: module 8, 25 teeth
+- Spur gear drawing: module 8, 26 teeth
+- Spur gear drawing: module 8, 27 teeth
+- Spur gear drawing: module 8, 28 teeth
+- Spur gear drawing: module 8, 29 teeth
+- Spur gear drawing: module 8, 30 teeth
+- Spur gear drawing: module 8, 31 teeth
+- Spur gear drawing: module 8, 32 teeth
+- Spur gear drawing: module 8, 33 teeth
+- Spur gear drawing: module 8, 34 teeth
+- Spur gear drawing: module 8, 35 teeth
+- Spur gear drawing: module 8, 36 teeth
+- Spur gear drawing: module 8, 37 teeth
+- Spur gear drawing: module 8, 38 teeth
+- Spur gear drawing: module 8, 39 teeth
+- Spur gear drawing: module 8, 40 teeth
+- Spur gear drawing: module 8, 41 teeth
+- Spur gear drawing: module 8, 42 teeth
+- Spur gear drawing: module 8, 43 teeth
+- Spur gear drawing: module 8, 44 teeth
+- Spur gear drawing: module 8, 45 teeth
+- Spur gear drawing: module 8, 46 teeth
+- Spur gear drawing: module 8, 47 teeth
+- Spur gear drawing: module 8, 48 teeth
+- Spur gear drawing: module 8, 49 teeth
+- Spur gear drawing: module 8, 50 teeth
+- Spur gear drawing: module 8, 51 teeth
+- Spur gear drawing: module 8, 52 teeth
+- Spur gear drawing: module 8, 53 teeth
+- Spur gear drawing: module 8, 54 teeth
+- Spur gear drawing: module 8, 55 teeth
+- Spur gear drawing: module 8, 56 teeth
+- Spur gear drawing: module 8, 57 teeth
+- Spur gear drawing: module 8, 58 teeth
+- Spur gear drawing: module 8, 59 teeth
+- Spur gear drawing: module 8, 60 teeth
+- Spur gear drawing: module 8, 61 teeth
+- Spur gear drawing: module 8, 62 teeth
+- Spur gear drawing: module 8, 63 teeth
+- Spur gear drawing: module 8, 64 teeth
+- Spur gear drawing: module 8, 65 teeth
+- Spur gear drawing: module 8, 66 teeth
+- Spur gear drawing: module 8, 67 teeth
+- Spur gear drawing: module 8, 68 teeth
+- Spur gear drawing: module 8, 69 teeth
+- Spur gear drawing: module 8, 70 teeth
+- Spur gear drawing: module 8, 71 teeth
+- Spur gear drawing: module 8, 72 teeth
+- Spur gear drawing: module 8, 73 teeth
+- Spur gear drawing: module 8, 74 teeth
+- Spur gear drawing: module 8, 75 teeth
+- Spur gear drawing: module 8, 76 teeth
+- Spur gear drawing: module 8, 77 teeth
+- Spur gear drawing: module 8, 78 teeth
+- Spur gear drawing: module 8, 79 teeth
+- Spur gear drawing: module 8, 80 teeth
+- Spur gear drawing: module 8, 81 teeth
+- Spur gear drawing: module 8, 82 teeth
+- Spur gear drawing: module 8, 83 teeth
+- Spur gear drawing: module 8, 84 teeth
+- Spur gear drawing: module 8, 85 teeth
+- Spur gear drawing: module 8, 86 teeth
+- Spur gear drawing: module 8, 87 teeth
+- Spur gear drawing: module 8, 88 teeth
+- Spur gear drawing: module 8, 89 teeth
+- Spur gear drawing: module 8, 90 teeth
+- Spur gear drawing: module 8, 91 teeth
+- Spur gear drawing: module 8, 92 teeth
+- Spur gear drawing: module 8, 93 teeth
+- Spur gear drawing: module 8, 94 teeth
+- Spur gear drawing: module 8, 95 teeth
+- Spur gear drawing: module 8, 96 teeth
+- Spur gear drawing: module 8, 97 teeth
+- Spur gear drawing: module 8, 98 teeth
+- Spur gear drawing: module 8, 99 teeth
+- Spur gear drawing: module 8, 100 teeth
+
+### Module 10
+
+- Spur gear drawing: module 10, 10 teeth
+- Spur gear drawing: module 10, 11 teeth
+- Spur gear drawing: module 10, 12 teeth
+- Spur gear drawing: module 10, 13 teeth
+- Spur gear drawing: module 10, 14 teeth
+- Spur gear drawing: module 10, 15 teeth
+- Spur gear drawing: module 10, 16 teeth
+- Spur gear drawing: module 10, 17 teeth
+- Spur gear drawing: module 10, 18 teeth
+- Spur gear drawing: module 10, 19 teeth
+- Spur gear drawing: module 10, 20 teeth
+- Spur gear drawing: module 10, 21 teeth
+- Spur gear drawing: module 10, 22 teeth
+- Spur gear drawing: module 10, 23 teeth
+- Spur gear drawing: module 10, 24 teeth
+- Spur gear drawing: module 10, 25 teeth
+- Spur gear drawing: module 10, 26 teeth
+- Spur gear drawing: module 10, 27 teeth
+- Spur gear drawing: module 10, 28 teeth
+- Spur gear drawing: module 10, 29 teeth
+- Spur gear drawing: module 10, 30 teeth
+- Spur gear drawing: module 10, 31 teeth
+- Spur gear drawing: module 10, 32 teeth
+- Spur gear drawing: module 10, 33 teeth
+- Spur gear drawing: module 10, 34 teeth
+- Spur gear drawing: module 10, 35 teeth
+- Spur gear drawing: module 10, 36 teeth
+- Spur gear drawing: module 10, 37 teeth
+- Spur gear drawing: module 10, 38 teeth
+- Spur gear drawing: module 10, 39 teeth
+- Spur gear drawing: module 10, 40 teeth
+- Spur gear drawing: module 10, 41 teeth
+- Spur gear drawing: module 10, 42 teeth
+- Spur gear drawing: module 10, 43 teeth
+- Spur gear drawing: module 10, 44 teeth
+- Spur gear drawing: module 10, 45 teeth
+- Spur gear drawing: module 10, 46 teeth
+- Spur gear drawing: module 10, 47 teeth
+- Spur gear drawing: module 10, 48 teeth
+- Spur gear drawing: module 10, 49 teeth
+- Spur gear drawing: module 10, 50 teeth
+- Spur gear drawing: module 10, 51 teeth
+- Spur gear drawing: module 10, 52 teeth
+- Spur gear drawing: module 10, 53 teeth
+- Spur gear drawing: module 10, 54 teeth
+- Spur gear drawing: module 10, 55 teeth
+- Spur gear drawing: module 10, 56 teeth
+- Spur gear drawing: module 10, 57 teeth
+- Spur gear drawing: module 10, 58 teeth
+- Spur gear drawing: module 10, 59 teeth
+- Spur gear drawing: module 10, 60 teeth
+- Spur gear drawing: module 10, 61 teeth
+- Spur gear drawing: module 10, 62 teeth
+- Spur gear drawing: module 10, 63 teeth
+- Spur gear drawing: module 10, 64 teeth
+- Spur gear drawing: module 10, 65 teeth
+- Spur gear drawing: module 10, 66 teeth
+- Spur gear drawing: module 10, 67 teeth
+- Spur gear drawing: module 10, 68 teeth
+- Spur gear drawing: module 10, 69 teeth
+- Spur gear drawing: module 10, 70 teeth
+- Spur gear drawing: module 10, 71 teeth
+- Spur gear drawing: module 10, 72 teeth
+- Spur gear drawing: module 10, 73 teeth
+- Spur gear drawing: module 10, 74 teeth
+- Spur gear drawing: module 10, 75 teeth
+- Spur gear drawing: module 10, 76 teeth
+- Spur gear drawing: module 10, 77 teeth
+- Spur gear drawing: module 10, 78 teeth
+- Spur gear drawing: module 10, 79 teeth
+- Spur gear drawing: module 10, 80 teeth
+- Spur gear drawing: module 10, 81 teeth
+- Spur gear drawing: module 10, 82 teeth
+- Spur gear drawing: module 10, 83 teeth
+- Spur gear drawing: module 10, 84 teeth
+- Spur gear drawing: module 10, 85 teeth
+- Spur gear drawing: module 10, 86 teeth
+- Spur gear drawing: module 10, 87 teeth
+- Spur gear drawing: module 10, 88 teeth
+- Spur gear drawing: module 10, 89 teeth
+- Spur gear drawing: module 10, 90 teeth
+- Spur gear drawing: module 10, 91 teeth
+- Spur gear drawing: module 10, 92 teeth
+- Spur gear drawing: module 10, 93 teeth
+- Spur gear drawing: module 10, 94 teeth
+- Spur gear drawing: module 10, 95 teeth
+- Spur gear drawing: module 10, 96 teeth
+- Spur gear drawing: module 10, 97 teeth
+- Spur gear drawing: module 10, 98 teeth
+- Spur gear drawing: module 10, 99 teeth
+- Spur gear drawing: module 10, 100 teeth
+
+[↑ Contents](#contents)
+
+<a id="sprocket-drawings"></a>
+
+## Sprocket drawings (620)
+
+### ANSI 25 chain
+
+- ANSI 25 sprocket drawing, 9 teeth
+- ANSI 25 sprocket drawing, 10 teeth
+- ANSI 25 sprocket drawing, 11 teeth
+- ANSI 25 sprocket drawing, 12 teeth
+- ANSI 25 sprocket drawing, 13 teeth
+- ANSI 25 sprocket drawing, 14 teeth
+- ANSI 25 sprocket drawing, 15 teeth
+- ANSI 25 sprocket drawing, 16 teeth
+- ANSI 25 sprocket drawing, 17 teeth
+- ANSI 25 sprocket drawing, 18 teeth
+- ANSI 25 sprocket drawing, 19 teeth
+- ANSI 25 sprocket drawing, 20 teeth
+- ANSI 25 sprocket drawing, 21 teeth
+- ANSI 25 sprocket drawing, 22 teeth
+- ANSI 25 sprocket drawing, 23 teeth
+- ANSI 25 sprocket drawing, 24 teeth
+- ANSI 25 sprocket drawing, 25 teeth
+- ANSI 25 sprocket drawing, 26 teeth
+- ANSI 25 sprocket drawing, 27 teeth
+- ANSI 25 sprocket drawing, 28 teeth
+- ANSI 25 sprocket drawing, 29 teeth
+- ANSI 25 sprocket drawing, 30 teeth
+- ANSI 25 sprocket drawing, 31 teeth
+- ANSI 25 sprocket drawing, 32 teeth
+- ANSI 25 sprocket drawing, 33 teeth
+- ANSI 25 sprocket drawing, 34 teeth
+- ANSI 25 sprocket drawing, 35 teeth
+- ANSI 25 sprocket drawing, 36 teeth
+- ANSI 25 sprocket drawing, 37 teeth
+- ANSI 25 sprocket drawing, 38 teeth
+- ANSI 25 sprocket drawing, 39 teeth
+- ANSI 25 sprocket drawing, 40 teeth
+- ANSI 25 sprocket drawing, 41 teeth
+- ANSI 25 sprocket drawing, 42 teeth
+- ANSI 25 sprocket drawing, 43 teeth
+- ANSI 25 sprocket drawing, 44 teeth
+- ANSI 25 sprocket drawing, 45 teeth
+- ANSI 25 sprocket drawing, 46 teeth
+- ANSI 25 sprocket drawing, 47 teeth
+- ANSI 25 sprocket drawing, 48 teeth
+- ANSI 25 sprocket drawing, 49 teeth
+- ANSI 25 sprocket drawing, 50 teeth
+- ANSI 25 sprocket drawing, 51 teeth
+- ANSI 25 sprocket drawing, 52 teeth
+- ANSI 25 sprocket drawing, 53 teeth
+- ANSI 25 sprocket drawing, 54 teeth
+- ANSI 25 sprocket drawing, 55 teeth
+- ANSI 25 sprocket drawing, 56 teeth
+- ANSI 25 sprocket drawing, 57 teeth
+- ANSI 25 sprocket drawing, 58 teeth
+- ANSI 25 sprocket drawing, 59 teeth
+- ANSI 25 sprocket drawing, 60 teeth
+- ANSI 25 sprocket drawing, 61 teeth
+- ANSI 25 sprocket drawing, 62 teeth
+- ANSI 25 sprocket drawing, 63 teeth
+- ANSI 25 sprocket drawing, 64 teeth
+- ANSI 25 sprocket drawing, 65 teeth
+- ANSI 25 sprocket drawing, 66 teeth
+- ANSI 25 sprocket drawing, 67 teeth
+- ANSI 25 sprocket drawing, 68 teeth
+- ANSI 25 sprocket drawing, 69 teeth
+- ANSI 25 sprocket drawing, 70 teeth
+
+### ANSI 35 chain
+
+- ANSI 35 sprocket drawing, 9 teeth
+- ANSI 35 sprocket drawing, 10 teeth
+- ANSI 35 sprocket drawing, 11 teeth
+- ANSI 35 sprocket drawing, 12 teeth
+- ANSI 35 sprocket drawing, 13 teeth
+- ANSI 35 sprocket drawing, 14 teeth
+- ANSI 35 sprocket drawing, 15 teeth
+- ANSI 35 sprocket drawing, 16 teeth
+- ANSI 35 sprocket drawing, 17 teeth
+- ANSI 35 sprocket drawing, 18 teeth
+- ANSI 35 sprocket drawing, 19 teeth
+- ANSI 35 sprocket drawing, 20 teeth
+- ANSI 35 sprocket drawing, 21 teeth
+- ANSI 35 sprocket drawing, 22 teeth
+- ANSI 35 sprocket drawing, 23 teeth
+- ANSI 35 sprocket drawing, 24 teeth
+- ANSI 35 sprocket drawing, 25 teeth
+- ANSI 35 sprocket drawing, 26 teeth
+- ANSI 35 sprocket drawing, 27 teeth
+- ANSI 35 sprocket drawing, 28 teeth
+- ANSI 35 sprocket drawing, 29 teeth
+- ANSI 35 sprocket drawing, 30 teeth
+- ANSI 35 sprocket drawing, 31 teeth
+- ANSI 35 sprocket drawing, 32 teeth
+- ANSI 35 sprocket drawing, 33 teeth
+- ANSI 35 sprocket drawing, 34 teeth
+- ANSI 35 sprocket drawing, 35 teeth
+- ANSI 35 sprocket drawing, 36 teeth
+- ANSI 35 sprocket drawing, 37 teeth
+- ANSI 35 sprocket drawing, 38 teeth
+- ANSI 35 sprocket drawing, 39 teeth
+- ANSI 35 sprocket drawing, 40 teeth
+- ANSI 35 sprocket drawing, 41 teeth
+- ANSI 35 sprocket drawing, 42 teeth
+- ANSI 35 sprocket drawing, 43 teeth
+- ANSI 35 sprocket drawing, 44 teeth
+- ANSI 35 sprocket drawing, 45 teeth
+- ANSI 35 sprocket drawing, 46 teeth
+- ANSI 35 sprocket drawing, 47 teeth
+- ANSI 35 sprocket drawing, 48 teeth
+- ANSI 35 sprocket drawing, 49 teeth
+- ANSI 35 sprocket drawing, 50 teeth
+- ANSI 35 sprocket drawing, 51 teeth
+- ANSI 35 sprocket drawing, 52 teeth
+- ANSI 35 sprocket drawing, 53 teeth
+- ANSI 35 sprocket drawing, 54 teeth
+- ANSI 35 sprocket drawing, 55 teeth
+- ANSI 35 sprocket drawing, 56 teeth
+- ANSI 35 sprocket drawing, 57 teeth
+- ANSI 35 sprocket drawing, 58 teeth
+- ANSI 35 sprocket drawing, 59 teeth
+- ANSI 35 sprocket drawing, 60 teeth
+- ANSI 35 sprocket drawing, 61 teeth
+- ANSI 35 sprocket drawing, 62 teeth
+- ANSI 35 sprocket drawing, 63 teeth
+- ANSI 35 sprocket drawing, 64 teeth
+- ANSI 35 sprocket drawing, 65 teeth
+- ANSI 35 sprocket drawing, 66 teeth
+- ANSI 35 sprocket drawing, 67 teeth
+- ANSI 35 sprocket drawing, 68 teeth
+- ANSI 35 sprocket drawing, 69 teeth
+- ANSI 35 sprocket drawing, 70 teeth
+
+### ANSI 40 chain
+
+- ANSI 40 sprocket drawing, 9 teeth
+- ANSI 40 sprocket drawing, 10 teeth
+- ANSI 40 sprocket drawing, 11 teeth
+- ANSI 40 sprocket drawing, 12 teeth
+- ANSI 40 sprocket drawing, 13 teeth
+- ANSI 40 sprocket drawing, 14 teeth
+- ANSI 40 sprocket drawing, 15 teeth
+- ANSI 40 sprocket drawing, 16 teeth
+- ANSI 40 sprocket drawing, 17 teeth
+- ANSI 40 sprocket drawing, 18 teeth
+- ANSI 40 sprocket drawing, 19 teeth
+- ANSI 40 sprocket drawing, 20 teeth
+- ANSI 40 sprocket drawing, 21 teeth
+- ANSI 40 sprocket drawing, 22 teeth
+- ANSI 40 sprocket drawing, 23 teeth
+- ANSI 40 sprocket drawing, 24 teeth
+- ANSI 40 sprocket drawing, 25 teeth
+- ANSI 40 sprocket drawing, 26 teeth
+- ANSI 40 sprocket drawing, 27 teeth
+- ANSI 40 sprocket drawing, 28 teeth
+- ANSI 40 sprocket drawing, 29 teeth
+- ANSI 40 sprocket drawing, 30 teeth
+- ANSI 40 sprocket drawing, 31 teeth
+- ANSI 40 sprocket drawing, 32 teeth
+- ANSI 40 sprocket drawing, 33 teeth
+- ANSI 40 sprocket drawing, 34 teeth
+- ANSI 40 sprocket drawing, 35 teeth
+- ANSI 40 sprocket drawing, 36 teeth
+- ANSI 40 sprocket drawing, 37 teeth
+- ANSI 40 sprocket drawing, 38 teeth
+- ANSI 40 sprocket drawing, 39 teeth
+- ANSI 40 sprocket drawing, 40 teeth
+- ANSI 40 sprocket drawing, 41 teeth
+- ANSI 40 sprocket drawing, 42 teeth
+- ANSI 40 sprocket drawing, 43 teeth
+- ANSI 40 sprocket drawing, 44 teeth
+- ANSI 40 sprocket drawing, 45 teeth
+- ANSI 40 sprocket drawing, 46 teeth
+- ANSI 40 sprocket drawing, 47 teeth
+- ANSI 40 sprocket drawing, 48 teeth
+- ANSI 40 sprocket drawing, 49 teeth
+- ANSI 40 sprocket drawing, 50 teeth
+- ANSI 40 sprocket drawing, 51 teeth
+- ANSI 40 sprocket drawing, 52 teeth
+- ANSI 40 sprocket drawing, 53 teeth
+- ANSI 40 sprocket drawing, 54 teeth
+- ANSI 40 sprocket drawing, 55 teeth
+- ANSI 40 sprocket drawing, 56 teeth
+- ANSI 40 sprocket drawing, 57 teeth
+- ANSI 40 sprocket drawing, 58 teeth
+- ANSI 40 sprocket drawing, 59 teeth
+- ANSI 40 sprocket drawing, 60 teeth
+- ANSI 40 sprocket drawing, 61 teeth
+- ANSI 40 sprocket drawing, 62 teeth
+- ANSI 40 sprocket drawing, 63 teeth
+- ANSI 40 sprocket drawing, 64 teeth
+- ANSI 40 sprocket drawing, 65 teeth
+- ANSI 40 sprocket drawing, 66 teeth
+- ANSI 40 sprocket drawing, 67 teeth
+- ANSI 40 sprocket drawing, 68 teeth
+- ANSI 40 sprocket drawing, 69 teeth
+- ANSI 40 sprocket drawing, 70 teeth
+
+### ANSI 50 chain
+
+- ANSI 50 sprocket drawing, 9 teeth
+- ANSI 50 sprocket drawing, 10 teeth
+- ANSI 50 sprocket drawing, 11 teeth
+- ANSI 50 sprocket drawing, 12 teeth
+- ANSI 50 sprocket drawing, 13 teeth
+- ANSI 50 sprocket drawing, 14 teeth
+- ANSI 50 sprocket drawing, 15 teeth
+- ANSI 50 sprocket drawing, 16 teeth
+- ANSI 50 sprocket drawing, 17 teeth
+- ANSI 50 sprocket drawing, 18 teeth
+- ANSI 50 sprocket drawing, 19 teeth
+- ANSI 50 sprocket drawing, 20 teeth
+- ANSI 50 sprocket drawing, 21 teeth
+- ANSI 50 sprocket drawing, 22 teeth
+- ANSI 50 sprocket drawing, 23 teeth
+- ANSI 50 sprocket drawing, 24 teeth
+- ANSI 50 sprocket drawing, 25 teeth
+- ANSI 50 sprocket drawing, 26 teeth
+- ANSI 50 sprocket drawing, 27 teeth
+- ANSI 50 sprocket drawing, 28 teeth
+- ANSI 50 sprocket drawing, 29 teeth
+- ANSI 50 sprocket drawing, 30 teeth
+- ANSI 50 sprocket drawing, 31 teeth
+- ANSI 50 sprocket drawing, 32 teeth
+- ANSI 50 sprocket drawing, 33 teeth
+- ANSI 50 sprocket drawing, 34 teeth
+- ANSI 50 sprocket drawing, 35 teeth
+- ANSI 50 sprocket drawing, 36 teeth
+- ANSI 50 sprocket drawing, 37 teeth
+- ANSI 50 sprocket drawing, 38 teeth
+- ANSI 50 sprocket drawing, 39 teeth
+- ANSI 50 sprocket drawing, 40 teeth
+- ANSI 50 sprocket drawing, 41 teeth
+- ANSI 50 sprocket drawing, 42 teeth
+- ANSI 50 sprocket drawing, 43 teeth
+- ANSI 50 sprocket drawing, 44 teeth
+- ANSI 50 sprocket drawing, 45 teeth
+- ANSI 50 sprocket drawing, 46 teeth
+- ANSI 50 sprocket drawing, 47 teeth
+- ANSI 50 sprocket drawing, 48 teeth
+- ANSI 50 sprocket drawing, 49 teeth
+- ANSI 50 sprocket drawing, 50 teeth
+- ANSI 50 sprocket drawing, 51 teeth
+- ANSI 50 sprocket drawing, 52 teeth
+- ANSI 50 sprocket drawing, 53 teeth
+- ANSI 50 sprocket drawing, 54 teeth
+- ANSI 50 sprocket drawing, 55 teeth
+- ANSI 50 sprocket drawing, 56 teeth
+- ANSI 50 sprocket drawing, 57 teeth
+- ANSI 50 sprocket drawing, 58 teeth
+- ANSI 50 sprocket drawing, 59 teeth
+- ANSI 50 sprocket drawing, 60 teeth
+- ANSI 50 sprocket drawing, 61 teeth
+- ANSI 50 sprocket drawing, 62 teeth
+- ANSI 50 sprocket drawing, 63 teeth
+- ANSI 50 sprocket drawing, 64 teeth
+- ANSI 50 sprocket drawing, 65 teeth
+- ANSI 50 sprocket drawing, 66 teeth
+- ANSI 50 sprocket drawing, 67 teeth
+- ANSI 50 sprocket drawing, 68 teeth
+- ANSI 50 sprocket drawing, 69 teeth
+- ANSI 50 sprocket drawing, 70 teeth
+
+### ANSI 60 chain
+
+- ANSI 60 sprocket drawing, 9 teeth
+- ANSI 60 sprocket drawing, 10 teeth
+- ANSI 60 sprocket drawing, 11 teeth
+- ANSI 60 sprocket drawing, 12 teeth
+- ANSI 60 sprocket drawing, 13 teeth
+- ANSI 60 sprocket drawing, 14 teeth
+- ANSI 60 sprocket drawing, 15 teeth
+- ANSI 60 sprocket drawing, 16 teeth
+- ANSI 60 sprocket drawing, 17 teeth
+- ANSI 60 sprocket drawing, 18 teeth
+- ANSI 60 sprocket drawing, 19 teeth
+- ANSI 60 sprocket drawing, 20 teeth
+- ANSI 60 sprocket drawing, 21 teeth
+- ANSI 60 sprocket drawing, 22 teeth
+- ANSI 60 sprocket drawing, 23 teeth
+- ANSI 60 sprocket drawing, 24 teeth
+- ANSI 60 sprocket drawing, 25 teeth
+- ANSI 60 sprocket drawing, 26 teeth
+- ANSI 60 sprocket drawing, 27 teeth
+- ANSI 60 sprocket drawing, 28 teeth
+- ANSI 60 sprocket drawing, 29 teeth
+- ANSI 60 sprocket drawing, 30 teeth
+- ANSI 60 sprocket drawing, 31 teeth
+- ANSI 60 sprocket drawing, 32 teeth
+- ANSI 60 sprocket drawing, 33 teeth
+- ANSI 60 sprocket drawing, 34 teeth
+- ANSI 60 sprocket drawing, 35 teeth
+- ANSI 60 sprocket drawing, 36 teeth
+- ANSI 60 sprocket drawing, 37 teeth
+- ANSI 60 sprocket drawing, 38 teeth
+- ANSI 60 sprocket drawing, 39 teeth
+- ANSI 60 sprocket drawing, 40 teeth
+- ANSI 60 sprocket drawing, 41 teeth
+- ANSI 60 sprocket drawing, 42 teeth
+- ANSI 60 sprocket drawing, 43 teeth
+- ANSI 60 sprocket drawing, 44 teeth
+- ANSI 60 sprocket drawing, 45 teeth
+- ANSI 60 sprocket drawing, 46 teeth
+- ANSI 60 sprocket drawing, 47 teeth
+- ANSI 60 sprocket drawing, 48 teeth
+- ANSI 60 sprocket drawing, 49 teeth
+- ANSI 60 sprocket drawing, 50 teeth
+- ANSI 60 sprocket drawing, 51 teeth
+- ANSI 60 sprocket drawing, 52 teeth
+- ANSI 60 sprocket drawing, 53 teeth
+- ANSI 60 sprocket drawing, 54 teeth
+- ANSI 60 sprocket drawing, 55 teeth
+- ANSI 60 sprocket drawing, 56 teeth
+- ANSI 60 sprocket drawing, 57 teeth
+- ANSI 60 sprocket drawing, 58 teeth
+- ANSI 60 sprocket drawing, 59 teeth
+- ANSI 60 sprocket drawing, 60 teeth
+- ANSI 60 sprocket drawing, 61 teeth
+- ANSI 60 sprocket drawing, 62 teeth
+- ANSI 60 sprocket drawing, 63 teeth
+- ANSI 60 sprocket drawing, 64 teeth
+- ANSI 60 sprocket drawing, 65 teeth
+- ANSI 60 sprocket drawing, 66 teeth
+- ANSI 60 sprocket drawing, 67 teeth
+- ANSI 60 sprocket drawing, 68 teeth
+- ANSI 60 sprocket drawing, 69 teeth
+- ANSI 60 sprocket drawing, 70 teeth
+
+### ANSI 80 chain
+
+- ANSI 80 sprocket drawing, 9 teeth
+- ANSI 80 sprocket drawing, 10 teeth
+- ANSI 80 sprocket drawing, 11 teeth
+- ANSI 80 sprocket drawing, 12 teeth
+- ANSI 80 sprocket drawing, 13 teeth
+- ANSI 80 sprocket drawing, 14 teeth
+- ANSI 80 sprocket drawing, 15 teeth
+- ANSI 80 sprocket drawing, 16 teeth
+- ANSI 80 sprocket drawing, 17 teeth
+- ANSI 80 sprocket drawing, 18 teeth
+- ANSI 80 sprocket drawing, 19 teeth
+- ANSI 80 sprocket drawing, 20 teeth
+- ANSI 80 sprocket drawing, 21 teeth
+- ANSI 80 sprocket drawing, 22 teeth
+- ANSI 80 sprocket drawing, 23 teeth
+- ANSI 80 sprocket drawing, 24 teeth
+- ANSI 80 sprocket drawing, 25 teeth
+- ANSI 80 sprocket drawing, 26 teeth
+- ANSI 80 sprocket drawing, 27 teeth
+- ANSI 80 sprocket drawing, 28 teeth
+- ANSI 80 sprocket drawing, 29 teeth
+- ANSI 80 sprocket drawing, 30 teeth
+- ANSI 80 sprocket drawing, 31 teeth
+- ANSI 80 sprocket drawing, 32 teeth
+- ANSI 80 sprocket drawing, 33 teeth
+- ANSI 80 sprocket drawing, 34 teeth
+- ANSI 80 sprocket drawing, 35 teeth
+- ANSI 80 sprocket drawing, 36 teeth
+- ANSI 80 sprocket drawing, 37 teeth
+- ANSI 80 sprocket drawing, 38 teeth
+- ANSI 80 sprocket drawing, 39 teeth
+- ANSI 80 sprocket drawing, 40 teeth
+- ANSI 80 sprocket drawing, 41 teeth
+- ANSI 80 sprocket drawing, 42 teeth
+- ANSI 80 sprocket drawing, 43 teeth
+- ANSI 80 sprocket drawing, 44 teeth
+- ANSI 80 sprocket drawing, 45 teeth
+- ANSI 80 sprocket drawing, 46 teeth
+- ANSI 80 sprocket drawing, 47 teeth
+- ANSI 80 sprocket drawing, 48 teeth
+- ANSI 80 sprocket drawing, 49 teeth
+- ANSI 80 sprocket drawing, 50 teeth
+- ANSI 80 sprocket drawing, 51 teeth
+- ANSI 80 sprocket drawing, 52 teeth
+- ANSI 80 sprocket drawing, 53 teeth
+- ANSI 80 sprocket drawing, 54 teeth
+- ANSI 80 sprocket drawing, 55 teeth
+- ANSI 80 sprocket drawing, 56 teeth
+- ANSI 80 sprocket drawing, 57 teeth
+- ANSI 80 sprocket drawing, 58 teeth
+- ANSI 80 sprocket drawing, 59 teeth
+- ANSI 80 sprocket drawing, 60 teeth
+- ANSI 80 sprocket drawing, 61 teeth
+- ANSI 80 sprocket drawing, 62 teeth
+- ANSI 80 sprocket drawing, 63 teeth
+- ANSI 80 sprocket drawing, 64 teeth
+- ANSI 80 sprocket drawing, 65 teeth
+- ANSI 80 sprocket drawing, 66 teeth
+- ANSI 80 sprocket drawing, 67 teeth
+- ANSI 80 sprocket drawing, 68 teeth
+- ANSI 80 sprocket drawing, 69 teeth
+- ANSI 80 sprocket drawing, 70 teeth
+
+### ISO 06B chain
+
+- ISO 06B sprocket drawing, 9 teeth
+- ISO 06B sprocket drawing, 10 teeth
+- ISO 06B sprocket drawing, 11 teeth
+- ISO 06B sprocket drawing, 12 teeth
+- ISO 06B sprocket drawing, 13 teeth
+- ISO 06B sprocket drawing, 14 teeth
+- ISO 06B sprocket drawing, 15 teeth
+- ISO 06B sprocket drawing, 16 teeth
+- ISO 06B sprocket drawing, 17 teeth
+- ISO 06B sprocket drawing, 18 teeth
+- ISO 06B sprocket drawing, 19 teeth
+- ISO 06B sprocket drawing, 20 teeth
+- ISO 06B sprocket drawing, 21 teeth
+- ISO 06B sprocket drawing, 22 teeth
+- ISO 06B sprocket drawing, 23 teeth
+- ISO 06B sprocket drawing, 24 teeth
+- ISO 06B sprocket drawing, 25 teeth
+- ISO 06B sprocket drawing, 26 teeth
+- ISO 06B sprocket drawing, 27 teeth
+- ISO 06B sprocket drawing, 28 teeth
+- ISO 06B sprocket drawing, 29 teeth
+- ISO 06B sprocket drawing, 30 teeth
+- ISO 06B sprocket drawing, 31 teeth
+- ISO 06B sprocket drawing, 32 teeth
+- ISO 06B sprocket drawing, 33 teeth
+- ISO 06B sprocket drawing, 34 teeth
+- ISO 06B sprocket drawing, 35 teeth
+- ISO 06B sprocket drawing, 36 teeth
+- ISO 06B sprocket drawing, 37 teeth
+- ISO 06B sprocket drawing, 38 teeth
+- ISO 06B sprocket drawing, 39 teeth
+- ISO 06B sprocket drawing, 40 teeth
+- ISO 06B sprocket drawing, 41 teeth
+- ISO 06B sprocket drawing, 42 teeth
+- ISO 06B sprocket drawing, 43 teeth
+- ISO 06B sprocket drawing, 44 teeth
+- ISO 06B sprocket drawing, 45 teeth
+- ISO 06B sprocket drawing, 46 teeth
+- ISO 06B sprocket drawing, 47 teeth
+- ISO 06B sprocket drawing, 48 teeth
+- ISO 06B sprocket drawing, 49 teeth
+- ISO 06B sprocket drawing, 50 teeth
+- ISO 06B sprocket drawing, 51 teeth
+- ISO 06B sprocket drawing, 52 teeth
+- ISO 06B sprocket drawing, 53 teeth
+- ISO 06B sprocket drawing, 54 teeth
+- ISO 06B sprocket drawing, 55 teeth
+- ISO 06B sprocket drawing, 56 teeth
+- ISO 06B sprocket drawing, 57 teeth
+- ISO 06B sprocket drawing, 58 teeth
+- ISO 06B sprocket drawing, 59 teeth
+- ISO 06B sprocket drawing, 60 teeth
+- ISO 06B sprocket drawing, 61 teeth
+- ISO 06B sprocket drawing, 62 teeth
+- ISO 06B sprocket drawing, 63 teeth
+- ISO 06B sprocket drawing, 64 teeth
+- ISO 06B sprocket drawing, 65 teeth
+- ISO 06B sprocket drawing, 66 teeth
+- ISO 06B sprocket drawing, 67 teeth
+- ISO 06B sprocket drawing, 68 teeth
+- ISO 06B sprocket drawing, 69 teeth
+- ISO 06B sprocket drawing, 70 teeth
+
+### ISO 08B chain
+
+- ISO 08B sprocket drawing, 9 teeth
+- ISO 08B sprocket drawing, 10 teeth
+- ISO 08B sprocket drawing, 11 teeth
+- ISO 08B sprocket drawing, 12 teeth
+- ISO 08B sprocket drawing, 13 teeth
+- ISO 08B sprocket drawing, 14 teeth
+- ISO 08B sprocket drawing, 15 teeth
+- ISO 08B sprocket drawing, 16 teeth
+- ISO 08B sprocket drawing, 17 teeth
+- ISO 08B sprocket drawing, 18 teeth
+- ISO 08B sprocket drawing, 19 teeth
+- ISO 08B sprocket drawing, 20 teeth
+- ISO 08B sprocket drawing, 21 teeth
+- ISO 08B sprocket drawing, 22 teeth
+- ISO 08B sprocket drawing, 23 teeth
+- ISO 08B sprocket drawing, 24 teeth
+- ISO 08B sprocket drawing, 25 teeth
+- ISO 08B sprocket drawing, 26 teeth
+- ISO 08B sprocket drawing, 27 teeth
+- ISO 08B sprocket drawing, 28 teeth
+- ISO 08B sprocket drawing, 29 teeth
+- ISO 08B sprocket drawing, 30 teeth
+- ISO 08B sprocket drawing, 31 teeth
+- ISO 08B sprocket drawing, 32 teeth
+- ISO 08B sprocket drawing, 33 teeth
+- ISO 08B sprocket drawing, 34 teeth
+- ISO 08B sprocket drawing, 35 teeth
+- ISO 08B sprocket drawing, 36 teeth
+- ISO 08B sprocket drawing, 37 teeth
+- ISO 08B sprocket drawing, 38 teeth
+- ISO 08B sprocket drawing, 39 teeth
+- ISO 08B sprocket drawing, 40 teeth
+- ISO 08B sprocket drawing, 41 teeth
+- ISO 08B sprocket drawing, 42 teeth
+- ISO 08B sprocket drawing, 43 teeth
+- ISO 08B sprocket drawing, 44 teeth
+- ISO 08B sprocket drawing, 45 teeth
+- ISO 08B sprocket drawing, 46 teeth
+- ISO 08B sprocket drawing, 47 teeth
+- ISO 08B sprocket drawing, 48 teeth
+- ISO 08B sprocket drawing, 49 teeth
+- ISO 08B sprocket drawing, 50 teeth
+- ISO 08B sprocket drawing, 51 teeth
+- ISO 08B sprocket drawing, 52 teeth
+- ISO 08B sprocket drawing, 53 teeth
+- ISO 08B sprocket drawing, 54 teeth
+- ISO 08B sprocket drawing, 55 teeth
+- ISO 08B sprocket drawing, 56 teeth
+- ISO 08B sprocket drawing, 57 teeth
+- ISO 08B sprocket drawing, 58 teeth
+- ISO 08B sprocket drawing, 59 teeth
+- ISO 08B sprocket drawing, 60 teeth
+- ISO 08B sprocket drawing, 61 teeth
+- ISO 08B sprocket drawing, 62 teeth
+- ISO 08B sprocket drawing, 63 teeth
+- ISO 08B sprocket drawing, 64 teeth
+- ISO 08B sprocket drawing, 65 teeth
+- ISO 08B sprocket drawing, 66 teeth
+- ISO 08B sprocket drawing, 67 teeth
+- ISO 08B sprocket drawing, 68 teeth
+- ISO 08B sprocket drawing, 69 teeth
+- ISO 08B sprocket drawing, 70 teeth
+
+### ISO 10B chain
+
+- ISO 10B sprocket drawing, 9 teeth
+- ISO 10B sprocket drawing, 10 teeth
+- ISO 10B sprocket drawing, 11 teeth
+- ISO 10B sprocket drawing, 12 teeth
+- ISO 10B sprocket drawing, 13 teeth
+- ISO 10B sprocket drawing, 14 teeth
+- ISO 10B sprocket drawing, 15 teeth
+- ISO 10B sprocket drawing, 16 teeth
+- ISO 10B sprocket drawing, 17 teeth
+- ISO 10B sprocket drawing, 18 teeth
+- ISO 10B sprocket drawing, 19 teeth
+- ISO 10B sprocket drawing, 20 teeth
+- ISO 10B sprocket drawing, 21 teeth
+- ISO 10B sprocket drawing, 22 teeth
+- ISO 10B sprocket drawing, 23 teeth
+- ISO 10B sprocket drawing, 24 teeth
+- ISO 10B sprocket drawing, 25 teeth
+- ISO 10B sprocket drawing, 26 teeth
+- ISO 10B sprocket drawing, 27 teeth
+- ISO 10B sprocket drawing, 28 teeth
+- ISO 10B sprocket drawing, 29 teeth
+- ISO 10B sprocket drawing, 30 teeth
+- ISO 10B sprocket drawing, 31 teeth
+- ISO 10B sprocket drawing, 32 teeth
+- ISO 10B sprocket drawing, 33 teeth
+- ISO 10B sprocket drawing, 34 teeth
+- ISO 10B sprocket drawing, 35 teeth
+- ISO 10B sprocket drawing, 36 teeth
+- ISO 10B sprocket drawing, 37 teeth
+- ISO 10B sprocket drawing, 38 teeth
+- ISO 10B sprocket drawing, 39 teeth
+- ISO 10B sprocket drawing, 40 teeth
+- ISO 10B sprocket drawing, 41 teeth
+- ISO 10B sprocket drawing, 42 teeth
+- ISO 10B sprocket drawing, 43 teeth
+- ISO 10B sprocket drawing, 44 teeth
+- ISO 10B sprocket drawing, 45 teeth
+- ISO 10B sprocket drawing, 46 teeth
+- ISO 10B sprocket drawing, 47 teeth
+- ISO 10B sprocket drawing, 48 teeth
+- ISO 10B sprocket drawing, 49 teeth
+- ISO 10B sprocket drawing, 50 teeth
+- ISO 10B sprocket drawing, 51 teeth
+- ISO 10B sprocket drawing, 52 teeth
+- ISO 10B sprocket drawing, 53 teeth
+- ISO 10B sprocket drawing, 54 teeth
+- ISO 10B sprocket drawing, 55 teeth
+- ISO 10B sprocket drawing, 56 teeth
+- ISO 10B sprocket drawing, 57 teeth
+- ISO 10B sprocket drawing, 58 teeth
+- ISO 10B sprocket drawing, 59 teeth
+- ISO 10B sprocket drawing, 60 teeth
+- ISO 10B sprocket drawing, 61 teeth
+- ISO 10B sprocket drawing, 62 teeth
+- ISO 10B sprocket drawing, 63 teeth
+- ISO 10B sprocket drawing, 64 teeth
+- ISO 10B sprocket drawing, 65 teeth
+- ISO 10B sprocket drawing, 66 teeth
+- ISO 10B sprocket drawing, 67 teeth
+- ISO 10B sprocket drawing, 68 teeth
+- ISO 10B sprocket drawing, 69 teeth
+- ISO 10B sprocket drawing, 70 teeth
+
+### ISO 12B chain
+
+- ISO 12B sprocket drawing, 9 teeth
+- ISO 12B sprocket drawing, 10 teeth
+- ISO 12B sprocket drawing, 11 teeth
+- ISO 12B sprocket drawing, 12 teeth
+- ISO 12B sprocket drawing, 13 teeth
+- ISO 12B sprocket drawing, 14 teeth
+- ISO 12B sprocket drawing, 15 teeth
+- ISO 12B sprocket drawing, 16 teeth
+- ISO 12B sprocket drawing, 17 teeth
+- ISO 12B sprocket drawing, 18 teeth
+- ISO 12B sprocket drawing, 19 teeth
+- ISO 12B sprocket drawing, 20 teeth
+- ISO 12B sprocket drawing, 21 teeth
+- ISO 12B sprocket drawing, 22 teeth
+- ISO 12B sprocket drawing, 23 teeth
+- ISO 12B sprocket drawing, 24 teeth
+- ISO 12B sprocket drawing, 25 teeth
+- ISO 12B sprocket drawing, 26 teeth
+- ISO 12B sprocket drawing, 27 teeth
+- ISO 12B sprocket drawing, 28 teeth
+- ISO 12B sprocket drawing, 29 teeth
+- ISO 12B sprocket drawing, 30 teeth
+- ISO 12B sprocket drawing, 31 teeth
+- ISO 12B sprocket drawing, 32 teeth
+- ISO 12B sprocket drawing, 33 teeth
+- ISO 12B sprocket drawing, 34 teeth
+- ISO 12B sprocket drawing, 35 teeth
+- ISO 12B sprocket drawing, 36 teeth
+- ISO 12B sprocket drawing, 37 teeth
+- ISO 12B sprocket drawing, 38 teeth
+- ISO 12B sprocket drawing, 39 teeth
+- ISO 12B sprocket drawing, 40 teeth
+- ISO 12B sprocket drawing, 41 teeth
+- ISO 12B sprocket drawing, 42 teeth
+- ISO 12B sprocket drawing, 43 teeth
+- ISO 12B sprocket drawing, 44 teeth
+- ISO 12B sprocket drawing, 45 teeth
+- ISO 12B sprocket drawing, 46 teeth
+- ISO 12B sprocket drawing, 47 teeth
+- ISO 12B sprocket drawing, 48 teeth
+- ISO 12B sprocket drawing, 49 teeth
+- ISO 12B sprocket drawing, 50 teeth
+- ISO 12B sprocket drawing, 51 teeth
+- ISO 12B sprocket drawing, 52 teeth
+- ISO 12B sprocket drawing, 53 teeth
+- ISO 12B sprocket drawing, 54 teeth
+- ISO 12B sprocket drawing, 55 teeth
+- ISO 12B sprocket drawing, 56 teeth
+- ISO 12B sprocket drawing, 57 teeth
+- ISO 12B sprocket drawing, 58 teeth
+- ISO 12B sprocket drawing, 59 teeth
+- ISO 12B sprocket drawing, 60 teeth
+- ISO 12B sprocket drawing, 61 teeth
+- ISO 12B sprocket drawing, 62 teeth
+- ISO 12B sprocket drawing, 63 teeth
+- ISO 12B sprocket drawing, 64 teeth
+- ISO 12B sprocket drawing, 65 teeth
+- ISO 12B sprocket drawing, 66 teeth
+- ISO 12B sprocket drawing, 67 teeth
+- ISO 12B sprocket drawing, 68 teeth
+- ISO 12B sprocket drawing, 69 teeth
+- ISO 12B sprocket drawing, 70 teeth
+
+[↑ Contents](#contents)
+
+<a id="fastener-drawings"></a>
+
+## Bolt and nut drawings (482)
+
+### Hex bolts
+
+- M3 × 6 hex bolt drawing
+- M3 × 8 hex bolt drawing
+- M3 × 10 hex bolt drawing
+- M3 × 12 hex bolt drawing
+- M3 × 16 hex bolt drawing
+- M3 × 20 hex bolt drawing
+- M3 × 25 hex bolt drawing
+- M3 × 30 hex bolt drawing
+- M4 × 8 hex bolt drawing
+- M4 × 10 hex bolt drawing
+- M4 × 12 hex bolt drawing
+- M4 × 16 hex bolt drawing
+- M4 × 20 hex bolt drawing
+- M4 × 25 hex bolt drawing
+- M4 × 30 hex bolt drawing
+- M4 × 35 hex bolt drawing
+- M4 × 40 hex bolt drawing
+- M5 × 10 hex bolt drawing
+- M5 × 12 hex bolt drawing
+- M5 × 16 hex bolt drawing
+- M5 × 20 hex bolt drawing
+- M5 × 25 hex bolt drawing
+- M5 × 30 hex bolt drawing
+- M5 × 35 hex bolt drawing
+- M5 × 40 hex bolt drawing
+- M5 × 45 hex bolt drawing
+- M5 × 50 hex bolt drawing
+- M6 × 12 hex bolt drawing
+- M6 × 16 hex bolt drawing
+- M6 × 20 hex bolt drawing
+- M6 × 25 hex bolt drawing
+- M6 × 30 hex bolt drawing
+- M6 × 35 hex bolt drawing
+- M6 × 40 hex bolt drawing
+- M6 × 45 hex bolt drawing
+- M6 × 50 hex bolt drawing
+- M6 × 55 hex bolt drawing
+- M6 × 60 hex bolt drawing
+- M8 × 16 hex bolt drawing
+- M8 × 20 hex bolt drawing
+- M8 × 25 hex bolt drawing
+- M8 × 30 hex bolt drawing
+- M8 × 35 hex bolt drawing
+- M8 × 40 hex bolt drawing
+- M8 × 45 hex bolt drawing
+- M8 × 50 hex bolt drawing
+- M8 × 55 hex bolt drawing
+- M8 × 60 hex bolt drawing
+- M8 × 65 hex bolt drawing
+- M8 × 70 hex bolt drawing
+- M8 × 80 hex bolt drawing
+- M10 × 20 hex bolt drawing
+- M10 × 25 hex bolt drawing
+- M10 × 30 hex bolt drawing
+- M10 × 35 hex bolt drawing
+- M10 × 40 hex bolt drawing
+- M10 × 45 hex bolt drawing
+- M10 × 50 hex bolt drawing
+- M10 × 55 hex bolt drawing
+- M10 × 60 hex bolt drawing
+- M10 × 65 hex bolt drawing
+- M10 × 70 hex bolt drawing
+- M10 × 80 hex bolt drawing
+- M10 × 90 hex bolt drawing
+- M10 × 100 hex bolt drawing
+- M12 × 25 hex bolt drawing
+- M12 × 30 hex bolt drawing
+- M12 × 35 hex bolt drawing
+- M12 × 40 hex bolt drawing
+- M12 × 45 hex bolt drawing
+- M12 × 50 hex bolt drawing
+- M12 × 55 hex bolt drawing
+- M12 × 60 hex bolt drawing
+- M12 × 65 hex bolt drawing
+- M12 × 70 hex bolt drawing
+- M12 × 80 hex bolt drawing
+- M12 × 90 hex bolt drawing
+- M12 × 100 hex bolt drawing
+- M12 × 110 hex bolt drawing
+- M12 × 120 hex bolt drawing
+- M14 × 30 hex bolt drawing
+- M14 × 35 hex bolt drawing
+- M14 × 40 hex bolt drawing
+- M14 × 45 hex bolt drawing
+- M14 × 50 hex bolt drawing
+- M14 × 55 hex bolt drawing
+- M14 × 60 hex bolt drawing
+- M14 × 65 hex bolt drawing
+- M14 × 70 hex bolt drawing
+- M14 × 80 hex bolt drawing
+- M14 × 90 hex bolt drawing
+- M14 × 100 hex bolt drawing
+- M14 × 110 hex bolt drawing
+- M14 × 120 hex bolt drawing
+- M14 × 130 hex bolt drawing
+- M14 × 140 hex bolt drawing
+- M16 × 30 hex bolt drawing
+- M16 × 35 hex bolt drawing
+- M16 × 40 hex bolt drawing
+- M16 × 45 hex bolt drawing
+- M16 × 50 hex bolt drawing
+- M16 × 55 hex bolt drawing
+- M16 × 60 hex bolt drawing
+- M16 × 65 hex bolt drawing
+- M16 × 70 hex bolt drawing
+- M16 × 80 hex bolt drawing
+- M16 × 90 hex bolt drawing
+- M16 × 100 hex bolt drawing
+- M16 × 110 hex bolt drawing
+- M16 × 120 hex bolt drawing
+- M16 × 130 hex bolt drawing
+- M16 × 140 hex bolt drawing
+- M16 × 150 hex bolt drawing
+- M18 × 35 hex bolt drawing
+- M18 × 40 hex bolt drawing
+- M18 × 45 hex bolt drawing
+- M18 × 50 hex bolt drawing
+- M18 × 55 hex bolt drawing
+- M18 × 60 hex bolt drawing
+- M18 × 65 hex bolt drawing
+- M18 × 70 hex bolt drawing
+- M18 × 80 hex bolt drawing
+- M18 × 90 hex bolt drawing
+- M18 × 100 hex bolt drawing
+- M18 × 110 hex bolt drawing
+- M18 × 120 hex bolt drawing
+- M18 × 130 hex bolt drawing
+- M18 × 140 hex bolt drawing
+- M18 × 150 hex bolt drawing
+- M20 × 40 hex bolt drawing
+- M20 × 45 hex bolt drawing
+- M20 × 50 hex bolt drawing
+- M20 × 55 hex bolt drawing
+- M20 × 60 hex bolt drawing
+- M20 × 65 hex bolt drawing
+- M20 × 70 hex bolt drawing
+- M20 × 80 hex bolt drawing
+- M20 × 90 hex bolt drawing
+- M20 × 100 hex bolt drawing
+- M20 × 110 hex bolt drawing
+- M20 × 120 hex bolt drawing
+- M20 × 130 hex bolt drawing
+- M20 × 140 hex bolt drawing
+- M20 × 150 hex bolt drawing
+- M22 × 45 hex bolt drawing
+- M22 × 50 hex bolt drawing
+- M22 × 55 hex bolt drawing
+- M22 × 60 hex bolt drawing
+- M22 × 65 hex bolt drawing
+- M22 × 70 hex bolt drawing
+- M22 × 80 hex bolt drawing
+- M22 × 90 hex bolt drawing
+- M22 × 100 hex bolt drawing
+- M22 × 110 hex bolt drawing
+- M22 × 120 hex bolt drawing
+- M22 × 130 hex bolt drawing
+- M22 × 140 hex bolt drawing
+- M22 × 150 hex bolt drawing
+- M24 × 50 hex bolt drawing
+- M24 × 55 hex bolt drawing
+- M24 × 60 hex bolt drawing
+- M24 × 65 hex bolt drawing
+- M24 × 70 hex bolt drawing
+- M24 × 80 hex bolt drawing
+- M24 × 90 hex bolt drawing
+- M24 × 100 hex bolt drawing
+- M24 × 110 hex bolt drawing
+- M24 × 120 hex bolt drawing
+- M24 × 130 hex bolt drawing
+- M24 × 140 hex bolt drawing
+- M24 × 150 hex bolt drawing
+- M27 × 60 hex bolt drawing
+- M27 × 65 hex bolt drawing
+- M27 × 70 hex bolt drawing
+- M27 × 80 hex bolt drawing
+- M27 × 90 hex bolt drawing
+- M27 × 100 hex bolt drawing
+- M27 × 110 hex bolt drawing
+- M27 × 120 hex bolt drawing
+- M27 × 130 hex bolt drawing
+- M27 × 140 hex bolt drawing
+- M27 × 150 hex bolt drawing
+- M30 × 60 hex bolt drawing
+- M30 × 65 hex bolt drawing
+- M30 × 70 hex bolt drawing
+- M30 × 80 hex bolt drawing
+- M30 × 90 hex bolt drawing
+- M30 × 100 hex bolt drawing
+- M30 × 110 hex bolt drawing
+- M30 × 120 hex bolt drawing
+- M30 × 130 hex bolt drawing
+- M30 × 140 hex bolt drawing
+- M30 × 150 hex bolt drawing
+- M33 × 70 hex bolt drawing
+- M33 × 80 hex bolt drawing
+- M33 × 90 hex bolt drawing
+- M33 × 100 hex bolt drawing
+- M33 × 110 hex bolt drawing
+- M33 × 120 hex bolt drawing
+- M33 × 130 hex bolt drawing
+- M33 × 140 hex bolt drawing
+- M33 × 150 hex bolt drawing
+- M36 × 70 hex bolt drawing
+- M36 × 80 hex bolt drawing
+- M36 × 90 hex bolt drawing
+- M36 × 100 hex bolt drawing
+- M36 × 110 hex bolt drawing
+- M36 × 120 hex bolt drawing
+- M36 × 130 hex bolt drawing
+- M36 × 140 hex bolt drawing
+- M36 × 150 hex bolt drawing
+
+### Socket head screws
+
+- M3 × 6 socket head screw drawing
+- M3 × 8 socket head screw drawing
+- M3 × 10 socket head screw drawing
+- M3 × 12 socket head screw drawing
+- M3 × 16 socket head screw drawing
+- M3 × 20 socket head screw drawing
+- M3 × 25 socket head screw drawing
+- M3 × 30 socket head screw drawing
+- M4 × 8 socket head screw drawing
+- M4 × 10 socket head screw drawing
+- M4 × 12 socket head screw drawing
+- M4 × 16 socket head screw drawing
+- M4 × 20 socket head screw drawing
+- M4 × 25 socket head screw drawing
+- M4 × 30 socket head screw drawing
+- M4 × 35 socket head screw drawing
+- M4 × 40 socket head screw drawing
+- M5 × 10 socket head screw drawing
+- M5 × 12 socket head screw drawing
+- M5 × 16 socket head screw drawing
+- M5 × 20 socket head screw drawing
+- M5 × 25 socket head screw drawing
+- M5 × 30 socket head screw drawing
+- M5 × 35 socket head screw drawing
+- M5 × 40 socket head screw drawing
+- M5 × 45 socket head screw drawing
+- M5 × 50 socket head screw drawing
+- M6 × 12 socket head screw drawing
+- M6 × 16 socket head screw drawing
+- M6 × 20 socket head screw drawing
+- M6 × 25 socket head screw drawing
+- M6 × 30 socket head screw drawing
+- M6 × 35 socket head screw drawing
+- M6 × 40 socket head screw drawing
+- M6 × 45 socket head screw drawing
+- M6 × 50 socket head screw drawing
+- M6 × 55 socket head screw drawing
+- M6 × 60 socket head screw drawing
+- M8 × 16 socket head screw drawing
+- M8 × 20 socket head screw drawing
+- M8 × 25 socket head screw drawing
+- M8 × 30 socket head screw drawing
+- M8 × 35 socket head screw drawing
+- M8 × 40 socket head screw drawing
+- M8 × 45 socket head screw drawing
+- M8 × 50 socket head screw drawing
+- M8 × 55 socket head screw drawing
+- M8 × 60 socket head screw drawing
+- M8 × 65 socket head screw drawing
+- M8 × 70 socket head screw drawing
+- M8 × 80 socket head screw drawing
+- M10 × 20 socket head screw drawing
+- M10 × 25 socket head screw drawing
+- M10 × 30 socket head screw drawing
+- M10 × 35 socket head screw drawing
+- M10 × 40 socket head screw drawing
+- M10 × 45 socket head screw drawing
+- M10 × 50 socket head screw drawing
+- M10 × 55 socket head screw drawing
+- M10 × 60 socket head screw drawing
+- M10 × 65 socket head screw drawing
+- M10 × 70 socket head screw drawing
+- M10 × 80 socket head screw drawing
+- M10 × 90 socket head screw drawing
+- M10 × 100 socket head screw drawing
+- M12 × 25 socket head screw drawing
+- M12 × 30 socket head screw drawing
+- M12 × 35 socket head screw drawing
+- M12 × 40 socket head screw drawing
+- M12 × 45 socket head screw drawing
+- M12 × 50 socket head screw drawing
+- M12 × 55 socket head screw drawing
+- M12 × 60 socket head screw drawing
+- M12 × 65 socket head screw drawing
+- M12 × 70 socket head screw drawing
+- M12 × 80 socket head screw drawing
+- M12 × 90 socket head screw drawing
+- M12 × 100 socket head screw drawing
+- M12 × 110 socket head screw drawing
+- M12 × 120 socket head screw drawing
+- M14 × 30 socket head screw drawing
+- M14 × 35 socket head screw drawing
+- M14 × 40 socket head screw drawing
+- M14 × 45 socket head screw drawing
+- M14 × 50 socket head screw drawing
+- M14 × 55 socket head screw drawing
+- M14 × 60 socket head screw drawing
+- M14 × 65 socket head screw drawing
+- M14 × 70 socket head screw drawing
+- M14 × 80 socket head screw drawing
+- M14 × 90 socket head screw drawing
+- M14 × 100 socket head screw drawing
+- M14 × 110 socket head screw drawing
+- M14 × 120 socket head screw drawing
+- M14 × 130 socket head screw drawing
+- M14 × 140 socket head screw drawing
+- M16 × 30 socket head screw drawing
+- M16 × 35 socket head screw drawing
+- M16 × 40 socket head screw drawing
+- M16 × 45 socket head screw drawing
+- M16 × 50 socket head screw drawing
+- M16 × 55 socket head screw drawing
+- M16 × 60 socket head screw drawing
+- M16 × 65 socket head screw drawing
+- M16 × 70 socket head screw drawing
+- M16 × 80 socket head screw drawing
+- M16 × 90 socket head screw drawing
+- M16 × 100 socket head screw drawing
+- M16 × 110 socket head screw drawing
+- M16 × 120 socket head screw drawing
+- M16 × 130 socket head screw drawing
+- M16 × 140 socket head screw drawing
+- M16 × 150 socket head screw drawing
+- M20 × 40 socket head screw drawing
+- M20 × 45 socket head screw drawing
+- M20 × 50 socket head screw drawing
+- M20 × 55 socket head screw drawing
+- M20 × 60 socket head screw drawing
+- M20 × 65 socket head screw drawing
+- M20 × 70 socket head screw drawing
+- M20 × 80 socket head screw drawing
+- M20 × 90 socket head screw drawing
+- M20 × 100 socket head screw drawing
+- M20 × 110 socket head screw drawing
+- M20 × 120 socket head screw drawing
+- M20 × 130 socket head screw drawing
+- M20 × 140 socket head screw drawing
+- M20 × 150 socket head screw drawing
+- M24 × 50 socket head screw drawing
+- M24 × 55 socket head screw drawing
+- M24 × 60 socket head screw drawing
+- M24 × 65 socket head screw drawing
+- M24 × 70 socket head screw drawing
+- M24 × 80 socket head screw drawing
+- M24 × 90 socket head screw drawing
+- M24 × 100 socket head screw drawing
+- M24 × 110 socket head screw drawing
+- M24 × 120 socket head screw drawing
+- M24 × 130 socket head screw drawing
+- M24 × 140 socket head screw drawing
+- M24 × 150 socket head screw drawing
+- M30 × 60 socket head screw drawing
+- M30 × 65 socket head screw drawing
+- M30 × 70 socket head screw drawing
+- M30 × 80 socket head screw drawing
+- M30 × 90 socket head screw drawing
+- M30 × 100 socket head screw drawing
+- M30 × 110 socket head screw drawing
+- M30 × 120 socket head screw drawing
+- M30 × 130 socket head screw drawing
+- M30 × 140 socket head screw drawing
+- M30 × 150 socket head screw drawing
+- M36 × 70 socket head screw drawing
+- M36 × 80 socket head screw drawing
+- M36 × 90 socket head screw drawing
+- M36 × 100 socket head screw drawing
+- M36 × 110 socket head screw drawing
+- M36 × 120 socket head screw drawing
+- M36 × 130 socket head screw drawing
+- M36 × 140 socket head screw drawing
+- M36 × 150 socket head screw drawing
+
+### Button head screws
+
+- M3 × 6 button head screw drawing
+- M3 × 8 button head screw drawing
+- M3 × 10 button head screw drawing
+- M3 × 12 button head screw drawing
+- M3 × 16 button head screw drawing
+- M3 × 20 button head screw drawing
+- M3 × 25 button head screw drawing
+- M3 × 30 button head screw drawing
+- M4 × 8 button head screw drawing
+- M4 × 10 button head screw drawing
+- M4 × 12 button head screw drawing
+- M4 × 16 button head screw drawing
+- M4 × 20 button head screw drawing
+- M4 × 25 button head screw drawing
+- M4 × 30 button head screw drawing
+- M4 × 35 button head screw drawing
+- M4 × 40 button head screw drawing
+- M5 × 10 button head screw drawing
+- M5 × 12 button head screw drawing
+- M5 × 16 button head screw drawing
+- M5 × 20 button head screw drawing
+- M5 × 25 button head screw drawing
+- M5 × 30 button head screw drawing
+- M5 × 35 button head screw drawing
+- M5 × 40 button head screw drawing
+- M5 × 45 button head screw drawing
+- M5 × 50 button head screw drawing
+- M6 × 12 button head screw drawing
+- M6 × 16 button head screw drawing
+- M6 × 20 button head screw drawing
+- M6 × 25 button head screw drawing
+- M6 × 30 button head screw drawing
+- M6 × 35 button head screw drawing
+- M6 × 40 button head screw drawing
+- M6 × 45 button head screw drawing
+- M6 × 50 button head screw drawing
+- M6 × 55 button head screw drawing
+- M6 × 60 button head screw drawing
+- M8 × 16 button head screw drawing
+- M8 × 20 button head screw drawing
+- M8 × 25 button head screw drawing
+- M8 × 30 button head screw drawing
+- M8 × 35 button head screw drawing
+- M8 × 40 button head screw drawing
+- M8 × 45 button head screw drawing
+- M8 × 50 button head screw drawing
+- M8 × 55 button head screw drawing
+- M8 × 60 button head screw drawing
+- M8 × 65 button head screw drawing
+- M8 × 70 button head screw drawing
+- M8 × 80 button head screw drawing
+- M10 × 20 button head screw drawing
+- M10 × 25 button head screw drawing
+- M10 × 30 button head screw drawing
+- M10 × 35 button head screw drawing
+- M10 × 40 button head screw drawing
+- M10 × 45 button head screw drawing
+- M10 × 50 button head screw drawing
+- M10 × 55 button head screw drawing
+- M10 × 60 button head screw drawing
+- M10 × 65 button head screw drawing
+- M10 × 70 button head screw drawing
+- M10 × 80 button head screw drawing
+- M10 × 90 button head screw drawing
+- M10 × 100 button head screw drawing
+- M12 × 25 button head screw drawing
+- M12 × 30 button head screw drawing
+- M12 × 35 button head screw drawing
+- M12 × 40 button head screw drawing
+- M12 × 45 button head screw drawing
+- M12 × 50 button head screw drawing
+- M12 × 55 button head screw drawing
+- M12 × 60 button head screw drawing
+- M12 × 65 button head screw drawing
+- M12 × 70 button head screw drawing
+- M12 × 80 button head screw drawing
+- M12 × 90 button head screw drawing
+- M12 × 100 button head screw drawing
+- M12 × 110 button head screw drawing
+- M12 × 120 button head screw drawing
+
+### Hex nuts
+
+- M3 hex nut drawing
+- M4 hex nut drawing
+- M5 hex nut drawing
+- M6 hex nut drawing
+- M8 hex nut drawing
+- M10 hex nut drawing
+- M12 hex nut drawing
+- M14 hex nut drawing
+- M16 hex nut drawing
+- M18 hex nut drawing
+- M20 hex nut drawing
+- M22 hex nut drawing
+- M24 hex nut drawing
+- M27 hex nut drawing
+- M30 hex nut drawing
+- M33 hex nut drawing
+- M36 hex nut drawing
+
+### Plain washers
+
+- M3 plain washer drawing
+- M4 plain washer drawing
+- M5 plain washer drawing
+- M6 plain washer drawing
+- M8 plain washer drawing
+- M10 plain washer drawing
+- M12 plain washer drawing
+- M14 plain washer drawing
+- M16 plain washer drawing
+- M20 plain washer drawing
+- M24 plain washer drawing
+- M30 plain washer drawing
+- M36 plain washer drawing
+
+[↑ Contents](#contents)
+
+<a id="part-drawings"></a>
+
+## Bearing and beam drawings (195)
+
+### Ball bearings
+
+- 604 bearing size and drawing
+- 605 bearing size and drawing
+- 606 bearing size and drawing
+- 607 bearing size and drawing
+- 608 bearing size and drawing
+- 609 bearing size and drawing
+- 623 bearing size and drawing
+- 624 bearing size and drawing
+- 625 bearing size and drawing
+- 626 bearing size and drawing
+- 627 bearing size and drawing
+- 628 bearing size and drawing
+- 629 bearing size and drawing
+- 6000 bearing size and drawing
+- 6001 bearing size and drawing
+- 6002 bearing size and drawing
+- 6003 bearing size and drawing
+- 6004 bearing size and drawing
+- 6005 bearing size and drawing
+- 6006 bearing size and drawing
+- 6007 bearing size and drawing
+- 6008 bearing size and drawing
+- 6009 bearing size and drawing
+- 6010 bearing size and drawing
+- 6011 bearing size and drawing
+- 6012 bearing size and drawing
+- 6013 bearing size and drawing
+- 6014 bearing size and drawing
+- 6015 bearing size and drawing
+- 6016 bearing size and drawing
+- 6017 bearing size and drawing
+- 6018 bearing size and drawing
+- 6019 bearing size and drawing
+- 6020 bearing size and drawing
+- 6200 bearing size and drawing
+- 6201 bearing size and drawing
+- 6202 bearing size and drawing
+- 6203 bearing size and drawing
+- 6204 bearing size and drawing
+- 6205 bearing size and drawing
+- 6206 bearing size and drawing
+- 6207 bearing size and drawing
+- 6208 bearing size and drawing
+- 6209 bearing size and drawing
+- 6210 bearing size and drawing
+- 6211 bearing size and drawing
+- 6212 bearing size and drawing
+- 6213 bearing size and drawing
+- 6214 bearing size and drawing
+- 6215 bearing size and drawing
+- 6216 bearing size and drawing
+- 6217 bearing size and drawing
+- 6218 bearing size and drawing
+- 6219 bearing size and drawing
+- 6220 bearing size and drawing
+- 6300 bearing size and drawing
+- 6301 bearing size and drawing
+- 6302 bearing size and drawing
+- 6303 bearing size and drawing
+- 6304 bearing size and drawing
+- 6305 bearing size and drawing
+- 6306 bearing size and drawing
+- 6307 bearing size and drawing
+- 6308 bearing size and drawing
+- 6309 bearing size and drawing
+- 6310 bearing size and drawing
+- 6311 bearing size and drawing
+- 6312 bearing size and drawing
+- 6313 bearing size and drawing
+- 6314 bearing size and drawing
+- 6315 bearing size and drawing
+- 6316 bearing size and drawing
+- 6317 bearing size and drawing
+- 6318 bearing size and drawing
+- 6319 bearing size and drawing
+- 6320 bearing size and drawing
+- 6800 bearing size and drawing
+- 6801 bearing size and drawing
+- 6802 bearing size and drawing
+- 6803 bearing size and drawing
+- 6804 bearing size and drawing
+- 6805 bearing size and drawing
+- 6806 bearing size and drawing
+- 6807 bearing size and drawing
+- 6808 bearing size and drawing
+- 6809 bearing size and drawing
+- 6810 bearing size and drawing
+- 6900 bearing size and drawing
+- 6901 bearing size and drawing
+- 6902 bearing size and drawing
+- 6903 bearing size and drawing
+- 6904 bearing size and drawing
+- 6905 bearing size and drawing
+- 6906 bearing size and drawing
+- 6907 bearing size and drawing
+- 6908 bearing size and drawing
+- 6909 bearing size and drawing
+- 6910 bearing size and drawing
+
+### Parallel keys
+
+- 2 × 2 parallel key drawing
+- 3 × 3 parallel key drawing
+- 4 × 4 parallel key drawing
+- 5 × 5 parallel key drawing
+- 6 × 6 parallel key drawing
+- 8 × 7 parallel key drawing
+- 10 × 8 parallel key drawing
+- 12 × 8 parallel key drawing
+- 14 × 9 parallel key drawing
+- 16 × 10 parallel key drawing
+- 18 × 11 parallel key drawing
+- 20 × 12 parallel key drawing
+- 22 × 14 parallel key drawing
+- 25 × 14 parallel key drawing
+- 28 × 16 parallel key drawing
+
+### Steel beam sections
+
+- IPE 80 beam section size and drawing
+- IPE 100 beam section size and drawing
+- IPE 120 beam section size and drawing
+- IPE 140 beam section size and drawing
+- IPE 160 beam section size and drawing
+- IPE 180 beam section size and drawing
+- IPE 200 beam section size and drawing
+- IPE 220 beam section size and drawing
+- IPE 240 beam section size and drawing
+- IPE 270 beam section size and drawing
+- IPE 300 beam section size and drawing
+- IPE 330 beam section size and drawing
+- IPE 360 beam section size and drawing
+- IPE 400 beam section size and drawing
+- IPE 450 beam section size and drawing
+- IPE 500 beam section size and drawing
+- IPE 550 beam section size and drawing
+- IPE 600 beam section size and drawing
+- HEA 100 beam section size and drawing
+- HEA 120 beam section size and drawing
+- HEA 140 beam section size and drawing
+- HEA 160 beam section size and drawing
+- HEA 180 beam section size and drawing
+- HEA 200 beam section size and drawing
+- HEA 220 beam section size and drawing
+- HEA 240 beam section size and drawing
+- HEA 260 beam section size and drawing
+- HEA 280 beam section size and drawing
+- HEA 300 beam section size and drawing
+- HEA 320 beam section size and drawing
+- HEA 340 beam section size and drawing
+- HEA 360 beam section size and drawing
+- HEA 400 beam section size and drawing
+- HEB 100 beam section size and drawing
+- HEB 120 beam section size and drawing
+- HEB 140 beam section size and drawing
+- HEB 160 beam section size and drawing
+- HEB 180 beam section size and drawing
+- HEB 200 beam section size and drawing
+- HEB 220 beam section size and drawing
+- HEB 240 beam section size and drawing
+- HEB 260 beam section size and drawing
+- HEB 280 beam section size and drawing
+- HEB 300 beam section size and drawing
+- HEB 320 beam section size and drawing
+- HEB 340 beam section size and drawing
+- HEB 360 beam section size and drawing
+- HEB 400 beam section size and drawing
+
+### Steel pipes
+
+- NPS 1/8 schedule 40 pipe size
+- NPS 1/8 schedule 80 pipe size
+- NPS 1/4 schedule 40 pipe size
+- NPS 1/4 schedule 80 pipe size
+- NPS 3/8 schedule 40 pipe size
+- NPS 3/8 schedule 80 pipe size
+- NPS 1/2 schedule 40 pipe size
+- NPS 1/2 schedule 80 pipe size
+- NPS 3/4 schedule 40 pipe size
+- NPS 3/4 schedule 80 pipe size
+- NPS 1 schedule 40 pipe size
+- NPS 1 schedule 80 pipe size
+- NPS 1-1/4 schedule 40 pipe size
+- NPS 1-1/4 schedule 80 pipe size
+- NPS 1-1/2 schedule 40 pipe size
+- NPS 1-1/2 schedule 80 pipe size
+- NPS 2 schedule 40 pipe size
+- NPS 2 schedule 80 pipe size
+- NPS 2-1/2 schedule 40 pipe size
+- NPS 2-1/2 schedule 80 pipe size
+- NPS 3 schedule 40 pipe size
+- NPS 3 schedule 80 pipe size
+- NPS 4 schedule 40 pipe size
+- NPS 4 schedule 80 pipe size
+- NPS 5 schedule 40 pipe size
+- NPS 5 schedule 80 pipe size
+- NPS 6 schedule 40 pipe size
+- NPS 6 schedule 80 pipe size
+- NPS 8 schedule 40 pipe size
+- NPS 8 schedule 80 pipe size
+- NPS 10 schedule 40 pipe size
+- NPS 10 schedule 80 pipe size
+- NPS 12 schedule 40 pipe size
+- NPS 12 schedule 80 pipe size
+
+[↑ Contents](#contents)
+
+<a id="hole-tolerances"></a>
+
+## Hole tolerances (1,500)
+
+### D holes
+
+- 1 mm D9 hole tolerance
+- 2 mm D9 hole tolerance
+- 3 mm D9 hole tolerance
+- 4 mm D9 hole tolerance
+- 5 mm D9 hole tolerance
+- 6 mm D9 hole tolerance
+- 8 mm D9 hole tolerance
+- 10 mm D9 hole tolerance
+- 12 mm D9 hole tolerance
+- 14 mm D9 hole tolerance
+- 15 mm D9 hole tolerance
+- 16 mm D9 hole tolerance
+- 18 mm D9 hole tolerance
+- 20 mm D9 hole tolerance
+- 22 mm D9 hole tolerance
+- 24 mm D9 hole tolerance
+- 25 mm D9 hole tolerance
+- 26 mm D9 hole tolerance
+- 28 mm D9 hole tolerance
+- 30 mm D9 hole tolerance
+- 32 mm D9 hole tolerance
+- 35 mm D9 hole tolerance
+- 36 mm D9 hole tolerance
+- 38 mm D9 hole tolerance
+- 40 mm D9 hole tolerance
+- 42 mm D9 hole tolerance
+- 45 mm D9 hole tolerance
+- 48 mm D9 hole tolerance
+- 50 mm D9 hole tolerance
+- 55 mm D9 hole tolerance
+- 60 mm D9 hole tolerance
+- 63 mm D9 hole tolerance
+- 65 mm D9 hole tolerance
+- 70 mm D9 hole tolerance
+- 75 mm D9 hole tolerance
+- 80 mm D9 hole tolerance
+- 85 mm D9 hole tolerance
+- 90 mm D9 hole tolerance
+- 95 mm D9 hole tolerance
+- 100 mm D9 hole tolerance
+- 110 mm D9 hole tolerance
+- 120 mm D9 hole tolerance
+- 125 mm D9 hole tolerance
+- 130 mm D9 hole tolerance
+- 140 mm D9 hole tolerance
+- 150 mm D9 hole tolerance
+- 160 mm D9 hole tolerance
+- 170 mm D9 hole tolerance
+- 180 mm D9 hole tolerance
+- 190 mm D9 hole tolerance
+- 200 mm D9 hole tolerance
+- 220 mm D9 hole tolerance
+- 250 mm D9 hole tolerance
+- 280 mm D9 hole tolerance
+- 300 mm D9 hole tolerance
+- 320 mm D9 hole tolerance
+- 350 mm D9 hole tolerance
+- 400 mm D9 hole tolerance
+- 450 mm D9 hole tolerance
+- 500 mm D9 hole tolerance
+- 1 mm D10 hole tolerance
+- 2 mm D10 hole tolerance
+- 3 mm D10 hole tolerance
+- 4 mm D10 hole tolerance
+- 5 mm D10 hole tolerance
+- 6 mm D10 hole tolerance
+- 8 mm D10 hole tolerance
+- 10 mm D10 hole tolerance
+- 12 mm D10 hole tolerance
+- 14 mm D10 hole tolerance
+- 15 mm D10 hole tolerance
+- 16 mm D10 hole tolerance
+- 18 mm D10 hole tolerance
+- 20 mm D10 hole tolerance
+- 22 mm D10 hole tolerance
+- 24 mm D10 hole tolerance
+- 25 mm D10 hole tolerance
+- 26 mm D10 hole tolerance
+- 28 mm D10 hole tolerance
+- 30 mm D10 hole tolerance
+- 32 mm D10 hole tolerance
+- 35 mm D10 hole tolerance
+- 36 mm D10 hole tolerance
+- 38 mm D10 hole tolerance
+- 40 mm D10 hole tolerance
+- 42 mm D10 hole tolerance
+- 45 mm D10 hole tolerance
+- 48 mm D10 hole tolerance
+- 50 mm D10 hole tolerance
+- 55 mm D10 hole tolerance
+- 60 mm D10 hole tolerance
+- 63 mm D10 hole tolerance
+- 65 mm D10 hole tolerance
+- 70 mm D10 hole tolerance
+- 75 mm D10 hole tolerance
+- 80 mm D10 hole tolerance
+- 85 mm D10 hole tolerance
+- 90 mm D10 hole tolerance
+- 95 mm D10 hole tolerance
+- 100 mm D10 hole tolerance
+- 110 mm D10 hole tolerance
+- 120 mm D10 hole tolerance
+- 125 mm D10 hole tolerance
+- 130 mm D10 hole tolerance
+- 140 mm D10 hole tolerance
+- 150 mm D10 hole tolerance
+- 160 mm D10 hole tolerance
+- 170 mm D10 hole tolerance
+- 180 mm D10 hole tolerance
+- 190 mm D10 hole tolerance
+- 200 mm D10 hole tolerance
+- 220 mm D10 hole tolerance
+- 250 mm D10 hole tolerance
+- 280 mm D10 hole tolerance
+- 300 mm D10 hole tolerance
+- 320 mm D10 hole tolerance
+- 350 mm D10 hole tolerance
+- 400 mm D10 hole tolerance
+- 450 mm D10 hole tolerance
+- 500 mm D10 hole tolerance
+
+### E holes
+
+- 1 mm E8 hole tolerance
+- 2 mm E8 hole tolerance
+- 3 mm E8 hole tolerance
+- 4 mm E8 hole tolerance
+- 5 mm E8 hole tolerance
+- 6 mm E8 hole tolerance
+- 8 mm E8 hole tolerance
+- 10 mm E8 hole tolerance
+- 12 mm E8 hole tolerance
+- 14 mm E8 hole tolerance
+- 15 mm E8 hole tolerance
+- 16 mm E8 hole tolerance
+- 18 mm E8 hole tolerance
+- 20 mm E8 hole tolerance
+- 22 mm E8 hole tolerance
+- 24 mm E8 hole tolerance
+- 25 mm E8 hole tolerance
+- 26 mm E8 hole tolerance
+- 28 mm E8 hole tolerance
+- 30 mm E8 hole tolerance
+- 32 mm E8 hole tolerance
+- 35 mm E8 hole tolerance
+- 36 mm E8 hole tolerance
+- 38 mm E8 hole tolerance
+- 40 mm E8 hole tolerance
+- 42 mm E8 hole tolerance
+- 45 mm E8 hole tolerance
+- 48 mm E8 hole tolerance
+- 50 mm E8 hole tolerance
+- 55 mm E8 hole tolerance
+- 60 mm E8 hole tolerance
+- 63 mm E8 hole tolerance
+- 65 mm E8 hole tolerance
+- 70 mm E8 hole tolerance
+- 75 mm E8 hole tolerance
+- 80 mm E8 hole tolerance
+- 85 mm E8 hole tolerance
+- 90 mm E8 hole tolerance
+- 95 mm E8 hole tolerance
+- 100 mm E8 hole tolerance
+- 110 mm E8 hole tolerance
+- 120 mm E8 hole tolerance
+- 125 mm E8 hole tolerance
+- 130 mm E8 hole tolerance
+- 140 mm E8 hole tolerance
+- 150 mm E8 hole tolerance
+- 160 mm E8 hole tolerance
+- 170 mm E8 hole tolerance
+- 180 mm E8 hole tolerance
+- 190 mm E8 hole tolerance
+- 200 mm E8 hole tolerance
+- 220 mm E8 hole tolerance
+- 250 mm E8 hole tolerance
+- 280 mm E8 hole tolerance
+- 300 mm E8 hole tolerance
+- 320 mm E8 hole tolerance
+- 350 mm E8 hole tolerance
+- 400 mm E8 hole tolerance
+- 450 mm E8 hole tolerance
+- 500 mm E8 hole tolerance
+- 1 mm E9 hole tolerance
+- 2 mm E9 hole tolerance
+- 3 mm E9 hole tolerance
+- 4 mm E9 hole tolerance
+- 5 mm E9 hole tolerance
+- 6 mm E9 hole tolerance
+- 8 mm E9 hole tolerance
+- 10 mm E9 hole tolerance
+- 12 mm E9 hole tolerance
+- 14 mm E9 hole tolerance
+- 15 mm E9 hole tolerance
+- 16 mm E9 hole tolerance
+- 18 mm E9 hole tolerance
+- 20 mm E9 hole tolerance
+- 22 mm E9 hole tolerance
+- 24 mm E9 hole tolerance
+- 25 mm E9 hole tolerance
+- 26 mm E9 hole tolerance
+- 28 mm E9 hole tolerance
+- 30 mm E9 hole tolerance
+- 32 mm E9 hole tolerance
+- 35 mm E9 hole tolerance
+- 36 mm E9 hole tolerance
+- 38 mm E9 hole tolerance
+- 40 mm E9 hole tolerance
+- 42 mm E9 hole tolerance
+- 45 mm E9 hole tolerance
+- 48 mm E9 hole tolerance
+- 50 mm E9 hole tolerance
+- 55 mm E9 hole tolerance
+- 60 mm E9 hole tolerance
+- 63 mm E9 hole tolerance
+- 65 mm E9 hole tolerance
+- 70 mm E9 hole tolerance
+- 75 mm E9 hole tolerance
+- 80 mm E9 hole tolerance
+- 85 mm E9 hole tolerance
+- 90 mm E9 hole tolerance
+- 95 mm E9 hole tolerance
+- 100 mm E9 hole tolerance
+- 110 mm E9 hole tolerance
+- 120 mm E9 hole tolerance
+- 125 mm E9 hole tolerance
+- 130 mm E9 hole tolerance
+- 140 mm E9 hole tolerance
+- 150 mm E9 hole tolerance
+- 160 mm E9 hole tolerance
+- 170 mm E9 hole tolerance
+- 180 mm E9 hole tolerance
+- 190 mm E9 hole tolerance
+- 200 mm E9 hole tolerance
+- 220 mm E9 hole tolerance
+- 250 mm E9 hole tolerance
+- 280 mm E9 hole tolerance
+- 300 mm E9 hole tolerance
+- 320 mm E9 hole tolerance
+- 350 mm E9 hole tolerance
+- 400 mm E9 hole tolerance
+- 450 mm E9 hole tolerance
+- 500 mm E9 hole tolerance
+
+### F holes
+
+- 1 mm F7 hole tolerance
+- 2 mm F7 hole tolerance
+- 3 mm F7 hole tolerance
+- 4 mm F7 hole tolerance
+- 5 mm F7 hole tolerance
+- 6 mm F7 hole tolerance
+- 8 mm F7 hole tolerance
+- 10 mm F7 hole tolerance
+- 12 mm F7 hole tolerance
+- 14 mm F7 hole tolerance
+- 15 mm F7 hole tolerance
+- 16 mm F7 hole tolerance
+- 18 mm F7 hole tolerance
+- 20 mm F7 hole tolerance
+- 22 mm F7 hole tolerance
+- 24 mm F7 hole tolerance
+- 25 mm F7 hole tolerance
+- 26 mm F7 hole tolerance
+- 28 mm F7 hole tolerance
+- 30 mm F7 hole tolerance
+- 32 mm F7 hole tolerance
+- 35 mm F7 hole tolerance
+- 36 mm F7 hole tolerance
+- 38 mm F7 hole tolerance
+- 40 mm F7 hole tolerance
+- 42 mm F7 hole tolerance
+- 45 mm F7 hole tolerance
+- 48 mm F7 hole tolerance
+- 50 mm F7 hole tolerance
+- 55 mm F7 hole tolerance
+- 60 mm F7 hole tolerance
+- 63 mm F7 hole tolerance
+- 65 mm F7 hole tolerance
+- 70 mm F7 hole tolerance
+- 75 mm F7 hole tolerance
+- 80 mm F7 hole tolerance
+- 85 mm F7 hole tolerance
+- 90 mm F7 hole tolerance
+- 95 mm F7 hole tolerance
+- 100 mm F7 hole tolerance
+- 110 mm F7 hole tolerance
+- 120 mm F7 hole tolerance
+- 125 mm F7 hole tolerance
+- 130 mm F7 hole tolerance
+- 140 mm F7 hole tolerance
+- 150 mm F7 hole tolerance
+- 160 mm F7 hole tolerance
+- 170 mm F7 hole tolerance
+- 180 mm F7 hole tolerance
+- 190 mm F7 hole tolerance
+- 200 mm F7 hole tolerance
+- 220 mm F7 hole tolerance
+- 250 mm F7 hole tolerance
+- 280 mm F7 hole tolerance
+- 300 mm F7 hole tolerance
+- 320 mm F7 hole tolerance
+- 350 mm F7 hole tolerance
+- 400 mm F7 hole tolerance
+- 450 mm F7 hole tolerance
+- 500 mm F7 hole tolerance
+- 1 mm F8 hole tolerance
+- 2 mm F8 hole tolerance
+- 3 mm F8 hole tolerance
+- 4 mm F8 hole tolerance
+- 5 mm F8 hole tolerance
+- 6 mm F8 hole tolerance
+- 8 mm F8 hole tolerance
+- 10 mm F8 hole tolerance
+- 12 mm F8 hole tolerance
+- 14 mm F8 hole tolerance
+- 15 mm F8 hole tolerance
+- 16 mm F8 hole tolerance
+- 18 mm F8 hole tolerance
+- 20 mm F8 hole tolerance
+- 22 mm F8 hole tolerance
+- 24 mm F8 hole tolerance
+- 25 mm F8 hole tolerance
+- 26 mm F8 hole tolerance
+- 28 mm F8 hole tolerance
+- 30 mm F8 hole tolerance
+- 32 mm F8 hole tolerance
+- 35 mm F8 hole tolerance
+- 36 mm F8 hole tolerance
+- 38 mm F8 hole tolerance
+- 40 mm F8 hole tolerance
+- 42 mm F8 hole tolerance
+- 45 mm F8 hole tolerance
+- 48 mm F8 hole tolerance
+- 50 mm F8 hole tolerance
+- 55 mm F8 hole tolerance
+- 60 mm F8 hole tolerance
+- 63 mm F8 hole tolerance
+- 65 mm F8 hole tolerance
+- 70 mm F8 hole tolerance
+- 75 mm F8 hole tolerance
+- 80 mm F8 hole tolerance
+- 85 mm F8 hole tolerance
+- 90 mm F8 hole tolerance
+- 95 mm F8 hole tolerance
+- 100 mm F8 hole tolerance
+- 110 mm F8 hole tolerance
+- 120 mm F8 hole tolerance
+- 125 mm F8 hole tolerance
+- 130 mm F8 hole tolerance
+- 140 mm F8 hole tolerance
+- 150 mm F8 hole tolerance
+- 160 mm F8 hole tolerance
+- 170 mm F8 hole tolerance
+- 180 mm F8 hole tolerance
+- 190 mm F8 hole tolerance
+- 200 mm F8 hole tolerance
+- 220 mm F8 hole tolerance
+- 250 mm F8 hole tolerance
+- 280 mm F8 hole tolerance
+- 300 mm F8 hole tolerance
+- 320 mm F8 hole tolerance
+- 350 mm F8 hole tolerance
+- 400 mm F8 hole tolerance
+- 450 mm F8 hole tolerance
+- 500 mm F8 hole tolerance
+
+### G holes
+
+- 1 mm G6 hole tolerance
+- 2 mm G6 hole tolerance
+- 3 mm G6 hole tolerance
+- 4 mm G6 hole tolerance
+- 5 mm G6 hole tolerance
+- 6 mm G6 hole tolerance
+- 8 mm G6 hole tolerance
+- 10 mm G6 hole tolerance
+- 12 mm G6 hole tolerance
+- 14 mm G6 hole tolerance
+- 15 mm G6 hole tolerance
+- 16 mm G6 hole tolerance
+- 18 mm G6 hole tolerance
+- 20 mm G6 hole tolerance
+- 22 mm G6 hole tolerance
+- 24 mm G6 hole tolerance
+- 25 mm G6 hole tolerance
+- 26 mm G6 hole tolerance
+- 28 mm G6 hole tolerance
+- 30 mm G6 hole tolerance
+- 32 mm G6 hole tolerance
+- 35 mm G6 hole tolerance
+- 36 mm G6 hole tolerance
+- 38 mm G6 hole tolerance
+- 40 mm G6 hole tolerance
+- 42 mm G6 hole tolerance
+- 45 mm G6 hole tolerance
+- 48 mm G6 hole tolerance
+- 50 mm G6 hole tolerance
+- 55 mm G6 hole tolerance
+- 60 mm G6 hole tolerance
+- 63 mm G6 hole tolerance
+- 65 mm G6 hole tolerance
+- 70 mm G6 hole tolerance
+- 75 mm G6 hole tolerance
+- 80 mm G6 hole tolerance
+- 85 mm G6 hole tolerance
+- 90 mm G6 hole tolerance
+- 95 mm G6 hole tolerance
+- 100 mm G6 hole tolerance
+- 110 mm G6 hole tolerance
+- 120 mm G6 hole tolerance
+- 125 mm G6 hole tolerance
+- 130 mm G6 hole tolerance
+- 140 mm G6 hole tolerance
+- 150 mm G6 hole tolerance
+- 160 mm G6 hole tolerance
+- 170 mm G6 hole tolerance
+- 180 mm G6 hole tolerance
+- 190 mm G6 hole tolerance
+- 200 mm G6 hole tolerance
+- 220 mm G6 hole tolerance
+- 250 mm G6 hole tolerance
+- 280 mm G6 hole tolerance
+- 300 mm G6 hole tolerance
+- 320 mm G6 hole tolerance
+- 350 mm G6 hole tolerance
+- 400 mm G6 hole tolerance
+- 450 mm G6 hole tolerance
+- 500 mm G6 hole tolerance
+- 1 mm G7 hole tolerance
+- 2 mm G7 hole tolerance
+- 3 mm G7 hole tolerance
+- 4 mm G7 hole tolerance
+- 5 mm G7 hole tolerance
+- 6 mm G7 hole tolerance
+- 8 mm G7 hole tolerance
+- 10 mm G7 hole tolerance
+- 12 mm G7 hole tolerance
+- 14 mm G7 hole tolerance
+- 15 mm G7 hole tolerance
+- 16 mm G7 hole tolerance
+- 18 mm G7 hole tolerance
+- 20 mm G7 hole tolerance
+- 22 mm G7 hole tolerance
+- 24 mm G7 hole tolerance
+- 25 mm G7 hole tolerance
+- 26 mm G7 hole tolerance
+- 28 mm G7 hole tolerance
+- 30 mm G7 hole tolerance
+- 32 mm G7 hole tolerance
+- 35 mm G7 hole tolerance
+- 36 mm G7 hole tolerance
+- 38 mm G7 hole tolerance
+- 40 mm G7 hole tolerance
+- 42 mm G7 hole tolerance
+- 45 mm G7 hole tolerance
+- 48 mm G7 hole tolerance
+- 50 mm G7 hole tolerance
+- 55 mm G7 hole tolerance
+- 60 mm G7 hole tolerance
+- 63 mm G7 hole tolerance
+- 65 mm G7 hole tolerance
+- 70 mm G7 hole tolerance
+- 75 mm G7 hole tolerance
+- 80 mm G7 hole tolerance
+- 85 mm G7 hole tolerance
+- 90 mm G7 hole tolerance
+- 95 mm G7 hole tolerance
+- 100 mm G7 hole tolerance
+- 110 mm G7 hole tolerance
+- 120 mm G7 hole tolerance
+- 125 mm G7 hole tolerance
+- 130 mm G7 hole tolerance
+- 140 mm G7 hole tolerance
+- 150 mm G7 hole tolerance
+- 160 mm G7 hole tolerance
+- 170 mm G7 hole tolerance
+- 180 mm G7 hole tolerance
+- 190 mm G7 hole tolerance
+- 200 mm G7 hole tolerance
+- 220 mm G7 hole tolerance
+- 250 mm G7 hole tolerance
+- 280 mm G7 hole tolerance
+- 300 mm G7 hole tolerance
+- 320 mm G7 hole tolerance
+- 350 mm G7 hole tolerance
+- 400 mm G7 hole tolerance
+- 450 mm G7 hole tolerance
+- 500 mm G7 hole tolerance
+
+### H holes
+
+- 1 mm H6 hole tolerance
+- 2 mm H6 hole tolerance
+- 3 mm H6 hole tolerance
+- 4 mm H6 hole tolerance
+- 5 mm H6 hole tolerance
+- 6 mm H6 hole tolerance
+- 8 mm H6 hole tolerance
+- 10 mm H6 hole tolerance
+- 12 mm H6 hole tolerance
+- 14 mm H6 hole tolerance
+- 15 mm H6 hole tolerance
+- 16 mm H6 hole tolerance
+- 18 mm H6 hole tolerance
+- 20 mm H6 hole tolerance
+- 22 mm H6 hole tolerance
+- 24 mm H6 hole tolerance
+- 25 mm H6 hole tolerance
+- 26 mm H6 hole tolerance
+- 28 mm H6 hole tolerance
+- 30 mm H6 hole tolerance
+- 32 mm H6 hole tolerance
+- 35 mm H6 hole tolerance
+- 36 mm H6 hole tolerance
+- 38 mm H6 hole tolerance
+- 40 mm H6 hole tolerance
+- 42 mm H6 hole tolerance
+- 45 mm H6 hole tolerance
+- 48 mm H6 hole tolerance
+- 50 mm H6 hole tolerance
+- 55 mm H6 hole tolerance
+- 60 mm H6 hole tolerance
+- 63 mm H6 hole tolerance
+- 65 mm H6 hole tolerance
+- 70 mm H6 hole tolerance
+- 75 mm H6 hole tolerance
+- 80 mm H6 hole tolerance
+- 85 mm H6 hole tolerance
+- 90 mm H6 hole tolerance
+- 95 mm H6 hole tolerance
+- 100 mm H6 hole tolerance
+- 110 mm H6 hole tolerance
+- 120 mm H6 hole tolerance
+- 125 mm H6 hole tolerance
+- 130 mm H6 hole tolerance
+- 140 mm H6 hole tolerance
+- 150 mm H6 hole tolerance
+- 160 mm H6 hole tolerance
+- 170 mm H6 hole tolerance
+- 180 mm H6 hole tolerance
+- 190 mm H6 hole tolerance
+- 200 mm H6 hole tolerance
+- 220 mm H6 hole tolerance
+- 250 mm H6 hole tolerance
+- 280 mm H6 hole tolerance
+- 300 mm H6 hole tolerance
+- 320 mm H6 hole tolerance
+- 350 mm H6 hole tolerance
+- 400 mm H6 hole tolerance
+- 450 mm H6 hole tolerance
+- 500 mm H6 hole tolerance
+- 1 mm H7 hole tolerance
+- 2 mm H7 hole tolerance
+- 3 mm H7 hole tolerance
+- 4 mm H7 hole tolerance
+- 5 mm H7 hole tolerance
+- 6 mm H7 hole tolerance
+- 8 mm H7 hole tolerance
+- 10 mm H7 hole tolerance
+- 12 mm H7 hole tolerance
+- 14 mm H7 hole tolerance
+- 15 mm H7 hole tolerance
+- 16 mm H7 hole tolerance
+- 18 mm H7 hole tolerance
+- 20 mm H7 hole tolerance
+- 22 mm H7 hole tolerance
+- 24 mm H7 hole tolerance
+- 25 mm H7 hole tolerance
+- 26 mm H7 hole tolerance
+- 28 mm H7 hole tolerance
+- 30 mm H7 hole tolerance
+- 32 mm H7 hole tolerance
+- 35 mm H7 hole tolerance
+- 36 mm H7 hole tolerance
+- 38 mm H7 hole tolerance
+- 40 mm H7 hole tolerance
+- 42 mm H7 hole tolerance
+- 45 mm H7 hole tolerance
+- 48 mm H7 hole tolerance
+- 50 mm H7 hole tolerance
+- 55 mm H7 hole tolerance
+- 60 mm H7 hole tolerance
+- 63 mm H7 hole tolerance
+- 65 mm H7 hole tolerance
+- 70 mm H7 hole tolerance
+- 75 mm H7 hole tolerance
+- 80 mm H7 hole tolerance
+- 85 mm H7 hole tolerance
+- 90 mm H7 hole tolerance
+- 95 mm H7 hole tolerance
+- 100 mm H7 hole tolerance
+- 110 mm H7 hole tolerance
+- 120 mm H7 hole tolerance
+- 125 mm H7 hole tolerance
+- 130 mm H7 hole tolerance
+- 140 mm H7 hole tolerance
+- 150 mm H7 hole tolerance
+- 160 mm H7 hole tolerance
+- 170 mm H7 hole tolerance
+- 180 mm H7 hole tolerance
+- 190 mm H7 hole tolerance
+- 200 mm H7 hole tolerance
+- 220 mm H7 hole tolerance
+- 250 mm H7 hole tolerance
+- 280 mm H7 hole tolerance
+- 300 mm H7 hole tolerance
+- 320 mm H7 hole tolerance
+- 350 mm H7 hole tolerance
+- 400 mm H7 hole tolerance
+- 450 mm H7 hole tolerance
+- 500 mm H7 hole tolerance
+- 1 mm H8 hole tolerance
+- 2 mm H8 hole tolerance
+- 3 mm H8 hole tolerance
+- 4 mm H8 hole tolerance
+- 5 mm H8 hole tolerance
+- 6 mm H8 hole tolerance
+- 8 mm H8 hole tolerance
+- 10 mm H8 hole tolerance
+- 12 mm H8 hole tolerance
+- 14 mm H8 hole tolerance
+- 15 mm H8 hole tolerance
+- 16 mm H8 hole tolerance
+- 18 mm H8 hole tolerance
+- 20 mm H8 hole tolerance
+- 22 mm H8 hole tolerance
+- 24 mm H8 hole tolerance
+- 25 mm H8 hole tolerance
+- 26 mm H8 hole tolerance
+- 28 mm H8 hole tolerance
+- 30 mm H8 hole tolerance
+- 32 mm H8 hole tolerance
+- 35 mm H8 hole tolerance
+- 36 mm H8 hole tolerance
+- 38 mm H8 hole tolerance
+- 40 mm H8 hole tolerance
+- 42 mm H8 hole tolerance
+- 45 mm H8 hole tolerance
+- 48 mm H8 hole tolerance
+- 50 mm H8 hole tolerance
+- 55 mm H8 hole tolerance
+- 60 mm H8 hole tolerance
+- 63 mm H8 hole tolerance
+- 65 mm H8 hole tolerance
+- 70 mm H8 hole tolerance
+- 75 mm H8 hole tolerance
+- 80 mm H8 hole tolerance
+- 85 mm H8 hole tolerance
+- 90 mm H8 hole tolerance
+- 95 mm H8 hole tolerance
+- 100 mm H8 hole tolerance
+- 110 mm H8 hole tolerance
+- 120 mm H8 hole tolerance
+- 125 mm H8 hole tolerance
+- 130 mm H8 hole tolerance
+- 140 mm H8 hole tolerance
+- 150 mm H8 hole tolerance
+- 160 mm H8 hole tolerance
+- 170 mm H8 hole tolerance
+- 180 mm H8 hole tolerance
+- 190 mm H8 hole tolerance
+- 200 mm H8 hole tolerance
+- 220 mm H8 hole tolerance
+- 250 mm H8 hole tolerance
+- 280 mm H8 hole tolerance
+- 300 mm H8 hole tolerance
+- 320 mm H8 hole tolerance
+- 350 mm H8 hole tolerance
+- 400 mm H8 hole tolerance
+- 450 mm H8 hole tolerance
+- 500 mm H8 hole tolerance
+- 1 mm H9 hole tolerance
+- 2 mm H9 hole tolerance
+- 3 mm H9 hole tolerance
+- 4 mm H9 hole tolerance
+- 5 mm H9 hole tolerance
+- 6 mm H9 hole tolerance
+- 8 mm H9 hole tolerance
+- 10 mm H9 hole tolerance
+- 12 mm H9 hole tolerance
+- 14 mm H9 hole tolerance
+- 15 mm H9 hole tolerance
+- 16 mm H9 hole tolerance
+- 18 mm H9 hole tolerance
+- 20 mm H9 hole tolerance
+- 22 mm H9 hole tolerance
+- 24 mm H9 hole tolerance
+- 25 mm H9 hole tolerance
+- 26 mm H9 hole tolerance
+- 28 mm H9 hole tolerance
+- 30 mm H9 hole tolerance
+- 32 mm H9 hole tolerance
+- 35 mm H9 hole tolerance
+- 36 mm H9 hole tolerance
+- 38 mm H9 hole tolerance
+- 40 mm H9 hole tolerance
+- 42 mm H9 hole tolerance
+- 45 mm H9 hole tolerance
+- 48 mm H9 hole tolerance
+- 50 mm H9 hole tolerance
+- 55 mm H9 hole tolerance
+- 60 mm H9 hole tolerance
+- 63 mm H9 hole tolerance
+- 65 mm H9 hole tolerance
+- 70 mm H9 hole tolerance
+- 75 mm H9 hole tolerance
+- 80 mm H9 hole tolerance
+- 85 mm H9 hole tolerance
+- 90 mm H9 hole tolerance
+- 95 mm H9 hole tolerance
+- 100 mm H9 hole tolerance
+- 110 mm H9 hole tolerance
+- 120 mm H9 hole tolerance
+- 125 mm H9 hole tolerance
+- 130 mm H9 hole tolerance
+- 140 mm H9 hole tolerance
+- 150 mm H9 hole tolerance
+- 160 mm H9 hole tolerance
+- 170 mm H9 hole tolerance
+- 180 mm H9 hole tolerance
+- 190 mm H9 hole tolerance
+- 200 mm H9 hole tolerance
+- 220 mm H9 hole tolerance
+- 250 mm H9 hole tolerance
+- 280 mm H9 hole tolerance
+- 300 mm H9 hole tolerance
+- 320 mm H9 hole tolerance
+- 350 mm H9 hole tolerance
+- 400 mm H9 hole tolerance
+- 450 mm H9 hole tolerance
+- 500 mm H9 hole tolerance
+- 1 mm H10 hole tolerance
+- 2 mm H10 hole tolerance
+- 3 mm H10 hole tolerance
+- 4 mm H10 hole tolerance
+- 5 mm H10 hole tolerance
+- 6 mm H10 hole tolerance
+- 8 mm H10 hole tolerance
+- 10 mm H10 hole tolerance
+- 12 mm H10 hole tolerance
+- 14 mm H10 hole tolerance
+- 15 mm H10 hole tolerance
+- 16 mm H10 hole tolerance
+- 18 mm H10 hole tolerance
+- 20 mm H10 hole tolerance
+- 22 mm H10 hole tolerance
+- 24 mm H10 hole tolerance
+- 25 mm H10 hole tolerance
+- 26 mm H10 hole tolerance
+- 28 mm H10 hole tolerance
+- 30 mm H10 hole tolerance
+- 32 mm H10 hole tolerance
+- 35 mm H10 hole tolerance
+- 36 mm H10 hole tolerance
+- 38 mm H10 hole tolerance
+- 40 mm H10 hole tolerance
+- 42 mm H10 hole tolerance
+- 45 mm H10 hole tolerance
+- 48 mm H10 hole tolerance
+- 50 mm H10 hole tolerance
+- 55 mm H10 hole tolerance
+- 60 mm H10 hole tolerance
+- 63 mm H10 hole tolerance
+- 65 mm H10 hole tolerance
+- 70 mm H10 hole tolerance
+- 75 mm H10 hole tolerance
+- 80 mm H10 hole tolerance
+- 85 mm H10 hole tolerance
+- 90 mm H10 hole tolerance
+- 95 mm H10 hole tolerance
+- 100 mm H10 hole tolerance
+- 110 mm H10 hole tolerance
+- 120 mm H10 hole tolerance
+- 125 mm H10 hole tolerance
+- 130 mm H10 hole tolerance
+- 140 mm H10 hole tolerance
+- 150 mm H10 hole tolerance
+- 160 mm H10 hole tolerance
+- 170 mm H10 hole tolerance
+- 180 mm H10 hole tolerance
+- 190 mm H10 hole tolerance
+- 200 mm H10 hole tolerance
+- 220 mm H10 hole tolerance
+- 250 mm H10 hole tolerance
+- 280 mm H10 hole tolerance
+- 300 mm H10 hole tolerance
+- 320 mm H10 hole tolerance
+- 350 mm H10 hole tolerance
+- 400 mm H10 hole tolerance
+- 450 mm H10 hole tolerance
+- 500 mm H10 hole tolerance
+- 1 mm H11 hole tolerance
+- 2 mm H11 hole tolerance
+- 3 mm H11 hole tolerance
+- 4 mm H11 hole tolerance
+- 5 mm H11 hole tolerance
+- 6 mm H11 hole tolerance
+- 8 mm H11 hole tolerance
+- 10 mm H11 hole tolerance
+- 12 mm H11 hole tolerance
+- 14 mm H11 hole tolerance
+- 15 mm H11 hole tolerance
+- 16 mm H11 hole tolerance
+- 18 mm H11 hole tolerance
+- 20 mm H11 hole tolerance
+- 22 mm H11 hole tolerance
+- 24 mm H11 hole tolerance
+- 25 mm H11 hole tolerance
+- 26 mm H11 hole tolerance
+- 28 mm H11 hole tolerance
+- 30 mm H11 hole tolerance
+- 32 mm H11 hole tolerance
+- 35 mm H11 hole tolerance
+- 36 mm H11 hole tolerance
+- 38 mm H11 hole tolerance
+- 40 mm H11 hole tolerance
+- 42 mm H11 hole tolerance
+- 45 mm H11 hole tolerance
+- 48 mm H11 hole tolerance
+- 50 mm H11 hole tolerance
+- 55 mm H11 hole tolerance
+- 60 mm H11 hole tolerance
+- 63 mm H11 hole tolerance
+- 65 mm H11 hole tolerance
+- 70 mm H11 hole tolerance
+- 75 mm H11 hole tolerance
+- 80 mm H11 hole tolerance
+- 85 mm H11 hole tolerance
+- 90 mm H11 hole tolerance
+- 95 mm H11 hole tolerance
+- 100 mm H11 hole tolerance
+- 110 mm H11 hole tolerance
+- 120 mm H11 hole tolerance
+- 125 mm H11 hole tolerance
+- 130 mm H11 hole tolerance
+- 140 mm H11 hole tolerance
+- 150 mm H11 hole tolerance
+- 160 mm H11 hole tolerance
+- 170 mm H11 hole tolerance
+- 180 mm H11 hole tolerance
+- 190 mm H11 hole tolerance
+- 200 mm H11 hole tolerance
+- 220 mm H11 hole tolerance
+- 250 mm H11 hole tolerance
+- 280 mm H11 hole tolerance
+- 300 mm H11 hole tolerance
+- 320 mm H11 hole tolerance
+- 350 mm H11 hole tolerance
+- 400 mm H11 hole tolerance
+- 450 mm H11 hole tolerance
+- 500 mm H11 hole tolerance
+- 1 mm H12 hole tolerance
+- 2 mm H12 hole tolerance
+- 3 mm H12 hole tolerance
+- 4 mm H12 hole tolerance
+- 5 mm H12 hole tolerance
+- 6 mm H12 hole tolerance
+- 8 mm H12 hole tolerance
+- 10 mm H12 hole tolerance
+- 12 mm H12 hole tolerance
+- 14 mm H12 hole tolerance
+- 15 mm H12 hole tolerance
+- 16 mm H12 hole tolerance
+- 18 mm H12 hole tolerance
+- 20 mm H12 hole tolerance
+- 22 mm H12 hole tolerance
+- 24 mm H12 hole tolerance
+- 25 mm H12 hole tolerance
+- 26 mm H12 hole tolerance
+- 28 mm H12 hole tolerance
+- 30 mm H12 hole tolerance
+- 32 mm H12 hole tolerance
+- 35 mm H12 hole tolerance
+- 36 mm H12 hole tolerance
+- 38 mm H12 hole tolerance
+- 40 mm H12 hole tolerance
+- 42 mm H12 hole tolerance
+- 45 mm H12 hole tolerance
+- 48 mm H12 hole tolerance
+- 50 mm H12 hole tolerance
+- 55 mm H12 hole tolerance
+- 60 mm H12 hole tolerance
+- 63 mm H12 hole tolerance
+- 65 mm H12 hole tolerance
+- 70 mm H12 hole tolerance
+- 75 mm H12 hole tolerance
+- 80 mm H12 hole tolerance
+- 85 mm H12 hole tolerance
+- 90 mm H12 hole tolerance
+- 95 mm H12 hole tolerance
+- 100 mm H12 hole tolerance
+- 110 mm H12 hole tolerance
+- 120 mm H12 hole tolerance
+- 125 mm H12 hole tolerance
+- 130 mm H12 hole tolerance
+- 140 mm H12 hole tolerance
+- 150 mm H12 hole tolerance
+- 160 mm H12 hole tolerance
+- 170 mm H12 hole tolerance
+- 180 mm H12 hole tolerance
+- 190 mm H12 hole tolerance
+- 200 mm H12 hole tolerance
+- 220 mm H12 hole tolerance
+- 250 mm H12 hole tolerance
+- 280 mm H12 hole tolerance
+- 300 mm H12 hole tolerance
+- 320 mm H12 hole tolerance
+- 350 mm H12 hole tolerance
+- 400 mm H12 hole tolerance
+- 450 mm H12 hole tolerance
+- 500 mm H12 hole tolerance
+
+### JS holes
+
+- 1 mm JS6 hole tolerance
+- 2 mm JS6 hole tolerance
+- 3 mm JS6 hole tolerance
+- 4 mm JS6 hole tolerance
+- 5 mm JS6 hole tolerance
+- 6 mm JS6 hole tolerance
+- 8 mm JS6 hole tolerance
+- 10 mm JS6 hole tolerance
+- 12 mm JS6 hole tolerance
+- 14 mm JS6 hole tolerance
+- 15 mm JS6 hole tolerance
+- 16 mm JS6 hole tolerance
+- 18 mm JS6 hole tolerance
+- 20 mm JS6 hole tolerance
+- 22 mm JS6 hole tolerance
+- 24 mm JS6 hole tolerance
+- 25 mm JS6 hole tolerance
+- 26 mm JS6 hole tolerance
+- 28 mm JS6 hole tolerance
+- 30 mm JS6 hole tolerance
+- 32 mm JS6 hole tolerance
+- 35 mm JS6 hole tolerance
+- 36 mm JS6 hole tolerance
+- 38 mm JS6 hole tolerance
+- 40 mm JS6 hole tolerance
+- 42 mm JS6 hole tolerance
+- 45 mm JS6 hole tolerance
+- 48 mm JS6 hole tolerance
+- 50 mm JS6 hole tolerance
+- 55 mm JS6 hole tolerance
+- 60 mm JS6 hole tolerance
+- 63 mm JS6 hole tolerance
+- 65 mm JS6 hole tolerance
+- 70 mm JS6 hole tolerance
+- 75 mm JS6 hole tolerance
+- 80 mm JS6 hole tolerance
+- 85 mm JS6 hole tolerance
+- 90 mm JS6 hole tolerance
+- 95 mm JS6 hole tolerance
+- 100 mm JS6 hole tolerance
+- 110 mm JS6 hole tolerance
+- 120 mm JS6 hole tolerance
+- 125 mm JS6 hole tolerance
+- 130 mm JS6 hole tolerance
+- 140 mm JS6 hole tolerance
+- 150 mm JS6 hole tolerance
+- 160 mm JS6 hole tolerance
+- 170 mm JS6 hole tolerance
+- 180 mm JS6 hole tolerance
+- 190 mm JS6 hole tolerance
+- 200 mm JS6 hole tolerance
+- 220 mm JS6 hole tolerance
+- 250 mm JS6 hole tolerance
+- 280 mm JS6 hole tolerance
+- 300 mm JS6 hole tolerance
+- 320 mm JS6 hole tolerance
+- 350 mm JS6 hole tolerance
+- 400 mm JS6 hole tolerance
+- 450 mm JS6 hole tolerance
+- 500 mm JS6 hole tolerance
+- 1 mm JS7 hole tolerance
+- 2 mm JS7 hole tolerance
+- 3 mm JS7 hole tolerance
+- 4 mm JS7 hole tolerance
+- 5 mm JS7 hole tolerance
+- 6 mm JS7 hole tolerance
+- 8 mm JS7 hole tolerance
+- 10 mm JS7 hole tolerance
+- 12 mm JS7 hole tolerance
+- 14 mm JS7 hole tolerance
+- 15 mm JS7 hole tolerance
+- 16 mm JS7 hole tolerance
+- 18 mm JS7 hole tolerance
+- 20 mm JS7 hole tolerance
+- 22 mm JS7 hole tolerance
+- 24 mm JS7 hole tolerance
+- 25 mm JS7 hole tolerance
+- 26 mm JS7 hole tolerance
+- 28 mm JS7 hole tolerance
+- 30 mm JS7 hole tolerance
+- 32 mm JS7 hole tolerance
+- 35 mm JS7 hole tolerance
+- 36 mm JS7 hole tolerance
+- 38 mm JS7 hole tolerance
+- 40 mm JS7 hole tolerance
+- 42 mm JS7 hole tolerance
+- 45 mm JS7 hole tolerance
+- 48 mm JS7 hole tolerance
+- 50 mm JS7 hole tolerance
+- 55 mm JS7 hole tolerance
+- 60 mm JS7 hole tolerance
+- 63 mm JS7 hole tolerance
+- 65 mm JS7 hole tolerance
+- 70 mm JS7 hole tolerance
+- 75 mm JS7 hole tolerance
+- 80 mm JS7 hole tolerance
+- 85 mm JS7 hole tolerance
+- 90 mm JS7 hole tolerance
+- 95 mm JS7 hole tolerance
+- 100 mm JS7 hole tolerance
+- 110 mm JS7 hole tolerance
+- 120 mm JS7 hole tolerance
+- 125 mm JS7 hole tolerance
+- 130 mm JS7 hole tolerance
+- 140 mm JS7 hole tolerance
+- 150 mm JS7 hole tolerance
+- 160 mm JS7 hole tolerance
+- 170 mm JS7 hole tolerance
+- 180 mm JS7 hole tolerance
+- 190 mm JS7 hole tolerance
+- 200 mm JS7 hole tolerance
+- 220 mm JS7 hole tolerance
+- 250 mm JS7 hole tolerance
+- 280 mm JS7 hole tolerance
+- 300 mm JS7 hole tolerance
+- 320 mm JS7 hole tolerance
+- 350 mm JS7 hole tolerance
+- 400 mm JS7 hole tolerance
+- 450 mm JS7 hole tolerance
+- 500 mm JS7 hole tolerance
+
+### K holes
+
+- 1 mm K6 hole tolerance
+- 2 mm K6 hole tolerance
+- 3 mm K6 hole tolerance
+- 4 mm K6 hole tolerance
+- 5 mm K6 hole tolerance
+- 6 mm K6 hole tolerance
+- 8 mm K6 hole tolerance
+- 10 mm K6 hole tolerance
+- 12 mm K6 hole tolerance
+- 14 mm K6 hole tolerance
+- 15 mm K6 hole tolerance
+- 16 mm K6 hole tolerance
+- 18 mm K6 hole tolerance
+- 20 mm K6 hole tolerance
+- 22 mm K6 hole tolerance
+- 24 mm K6 hole tolerance
+- 25 mm K6 hole tolerance
+- 26 mm K6 hole tolerance
+- 28 mm K6 hole tolerance
+- 30 mm K6 hole tolerance
+- 32 mm K6 hole tolerance
+- 35 mm K6 hole tolerance
+- 36 mm K6 hole tolerance
+- 38 mm K6 hole tolerance
+- 40 mm K6 hole tolerance
+- 42 mm K6 hole tolerance
+- 45 mm K6 hole tolerance
+- 48 mm K6 hole tolerance
+- 50 mm K6 hole tolerance
+- 55 mm K6 hole tolerance
+- 60 mm K6 hole tolerance
+- 63 mm K6 hole tolerance
+- 65 mm K6 hole tolerance
+- 70 mm K6 hole tolerance
+- 75 mm K6 hole tolerance
+- 80 mm K6 hole tolerance
+- 85 mm K6 hole tolerance
+- 90 mm K6 hole tolerance
+- 95 mm K6 hole tolerance
+- 100 mm K6 hole tolerance
+- 110 mm K6 hole tolerance
+- 120 mm K6 hole tolerance
+- 125 mm K6 hole tolerance
+- 130 mm K6 hole tolerance
+- 140 mm K6 hole tolerance
+- 150 mm K6 hole tolerance
+- 160 mm K6 hole tolerance
+- 170 mm K6 hole tolerance
+- 180 mm K6 hole tolerance
+- 190 mm K6 hole tolerance
+- 200 mm K6 hole tolerance
+- 220 mm K6 hole tolerance
+- 250 mm K6 hole tolerance
+- 280 mm K6 hole tolerance
+- 300 mm K6 hole tolerance
+- 320 mm K6 hole tolerance
+- 350 mm K6 hole tolerance
+- 400 mm K6 hole tolerance
+- 450 mm K6 hole tolerance
+- 500 mm K6 hole tolerance
+- 1 mm K7 hole tolerance
+- 2 mm K7 hole tolerance
+- 3 mm K7 hole tolerance
+- 4 mm K7 hole tolerance
+- 5 mm K7 hole tolerance
+- 6 mm K7 hole tolerance
+- 8 mm K7 hole tolerance
+- 10 mm K7 hole tolerance
+- 12 mm K7 hole tolerance
+- 14 mm K7 hole tolerance
+- 15 mm K7 hole tolerance
+- 16 mm K7 hole tolerance
+- 18 mm K7 hole tolerance
+- 20 mm K7 hole tolerance
+- 22 mm K7 hole tolerance
+- 24 mm K7 hole tolerance
+- 25 mm K7 hole tolerance
+- 26 mm K7 hole tolerance
+- 28 mm K7 hole tolerance
+- 30 mm K7 hole tolerance
+- 32 mm K7 hole tolerance
+- 35 mm K7 hole tolerance
+- 36 mm K7 hole tolerance
+- 38 mm K7 hole tolerance
+- 40 mm K7 hole tolerance
+- 42 mm K7 hole tolerance
+- 45 mm K7 hole tolerance
+- 48 mm K7 hole tolerance
+- 50 mm K7 hole tolerance
+- 55 mm K7 hole tolerance
+- 60 mm K7 hole tolerance
+- 63 mm K7 hole tolerance
+- 65 mm K7 hole tolerance
+- 70 mm K7 hole tolerance
+- 75 mm K7 hole tolerance
+- 80 mm K7 hole tolerance
+- 85 mm K7 hole tolerance
+- 90 mm K7 hole tolerance
+- 95 mm K7 hole tolerance
+- 100 mm K7 hole tolerance
+- 110 mm K7 hole tolerance
+- 120 mm K7 hole tolerance
+- 125 mm K7 hole tolerance
+- 130 mm K7 hole tolerance
+- 140 mm K7 hole tolerance
+- 150 mm K7 hole tolerance
+- 160 mm K7 hole tolerance
+- 170 mm K7 hole tolerance
+- 180 mm K7 hole tolerance
+- 190 mm K7 hole tolerance
+- 200 mm K7 hole tolerance
+- 220 mm K7 hole tolerance
+- 250 mm K7 hole tolerance
+- 280 mm K7 hole tolerance
+- 300 mm K7 hole tolerance
+- 320 mm K7 hole tolerance
+- 350 mm K7 hole tolerance
+- 400 mm K7 hole tolerance
+- 450 mm K7 hole tolerance
+- 500 mm K7 hole tolerance
+- 1 mm K8 hole tolerance
+- 2 mm K8 hole tolerance
+- 3 mm K8 hole tolerance
+- 4 mm K8 hole tolerance
+- 5 mm K8 hole tolerance
+- 6 mm K8 hole tolerance
+- 8 mm K8 hole tolerance
+- 10 mm K8 hole tolerance
+- 12 mm K8 hole tolerance
+- 14 mm K8 hole tolerance
+- 15 mm K8 hole tolerance
+- 16 mm K8 hole tolerance
+- 18 mm K8 hole tolerance
+- 20 mm K8 hole tolerance
+- 22 mm K8 hole tolerance
+- 24 mm K8 hole tolerance
+- 25 mm K8 hole tolerance
+- 26 mm K8 hole tolerance
+- 28 mm K8 hole tolerance
+- 30 mm K8 hole tolerance
+- 32 mm K8 hole tolerance
+- 35 mm K8 hole tolerance
+- 36 mm K8 hole tolerance
+- 38 mm K8 hole tolerance
+- 40 mm K8 hole tolerance
+- 42 mm K8 hole tolerance
+- 45 mm K8 hole tolerance
+- 48 mm K8 hole tolerance
+- 50 mm K8 hole tolerance
+- 55 mm K8 hole tolerance
+- 60 mm K8 hole tolerance
+- 63 mm K8 hole tolerance
+- 65 mm K8 hole tolerance
+- 70 mm K8 hole tolerance
+- 75 mm K8 hole tolerance
+- 80 mm K8 hole tolerance
+- 85 mm K8 hole tolerance
+- 90 mm K8 hole tolerance
+- 95 mm K8 hole tolerance
+- 100 mm K8 hole tolerance
+- 110 mm K8 hole tolerance
+- 120 mm K8 hole tolerance
+- 125 mm K8 hole tolerance
+- 130 mm K8 hole tolerance
+- 140 mm K8 hole tolerance
+- 150 mm K8 hole tolerance
+- 160 mm K8 hole tolerance
+- 170 mm K8 hole tolerance
+- 180 mm K8 hole tolerance
+- 190 mm K8 hole tolerance
+- 200 mm K8 hole tolerance
+- 220 mm K8 hole tolerance
+- 250 mm K8 hole tolerance
+- 280 mm K8 hole tolerance
+- 300 mm K8 hole tolerance
+- 320 mm K8 hole tolerance
+- 350 mm K8 hole tolerance
+- 400 mm K8 hole tolerance
+- 450 mm K8 hole tolerance
+- 500 mm K8 hole tolerance
+
+### M holes
+
+- 1 mm M7 hole tolerance
+- 2 mm M7 hole tolerance
+- 3 mm M7 hole tolerance
+- 4 mm M7 hole tolerance
+- 5 mm M7 hole tolerance
+- 6 mm M7 hole tolerance
+- 8 mm M7 hole tolerance
+- 10 mm M7 hole tolerance
+- 12 mm M7 hole tolerance
+- 14 mm M7 hole tolerance
+- 15 mm M7 hole tolerance
+- 16 mm M7 hole tolerance
+- 18 mm M7 hole tolerance
+- 20 mm M7 hole tolerance
+- 22 mm M7 hole tolerance
+- 24 mm M7 hole tolerance
+- 25 mm M7 hole tolerance
+- 26 mm M7 hole tolerance
+- 28 mm M7 hole tolerance
+- 30 mm M7 hole tolerance
+- 32 mm M7 hole tolerance
+- 35 mm M7 hole tolerance
+- 36 mm M7 hole tolerance
+- 38 mm M7 hole tolerance
+- 40 mm M7 hole tolerance
+- 42 mm M7 hole tolerance
+- 45 mm M7 hole tolerance
+- 48 mm M7 hole tolerance
+- 50 mm M7 hole tolerance
+- 55 mm M7 hole tolerance
+- 60 mm M7 hole tolerance
+- 63 mm M7 hole tolerance
+- 65 mm M7 hole tolerance
+- 70 mm M7 hole tolerance
+- 75 mm M7 hole tolerance
+- 80 mm M7 hole tolerance
+- 85 mm M7 hole tolerance
+- 90 mm M7 hole tolerance
+- 95 mm M7 hole tolerance
+- 100 mm M7 hole tolerance
+- 110 mm M7 hole tolerance
+- 120 mm M7 hole tolerance
+- 125 mm M7 hole tolerance
+- 130 mm M7 hole tolerance
+- 140 mm M7 hole tolerance
+- 150 mm M7 hole tolerance
+- 160 mm M7 hole tolerance
+- 170 mm M7 hole tolerance
+- 180 mm M7 hole tolerance
+- 190 mm M7 hole tolerance
+- 200 mm M7 hole tolerance
+- 220 mm M7 hole tolerance
+- 250 mm M7 hole tolerance
+- 280 mm M7 hole tolerance
+- 300 mm M7 hole tolerance
+- 320 mm M7 hole tolerance
+- 350 mm M7 hole tolerance
+- 400 mm M7 hole tolerance
+- 450 mm M7 hole tolerance
+- 500 mm M7 hole tolerance
+- 1 mm M8 hole tolerance
+- 2 mm M8 hole tolerance
+- 3 mm M8 hole tolerance
+- 4 mm M8 hole tolerance
+- 5 mm M8 hole tolerance
+- 6 mm M8 hole tolerance
+- 8 mm M8 hole tolerance
+- 10 mm M8 hole tolerance
+- 12 mm M8 hole tolerance
+- 14 mm M8 hole tolerance
+- 15 mm M8 hole tolerance
+- 16 mm M8 hole tolerance
+- 18 mm M8 hole tolerance
+- 20 mm M8 hole tolerance
+- 22 mm M8 hole tolerance
+- 24 mm M8 hole tolerance
+- 25 mm M8 hole tolerance
+- 26 mm M8 hole tolerance
+- 28 mm M8 hole tolerance
+- 30 mm M8 hole tolerance
+- 32 mm M8 hole tolerance
+- 35 mm M8 hole tolerance
+- 36 mm M8 hole tolerance
+- 38 mm M8 hole tolerance
+- 40 mm M8 hole tolerance
+- 42 mm M8 hole tolerance
+- 45 mm M8 hole tolerance
+- 48 mm M8 hole tolerance
+- 50 mm M8 hole tolerance
+- 55 mm M8 hole tolerance
+- 60 mm M8 hole tolerance
+- 63 mm M8 hole tolerance
+- 65 mm M8 hole tolerance
+- 70 mm M8 hole tolerance
+- 75 mm M8 hole tolerance
+- 80 mm M8 hole tolerance
+- 85 mm M8 hole tolerance
+- 90 mm M8 hole tolerance
+- 95 mm M8 hole tolerance
+- 100 mm M8 hole tolerance
+- 110 mm M8 hole tolerance
+- 120 mm M8 hole tolerance
+- 125 mm M8 hole tolerance
+- 130 mm M8 hole tolerance
+- 140 mm M8 hole tolerance
+- 150 mm M8 hole tolerance
+- 160 mm M8 hole tolerance
+- 170 mm M8 hole tolerance
+- 180 mm M8 hole tolerance
+- 190 mm M8 hole tolerance
+- 200 mm M8 hole tolerance
+- 220 mm M8 hole tolerance
+- 250 mm M8 hole tolerance
+- 280 mm M8 hole tolerance
+- 300 mm M8 hole tolerance
+- 320 mm M8 hole tolerance
+- 350 mm M8 hole tolerance
+- 400 mm M8 hole tolerance
+- 450 mm M8 hole tolerance
+- 500 mm M8 hole tolerance
+
+### N holes
+
+- 1 mm N7 hole tolerance
+- 2 mm N7 hole tolerance
+- 3 mm N7 hole tolerance
+- 4 mm N7 hole tolerance
+- 5 mm N7 hole tolerance
+- 6 mm N7 hole tolerance
+- 8 mm N7 hole tolerance
+- 10 mm N7 hole tolerance
+- 12 mm N7 hole tolerance
+- 14 mm N7 hole tolerance
+- 15 mm N7 hole tolerance
+- 16 mm N7 hole tolerance
+- 18 mm N7 hole tolerance
+- 20 mm N7 hole tolerance
+- 22 mm N7 hole tolerance
+- 24 mm N7 hole tolerance
+- 25 mm N7 hole tolerance
+- 26 mm N7 hole tolerance
+- 28 mm N7 hole tolerance
+- 30 mm N7 hole tolerance
+- 32 mm N7 hole tolerance
+- 35 mm N7 hole tolerance
+- 36 mm N7 hole tolerance
+- 38 mm N7 hole tolerance
+- 40 mm N7 hole tolerance
+- 42 mm N7 hole tolerance
+- 45 mm N7 hole tolerance
+- 48 mm N7 hole tolerance
+- 50 mm N7 hole tolerance
+- 55 mm N7 hole tolerance
+- 60 mm N7 hole tolerance
+- 63 mm N7 hole tolerance
+- 65 mm N7 hole tolerance
+- 70 mm N7 hole tolerance
+- 75 mm N7 hole tolerance
+- 80 mm N7 hole tolerance
+- 85 mm N7 hole tolerance
+- 90 mm N7 hole tolerance
+- 95 mm N7 hole tolerance
+- 100 mm N7 hole tolerance
+- 110 mm N7 hole tolerance
+- 120 mm N7 hole tolerance
+- 125 mm N7 hole tolerance
+- 130 mm N7 hole tolerance
+- 140 mm N7 hole tolerance
+- 150 mm N7 hole tolerance
+- 160 mm N7 hole tolerance
+- 170 mm N7 hole tolerance
+- 180 mm N7 hole tolerance
+- 190 mm N7 hole tolerance
+- 200 mm N7 hole tolerance
+- 220 mm N7 hole tolerance
+- 250 mm N7 hole tolerance
+- 280 mm N7 hole tolerance
+- 300 mm N7 hole tolerance
+- 320 mm N7 hole tolerance
+- 350 mm N7 hole tolerance
+- 400 mm N7 hole tolerance
+- 450 mm N7 hole tolerance
+- 500 mm N7 hole tolerance
+- 1 mm N8 hole tolerance
+- 2 mm N8 hole tolerance
+- 3 mm N8 hole tolerance
+- 4 mm N8 hole tolerance
+- 5 mm N8 hole tolerance
+- 6 mm N8 hole tolerance
+- 8 mm N8 hole tolerance
+- 10 mm N8 hole tolerance
+- 12 mm N8 hole tolerance
+- 14 mm N8 hole tolerance
+- 15 mm N8 hole tolerance
+- 16 mm N8 hole tolerance
+- 18 mm N8 hole tolerance
+- 20 mm N8 hole tolerance
+- 22 mm N8 hole tolerance
+- 24 mm N8 hole tolerance
+- 25 mm N8 hole tolerance
+- 26 mm N8 hole tolerance
+- 28 mm N8 hole tolerance
+- 30 mm N8 hole tolerance
+- 32 mm N8 hole tolerance
+- 35 mm N8 hole tolerance
+- 36 mm N8 hole tolerance
+- 38 mm N8 hole tolerance
+- 40 mm N8 hole tolerance
+- 42 mm N8 hole tolerance
+- 45 mm N8 hole tolerance
+- 48 mm N8 hole tolerance
+- 50 mm N8 hole tolerance
+- 55 mm N8 hole tolerance
+- 60 mm N8 hole tolerance
+- 63 mm N8 hole tolerance
+- 65 mm N8 hole tolerance
+- 70 mm N8 hole tolerance
+- 75 mm N8 hole tolerance
+- 80 mm N8 hole tolerance
+- 85 mm N8 hole tolerance
+- 90 mm N8 hole tolerance
+- 95 mm N8 hole tolerance
+- 100 mm N8 hole tolerance
+- 110 mm N8 hole tolerance
+- 120 mm N8 hole tolerance
+- 125 mm N8 hole tolerance
+- 130 mm N8 hole tolerance
+- 140 mm N8 hole tolerance
+- 150 mm N8 hole tolerance
+- 160 mm N8 hole tolerance
+- 170 mm N8 hole tolerance
+- 180 mm N8 hole tolerance
+- 190 mm N8 hole tolerance
+- 200 mm N8 hole tolerance
+- 220 mm N8 hole tolerance
+- 250 mm N8 hole tolerance
+- 280 mm N8 hole tolerance
+- 300 mm N8 hole tolerance
+- 320 mm N8 hole tolerance
+- 350 mm N8 hole tolerance
+- 400 mm N8 hole tolerance
+- 450 mm N8 hole tolerance
+- 500 mm N8 hole tolerance
+
+### P holes
+
+- 1 mm P7 hole tolerance
+- 2 mm P7 hole tolerance
+- 3 mm P7 hole tolerance
+- 4 mm P7 hole tolerance
+- 5 mm P7 hole tolerance
+- 6 mm P7 hole tolerance
+- 8 mm P7 hole tolerance
+- 10 mm P7 hole tolerance
+- 12 mm P7 hole tolerance
+- 14 mm P7 hole tolerance
+- 15 mm P7 hole tolerance
+- 16 mm P7 hole tolerance
+- 18 mm P7 hole tolerance
+- 20 mm P7 hole tolerance
+- 22 mm P7 hole tolerance
+- 24 mm P7 hole tolerance
+- 25 mm P7 hole tolerance
+- 26 mm P7 hole tolerance
+- 28 mm P7 hole tolerance
+- 30 mm P7 hole tolerance
+- 32 mm P7 hole tolerance
+- 35 mm P7 hole tolerance
+- 36 mm P7 hole tolerance
+- 38 mm P7 hole tolerance
+- 40 mm P7 hole tolerance
+- 42 mm P7 hole tolerance
+- 45 mm P7 hole tolerance
+- 48 mm P7 hole tolerance
+- 50 mm P7 hole tolerance
+- 55 mm P7 hole tolerance
+- 60 mm P7 hole tolerance
+- 63 mm P7 hole tolerance
+- 65 mm P7 hole tolerance
+- 70 mm P7 hole tolerance
+- 75 mm P7 hole tolerance
+- 80 mm P7 hole tolerance
+- 85 mm P7 hole tolerance
+- 90 mm P7 hole tolerance
+- 95 mm P7 hole tolerance
+- 100 mm P7 hole tolerance
+- 110 mm P7 hole tolerance
+- 120 mm P7 hole tolerance
+- 125 mm P7 hole tolerance
+- 130 mm P7 hole tolerance
+- 140 mm P7 hole tolerance
+- 150 mm P7 hole tolerance
+- 160 mm P7 hole tolerance
+- 170 mm P7 hole tolerance
+- 180 mm P7 hole tolerance
+- 190 mm P7 hole tolerance
+- 200 mm P7 hole tolerance
+- 220 mm P7 hole tolerance
+- 250 mm P7 hole tolerance
+- 280 mm P7 hole tolerance
+- 300 mm P7 hole tolerance
+- 320 mm P7 hole tolerance
+- 350 mm P7 hole tolerance
+- 400 mm P7 hole tolerance
+- 450 mm P7 hole tolerance
+- 500 mm P7 hole tolerance
+
+[↑ Contents](#contents)
+
+<a id="shaft-tolerances"></a>
+
+## Shaft tolerances (1,620)
+
+### d shafts
+
+- 1 mm d9 shaft tolerance
+- 2 mm d9 shaft tolerance
+- 3 mm d9 shaft tolerance
+- 4 mm d9 shaft tolerance
+- 5 mm d9 shaft tolerance
+- 6 mm d9 shaft tolerance
+- 8 mm d9 shaft tolerance
+- 10 mm d9 shaft tolerance
+- 12 mm d9 shaft tolerance
+- 14 mm d9 shaft tolerance
+- 15 mm d9 shaft tolerance
+- 16 mm d9 shaft tolerance
+- 18 mm d9 shaft tolerance
+- 20 mm d9 shaft tolerance
+- 22 mm d9 shaft tolerance
+- 24 mm d9 shaft tolerance
+- 25 mm d9 shaft tolerance
+- 26 mm d9 shaft tolerance
+- 28 mm d9 shaft tolerance
+- 30 mm d9 shaft tolerance
+- 32 mm d9 shaft tolerance
+- 35 mm d9 shaft tolerance
+- 36 mm d9 shaft tolerance
+- 38 mm d9 shaft tolerance
+- 40 mm d9 shaft tolerance
+- 42 mm d9 shaft tolerance
+- 45 mm d9 shaft tolerance
+- 48 mm d9 shaft tolerance
+- 50 mm d9 shaft tolerance
+- 55 mm d9 shaft tolerance
+- 60 mm d9 shaft tolerance
+- 63 mm d9 shaft tolerance
+- 65 mm d9 shaft tolerance
+- 70 mm d9 shaft tolerance
+- 75 mm d9 shaft tolerance
+- 80 mm d9 shaft tolerance
+- 85 mm d9 shaft tolerance
+- 90 mm d9 shaft tolerance
+- 95 mm d9 shaft tolerance
+- 100 mm d9 shaft tolerance
+- 110 mm d9 shaft tolerance
+- 120 mm d9 shaft tolerance
+- 125 mm d9 shaft tolerance
+- 130 mm d9 shaft tolerance
+- 140 mm d9 shaft tolerance
+- 150 mm d9 shaft tolerance
+- 160 mm d9 shaft tolerance
+- 170 mm d9 shaft tolerance
+- 180 mm d9 shaft tolerance
+- 190 mm d9 shaft tolerance
+- 200 mm d9 shaft tolerance
+- 220 mm d9 shaft tolerance
+- 250 mm d9 shaft tolerance
+- 280 mm d9 shaft tolerance
+- 300 mm d9 shaft tolerance
+- 320 mm d9 shaft tolerance
+- 350 mm d9 shaft tolerance
+- 400 mm d9 shaft tolerance
+- 450 mm d9 shaft tolerance
+- 500 mm d9 shaft tolerance
+- 1 mm d10 shaft tolerance
+- 2 mm d10 shaft tolerance
+- 3 mm d10 shaft tolerance
+- 4 mm d10 shaft tolerance
+- 5 mm d10 shaft tolerance
+- 6 mm d10 shaft tolerance
+- 8 mm d10 shaft tolerance
+- 10 mm d10 shaft tolerance
+- 12 mm d10 shaft tolerance
+- 14 mm d10 shaft tolerance
+- 15 mm d10 shaft tolerance
+- 16 mm d10 shaft tolerance
+- 18 mm d10 shaft tolerance
+- 20 mm d10 shaft tolerance
+- 22 mm d10 shaft tolerance
+- 24 mm d10 shaft tolerance
+- 25 mm d10 shaft tolerance
+- 26 mm d10 shaft tolerance
+- 28 mm d10 shaft tolerance
+- 30 mm d10 shaft tolerance
+- 32 mm d10 shaft tolerance
+- 35 mm d10 shaft tolerance
+- 36 mm d10 shaft tolerance
+- 38 mm d10 shaft tolerance
+- 40 mm d10 shaft tolerance
+- 42 mm d10 shaft tolerance
+- 45 mm d10 shaft tolerance
+- 48 mm d10 shaft tolerance
+- 50 mm d10 shaft tolerance
+- 55 mm d10 shaft tolerance
+- 60 mm d10 shaft tolerance
+- 63 mm d10 shaft tolerance
+- 65 mm d10 shaft tolerance
+- 70 mm d10 shaft tolerance
+- 75 mm d10 shaft tolerance
+- 80 mm d10 shaft tolerance
+- 85 mm d10 shaft tolerance
+- 90 mm d10 shaft tolerance
+- 95 mm d10 shaft tolerance
+- 100 mm d10 shaft tolerance
+- 110 mm d10 shaft tolerance
+- 120 mm d10 shaft tolerance
+- 125 mm d10 shaft tolerance
+- 130 mm d10 shaft tolerance
+- 140 mm d10 shaft tolerance
+- 150 mm d10 shaft tolerance
+- 160 mm d10 shaft tolerance
+- 170 mm d10 shaft tolerance
+- 180 mm d10 shaft tolerance
+- 190 mm d10 shaft tolerance
+- 200 mm d10 shaft tolerance
+- 220 mm d10 shaft tolerance
+- 250 mm d10 shaft tolerance
+- 280 mm d10 shaft tolerance
+- 300 mm d10 shaft tolerance
+- 320 mm d10 shaft tolerance
+- 350 mm d10 shaft tolerance
+- 400 mm d10 shaft tolerance
+- 450 mm d10 shaft tolerance
+- 500 mm d10 shaft tolerance
+
+### e shafts
+
+- 1 mm e7 shaft tolerance
+- 2 mm e7 shaft tolerance
+- 3 mm e7 shaft tolerance
+- 4 mm e7 shaft tolerance
+- 5 mm e7 shaft tolerance
+- 6 mm e7 shaft tolerance
+- 8 mm e7 shaft tolerance
+- 10 mm e7 shaft tolerance
+- 12 mm e7 shaft tolerance
+- 14 mm e7 shaft tolerance
+- 15 mm e7 shaft tolerance
+- 16 mm e7 shaft tolerance
+- 18 mm e7 shaft tolerance
+- 20 mm e7 shaft tolerance
+- 22 mm e7 shaft tolerance
+- 24 mm e7 shaft tolerance
+- 25 mm e7 shaft tolerance
+- 26 mm e7 shaft tolerance
+- 28 mm e7 shaft tolerance
+- 30 mm e7 shaft tolerance
+- 32 mm e7 shaft tolerance
+- 35 mm e7 shaft tolerance
+- 36 mm e7 shaft tolerance
+- 38 mm e7 shaft tolerance
+- 40 mm e7 shaft tolerance
+- 42 mm e7 shaft tolerance
+- 45 mm e7 shaft tolerance
+- 48 mm e7 shaft tolerance
+- 50 mm e7 shaft tolerance
+- 55 mm e7 shaft tolerance
+- 60 mm e7 shaft tolerance
+- 63 mm e7 shaft tolerance
+- 65 mm e7 shaft tolerance
+- 70 mm e7 shaft tolerance
+- 75 mm e7 shaft tolerance
+- 80 mm e7 shaft tolerance
+- 85 mm e7 shaft tolerance
+- 90 mm e7 shaft tolerance
+- 95 mm e7 shaft tolerance
+- 100 mm e7 shaft tolerance
+- 110 mm e7 shaft tolerance
+- 120 mm e7 shaft tolerance
+- 125 mm e7 shaft tolerance
+- 130 mm e7 shaft tolerance
+- 140 mm e7 shaft tolerance
+- 150 mm e7 shaft tolerance
+- 160 mm e7 shaft tolerance
+- 170 mm e7 shaft tolerance
+- 180 mm e7 shaft tolerance
+- 190 mm e7 shaft tolerance
+- 200 mm e7 shaft tolerance
+- 220 mm e7 shaft tolerance
+- 250 mm e7 shaft tolerance
+- 280 mm e7 shaft tolerance
+- 300 mm e7 shaft tolerance
+- 320 mm e7 shaft tolerance
+- 350 mm e7 shaft tolerance
+- 400 mm e7 shaft tolerance
+- 450 mm e7 shaft tolerance
+- 500 mm e7 shaft tolerance
+- 1 mm e8 shaft tolerance
+- 2 mm e8 shaft tolerance
+- 3 mm e8 shaft tolerance
+- 4 mm e8 shaft tolerance
+- 5 mm e8 shaft tolerance
+- 6 mm e8 shaft tolerance
+- 8 mm e8 shaft tolerance
+- 10 mm e8 shaft tolerance
+- 12 mm e8 shaft tolerance
+- 14 mm e8 shaft tolerance
+- 15 mm e8 shaft tolerance
+- 16 mm e8 shaft tolerance
+- 18 mm e8 shaft tolerance
+- 20 mm e8 shaft tolerance
+- 22 mm e8 shaft tolerance
+- 24 mm e8 shaft tolerance
+- 25 mm e8 shaft tolerance
+- 26 mm e8 shaft tolerance
+- 28 mm e8 shaft tolerance
+- 30 mm e8 shaft tolerance
+- 32 mm e8 shaft tolerance
+- 35 mm e8 shaft tolerance
+- 36 mm e8 shaft tolerance
+- 38 mm e8 shaft tolerance
+- 40 mm e8 shaft tolerance
+- 42 mm e8 shaft tolerance
+- 45 mm e8 shaft tolerance
+- 48 mm e8 shaft tolerance
+- 50 mm e8 shaft tolerance
+- 55 mm e8 shaft tolerance
+- 60 mm e8 shaft tolerance
+- 63 mm e8 shaft tolerance
+- 65 mm e8 shaft tolerance
+- 70 mm e8 shaft tolerance
+- 75 mm e8 shaft tolerance
+- 80 mm e8 shaft tolerance
+- 85 mm e8 shaft tolerance
+- 90 mm e8 shaft tolerance
+- 95 mm e8 shaft tolerance
+- 100 mm e8 shaft tolerance
+- 110 mm e8 shaft tolerance
+- 120 mm e8 shaft tolerance
+- 125 mm e8 shaft tolerance
+- 130 mm e8 shaft tolerance
+- 140 mm e8 shaft tolerance
+- 150 mm e8 shaft tolerance
+- 160 mm e8 shaft tolerance
+- 170 mm e8 shaft tolerance
+- 180 mm e8 shaft tolerance
+- 190 mm e8 shaft tolerance
+- 200 mm e8 shaft tolerance
+- 220 mm e8 shaft tolerance
+- 250 mm e8 shaft tolerance
+- 280 mm e8 shaft tolerance
+- 300 mm e8 shaft tolerance
+- 320 mm e8 shaft tolerance
+- 350 mm e8 shaft tolerance
+- 400 mm e8 shaft tolerance
+- 450 mm e8 shaft tolerance
+- 500 mm e8 shaft tolerance
+- 1 mm e9 shaft tolerance
+- 2 mm e9 shaft tolerance
+- 3 mm e9 shaft tolerance
+- 4 mm e9 shaft tolerance
+- 5 mm e9 shaft tolerance
+- 6 mm e9 shaft tolerance
+- 8 mm e9 shaft tolerance
+- 10 mm e9 shaft tolerance
+- 12 mm e9 shaft tolerance
+- 14 mm e9 shaft tolerance
+- 15 mm e9 shaft tolerance
+- 16 mm e9 shaft tolerance
+- 18 mm e9 shaft tolerance
+- 20 mm e9 shaft tolerance
+- 22 mm e9 shaft tolerance
+- 24 mm e9 shaft tolerance
+- 25 mm e9 shaft tolerance
+- 26 mm e9 shaft tolerance
+- 28 mm e9 shaft tolerance
+- 30 mm e9 shaft tolerance
+- 32 mm e9 shaft tolerance
+- 35 mm e9 shaft tolerance
+- 36 mm e9 shaft tolerance
+- 38 mm e9 shaft tolerance
+- 40 mm e9 shaft tolerance
+- 42 mm e9 shaft tolerance
+- 45 mm e9 shaft tolerance
+- 48 mm e9 shaft tolerance
+- 50 mm e9 shaft tolerance
+- 55 mm e9 shaft tolerance
+- 60 mm e9 shaft tolerance
+- 63 mm e9 shaft tolerance
+- 65 mm e9 shaft tolerance
+- 70 mm e9 shaft tolerance
+- 75 mm e9 shaft tolerance
+- 80 mm e9 shaft tolerance
+- 85 mm e9 shaft tolerance
+- 90 mm e9 shaft tolerance
+- 95 mm e9 shaft tolerance
+- 100 mm e9 shaft tolerance
+- 110 mm e9 shaft tolerance
+- 120 mm e9 shaft tolerance
+- 125 mm e9 shaft tolerance
+- 130 mm e9 shaft tolerance
+- 140 mm e9 shaft tolerance
+- 150 mm e9 shaft tolerance
+- 160 mm e9 shaft tolerance
+- 170 mm e9 shaft tolerance
+- 180 mm e9 shaft tolerance
+- 190 mm e9 shaft tolerance
+- 200 mm e9 shaft tolerance
+- 220 mm e9 shaft tolerance
+- 250 mm e9 shaft tolerance
+- 280 mm e9 shaft tolerance
+- 300 mm e9 shaft tolerance
+- 320 mm e9 shaft tolerance
+- 350 mm e9 shaft tolerance
+- 400 mm e9 shaft tolerance
+- 450 mm e9 shaft tolerance
+- 500 mm e9 shaft tolerance
+
+### f shafts
+
+- 1 mm f6 shaft tolerance
+- 2 mm f6 shaft tolerance
+- 3 mm f6 shaft tolerance
+- 4 mm f6 shaft tolerance
+- 5 mm f6 shaft tolerance
+- 6 mm f6 shaft tolerance
+- 8 mm f6 shaft tolerance
+- 10 mm f6 shaft tolerance
+- 12 mm f6 shaft tolerance
+- 14 mm f6 shaft tolerance
+- 15 mm f6 shaft tolerance
+- 16 mm f6 shaft tolerance
+- 18 mm f6 shaft tolerance
+- 20 mm f6 shaft tolerance
+- 22 mm f6 shaft tolerance
+- 24 mm f6 shaft tolerance
+- 25 mm f6 shaft tolerance
+- 26 mm f6 shaft tolerance
+- 28 mm f6 shaft tolerance
+- 30 mm f6 shaft tolerance
+- 32 mm f6 shaft tolerance
+- 35 mm f6 shaft tolerance
+- 36 mm f6 shaft tolerance
+- 38 mm f6 shaft tolerance
+- 40 mm f6 shaft tolerance
+- 42 mm f6 shaft tolerance
+- 45 mm f6 shaft tolerance
+- 48 mm f6 shaft tolerance
+- 50 mm f6 shaft tolerance
+- 55 mm f6 shaft tolerance
+- 60 mm f6 shaft tolerance
+- 63 mm f6 shaft tolerance
+- 65 mm f6 shaft tolerance
+- 70 mm f6 shaft tolerance
+- 75 mm f6 shaft tolerance
+- 80 mm f6 shaft tolerance
+- 85 mm f6 shaft tolerance
+- 90 mm f6 shaft tolerance
+- 95 mm f6 shaft tolerance
+- 100 mm f6 shaft tolerance
+- 110 mm f6 shaft tolerance
+- 120 mm f6 shaft tolerance
+- 125 mm f6 shaft tolerance
+- 130 mm f6 shaft tolerance
+- 140 mm f6 shaft tolerance
+- 150 mm f6 shaft tolerance
+- 160 mm f6 shaft tolerance
+- 170 mm f6 shaft tolerance
+- 180 mm f6 shaft tolerance
+- 190 mm f6 shaft tolerance
+- 200 mm f6 shaft tolerance
+- 220 mm f6 shaft tolerance
+- 250 mm f6 shaft tolerance
+- 280 mm f6 shaft tolerance
+- 300 mm f6 shaft tolerance
+- 320 mm f6 shaft tolerance
+- 350 mm f6 shaft tolerance
+- 400 mm f6 shaft tolerance
+- 450 mm f6 shaft tolerance
+- 500 mm f6 shaft tolerance
+- 1 mm f7 shaft tolerance
+- 2 mm f7 shaft tolerance
+- 3 mm f7 shaft tolerance
+- 4 mm f7 shaft tolerance
+- 5 mm f7 shaft tolerance
+- 6 mm f7 shaft tolerance
+- 8 mm f7 shaft tolerance
+- 10 mm f7 shaft tolerance
+- 12 mm f7 shaft tolerance
+- 14 mm f7 shaft tolerance
+- 15 mm f7 shaft tolerance
+- 16 mm f7 shaft tolerance
+- 18 mm f7 shaft tolerance
+- 20 mm f7 shaft tolerance
+- 22 mm f7 shaft tolerance
+- 24 mm f7 shaft tolerance
+- 25 mm f7 shaft tolerance
+- 26 mm f7 shaft tolerance
+- 28 mm f7 shaft tolerance
+- 30 mm f7 shaft tolerance
+- 32 mm f7 shaft tolerance
+- 35 mm f7 shaft tolerance
+- 36 mm f7 shaft tolerance
+- 38 mm f7 shaft tolerance
+- 40 mm f7 shaft tolerance
+- 42 mm f7 shaft tolerance
+- 45 mm f7 shaft tolerance
+- 48 mm f7 shaft tolerance
+- 50 mm f7 shaft tolerance
+- 55 mm f7 shaft tolerance
+- 60 mm f7 shaft tolerance
+- 63 mm f7 shaft tolerance
+- 65 mm f7 shaft tolerance
+- 70 mm f7 shaft tolerance
+- 75 mm f7 shaft tolerance
+- 80 mm f7 shaft tolerance
+- 85 mm f7 shaft tolerance
+- 90 mm f7 shaft tolerance
+- 95 mm f7 shaft tolerance
+- 100 mm f7 shaft tolerance
+- 110 mm f7 shaft tolerance
+- 120 mm f7 shaft tolerance
+- 125 mm f7 shaft tolerance
+- 130 mm f7 shaft tolerance
+- 140 mm f7 shaft tolerance
+- 150 mm f7 shaft tolerance
+- 160 mm f7 shaft tolerance
+- 170 mm f7 shaft tolerance
+- 180 mm f7 shaft tolerance
+- 190 mm f7 shaft tolerance
+- 200 mm f7 shaft tolerance
+- 220 mm f7 shaft tolerance
+- 250 mm f7 shaft tolerance
+- 280 mm f7 shaft tolerance
+- 300 mm f7 shaft tolerance
+- 320 mm f7 shaft tolerance
+- 350 mm f7 shaft tolerance
+- 400 mm f7 shaft tolerance
+- 450 mm f7 shaft tolerance
+- 500 mm f7 shaft tolerance
+- 1 mm f8 shaft tolerance
+- 2 mm f8 shaft tolerance
+- 3 mm f8 shaft tolerance
+- 4 mm f8 shaft tolerance
+- 5 mm f8 shaft tolerance
+- 6 mm f8 shaft tolerance
+- 8 mm f8 shaft tolerance
+- 10 mm f8 shaft tolerance
+- 12 mm f8 shaft tolerance
+- 14 mm f8 shaft tolerance
+- 15 mm f8 shaft tolerance
+- 16 mm f8 shaft tolerance
+- 18 mm f8 shaft tolerance
+- 20 mm f8 shaft tolerance
+- 22 mm f8 shaft tolerance
+- 24 mm f8 shaft tolerance
+- 25 mm f8 shaft tolerance
+- 26 mm f8 shaft tolerance
+- 28 mm f8 shaft tolerance
+- 30 mm f8 shaft tolerance
+- 32 mm f8 shaft tolerance
+- 35 mm f8 shaft tolerance
+- 36 mm f8 shaft tolerance
+- 38 mm f8 shaft tolerance
+- 40 mm f8 shaft tolerance
+- 42 mm f8 shaft tolerance
+- 45 mm f8 shaft tolerance
+- 48 mm f8 shaft tolerance
+- 50 mm f8 shaft tolerance
+- 55 mm f8 shaft tolerance
+- 60 mm f8 shaft tolerance
+- 63 mm f8 shaft tolerance
+- 65 mm f8 shaft tolerance
+- 70 mm f8 shaft tolerance
+- 75 mm f8 shaft tolerance
+- 80 mm f8 shaft tolerance
+- 85 mm f8 shaft tolerance
+- 90 mm f8 shaft tolerance
+- 95 mm f8 shaft tolerance
+- 100 mm f8 shaft tolerance
+- 110 mm f8 shaft tolerance
+- 120 mm f8 shaft tolerance
+- 125 mm f8 shaft tolerance
+- 130 mm f8 shaft tolerance
+- 140 mm f8 shaft tolerance
+- 150 mm f8 shaft tolerance
+- 160 mm f8 shaft tolerance
+- 170 mm f8 shaft tolerance
+- 180 mm f8 shaft tolerance
+- 190 mm f8 shaft tolerance
+- 200 mm f8 shaft tolerance
+- 220 mm f8 shaft tolerance
+- 250 mm f8 shaft tolerance
+- 280 mm f8 shaft tolerance
+- 300 mm f8 shaft tolerance
+- 320 mm f8 shaft tolerance
+- 350 mm f8 shaft tolerance
+- 400 mm f8 shaft tolerance
+- 450 mm f8 shaft tolerance
+- 500 mm f8 shaft tolerance
+
+### g shafts
+
+- 1 mm g5 shaft tolerance
+- 2 mm g5 shaft tolerance
+- 3 mm g5 shaft tolerance
+- 4 mm g5 shaft tolerance
+- 5 mm g5 shaft tolerance
+- 6 mm g5 shaft tolerance
+- 8 mm g5 shaft tolerance
+- 10 mm g5 shaft tolerance
+- 12 mm g5 shaft tolerance
+- 14 mm g5 shaft tolerance
+- 15 mm g5 shaft tolerance
+- 16 mm g5 shaft tolerance
+- 18 mm g5 shaft tolerance
+- 20 mm g5 shaft tolerance
+- 22 mm g5 shaft tolerance
+- 24 mm g5 shaft tolerance
+- 25 mm g5 shaft tolerance
+- 26 mm g5 shaft tolerance
+- 28 mm g5 shaft tolerance
+- 30 mm g5 shaft tolerance
+- 32 mm g5 shaft tolerance
+- 35 mm g5 shaft tolerance
+- 36 mm g5 shaft tolerance
+- 38 mm g5 shaft tolerance
+- 40 mm g5 shaft tolerance
+- 42 mm g5 shaft tolerance
+- 45 mm g5 shaft tolerance
+- 48 mm g5 shaft tolerance
+- 50 mm g5 shaft tolerance
+- 55 mm g5 shaft tolerance
+- 60 mm g5 shaft tolerance
+- 63 mm g5 shaft tolerance
+- 65 mm g5 shaft tolerance
+- 70 mm g5 shaft tolerance
+- 75 mm g5 shaft tolerance
+- 80 mm g5 shaft tolerance
+- 85 mm g5 shaft tolerance
+- 90 mm g5 shaft tolerance
+- 95 mm g5 shaft tolerance
+- 100 mm g5 shaft tolerance
+- 110 mm g5 shaft tolerance
+- 120 mm g5 shaft tolerance
+- 125 mm g5 shaft tolerance
+- 130 mm g5 shaft tolerance
+- 140 mm g5 shaft tolerance
+- 150 mm g5 shaft tolerance
+- 160 mm g5 shaft tolerance
+- 170 mm g5 shaft tolerance
+- 180 mm g5 shaft tolerance
+- 190 mm g5 shaft tolerance
+- 200 mm g5 shaft tolerance
+- 220 mm g5 shaft tolerance
+- 250 mm g5 shaft tolerance
+- 280 mm g5 shaft tolerance
+- 300 mm g5 shaft tolerance
+- 320 mm g5 shaft tolerance
+- 350 mm g5 shaft tolerance
+- 400 mm g5 shaft tolerance
+- 450 mm g5 shaft tolerance
+- 500 mm g5 shaft tolerance
+- 1 mm g6 shaft tolerance
+- 2 mm g6 shaft tolerance
+- 3 mm g6 shaft tolerance
+- 4 mm g6 shaft tolerance
+- 5 mm g6 shaft tolerance
+- 6 mm g6 shaft tolerance
+- 8 mm g6 shaft tolerance
+- 10 mm g6 shaft tolerance
+- 12 mm g6 shaft tolerance
+- 14 mm g6 shaft tolerance
+- 15 mm g6 shaft tolerance
+- 16 mm g6 shaft tolerance
+- 18 mm g6 shaft tolerance
+- 20 mm g6 shaft tolerance
+- 22 mm g6 shaft tolerance
+- 24 mm g6 shaft tolerance
+- 25 mm g6 shaft tolerance
+- 26 mm g6 shaft tolerance
+- 28 mm g6 shaft tolerance
+- 30 mm g6 shaft tolerance
+- 32 mm g6 shaft tolerance
+- 35 mm g6 shaft tolerance
+- 36 mm g6 shaft tolerance
+- 38 mm g6 shaft tolerance
+- 40 mm g6 shaft tolerance
+- 42 mm g6 shaft tolerance
+- 45 mm g6 shaft tolerance
+- 48 mm g6 shaft tolerance
+- 50 mm g6 shaft tolerance
+- 55 mm g6 shaft tolerance
+- 60 mm g6 shaft tolerance
+- 63 mm g6 shaft tolerance
+- 65 mm g6 shaft tolerance
+- 70 mm g6 shaft tolerance
+- 75 mm g6 shaft tolerance
+- 80 mm g6 shaft tolerance
+- 85 mm g6 shaft tolerance
+- 90 mm g6 shaft tolerance
+- 95 mm g6 shaft tolerance
+- 100 mm g6 shaft tolerance
+- 110 mm g6 shaft tolerance
+- 120 mm g6 shaft tolerance
+- 125 mm g6 shaft tolerance
+- 130 mm g6 shaft tolerance
+- 140 mm g6 shaft tolerance
+- 150 mm g6 shaft tolerance
+- 160 mm g6 shaft tolerance
+- 170 mm g6 shaft tolerance
+- 180 mm g6 shaft tolerance
+- 190 mm g6 shaft tolerance
+- 200 mm g6 shaft tolerance
+- 220 mm g6 shaft tolerance
+- 250 mm g6 shaft tolerance
+- 280 mm g6 shaft tolerance
+- 300 mm g6 shaft tolerance
+- 320 mm g6 shaft tolerance
+- 350 mm g6 shaft tolerance
+- 400 mm g6 shaft tolerance
+- 450 mm g6 shaft tolerance
+- 500 mm g6 shaft tolerance
+
+### h shafts
+
+- 1 mm h5 shaft tolerance
+- 2 mm h5 shaft tolerance
+- 3 mm h5 shaft tolerance
+- 4 mm h5 shaft tolerance
+- 5 mm h5 shaft tolerance
+- 6 mm h5 shaft tolerance
+- 8 mm h5 shaft tolerance
+- 10 mm h5 shaft tolerance
+- 12 mm h5 shaft tolerance
+- 14 mm h5 shaft tolerance
+- 15 mm h5 shaft tolerance
+- 16 mm h5 shaft tolerance
+- 18 mm h5 shaft tolerance
+- 20 mm h5 shaft tolerance
+- 22 mm h5 shaft tolerance
+- 24 mm h5 shaft tolerance
+- 25 mm h5 shaft tolerance
+- 26 mm h5 shaft tolerance
+- 28 mm h5 shaft tolerance
+- 30 mm h5 shaft tolerance
+- 32 mm h5 shaft tolerance
+- 35 mm h5 shaft tolerance
+- 36 mm h5 shaft tolerance
+- 38 mm h5 shaft tolerance
+- 40 mm h5 shaft tolerance
+- 42 mm h5 shaft tolerance
+- 45 mm h5 shaft tolerance
+- 48 mm h5 shaft tolerance
+- 50 mm h5 shaft tolerance
+- 55 mm h5 shaft tolerance
+- 60 mm h5 shaft tolerance
+- 63 mm h5 shaft tolerance
+- 65 mm h5 shaft tolerance
+- 70 mm h5 shaft tolerance
+- 75 mm h5 shaft tolerance
+- 80 mm h5 shaft tolerance
+- 85 mm h5 shaft tolerance
+- 90 mm h5 shaft tolerance
+- 95 mm h5 shaft tolerance
+- 100 mm h5 shaft tolerance
+- 110 mm h5 shaft tolerance
+- 120 mm h5 shaft tolerance
+- 125 mm h5 shaft tolerance
+- 130 mm h5 shaft tolerance
+- 140 mm h5 shaft tolerance
+- 150 mm h5 shaft tolerance
+- 160 mm h5 shaft tolerance
+- 170 mm h5 shaft tolerance
+- 180 mm h5 shaft tolerance
+- 190 mm h5 shaft tolerance
+- 200 mm h5 shaft tolerance
+- 220 mm h5 shaft tolerance
+- 250 mm h5 shaft tolerance
+- 280 mm h5 shaft tolerance
+- 300 mm h5 shaft tolerance
+- 320 mm h5 shaft tolerance
+- 350 mm h5 shaft tolerance
+- 400 mm h5 shaft tolerance
+- 450 mm h5 shaft tolerance
+- 500 mm h5 shaft tolerance
+- 1 mm h6 shaft tolerance
+- 2 mm h6 shaft tolerance
+- 3 mm h6 shaft tolerance
+- 4 mm h6 shaft tolerance
+- 5 mm h6 shaft tolerance
+- 6 mm h6 shaft tolerance
+- 8 mm h6 shaft tolerance
+- 10 mm h6 shaft tolerance
+- 12 mm h6 shaft tolerance
+- 14 mm h6 shaft tolerance
+- 15 mm h6 shaft tolerance
+- 16 mm h6 shaft tolerance
+- 18 mm h6 shaft tolerance
+- 20 mm h6 shaft tolerance
+- 22 mm h6 shaft tolerance
+- 24 mm h6 shaft tolerance
+- 25 mm h6 shaft tolerance
+- 26 mm h6 shaft tolerance
+- 28 mm h6 shaft tolerance
+- 30 mm h6 shaft tolerance
+- 32 mm h6 shaft tolerance
+- 35 mm h6 shaft tolerance
+- 36 mm h6 shaft tolerance
+- 38 mm h6 shaft tolerance
+- 40 mm h6 shaft tolerance
+- 42 mm h6 shaft tolerance
+- 45 mm h6 shaft tolerance
+- 48 mm h6 shaft tolerance
+- 50 mm h6 shaft tolerance
+- 55 mm h6 shaft tolerance
+- 60 mm h6 shaft tolerance
+- 63 mm h6 shaft tolerance
+- 65 mm h6 shaft tolerance
+- 70 mm h6 shaft tolerance
+- 75 mm h6 shaft tolerance
+- 80 mm h6 shaft tolerance
+- 85 mm h6 shaft tolerance
+- 90 mm h6 shaft tolerance
+- 95 mm h6 shaft tolerance
+- 100 mm h6 shaft tolerance
+- 110 mm h6 shaft tolerance
+- 120 mm h6 shaft tolerance
+- 125 mm h6 shaft tolerance
+- 130 mm h6 shaft tolerance
+- 140 mm h6 shaft tolerance
+- 150 mm h6 shaft tolerance
+- 160 mm h6 shaft tolerance
+- 170 mm h6 shaft tolerance
+- 180 mm h6 shaft tolerance
+- 190 mm h6 shaft tolerance
+- 200 mm h6 shaft tolerance
+- 220 mm h6 shaft tolerance
+- 250 mm h6 shaft tolerance
+- 280 mm h6 shaft tolerance
+- 300 mm h6 shaft tolerance
+- 320 mm h6 shaft tolerance
+- 350 mm h6 shaft tolerance
+- 400 mm h6 shaft tolerance
+- 450 mm h6 shaft tolerance
+- 500 mm h6 shaft tolerance
+- 1 mm h7 shaft tolerance
+- 2 mm h7 shaft tolerance
+- 3 mm h7 shaft tolerance
+- 4 mm h7 shaft tolerance
+- 5 mm h7 shaft tolerance
+- 6 mm h7 shaft tolerance
+- 8 mm h7 shaft tolerance
+- 10 mm h7 shaft tolerance
+- 12 mm h7 shaft tolerance
+- 14 mm h7 shaft tolerance
+- 15 mm h7 shaft tolerance
+- 16 mm h7 shaft tolerance
+- 18 mm h7 shaft tolerance
+- 20 mm h7 shaft tolerance
+- 22 mm h7 shaft tolerance
+- 24 mm h7 shaft tolerance
+- 25 mm h7 shaft tolerance
+- 26 mm h7 shaft tolerance
+- 28 mm h7 shaft tolerance
+- 30 mm h7 shaft tolerance
+- 32 mm h7 shaft tolerance
+- 35 mm h7 shaft tolerance
+- 36 mm h7 shaft tolerance
+- 38 mm h7 shaft tolerance
+- 40 mm h7 shaft tolerance
+- 42 mm h7 shaft tolerance
+- 45 mm h7 shaft tolerance
+- 48 mm h7 shaft tolerance
+- 50 mm h7 shaft tolerance
+- 55 mm h7 shaft tolerance
+- 60 mm h7 shaft tolerance
+- 63 mm h7 shaft tolerance
+- 65 mm h7 shaft tolerance
+- 70 mm h7 shaft tolerance
+- 75 mm h7 shaft tolerance
+- 80 mm h7 shaft tolerance
+- 85 mm h7 shaft tolerance
+- 90 mm h7 shaft tolerance
+- 95 mm h7 shaft tolerance
+- 100 mm h7 shaft tolerance
+- 110 mm h7 shaft tolerance
+- 120 mm h7 shaft tolerance
+- 125 mm h7 shaft tolerance
+- 130 mm h7 shaft tolerance
+- 140 mm h7 shaft tolerance
+- 150 mm h7 shaft tolerance
+- 160 mm h7 shaft tolerance
+- 170 mm h7 shaft tolerance
+- 180 mm h7 shaft tolerance
+- 190 mm h7 shaft tolerance
+- 200 mm h7 shaft tolerance
+- 220 mm h7 shaft tolerance
+- 250 mm h7 shaft tolerance
+- 280 mm h7 shaft tolerance
+- 300 mm h7 shaft tolerance
+- 320 mm h7 shaft tolerance
+- 350 mm h7 shaft tolerance
+- 400 mm h7 shaft tolerance
+- 450 mm h7 shaft tolerance
+- 500 mm h7 shaft tolerance
+- 1 mm h8 shaft tolerance
+- 2 mm h8 shaft tolerance
+- 3 mm h8 shaft tolerance
+- 4 mm h8 shaft tolerance
+- 5 mm h8 shaft tolerance
+- 6 mm h8 shaft tolerance
+- 8 mm h8 shaft tolerance
+- 10 mm h8 shaft tolerance
+- 12 mm h8 shaft tolerance
+- 14 mm h8 shaft tolerance
+- 15 mm h8 shaft tolerance
+- 16 mm h8 shaft tolerance
+- 18 mm h8 shaft tolerance
+- 20 mm h8 shaft tolerance
+- 22 mm h8 shaft tolerance
+- 24 mm h8 shaft tolerance
+- 25 mm h8 shaft tolerance
+- 26 mm h8 shaft tolerance
+- 28 mm h8 shaft tolerance
+- 30 mm h8 shaft tolerance
+- 32 mm h8 shaft tolerance
+- 35 mm h8 shaft tolerance
+- 36 mm h8 shaft tolerance
+- 38 mm h8 shaft tolerance
+- 40 mm h8 shaft tolerance
+- 42 mm h8 shaft tolerance
+- 45 mm h8 shaft tolerance
+- 48 mm h8 shaft tolerance
+- 50 mm h8 shaft tolerance
+- 55 mm h8 shaft tolerance
+- 60 mm h8 shaft tolerance
+- 63 mm h8 shaft tolerance
+- 65 mm h8 shaft tolerance
+- 70 mm h8 shaft tolerance
+- 75 mm h8 shaft tolerance
+- 80 mm h8 shaft tolerance
+- 85 mm h8 shaft tolerance
+- 90 mm h8 shaft tolerance
+- 95 mm h8 shaft tolerance
+- 100 mm h8 shaft tolerance
+- 110 mm h8 shaft tolerance
+- 120 mm h8 shaft tolerance
+- 125 mm h8 shaft tolerance
+- 130 mm h8 shaft tolerance
+- 140 mm h8 shaft tolerance
+- 150 mm h8 shaft tolerance
+- 160 mm h8 shaft tolerance
+- 170 mm h8 shaft tolerance
+- 180 mm h8 shaft tolerance
+- 190 mm h8 shaft tolerance
+- 200 mm h8 shaft tolerance
+- 220 mm h8 shaft tolerance
+- 250 mm h8 shaft tolerance
+- 280 mm h8 shaft tolerance
+- 300 mm h8 shaft tolerance
+- 320 mm h8 shaft tolerance
+- 350 mm h8 shaft tolerance
+- 400 mm h8 shaft tolerance
+- 450 mm h8 shaft tolerance
+- 500 mm h8 shaft tolerance
+- 1 mm h9 shaft tolerance
+- 2 mm h9 shaft tolerance
+- 3 mm h9 shaft tolerance
+- 4 mm h9 shaft tolerance
+- 5 mm h9 shaft tolerance
+- 6 mm h9 shaft tolerance
+- 8 mm h9 shaft tolerance
+- 10 mm h9 shaft tolerance
+- 12 mm h9 shaft tolerance
+- 14 mm h9 shaft tolerance
+- 15 mm h9 shaft tolerance
+- 16 mm h9 shaft tolerance
+- 18 mm h9 shaft tolerance
+- 20 mm h9 shaft tolerance
+- 22 mm h9 shaft tolerance
+- 24 mm h9 shaft tolerance
+- 25 mm h9 shaft tolerance
+- 26 mm h9 shaft tolerance
+- 28 mm h9 shaft tolerance
+- 30 mm h9 shaft tolerance
+- 32 mm h9 shaft tolerance
+- 35 mm h9 shaft tolerance
+- 36 mm h9 shaft tolerance
+- 38 mm h9 shaft tolerance
+- 40 mm h9 shaft tolerance
+- 42 mm h9 shaft tolerance
+- 45 mm h9 shaft tolerance
+- 48 mm h9 shaft tolerance
+- 50 mm h9 shaft tolerance
+- 55 mm h9 shaft tolerance
+- 60 mm h9 shaft tolerance
+- 63 mm h9 shaft tolerance
+- 65 mm h9 shaft tolerance
+- 70 mm h9 shaft tolerance
+- 75 mm h9 shaft tolerance
+- 80 mm h9 shaft tolerance
+- 85 mm h9 shaft tolerance
+- 90 mm h9 shaft tolerance
+- 95 mm h9 shaft tolerance
+- 100 mm h9 shaft tolerance
+- 110 mm h9 shaft tolerance
+- 120 mm h9 shaft tolerance
+- 125 mm h9 shaft tolerance
+- 130 mm h9 shaft tolerance
+- 140 mm h9 shaft tolerance
+- 150 mm h9 shaft tolerance
+- 160 mm h9 shaft tolerance
+- 170 mm h9 shaft tolerance
+- 180 mm h9 shaft tolerance
+- 190 mm h9 shaft tolerance
+- 200 mm h9 shaft tolerance
+- 220 mm h9 shaft tolerance
+- 250 mm h9 shaft tolerance
+- 280 mm h9 shaft tolerance
+- 300 mm h9 shaft tolerance
+- 320 mm h9 shaft tolerance
+- 350 mm h9 shaft tolerance
+- 400 mm h9 shaft tolerance
+- 450 mm h9 shaft tolerance
+- 500 mm h9 shaft tolerance
+- 1 mm h10 shaft tolerance
+- 2 mm h10 shaft tolerance
+- 3 mm h10 shaft tolerance
+- 4 mm h10 shaft tolerance
+- 5 mm h10 shaft tolerance
+- 6 mm h10 shaft tolerance
+- 8 mm h10 shaft tolerance
+- 10 mm h10 shaft tolerance
+- 12 mm h10 shaft tolerance
+- 14 mm h10 shaft tolerance
+- 15 mm h10 shaft tolerance
+- 16 mm h10 shaft tolerance
+- 18 mm h10 shaft tolerance
+- 20 mm h10 shaft tolerance
+- 22 mm h10 shaft tolerance
+- 24 mm h10 shaft tolerance
+- 25 mm h10 shaft tolerance
+- 26 mm h10 shaft tolerance
+- 28 mm h10 shaft tolerance
+- 30 mm h10 shaft tolerance
+- 32 mm h10 shaft tolerance
+- 35 mm h10 shaft tolerance
+- 36 mm h10 shaft tolerance
+- 38 mm h10 shaft tolerance
+- 40 mm h10 shaft tolerance
+- 42 mm h10 shaft tolerance
+- 45 mm h10 shaft tolerance
+- 48 mm h10 shaft tolerance
+- 50 mm h10 shaft tolerance
+- 55 mm h10 shaft tolerance
+- 60 mm h10 shaft tolerance
+- 63 mm h10 shaft tolerance
+- 65 mm h10 shaft tolerance
+- 70 mm h10 shaft tolerance
+- 75 mm h10 shaft tolerance
+- 80 mm h10 shaft tolerance
+- 85 mm h10 shaft tolerance
+- 90 mm h10 shaft tolerance
+- 95 mm h10 shaft tolerance
+- 100 mm h10 shaft tolerance
+- 110 mm h10 shaft tolerance
+- 120 mm h10 shaft tolerance
+- 125 mm h10 shaft tolerance
+- 130 mm h10 shaft tolerance
+- 140 mm h10 shaft tolerance
+- 150 mm h10 shaft tolerance
+- 160 mm h10 shaft tolerance
+- 170 mm h10 shaft tolerance
+- 180 mm h10 shaft tolerance
+- 190 mm h10 shaft tolerance
+- 200 mm h10 shaft tolerance
+- 220 mm h10 shaft tolerance
+- 250 mm h10 shaft tolerance
+- 280 mm h10 shaft tolerance
+- 300 mm h10 shaft tolerance
+- 320 mm h10 shaft tolerance
+- 350 mm h10 shaft tolerance
+- 400 mm h10 shaft tolerance
+- 450 mm h10 shaft tolerance
+- 500 mm h10 shaft tolerance
+- 1 mm h11 shaft tolerance
+- 2 mm h11 shaft tolerance
+- 3 mm h11 shaft tolerance
+- 4 mm h11 shaft tolerance
+- 5 mm h11 shaft tolerance
+- 6 mm h11 shaft tolerance
+- 8 mm h11 shaft tolerance
+- 10 mm h11 shaft tolerance
+- 12 mm h11 shaft tolerance
+- 14 mm h11 shaft tolerance
+- 15 mm h11 shaft tolerance
+- 16 mm h11 shaft tolerance
+- 18 mm h11 shaft tolerance
+- 20 mm h11 shaft tolerance
+- 22 mm h11 shaft tolerance
+- 24 mm h11 shaft tolerance
+- 25 mm h11 shaft tolerance
+- 26 mm h11 shaft tolerance
+- 28 mm h11 shaft tolerance
+- 30 mm h11 shaft tolerance
+- 32 mm h11 shaft tolerance
+- 35 mm h11 shaft tolerance
+- 36 mm h11 shaft tolerance
+- 38 mm h11 shaft tolerance
+- 40 mm h11 shaft tolerance
+- 42 mm h11 shaft tolerance
+- 45 mm h11 shaft tolerance
+- 48 mm h11 shaft tolerance
+- 50 mm h11 shaft tolerance
+- 55 mm h11 shaft tolerance
+- 60 mm h11 shaft tolerance
+- 63 mm h11 shaft tolerance
+- 65 mm h11 shaft tolerance
+- 70 mm h11 shaft tolerance
+- 75 mm h11 shaft tolerance
+- 80 mm h11 shaft tolerance
+- 85 mm h11 shaft tolerance
+- 90 mm h11 shaft tolerance
+- 95 mm h11 shaft tolerance
+- 100 mm h11 shaft tolerance
+- 110 mm h11 shaft tolerance
+- 120 mm h11 shaft tolerance
+- 125 mm h11 shaft tolerance
+- 130 mm h11 shaft tolerance
+- 140 mm h11 shaft tolerance
+- 150 mm h11 shaft tolerance
+- 160 mm h11 shaft tolerance
+- 170 mm h11 shaft tolerance
+- 180 mm h11 shaft tolerance
+- 190 mm h11 shaft tolerance
+- 200 mm h11 shaft tolerance
+- 220 mm h11 shaft tolerance
+- 250 mm h11 shaft tolerance
+- 280 mm h11 shaft tolerance
+- 300 mm h11 shaft tolerance
+- 320 mm h11 shaft tolerance
+- 350 mm h11 shaft tolerance
+- 400 mm h11 shaft tolerance
+- 450 mm h11 shaft tolerance
+- 500 mm h11 shaft tolerance
+- 1 mm h12 shaft tolerance
+- 2 mm h12 shaft tolerance
+- 3 mm h12 shaft tolerance
+- 4 mm h12 shaft tolerance
+- 5 mm h12 shaft tolerance
+- 6 mm h12 shaft tolerance
+- 8 mm h12 shaft tolerance
+- 10 mm h12 shaft tolerance
+- 12 mm h12 shaft tolerance
+- 14 mm h12 shaft tolerance
+- 15 mm h12 shaft tolerance
+- 16 mm h12 shaft tolerance
+- 18 mm h12 shaft tolerance
+- 20 mm h12 shaft tolerance
+- 22 mm h12 shaft tolerance
+- 24 mm h12 shaft tolerance
+- 25 mm h12 shaft tolerance
+- 26 mm h12 shaft tolerance
+- 28 mm h12 shaft tolerance
+- 30 mm h12 shaft tolerance
+- 32 mm h12 shaft tolerance
+- 35 mm h12 shaft tolerance
+- 36 mm h12 shaft tolerance
+- 38 mm h12 shaft tolerance
+- 40 mm h12 shaft tolerance
+- 42 mm h12 shaft tolerance
+- 45 mm h12 shaft tolerance
+- 48 mm h12 shaft tolerance
+- 50 mm h12 shaft tolerance
+- 55 mm h12 shaft tolerance
+- 60 mm h12 shaft tolerance
+- 63 mm h12 shaft tolerance
+- 65 mm h12 shaft tolerance
+- 70 mm h12 shaft tolerance
+- 75 mm h12 shaft tolerance
+- 80 mm h12 shaft tolerance
+- 85 mm h12 shaft tolerance
+- 90 mm h12 shaft tolerance
+- 95 mm h12 shaft tolerance
+- 100 mm h12 shaft tolerance
+- 110 mm h12 shaft tolerance
+- 120 mm h12 shaft tolerance
+- 125 mm h12 shaft tolerance
+- 130 mm h12 shaft tolerance
+- 140 mm h12 shaft tolerance
+- 150 mm h12 shaft tolerance
+- 160 mm h12 shaft tolerance
+- 170 mm h12 shaft tolerance
+- 180 mm h12 shaft tolerance
+- 190 mm h12 shaft tolerance
+- 200 mm h12 shaft tolerance
+- 220 mm h12 shaft tolerance
+- 250 mm h12 shaft tolerance
+- 280 mm h12 shaft tolerance
+- 300 mm h12 shaft tolerance
+- 320 mm h12 shaft tolerance
+- 350 mm h12 shaft tolerance
+- 400 mm h12 shaft tolerance
+- 450 mm h12 shaft tolerance
+- 500 mm h12 shaft tolerance
+
+### js shafts
+
+- 1 mm js5 shaft tolerance
+- 2 mm js5 shaft tolerance
+- 3 mm js5 shaft tolerance
+- 4 mm js5 shaft tolerance
+- 5 mm js5 shaft tolerance
+- 6 mm js5 shaft tolerance
+- 8 mm js5 shaft tolerance
+- 10 mm js5 shaft tolerance
+- 12 mm js5 shaft tolerance
+- 14 mm js5 shaft tolerance
+- 15 mm js5 shaft tolerance
+- 16 mm js5 shaft tolerance
+- 18 mm js5 shaft tolerance
+- 20 mm js5 shaft tolerance
+- 22 mm js5 shaft tolerance
+- 24 mm js5 shaft tolerance
+- 25 mm js5 shaft tolerance
+- 26 mm js5 shaft tolerance
+- 28 mm js5 shaft tolerance
+- 30 mm js5 shaft tolerance
+- 32 mm js5 shaft tolerance
+- 35 mm js5 shaft tolerance
+- 36 mm js5 shaft tolerance
+- 38 mm js5 shaft tolerance
+- 40 mm js5 shaft tolerance
+- 42 mm js5 shaft tolerance
+- 45 mm js5 shaft tolerance
+- 48 mm js5 shaft tolerance
+- 50 mm js5 shaft tolerance
+- 55 mm js5 shaft tolerance
+- 60 mm js5 shaft tolerance
+- 63 mm js5 shaft tolerance
+- 65 mm js5 shaft tolerance
+- 70 mm js5 shaft tolerance
+- 75 mm js5 shaft tolerance
+- 80 mm js5 shaft tolerance
+- 85 mm js5 shaft tolerance
+- 90 mm js5 shaft tolerance
+- 95 mm js5 shaft tolerance
+- 100 mm js5 shaft tolerance
+- 110 mm js5 shaft tolerance
+- 120 mm js5 shaft tolerance
+- 125 mm js5 shaft tolerance
+- 130 mm js5 shaft tolerance
+- 140 mm js5 shaft tolerance
+- 150 mm js5 shaft tolerance
+- 160 mm js5 shaft tolerance
+- 170 mm js5 shaft tolerance
+- 180 mm js5 shaft tolerance
+- 190 mm js5 shaft tolerance
+- 200 mm js5 shaft tolerance
+- 220 mm js5 shaft tolerance
+- 250 mm js5 shaft tolerance
+- 280 mm js5 shaft tolerance
+- 300 mm js5 shaft tolerance
+- 320 mm js5 shaft tolerance
+- 350 mm js5 shaft tolerance
+- 400 mm js5 shaft tolerance
+- 450 mm js5 shaft tolerance
+- 500 mm js5 shaft tolerance
+- 1 mm js6 shaft tolerance
+- 2 mm js6 shaft tolerance
+- 3 mm js6 shaft tolerance
+- 4 mm js6 shaft tolerance
+- 5 mm js6 shaft tolerance
+- 6 mm js6 shaft tolerance
+- 8 mm js6 shaft tolerance
+- 10 mm js6 shaft tolerance
+- 12 mm js6 shaft tolerance
+- 14 mm js6 shaft tolerance
+- 15 mm js6 shaft tolerance
+- 16 mm js6 shaft tolerance
+- 18 mm js6 shaft tolerance
+- 20 mm js6 shaft tolerance
+- 22 mm js6 shaft tolerance
+- 24 mm js6 shaft tolerance
+- 25 mm js6 shaft tolerance
+- 26 mm js6 shaft tolerance
+- 28 mm js6 shaft tolerance
+- 30 mm js6 shaft tolerance
+- 32 mm js6 shaft tolerance
+- 35 mm js6 shaft tolerance
+- 36 mm js6 shaft tolerance
+- 38 mm js6 shaft tolerance
+- 40 mm js6 shaft tolerance
+- 42 mm js6 shaft tolerance
+- 45 mm js6 shaft tolerance
+- 48 mm js6 shaft tolerance
+- 50 mm js6 shaft tolerance
+- 55 mm js6 shaft tolerance
+- 60 mm js6 shaft tolerance
+- 63 mm js6 shaft tolerance
+- 65 mm js6 shaft tolerance
+- 70 mm js6 shaft tolerance
+- 75 mm js6 shaft tolerance
+- 80 mm js6 shaft tolerance
+- 85 mm js6 shaft tolerance
+- 90 mm js6 shaft tolerance
+- 95 mm js6 shaft tolerance
+- 100 mm js6 shaft tolerance
+- 110 mm js6 shaft tolerance
+- 120 mm js6 shaft tolerance
+- 125 mm js6 shaft tolerance
+- 130 mm js6 shaft tolerance
+- 140 mm js6 shaft tolerance
+- 150 mm js6 shaft tolerance
+- 160 mm js6 shaft tolerance
+- 170 mm js6 shaft tolerance
+- 180 mm js6 shaft tolerance
+- 190 mm js6 shaft tolerance
+- 200 mm js6 shaft tolerance
+- 220 mm js6 shaft tolerance
+- 250 mm js6 shaft tolerance
+- 280 mm js6 shaft tolerance
+- 300 mm js6 shaft tolerance
+- 320 mm js6 shaft tolerance
+- 350 mm js6 shaft tolerance
+- 400 mm js6 shaft tolerance
+- 450 mm js6 shaft tolerance
+- 500 mm js6 shaft tolerance
+- 1 mm js7 shaft tolerance
+- 2 mm js7 shaft tolerance
+- 3 mm js7 shaft tolerance
+- 4 mm js7 shaft tolerance
+- 5 mm js7 shaft tolerance
+- 6 mm js7 shaft tolerance
+- 8 mm js7 shaft tolerance
+- 10 mm js7 shaft tolerance
+- 12 mm js7 shaft tolerance
+- 14 mm js7 shaft tolerance
+- 15 mm js7 shaft tolerance
+- 16 mm js7 shaft tolerance
+- 18 mm js7 shaft tolerance
+- 20 mm js7 shaft tolerance
+- 22 mm js7 shaft tolerance
+- 24 mm js7 shaft tolerance
+- 25 mm js7 shaft tolerance
+- 26 mm js7 shaft tolerance
+- 28 mm js7 shaft tolerance
+- 30 mm js7 shaft tolerance
+- 32 mm js7 shaft tolerance
+- 35 mm js7 shaft tolerance
+- 36 mm js7 shaft tolerance
+- 38 mm js7 shaft tolerance
+- 40 mm js7 shaft tolerance
+- 42 mm js7 shaft tolerance
+- 45 mm js7 shaft tolerance
+- 48 mm js7 shaft tolerance
+- 50 mm js7 shaft tolerance
+- 55 mm js7 shaft tolerance
+- 60 mm js7 shaft tolerance
+- 63 mm js7 shaft tolerance
+- 65 mm js7 shaft tolerance
+- 70 mm js7 shaft tolerance
+- 75 mm js7 shaft tolerance
+- 80 mm js7 shaft tolerance
+- 85 mm js7 shaft tolerance
+- 90 mm js7 shaft tolerance
+- 95 mm js7 shaft tolerance
+- 100 mm js7 shaft tolerance
+- 110 mm js7 shaft tolerance
+- 120 mm js7 shaft tolerance
+- 125 mm js7 shaft tolerance
+- 130 mm js7 shaft tolerance
+- 140 mm js7 shaft tolerance
+- 150 mm js7 shaft tolerance
+- 160 mm js7 shaft tolerance
+- 170 mm js7 shaft tolerance
+- 180 mm js7 shaft tolerance
+- 190 mm js7 shaft tolerance
+- 200 mm js7 shaft tolerance
+- 220 mm js7 shaft tolerance
+- 250 mm js7 shaft tolerance
+- 280 mm js7 shaft tolerance
+- 300 mm js7 shaft tolerance
+- 320 mm js7 shaft tolerance
+- 350 mm js7 shaft tolerance
+- 400 mm js7 shaft tolerance
+- 450 mm js7 shaft tolerance
+- 500 mm js7 shaft tolerance
+
+### k shafts
+
+- 1 mm k5 shaft tolerance
+- 2 mm k5 shaft tolerance
+- 3 mm k5 shaft tolerance
+- 4 mm k5 shaft tolerance
+- 5 mm k5 shaft tolerance
+- 6 mm k5 shaft tolerance
+- 8 mm k5 shaft tolerance
+- 10 mm k5 shaft tolerance
+- 12 mm k5 shaft tolerance
+- 14 mm k5 shaft tolerance
+- 15 mm k5 shaft tolerance
+- 16 mm k5 shaft tolerance
+- 18 mm k5 shaft tolerance
+- 20 mm k5 shaft tolerance
+- 22 mm k5 shaft tolerance
+- 24 mm k5 shaft tolerance
+- 25 mm k5 shaft tolerance
+- 26 mm k5 shaft tolerance
+- 28 mm k5 shaft tolerance
+- 30 mm k5 shaft tolerance
+- 32 mm k5 shaft tolerance
+- 35 mm k5 shaft tolerance
+- 36 mm k5 shaft tolerance
+- 38 mm k5 shaft tolerance
+- 40 mm k5 shaft tolerance
+- 42 mm k5 shaft tolerance
+- 45 mm k5 shaft tolerance
+- 48 mm k5 shaft tolerance
+- 50 mm k5 shaft tolerance
+- 55 mm k5 shaft tolerance
+- 60 mm k5 shaft tolerance
+- 63 mm k5 shaft tolerance
+- 65 mm k5 shaft tolerance
+- 70 mm k5 shaft tolerance
+- 75 mm k5 shaft tolerance
+- 80 mm k5 shaft tolerance
+- 85 mm k5 shaft tolerance
+- 90 mm k5 shaft tolerance
+- 95 mm k5 shaft tolerance
+- 100 mm k5 shaft tolerance
+- 110 mm k5 shaft tolerance
+- 120 mm k5 shaft tolerance
+- 125 mm k5 shaft tolerance
+- 130 mm k5 shaft tolerance
+- 140 mm k5 shaft tolerance
+- 150 mm k5 shaft tolerance
+- 160 mm k5 shaft tolerance
+- 170 mm k5 shaft tolerance
+- 180 mm k5 shaft tolerance
+- 190 mm k5 shaft tolerance
+- 200 mm k5 shaft tolerance
+- 220 mm k5 shaft tolerance
+- 250 mm k5 shaft tolerance
+- 280 mm k5 shaft tolerance
+- 300 mm k5 shaft tolerance
+- 320 mm k5 shaft tolerance
+- 350 mm k5 shaft tolerance
+- 400 mm k5 shaft tolerance
+- 450 mm k5 shaft tolerance
+- 500 mm k5 shaft tolerance
+- 1 mm k6 shaft tolerance
+- 2 mm k6 shaft tolerance
+- 3 mm k6 shaft tolerance
+- 4 mm k6 shaft tolerance
+- 5 mm k6 shaft tolerance
+- 6 mm k6 shaft tolerance
+- 8 mm k6 shaft tolerance
+- 10 mm k6 shaft tolerance
+- 12 mm k6 shaft tolerance
+- 14 mm k6 shaft tolerance
+- 15 mm k6 shaft tolerance
+- 16 mm k6 shaft tolerance
+- 18 mm k6 shaft tolerance
+- 20 mm k6 shaft tolerance
+- 22 mm k6 shaft tolerance
+- 24 mm k6 shaft tolerance
+- 25 mm k6 shaft tolerance
+- 26 mm k6 shaft tolerance
+- 28 mm k6 shaft tolerance
+- 30 mm k6 shaft tolerance
+- 32 mm k6 shaft tolerance
+- 35 mm k6 shaft tolerance
+- 36 mm k6 shaft tolerance
+- 38 mm k6 shaft tolerance
+- 40 mm k6 shaft tolerance
+- 42 mm k6 shaft tolerance
+- 45 mm k6 shaft tolerance
+- 48 mm k6 shaft tolerance
+- 50 mm k6 shaft tolerance
+- 55 mm k6 shaft tolerance
+- 60 mm k6 shaft tolerance
+- 63 mm k6 shaft tolerance
+- 65 mm k6 shaft tolerance
+- 70 mm k6 shaft tolerance
+- 75 mm k6 shaft tolerance
+- 80 mm k6 shaft tolerance
+- 85 mm k6 shaft tolerance
+- 90 mm k6 shaft tolerance
+- 95 mm k6 shaft tolerance
+- 100 mm k6 shaft tolerance
+- 110 mm k6 shaft tolerance
+- 120 mm k6 shaft tolerance
+- 125 mm k6 shaft tolerance
+- 130 mm k6 shaft tolerance
+- 140 mm k6 shaft tolerance
+- 150 mm k6 shaft tolerance
+- 160 mm k6 shaft tolerance
+- 170 mm k6 shaft tolerance
+- 180 mm k6 shaft tolerance
+- 190 mm k6 shaft tolerance
+- 200 mm k6 shaft tolerance
+- 220 mm k6 shaft tolerance
+- 250 mm k6 shaft tolerance
+- 280 mm k6 shaft tolerance
+- 300 mm k6 shaft tolerance
+- 320 mm k6 shaft tolerance
+- 350 mm k6 shaft tolerance
+- 400 mm k6 shaft tolerance
+- 450 mm k6 shaft tolerance
+- 500 mm k6 shaft tolerance
+
+### m shafts
+
+- 1 mm m5 shaft tolerance
+- 2 mm m5 shaft tolerance
+- 3 mm m5 shaft tolerance
+- 4 mm m5 shaft tolerance
+- 5 mm m5 shaft tolerance
+- 6 mm m5 shaft tolerance
+- 8 mm m5 shaft tolerance
+- 10 mm m5 shaft tolerance
+- 12 mm m5 shaft tolerance
+- 14 mm m5 shaft tolerance
+- 15 mm m5 shaft tolerance
+- 16 mm m5 shaft tolerance
+- 18 mm m5 shaft tolerance
+- 20 mm m5 shaft tolerance
+- 22 mm m5 shaft tolerance
+- 24 mm m5 shaft tolerance
+- 25 mm m5 shaft tolerance
+- 26 mm m5 shaft tolerance
+- 28 mm m5 shaft tolerance
+- 30 mm m5 shaft tolerance
+- 32 mm m5 shaft tolerance
+- 35 mm m5 shaft tolerance
+- 36 mm m5 shaft tolerance
+- 38 mm m5 shaft tolerance
+- 40 mm m5 shaft tolerance
+- 42 mm m5 shaft tolerance
+- 45 mm m5 shaft tolerance
+- 48 mm m5 shaft tolerance
+- 50 mm m5 shaft tolerance
+- 55 mm m5 shaft tolerance
+- 60 mm m5 shaft tolerance
+- 63 mm m5 shaft tolerance
+- 65 mm m5 shaft tolerance
+- 70 mm m5 shaft tolerance
+- 75 mm m5 shaft tolerance
+- 80 mm m5 shaft tolerance
+- 85 mm m5 shaft tolerance
+- 90 mm m5 shaft tolerance
+- 95 mm m5 shaft tolerance
+- 100 mm m5 shaft tolerance
+- 110 mm m5 shaft tolerance
+- 120 mm m5 shaft tolerance
+- 125 mm m5 shaft tolerance
+- 130 mm m5 shaft tolerance
+- 140 mm m5 shaft tolerance
+- 150 mm m5 shaft tolerance
+- 160 mm m5 shaft tolerance
+- 170 mm m5 shaft tolerance
+- 180 mm m5 shaft tolerance
+- 190 mm m5 shaft tolerance
+- 200 mm m5 shaft tolerance
+- 220 mm m5 shaft tolerance
+- 250 mm m5 shaft tolerance
+- 280 mm m5 shaft tolerance
+- 300 mm m5 shaft tolerance
+- 320 mm m5 shaft tolerance
+- 350 mm m5 shaft tolerance
+- 400 mm m5 shaft tolerance
+- 450 mm m5 shaft tolerance
+- 500 mm m5 shaft tolerance
+- 1 mm m6 shaft tolerance
+- 2 mm m6 shaft tolerance
+- 3 mm m6 shaft tolerance
+- 4 mm m6 shaft tolerance
+- 5 mm m6 shaft tolerance
+- 6 mm m6 shaft tolerance
+- 8 mm m6 shaft tolerance
+- 10 mm m6 shaft tolerance
+- 12 mm m6 shaft tolerance
+- 14 mm m6 shaft tolerance
+- 15 mm m6 shaft tolerance
+- 16 mm m6 shaft tolerance
+- 18 mm m6 shaft tolerance
+- 20 mm m6 shaft tolerance
+- 22 mm m6 shaft tolerance
+- 24 mm m6 shaft tolerance
+- 25 mm m6 shaft tolerance
+- 26 mm m6 shaft tolerance
+- 28 mm m6 shaft tolerance
+- 30 mm m6 shaft tolerance
+- 32 mm m6 shaft tolerance
+- 35 mm m6 shaft tolerance
+- 36 mm m6 shaft tolerance
+- 38 mm m6 shaft tolerance
+- 40 mm m6 shaft tolerance
+- 42 mm m6 shaft tolerance
+- 45 mm m6 shaft tolerance
+- 48 mm m6 shaft tolerance
+- 50 mm m6 shaft tolerance
+- 55 mm m6 shaft tolerance
+- 60 mm m6 shaft tolerance
+- 63 mm m6 shaft tolerance
+- 65 mm m6 shaft tolerance
+- 70 mm m6 shaft tolerance
+- 75 mm m6 shaft tolerance
+- 80 mm m6 shaft tolerance
+- 85 mm m6 shaft tolerance
+- 90 mm m6 shaft tolerance
+- 95 mm m6 shaft tolerance
+- 100 mm m6 shaft tolerance
+- 110 mm m6 shaft tolerance
+- 120 mm m6 shaft tolerance
+- 125 mm m6 shaft tolerance
+- 130 mm m6 shaft tolerance
+- 140 mm m6 shaft tolerance
+- 150 mm m6 shaft tolerance
+- 160 mm m6 shaft tolerance
+- 170 mm m6 shaft tolerance
+- 180 mm m6 shaft tolerance
+- 190 mm m6 shaft tolerance
+- 200 mm m6 shaft tolerance
+- 220 mm m6 shaft tolerance
+- 250 mm m6 shaft tolerance
+- 280 mm m6 shaft tolerance
+- 300 mm m6 shaft tolerance
+- 320 mm m6 shaft tolerance
+- 350 mm m6 shaft tolerance
+- 400 mm m6 shaft tolerance
+- 450 mm m6 shaft tolerance
+- 500 mm m6 shaft tolerance
+
+### n shafts
+
+- 1 mm n6 shaft tolerance
+- 2 mm n6 shaft tolerance
+- 3 mm n6 shaft tolerance
+- 4 mm n6 shaft tolerance
+- 5 mm n6 shaft tolerance
+- 6 mm n6 shaft tolerance
+- 8 mm n6 shaft tolerance
+- 10 mm n6 shaft tolerance
+- 12 mm n6 shaft tolerance
+- 14 mm n6 shaft tolerance
+- 15 mm n6 shaft tolerance
+- 16 mm n6 shaft tolerance
+- 18 mm n6 shaft tolerance
+- 20 mm n6 shaft tolerance
+- 22 mm n6 shaft tolerance
+- 24 mm n6 shaft tolerance
+- 25 mm n6 shaft tolerance
+- 26 mm n6 shaft tolerance
+- 28 mm n6 shaft tolerance
+- 30 mm n6 shaft tolerance
+- 32 mm n6 shaft tolerance
+- 35 mm n6 shaft tolerance
+- 36 mm n6 shaft tolerance
+- 38 mm n6 shaft tolerance
+- 40 mm n6 shaft tolerance
+- 42 mm n6 shaft tolerance
+- 45 mm n6 shaft tolerance
+- 48 mm n6 shaft tolerance
+- 50 mm n6 shaft tolerance
+- 55 mm n6 shaft tolerance
+- 60 mm n6 shaft tolerance
+- 63 mm n6 shaft tolerance
+- 65 mm n6 shaft tolerance
+- 70 mm n6 shaft tolerance
+- 75 mm n6 shaft tolerance
+- 80 mm n6 shaft tolerance
+- 85 mm n6 shaft tolerance
+- 90 mm n6 shaft tolerance
+- 95 mm n6 shaft tolerance
+- 100 mm n6 shaft tolerance
+- 110 mm n6 shaft tolerance
+- 120 mm n6 shaft tolerance
+- 125 mm n6 shaft tolerance
+- 130 mm n6 shaft tolerance
+- 140 mm n6 shaft tolerance
+- 150 mm n6 shaft tolerance
+- 160 mm n6 shaft tolerance
+- 170 mm n6 shaft tolerance
+- 180 mm n6 shaft tolerance
+- 190 mm n6 shaft tolerance
+- 200 mm n6 shaft tolerance
+- 220 mm n6 shaft tolerance
+- 250 mm n6 shaft tolerance
+- 280 mm n6 shaft tolerance
+- 300 mm n6 shaft tolerance
+- 320 mm n6 shaft tolerance
+- 350 mm n6 shaft tolerance
+- 400 mm n6 shaft tolerance
+- 450 mm n6 shaft tolerance
+- 500 mm n6 shaft tolerance
+
+### p shafts
+
+- 1 mm p6 shaft tolerance
+- 2 mm p6 shaft tolerance
+- 3 mm p6 shaft tolerance
+- 4 mm p6 shaft tolerance
+- 5 mm p6 shaft tolerance
+- 6 mm p6 shaft tolerance
+- 8 mm p6 shaft tolerance
+- 10 mm p6 shaft tolerance
+- 12 mm p6 shaft tolerance
+- 14 mm p6 shaft tolerance
+- 15 mm p6 shaft tolerance
+- 16 mm p6 shaft tolerance
+- 18 mm p6 shaft tolerance
+- 20 mm p6 shaft tolerance
+- 22 mm p6 shaft tolerance
+- 24 mm p6 shaft tolerance
+- 25 mm p6 shaft tolerance
+- 26 mm p6 shaft tolerance
+- 28 mm p6 shaft tolerance
+- 30 mm p6 shaft tolerance
+- 32 mm p6 shaft tolerance
+- 35 mm p6 shaft tolerance
+- 36 mm p6 shaft tolerance
+- 38 mm p6 shaft tolerance
+- 40 mm p6 shaft tolerance
+- 42 mm p6 shaft tolerance
+- 45 mm p6 shaft tolerance
+- 48 mm p6 shaft tolerance
+- 50 mm p6 shaft tolerance
+- 55 mm p6 shaft tolerance
+- 60 mm p6 shaft tolerance
+- 63 mm p6 shaft tolerance
+- 65 mm p6 shaft tolerance
+- 70 mm p6 shaft tolerance
+- 75 mm p6 shaft tolerance
+- 80 mm p6 shaft tolerance
+- 85 mm p6 shaft tolerance
+- 90 mm p6 shaft tolerance
+- 95 mm p6 shaft tolerance
+- 100 mm p6 shaft tolerance
+- 110 mm p6 shaft tolerance
+- 120 mm p6 shaft tolerance
+- 125 mm p6 shaft tolerance
+- 130 mm p6 shaft tolerance
+- 140 mm p6 shaft tolerance
+- 150 mm p6 shaft tolerance
+- 160 mm p6 shaft tolerance
+- 170 mm p6 shaft tolerance
+- 180 mm p6 shaft tolerance
+- 190 mm p6 shaft tolerance
+- 200 mm p6 shaft tolerance
+- 220 mm p6 shaft tolerance
+- 250 mm p6 shaft tolerance
+- 280 mm p6 shaft tolerance
+- 300 mm p6 shaft tolerance
+- 320 mm p6 shaft tolerance
+- 350 mm p6 shaft tolerance
+- 400 mm p6 shaft tolerance
+- 450 mm p6 shaft tolerance
+- 500 mm p6 shaft tolerance
+
+[↑ Contents](#contents)
 
 <a id="civil-engineering"></a>
 
@@ -10917,6 +30122,453 @@
 
 [↑ Contents](#contents)
 
+<a id="cyber-security"></a>
+
+## Cyber security (417)
+
+### Network ports
+
+- Port 7 (Echo)
+- Port 9 (Discard and Wake-on-LAN)
+- Port 13 (Daytime)
+- Port 17 (Quote of the Day)
+- Port 19 (Character Generator (CHARGEN))
+- Port 20 (FTP data)
+- Port 21 (FTP control)
+- Port 22 (SSH)
+- Port 23 (Telnet)
+- Port 25 (SMTP mail transfer)
+- Port 37 (Time protocol)
+- Port 43 (WHOIS)
+- Port 49 (TACACS+)
+- Port 53 (DNS)
+- Port 67 (DHCP server)
+- Port 68 (DHCP client)
+- Port 69 (TFTP)
+- Port 70 (Gopher)
+- Port 79 (Finger)
+- Port 80 (HTTP)
+- Port 88 (Kerberos)
+- Port 102 (Siemens S7 (ISO-TSAP))
+- Port 110 (POP3)
+- Port 111 (ONC RPC portmapper)
+- Port 113 (Ident)
+- Port 119 (NNTP news)
+- Port 123 (NTP time)
+- Port 135 (Microsoft RPC endpoint mapper)
+- Port 137 (NetBIOS name service)
+- Port 138 (NetBIOS datagram service)
+- Port 139 (NetBIOS session service)
+- Port 143 (IMAP)
+- Port 161 (SNMP)
+- Port 162 (SNMP traps)
+- Port 179 (BGP)
+- Port 194 (IRC)
+- Port 201 (AppleTalk)
+- Port 264 (Border Gateway Multicast Protocol)
+- Port 389 (LDAP)
+- Port 427 (Service Location Protocol)
+- Port 443 (HTTPS and HTTP/3)
+- Port 445 (SMB file sharing)
+- Port 464 (Kerberos password change)
+- Port 465 (SMTP submission over TLS)
+- Port 500 (IPsec IKE)
+- Port 502 (Modbus)
+- Port 512 (rexec)
+- Port 513 (rlogin)
+- Port 514 (Syslog)
+- Port 515 (Line Printer Daemon)
+- Port 520 (RIP routing)
+- Port 540 (UUCP)
+- Port 546 (DHCPv6 client)
+- Port 547 (DHCPv6 server)
+- Port 548 (Apple Filing Protocol)
+- Port 554 (RTSP streaming)
+- Port 563 (NNTP over TLS)
+- Port 587 (SMTP mail submission)
+- Port 593 (Microsoft RPC over HTTP)
+- Port 623 (IPMI remote management)
+- Port 631 (Internet Printing Protocol)
+- Port 636 (LDAP over TLS)
+- Port 646 (MPLS Label Distribution)
+- Port 853 (DNS over TLS)
+- Port 860 (iSCSI)
+- Port 873 (rsync)
+- Port 902 (VMware server console)
+- Port 989 (FTPS data)
+- Port 990 (FTPS control)
+- Port 992 (Telnet over TLS)
+- Port 993 (IMAP over TLS)
+- Port 995 (POP3 over TLS)
+- Port 1080 (SOCKS proxy)
+- Port 1099 (Java RMI registry)
+- Port 1194 (OpenVPN)
+- Port 1214 (Kazaa file sharing)
+- Port 1241 (Nessus scanner)
+- Port 1311 (Dell OpenManage)
+- Port 1414 (IBM MQ)
+- Port 1433 (Microsoft SQL Server)
+- Port 1434 (SQL Server Browser)
+- Port 1521 (Oracle database listener)
+- Port 1701 (L2TP tunnel)
+- Port 1720 (H.323 call setup)
+- Port 1723 (PPTP VPN)
+- Port 1812 (RADIUS authentication)
+- Port 1813 (RADIUS accounting)
+- Port 1883 (MQTT)
+- Port 1900 (SSDP and UPnP discovery)
+- Port 1935 (RTMP live video)
+- Port 2049 (NFS file sharing)
+- Port 2082 (cPanel)
+- Port 2083 (cPanel over TLS)
+- Port 2086 (WHM)
+- Port 2087 (WHM over TLS)
+- Port 2181 (Apache ZooKeeper)
+- Port 2222 (Alternative SSH)
+- Port 2375 (Docker API without TLS)
+- Port 2376 (Docker API with TLS)
+- Port 2379 (etcd client)
+- Port 2380 (etcd peer)
+- Port 2483 (Oracle database)
+- Port 2484 (Oracle database over TLS)
+- Port 3000 (Development web servers and Grafana)
+- Port 3128 (Squid web proxy)
+- Port 3260 (iSCSI target)
+- Port 3268 (Active Directory global catalog)
+- Port 3269 (Global catalog over TLS)
+- Port 3306 (MySQL and MariaDB)
+- Port 3389 (Remote Desktop (RDP))
+- Port 3478 (STUN and TURN)
+- Port 3690 (Subversion)
+- Port 4000 (Development servers and remote desktop apps)
+- Port 4369 (Erlang port mapper)
+- Port 4443 (Alternative HTTPS)
+- Port 4444 (Common test and malware listener port)
+- Port 4500 (IPsec NAT traversal)
+- Port 4789 (VXLAN overlay network)
+- Port 4848 (GlassFish admin)
+- Port 5000 (Development servers and UPnP)
+- Port 5001 (iperf and NAS web access)
+- Port 5044 (Logstash Beats input)
+- Port 5060 (SIP internet calling)
+- Port 5061 (SIP over TLS)
+- Port 5222 (XMPP client)
+- Port 5269 (XMPP server)
+- Port 5353 (Multicast DNS)
+- Port 5355 (LLMNR name resolution)
+- Port 5432 (PostgreSQL)
+- Port 5555 (Android Debug Bridge)
+- Port 5601 (Kibana)
+- Port 5671 (AMQP over TLS)
+- Port 5672 (AMQP message queue)
+- Port 5683 (CoAP for small devices)
+- Port 5900 (VNC remote screen)
+- Port 5938 (TeamViewer)
+- Port 5984 (CouchDB)
+- Port 5985 (Windows Remote Management over HTTP)
+- Port 5986 (Windows Remote Management over HTTPS)
+- Port 6000 (X11 display)
+- Port 6379 (Redis)
+- Port 6443 (Kubernetes API server)
+- Port 6514 (Syslog over TLS)
+- Port 6660 (IRC (alternative))
+- Port 6667 (IRC (common))
+- Port 6881 (BitTorrent)
+- Port 7000 (Cassandra node traffic)
+- Port 7001 (WebLogic server)
+- Port 7474 (Neo4j browser)
+- Port 8000 (Alternative HTTP and development servers)
+- Port 8008 (Alternative HTTP)
+- Port 8009 (Apache JServ Protocol)
+- Port 8080 (HTTP proxy and alternative web)
+- Port 8081 (Alternative web and admin consoles)
+- Port 8086 (InfluxDB)
+- Port 8088 (Hadoop resource manager)
+- Port 8123 (ClickHouse HTTP and Home Assistant)
+- Port 8140 (Puppet server)
+- Port 8200 (HashiCorp Vault)
+- Port 8291 (MikroTik WinBox)
+- Port 8333 (Bitcoin node)
+- Port 8443 (Alternative HTTPS and admin panels)
+- Port 8500 (Consul HTTP API)
+- Port 8883 (MQTT over TLS)
+- Port 8888 (Jupyter Notebook and alternative web)
+- Port 9000 (SonarQube, PHP-FPM and others)
+- Port 9042 (Cassandra CQL clients)
+- Port 9090 (Prometheus and admin consoles)
+- Port 9092 (Apache Kafka)
+- Port 9100 (Raw printing (JetDirect))
+- Port 9200 (Elasticsearch HTTP)
+- Port 9300 (Elasticsearch node traffic)
+- Port 9418 (Git protocol)
+- Port 9999 (Assorted admin and debug services)
+- Port 10000 (Webmin)
+- Port 10050 (Zabbix agent)
+- Port 10051 (Zabbix server)
+- Port 10250 (Kubelet API)
+- Port 11211 (Memcached)
+- Port 15672 (RabbitMQ management)
+- Port 19132 (Minecraft Bedrock server)
+- Port 20000 (DNP3 industrial control)
+- Port 25565 (Minecraft Java server)
+- Port 27015 (Source engine game server)
+- Port 27017 (MongoDB)
+- Port 32400 (Plex media server)
+- Port 44818 (EtherNet/IP industrial control)
+- Port 47808 (BACnet building control)
+- Port 50000 (SAP and DB2 services)
+- Port 51820 (WireGuard VPN)
+
+### Windows security events
+
+- Windows event ID 1102
+- Windows event ID 4608
+- Windows event ID 4609
+- Windows event ID 4616
+- Windows event ID 4624
+- Windows event ID 4625
+- Windows event ID 4634
+- Windows event ID 4647
+- Windows event ID 4648
+- Windows event ID 4656
+- Windows event ID 4657
+- Windows event ID 4658
+- Windows event ID 4660
+- Windows event ID 4663
+- Windows event ID 4672
+- Windows event ID 4673
+- Windows event ID 4674
+- Windows event ID 4688
+- Windows event ID 4689
+- Windows event ID 4697
+- Windows event ID 4698
+- Windows event ID 4699
+- Windows event ID 4700
+- Windows event ID 4701
+- Windows event ID 4702
+- Windows event ID 4719
+- Windows event ID 4720
+- Windows event ID 4722
+- Windows event ID 4723
+- Windows event ID 4724
+- Windows event ID 4725
+- Windows event ID 4726
+- Windows event ID 4727
+- Windows event ID 4728
+- Windows event ID 4729
+- Windows event ID 4730
+- Windows event ID 4731
+- Windows event ID 4732
+- Windows event ID 4733
+- Windows event ID 4734
+- Windows event ID 4735
+- Windows event ID 4737
+- Windows event ID 4738
+- Windows event ID 4740
+- Windows event ID 4741
+- Windows event ID 4742
+- Windows event ID 4743
+- Windows event ID 4756
+- Windows event ID 4757
+- Windows event ID 4767
+- Windows event ID 4768
+- Windows event ID 4769
+- Windows event ID 4771
+- Windows event ID 4776
+- Windows event ID 4778
+- Windows event ID 4779
+- Windows event ID 4798
+- Windows event ID 4799
+- Windows event ID 4800
+- Windows event ID 4801
+- Windows event ID 4946
+- Windows event ID 4947
+- Windows event ID 4948
+- Windows event ID 4964
+- Windows event ID 5140
+- Windows event ID 5142
+- Windows event ID 5145
+- Windows event ID 5156
+- Windows event ID 5157
+- Windows event ID 7045
+
+### Software weaknesses
+
+- CWE-787: Out-of-bounds write
+- CWE-79: Cross-site scripting
+- CWE-89: SQL injection
+- CWE-416: Use after free
+- CWE-78: OS command injection
+- CWE-20: Improper input validation
+- CWE-125: Out-of-bounds read
+- CWE-22: Path traversal
+- CWE-352: Cross-site request forgery
+- CWE-434: Unrestricted upload of dangerous file types
+- CWE-862: Missing authorization
+- CWE-476: NULL pointer dereference
+- CWE-287: Improper authentication
+- CWE-190: Integer overflow or wraparound
+- CWE-502: Deserialization of untrusted data
+- CWE-77: Command injection
+- CWE-119: Buffer errors in memory operations
+- CWE-798: Use of hard-coded credentials
+- CWE-918: Server-side request forgery
+- CWE-306: Missing authentication for a critical function
+- CWE-362: Race condition
+- CWE-269: Improper privilege management
+- CWE-94: Code injection
+- CWE-863: Incorrect authorization
+- CWE-276: Incorrect default permissions
+
+### OWASP top risks
+
+- OWASP A01: Broken access control
+- OWASP A02: Cryptographic failures
+- OWASP A03: Injection
+- OWASP A04: Insecure design
+- OWASP A05: Security misconfiguration
+- OWASP A06: Vulnerable and outdated components
+- OWASP A07: Identification and authentication failures
+- OWASP A08: Software and data integrity failures
+- OWASP A09: Security logging and monitoring failures
+- OWASP A10: Server-side request forgery
+- OWASP API1: Broken object level authorization
+- OWASP API2: Broken authentication
+- OWASP API3: Broken object property level authorization
+- OWASP API4: Unrestricted resource consumption
+- OWASP API5: Broken function level authorization
+- OWASP API6: Unrestricted access to sensitive business flows
+- OWASP API7: Server side request forgery
+- OWASP API8: Security misconfiguration
+- OWASP API9: Improper inventory management
+- OWASP API10: Unsafe consumption of APIs
+
+### Web security headers
+
+- Strict-Transport-Security header guide
+- Content-Security-Policy header guide
+- X-Content-Type-Options header guide
+- X-Frame-Options header guide
+- Referrer-Policy header guide
+- Permissions-Policy header guide
+- Cross-Origin-Opener-Policy header guide
+- Cross-Origin-Embedder-Policy header guide
+- Cross-Origin-Resource-Policy header guide
+- Cache-Control header guide
+- Set-Cookie header guide
+- Access-Control-Allow-Origin header guide
+- X-Permitted-Cross-Domain-Policies header guide
+- Clear-Site-Data header guide
+
+### Subnet masks
+
+- /0 subnet mask (CIDR)
+- /1 subnet mask (CIDR)
+- /2 subnet mask (CIDR)
+- /3 subnet mask (CIDR)
+- /4 subnet mask (CIDR)
+- /5 subnet mask (CIDR)
+- /6 subnet mask (CIDR)
+- /7 subnet mask (CIDR)
+- /8 subnet mask (CIDR)
+- /9 subnet mask (CIDR)
+- /10 subnet mask (CIDR)
+- /11 subnet mask (CIDR)
+- /12 subnet mask (CIDR)
+- /13 subnet mask (CIDR)
+- /14 subnet mask (CIDR)
+- /15 subnet mask (CIDR)
+- /16 subnet mask (CIDR)
+- /17 subnet mask (CIDR)
+- /18 subnet mask (CIDR)
+- /19 subnet mask (CIDR)
+- /20 subnet mask (CIDR)
+- /21 subnet mask (CIDR)
+- /22 subnet mask (CIDR)
+- /23 subnet mask (CIDR)
+- /24 subnet mask (CIDR)
+- /25 subnet mask (CIDR)
+- /26 subnet mask (CIDR)
+- /27 subnet mask (CIDR)
+- /28 subnet mask (CIDR)
+- /29 subnet mask (CIDR)
+- /30 subnet mask (CIDR)
+- /31 subnet mask (CIDR)
+- /32 subnet mask (CIDR)
+
+### Passwords by length
+
+- 8-character password generator
+- 9-character password generator
+- 10-character password generator
+- 11-character password generator
+- 12-character password generator
+- 13-character password generator
+- 14-character password generator
+- 15-character password generator
+- 16-character password generator
+- 17-character password generator
+- 18-character password generator
+- 19-character password generator
+- 20-character password generator
+- 21-character password generator
+- 22-character password generator
+- 23-character password generator
+- 24-character password generator
+- 25-character password generator
+- 26-character password generator
+- 27-character password generator
+- 28-character password generator
+- 29-character password generator
+- 30-character password generator
+- 31-character password generator
+- 32-character password generator
+- 33-character password generator
+- 34-character password generator
+- 35-character password generator
+- 36-character password generator
+- 37-character password generator
+- 38-character password generator
+- 39-character password generator
+- 40-character password generator
+- 41-character password generator
+- 42-character password generator
+- 43-character password generator
+- 44-character password generator
+- 45-character password generator
+- 46-character password generator
+- 47-character password generator
+- 48-character password generator
+- 49-character password generator
+- 50-character password generator
+- 51-character password generator
+- 52-character password generator
+- 53-character password generator
+- 54-character password generator
+- 55-character password generator
+- 56-character password generator
+- 57-character password generator
+- 58-character password generator
+- 59-character password generator
+- 60-character password generator
+- 61-character password generator
+- 62-character password generator
+- 63-character password generator
+- 64-character password generator
+
+### Checksums and signatures
+
+- SHA-1 file checksum checker
+- HMAC-SHA-1 generator
+- SHA-256 file checksum checker
+- HMAC-SHA-256 generator
+- SHA-384 file checksum checker
+- HMAC-SHA-384 generator
+- SHA-512 file checksum checker
+- HMAC-SHA-512 generator
+
+[↑ Contents](#contents)
+
 <a id="dsa"></a>
 
 ## DSA visualizers (40)
@@ -11400,6 +31052,505 @@
 
 # 🎬 Media and games
 
+<a id="paint"></a>
+
+## Paint and colour (478)
+
+### Paint canvases
+
+- Paint: Square 1080 × 1080
+- Paint: Instagram portrait 4:5
+- Paint: Phone story 9:16
+- Paint: HD 1280 × 720
+- Paint: Full HD 1920 × 1080
+- Paint: YouTube thumbnail
+- Paint: YouTube channel banner
+- Paint: Facebook cover
+- Paint: X (Twitter) header
+- Paint: LinkedIn banner
+- Paint: Pinterest pin
+- Paint: Twitch banner
+- Paint: Discord banner
+- Paint: A4 portrait at 150 dpi
+- Paint: A4 landscape at 150 dpi
+- Paint: A3 portrait at 150 dpi
+- Paint: Letter portrait at 150 dpi
+- Paint: Postcard 6 × 4 in at 300 dpi
+- Paint: Phone wallpaper
+- Paint: Tablet wallpaper
+- Paint: Desktop 4K wallpaper
+- Paint: Avatar 512 × 512
+- Paint: Sticker 512 × 512 with clear background
+- Paint: Emoji 128 × 128
+- Paint: App icon 1024 × 1024
+- Paint: Kids drawing board
+- Paint: Whiteboard
+- Paint: Signature pad
+
+### Pixel art
+
+- 8 × 8 pixel art maker
+- 12 × 12 pixel art maker
+- 16 × 16 pixel art maker
+- 20 × 20 pixel art maker
+- 24 × 24 pixel art maker
+- 32 × 32 pixel art maker
+- 40 × 40 pixel art maker
+- 48 × 48 pixel art maker
+- 64 × 64 pixel art maker
+
+### Mandala colouring pages
+
+- 6-fold petal mandala colouring page
+- 7-fold petal mandala colouring page
+- 8-fold petal mandala colouring page
+- 9-fold petal mandala colouring page
+- 10-fold petal mandala colouring page
+- 11-fold petal mandala colouring page
+- 12-fold petal mandala colouring page
+- 13-fold petal mandala colouring page
+- 14-fold petal mandala colouring page
+- 15-fold petal mandala colouring page
+- 16-fold petal mandala colouring page
+- 17-fold petal mandala colouring page
+- 18-fold petal mandala colouring page
+- 19-fold petal mandala colouring page
+- 20-fold petal mandala colouring page
+- 21-fold petal mandala colouring page
+- 22-fold petal mandala colouring page
+- 23-fold petal mandala colouring page
+- 24-fold petal mandala colouring page
+- 6-fold star mandala colouring page
+- 7-fold star mandala colouring page
+- 8-fold star mandala colouring page
+- 9-fold star mandala colouring page
+- 10-fold star mandala colouring page
+- 11-fold star mandala colouring page
+- 12-fold star mandala colouring page
+- 13-fold star mandala colouring page
+- 14-fold star mandala colouring page
+- 15-fold star mandala colouring page
+- 16-fold star mandala colouring page
+- 17-fold star mandala colouring page
+- 18-fold star mandala colouring page
+- 19-fold star mandala colouring page
+- 20-fold star mandala colouring page
+- 21-fold star mandala colouring page
+- 22-fold star mandala colouring page
+- 23-fold star mandala colouring page
+- 24-fold star mandala colouring page
+- 6-fold lace mandala colouring page
+- 7-fold lace mandala colouring page
+- 8-fold lace mandala colouring page
+- 9-fold lace mandala colouring page
+- 10-fold lace mandala colouring page
+- 11-fold lace mandala colouring page
+- 12-fold lace mandala colouring page
+- 13-fold lace mandala colouring page
+- 14-fold lace mandala colouring page
+- 15-fold lace mandala colouring page
+- 16-fold lace mandala colouring page
+- 17-fold lace mandala colouring page
+- 18-fold lace mandala colouring page
+- 19-fold lace mandala colouring page
+- 20-fold lace mandala colouring page
+- 21-fold lace mandala colouring page
+- 22-fold lace mandala colouring page
+- 23-fold lace mandala colouring page
+- 24-fold lace mandala colouring page
+- 6-fold sunburst mandala colouring page
+- 7-fold sunburst mandala colouring page
+- 8-fold sunburst mandala colouring page
+- 9-fold sunburst mandala colouring page
+- 10-fold sunburst mandala colouring page
+- 11-fold sunburst mandala colouring page
+- 12-fold sunburst mandala colouring page
+- 13-fold sunburst mandala colouring page
+- 14-fold sunburst mandala colouring page
+- 15-fold sunburst mandala colouring page
+- 16-fold sunburst mandala colouring page
+- 17-fold sunburst mandala colouring page
+- 18-fold sunburst mandala colouring page
+- 19-fold sunburst mandala colouring page
+- 20-fold sunburst mandala colouring page
+- 21-fold sunburst mandala colouring page
+- 22-fold sunburst mandala colouring page
+- 23-fold sunburst mandala colouring page
+- 24-fold sunburst mandala colouring page
+- 6-fold lotus mandala colouring page
+- 7-fold lotus mandala colouring page
+- 8-fold lotus mandala colouring page
+- 9-fold lotus mandala colouring page
+- 10-fold lotus mandala colouring page
+- 11-fold lotus mandala colouring page
+- 12-fold lotus mandala colouring page
+- 13-fold lotus mandala colouring page
+- 14-fold lotus mandala colouring page
+- 15-fold lotus mandala colouring page
+- 16-fold lotus mandala colouring page
+- 17-fold lotus mandala colouring page
+- 18-fold lotus mandala colouring page
+- 19-fold lotus mandala colouring page
+- 20-fold lotus mandala colouring page
+- 21-fold lotus mandala colouring page
+- 22-fold lotus mandala colouring page
+- 23-fold lotus mandala colouring page
+- 24-fold lotus mandala colouring page
+
+### Named colours
+
+- Alice Blue colour code
+- Antique White colour code
+- Aqua colour code
+- Aquamarine colour code
+- Azure colour code
+- Beige colour code
+- Bisque colour code
+- Black colour code
+- Blanched Almond colour code
+- Blue colour code
+- Blue Violet colour code
+- Brown colour code
+- Burly Wood colour code
+- Cadet Blue colour code
+- Chartreuse colour code
+- Chocolate colour code
+- Coral colour code
+- Cornflower Blue colour code
+- Cornsilk colour code
+- Crimson colour code
+- Dark Blue colour code
+- Dark Cyan colour code
+- Dark Goldenrod colour code
+- Dark Gray colour code
+- Dark Green colour code
+- Dark Khaki colour code
+- Dark Magenta colour code
+- Dark Olive Green colour code
+- Dark Orange colour code
+- Dark Orchid colour code
+- Dark Red colour code
+- Dark Salmon colour code
+- Dark Sea Green colour code
+- Dark Slate Blue colour code
+- Dark Slate Gray colour code
+- Dark Turquoise colour code
+- Dark Violet colour code
+- Deep Pink colour code
+- Deep Sky Blue colour code
+- Dim Gray colour code
+- Dodger Blue colour code
+- Fire Brick colour code
+- Floral White colour code
+- Forest Green colour code
+- Fuchsia colour code
+- Gainsboro colour code
+- Ghost White colour code
+- Gold colour code
+- Goldenrod colour code
+- Gray colour code
+- Green colour code
+- Green Yellow colour code
+- Honeydew colour code
+- Hot Pink colour code
+- Indian Red colour code
+- Indigo colour code
+- Ivory colour code
+- Khaki colour code
+- Lavender colour code
+- Lavender Blush colour code
+- Lawn Green colour code
+- Lemon Chiffon colour code
+- Light Blue colour code
+- Light Coral colour code
+- Light Cyan colour code
+- Light Goldenrod Yellow colour code
+- Light Gray colour code
+- Light Green colour code
+- Light Pink colour code
+- Light Salmon colour code
+- Light Sea Green colour code
+- Light Sky Blue colour code
+- Light Slate Gray colour code
+- Light Steel Blue colour code
+- Light Yellow colour code
+- Lime colour code
+- Lime Green colour code
+- Linen colour code
+- Maroon colour code
+- Medium Aquamarine colour code
+- Medium Blue colour code
+- Medium Orchid colour code
+- Medium Purple colour code
+- Medium Sea Green colour code
+- Medium Slate Blue colour code
+- Medium Spring Green colour code
+- Medium Turquoise colour code
+- Medium Violet Red colour code
+- Midnight Blue colour code
+- Mint Cream colour code
+- Misty Rose colour code
+- Moccasin colour code
+- Navajo White colour code
+- Navy colour code
+- Old Lace colour code
+- Olive colour code
+- Olive Drab colour code
+- Orange colour code
+- Orange Red colour code
+- Orchid colour code
+- Pale Goldenrod colour code
+- Pale Green colour code
+- Pale Turquoise colour code
+- Pale Violet Red colour code
+- Papaya Whip colour code
+- Peach Puff colour code
+- Peru colour code
+- Pink colour code
+- Plum colour code
+- Powder Blue colour code
+- Purple colour code
+- Rebecca Purple colour code
+- Red colour code
+- Rosy Brown colour code
+- Royal Blue colour code
+- Saddle Brown colour code
+- Salmon colour code
+- Sandy Brown colour code
+- Sea Green colour code
+- Seashell colour code
+- Sienna colour code
+- Silver colour code
+- Sky Blue colour code
+- Slate Blue colour code
+- Slate Gray colour code
+- Snow colour code
+- Spring Green colour code
+- Steel Blue colour code
+- Tan colour code
+- Teal colour code
+- Thistle colour code
+- Tomato colour code
+- Turquoise colour code
+- Violet colour code
+- Wheat colour code
+- White colour code
+- White Smoke colour code
+- Yellow colour code
+- Yellow Green colour code
+
+### Web-safe colours
+
+- Colour #000033 code and palette
+- Colour #000066 code and palette
+- Colour #000099 code and palette
+- Colour #0000CC code and palette
+- Colour #003300 code and palette
+- Colour #003333 code and palette
+- Colour #003366 code and palette
+- Colour #003399 code and palette
+- Colour #0033CC code and palette
+- Colour #0033FF code and palette
+- Colour #006600 code and palette
+- Colour #006633 code and palette
+- Colour #006666 code and palette
+- Colour #006699 code and palette
+- Colour #0066CC code and palette
+- Colour #0066FF code and palette
+- Colour #009900 code and palette
+- Colour #009933 code and palette
+- Colour #009966 code and palette
+- Colour #009999 code and palette
+- Colour #0099CC code and palette
+- Colour #0099FF code and palette
+- Colour #00CC00 code and palette
+- Colour #00CC33 code and palette
+- Colour #00CC66 code and palette
+- Colour #00CC99 code and palette
+- Colour #00CCCC code and palette
+- Colour #00CCFF code and palette
+- Colour #00FF33 code and palette
+- Colour #00FF66 code and palette
+- Colour #00FF99 code and palette
+- Colour #00FFCC code and palette
+- Colour #330000 code and palette
+- Colour #330033 code and palette
+- Colour #330066 code and palette
+- Colour #330099 code and palette
+- Colour #3300CC code and palette
+- Colour #3300FF code and palette
+- Colour #333300 code and palette
+- Colour #333333 code and palette
+- Colour #333366 code and palette
+- Colour #333399 code and palette
+- Colour #3333CC code and palette
+- Colour #3333FF code and palette
+- Colour #336600 code and palette
+- Colour #336633 code and palette
+- Colour #336666 code and palette
+- Colour #336699 code and palette
+- Colour #3366CC code and palette
+- Colour #3366FF code and palette
+- Colour #339900 code and palette
+- Colour #339933 code and palette
+- Colour #339966 code and palette
+- Colour #339999 code and palette
+- Colour #3399CC code and palette
+- Colour #3399FF code and palette
+- Colour #33CC00 code and palette
+- Colour #33CC33 code and palette
+- Colour #33CC66 code and palette
+- Colour #33CC99 code and palette
+- Colour #33CCCC code and palette
+- Colour #33CCFF code and palette
+- Colour #33FF00 code and palette
+- Colour #33FF33 code and palette
+- Colour #33FF66 code and palette
+- Colour #33FF99 code and palette
+- Colour #33FFCC code and palette
+- Colour #33FFFF code and palette
+- Colour #660000 code and palette
+- Colour #660033 code and palette
+- Colour #660066 code and palette
+- Colour #660099 code and palette
+- Colour #6600CC code and palette
+- Colour #6600FF code and palette
+- Colour #663300 code and palette
+- Colour #663333 code and palette
+- Colour #663366 code and palette
+- Colour #6633CC code and palette
+- Colour #6633FF code and palette
+- Colour #666600 code and palette
+- Colour #666633 code and palette
+- Colour #666666 code and palette
+- Colour #666699 code and palette
+- Colour #6666CC code and palette
+- Colour #6666FF code and palette
+- Colour #669900 code and palette
+- Colour #669933 code and palette
+- Colour #669966 code and palette
+- Colour #669999 code and palette
+- Colour #6699CC code and palette
+- Colour #6699FF code and palette
+- Colour #66CC00 code and palette
+- Colour #66CC33 code and palette
+- Colour #66CC66 code and palette
+- Colour #66CC99 code and palette
+- Colour #66CCCC code and palette
+- Colour #66CCFF code and palette
+- Colour #66FF00 code and palette
+- Colour #66FF33 code and palette
+- Colour #66FF66 code and palette
+- Colour #66FF99 code and palette
+- Colour #66FFCC code and palette
+- Colour #66FFFF code and palette
+- Colour #990000 code and palette
+- Colour #990033 code and palette
+- Colour #990066 code and palette
+- Colour #990099 code and palette
+- Colour #9900CC code and palette
+- Colour #9900FF code and palette
+- Colour #993300 code and palette
+- Colour #993333 code and palette
+- Colour #993366 code and palette
+- Colour #993399 code and palette
+- Colour #9933CC code and palette
+- Colour #9933FF code and palette
+- Colour #996600 code and palette
+- Colour #996633 code and palette
+- Colour #996666 code and palette
+- Colour #996699 code and palette
+- Colour #9966CC code and palette
+- Colour #9966FF code and palette
+- Colour #999900 code and palette
+- Colour #999933 code and palette
+- Colour #999966 code and palette
+- Colour #999999 code and palette
+- Colour #9999CC code and palette
+- Colour #9999FF code and palette
+- Colour #99CC00 code and palette
+- Colour #99CC33 code and palette
+- Colour #99CC66 code and palette
+- Colour #99CC99 code and palette
+- Colour #99CCCC code and palette
+- Colour #99CCFF code and palette
+- Colour #99FF00 code and palette
+- Colour #99FF33 code and palette
+- Colour #99FF66 code and palette
+- Colour #99FF99 code and palette
+- Colour #99FFCC code and palette
+- Colour #99FFFF code and palette
+- Colour #CC0000 code and palette
+- Colour #CC0033 code and palette
+- Colour #CC0066 code and palette
+- Colour #CC0099 code and palette
+- Colour #CC00CC code and palette
+- Colour #CC00FF code and palette
+- Colour #CC3300 code and palette
+- Colour #CC3333 code and palette
+- Colour #CC3366 code and palette
+- Colour #CC3399 code and palette
+- Colour #CC33CC code and palette
+- Colour #CC33FF code and palette
+- Colour #CC6600 code and palette
+- Colour #CC6633 code and palette
+- Colour #CC6666 code and palette
+- Colour #CC6699 code and palette
+- Colour #CC66CC code and palette
+- Colour #CC66FF code and palette
+- Colour #CC9900 code and palette
+- Colour #CC9933 code and palette
+- Colour #CC9966 code and palette
+- Colour #CC9999 code and palette
+- Colour #CC99CC code and palette
+- Colour #CC99FF code and palette
+- Colour #CCCC00 code and palette
+- Colour #CCCC33 code and palette
+- Colour #CCCC66 code and palette
+- Colour #CCCC99 code and palette
+- Colour #CCCCCC code and palette
+- Colour #CCCCFF code and palette
+- Colour #CCFF00 code and palette
+- Colour #CCFF33 code and palette
+- Colour #CCFF66 code and palette
+- Colour #CCFF99 code and palette
+- Colour #CCFFCC code and palette
+- Colour #CCFFFF code and palette
+- Colour #FF0033 code and palette
+- Colour #FF0066 code and palette
+- Colour #FF0099 code and palette
+- Colour #FF00CC code and palette
+- Colour #FF3300 code and palette
+- Colour #FF3333 code and palette
+- Colour #FF3366 code and palette
+- Colour #FF3399 code and palette
+- Colour #FF33CC code and palette
+- Colour #FF33FF code and palette
+- Colour #FF6600 code and palette
+- Colour #FF6633 code and palette
+- Colour #FF6666 code and palette
+- Colour #FF6699 code and palette
+- Colour #FF66CC code and palette
+- Colour #FF66FF code and palette
+- Colour #FF9900 code and palette
+- Colour #FF9933 code and palette
+- Colour #FF9966 code and palette
+- Colour #FF9999 code and palette
+- Colour #FF99CC code and palette
+- Colour #FF99FF code and palette
+- Colour #FFCC00 code and palette
+- Colour #FFCC33 code and palette
+- Colour #FFCC66 code and palette
+- Colour #FFCC99 code and palette
+- Colour #FFCCCC code and palette
+- Colour #FFCCFF code and palette
+- Colour #FFFF33 code and palette
+- Colour #FFFF66 code and palette
+- Colour #FFFF99 code and palette
+- Colour #FFFFCC code and palette
+
+[↑ Contents](#contents)
+
 <a id="youtube"></a>
 
 ## YouTube tools (133)
@@ -11712,6 +31863,260 @@
 - Tap tempo
 - Tone generator
 - Voice recorder
+
+[↑ Contents](#contents)
+
+<a id="audio-convert"></a>
+
+## Audio converters (230)
+
+### Converters
+
+- MP3 to WAV converter
+- WAV to MP3 converter
+- M4A (AAC) to MP3 converter
+- M4A (AAC) to WAV converter
+- AAC to MP3 converter
+- AAC to WAV converter
+- OGG Vorbis to MP3 converter
+- OGG Vorbis to WAV converter
+- Opus to MP3 converter
+- Opus to WAV converter
+- FLAC to MP3 converter
+- FLAC to WAV converter
+- WebM audio to MP3 converter
+- WebM audio to WAV converter
+- AMR to MP3 converter
+- AMR to WAV converter
+- WMA to MP3 converter
+- WMA to WAV converter
+- AIFF to MP3 converter
+- AIFF to WAV converter
+- CAF to MP3 converter
+- CAF to WAV converter
+- MP4 video (sound only) to MP3 converter
+- MP4 video (sound only) to WAV converter
+- MKV video (sound only) to MP3 converter
+- MKV video (sound only) to WAV converter
+- MOV video (sound only) to MP3 converter
+- MOV video (sound only) to WAV converter
+
+### Converting at a set quality
+
+- MP3 to 64 kbps MP3
+- MP3 to 96 kbps MP3
+- MP3 to 128 kbps MP3
+- MP3 to 160 kbps MP3
+- MP3 to 192 kbps MP3
+- MP3 to 256 kbps MP3
+- MP3 to 320 kbps MP3
+- WAV to 64 kbps MP3
+- WAV to 96 kbps MP3
+- WAV to 128 kbps MP3
+- WAV to 160 kbps MP3
+- WAV to 192 kbps MP3
+- WAV to 256 kbps MP3
+- WAV to 320 kbps MP3
+- M4A (AAC) to 64 kbps MP3
+- M4A (AAC) to 96 kbps MP3
+- M4A (AAC) to 128 kbps MP3
+- M4A (AAC) to 160 kbps MP3
+- M4A (AAC) to 192 kbps MP3
+- M4A (AAC) to 256 kbps MP3
+- M4A (AAC) to 320 kbps MP3
+- AAC to 64 kbps MP3
+- AAC to 96 kbps MP3
+- AAC to 128 kbps MP3
+- AAC to 160 kbps MP3
+- AAC to 192 kbps MP3
+- AAC to 256 kbps MP3
+- AAC to 320 kbps MP3
+- OGG Vorbis to 64 kbps MP3
+- OGG Vorbis to 96 kbps MP3
+- OGG Vorbis to 128 kbps MP3
+- OGG Vorbis to 160 kbps MP3
+- OGG Vorbis to 192 kbps MP3
+- OGG Vorbis to 256 kbps MP3
+- OGG Vorbis to 320 kbps MP3
+- Opus to 64 kbps MP3
+- Opus to 96 kbps MP3
+- Opus to 128 kbps MP3
+- Opus to 160 kbps MP3
+- Opus to 192 kbps MP3
+- Opus to 256 kbps MP3
+- Opus to 320 kbps MP3
+- FLAC to 64 kbps MP3
+- FLAC to 96 kbps MP3
+- FLAC to 128 kbps MP3
+- FLAC to 160 kbps MP3
+- FLAC to 192 kbps MP3
+- FLAC to 256 kbps MP3
+- FLAC to 320 kbps MP3
+- WebM audio to 64 kbps MP3
+- WebM audio to 96 kbps MP3
+- WebM audio to 128 kbps MP3
+- WebM audio to 160 kbps MP3
+- WebM audio to 192 kbps MP3
+- WebM audio to 256 kbps MP3
+- WebM audio to 320 kbps MP3
+- AMR to 64 kbps MP3
+- AMR to 96 kbps MP3
+- AMR to 128 kbps MP3
+- AMR to 160 kbps MP3
+- AMR to 192 kbps MP3
+- AMR to 256 kbps MP3
+- AMR to 320 kbps MP3
+- WMA to 64 kbps MP3
+- WMA to 96 kbps MP3
+- WMA to 128 kbps MP3
+- WMA to 160 kbps MP3
+- WMA to 192 kbps MP3
+- WMA to 256 kbps MP3
+- WMA to 320 kbps MP3
+- AIFF to 64 kbps MP3
+- AIFF to 96 kbps MP3
+- AIFF to 128 kbps MP3
+- AIFF to 160 kbps MP3
+- AIFF to 192 kbps MP3
+- AIFF to 256 kbps MP3
+- AIFF to 320 kbps MP3
+- CAF to 64 kbps MP3
+- CAF to 96 kbps MP3
+- CAF to 128 kbps MP3
+- CAF to 160 kbps MP3
+- CAF to 192 kbps MP3
+- CAF to 256 kbps MP3
+- CAF to 320 kbps MP3
+- MP4 video (sound only) to 64 kbps MP3
+- MP4 video (sound only) to 96 kbps MP3
+- MP4 video (sound only) to 128 kbps MP3
+- MP4 video (sound only) to 160 kbps MP3
+- MP4 video (sound only) to 192 kbps MP3
+- MP4 video (sound only) to 256 kbps MP3
+- MP4 video (sound only) to 320 kbps MP3
+- MKV video (sound only) to 64 kbps MP3
+- MKV video (sound only) to 96 kbps MP3
+- MKV video (sound only) to 128 kbps MP3
+- MKV video (sound only) to 160 kbps MP3
+- MKV video (sound only) to 192 kbps MP3
+- MKV video (sound only) to 256 kbps MP3
+- MKV video (sound only) to 320 kbps MP3
+- MOV video (sound only) to 64 kbps MP3
+- MOV video (sound only) to 96 kbps MP3
+- MOV video (sound only) to 128 kbps MP3
+- MOV video (sound only) to 160 kbps MP3
+- MOV video (sound only) to 192 kbps MP3
+- MOV video (sound only) to 256 kbps MP3
+- MOV video (sound only) to 320 kbps MP3
+
+### MP3 quality
+
+- Convert audio to 64 kbps MP3
+- Convert audio to 96 kbps MP3
+- Convert audio to 128 kbps MP3
+- Convert audio to 160 kbps MP3
+- Convert audio to 192 kbps MP3
+- Convert audio to 256 kbps MP3
+- Convert audio to 320 kbps MP3
+
+### Converting and resampling
+
+- MP3 to 8 kHz WAV
+- MP3 to 16 kHz WAV
+- MP3 to 22.05 kHz WAV
+- MP3 to 44.1 kHz WAV
+- MP3 to 48 kHz WAV
+- WAV to 8 kHz WAV
+- WAV to 16 kHz WAV
+- WAV to 22.05 kHz WAV
+- WAV to 44.1 kHz WAV
+- WAV to 48 kHz WAV
+- M4A (AAC) to 8 kHz WAV
+- M4A (AAC) to 16 kHz WAV
+- M4A (AAC) to 22.05 kHz WAV
+- M4A (AAC) to 44.1 kHz WAV
+- M4A (AAC) to 48 kHz WAV
+- AAC to 8 kHz WAV
+- AAC to 16 kHz WAV
+- AAC to 22.05 kHz WAV
+- AAC to 44.1 kHz WAV
+- AAC to 48 kHz WAV
+- OGG Vorbis to 8 kHz WAV
+- OGG Vorbis to 16 kHz WAV
+- OGG Vorbis to 22.05 kHz WAV
+- OGG Vorbis to 44.1 kHz WAV
+- OGG Vorbis to 48 kHz WAV
+- Opus to 8 kHz WAV
+- Opus to 16 kHz WAV
+- Opus to 22.05 kHz WAV
+- Opus to 44.1 kHz WAV
+- Opus to 48 kHz WAV
+- FLAC to 8 kHz WAV
+- FLAC to 16 kHz WAV
+- FLAC to 22.05 kHz WAV
+- FLAC to 44.1 kHz WAV
+- FLAC to 48 kHz WAV
+- WebM audio to 8 kHz WAV
+- WebM audio to 16 kHz WAV
+- WebM audio to 22.05 kHz WAV
+- WebM audio to 44.1 kHz WAV
+- WebM audio to 48 kHz WAV
+- AMR to 8 kHz WAV
+- AMR to 16 kHz WAV
+- AMR to 22.05 kHz WAV
+- AMR to 44.1 kHz WAV
+- AMR to 48 kHz WAV
+- WMA to 8 kHz WAV
+- WMA to 16 kHz WAV
+- WMA to 22.05 kHz WAV
+- WMA to 44.1 kHz WAV
+- WMA to 48 kHz WAV
+- AIFF to 8 kHz WAV
+- AIFF to 16 kHz WAV
+- AIFF to 22.05 kHz WAV
+- AIFF to 44.1 kHz WAV
+- AIFF to 48 kHz WAV
+- CAF to 8 kHz WAV
+- CAF to 16 kHz WAV
+- CAF to 22.05 kHz WAV
+- CAF to 44.1 kHz WAV
+- CAF to 48 kHz WAV
+- MP4 video (sound only) to 8 kHz WAV
+- MP4 video (sound only) to 16 kHz WAV
+- MP4 video (sound only) to 22.05 kHz WAV
+- MP4 video (sound only) to 44.1 kHz WAV
+- MP4 video (sound only) to 48 kHz WAV
+- MKV video (sound only) to 8 kHz WAV
+- MKV video (sound only) to 16 kHz WAV
+- MKV video (sound only) to 22.05 kHz WAV
+- MKV video (sound only) to 44.1 kHz WAV
+- MKV video (sound only) to 48 kHz WAV
+- MOV video (sound only) to 8 kHz WAV
+- MOV video (sound only) to 16 kHz WAV
+- MOV video (sound only) to 22.05 kHz WAV
+- MOV video (sound only) to 44.1 kHz WAV
+- MOV video (sound only) to 48 kHz WAV
+
+### Sample rate
+
+- Change audio sample rate to 8 kHz
+- Change audio sample rate to 11.025 kHz
+- Change audio sample rate to 16 kHz
+- Change audio sample rate to 22.05 kHz
+- Change audio sample rate to 32 kHz
+- Change audio sample rate to 44.1 kHz
+- Change audio sample rate to 48 kHz
+
+### More sound tools
+
+- Stereo to mono converter
+- Mono to stereo converter
+- Audio volume normaliser
+- Audio volume changer
+- Audio file information
+- Audio file size from bitrate
+- Ringtone maker
+- Audio length for transcription
 
 [↑ Contents](#contents)
 
@@ -12832,5 +33237,108 @@
 - Kua number calculator
 - Vastu room direction checker
 - Vastu score calculator
+
+[↑ Contents](#contents)
+
+<a id="gem-astrology"></a>
+
+## Gemstone astrology (79)
+
+### Stone for each planet
+
+- Ruby for Sun: who should wear it
+- Natural pearl for Moon: who should wear it
+- Red coral for Mars: who should wear it
+- Emerald for Mercury: who should wear it
+- Yellow sapphire for Jupiter: who should wear it
+- Diamond for Venus: who should wear it
+- Blue sapphire for Saturn: who should wear it
+- Hessonite (gomed) for Rahu: who should wear it
+- Cat's eye for Ketu: who should wear it
+
+### How heavy a stone to wear
+
+- Ruby weight in ratti for your body weight
+- Natural pearl weight in ratti for your body weight
+- Red coral weight in ratti for your body weight
+- Emerald weight in ratti for your body weight
+- Yellow sapphire weight in ratti for your body weight
+- Diamond weight in ratti for your body weight
+- Blue sapphire weight in ratti for your body weight
+- Hessonite (gomed) weight in ratti for your body weight
+- Cat's eye weight in ratti for your body weight
+
+### Stone for each sign
+
+- Lucky gemstone for Aries
+- Lucky gemstone for Taurus
+- Lucky gemstone for Gemini
+- Lucky gemstone for Cancer
+- Lucky gemstone for Leo
+- Lucky gemstone for Virgo
+- Lucky gemstone for Libra
+- Lucky gemstone for Scorpio
+- Lucky gemstone for Sagittarius
+- Lucky gemstone for Capricorn
+- Lucky gemstone for Aquarius
+- Lucky gemstone for Pisces
+
+### Stone for each nakshatra
+
+- Gemstone for Ashwini nakshatra
+- Gemstone for Bharani nakshatra
+- Gemstone for Krittika nakshatra
+- Gemstone for Rohini nakshatra
+- Gemstone for Mrigashira nakshatra
+- Gemstone for Ardra nakshatra
+- Gemstone for Punarvasu nakshatra
+- Gemstone for Pushya nakshatra
+- Gemstone for Ashlesha nakshatra
+- Gemstone for Magha nakshatra
+- Gemstone for Purva Phalguni nakshatra
+- Gemstone for Uttara Phalguni nakshatra
+- Gemstone for Hasta nakshatra
+- Gemstone for Chitra nakshatra
+- Gemstone for Swati nakshatra
+- Gemstone for Vishakha nakshatra
+- Gemstone for Anuradha nakshatra
+- Gemstone for Jyeshtha nakshatra
+- Gemstone for Mula nakshatra
+- Gemstone for Purva Ashadha nakshatra
+- Gemstone for Uttara Ashadha nakshatra
+- Gemstone for Shravana nakshatra
+- Gemstone for Dhanishta nakshatra
+- Gemstone for Shatabhisha nakshatra
+- Gemstone for Purva Bhadrapada nakshatra
+- Gemstone for Uttara Bhadrapada nakshatra
+- Gemstone for Revati nakshatra
+
+### Birthstone by month
+
+- January birthstone
+- February birthstone
+- March birthstone
+- April birthstone
+- May birthstone
+- June birthstone
+- July birthstone
+- August birthstone
+- September birthstone
+- October birthstone
+- November birthstone
+- December birthstone
+
+### Wearing a stone
+
+- Which finger for a gemstone
+- Day and time to wear a new stone
+- Metal for your gemstone
+- Gemstone substitute finder
+- Gemstones you should not wear together
+- Gemstone cleansing guide
+- Is my gemstone real?
+- Gem certificate reader
+- Gemstone price calculator
+- Gemstone ring metal weight
 
 [↑ Contents](#contents)

@@ -1,0 +1,38 @@
+// Search titles and intros for the kinds of tools made by the kits, and the steps and questions shown on their pages.
+
+export const KIT_CAT_META = `
+gear-drawings | Free spur gear drawings: DXF and SVG by module and teeth | Pick a module and tooth count. Free dimensioned spur gear drawings with DXF and SVG downloads for CAD, CNC and laser work.
+sprocket-drawings | Free sprocket drawings: ANSI and ISO chains, DXF and SVG | Free chain sprocket drawings for ANSI 25 to 80 and ISO 06B to 12B, with pitch and outside diameters and DXF downloads.
+fastener-drawings | Free bolt, screw, nut and washer drawings in DXF | Free dimensioned drawings of metric hex bolts, socket and button head screws, nuts and washers, with DXF and SVG files.
+part-drawings | Free bearing, key, beam and pipe sizes with drawings | Free sizes and drawings of ball bearings, parallel keys, IPE and HE steel beams and schedule 40 and 80 pipes.
+hole-tolerances | Free hole tolerance tables: H7, H8, G7 and more | Free ISO 286 limits for holes from 1 to 500 mm, with the upper and lower size and how each fits a shaft.
+shaft-tolerances | Free shaft tolerance tables: h6, g6, k6 and more | Free ISO 286 limits for shafts from 1 to 500 mm, with the upper and lower size and how each fits a hole.
+electronic-parts | Free resistor, capacitor and inductor code lookup | Free colour bands and printed codes for standard resistors, capacitors and inductors, with SMD markings and tolerance ranges.
+biotech | Free biotech tools: enzymes, buffers, cells and DNA | Free lab tools for restriction sites, buffer recipes, cell seeding, antibiotic stocks, codons and DNA and protein sequences.
+cyber-security | Free cyber security tools: ports, events, headers | Free defensive security reference: network ports, Windows event IDs, CWE and OWASP risks, web headers, subnets and checksums.
+paint | Free online paint, mandala colouring and colour codes | Paint in your browser, draw pixel art, colour mandalas and look up colour codes and palettes. Free, with picture downloads.
+printable-paper | Free printable graph, dot, lined and music paper | Free graph, dot, lined, isometric, hex, Cornell and music paper in A3, A4, A5, Letter and Legal, to print or save as PDF.
+worksheets | Free printable worksheets: maths and writing practice | Free worksheets for times tables, sums, fractions, percentages, algebra and letter tracing, with answer keys to print.
+printable-calendars | Free printable calendars: monthly and yearly | Free calendar pages for every month from 2024 to 2060. Start on Sunday or Monday, add notes, then print or save as PDF.
+templates | Free templates: letters, forms and checklists | Free fill-in templates for job, business, bank, rent, school and family letters, forms and checklists. Copy, save or print.
+generators | Free generators: random picks, test data and barcodes | Free random pickers, made-up test data, seamless background patterns and EAN and UPC barcode images.
+`;
+
+export const KIT_CAT_SEO = Object.fromEntries(KIT_CAT_META.trim().split("\n").map((l) => { const [id, title, description] = l.split(" | "); return [id, { title: title.replace(/^Free (\w)/, (_, c) => c.toUpperCase()), intro: description.replace(/\bFree (\w)/g, (_, c) => c.toUpperCase()).replace(/,? free\b/gi, "") }]; }));
+
+const drawing = [["Check the sizes and the drawing.", "Change the bore or length if your part needs it.", "Download the DXF for CAD, or the SVG or PNG for documents."], [["What is in the DXF file?", "The outline, hidden and centre lines at full size in millimetres, on separate layers."], ["Can I rely on the sizes for making parts?", "They follow the usual standard sizes. Check anything critical against the current standard or your supplier."]]];
+const fitText = [["Read the upper and lower limits.", "Change the size if you need another one.", "Choose the mating part to see the kind of fit."], [["What do H7 and g6 mean?", "The letter says where the tolerance zone sits against the nominal size, and the number says how wide it is. Capitals are holes and small letters are shafts."], ["At what temperature do the limits apply?", "ISO sizes are given for 20 °C."]]];
+const printing = [["Choose your options.", "Check the preview.", "Press Print, and pick Save as PDF if you want a file."], [["How do I get a PDF?", "In the print window choose Save as PDF as the printer."], ["Can I print as many copies as I like?", "Yes, for home, class or office use."]]];
+const look = [["Read the values on the page.", "Change any option that applies to your part.", "Note or copy what you need."], [["Are these standard values?", "Yes, they follow the usual preferred values and markings."], ["My part is marked differently. Why?", "Some makers use their own marks. Check the data sheet of the part."]]];
+const lab = [["Enter your amounts or paste your sequence.", "Read the result.", "Copy it into your lab notes."], [["Can I use this for patient or clinical work?", "No. It is for study and research planning; follow your validated protocol."], ["Where do the values come from?", "From standard laboratory references. Strains, suppliers and protocols can differ."]]];
+const secure = [["Read what it is and why it matters.", "Copy the command or setting you need.", "Try it on a system you are allowed to manage, then check the result."], [["Is this for defence?", "Yes. It helps you find, check and close weak points on your own systems."], ["Will a setting here break something?", "It can, so test a change before putting it on a live system."]]];
+const draw = [["Pick a colour and a tool.", "Draw or tap to fill.", "Save your picture or print it."], [["Does it work with a finger or pen?", "Yes, it works with touch, pen and mouse."], ["Will my picture stay if I close the page?", "No, so save it before you leave."]]];
+const make = [["Set how many or which options you want.", "Press the button.", "Copy or download the result."], [["Are the results really random?", "They come from the secure random source of your browser."], ["Can I use the results in my own work?", "Yes. Check that they suit your purpose first."]]];
+const share = [["On the first computer choose the folder and press Get code.", "On the second computer open this page, choose Get a folder and type the code.", "Pick the files and save them to a folder or as a ZIP."], [["Do both computers need the same network?", "Yes. They must be on the same Wi-Fi or wired network. Guest and office networks may block it."], ["How large can the folder be?", "Saving to a folder in Chrome or Edge has no set size limit. A ZIP download is held in memory, so keep it under 1 GB."], ["Do I need the internet?", "Yes for the 6-digit code. The files themselves go over your local network."]]];
+
+const KINDS = { folder: share, drawing, fit: fitText, resistor: look, capacitor: look, inductor: look, enzyme: lab, recipe: lab, vessel: lab, antibiotic: lab, codon: lab, amino: lab, sequence: lab, port: secure, event: secure, cwe: secure, owasp: secure, header: secure, cidr: secure, password: make, checksum: secure, paint: draw, pixel: draw, mandala: draw, colour: look, paper: printing, worksheet: printing, tracing: printing, calendar: printing, template: [["Fill in the blanks.", "Read through the preview.", "Copy it, download it for Word, or print it."], [["Can I change the wording?", "Yes. Download it for Word or copy the text and edit it as you like."], ["Is it legal advice?", "No. It is a starting point; rules differ between places."]]], pick: make, fake: make, pattern: make, barcode: make };
+
+export function kitSeo(t) {
+  const [steps, faq] = KINDS[t.kit];
+  return { title: t.name, steps: [`Open ${t.name}. ${steps[0]}`, steps[1], steps[2]], faq };
+}

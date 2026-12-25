@@ -34,6 +34,8 @@ import { CREATOR_SEO } from "./tools-creator.js";
 import { SEO_TOOLS_TEXT } from "./tools-seo.js";
 import { WEB_CAT_SEO, WEB_TOOLS_TEXT } from "./tools-sites.js";
 import { homeMeta } from "./titles.js";
+import { KIT_CAT_SEO, kitSeo } from "./kits.js";
+import { KIT_CAT_SEO2, kitSeo2 } from "./kits2.js";
 
 export { QT_ORIGIN };
 export const QT_NAME = "QubitTools";
@@ -52,6 +54,8 @@ export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
 // Category pages: the heading (up to the colon) and the short intro shown under it. Search titles are in titles.js.
 export const CAT_SEO = {
   ...WEB_CAT_SEO,
+  ...KIT_CAT_SEO,
+  ...KIT_CAT_SEO2,
   "land-units": { title: "Land units: bigha, acre, katha, kanal and guntha by state", intro: "A bigha in Bihar is three times a bigha in Himachal Pradesh. Choose your state and convert bigha, biswa, katha, kanal, marla, guntha, cent and acre, measure an uneven plot, divide land into shares, or read British and American deeds." },
   "virtual-lab": { title: "Virtual lab: physics, chemistry and biology experiments online", intro: "Do the whole practical on screen. Choose your apparatus, carry out each step, read the instruments yourself, work out the result, answer viva questions and print your report." },
   moon: { title: "Moon tools: phase, moonrise, eclipses, photography and simulators", intro: "See the Moon's phase for any date, find moonrise where you live, plan a photograph, work out your weight up there, track eclipses and play with animated simulators. Positions are worked out in your browser." },
@@ -184,6 +188,7 @@ export function toolSeo(t) {
   const own = TOOL_SEO[t.id];
   if (own) return pressed(t, own);
   if (t.file) return calcSeo(t);
+  if (t.kit) return kitSeo2(t) || kitSeo(t);
   // A second name of an older tool: the same steps and questions under its own name.
   if (t.like && TOOL_SEO[t.like]) return pressed(t, { ...TOOL_SEO[t.like], title: `${t.name} online` });
   return {
@@ -198,7 +203,7 @@ const crumb = (items) => ({
   itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
 
-const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", simulators: "UtilitiesApplication", moon: "EducationalApplication", "land-units": "UtilitiesApplication", "virtual-lab": "EducationalApplication", sfx: "MultimediaApplication", seo: "DeveloperApplication", dsa: "EducationalApplication", "periodic-table": "EducationalApplication", countries: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
+const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", simulators: "UtilitiesApplication", moon: "EducationalApplication", "land-units": "UtilitiesApplication", "virtual-lab": "EducationalApplication", sfx: "MultimediaApplication", seo: "DeveloperApplication", dsa: "EducationalApplication", paint: "MultimediaApplication", biotech: "EducationalApplication", worksheets: "EducationalApplication", "cyber-security": "SecurityApplication", "periodic-table": "EducationalApplication", countries: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
 
 // The site and who runs it are described in full on the home page. Every other page points back to them by @id.
 const SITE_REF = { "@type": "WebSite", "@id": `${QT_ORIGIN}/#website`, name: QT_NAME, url: QT_ORIGIN };

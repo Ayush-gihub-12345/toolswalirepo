@@ -10,4 +10,10 @@ Self-hosted libraries for QubitTools (loaded lazily, only on the tool that needs
 - SheetJS 0.18.12 (Apache-2.0)   xlsx.full.min.js (+ xlsx-LICENSE.txt)   read and write Excel, ODS and CSV files (Excel tools)
 - mammoth 1.13.1 (BSD-2-Clause)   mammoth.browser.min.js (+ mammoth-LICENSE.txt)   read .docx files (Word tools)
 - 7z-wasm 1.2.0 (7-Zip: LGPL + unRAR restriction)   7zz.umd.js, 7zz.wasm (+ 7z-LICENSE.txt), run by our 7z-run.js and 7z-worker.js   7z and RAR tools
+- lamejs 1.2.1 (LGPL-3.0)         lame.min.js (+ lame-LICENSE.txt)   encodes MP3 (the "to MP3" audio converters). Kept as its own
+  unmodified file so it can be replaced, as the LGPL asks.
+- tesseract.js 5.1.1 (Apache-2.0)   tesseract.min.js, tesseract-worker.min.js, tesseract-core-simd-lstm.wasm.js
+  (tesseract.js-core 5.1.1, Apache-2.0) (+ tesseract-LICENSE.txt)   reads text from pictures and PDFs (OCR tools).
+  The library and its engine are served from here; only the trained data for the language chosen is fetched, from the
+  Tesseract project's own store, and the picture itself stays in the browser.
 All work happens in the visitor's browser; files are never uploaded.

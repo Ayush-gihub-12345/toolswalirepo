@@ -115,7 +115,7 @@ export default async function ToolPage({ params }) {
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          {!maintenance.on && <ExampleButton key={t.id} id={t.id} />}
+          {!maintenance.on && !t.kit && <ExampleButton key={t.id} id={t.id} />}
           <FavButtons item={{ kind: "tool", href: `/qubittools/${t.id}`, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
           <CopyLink />
           {!maintenance.on && <ShareResult key={`share-${t.id}`} id={t.id} name={t.name} />}
@@ -123,7 +123,7 @@ export default async function ToolPage({ params }) {
       </header>
 
       {!maintenance.on && <SharedNote key={`shared-${t.id}`} id={t.id} />}
-      <div className="qt-panel mt-6 sm:p-6" data-tool-cat={t.cat}>{maintenance.on ? <Paused text={maintenance.text} /> : <ToolRunner id={t.id} tone={t.tone} file={t.file} like={t.like} start={t.start} />}</div>
+      <div className="qt-panel mt-6 sm:p-6" data-tool-cat={t.cat}>{maintenance.on ? <Paused text={maintenance.text} /> : <ToolRunner id={t.id} tone={t.tone} file={t.file} like={t.like} start={t.start} kit={t.kit} p={t.p} />}</div>
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <section aria-labelledby="faq-h" className="max-w-2xl">

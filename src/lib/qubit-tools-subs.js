@@ -4,6 +4,8 @@
 // A tool that is under no heading goes last, under "More". tests/qubit-more.test.js checks that every id exists.
 import { subsIn } from "./qubit-tools.js";
 import { allToolsIn } from "./qubit-tools-all.js";
+import { KIT_SUBS } from "./qubit-tools-kits.js";
+import { KIT_SUBS2 } from "./qubit-tools-kits2.js";
 
 export const HEADINGS = {
   files: {
@@ -317,8 +319,9 @@ const short = (id) => id.replace(/-(calculator|converter)$/, "");
 
 /** The headings of a category with their tools in A to Z order. A category without headings gives one list with no name. */
 export function headingsIn(cat, off = []) {
-  const tools = allToolsIn(cat).filter((t) => !off.includes(t.id)).sort((a, b) => a.name.localeCompare(b.name, "en"));
-  const rows = HEADINGS[cat] ? Object.entries(HEADINGS[cat]).map(([id, v]) => ({ id, label: [v].flat()[0], ids: [v].flat()[1] || "" })) : subsIn(cat).map((x) => ({ id: x.id, label: x.label, ids: "" }));
+  // Tools made by kits are already in order of size; the rest are listed by name.
+  const tools = allToolsIn(cat).filter((t) => !off.includes(t.id)).sort((a, b) => (a.kit && b.kit ? 0 : a.name.localeCompare(b.name, "en")));
+  const rows = HEADINGS[cat] ? Object.entries(HEADINGS[cat]).map(([id, v]) => ({ id, label: [v].flat()[0], ids: [v].flat()[1] || "" })) : [...subsIn(cat), ...KIT_SUBS.filter((x) => x.cat === cat), ...KIT_SUBS2.filter((x) => x.cat === cat)].map((x) => ({ id: x.id, label: x.label, ids: "" }));
   const left = new Set(tools);
   const groups = rows.map(({ id, label, ids }) => {
     const named = new Set(ids.split(" "));

@@ -7,7 +7,7 @@ import { QUBIT_TOOLS } from "@/lib/qubit-tools.js";
 import { useSite } from "./site-context";
 
 let all = null, loading = null;
-export const loadAllTools = () => (loading ??= import("@/lib/qubit-tools-calc.js").then((m) => (all = [...QUBIT_TOOLS, ...m.CALC_TOOLS])).catch((e) => { loading = null; throw e; }));
+export const loadAllTools = () => (loading ??= Promise.all([import("@/lib/qubit-tools-calc.js"), import("@/lib/qubit-tools-kits.js"), import("@/lib/qubit-tools-kits2.js")]).then(([c, k, k2]) => (all = [...QUBIT_TOOLS, ...c.CALC_TOOLS, ...k.KIT_TOOLS, ...k2.KIT_TOOLS2])).catch((e) => { loading = null; throw e; }));
 
 export function useAllTools(now = false) {
   // The admin pages sit outside the site's provider, so there nothing is left out.
