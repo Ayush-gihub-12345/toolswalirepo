@@ -16,4 +16,6 @@ Self-hosted libraries for QubitTools (loaded lazily, only on the tool that needs
   (tesseract.js-core 5.1.1, Apache-2.0) (+ tesseract-LICENSE.txt)   reads text from pictures and PDFs (OCR tools).
   The library and its engine are served from here; only the trained data for the language chosen is fetched, from the
   Tesseract project's own store, and the picture itself stays in the browser.
+- ag-psd 25.0.0 (MIT)             ag-psd.js (+ ag-psd-LICENSE.txt)   reads Photoshop .psd and .psb files: layers, text and the
+  flattened picture (PSD tools). Layer effects, smart objects and adjustment layers are not re-drawn.
 All work happens in the visitor's browser; files are never uploaded.

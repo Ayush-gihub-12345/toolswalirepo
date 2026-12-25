@@ -244,3 +244,51 @@ describe("Faith and stars", () => {
     for (const d of days) expect(jdnToGreg(d.j).y, d.name).toBe(2027);
   }, 60000);
 });
+
+describe("Photoshop and GIF tools", () => {
+  it("registers a screen and a page for each one", async () => {
+    const { kitTools5 } = await import("@/lib/qubit-tools-kits5.js");
+    const { KIT5_KINDS, KIT_COUNTS5 } = await import("@/lib/qubit-tools-kits-count.js");
+    const { GIF_TOOLS, PSD_TOOLS } = await import("@/lib/qubit-kits/picture.js");
+    const tools = kitTools5();
+    expect(tools).toHaveLength(PSD_TOOLS.length + GIF_TOOLS.length);
+    for (const t of tools) {
+      expect(KIT5_KINDS.includes(t.kit), t.kit).toBe(true);
+      expect(t.name.length, t.id).toBeLessThanOrEqual(62);
+      expect(t.about.length, t.id).toBeGreaterThanOrEqual(45);
+      expect(t.about.length, t.id).toBeLessThanOrEqual(150);
+      expect(t.id, t.name).toMatch(/^[a-z0-9-]+$/);
+      expect(toolSeo(t).faq.length, t.id).toBeGreaterThanOrEqual(2);
+      expect(pageRoute(`/${t.id}`).rewrite, t.id).toBe(`/en/qubittools/${t.id}`);
+    }
+    for (const [cat, n] of Object.entries(KIT_COUNTS5)) expect(n, cat).toBe(tools.filter((t) => t.cat === cat).length);
+    for (const id of ["psd-viewer", "psd-to-png", "psd-layers", "gif-maker", "gif-splitter", "gif-speed"]) expect(tools.some((t) => t.id === id), id).toBe(true);
+  });
+  it("writes a GIF the way the writer expects", async () => {
+    const { gifFile, gifMapper, gifPalette } = await import("@/lib/qubit/gif.js");
+    const w = 6, h = 4;
+    const one = new Uint8ClampedArray(w * h * 4), two = new Uint8ClampedArray(w * h * 4);
+    for (let i = 0; i < one.length; i += 4) { one[i] = 240; one[i + 1] = 80; one[i + 2] = 20; one[i + 3] = 255; two[i + 2] = 200; two[i + 3] = 255; }
+    const palette = gifPalette([one, two], 32);
+    expect(palette.length).toBeGreaterThan(1);
+    const map = gifMapper(palette);
+    const parts = gifFile(w, h, palette, [map(one), map(two)], 10);
+    // The writer hands back the pieces of the file, which is what the screens put into a Blob.
+    expect(Array.isArray(parts)).toBe(true);
+    const bytes = new Uint8Array(parts.reduce((n, p2) => n + p2.length, 0));
+    let at = 0;
+    for (const p2 of parts) { bytes.set(p2, at); at += p2.length; }
+    expect(new TextDecoder().decode(bytes.slice(0, 6))).toBe("GIF89a");
+    expect(bytes[bytes.length - 1]).toBe(0x3b); // the file ends with a trailer
+    expect(bytes.length).toBeGreaterThan(30);
+  });
+  it("names every format in the reference, with something that opens it", async () => {
+    const { FILE_TYPES } = await import("@/lib/qubit-kits/lookup.js");
+    expect(FILE_TYPES.length).toBeGreaterThan(190);
+    // Every format the request listed has a page.
+    for (const ext of "abw djvu doc docm docx dot dotx html hwp hwpx lwp md odt pages pdf rst rtf sdw tex txt wpd wps zabw psd psb gif".split(" ")) {
+      expect(FILE_TYPES.some((f) => f.ext === ext), ext).toBe(true);
+    }
+    expect(new Set(FILE_TYPES.map((f) => f.ext)).size).toBe(FILE_TYPES.length);
+  });
+});

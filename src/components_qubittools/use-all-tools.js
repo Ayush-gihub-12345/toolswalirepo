@@ -7,7 +7,7 @@ import { QUBIT_TOOLS } from "@/lib/qubit-tools.js";
 import { useSite } from "./site-context";
 
 let all = null, loading = null;
-export const loadAllTools = () => (loading ??= Promise.all([import("@/lib/qubit-tools-calc.js"), import("@/lib/qubit-tools-kits.js"), import("@/lib/qubit-tools-kits2.js"), import("@/lib/qubit-tools-kits3.js"), import("@/lib/qubit-tools-kits4.js")]).then(([c, k, k2, k3, k4]) => (all = [...QUBIT_TOOLS, ...c.CALC_TOOLS, ...k.kitTools(), ...k2.kitTools2(), ...k3.kitTools3(), ...k4.kitTools4()])).catch((e) => { loading = null; throw e; }));
+export const loadAllTools = () => (loading ??= Promise.all([import("@/lib/qubit-tools-calc.js"), import("@/lib/qubit-tools-kits.js"), import("@/lib/qubit-tools-kits2.js"), import("@/lib/qubit-tools-kits3.js"), import("@/lib/qubit-tools-kits4.js"), import("@/lib/qubit-tools-kits5.js")]).then(([c, k, k2, k3, k4, k5]) => (all = [...QUBIT_TOOLS, ...c.CALC_TOOLS, ...k.kitTools(), ...k2.kitTools2(), ...k3.kitTools3(), ...k4.kitTools4(), ...k5.kitTools5()])).catch((e) => { loading = null; throw e; }));
 
 export function useAllTools(now = false) {
   // The admin pages sit outside the site's provider, so there nothing is left out.

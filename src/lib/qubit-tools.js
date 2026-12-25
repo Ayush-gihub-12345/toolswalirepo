@@ -19,6 +19,7 @@ import { KIT_CATEGORIES } from "./qubit-tools-kit-cats.js";
 import { KIT_CATEGORIES2 } from "./qubit-tools-kit-cats2.js";
 import { KIT_CATEGORIES3 } from "./qubit-tools-kit-cats3.js";
 import { KIT_CATEGORIES4 } from "./qubit-tools-kit-cats4.js";
+import { KIT_CATEGORIES5 } from "./qubit-tools-kit-cats5.js";
 
 export const TOOL_CATEGORIES = [
   { id: "pdf", label: "PDF", about: "Merge, split, compress and edit PDFs" },
@@ -142,6 +143,7 @@ export const TOOL_CATEGORIES = [
   ...KIT_CATEGORIES2,
   ...KIT_CATEGORIES3,
   ...KIT_CATEGORIES4,
+  ...KIT_CATEGORIES5,
 ];
 
 // A group inside one kind of tool. Its tools carry `sub: "<id>"`, and the kind's page shows each group under its own heading.

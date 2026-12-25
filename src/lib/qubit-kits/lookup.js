@@ -129,6 +129,74 @@ rproj|An RStudio project|RStudio|Other|
 sav|A saved game, or SPSS data|The game, or SPSS|Other|
 crdownload|A part-finished Chrome download|Nothing: let Chrome finish it|Other|
 part|A part-finished download|Nothing: let the downloader finish|Other|
+abw|An AbiWord document|AbiWord, LibreOffice|Document|Convert it with LibreOffice; browsers cannot read it
+zabw|A compressed AbiWord document|AbiWord|Document|As for .abw
+djvu|A scanned document, smaller than PDF for text pages|DjVuLibre, some readers|Document|Convert to PDF with a desktop tool
+hwp|A Hangul Word Processor document, used in Korea|Hancom Office, LibreOffice (partly)|Document|Needs Hancom or LibreOffice
+hwpx|The newer Hangul format, a ZIP of XML|Hancom Office|Document|As for .hwp
+lwp|A Lotus Word Pro document|LibreOffice (partly)|Document|An old format; convert with LibreOffice
+sdw|A StarOffice Writer document|LibreOffice|Document|The ancestor of .odt
+wpd|A WordPerfect document|WordPerfect, LibreOffice|Document|LibreOffice opens most of them
+wps|A Microsoft Works document|Word (older versions), LibreOffice|Document|Convert with LibreOffice
+pages|An Apple Pages document, a ZIP inside|Pages, iCloud in a browser|Document|Export to Word or PDF from Pages
+dot|An old Word template|Word, LibreOffice|Document|Save as .dotx for the newer format
+dotx|A Word template|Word, LibreOffice|Document|Open it to start a new document from it
+docm|A Word document that can hold macros|Word|Document|Macros can run code: only open ones you trust
+rst|reStructuredText, plain text with simple markup|Any editor, Sphinx|Text|Safe
+tex|A LaTeX document|TeXstudio, Overleaf|Text|Compiled to PDF by a TeX system
+odp|An OpenDocument presentation|LibreOffice Impress, PowerPoint|Presentation|
+ods|An OpenDocument spreadsheet|LibreOffice Calc, Excel|Spreadsheet|
+odg|An OpenDocument drawing|LibreOffice Draw|Design|
+key|An Apple Keynote presentation|Keynote, iCloud in a browser|Presentation|Export to PowerPoint or PDF from Keynote
+numbers|An Apple Numbers spreadsheet|Numbers, iCloud in a browser|Spreadsheet|Export to Excel or CSV from Numbers
+pps|An old PowerPoint slideshow that opens playing|PowerPoint, LibreOffice|Presentation|
+ppsx|A PowerPoint slideshow that opens playing|PowerPoint, LibreOffice|Presentation|
+potx|A PowerPoint template|PowerPoint|Presentation|
+xlsm|An Excel workbook that can hold macros|Excel|Spreadsheet|Macros can run code: only open ones you trust
+xltx|An Excel template|Excel, LibreOffice|Spreadsheet|
+tsv|Tab separated values, plain text in rows|Any spreadsheet or text editor|Spreadsheet|Safe
+fb2|A FictionBook ebook, written as XML|Calibre, FBReader|Ebook|
+lit|An old Microsoft Reader ebook|Calibre (with a plugin)|Ebook|
+pdb|A Palm database, sometimes an ebook|Calibre|Ebook|
+lrf|An old Sony Reader ebook|Calibre|Ebook|
+cbz|A comic book: pictures in a ZIP|Any comic reader, or rename to .zip|Ebook|Safe; it is a ZIP
+cbr|A comic book: pictures in a RAR|Any comic reader|Ebook|As for .cbz
+bz2|A single file compressed with bzip2|7-Zip, tar, Keka|Archive|
+xz|A single file compressed with xz|7-Zip, tar, Keka|Archive|
+zst|A file compressed with Zstandard|7-Zip (newer), zstd|Archive|
+lz4|A file compressed with LZ4, built for speed|lz4, some archivers|Archive|
+cab|A Windows cabinet archive|7-Zip, Windows|Archive|
+arj|An old DOS archive|7-Zip|Archive|
+lha|An old Japanese archive, also .lzh|7-Zip, Keka|Archive|
+wim|A Windows imaging archive|7-Zip, Windows DISM|Archive|
+vhd|A virtual hard disk|7-Zip, Windows, virtual machines|Archive|
+squashfs|A read-only Linux filesystem image|7-Zip, unsquashfs|Archive|
+emf|A Windows metafile drawing|Office, Inkscape|Design|
+wmf|An older Windows metafile drawing|Office, Inkscape|Design|
+cdr|A CorelDRAW drawing|CorelDRAW, Inkscape (partly)|Design|
+afdesign|An Affinity Designer file|Affinity Designer|Design|
+afphoto|An Affinity Photo file|Affinity Photo|Design|
+psb|A very large Photoshop file|Photoshop, Affinity Photo|Design|Read here, the same as .psd
+dds|A texture for games, with mipmaps|GIMP, Paint.NET, game tools|Image|
+tga|An old uncompressed picture format|GIMP, Photoshop, game tools|Image|
+exr|A high dynamic range picture, used in film|Photoshop, Nuke, Blender|Image|
+hdr|A high dynamic range picture|Photoshop, Blender|Image|
+jfif|A JPEG with a different ending|Everything|Image|The same as .jpg
+jp2|A JPEG 2000 picture|Preview on Mac, GIMP|Image|Little browser support
+ico|A Windows icon, often several sizes in one|Browsers, icon editors|Image|
+cur|A Windows cursor|Windows, icon editors|Image|
+woff|A font squeezed for the web|Browsers|Font|
+eot|An old Internet Explorer web font|Internet Explorer only|Font|No longer needed
+pfb|A PostScript Type 1 font|Old print software|Font|Superseded by OpenType
+fon|An old Windows bitmap font|Windows|Font|
+dwt|An AutoCAD drawing template|AutoCAD|CAD|
+dxb|A binary DXF drawing|AutoCAD|CAD|Save as ASCII DXF to open it here
+iges|An engineering 3D model, also .igs|Fusion, SolidWorks, FreeCAD|3D|
+sat|An ACIS solid model|Most CAD software|3D|
+skp|A SketchUp model|SketchUp|3D|
+blend|A Blender file|Blender|3D|
+ply|A 3D scan or point cloud|MeshLab, Blender|3D|
+amf|An additive manufacturing file, XML inside|Slicers, CAD|3D|
 `).map(([ext, what, opens, kind, safety]) => ({ ext, what, opens, kind, safety }));
 
 // A character people search for. character | name | HTML entity | what it is for

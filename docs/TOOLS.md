@@ -2,17 +2,17 @@
 
 # 🧰 QubitTools: all tools
 
-**51,019 tools** in **178 categories**
+**51,045 tools** in **180 categories**
 
 ## Contents
 
 **📁 Files**
 
-[PDF](#pdf) (25) · [Image](#image) (33) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17) · [File types](#file-types) (126) · [Paper sizes](#paper-sizes) (165)
+[PDF](#pdf) (25) · [Image](#image) (33) · [Photoshop (PSD) tools](#psd-tools) (12) · [GIF tools](#gif-tools) (14) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17) · [File types](#file-types) (194) · [Paper sizes](#paper-sizes) (165)
 
 **💰 Money and work**
 
-[Finance](#finance) (605) · [Personal money](#personal-money) (25) · [Small business](#small-business) (36) · [Property investing](#property-investing) (25) · [Land units](#land-units) (108) · [HR and payroll](#hr-and-payroll) (32) · [Insurance](#insurance) (16) · [Trading](#trading) (21) · [Sales tax and VAT](#sales-tax-and-vat) (132) · [Calculators](#calculators) (38) · [Time zones](#time-zones) (155) · [Countdowns](#countdowns) (59) · [Everyday life](#everyday) (273) · [Country tools](#countries) (55) · [Vehicle tools](#vehicles) (62) · [Productivity](#productivity) (32) · [Jewellery](#jewellery) (787) · [Gemstones](#gemstones) (1,980) · [Diamond sizes](#diamond-sizes) (3,637) · [Ring and bangle sizes](#ring-sizes) (751) · [World clock](#city-times) (12,532) · [City time guides](#city-guides) (139) · [Country guides](#country-guides) (741)
+[Finance](#finance) (605) · [Personal money](#personal-money) (25) · [Small business](#small-business) (36) · [Property investing](#property-investing) (25) · [Land units](#land-units) (108) · [HR and payroll](#hr-and-payroll) (32) · [Insurance](#insurance) (16) · [Trading](#trading) (21) · [Sales tax and VAT](#sales-tax-and-vat) (132) · [Calculators](#calculators) (38) · [Time zones](#time-zones) (155) · [Countdowns](#countdowns) (59) · [Everyday life](#everyday) (273) · [Country tools](#countries) (55) · [Vehicle tools](#vehicles) (62) · [Productivity](#productivity) (32) · [Jewellery](#jewellery) (787) · [Gemstones](#gemstones) (1,980) · [Diamond sizes](#diamond-sizes) (3,637) · [Ring and bangle sizes](#ring-sizes) (751) · [World clock](#city-times) (12,464) · [City time guides](#city-guides) (139) · [Country guides](#country-guides) (741)
 
 **🩺 Health and living**
 
@@ -145,6 +145,59 @@
 - Image color palette extractor
 - Image print size and DPI calculator
 - Photo metadata (EXIF) viewer and remover
+
+[↑ Contents](#contents)
+
+<a id="psd-tools"></a>
+
+## Photoshop (PSD) tools (12)
+
+### Opening and checking
+
+- PSD viewer
+- PSD file information
+- PSD resize and export
+- PSD thumbnail maker
+
+### Converting
+
+- PSD to PNG converter
+- PSD to JPG converter
+- PSD to WebP converter
+- PSD to PDF converter
+
+### Taking it apart
+
+- PSD layer extractor
+- PSD layer list
+- PSD text extractor
+- PSD colour palette
+
+[↑ Contents](#contents)
+
+<a id="gif-tools"></a>
+
+## GIF tools (14)
+
+### Making a GIF
+
+- GIF maker from pictures
+- Text GIF maker
+- GIF slideshow maker
+
+### Changing a GIF
+
+- GIF frame splitter
+- GIF reverser
+- GIF speed changer
+- GIF resizer
+- GIF cropper
+- GIF optimiser
+- GIF to PNG converter
+- GIF to JPG converter
+- GIF to WebP converter
+- GIF information
+- GIF loop changer
 
 [↑ Contents](#contents)
 
@@ -2243,7 +2296,7 @@
 
 <a id="file-types"></a>
 
-## File types (126)
+## File types (194)
 
 ### Document files
 
@@ -2252,27 +2305,58 @@
 - What is a .doc file?
 - What is a .rtf file?
 - What is a .odt file?
+- What is a .abw file?
+- What is a .zabw file?
+- What is a .djvu file?
+- What is a .hwp file?
+- What is a .hwpx file?
+- What is a .lwp file?
+- What is a .sdw file?
+- What is a .wpd file?
+- What is a .wps file?
+- What is a .pages file?
+- What is a .dot file?
+- What is a .dotx file?
+- What is a .docm file?
 
 ### Spreadsheet files
 
 - What is a .xlsx file?
 - What is a .xls file?
 - What is a .csv file?
+- What is a .ods file?
+- What is a .numbers file?
+- What is a .xlsm file?
+- What is a .xltx file?
+- What is a .tsv file?
 
 ### Presentation files
 
 - What is a .pptx file?
+- What is a .odp file?
+- What is a .key file?
+- What is a .pps file?
+- What is a .ppsx file?
+- What is a .potx file?
 
 ### Text files
 
 - What is a .txt file?
 - What is a .md file?
+- What is a .rst file?
+- What is a .tex file?
 
 ### Ebook files
 
 - What is a .epub file?
 - What is a .mobi file?
 - What is a .azw3 file?
+- What is a .fb2 file?
+- What is a .lit file?
+- What is a .pdb file?
+- What is a .lrf file?
+- What is a .cbz file?
+- What is a .cbr file?
 
 ### Image files
 
@@ -2287,6 +2371,14 @@
 - What is a .tiff file?
 - What is a .heic file?
 - What is a .raw file?
+- What is a .dds file?
+- What is a .tga file?
+- What is a .exr file?
+- What is a .hdr file?
+- What is a .jfif file?
+- What is a .jp2 file?
+- What is a .ico file?
+- What is a .cur file?
 
 ### Design files
 
@@ -2297,6 +2389,13 @@
 - What is a .xd file?
 - What is a .fig file?
 - What is a .sketch file?
+- What is a .odg file?
+- What is a .emf file?
+- What is a .wmf file?
+- What is a .cdr file?
+- What is a .afdesign file?
+- What is a .afphoto file?
+- What is a .psb file?
 
 ### Audio files
 
@@ -2337,6 +2436,16 @@
 - What is a .tgz file?
 - What is a .iso file?
 - What is a .dmg file?
+- What is a .bz2 file?
+- What is a .xz file?
+- What is a .zst file?
+- What is a .lz4 file?
+- What is a .cab file?
+- What is a .arj file?
+- What is a .lha file?
+- What is a .wim file?
+- What is a .vhd file?
+- What is a .squashfs file?
 
 ### Program files
 
@@ -2416,6 +2525,8 @@
 
 - What is a .dxf file?
 - What is a .dwg file?
+- What is a .dwt file?
+- What is a .dxb file?
 
 ### 3D files
 
@@ -2427,12 +2538,22 @@
 - What is a .step file?
 - What is a .3mf file?
 - What is a .gcode file?
+- What is a .iges file?
+- What is a .sat file?
+- What is a .skp file?
+- What is a .blend file?
+- What is a .ply file?
+- What is a .amf file?
 
 ### Font files
 
 - What is a .ttf file?
 - What is a .otf file?
 - What is a .woff2 file?
+- What is a .woff file?
+- What is a .eot file?
+- What is a .pfb file?
+- What is a .fon file?
 
 [↑ Contents](#contents)
 
@@ -11850,7 +11971,7 @@
 
 <a id="city-times"></a>
 
-## World clock (12,532)
+## World clock (12,464)
 
 ### From cities beginning with N
 
@@ -13912,9 +14033,6 @@
 - Time in Brisbane when it is noon in Cape Town
 - Time in Perth when it is noon in Cape Town
 - Time in Adelaide when it is noon in Cape Town
-- Time in Auckland when it is noon in Cape Town
-- Time in Wellington when it is noon in Cape Town
-- Time in Fiji when it is noon in Cape Town
 
 ### From cities beginning with H
 
@@ -15842,71 +15960,6 @@
 - Time in Auckland when it is noon in Dar es Salaam
 - Time in Wellington when it is noon in Dar es Salaam
 - Time in Fiji when it is noon in Dar es Salaam
-- Time in New York when it is noon in Durban
-- Time in Los Angeles when it is noon in Durban
-- Time in Chicago when it is noon in Durban
-- Time in Houston when it is noon in Durban
-- Time in Phoenix when it is noon in Durban
-- Time in Denver when it is noon in Durban
-- Time in Seattle when it is noon in Durban
-- Time in San Francisco when it is noon in Durban
-- Time in Boston when it is noon in Durban
-- Time in Washington DC when it is noon in Durban
-- Time in Miami when it is noon in Durban
-- Time in Atlanta when it is noon in Durban
-- Time in Dallas when it is noon in Durban
-- Time in Las Vegas when it is noon in Durban
-- Time in Honolulu when it is noon in Durban
-- Time in Anchorage when it is noon in Durban
-- Time in Toronto when it is noon in Durban
-- Time in Vancouver when it is noon in Durban
-- Time in Montreal when it is noon in Durban
-- Time in Calgary when it is noon in Durban
-- Time in Mexico City when it is noon in Durban
-- Time in Guadalajara when it is noon in Durban
-- Time in Bogota when it is noon in Durban
-- Time in Lima when it is noon in Durban
-- Time in Santiago when it is noon in Durban
-- Time in Buenos Aires when it is noon in Durban
-- Time in Sao Paulo when it is noon in Durban
-- Time in Rio de Janeiro when it is noon in Durban
-- Time in Caracas when it is noon in Durban
-- Time in Havana when it is noon in Durban
-- Time in Panama City when it is noon in Durban
-- Time in San Juan when it is noon in Durban
-- Time in London when it is noon in Durban
-- Time in Manchester when it is noon in Durban
-- Time in Dublin when it is noon in Durban
-- Time in Edinburgh when it is noon in Durban
-- Time in Paris when it is noon in Durban
-- Time in Madrid when it is noon in Durban
-- Time in Barcelona when it is noon in Durban
-- Time in Lisbon when it is noon in Durban
-- Time in Berlin when it is noon in Durban
-- Time in Munich when it is noon in Durban
-- Time in Frankfurt when it is noon in Durban
-- Time in Amsterdam when it is noon in Durban
-- Time in Brussels when it is noon in Durban
-- Time in Zurich when it is noon in Durban
-- Time in Geneva when it is noon in Durban
-- Time in Vienna when it is noon in Durban
-- Time in Rome when it is noon in Durban
-- Time in Milan when it is noon in Durban
-- Time in Athens when it is noon in Durban
-- Time in Istanbul when it is noon in Durban
-- Time in Stockholm when it is noon in Durban
-- Time in Oslo when it is noon in Durban
-- Time in Copenhagen when it is noon in Durban
-- Time in Helsinki when it is noon in Durban
-- Time in Reykjavik when it is noon in Durban
-- Time in Warsaw when it is noon in Durban
-- Time in Prague when it is noon in Durban
-- Time in Budapest when it is noon in Durban
-- Time in Bucharest when it is noon in Durban
-- Time in Kyiv when it is noon in Durban
-- Time in Moscow when it is noon in Durban
-- Time in Saint Petersburg when it is noon in Durban
-- Time in Dubai when it is noon in Durban
 
 ### From cities beginning with S
 

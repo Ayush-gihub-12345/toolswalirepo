@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { CALC_COUNTS, CALC_TOTAL } from "@/lib/qubit-tools-count";
-import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, TOOL_TOTAL } from "@/lib/qubit-tools-kits-count";
+import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, TOOL_TOTAL } from "@/lib/qubit-tools-kits-count";
 import "@/components/about/about.css";
 
 import { qtUrl, shareMeta } from "@/lib/qubit-seo";
@@ -23,7 +23,7 @@ export default async function ToolsAbout() {
             {TOOL_CATEGORIES.map(({ id: cat, label, about }) => (
               <tr key={cat}>
                 <th scope="row"><Link href={`/${cat}`} prefetch={false} className="underline">{label}</Link></th>
-                <td className="n">{QUBIT_TOOLS.filter((t) => t.cat === cat).length + (CALC_COUNTS[cat] || 0) + (KIT_COUNTS[cat] || 0) + (KIT_COUNTS2[cat] || 0) + (KIT_COUNTS3[cat] || 0) + (KIT_COUNTS4[cat] || 0)}</td>
+                <td className="n">{QUBIT_TOOLS.filter((t) => t.cat === cat).length + (CALC_COUNTS[cat] || 0) + (KIT_COUNTS[cat] || 0) + (KIT_COUNTS2[cat] || 0) + (KIT_COUNTS3[cat] || 0) + (KIT_COUNTS4[cat] || 0) + (KIT_COUNTS5[cat] || 0)}</td>
                 <td>{about}</td>
               </tr>
             ))}
