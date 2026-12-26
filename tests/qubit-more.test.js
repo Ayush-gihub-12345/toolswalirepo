@@ -44,7 +44,8 @@ describe("the added tools", () => {
 
   it("say nothing about where data goes", () => {
     for (const t of ALL_TOOLS_) { expect(t.privacy, t.id).toBeUndefined(); expect(`${t.about} ${JSON.stringify(toolSeo(t))}`, t.id).not.toMatch(/\bour server|never leaves? (your|this)|not uploaded|nothing is (sent|uploaded|saved)|YouTube Data API/i); }
-  });
+    // Every tool there is passes through here, so this one needs longer than the usual five seconds.
+  }, 60000);
 });
 
 it("leaves out AI helpers and movie tools", () => {

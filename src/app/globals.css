@@ -572,6 +572,32 @@ body:has([role="dialog"][aria-modal="true"]) .to-top { display: none; }
 .player-up { animation: player-up .32s cubic-bezier(.2, .8, .2, 1); }
 .player-in { animation: player-in .24s ease-out; }
 @media (prefers-reduced-motion: reduce) { .player-up, .player-in { animation: none; } }
+/* Radio: the little bars that show which station is playing, and the row it is playing from. */
+@keyframes eq-bar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.eq-bar { transform-origin: bottom; animation: eq-bar .9s ease-in-out infinite; }
+.radio-row[data-on] { background: color-mix(in srgb, var(--tool, #0369a1) 12%, transparent); }
+.radio-row[data-on] .radio-name { color: var(--tool, #0369a1); }
+/* A station as a card: a coloured cover with a play button that comes up on hover or focus. */
+.radio-card { border-radius: 1rem; padding: .35rem; transition: background .2s, transform .15s; }
+.radio-card:hover { background: var(--surface-2); }
+.radio-card[data-on] { background: color-mix(in srgb, var(--tool, #0369a1) 12%, transparent); }
+.radio-card[data-on] .radio-name { color: var(--tool, #0369a1); }
+.radio-cover { position: relative; display: block; width: 100%; aspect-ratio: 1; border: 0; padding: 0; overflow: hidden; border-radius: .85rem; cursor: pointer;
+  box-shadow: 0 10px 24px -14px rgba(10, 20, 30, .6); -webkit-tap-highlight-color: transparent; }
+.radio-cover:active { transform: scale(.985); }
+.radio-go { position: absolute; right: .5rem; bottom: .5rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 999px;
+  color: #fff; background: rgba(12, 18, 28, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(.4rem); transition: opacity .18s, transform .18s; }
+.radio-card:hover .radio-go, .radio-cover:focus-visible .radio-go, .radio-card[data-on] .radio-go { opacity: 1; transform: none; }
+@media (hover: none) { .radio-go { opacity: 1; transform: none; } }
+.radio-star { display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: color .15s, background .15s; }
+.radio-star:hover { background: var(--surface-3); color: var(--fg); }
+.radio-star.is-on { color: #f59e0b; }
+/* The full-screen player. */
+.radio-full { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: var(--surface); }
+.radio-full-glow { position: absolute; inset: -35% -15% auto -15%; height: 60%; filter: blur(120px); opacity: .18; }
+@media (prefers-reduced-motion: reduce) { .radio-cover:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .eq-bar { animation: none; } }
 
 /* Phone bottom bar (MobileTabBar). Frosted pill + filled Feed button; slides off while reading down, back on the way up. */
 .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; display: flex; justify-content: center; align-items: center; gap: .5rem;

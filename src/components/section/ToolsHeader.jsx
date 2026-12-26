@@ -14,7 +14,7 @@ import { useSite } from "@/components_qubittools/site-context";
 import { BrandMark } from "@/components/Logo";
 import { QUBIT_TOOLS, THEMES } from "@/lib/qubit-tools.js";
 import { CALC_COUNTS } from "@/lib/qubit-tools-count.js";
-import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5 } from "@/lib/qubit-tools-kits-count.js";
+import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, KIT_COUNTS6 } from "@/lib/qubit-tools-kits-count.js";
 import { CAT_GROUPS, groupOf } from "@/lib/qubit-tools-groups.js";
 
 // QubitTools' own header: one bar. On a wide screen the groups of tools sit in it and each opens a panel with its kinds
@@ -22,7 +22,7 @@ import { CAT_GROUPS, groupOf } from "@/lib/qubit-tools-groups.js";
 // page; on a wide screen the home page leaves the button out, since its own large search is right there.
 // The background is solid on purpose: a backdrop filter would trap the fixed preferences drawer.
 
-const countIn = (id) => QUBIT_TOOLS.filter((t) => t.cat === id).length + (CALC_COUNTS[id] || 0) + (KIT_COUNTS[id] || 0) + (KIT_COUNTS2[id] || 0) + (KIT_COUNTS3[id] || 0) + (KIT_COUNTS4[id] || 0) + (KIT_COUNTS5[id] || 0);
+const countIn = (id) => QUBIT_TOOLS.filter((t) => t.cat === id).length + (CALC_COUNTS[id] || 0) + (KIT_COUNTS[id] || 0) + (KIT_COUNTS2[id] || 0) + (KIT_COUNTS3[id] || 0) + (KIT_COUNTS4[id] || 0) + (KIT_COUNTS5[id] || 0) + (KIT_COUNTS6[id] || 0);
 
 /** A native modal dialog: the browser keeps the focus inside, closes it on Escape and gives the focus back. */
 function Sheet({ open, onClose, label, className, children }) {

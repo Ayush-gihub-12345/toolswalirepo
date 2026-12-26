@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AUDIO_IN, AUDIO_OUT, BITRATES, SAMPLE_RATES, applyGain, gainTo, mp3Size, peak, resample, toMono, toPcm16, toWav } from "@/lib/qubit-kits/media.js";
+import { encodeMp3 } from "@/lib/qubit/mp3.js";
+import { AUDIO_IN, AUDIO_OUT, BITRATES, SAMPLE_RATES, applyGain, gainTo, mp3Size, peak, resample, toMono, toWav } from "@/lib/qubit-kits/media.js";
 import { formatBytes } from "@/lib/qubit/image-math.js";
 import { trim } from "@/lib/qubit-kits/make.js";
 import { ActionBar, Dropzone, ErrorNote, Field, Panel, ResultCard, Toggle, useJob } from "../kit.jsx";
-import { loadScript } from "../utils.js";
 import { Facts, Num } from "./facts.jsx";
 
 const inOf = (id) => AUDIO_IN.find((x) => x.id === id);
@@ -22,23 +22,6 @@ async function decode(file) {
   } catch {
     throw new Error(`${file.name} could not be read. Your browser may not support this format: try converting it to WAV first, or use a recent Chrome or Edge.`);
   } finally { ctx.close?.(); }
-}
-async function encodeMp3(channels, rate, kbps, onProgress) {
-  await loadScript("/vendor/qubit/lame.min.js");
-  const Lame = window.lamejs;
-  if (!Lame) throw new Error("The MP3 encoder could not be loaded. Check your connection and try again.");
-  const count = Math.min(2, channels.length);
-  const encoder = new Lame.Mp3Encoder(count, rate, kbps);
-  const left = toPcm16(channels[0]), right = count > 1 ? toPcm16(channels[1]) : null;
-  const block = 1152, parts = [];
-  for (let i = 0; i < left.length; i += block) {
-    const piece = count > 1 ? encoder.encodeBuffer(left.subarray(i, i + block), right.subarray(i, i + block)) : encoder.encodeBuffer(left.subarray(i, i + block));
-    if (piece.length) parts.push(new Uint8Array(piece));
-    if (i % (block * 200) === 0) { onProgress?.(i / left.length); await new Promise((r) => setTimeout(r)); }
-  }
-  const last = encoder.flush();
-  if (last.length) parts.push(new Uint8Array(last));
-  return new Blob(parts, { type: "audio/mpeg" });
 }
 
 /** Every "X to MP3 or WAV" page, with the quality options that page is about. */

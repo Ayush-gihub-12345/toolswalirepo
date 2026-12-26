@@ -13,7 +13,7 @@ import { LAND_TOOLS } from "@/lib/qubit-tools-land.js";
 import { NICHE_TOOLS } from "@/lib/qubit-tools-niche.js";
 import { MOON_TOOLS } from "@/lib/qubit-tools-moon.js";
 import { BENCH_TOOLS, VLAB_TOOLS } from "@/lib/qubit-tools-vlab.js";
-import { KIT2_KINDS, KIT3_KINDS, KIT4_KINDS, KIT5_KINDS } from "@/lib/qubit-tools-kits-count.js";
+import { KIT2_KINDS, KIT3_KINDS, KIT4_KINDS, KIT5_KINDS, KIT6_KINDS } from "@/lib/qubit-tools-kits-count.js";
 
 // While a tool's code loads: the rough shape of a tool (a work area and a button) instead of a line of text.
 const Loading = () => (
@@ -520,13 +520,14 @@ const Kit2 = dynamic(() => import("./kit_tools/Kit2Screen.jsx"), { ssr: false, l
 const Kit3 = dynamic(() => import("./kit_tools/Kit3Screen.jsx"), { ssr: false, loading: Loading });
 const Kit4 = dynamic(() => import("./kit_tools/Kit4Screen.jsx"), { ssr: false, loading: Loading });
 const Kit5 = dynamic(() => import("./kit_tools/Kit5Screen.jsx"), { ssr: false, loading: Loading });
+const Kit6 = dynamic(() => import("./kit_tools/Kit6Screen.jsx"), { ssr: false, loading: Loading });
 
 // `like` is the tool this page shares its code with, when it is a second name for one; `start` is what it opens with.
 export default function ToolRunner({ id, tone, file, like, start, kit, p }) {
   const code = file ? id : like || id, Tool = file ? Calc : TOOLS[code] || More;
   return (
     <div style={{ "--tool": tone }}>
-      {kit ? (KIT5_KINDS.includes(kit) ? <Kit5 id={id} kit={kit} p={p} /> : KIT4_KINDS.includes(kit) ? <Kit4 id={id} kit={kit} p={p} /> : KIT3_KINDS.includes(kit) ? <Kit3 id={id} kit={kit} p={p} /> : KIT2_KINDS.includes(kit) ? <Kit2 id={id} kit={kit} p={p} /> : <Kit id={id} kit={kit} p={p} />) : <Tool id={code} file={file} start={start} />}
+      {kit ? (KIT6_KINDS.includes(kit) ? <Kit6 id={id} kit={kit} p={p} /> : KIT5_KINDS.includes(kit) ? <Kit5 id={id} kit={kit} p={p} /> : KIT4_KINDS.includes(kit) ? <Kit4 id={id} kit={kit} p={p} /> : KIT3_KINDS.includes(kit) ? <Kit3 id={id} kit={kit} p={p} /> : KIT2_KINDS.includes(kit) ? <Kit2 id={id} kit={kit} p={p} /> : <Kit id={id} kit={kit} p={p} />) : <Tool id={code} file={file} start={start} />}
     </div>
   );
 }

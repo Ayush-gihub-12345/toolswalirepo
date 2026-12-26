@@ -6,12 +6,13 @@ import { kitTools2 } from "./qubit-tools-kits2.js";
 import { kitTools3 } from "./qubit-tools-kits3.js";
 import { kitTools4 } from "./qubit-tools-kits4.js";
 import { kitTools5 } from "./qubit-tools-kits5.js";
+import { kitTools6 } from "./qubit-tools-kits6.js";
 
 export const MAIN = "https://www.bookqubit.com";
 // Gathered on the first request rather than at startup: tens of thousands of addresses take too long to collect
 // while a Worker is still starting.
 let pages = null;
-const PAGES = () => (pages ??= new Set(["about", "account", "history", "login", ...TOOL_CATEGORIES.map((c) => c.id), ...QUBIT_TOOLS.map((t) => t.id), ...CALC_IDS, ...kitTools().map((t) => t.id), ...kitTools2().map((t) => t.id), ...kitTools3().map((t) => t.id), ...kitTools4().map((t) => t.id), ...kitTools5().map((t) => t.id)]));
+const PAGES = () => (pages ??= new Set(["about", "account", "history", "login", ...TOOL_CATEGORIES.map((c) => c.id), ...QUBIT_TOOLS.map((t) => t.id), ...CALC_IDS, ...kitTools().map((t) => t.id), ...kitTools2().map((t) => t.id), ...kitTools3().map((t) => t.id), ...kitTools4().map((t) => t.id), ...kitTools5().map((t) => t.id), ...kitTools6().map((t) => t.id)]));
 
 /**
  * What to do with a page address: { lang, rewrite?, redirect?, redirectPath? }. Pure, so it is tested without Next.

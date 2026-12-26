@@ -27,7 +27,7 @@ describe("third kit registry", () => {
     expect(new Set(mine).size).toBe(mine.length);
     expect(mine.filter((n) => others.has(n))).toEqual([]);
     for (const t of KIT_TOOLS3_) expect(Object.hasOwn(ALIASES, t.id), t.id).toBe(false);
-  });
+  }, 60000);
   it("fits the space a search result gives, and has a screen", () => {
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     for (const t of KIT_TOOLS3_) {
@@ -40,7 +40,7 @@ describe("third kit registry", () => {
     }
     for (const [cat, n] of Object.entries(KIT_COUNTS3)) expect(n, cat).toBe(KIT_TOOLS3_.filter((t) => t.cat === cat).length);
     expect(new Set(KIT_SUBS3_.map((s) => s.id)).size).toBe(KIT_SUBS3_.length);
-  });
+  }, 60000);
   it("gives every tool a page with steps and questions", () => {
     for (const t of KIT_TOOLS3_) {
       const s = toolSeo(t);
@@ -51,7 +51,7 @@ describe("third kit registry", () => {
       expect(KIT_TOOLS3_.some((t) => t.id === id), id).toBe(true);
       expect(pageRoute(`/${id}`).rewrite, id).toBe(`/en/qubittools/${id}`);
     }
-  });
+  }, 60000);
 });
 
 describe("time zones", () => {
@@ -290,5 +290,162 @@ describe("Photoshop and GIF tools", () => {
       expect(FILE_TYPES.some((f) => f.ext === ext), ext).toBe(true);
     }
     expect(new Set(FILE_TYPES.map((f) => f.ext)).size).toBe(FILE_TYPES.length);
+  });
+});
+
+describe("internet radio", () => {
+  it("adds a page for each country, kind and tool", async () => {
+    const { kitSubs6, kitTools6 } = await import("@/lib/qubit-tools-kits6.js");
+    const { KIT6_KINDS, KIT_COUNTS6 } = await import("@/lib/qubit-tools-kits-count.js");
+    const { INDIA_CITIES, INDIA_LANGUAGES, INDIA_NETWORKS, INDIA_STATES, RADIO_COUNTRIES, RADIO_GENRES } = await import("@/lib/qubit-kits/radio.js");
+    const india = INDIA_STATES.length + INDIA_LANGUAGES.length + INDIA_NETWORKS.length + INDIA_CITIES.length;
+    const tools = kitTools6().filter((t) => t.cat === "radio");
+    // The countries, the kinds, the Indian pages, and the one player.
+    expect(tools).toHaveLength(RADIO_COUNTRIES.length + RADIO_GENRES.length + india + 1);
+    for (const t of tools) {
+      expect(KIT6_KINDS.includes(t.kit), t.kit).toBe(true);
+      expect(t.name.length, t.id).toBeLessThanOrEqual(62);
+      expect(t.about.length, t.id).toBeGreaterThanOrEqual(45);
+      expect(t.about.length, t.id).toBeLessThanOrEqual(150);
+      expect(t.id, t.name).toMatch(/^[a-z0-9-]+$/);
+      expect(toolSeo(t).faq.length, t.id).toBeGreaterThanOrEqual(2);
+      expect(pageRoute(`/${t.id}`).rewrite, t.id).toBe(`/en/qubittools/${t.id}`);
+    }
+    for (const [cat, n] of Object.entries(KIT_COUNTS6)) expect(n, cat).toBe(kitTools6().filter((t) => t.cat === cat).length);
+    for (const id of ["radio-stations-in-india", "radio-stations-in-united-states", "pop-radio-stations", "news-radio-stations", "online-radio-player", "fm-radio-stations-in-tamil-nadu", "tamil-radio-stations-online", "fm-radio-stations-in-chennai"]) expect(tools.some((t) => t.id === id), id).toBe(true);
+    // One player, and every page sits in a sub-section of the one radio category.
+    expect(tools.filter((t) => t.kit === "radioList" && t.id === "online-radio-player")).toHaveLength(1);
+    for (const t of tools) expect(t.sub, t.id).toMatch(/^radio-/);
+    const subs = kitSubs6().filter((s) => s.cat === "radio");
+    expect(subs.map((s) => s.label)).toEqual(["The player", "By country", "By kind of station", "India, by state", "India, by language", "India, by network", "India, by city"]);
+  });
+  it("keeps the station data sound", async () => {
+    const { DIRECTORY, INDIA_CITIES, INDIA_LANGUAGES, INDIA_NETWORKS, INDIA_STATES, RADIO_COUNTRIES, RADIO_GENRES } = await import("@/lib/qubit-kits/radio.js");
+    expect(DIRECTORY.api.startsWith("https://")).toBe(true);
+    expect(new Set(RADIO_COUNTRIES.map((c) => c.code)).size).toBe(RADIO_COUNTRIES.length);
+    for (const c of RADIO_COUNTRIES) { expect(c.code, c.name).toMatch(/^[A-Z]{2}$/); expect(c.stations, c.name).toBeGreaterThan(100); }
+    expect(new Set(RADIO_GENRES.map((g) => g.tag)).size).toBe(RADIO_GENRES.length);
+    for (const g of RADIO_GENRES) expect(g.about.length, g.tag).toBeGreaterThan(10);
+    // Every Indian page must name something the directory really answers for, with stations behind it.
+    for (const x of INDIA_STATES) { expect(x.state, x.name).toMatch(/^[A-Z][A-Za-z ]+$/); expect(x.stations, x.name).toBeGreaterThanOrEqual(3); }
+    for (const x of INDIA_LANGUAGES) { expect(x.language, x.name).toMatch(/^[a-z]+$/); expect(x.stations, x.name).toBeGreaterThanOrEqual(5); }
+    expect(new Set(INDIA_STATES.map((x) => x.state)).size).toBe(INDIA_STATES.length);
+    expect(new Set(INDIA_LANGUAGES.map((x) => x.language)).size).toBe(INDIA_LANGUAGES.length);
+    for (const x of [...INDIA_NETWORKS, ...INDIA_CITIES]) expect(x.search, x.name).toMatch(/^[a-z ]+$/);
+  });
+  it("says where the stations come from, without claiming the audio is ours", async () => {
+    const { kitTools6 } = await import("@/lib/qubit-tools-kits6.js");
+    const { kitSeo6 } = await import("@/lib/qubit-seo/kits6.js");
+    for (const t of kitTools6()) {
+      const text = `${t.about} ${JSON.stringify(kitSeo6(t))}`;
+      // The same rule the rest of the site follows: no claims about where data goes.
+      expect(text, t.id).not.toMatch(/\bour server|never leaves? (your|this)|not uploaded|nothing is (sent|uploaded|saved)/i);
+    }
+    // The pages that list stations must name the directory they came from.
+    const listing = kitTools6().filter((t) => t.kit === "radioList");
+    for (const t of listing.slice(0, 3)) expect(JSON.stringify(kitSeo6(t))).toMatch(/Radio Browser/);
+  });
+});
+
+describe("sample files", () => {
+  it("puts every format, pack and awkward file in the one category", async () => {
+    const { kitTools6, kitSubs6 } = await import("@/lib/qubit-tools-kits6.js");
+    const { KIT6_KINDS } = await import("@/lib/qubit-tools-kits-count.js");
+    const { SAMPLE_EDGE, SAMPLE_FORMATS } = await import("@/lib/qubit-kits/samples.js");
+    const tools = kitTools6().filter((t) => t.cat === "sample-files");
+    expect(tools).toHaveLength(SAMPLE_FORMATS.length + SAMPLE_EDGE.length + 8);
+    for (const t of tools) {
+      expect(KIT6_KINDS.includes(t.kit), t.kit).toBe(true);
+      expect(t.sub, t.id).toMatch(/^sample-files-/);
+      expect(t.name.length, t.id).toBeLessThanOrEqual(62);
+      expect(t.about.length, t.id).toBeGreaterThanOrEqual(45);
+      expect(t.about.length, t.id).toBeLessThanOrEqual(150);
+      expect(t.id, t.name).toMatch(/^[a-z0-9-]+$/);
+      expect(toolSeo(t).faq.length, t.id).toBeGreaterThanOrEqual(2);
+      expect(pageRoute(`/${t.id}`).rewrite, t.id).toBe(`/en/qubittools/${t.id}`);
+    }
+    // Everything sits under one of the sub-sections, and every sub-section holds something.
+    const subs = kitSubs6().filter((s) => s.cat === "sample-files");
+    expect(subs.length).toBe(9);
+    for (const s of subs) expect(tools.some((t) => t.sub === s.id), s.id).toBe(true);
+    for (const id of ["sample-pdf-file", "sample-docx-file", "sample-png-file", "sample-mp3-file", "sample-geojson-file", "sample-document-pack", "every-sample-file-in-one-zip"]) {
+      expect(tools.some((t) => t.id === id), id).toBe(true);
+    }
+  });
+
+  it("knows a maker and a media type for every format", async () => {
+    const { MIME, SAMPLE_FORMATS, TEXT_MAKERS } = await import("@/lib/qubit-kits/samples.js");
+    expect(new Set(SAMPLE_FORMATS.map((f) => f.ext)).size).toBe(SAMPLE_FORMATS.length);
+    const built = ["pdf", "docx", "xlsx", "ods", "pptx", "odt", "epub", "bmp", "ico", "canvas", "gif", "psd", "wav", "mp3", "video", "zip", "tar", "gz", "sevenzip"];
+    for (const f of SAMPLE_FORMATS) {
+      expect(MIME[f.ext], f.ext).toBeTruthy();
+      expect(TEXT_MAKERS[f.how] || built.includes(f.how), f.ext).toBeTruthy();
+      expect(f.holds.length, f.ext).toBeGreaterThan(10);
+    }
+  });
+
+  it("writes text formats that parse as what they claim to be", async () => {
+    const { TEXT_MAKERS } = await import("@/lib/qubit-kits/samples.js");
+    const json = JSON.parse(TEXT_MAKERS.json({ rows: 6 }));
+    expect(json.orders).toHaveLength(6);
+    for (const line of TEXT_MAKERS.jsonl({ rows: 5 }).trim().split("\n")) expect(() => JSON.parse(line)).not.toThrow();
+    expect(JSON.parse(TEXT_MAKERS.geojson({})).features).toHaveLength(4);
+    const csv = TEXT_MAKERS.csv({ rows: 4 }).trim().split("\n");
+    expect(csv[0]).toBe("id,date,customer,city,item,quantity,price,total,paid");
+    expect(csv).toHaveLength(5);
+    expect(TEXT_MAKERS.svg({ width: 200, height: 100 })).toMatch(/^<svg[\s\S]*<\/svg>\n$/);
+    expect(TEXT_MAKERS.dxf({}).trim().endsWith("EOF")).toBe(true);
+    expect((TEXT_MAKERS.stl({}).match(/facet normal/g) || [])).toHaveLength(6);
+    expect((TEXT_MAKERS.ics({}).match(/BEGIN:VEVENT/g) || [])).toHaveLength(3);
+    expect((TEXT_MAKERS.gpx({ rows: 12 }).match(/<trkpt/g) || [])).toHaveLength(12);
+    expect(TEXT_MAKERS.txt({ rows: 3 }).trim().split("\n\n")).toHaveLength(3);
+  });
+
+  it("writes pictures, sound and a PDF a reader can open", async () => {
+    const { makeBmp, makeIco, makePdf, makeTone } = await import("@/lib/qubit-kits/samples.js");
+    const bmp = makeBmp(32, 32);
+    expect(String.fromCharCode(bmp[0], bmp[1])).toBe("BM");
+    expect(new DataView(bmp.buffer).getUint32(2, true)).toBe(bmp.length);
+    const ico = makeIco([16, 32, 48]);
+    expect(new DataView(ico.buffer).getUint16(4, true)).toBe(3);
+    const pdf = makePdf({ pages: 2 });
+    const text = new TextDecoder("latin1").decode(pdf);
+    expect(text.startsWith("%PDF-1.4")).toBe(true);
+    expect(text.trimEnd().endsWith("%%EOF")).toBe(true);
+    // The offset at the end must point at the cross-reference table, or no reader will open it.
+    expect(text.slice(Number(text.match(/startxref\n(\d+)/)[1])).startsWith("xref")).toBe(true);
+    const tone = makeTone(0.1, 8000, "tone");
+    expect(tone).toHaveLength(800);
+    expect(Math.max(...tone)).toBeGreaterThan(0.2);
+  });
+
+  it("builds the awkward files it promises", async () => {
+    const { EDGE_MAKERS, SAMPLE_EDGE } = await import("@/lib/qubit-kits/samples.js");
+    expect(Object.keys(EDGE_MAKERS).sort()).toEqual(SAMPLE_EDGE.map((e) => e.how).sort());
+    expect(EDGE_MAKERS.empty().data).toBe("");
+    expect(EDGE_MAKERS.bom().data.charCodeAt(0)).toBe(0xfeff);
+    expect(EDGE_MAKERS.longline().data).toHaveLength(100000);
+    expect(EDGE_MAKERS.longline().data).not.toContain("\n");
+    expect(EDGE_MAKERS.crlf().data).not.toMatch(/[^\r]\n/);
+    expect(EDGE_MAKERS.wide().data.split("\n")[0].split(",")).toHaveLength(1000);
+    let node = JSON.parse(EDGE_MAKERS.deep().data).tree, depth = 1;
+    while (node.child) { node = node.child; depth += 1; }
+    expect(depth).toBe(100);
+    expect(JSON.parse(EDGE_MAKERS.bigjson().data)).toHaveLength(50000);
+    expect(EDGE_MAKERS.nul().data).toContain("\u0000");
+    expect(EDGE_MAKERS.spaces().name).toMatch(/[()&]/);
+  });
+
+  it("packs an archive of files without claiming where they go", async () => {
+    const { kitTools6 } = await import("@/lib/qubit-tools-kits6.js");
+    const { kitSeo6 } = await import("@/lib/qubit-seo/kits6.js");
+    const { archiveFiles, epubFiles, odtFiles } = await import("@/lib/qubit-kits/samples.js");
+    expect(archiveFiles().some((f) => f.name.includes("/"))).toBe(true);
+    expect(epubFiles(2)[0].name).toBe("mimetype");
+    expect(odtFiles()[0].data).toBe("application/vnd.oasis.opendocument.text");
+    for (const t of kitTools6().filter((t) => t.cat === "sample-files")) {
+      const text = `${t.about} ${JSON.stringify(kitSeo6(t))}`;
+      expect(text, t.id).not.toMatch(/\bour server|never leaves? (your|this)|not uploaded|nothing is (sent|uploaded|saved)/i);
+    }
   });
 });

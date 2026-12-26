@@ -2,13 +2,13 @@
 
 # 🧰 QubitTools: all tools
 
-**51,045 tools** in **180 categories**
+**51,262 tools** in **182 categories**
 
 ## Contents
 
 **📁 Files**
 
-[PDF](#pdf) (25) · [Image](#image) (33) · [Photoshop (PSD) tools](#psd-tools) (12) · [GIF tools](#gif-tools) (14) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17) · [File types](#file-types) (194) · [Paper sizes](#paper-sizes) (165)
+[PDF](#pdf) (25) · [Image](#image) (33) · [Photoshop (PSD) tools](#psd-tools) (12) · [GIF tools](#gif-tools) (14) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17) · [File types](#file-types) (194) · [Paper sizes](#paper-sizes) (165) · [Sample files](#sample-files) (72)
 
 **💰 Money and work**
 
@@ -44,7 +44,7 @@
 
 **🎬 Media and games**
 
-[Paint and colour](#paint) (478) · [YouTube tools](#youtube) (133) · [Gaming](#gaming) (88) · [Audio tools](#audio) (22) · [Audio converters](#audio-convert) (230) · [Sound effects](#sfx) (9) · [Music instruments](#music) (26)
+[Paint and colour](#paint) (478) · [YouTube tools](#youtube) (133) · [Gaming](#gaming) (88) · [Audio tools](#audio) (22) · [Audio converters](#audio-convert) (230) · [Radio](#radio) (145) · [Sound effects](#sfx) (9) · [Music instruments](#music) (26)
 
 **✨ Faith and stars**
 
@@ -2746,6 +2746,111 @@
 - Business card (ISO) paper size
 - Business card (US) paper size
 - Credit card (ID-1) paper size
+
+[↑ Contents](#contents)
+
+<a id="sample-files"></a>
+
+## Sample files (72)
+
+### Documents, sheets and slides
+
+- Sample PDF file
+- Sample DOCX file
+- Sample RTF file
+- Sample TXT file
+- Sample MD file
+- Sample HTML file
+- Sample TEX file
+- Sample ODT file
+- Sample EPUB file
+- Sample XLSX file
+- Sample CSV file
+- Sample TSV file
+- Sample ODS file
+- Sample PPTX file
+
+### Pictures
+
+- Sample PNG file
+- Sample JPG file
+- Sample WEBP file
+- Sample GIF file
+- Sample BMP file
+- Sample ICO file
+- Sample SVG file
+- Sample PSD file
+
+### Sound and video
+
+- Sample WAV file
+- Sample MP3 file
+- Sample WEBM file
+
+### Data and code
+
+- Sample JSON file
+- Sample XML file
+- Sample YAML file
+- Sample TOML file
+- Sample SQL file
+- Sample LOG file
+- Sample JSONL file
+- Sample JS file
+- Sample PY file
+- Sample CSS file
+
+### Archives
+
+- Sample ZIP file
+- Sample TAR file
+- Sample GZ file
+- Sample 7Z file
+
+### Maps, CAD and 3D
+
+- Sample GEOJSON file
+- Sample KML file
+- Sample GPX file
+- Sample WKT file
+- Sample DXF file
+- Sample STL file
+- Sample OBJ file
+- Sample PLY file
+
+### Calendars, contacts and subtitles
+
+- Sample ICS file
+- Sample VCF file
+- Sample SRT file
+- Sample VTT file
+- Sample ENV file
+
+### Packs of files
+
+- Sample document pack
+- Sample picture pack
+- Sample sound and video pack
+- Sample data and code pack
+- Sample archive pack
+- Sample map and model pack
+- Sample calendar and contact pack
+- Every sample file in one ZIP
+
+### Awkward files, to break things with
+
+- Empty file, exactly 0 bytes
+- Test file with a byte order mark
+- Test file in ten writing systems
+- Test file with one very long line
+- Test file with Windows line endings
+- CSV test file with awkward fields
+- CSV test file with a thousand columns
+- Deeply nested JSON test file
+- JSON test file with 50,000 records
+- File name with spaces and symbols
+- Test file with control characters
+- Test file with mixed line endings
 
 [↑ Contents](#contents)
 
@@ -52519,6 +52624,178 @@
 - Audio file size from bitrate
 - Ringtone maker
 - Audio length for transcription
+
+[↑ Contents](#contents)
+
+<a id="radio"></a>
+
+## Radio (145)
+
+### The player
+
+- Online radio player
+
+### By country
+
+- Radio stations in United States
+- Radio stations in Germany
+- Radio stations in France
+- Radio stations in Brazil
+- Radio stations in China
+- Radio stations in United Kingdom
+- Radio stations in Russia
+- Radio stations in Greece
+- Radio stations in Mexico
+- Radio stations in Italy
+- Radio stations in Spain
+- Radio stations in Australia
+- Radio stations in Canada
+- Radio stations in Colombia
+- Radio stations in Netherlands
+- Radio stations in Argentina
+- Radio stations in Poland
+- Radio stations in India
+- Radio stations in Romania
+- Radio stations in Türkiye
+- Radio stations in Chile
+- Radio stations in Switzerland
+- Radio stations in Philippines
+- Radio stations in United Arab Emirates
+- Radio stations in Indonesia
+- Radio stations in Belgium
+- Radio stations in Portugal
+- Radio stations in Peru
+- Radio stations in Bolivarian Republic Of Venezuela
+- Radio stations in Serbia
+- Radio stations in Austria
+- Radio stations in Bulgaria
+- Radio stations in Hungary
+- Radio stations in Uruguay
+- Radio stations in Ukraine
+- Radio stations in Czechia
+- Radio stations in Ecuador
+- Radio stations in Croatia
+- Radio stations in Denmark
+- Radio stations in Sweden
+- Radio stations in South Africa
+- Radio stations in New Zealand
+- Radio stations in Ireland
+- Radio stations in Kuwait
+- Radio stations in Uganda
+- Radio stations in Norway
+- Radio stations in Bosnia And Herzegovina
+- Radio stations in Ghana
+- Radio stations in Israel
+- Radio stations in Taiwan, Republic Of China
+- Radio stations in Latvia
+- Radio stations in Dominican Republic
+- Radio stations in Nepal
+- Radio stations in Finland
+- Radio stations in Slovakia
+- Radio stations in Bolivia
+- Radio stations in Paraguay
+- Radio stations in Thailand
+- Radio stations in Honduras
+- Radio stations in Japan
+- Radio stations in Kenya
+- Radio stations in Slovenia
+- Radio stations in Estonia
+- Radio stations in Lebanon
+
+### By kind of station
+
+- Pop radio stations
+- Rock radio stations
+- News radio stations
+- Talk radio stations
+- Dance radio stations
+- Jazz radio stations
+- Classical radio stations
+- Oldies radio stations
+- Top 40 radio stations
+- Country radio stations
+- Electronic radio stations
+- Chillout radio stations
+- Metal radio stations
+- Hip hop radio stations
+- Reggae radio stations
+- Blues radio stations
+- Folk radio stations
+- Soul radio stations
+- Latin radio stations
+- Indie radio stations
+- 1980s radio stations
+- 1990s radio stations
+- 1970s radio stations
+- 1960s radio stations
+- Christian radio stations
+- Gospel radio stations
+- Bollywood radio stations
+- Devotional radio stations
+- Classic hits radio stations
+- Lounge radio stations
+- Ambient radio stations
+- Sports radio stations
+- Public radio radio stations
+- Community radio radio stations
+
+### India, by state
+
+- FM radio stations in Tamil Nadu
+- FM radio stations in Maharashtra
+- FM radio stations in Andhra Pradesh
+- FM radio stations in Karnataka
+- FM radio stations in Kerala
+- FM radio stations in Rajasthan
+- FM radio stations in Madhya Pradesh
+- FM radio stations in Uttar Pradesh
+- FM radio stations in West Bengal
+- FM radio stations in Delhi
+- FM radio stations in Gujarat
+- FM radio stations in Odisha
+- FM radio stations in Punjab
+- FM radio stations in Telangana
+- FM radio stations in Assam
+- FM radio stations in Jharkhand
+- FM radio stations in Chhattisgarh
+- FM radio stations in Bihar
+- FM radio stations in Jammu and Kashmir
+- FM radio stations in Meghalaya
+- FM radio stations in Uttarakhand
+- FM radio stations in Haryana
+- FM radio stations in Himachal Pradesh
+- FM radio stations in Goa
+- FM radio stations in Nagaland
+- FM radio stations in Tripura
+
+### India, by language
+
+- Hindi radio stations online
+- Tamil radio stations online
+- Malayalam radio stations online
+- English radio stations online
+- Kannada radio stations online
+- Telugu radio stations online
+- Punjabi radio stations online
+- Marathi radio stations online
+- Bengali radio stations online
+- Gujarati radio stations online
+- Bhojpuri radio stations online
+
+### India, by network
+
+- Akashvani (All India Radio) stations online
+- AIR FM Rainbow stations online
+- AIR FM Gold stations online
+- Vividh Bharati stations online
+- Radio Mirchi stations online
+
+### India, by city
+
+- FM radio stations in Chennai
+- FM radio stations in Mumbai
+- FM radio stations in Kolkata
+- FM radio stations in Hyderabad
 
 [↑ Contents](#contents)
 

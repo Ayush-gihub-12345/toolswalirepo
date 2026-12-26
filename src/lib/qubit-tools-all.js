@@ -10,12 +10,13 @@ import { kitTools2 } from "./qubit-tools-kits2.js";
 import { kitTools3 } from "./qubit-tools-kits3.js";
 import { kitTools4 } from "./qubit-tools-kits4.js";
 import { kitTools5 } from "./qubit-tools-kits5.js";
+import { kitTools6 } from "./qubit-tools-kits6.js";
 import { ALIASES } from "./qubit-tools-alias.js";
 
 let all = null, byId = null, byCat = null;
 /** Every tool there is. */
 export function allTools() {
-  return (all ??= [...QUBIT_TOOLS, ...CALC_TOOLS, ...kitTools(), ...kitTools2(), ...kitTools3(), ...kitTools4(), ...kitTools5()]);
+  return (all ??= [...QUBIT_TOOLS, ...CALC_TOOLS, ...kitTools(), ...kitTools2(), ...kitTools3(), ...kitTools4(), ...kitTools5(), ...kitTools6()]);
 }
 const index = () => (byId ??= new Map(allTools().map((t) => [t.id, t])));
 export const anyTool = (id) => index().get(id) || null;
