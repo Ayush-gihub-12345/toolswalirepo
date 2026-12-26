@@ -34,7 +34,8 @@ export const HEADINGS = {
   },
   pdf: {
     pages: ["Pages", "merge-pdf split-pdf remove-pages rotate-pdf reverse-pdf-pages reorder-pdf-pages insert-blank-pages-pdf crop-pdf pdf-page-size-resizer pdf-pages-per-sheet"],
-    turn: ["Convert", "jpg-to-pdf pdf-to-jpg pdf-to-text"],
+    turn: ["Convert", "pdf-to-word pdf-to-excel pdf-to-powerpoint jpg-to-pdf pdf-to-jpg pdf-to-text html-to-pdf"],
+    lock: ["Sign, lock and repair", "sign-pdf protect-pdf unlock-pdf repair-pdf"],
     edit: ["Edit and mark", "pdf-editor number-pages watermark-pdf pdf-header-footer redact-pdf flatten-pdf-forms grayscale-pdf pdf-brightness-contrast compress-pdf"],
     look: ["Check and compare", "compare-pdf pdf-word-counter pdf-metadata-editor"],
   },

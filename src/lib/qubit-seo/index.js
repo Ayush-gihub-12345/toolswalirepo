@@ -1,6 +1,9 @@
 // Search and sharing details for QubitTools: the live address, page titles, category intros, each tool's steps and
 // questions, and the structured data (schema.org JSON-LD) that tells search engines what a page is.
 // Everything here is also shown on the page. The titles and lines made for search results are in titles.js.
+import { RADIO_SEO } from "./tools-radio.js";
+import { SAMPLE_SEO } from "./tools-samples.js";
+import { PDF_MORE_SEO } from "./tools-pdf.js";
 import { isCalculator } from "../qubit/loader-scene.js";
 import { verbOf } from "../qubit/verb.js";
 import { TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
@@ -38,9 +41,9 @@ export const QT_NAME = "QubitTools";
 export const QT_ICONS = "/icons/qubittools";
 export const QT_OG_IMAGE = `${QT_ORIGIN}/icons/qubittools/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
-export const CONTENT_UPDATED = "2026-12-24";
+export const CONTENT_UPDATED = "2026-12-26";
 
-const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT, ...WEB_TOOLS_TEXT };
+const TOOL_SEO = { ...RADIO_SEO, ...SAMPLE_SEO, ...PDF_MORE_SEO, ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT, ...WEB_TOOLS_TEXT };
 
 // Every page's main address is the English one: the other language copies show the same English text.
 export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
@@ -49,6 +52,8 @@ export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
 export const CAT_SEO = {
   ...WEB_CAT_SEO,
   simulators: { title: "Simulators: random walks, orbits, pendulums, investing futures and CPU scheduling", intro: "Run a made-up world and watch what happens. Let random walkers drift, throw darts to find pi, run Conway's Game of Life, swing a pendulum, launch a planet, try thousands of futures for your savings, and see how a CPU, memory and a disk handle their work." },
+  "sample-files": { title: "Sample files: download test files of every format", intro: "Need a PDF, a video or a thousand rows of CSV to test with? Pick a format, download a file or copy its link. For many formats you can also make a file of the exact size you need." },
+  "online-radio": { title: "Online radio: Indian FM and Akashvani stations live", intro: "Listen to Indian radio on your phone or computer: All India Radio, Vividh Bharati, FM Gold, FM Rainbow, private FM, news, devotional and community stations. Choose a language, a state or a town and press Play." },
   pdf: { title: "PDF tools: merge, split, compress and convert PDFs online", intro: "Join PDFs, pull out pages, shrink files to email, add page numbers or a watermark, and turn pages into pictures and back." },
   image: { title: "Image tools: compress, resize and convert JPG, PNG and WebP", intro: "Make pictures smaller without changing how they look, set exact sizes, switch formats, turn or mirror photos, make photo collages and create favicons." },
   seo: { title: "SEO tools: page checker, schema, sitemaps and previews", intro: "Check any page for the things search engines read first, follow redirects, test robots.txt and find broken links. Then write the title, structured data, sitemap and tags, and sort your keywords." },
@@ -191,7 +196,7 @@ const crumb = (items) => ({
   itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
 });
 
-const KIND = { calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", simulators: "UtilitiesApplication", sfx: "MultimediaApplication", seo: "DeveloperApplication", dsa: "EducationalApplication", "periodic-table": "EducationalApplication", countries: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
+const KIND = { "online-radio": "MultimediaApplication", "sample-files": "DeveloperApplication", calculators: "UtilitiesApplication", conversion: "UtilitiesApplication", music: "MultimediaApplication", audio: "MultimediaApplication", sleep: "MultimediaApplication", network: "UtilitiesApplication", code: "DeveloperApplication", css: "DeveloperApplication", utility: "DeveloperApplication", automation: "DeveloperApplication", data: "DeveloperApplication", statistics: "UtilitiesApplication", simulators: "UtilitiesApplication", sfx: "MultimediaApplication", seo: "DeveloperApplication", dsa: "EducationalApplication", "periodic-table": "EducationalApplication", countries: "UtilitiesApplication", csv: "DeveloperApplication", video: "MultimediaApplication", finance: "FinanceApplication", health: "HealthApplication", math: "EducationalApplication", education: "EducationalApplication", youtube: "MultimediaApplication", gaming: "GameApplication", developer: "DeveloperApplication" };
 
 // The site and who runs it are described in full on the home page. Every other page points back to them by @id.
 const SITE_REF = { "@type": "WebSite", "@id": `${QT_ORIGIN}/#website`, name: QT_NAME, url: QT_ORIGIN };

@@ -1,4 +1,4 @@
-import { ALIASES } from "./qubit-tools-alias.js";
+import { ALIASES } from "./qubit-tools-names.js";
 import { CALC_IDS } from "./qubit-tools-ids.js";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "./qubit-tools.js";
 

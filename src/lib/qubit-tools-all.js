@@ -2,7 +2,7 @@
 // it is needed (see components_qubittools/use-all-tools.js). Browser code that needs only the main tools uses qubit-tools.js.
 import { QUBIT_TOOLS } from "./qubit-tools.js";
 import { CALC_TOOLS } from "./qubit-tools-calc.js";
-import { ALIASES } from "./qubit-tools-alias.js";
+import { ALIASES } from "./qubit-tools-names.js";
 
 export const ALL_TOOLS = [...QUBIT_TOOLS, ...CALC_TOOLS];
 const BY_ID = new Map(ALL_TOOLS.map((t) => [t.id, t]));

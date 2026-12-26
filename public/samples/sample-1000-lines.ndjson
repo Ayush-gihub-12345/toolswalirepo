@@ -1,0 +1,1000 @@
+{"order": 1, "date": "2025-08-15", "customer": "Quinn Tanaka", "town": "Leeds", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 2, "date": "2025-08-21", "customer": "Tara Fischer", "town": "Osaka", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 3, "date": "2025-03-03", "customer": "Rosa Baker", "town": "Lyon", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 4, "date": "2025-11-24", "customer": "Tara Fischer", "town": "Lyon", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 5, "date": "2025-02-02", "customer": "Ben Gupta", "town": "Leeds", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 6, "date": "2025-06-15", "customer": "Sami Gupta", "town": "Nairobi", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 7, "date": "2025-08-01", "customer": "Chitra Okafor", "town": "Quito", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 8, "date": "2025-02-23", "customer": "Ivan Khan", "town": "Leeds", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 9, "date": "2025-02-19", "customer": "Diego Mwangi", "town": "Osaka", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 10, "date": "2025-02-01", "customer": "Ada Gupta", "town": "Leeds", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 11, "date": "2025-07-23", "customer": "Mateo Novak", "town": "Osaka", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 12, "date": "2025-06-03", "customer": "Juno Khan", "town": "Lisbon", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 13, "date": "2025-03-08", "customer": "Diego Almeida", "town": "Lisbon", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 14, "date": "2025-03-22", "customer": "Rosa Gupta", "town": "Perth", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 15, "date": "2025-07-21", "customer": "Mateo Dutta", "town": "Austin", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 16, "date": "2025-01-09", "customer": "Sami Jensen", "town": "Lisbon", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 17, "date": "2025-07-28", "customer": "Tara Tanaka", "town": "Osaka", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 18, "date": "2025-04-15", "customer": "Ivan Almeida", "town": "Lyon", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 19, "date": "2025-07-03", "customer": "Chitra Chen", "town": "Leeds", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 20, "date": "2025-10-12", "customer": "Lena Weber", "town": "Perth", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 21, "date": "2025-10-05", "customer": "Mateo Fischer", "town": "Pune", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 22, "date": "2025-10-08", "customer": "Goran Fischer", "town": "Nairobi", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 23, "date": "2025-08-20", "customer": "Chitra Novak", "town": "Lisbon", "item": "Backpack", "quantity": 7, "total": 419.3}
+{"order": 24, "date": "2025-01-17", "customer": "Ivan Haddad", "town": "Austin", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 25, "date": "2025-10-16", "customer": "Juno Rossi", "town": "Pune", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 26, "date": "2025-04-16", "customer": "Rosa Weber", "town": "Lyon", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 27, "date": "2025-04-07", "customer": "Ada Chen", "town": "Quito", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 28, "date": "2025-04-02", "customer": "Ben Fischer", "town": "Quito", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 29, "date": "2025-10-05", "customer": "Chitra Lopez", "town": "Pune", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 30, "date": "2025-11-24", "customer": "Quinn Tanaka", "town": "Pune", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 31, "date": "2025-08-12", "customer": "Juno Baker", "town": "Lisbon", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 32, "date": "2025-02-24", "customer": "Juno Khan", "town": "Pune", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 33, "date": "2025-08-18", "customer": "Lena Baker", "town": "Pune", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 34, "date": "2025-02-22", "customer": "Priya Chen", "town": "Austin", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 35, "date": "2025-10-01", "customer": "Tara Mwangi", "town": "Austin", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 36, "date": "2025-02-03", "customer": "Diego Ito", "town": "Austin", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 37, "date": "2025-12-23", "customer": "Sami Okafor", "town": "Perth", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 38, "date": "2025-02-17", "customer": "Quinn Almeida", "town": "Quito", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 39, "date": "2025-01-08", "customer": "Diego Patel", "town": "Lyon", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 40, "date": "2025-01-12", "customer": "Juno Evans", "town": "Lyon", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 41, "date": "2025-03-25", "customer": "Kofi Okafor", "town": "Perth", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 42, "date": "2025-07-22", "customer": "Ivan Gupta", "town": "Austin", "item": "Backpack", "quantity": 6, "total": 359.4}
+{"order": 43, "date": "2025-07-08", "customer": "Sami Khan", "town": "Leeds", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 44, "date": "2025-08-12", "customer": "Ben Chen", "town": "Quito", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 45, "date": "2025-08-16", "customer": "Ivan Gupta", "town": "Austin", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 46, "date": "2025-08-22", "customer": "Kofi Weber", "town": "Perth", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 47, "date": "2025-01-09", "customer": "Tara Baker", "town": "Quito", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 48, "date": "2025-11-26", "customer": "Sami Almeida", "town": "Pune", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 49, "date": "2025-04-01", "customer": "Ivan Haddad", "town": "Pune", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 50, "date": "2025-08-04", "customer": "Rosa Lopez", "town": "Osaka", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 51, "date": "2025-08-09", "customer": "Farah Almeida", "town": "Perth", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 52, "date": "2025-04-09", "customer": "Lena Silva", "town": "Nairobi", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 53, "date": "2025-12-08", "customer": "Chitra Novak", "town": "Austin", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 54, "date": "2025-08-07", "customer": "Ada Mwangi", "town": "Nairobi", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 55, "date": "2025-06-21", "customer": "Goran Dutta", "town": "Osaka", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 56, "date": "2025-07-03", "customer": "Juno Silva", "town": "Oslo", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 57, "date": "2025-06-17", "customer": "Chitra Baker", "town": "Perth", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 58, "date": "2025-07-25", "customer": "Ivan Patel", "town": "Lisbon", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 59, "date": "2025-07-26", "customer": "Ben Fischer", "town": "Nairobi", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 60, "date": "2025-08-05", "customer": "Quinn Rossi", "town": "Perth", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 61, "date": "2025-04-15", "customer": "Quinn Silva", "town": "Quito", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 62, "date": "2025-09-27", "customer": "Rosa Ito", "town": "Quito", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 63, "date": "2025-05-28", "customer": "Elif Silva", "town": "Nairobi", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 64, "date": "2025-04-14", "customer": "Rosa Dutta", "town": "Nairobi", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 65, "date": "2025-01-18", "customer": "Ben Rossi", "town": "Austin", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 66, "date": "2025-02-23", "customer": "Farah Chen", "town": "Nairobi", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 67, "date": "2025-07-09", "customer": "Hana Patel", "town": "Perth", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 68, "date": "2025-07-27", "customer": "Priya Rossi", "town": "Oslo", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 69, "date": "2025-07-20", "customer": "Ada Ito", "town": "Pune", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 70, "date": "2025-04-05", "customer": "Hana Almeida", "town": "Quito", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 71, "date": "2025-04-20", "customer": "Priya Dutta", "town": "Perth", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 72, "date": "2025-10-09", "customer": "Goran Rossi", "town": "Austin", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 73, "date": "2025-11-14", "customer": "Quinn Weber", "town": "Pune", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 74, "date": "2025-11-07", "customer": "Quinn Gupta", "town": "Nairobi", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 75, "date": "2025-12-21", "customer": "Lena Fischer", "town": "Oslo", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 76, "date": "2025-04-25", "customer": "Goran Dutta", "town": "Pune", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 77, "date": "2025-12-03", "customer": "Ivan Mwangi", "town": "Osaka", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 78, "date": "2025-09-26", "customer": "Elif Gupta", "town": "Austin", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 79, "date": "2025-04-19", "customer": "Lena Lopez", "town": "Osaka", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 80, "date": "2025-11-27", "customer": "Goran Chen", "town": "Perth", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 81, "date": "2025-01-25", "customer": "Rosa Weber", "town": "Nairobi", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 82, "date": "2025-04-06", "customer": "Diego Gupta", "town": "Pune", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 83, "date": "2025-11-04", "customer": "Sami Baker", "town": "Pune", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 84, "date": "2025-02-11", "customer": "Mateo Okafor", "town": "Austin", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 85, "date": "2025-04-20", "customer": "Lena Almeida", "town": "Lisbon", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 86, "date": "2025-07-15", "customer": "Lena Lopez", "town": "Austin", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 87, "date": "2025-02-17", "customer": "Ada Khan", "town": "Osaka", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 88, "date": "2025-09-19", "customer": "Kofi Ito", "town": "Quito", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 89, "date": "2025-07-05", "customer": "Kofi Silva", "town": "Oslo", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 90, "date": "2025-07-07", "customer": "Farah Chen", "town": "Oslo", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 91, "date": "2025-02-01", "customer": "Lena Weber", "town": "Lisbon", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 92, "date": "2025-11-10", "customer": "Kofi Gupta", "town": "Austin", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 93, "date": "2025-02-13", "customer": "Quinn Patel", "town": "Leeds", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 94, "date": "2025-10-01", "customer": "Diego Weber", "town": "Osaka", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 95, "date": "2025-08-13", "customer": "Quinn Baker", "town": "Leeds", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 96, "date": "2025-02-09", "customer": "Ivan Ito", "town": "Oslo", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 97, "date": "2025-10-28", "customer": "Diego Okafor", "town": "Osaka", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 98, "date": "2025-03-13", "customer": "Priya Fischer", "town": "Perth", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 99, "date": "2025-08-14", "customer": "Juno Rossi", "town": "Austin", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 100, "date": "2025-09-10", "customer": "Priya Ito", "town": "Nairobi", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 101, "date": "2025-01-01", "customer": "Hana Tanaka", "town": "Lisbon", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 102, "date": "2025-11-13", "customer": "Ben Khan", "town": "Austin", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 103, "date": "2025-02-26", "customer": "Hana Novak", "town": "Perth", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 104, "date": "2025-01-17", "customer": "Diego Okafor", "town": "Pune", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 105, "date": "2025-01-20", "customer": "Nia Okafor", "town": "Osaka", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 106, "date": "2025-06-17", "customer": "Elif Dutta", "town": "Oslo", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 107, "date": "2025-11-14", "customer": "Omar Weber", "town": "Quito", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 108, "date": "2025-12-17", "customer": "Elif Jensen", "town": "Pune", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 109, "date": "2025-02-17", "customer": "Juno Rossi", "town": "Lyon", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 110, "date": "2025-05-20", "customer": "Sami Tanaka", "town": "Leeds", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 111, "date": "2025-04-08", "customer": "Quinn Gupta", "town": "Lisbon", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 112, "date": "2025-05-09", "customer": "Nia Almeida", "town": "Lyon", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 113, "date": "2025-04-18", "customer": "Ivan Chen", "town": "Osaka", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 114, "date": "2025-04-21", "customer": "Lena Patel", "town": "Perth", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 115, "date": "2025-06-11", "customer": "Priya Evans", "town": "Osaka", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 116, "date": "2025-10-27", "customer": "Goran Okafor", "town": "Austin", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 117, "date": "2025-03-12", "customer": "Elif Weber", "town": "Oslo", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 118, "date": "2025-12-27", "customer": "Farah Novak", "town": "Oslo", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 119, "date": "2025-06-03", "customer": "Rosa Chen", "town": "Austin", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 120, "date": "2025-05-27", "customer": "Ada Chen", "town": "Quito", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 121, "date": "2025-12-10", "customer": "Priya Khan", "town": "Quito", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 122, "date": "2025-06-22", "customer": "Kofi Lopez", "town": "Osaka", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 123, "date": "2025-10-20", "customer": "Ivan Okafor", "town": "Nairobi", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 124, "date": "2025-06-08", "customer": "Mateo Rossi", "town": "Leeds", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 125, "date": "2025-06-01", "customer": "Lena Mwangi", "town": "Lyon", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 126, "date": "2025-12-19", "customer": "Lena Mwangi", "town": "Nairobi", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 127, "date": "2025-03-03", "customer": "Omar Jensen", "town": "Lisbon", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 128, "date": "2025-01-18", "customer": "Farah Tanaka", "town": "Quito", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 129, "date": "2025-02-19", "customer": "Rosa Jensen", "town": "Nairobi", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 130, "date": "2025-02-09", "customer": "Diego Khan", "town": "Osaka", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 131, "date": "2025-02-24", "customer": "Nia Haddad", "town": "Leeds", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 132, "date": "2025-06-25", "customer": "Omar Mwangi", "town": "Oslo", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 133, "date": "2025-11-05", "customer": "Priya Patel", "town": "Nairobi", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 134, "date": "2025-07-25", "customer": "Lena Almeida", "town": "Austin", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 135, "date": "2025-09-21", "customer": "Ada Rossi", "town": "Oslo", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 136, "date": "2025-07-14", "customer": "Elif Haddad", "town": "Pune", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 137, "date": "2025-06-07", "customer": "Mateo Novak", "town": "Nairobi", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 138, "date": "2025-01-16", "customer": "Juno Dutta", "town": "Quito", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 139, "date": "2025-01-25", "customer": "Omar Almeida", "town": "Lyon", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 140, "date": "2025-06-04", "customer": "Goran Fischer", "town": "Oslo", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 141, "date": "2025-10-23", "customer": "Priya Weber", "town": "Nairobi", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 142, "date": "2025-03-09", "customer": "Mateo Fischer", "town": "Quito", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 143, "date": "2025-08-13", "customer": "Kofi Silva", "town": "Osaka", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 144, "date": "2025-07-02", "customer": "Goran Evans", "town": "Austin", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 145, "date": "2025-11-08", "customer": "Ada Patel", "town": "Oslo", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 146, "date": "2025-12-14", "customer": "Tara Fischer", "town": "Austin", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 147, "date": "2025-03-09", "customer": "Quinn Evans", "town": "Lyon", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 148, "date": "2025-09-02", "customer": "Elif Tanaka", "town": "Pune", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 149, "date": "2025-03-27", "customer": "Elif Chen", "town": "Oslo", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 150, "date": "2025-02-16", "customer": "Omar Chen", "town": "Lyon", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 151, "date": "2025-04-14", "customer": "Goran Chen", "town": "Perth", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 152, "date": "2025-09-14", "customer": "Quinn Patel", "town": "Pune", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 153, "date": "2025-05-13", "customer": "Chitra Silva", "town": "Quito", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 154, "date": "2025-06-03", "customer": "Elif Dutta", "town": "Austin", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 155, "date": "2025-11-15", "customer": "Ada Mwangi", "town": "Perth", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 156, "date": "2025-10-04", "customer": "Omar Almeida", "town": "Leeds", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 157, "date": "2025-11-13", "customer": "Rosa Jensen", "town": "Oslo", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 158, "date": "2025-11-03", "customer": "Ivan Gupta", "town": "Leeds", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 159, "date": "2025-06-10", "customer": "Ivan Tanaka", "town": "Perth", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 160, "date": "2025-07-03", "customer": "Diego Evans", "town": "Lyon", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 161, "date": "2025-11-21", "customer": "Farah Fischer", "town": "Leeds", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 162, "date": "2025-08-19", "customer": "Chitra Dutta", "town": "Leeds", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 163, "date": "2025-02-14", "customer": "Nia Chen", "town": "Oslo", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 164, "date": "2025-03-21", "customer": "Goran Evans", "town": "Austin", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 165, "date": "2025-07-20", "customer": "Ada Mwangi", "town": "Lyon", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 166, "date": "2025-11-20", "customer": "Quinn Almeida", "town": "Quito", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 167, "date": "2025-06-10", "customer": "Omar Dutta", "town": "Nairobi", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 168, "date": "2025-09-11", "customer": "Juno Dutta", "town": "Lyon", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 169, "date": "2025-09-10", "customer": "Rosa Haddad", "town": "Oslo", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 170, "date": "2025-09-23", "customer": "Goran Tanaka", "town": "Lisbon", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 171, "date": "2025-03-08", "customer": "Priya Tanaka", "town": "Austin", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 172, "date": "2025-02-28", "customer": "Lena Ito", "town": "Perth", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 173, "date": "2025-12-05", "customer": "Hana Tanaka", "town": "Nairobi", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 174, "date": "2025-05-06", "customer": "Kofi Weber", "town": "Pune", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 175, "date": "2025-05-22", "customer": "Lena Haddad", "town": "Lyon", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 176, "date": "2025-03-20", "customer": "Rosa Chen", "town": "Perth", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 177, "date": "2025-03-26", "customer": "Elif Jensen", "town": "Austin", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 178, "date": "2025-04-14", "customer": "Omar Baker", "town": "Pune", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 179, "date": "2025-10-13", "customer": "Farah Khan", "town": "Nairobi", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 180, "date": "2025-04-19", "customer": "Kofi Baker", "town": "Lisbon", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 181, "date": "2025-08-20", "customer": "Diego Patel", "town": "Oslo", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 182, "date": "2025-05-16", "customer": "Omar Novak", "town": "Austin", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 183, "date": "2025-09-11", "customer": "Quinn Rossi", "town": "Austin", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 184, "date": "2025-06-02", "customer": "Juno Weber", "town": "Austin", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 185, "date": "2025-05-19", "customer": "Chitra Haddad", "town": "Osaka", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 186, "date": "2025-09-28", "customer": "Mateo Baker", "town": "Perth", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 187, "date": "2025-04-18", "customer": "Juno Mwangi", "town": "Leeds", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 188, "date": "2025-09-14", "customer": "Sami Fischer", "town": "Leeds", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 189, "date": "2025-02-04", "customer": "Quinn Evans", "town": "Osaka", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 190, "date": "2025-05-08", "customer": "Juno Almeida", "town": "Oslo", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 191, "date": "2025-08-15", "customer": "Quinn Mwangi", "town": "Pune", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 192, "date": "2025-01-10", "customer": "Ada Okafor", "town": "Oslo", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 193, "date": "2025-08-05", "customer": "Priya Gupta", "town": "Leeds", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 194, "date": "2025-04-11", "customer": "Lena Patel", "town": "Lisbon", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 195, "date": "2025-04-18", "customer": "Hana Gupta", "town": "Lisbon", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 196, "date": "2025-12-27", "customer": "Kofi Ito", "town": "Austin", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 197, "date": "2025-12-25", "customer": "Omar Novak", "town": "Osaka", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 198, "date": "2025-05-04", "customer": "Goran Ito", "town": "Pune", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 199, "date": "2025-11-10", "customer": "Ivan Lopez", "town": "Nairobi", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 200, "date": "2025-04-10", "customer": "Farah Haddad", "town": "Quito", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 201, "date": "2025-08-03", "customer": "Omar Rossi", "town": "Osaka", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 202, "date": "2025-10-19", "customer": "Juno Silva", "town": "Quito", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 203, "date": "2025-03-10", "customer": "Goran Haddad", "town": "Pune", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 204, "date": "2025-01-06", "customer": "Elif Baker", "town": "Lyon", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 205, "date": "2025-01-16", "customer": "Ben Fischer", "town": "Osaka", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 206, "date": "2025-11-16", "customer": "Ben Rossi", "town": "Quito", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 207, "date": "2025-02-20", "customer": "Nia Haddad", "town": "Perth", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 208, "date": "2025-05-16", "customer": "Rosa Haddad", "town": "Lyon", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 209, "date": "2025-01-07", "customer": "Tara Baker", "town": "Lyon", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 210, "date": "2025-06-05", "customer": "Tara Almeida", "town": "Lyon", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 211, "date": "2025-09-15", "customer": "Ivan Almeida", "town": "Osaka", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 212, "date": "2025-10-21", "customer": "Rosa Tanaka", "town": "Leeds", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 213, "date": "2025-05-14", "customer": "Ben Khan", "town": "Lyon", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 214, "date": "2025-02-21", "customer": "Quinn Fischer", "town": "Austin", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 215, "date": "2025-03-16", "customer": "Tara Okafor", "town": "Lisbon", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 216, "date": "2025-08-12", "customer": "Goran Baker", "town": "Pune", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 217, "date": "2025-03-24", "customer": "Omar Rossi", "town": "Lisbon", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 218, "date": "2025-07-17", "customer": "Elif Chen", "town": "Austin", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 219, "date": "2025-07-03", "customer": "Ben Weber", "town": "Leeds", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 220, "date": "2025-02-18", "customer": "Hana Novak", "town": "Perth", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 221, "date": "2025-06-10", "customer": "Kofi Weber", "town": "Leeds", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 222, "date": "2025-07-19", "customer": "Ben Khan", "town": "Lyon", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 223, "date": "2025-07-27", "customer": "Goran Mwangi", "town": "Austin", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 224, "date": "2025-07-12", "customer": "Hana Fischer", "town": "Nairobi", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 225, "date": "2025-04-13", "customer": "Goran Weber", "town": "Perth", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 226, "date": "2025-08-16", "customer": "Farah Patel", "town": "Leeds", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 227, "date": "2025-02-02", "customer": "Ivan Lopez", "town": "Quito", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 228, "date": "2025-03-24", "customer": "Ivan Rossi", "town": "Austin", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 229, "date": "2025-02-12", "customer": "Ben Evans", "town": "Oslo", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 230, "date": "2025-12-27", "customer": "Diego Almeida", "town": "Oslo", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 231, "date": "2025-02-28", "customer": "Mateo Khan", "town": "Quito", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 232, "date": "2025-07-20", "customer": "Hana Patel", "town": "Lisbon", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 233, "date": "2025-09-20", "customer": "Elif Baker", "town": "Leeds", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 234, "date": "2025-07-16", "customer": "Rosa Evans", "town": "Nairobi", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 235, "date": "2025-12-15", "customer": "Mateo Evans", "town": "Leeds", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 236, "date": "2025-12-15", "customer": "Mateo Evans", "town": "Austin", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 237, "date": "2025-02-10", "customer": "Lena Lopez", "town": "Lyon", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 238, "date": "2025-01-28", "customer": "Ada Patel", "town": "Lyon", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 239, "date": "2025-11-22", "customer": "Chitra Gupta", "town": "Nairobi", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 240, "date": "2025-06-08", "customer": "Ivan Chen", "town": "Austin", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 241, "date": "2025-08-02", "customer": "Priya Mwangi", "town": "Oslo", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 242, "date": "2025-12-09", "customer": "Hana Fischer", "town": "Austin", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 243, "date": "2025-03-12", "customer": "Hana Rossi", "town": "Osaka", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 244, "date": "2025-03-16", "customer": "Sami Ito", "town": "Nairobi", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 245, "date": "2025-07-04", "customer": "Lena Chen", "town": "Austin", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 246, "date": "2025-07-16", "customer": "Sami Jensen", "town": "Perth", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 247, "date": "2025-02-01", "customer": "Ben Lopez", "town": "Oslo", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 248, "date": "2025-05-27", "customer": "Farah Patel", "town": "Austin", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 249, "date": "2025-01-19", "customer": "Goran Chen", "town": "Lisbon", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 250, "date": "2025-02-09", "customer": "Chitra Okafor", "town": "Perth", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 251, "date": "2025-01-26", "customer": "Elif Rossi", "town": "Quito", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 252, "date": "2025-06-16", "customer": "Ada Evans", "town": "Lyon", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 253, "date": "2025-04-09", "customer": "Hana Haddad", "town": "Nairobi", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 254, "date": "2025-07-01", "customer": "Hana Silva", "town": "Perth", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 255, "date": "2025-12-26", "customer": "Kofi Ito", "town": "Oslo", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 256, "date": "2025-06-26", "customer": "Goran Mwangi", "town": "Pune", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 257, "date": "2025-03-11", "customer": "Tara Patel", "town": "Lyon", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 258, "date": "2025-07-10", "customer": "Lena Silva", "town": "Perth", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 259, "date": "2025-06-11", "customer": "Farah Rossi", "town": "Pune", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 260, "date": "2025-02-23", "customer": "Juno Dutta", "town": "Perth", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 261, "date": "2025-03-20", "customer": "Nia Patel", "town": "Lisbon", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 262, "date": "2025-07-17", "customer": "Mateo Ito", "town": "Quito", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 263, "date": "2025-03-11", "customer": "Goran Tanaka", "town": "Pune", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 264, "date": "2025-10-24", "customer": "Ivan Fischer", "town": "Pune", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 265, "date": "2025-10-22", "customer": "Juno Haddad", "town": "Pune", "item": "Backpack", "quantity": 7, "total": 419.3}
+{"order": 266, "date": "2025-10-23", "customer": "Elif Ito", "town": "Quito", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 267, "date": "2025-11-22", "customer": "Mateo Mwangi", "town": "Pune", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 268, "date": "2025-12-04", "customer": "Ben Gupta", "town": "Quito", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 269, "date": "2025-02-13", "customer": "Kofi Almeida", "town": "Nairobi", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 270, "date": "2025-06-03", "customer": "Juno Okafor", "town": "Quito", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 271, "date": "2025-12-20", "customer": "Nia Evans", "town": "Lyon", "item": "Backpack", "quantity": 7, "total": 419.3}
+{"order": 272, "date": "2025-09-10", "customer": "Elif Okafor", "town": "Pune", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 273, "date": "2025-05-16", "customer": "Nia Dutta", "town": "Pune", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 274, "date": "2025-05-19", "customer": "Sami Evans", "town": "Quito", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 275, "date": "2025-06-08", "customer": "Chitra Patel", "town": "Leeds", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 276, "date": "2025-05-18", "customer": "Ben Evans", "town": "Osaka", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 277, "date": "2025-11-03", "customer": "Ada Fischer", "town": "Oslo", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 278, "date": "2025-04-28", "customer": "Nia Patel", "town": "Lisbon", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 279, "date": "2025-09-13", "customer": "Rosa Baker", "town": "Leeds", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 280, "date": "2025-04-10", "customer": "Hana Okafor", "town": "Lyon", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 281, "date": "2025-01-06", "customer": "Rosa Dutta", "town": "Osaka", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 282, "date": "2025-01-25", "customer": "Rosa Jensen", "town": "Osaka", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 283, "date": "2025-04-03", "customer": "Lena Almeida", "town": "Nairobi", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 284, "date": "2025-12-16", "customer": "Mateo Jensen", "town": "Nairobi", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 285, "date": "2025-07-27", "customer": "Nia Ito", "town": "Lyon", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 286, "date": "2025-10-05", "customer": "Hana Khan", "town": "Austin", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 287, "date": "2025-11-09", "customer": "Lena Okafor", "town": "Oslo", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 288, "date": "2025-02-21", "customer": "Kofi Weber", "town": "Osaka", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 289, "date": "2025-04-24", "customer": "Farah Gupta", "town": "Lisbon", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 290, "date": "2025-05-22", "customer": "Goran Fischer", "town": "Oslo", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 291, "date": "2025-03-12", "customer": "Lena Fischer", "town": "Austin", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 292, "date": "2025-07-17", "customer": "Ben Mwangi", "town": "Osaka", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 293, "date": "2025-04-01", "customer": "Farah Khan", "town": "Osaka", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 294, "date": "2025-07-16", "customer": "Hana Patel", "town": "Austin", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 295, "date": "2025-02-22", "customer": "Mateo Khan", "town": "Pune", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 296, "date": "2025-01-05", "customer": "Mateo Baker", "town": "Leeds", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 297, "date": "2025-12-21", "customer": "Nia Rossi", "town": "Lyon", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 298, "date": "2025-12-23", "customer": "Omar Novak", "town": "Perth", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 299, "date": "2025-09-08", "customer": "Mateo Weber", "town": "Nairobi", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 300, "date": "2025-01-17", "customer": "Omar Okafor", "town": "Quito", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 301, "date": "2025-06-05", "customer": "Rosa Okafor", "town": "Oslo", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 302, "date": "2025-04-24", "customer": "Priya Silva", "town": "Austin", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 303, "date": "2025-08-04", "customer": "Hana Fischer", "town": "Pune", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 304, "date": "2025-09-09", "customer": "Ivan Chen", "town": "Pune", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 305, "date": "2025-05-17", "customer": "Lena Okafor", "town": "Leeds", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 306, "date": "2025-04-16", "customer": "Ivan Haddad", "town": "Osaka", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 307, "date": "2025-08-26", "customer": "Priya Haddad", "town": "Osaka", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 308, "date": "2025-09-03", "customer": "Elif Lopez", "town": "Pune", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 309, "date": "2025-01-12", "customer": "Hana Jensen", "town": "Osaka", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 310, "date": "2025-10-13", "customer": "Ada Weber", "town": "Perth", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 311, "date": "2025-02-21", "customer": "Goran Silva", "town": "Oslo", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 312, "date": "2025-11-14", "customer": "Mateo Almeida", "town": "Oslo", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 313, "date": "2025-11-20", "customer": "Goran Gupta", "town": "Pune", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 314, "date": "2025-12-19", "customer": "Omar Baker", "town": "Pune", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 315, "date": "2025-05-12", "customer": "Tara Weber", "town": "Oslo", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 316, "date": "2025-01-03", "customer": "Goran Lopez", "town": "Quito", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 317, "date": "2025-03-03", "customer": "Ivan Novak", "town": "Oslo", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 318, "date": "2025-08-05", "customer": "Quinn Dutta", "town": "Osaka", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 319, "date": "2025-12-14", "customer": "Hana Patel", "town": "Lyon", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 320, "date": "2025-02-28", "customer": "Juno Chen", "town": "Perth", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 321, "date": "2025-07-07", "customer": "Nia Weber", "town": "Leeds", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 322, "date": "2025-06-14", "customer": "Kofi Jensen", "town": "Lyon", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 323, "date": "2025-05-22", "customer": "Ada Weber", "town": "Leeds", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 324, "date": "2025-06-05", "customer": "Sami Ito", "town": "Austin", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 325, "date": "2025-06-04", "customer": "Sami Dutta", "town": "Nairobi", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 326, "date": "2025-04-03", "customer": "Lena Almeida", "town": "Oslo", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 327, "date": "2025-01-22", "customer": "Elif Patel", "town": "Osaka", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 328, "date": "2025-08-17", "customer": "Kofi Patel", "town": "Lyon", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 329, "date": "2025-01-26", "customer": "Mateo Novak", "town": "Leeds", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 330, "date": "2025-02-15", "customer": "Mateo Gupta", "town": "Nairobi", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 331, "date": "2025-06-27", "customer": "Elif Rossi", "town": "Austin", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 332, "date": "2025-01-06", "customer": "Tara Ito", "town": "Perth", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 333, "date": "2025-08-05", "customer": "Ada Lopez", "town": "Oslo", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 334, "date": "2025-06-14", "customer": "Rosa Silva", "town": "Nairobi", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 335, "date": "2025-05-17", "customer": "Sami Dutta", "town": "Osaka", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 336, "date": "2025-11-03", "customer": "Quinn Rossi", "town": "Quito", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 337, "date": "2025-04-08", "customer": "Sami Novak", "town": "Perth", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 338, "date": "2025-10-15", "customer": "Farah Silva", "town": "Osaka", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 339, "date": "2025-02-26", "customer": "Quinn Evans", "town": "Pune", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 340, "date": "2025-10-20", "customer": "Diego Novak", "town": "Lisbon", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 341, "date": "2025-02-24", "customer": "Mateo Fischer", "town": "Quito", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 342, "date": "2025-02-16", "customer": "Juno Silva", "town": "Lisbon", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 343, "date": "2025-05-03", "customer": "Goran Ito", "town": "Nairobi", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 344, "date": "2025-06-16", "customer": "Goran Silva", "town": "Pune", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 345, "date": "2025-11-10", "customer": "Ivan Weber", "town": "Quito", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 346, "date": "2025-02-14", "customer": "Priya Mwangi", "town": "Oslo", "item": "Backpack", "quantity": 6, "total": 359.4}
+{"order": 347, "date": "2025-08-04", "customer": "Ben Jensen", "town": "Nairobi", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 348, "date": "2025-09-13", "customer": "Rosa Khan", "town": "Austin", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 349, "date": "2025-12-12", "customer": "Ben Khan", "town": "Oslo", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 350, "date": "2025-09-24", "customer": "Quinn Patel", "town": "Lisbon", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 351, "date": "2025-10-04", "customer": "Ada Tanaka", "town": "Oslo", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 352, "date": "2025-10-23", "customer": "Lena Jensen", "town": "Leeds", "item": "Backpack", "quantity": 6, "total": 359.4}
+{"order": 353, "date": "2025-03-16", "customer": "Diego Rossi", "town": "Oslo", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 354, "date": "2025-04-09", "customer": "Sami Ito", "town": "Austin", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 355, "date": "2025-02-10", "customer": "Sami Dutta", "town": "Osaka", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 356, "date": "2025-05-11", "customer": "Ben Khan", "town": "Pune", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 357, "date": "2025-11-10", "customer": "Ben Patel", "town": "Lisbon", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 358, "date": "2025-09-05", "customer": "Kofi Almeida", "town": "Lyon", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 359, "date": "2025-01-27", "customer": "Priya Novak", "town": "Oslo", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 360, "date": "2025-02-15", "customer": "Elif Mwangi", "town": "Perth", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 361, "date": "2025-08-11", "customer": "Chitra Dutta", "town": "Oslo", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 362, "date": "2025-07-10", "customer": "Rosa Dutta", "town": "Leeds", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 363, "date": "2025-06-18", "customer": "Elif Dutta", "town": "Pune", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 364, "date": "2025-07-02", "customer": "Nia Mwangi", "town": "Leeds", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 365, "date": "2025-07-23", "customer": "Mateo Rossi", "town": "Perth", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 366, "date": "2025-12-28", "customer": "Farah Tanaka", "town": "Oslo", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 367, "date": "2025-06-27", "customer": "Farah Lopez", "town": "Austin", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 368, "date": "2025-10-19", "customer": "Omar Lopez", "town": "Lyon", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 369, "date": "2025-12-13", "customer": "Kofi Chen", "town": "Perth", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 370, "date": "2025-06-24", "customer": "Nia Tanaka", "town": "Lisbon", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 371, "date": "2025-05-13", "customer": "Hana Gupta", "town": "Austin", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 372, "date": "2025-03-14", "customer": "Quinn Okafor", "town": "Austin", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 373, "date": "2025-04-06", "customer": "Tara Dutta", "town": "Quito", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 374, "date": "2025-12-12", "customer": "Sami Fischer", "town": "Nairobi", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 375, "date": "2025-08-05", "customer": "Omar Lopez", "town": "Quito", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 376, "date": "2025-03-07", "customer": "Goran Silva", "town": "Lyon", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 377, "date": "2025-03-25", "customer": "Goran Tanaka", "town": "Pune", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 378, "date": "2025-06-04", "customer": "Juno Weber", "town": "Quito", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 379, "date": "2025-06-01", "customer": "Farah Silva", "town": "Quito", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 380, "date": "2025-05-18", "customer": "Elif Ito", "town": "Perth", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 381, "date": "2025-01-10", "customer": "Ivan Rossi", "town": "Pune", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 382, "date": "2025-09-28", "customer": "Elif Weber", "town": "Osaka", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 383, "date": "2025-11-23", "customer": "Sami Ito", "town": "Quito", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 384, "date": "2025-06-21", "customer": "Rosa Haddad", "town": "Perth", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 385, "date": "2025-06-24", "customer": "Goran Rossi", "town": "Quito", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 386, "date": "2025-02-18", "customer": "Diego Tanaka", "town": "Osaka", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 387, "date": "2025-02-19", "customer": "Diego Gupta", "town": "Oslo", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 388, "date": "2025-03-02", "customer": "Chitra Evans", "town": "Lisbon", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 389, "date": "2025-11-28", "customer": "Quinn Silva", "town": "Osaka", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 390, "date": "2025-11-06", "customer": "Chitra Rossi", "town": "Oslo", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 391, "date": "2025-12-04", "customer": "Nia Evans", "town": "Perth", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 392, "date": "2025-12-16", "customer": "Ada Silva", "town": "Nairobi", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 393, "date": "2025-05-09", "customer": "Kofi Haddad", "town": "Quito", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 394, "date": "2025-03-28", "customer": "Nia Almeida", "town": "Lyon", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 395, "date": "2025-03-03", "customer": "Quinn Fischer", "town": "Lisbon", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 396, "date": "2025-05-28", "customer": "Juno Almeida", "town": "Austin", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 397, "date": "2025-03-23", "customer": "Tara Rossi", "town": "Lyon", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 398, "date": "2025-06-03", "customer": "Goran Mwangi", "town": "Leeds", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 399, "date": "2025-06-08", "customer": "Lena Mwangi", "town": "Lisbon", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 400, "date": "2025-01-19", "customer": "Lena Rossi", "town": "Oslo", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 401, "date": "2025-11-08", "customer": "Nia Fischer", "town": "Leeds", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 402, "date": "2025-05-15", "customer": "Priya Haddad", "town": "Oslo", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 403, "date": "2025-11-21", "customer": "Tara Ito", "town": "Lyon", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 404, "date": "2025-03-10", "customer": "Hana Chen", "town": "Quito", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 405, "date": "2025-11-02", "customer": "Hana Silva", "town": "Osaka", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 406, "date": "2025-04-15", "customer": "Goran Baker", "town": "Austin", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 407, "date": "2025-11-12", "customer": "Chitra Chen", "town": "Austin", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 408, "date": "2025-11-26", "customer": "Hana Khan", "town": "Leeds", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 409, "date": "2025-09-19", "customer": "Chitra Patel", "town": "Lisbon", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 410, "date": "2025-01-13", "customer": "Chitra Novak", "town": "Pune", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 411, "date": "2025-04-06", "customer": "Priya Haddad", "town": "Oslo", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 412, "date": "2025-03-05", "customer": "Kofi Baker", "town": "Leeds", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 413, "date": "2025-12-22", "customer": "Hana Okafor", "town": "Oslo", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 414, "date": "2025-05-05", "customer": "Chitra Fischer", "town": "Oslo", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 415, "date": "2025-05-11", "customer": "Farah Tanaka", "town": "Osaka", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 416, "date": "2025-09-18", "customer": "Sami Okafor", "town": "Nairobi", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 417, "date": "2025-02-21", "customer": "Hana Almeida", "town": "Osaka", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 418, "date": "2025-03-06", "customer": "Kofi Tanaka", "town": "Osaka", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 419, "date": "2025-10-15", "customer": "Lena Weber", "town": "Perth", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 420, "date": "2025-04-05", "customer": "Priya Almeida", "town": "Perth", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 421, "date": "2025-01-10", "customer": "Farah Baker", "town": "Pune", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 422, "date": "2025-01-01", "customer": "Hana Novak", "town": "Perth", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 423, "date": "2025-01-06", "customer": "Kofi Almeida", "town": "Pune", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 424, "date": "2025-06-09", "customer": "Tara Silva", "town": "Oslo", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 425, "date": "2025-10-24", "customer": "Kofi Fischer", "town": "Oslo", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 426, "date": "2025-07-18", "customer": "Sami Okafor", "town": "Quito", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 427, "date": "2025-04-22", "customer": "Tara Fischer", "town": "Perth", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 428, "date": "2025-12-11", "customer": "Hana Silva", "town": "Lyon", "item": "Wall clock", "quantity": 3, "total": 81}
+{"order": 429, "date": "2025-12-11", "customer": "Juno Dutta", "town": "Lisbon", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 430, "date": "2025-09-04", "customer": "Priya Rossi", "town": "Austin", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 431, "date": "2025-07-09", "customer": "Priya Tanaka", "town": "Lyon", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 432, "date": "2025-02-11", "customer": "Priya Patel", "town": "Lisbon", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 433, "date": "2025-05-18", "customer": "Omar Baker", "town": "Osaka", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 434, "date": "2025-04-19", "customer": "Mateo Baker", "town": "Quito", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 435, "date": "2025-02-14", "customer": "Lena Silva", "town": "Lisbon", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 436, "date": "2025-08-05", "customer": "Juno Khan", "town": "Nairobi", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 437, "date": "2025-11-07", "customer": "Omar Jensen", "town": "Pune", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 438, "date": "2025-05-26", "customer": "Farah Dutta", "town": "Perth", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 439, "date": "2025-01-26", "customer": "Ada Rossi", "town": "Oslo", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 440, "date": "2025-11-28", "customer": "Chitra Fischer", "town": "Osaka", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 441, "date": "2025-07-10", "customer": "Ivan Fischer", "town": "Lyon", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 442, "date": "2025-12-24", "customer": "Ben Novak", "town": "Austin", "item": "Wall clock", "quantity": 3, "total": 81}
+{"order": 443, "date": "2025-10-09", "customer": "Priya Patel", "town": "Leeds", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 444, "date": "2025-01-01", "customer": "Farah Patel", "town": "Leeds", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 445, "date": "2025-12-05", "customer": "Quinn Novak", "town": "Oslo", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 446, "date": "2025-12-06", "customer": "Ada Ito", "town": "Osaka", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 447, "date": "2025-01-01", "customer": "Juno Silva", "town": "Lyon", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 448, "date": "2025-01-11", "customer": "Diego Ito", "town": "Leeds", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 449, "date": "2025-01-04", "customer": "Rosa Baker", "town": "Perth", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 450, "date": "2025-04-19", "customer": "Lena Haddad", "town": "Austin", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 451, "date": "2025-02-11", "customer": "Ben Lopez", "town": "Quito", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 452, "date": "2025-07-08", "customer": "Priya Chen", "town": "Osaka", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 453, "date": "2025-08-22", "customer": "Nia Silva", "town": "Nairobi", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 454, "date": "2025-07-01", "customer": "Quinn Chen", "town": "Leeds", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 455, "date": "2025-10-05", "customer": "Farah Silva", "town": "Quito", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 456, "date": "2025-11-02", "customer": "Ben Okafor", "town": "Lisbon", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 457, "date": "2025-08-07", "customer": "Ivan Baker", "town": "Nairobi", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 458, "date": "2025-05-15", "customer": "Tara Okafor", "town": "Pune", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 459, "date": "2025-10-26", "customer": "Hana Mwangi", "town": "Leeds", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 460, "date": "2025-02-23", "customer": "Sami Evans", "town": "Leeds", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 461, "date": "2025-07-01", "customer": "Mateo Chen", "town": "Austin", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 462, "date": "2025-04-08", "customer": "Priya Tanaka", "town": "Oslo", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 463, "date": "2025-05-01", "customer": "Hana Rossi", "town": "Lyon", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 464, "date": "2025-04-09", "customer": "Ben Chen", "town": "Quito", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 465, "date": "2025-06-22", "customer": "Nia Gupta", "town": "Perth", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 466, "date": "2025-04-20", "customer": "Ada Novak", "town": "Quito", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 467, "date": "2025-12-16", "customer": "Rosa Okafor", "town": "Austin", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 468, "date": "2025-12-08", "customer": "Juno Haddad", "town": "Lyon", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 469, "date": "2025-04-21", "customer": "Juno Haddad", "town": "Lyon", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 470, "date": "2025-10-24", "customer": "Kofi Tanaka", "town": "Austin", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 471, "date": "2025-06-25", "customer": "Nia Ito", "town": "Osaka", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 472, "date": "2025-07-10", "customer": "Goran Novak", "town": "Lisbon", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 473, "date": "2025-04-27", "customer": "Mateo Chen", "town": "Lyon", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 474, "date": "2025-10-16", "customer": "Ivan Ito", "town": "Nairobi", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 475, "date": "2025-03-01", "customer": "Elif Tanaka", "town": "Oslo", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 476, "date": "2025-10-11", "customer": "Quinn Patel", "town": "Oslo", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 477, "date": "2025-11-16", "customer": "Juno Novak", "town": "Pune", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 478, "date": "2025-08-15", "customer": "Quinn Silva", "town": "Perth", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 479, "date": "2025-06-14", "customer": "Ben Chen", "town": "Lisbon", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 480, "date": "2025-12-06", "customer": "Lena Gupta", "town": "Austin", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 481, "date": "2025-06-19", "customer": "Rosa Rossi", "town": "Lisbon", "item": "Wall clock", "quantity": 3, "total": 81}
+{"order": 482, "date": "2025-11-13", "customer": "Elif Jensen", "town": "Lyon", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 483, "date": "2025-03-01", "customer": "Diego Chen", "town": "Lisbon", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 484, "date": "2025-01-16", "customer": "Ben Tanaka", "town": "Lisbon", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 485, "date": "2025-04-20", "customer": "Lena Khan", "town": "Oslo", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 486, "date": "2025-12-11", "customer": "Ada Okafor", "town": "Lyon", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 487, "date": "2025-06-08", "customer": "Rosa Haddad", "town": "Lyon", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 488, "date": "2025-11-11", "customer": "Omar Novak", "town": "Pune", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 489, "date": "2025-08-12", "customer": "Tara Lopez", "town": "Leeds", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 490, "date": "2025-08-12", "customer": "Ben Haddad", "town": "Perth", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 491, "date": "2025-11-18", "customer": "Sami Almeida", "town": "Osaka", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 492, "date": "2025-10-12", "customer": "Priya Weber", "town": "Nairobi", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 493, "date": "2025-02-14", "customer": "Ada Weber", "town": "Pune", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 494, "date": "2025-11-05", "customer": "Kofi Baker", "town": "Perth", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 495, "date": "2025-09-01", "customer": "Lena Haddad", "town": "Oslo", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 496, "date": "2025-05-10", "customer": "Ivan Almeida", "town": "Lisbon", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 497, "date": "2025-07-19", "customer": "Farah Ito", "town": "Pune", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 498, "date": "2025-02-16", "customer": "Quinn Gupta", "town": "Quito", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 499, "date": "2025-04-14", "customer": "Mateo Lopez", "town": "Nairobi", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 500, "date": "2025-08-17", "customer": "Sami Silva", "town": "Leeds", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 501, "date": "2025-05-10", "customer": "Mateo Baker", "town": "Lisbon", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 502, "date": "2025-09-07", "customer": "Lena Silva", "town": "Perth", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 503, "date": "2025-02-13", "customer": "Quinn Silva", "town": "Leeds", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 504, "date": "2025-02-08", "customer": "Rosa Khan", "town": "Nairobi", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 505, "date": "2025-09-10", "customer": "Ben Jensen", "town": "Nairobi", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 506, "date": "2025-09-04", "customer": "Ada Evans", "town": "Austin", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 507, "date": "2025-09-14", "customer": "Sami Silva", "town": "Lyon", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 508, "date": "2025-02-15", "customer": "Hana Patel", "town": "Leeds", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 509, "date": "2025-06-19", "customer": "Tara Almeida", "town": "Lisbon", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 510, "date": "2025-10-03", "customer": "Hana Jensen", "town": "Oslo", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 511, "date": "2025-09-04", "customer": "Farah Ito", "town": "Leeds", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 512, "date": "2025-01-12", "customer": "Ben Evans", "town": "Leeds", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 513, "date": "2025-08-21", "customer": "Kofi Ito", "town": "Pune", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 514, "date": "2025-10-01", "customer": "Ben Tanaka", "town": "Quito", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 515, "date": "2025-07-23", "customer": "Farah Novak", "town": "Perth", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 516, "date": "2025-10-09", "customer": "Ivan Gupta", "town": "Osaka", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 517, "date": "2025-03-23", "customer": "Hana Mwangi", "town": "Quito", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 518, "date": "2025-12-11", "customer": "Priya Almeida", "town": "Lisbon", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 519, "date": "2025-10-13", "customer": "Diego Rossi", "town": "Quito", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 520, "date": "2025-01-12", "customer": "Tara Lopez", "town": "Nairobi", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 521, "date": "2025-03-19", "customer": "Tara Fischer", "town": "Leeds", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 522, "date": "2025-11-25", "customer": "Sami Haddad", "town": "Perth", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 523, "date": "2025-12-02", "customer": "Chitra Silva", "town": "Lisbon", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 524, "date": "2025-07-15", "customer": "Hana Novak", "town": "Lyon", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 525, "date": "2025-06-24", "customer": "Ben Lopez", "town": "Osaka", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 526, "date": "2025-03-20", "customer": "Ben Almeida", "town": "Leeds", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 527, "date": "2025-02-23", "customer": "Ben Evans", "town": "Oslo", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 528, "date": "2025-04-10", "customer": "Farah Gupta", "town": "Perth", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 529, "date": "2025-04-03", "customer": "Quinn Fischer", "town": "Osaka", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 530, "date": "2025-07-14", "customer": "Elif Mwangi", "town": "Lyon", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 531, "date": "2025-01-16", "customer": "Juno Baker", "town": "Lyon", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 532, "date": "2025-06-01", "customer": "Nia Tanaka", "town": "Austin", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 533, "date": "2025-05-22", "customer": "Elif Fischer", "town": "Austin", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 534, "date": "2025-11-02", "customer": "Ivan Jensen", "town": "Quito", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 535, "date": "2025-02-23", "customer": "Farah Mwangi", "town": "Oslo", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 536, "date": "2025-09-04", "customer": "Nia Lopez", "town": "Lyon", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 537, "date": "2025-08-21", "customer": "Ivan Tanaka", "town": "Pune", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 538, "date": "2025-08-19", "customer": "Chitra Evans", "town": "Lisbon", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 539, "date": "2025-04-11", "customer": "Tara Mwangi", "town": "Leeds", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 540, "date": "2025-11-28", "customer": "Ada Ito", "town": "Pune", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 541, "date": "2025-12-20", "customer": "Goran Silva", "town": "Quito", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 542, "date": "2025-09-20", "customer": "Kofi Almeida", "town": "Osaka", "item": "Backpack", "quantity": 7, "total": 419.3}
+{"order": 543, "date": "2025-11-11", "customer": "Ivan Patel", "town": "Nairobi", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 544, "date": "2025-07-23", "customer": "Hana Patel", "town": "Pune", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 545, "date": "2025-11-14", "customer": "Ivan Khan", "town": "Nairobi", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 546, "date": "2025-06-24", "customer": "Omar Silva", "town": "Lyon", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 547, "date": "2025-03-20", "customer": "Tara Fischer", "town": "Lisbon", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 548, "date": "2025-03-18", "customer": "Goran Tanaka", "town": "Oslo", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 549, "date": "2025-02-02", "customer": "Elif Okafor", "town": "Quito", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 550, "date": "2025-08-28", "customer": "Lena Dutta", "town": "Lisbon", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 551, "date": "2025-04-04", "customer": "Ada Tanaka", "town": "Pune", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 552, "date": "2025-09-12", "customer": "Elif Chen", "town": "Lyon", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 553, "date": "2025-06-22", "customer": "Lena Novak", "town": "Nairobi", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 554, "date": "2025-11-18", "customer": "Kofi Jensen", "town": "Perth", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 555, "date": "2025-08-07", "customer": "Ada Okafor", "town": "Perth", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 556, "date": "2025-10-17", "customer": "Farah Rossi", "town": "Quito", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 557, "date": "2025-03-12", "customer": "Tara Lopez", "town": "Osaka", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 558, "date": "2025-08-20", "customer": "Quinn Novak", "town": "Quito", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 559, "date": "2025-07-22", "customer": "Priya Lopez", "town": "Osaka", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 560, "date": "2025-12-13", "customer": "Rosa Chen", "town": "Pune", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 561, "date": "2025-10-14", "customer": "Diego Weber", "town": "Leeds", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 562, "date": "2025-11-10", "customer": "Juno Lopez", "town": "Austin", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 563, "date": "2025-01-06", "customer": "Priya Evans", "town": "Pune", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 564, "date": "2025-02-24", "customer": "Chitra Tanaka", "town": "Pune", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 565, "date": "2025-08-06", "customer": "Tara Baker", "town": "Quito", "item": "Backpack", "quantity": 6, "total": 359.4}
+{"order": 566, "date": "2025-12-05", "customer": "Nia Chen", "town": "Osaka", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 567, "date": "2025-08-13", "customer": "Goran Baker", "town": "Lyon", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 568, "date": "2025-08-10", "customer": "Juno Novak", "town": "Leeds", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 569, "date": "2025-03-15", "customer": "Tara Fischer", "town": "Oslo", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 570, "date": "2025-01-27", "customer": "Quinn Haddad", "town": "Pune", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 571, "date": "2025-03-18", "customer": "Quinn Khan", "town": "Pune", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 572, "date": "2025-06-22", "customer": "Nia Haddad", "town": "Perth", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 573, "date": "2025-09-04", "customer": "Hana Fischer", "town": "Leeds", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 574, "date": "2025-11-16", "customer": "Lena Gupta", "town": "Oslo", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 575, "date": "2025-04-20", "customer": "Tara Haddad", "town": "Pune", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 576, "date": "2025-10-17", "customer": "Tara Weber", "town": "Austin", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 577, "date": "2025-11-12", "customer": "Nia Lopez", "town": "Osaka", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 578, "date": "2025-08-12", "customer": "Rosa Ito", "town": "Pune", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 579, "date": "2025-11-21", "customer": "Ben Ito", "town": "Austin", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 580, "date": "2025-03-10", "customer": "Sami Mwangi", "town": "Osaka", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 581, "date": "2025-11-03", "customer": "Rosa Ito", "town": "Perth", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 582, "date": "2025-02-12", "customer": "Priya Gupta", "town": "Quito", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 583, "date": "2025-05-24", "customer": "Priya Almeida", "town": "Leeds", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 584, "date": "2025-04-01", "customer": "Diego Novak", "town": "Osaka", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 585, "date": "2025-01-08", "customer": "Omar Okafor", "town": "Lyon", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 586, "date": "2025-06-02", "customer": "Quinn Novak", "town": "Perth", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 587, "date": "2025-03-12", "customer": "Tara Tanaka", "town": "Osaka", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 588, "date": "2025-11-03", "customer": "Farah Silva", "town": "Osaka", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 589, "date": "2025-07-20", "customer": "Farah Jensen", "town": "Oslo", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 590, "date": "2025-02-25", "customer": "Omar Baker", "town": "Perth", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 591, "date": "2025-11-04", "customer": "Farah Rossi", "town": "Nairobi", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 592, "date": "2025-12-23", "customer": "Tara Tanaka", "town": "Perth", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 593, "date": "2025-12-02", "customer": "Farah Jensen", "town": "Osaka", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 594, "date": "2025-08-06", "customer": "Sami Tanaka", "town": "Quito", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 595, "date": "2025-06-26", "customer": "Nia Almeida", "town": "Perth", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 596, "date": "2025-04-03", "customer": "Lena Ito", "town": "Lyon", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 597, "date": "2025-06-17", "customer": "Goran Novak", "town": "Perth", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 598, "date": "2025-01-22", "customer": "Omar Dutta", "town": "Nairobi", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 599, "date": "2025-10-18", "customer": "Rosa Tanaka", "town": "Perth", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 600, "date": "2025-11-13", "customer": "Farah Patel", "town": "Perth", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 601, "date": "2025-10-07", "customer": "Diego Lopez", "town": "Pune", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 602, "date": "2025-02-01", "customer": "Priya Evans", "town": "Oslo", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 603, "date": "2025-05-21", "customer": "Rosa Lopez", "town": "Austin", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 604, "date": "2025-08-25", "customer": "Lena Okafor", "town": "Nairobi", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 605, "date": "2025-03-02", "customer": "Quinn Mwangi", "town": "Lyon", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 606, "date": "2025-09-03", "customer": "Nia Haddad", "town": "Oslo", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 607, "date": "2025-06-08", "customer": "Lena Dutta", "town": "Quito", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 608, "date": "2025-10-22", "customer": "Tara Mwangi", "town": "Oslo", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 609, "date": "2025-02-11", "customer": "Ada Okafor", "town": "Leeds", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 610, "date": "2025-04-07", "customer": "Mateo Khan", "town": "Perth", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 611, "date": "2025-01-15", "customer": "Priya Lopez", "town": "Osaka", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 612, "date": "2025-05-26", "customer": "Chitra Jensen", "town": "Lyon", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 613, "date": "2025-02-06", "customer": "Kofi Gupta", "town": "Leeds", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 614, "date": "2025-05-15", "customer": "Chitra Tanaka", "town": "Oslo", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 615, "date": "2025-07-28", "customer": "Quinn Baker", "town": "Lisbon", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 616, "date": "2025-05-26", "customer": "Nia Mwangi", "town": "Osaka", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 617, "date": "2025-07-08", "customer": "Mateo Weber", "town": "Oslo", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 618, "date": "2025-08-03", "customer": "Ben Jensen", "town": "Austin", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 619, "date": "2025-05-13", "customer": "Sami Silva", "town": "Quito", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 620, "date": "2025-08-22", "customer": "Ben Khan", "town": "Lyon", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 621, "date": "2025-02-09", "customer": "Tara Baker", "town": "Lisbon", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 622, "date": "2025-03-04", "customer": "Hana Almeida", "town": "Perth", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 623, "date": "2025-06-01", "customer": "Omar Silva", "town": "Nairobi", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 624, "date": "2025-07-04", "customer": "Mateo Silva", "town": "Perth", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 625, "date": "2025-07-25", "customer": "Ivan Rossi", "town": "Austin", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 626, "date": "2025-08-18", "customer": "Sami Rossi", "town": "Nairobi", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 627, "date": "2025-10-18", "customer": "Ben Weber", "town": "Perth", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 628, "date": "2025-01-19", "customer": "Farah Tanaka", "town": "Quito", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 629, "date": "2025-02-24", "customer": "Juno Novak", "town": "Lisbon", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 630, "date": "2025-12-13", "customer": "Ivan Chen", "town": "Austin", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 631, "date": "2025-10-23", "customer": "Quinn Chen", "town": "Lisbon", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 632, "date": "2025-04-11", "customer": "Farah Dutta", "town": "Lyon", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 633, "date": "2025-02-26", "customer": "Omar Evans", "town": "Quito", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 634, "date": "2025-06-13", "customer": "Nia Rossi", "town": "Perth", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 635, "date": "2025-10-10", "customer": "Ada Rossi", "town": "Leeds", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 636, "date": "2025-08-21", "customer": "Priya Weber", "town": "Oslo", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 637, "date": "2025-11-01", "customer": "Elif Chen", "town": "Leeds", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 638, "date": "2025-02-08", "customer": "Diego Chen", "town": "Quito", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 639, "date": "2025-05-23", "customer": "Sami Patel", "town": "Pune", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 640, "date": "2025-05-17", "customer": "Tara Khan", "town": "Pune", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 641, "date": "2025-04-06", "customer": "Hana Dutta", "town": "Lisbon", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 642, "date": "2025-10-22", "customer": "Chitra Baker", "town": "Lisbon", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 643, "date": "2025-09-24", "customer": "Priya Baker", "town": "Lyon", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 644, "date": "2025-11-11", "customer": "Nia Lopez", "town": "Lisbon", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 645, "date": "2025-12-23", "customer": "Mateo Okafor", "town": "Leeds", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 646, "date": "2025-08-22", "customer": "Rosa Dutta", "town": "Pune", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 647, "date": "2025-04-27", "customer": "Hana Evans", "town": "Leeds", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 648, "date": "2025-11-26", "customer": "Ada Weber", "town": "Pune", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 649, "date": "2025-06-03", "customer": "Kofi Chen", "town": "Oslo", "item": "Wall clock", "quantity": 3, "total": 81}
+{"order": 650, "date": "2025-01-22", "customer": "Omar Weber", "town": "Perth", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 651, "date": "2025-08-25", "customer": "Ada Weber", "town": "Lyon", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 652, "date": "2025-06-02", "customer": "Ada Khan", "town": "Lyon", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 653, "date": "2025-10-07", "customer": "Ben Weber", "town": "Leeds", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 654, "date": "2025-12-01", "customer": "Rosa Khan", "town": "Oslo", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 655, "date": "2025-06-09", "customer": "Chitra Dutta", "town": "Lyon", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 656, "date": "2025-12-04", "customer": "Chitra Weber", "town": "Nairobi", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 657, "date": "2025-01-11", "customer": "Tara Gupta", "town": "Lyon", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 658, "date": "2025-06-01", "customer": "Quinn Jensen", "town": "Austin", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 659, "date": "2025-08-28", "customer": "Quinn Weber", "town": "Quito", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 660, "date": "2025-07-12", "customer": "Juno Weber", "town": "Pune", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 661, "date": "2025-01-12", "customer": "Elif Haddad", "town": "Osaka", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 662, "date": "2025-10-15", "customer": "Tara Okafor", "town": "Pune", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 663, "date": "2025-09-09", "customer": "Ben Okafor", "town": "Austin", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 664, "date": "2025-05-04", "customer": "Goran Fischer", "town": "Quito", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 665, "date": "2025-06-28", "customer": "Rosa Gupta", "town": "Quito", "item": "Bike bell", "quantity": 7, "total": 66.5}
+{"order": 666, "date": "2025-10-19", "customer": "Chitra Patel", "town": "Osaka", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 667, "date": "2025-12-24", "customer": "Quinn Tanaka", "town": "Lisbon", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 668, "date": "2025-12-16", "customer": "Omar Patel", "town": "Lisbon", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 669, "date": "2025-01-21", "customer": "Quinn Almeida", "town": "Perth", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 670, "date": "2025-12-06", "customer": "Nia Khan", "town": "Lyon", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 671, "date": "2025-09-17", "customer": "Ivan Jensen", "town": "Quito", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 672, "date": "2025-07-12", "customer": "Goran Gupta", "town": "Lisbon", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 673, "date": "2025-10-16", "customer": "Ben Patel", "town": "Pune", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 674, "date": "2025-10-13", "customer": "Juno Ito", "town": "Leeds", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 675, "date": "2025-01-05", "customer": "Ada Fischer", "town": "Perth", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 676, "date": "2025-06-18", "customer": "Kofi Jensen", "town": "Leeds", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 677, "date": "2025-08-01", "customer": "Lena Weber", "town": "Lyon", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 678, "date": "2025-12-05", "customer": "Hana Khan", "town": "Leeds", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 679, "date": "2025-03-17", "customer": "Priya Dutta", "town": "Leeds", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 680, "date": "2025-06-28", "customer": "Goran Chen", "town": "Pune", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 681, "date": "2025-01-12", "customer": "Chitra Lopez", "town": "Lisbon", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 682, "date": "2025-04-20", "customer": "Hana Dutta", "town": "Oslo", "item": "Backpack", "quantity": 7, "total": 419.3}
+{"order": 683, "date": "2025-03-15", "customer": "Diego Ito", "town": "Perth", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 684, "date": "2025-10-13", "customer": "Ivan Almeida", "town": "Nairobi", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 685, "date": "2025-04-23", "customer": "Omar Evans", "town": "Perth", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 686, "date": "2025-02-16", "customer": "Juno Haddad", "town": "Nairobi", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 687, "date": "2025-12-12", "customer": "Nia Baker", "town": "Nairobi", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 688, "date": "2025-11-28", "customer": "Omar Mwangi", "town": "Leeds", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 689, "date": "2025-12-15", "customer": "Rosa Gupta", "town": "Lisbon", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 690, "date": "2025-08-03", "customer": "Lena Weber", "town": "Perth", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 691, "date": "2025-11-01", "customer": "Elif Jensen", "town": "Pune", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 692, "date": "2025-11-26", "customer": "Tara Evans", "town": "Lyon", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 693, "date": "2025-03-13", "customer": "Priya Rossi", "town": "Lisbon", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 694, "date": "2025-03-27", "customer": "Priya Gupta", "town": "Oslo", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 695, "date": "2025-01-15", "customer": "Omar Patel", "town": "Perth", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 696, "date": "2025-05-14", "customer": "Juno Gupta", "town": "Quito", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 697, "date": "2025-02-22", "customer": "Sami Rossi", "town": "Lyon", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 698, "date": "2025-10-18", "customer": "Chitra Lopez", "town": "Perth", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 699, "date": "2025-08-27", "customer": "Goran Chen", "town": "Austin", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 700, "date": "2025-08-26", "customer": "Ben Dutta", "town": "Lyon", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 701, "date": "2025-11-15", "customer": "Chitra Evans", "town": "Osaka", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 702, "date": "2025-02-05", "customer": "Diego Chen", "town": "Lyon", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 703, "date": "2025-09-22", "customer": "Farah Ito", "town": "Lyon", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 704, "date": "2025-04-12", "customer": "Nia Dutta", "town": "Pune", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 705, "date": "2025-03-02", "customer": "Goran Silva", "town": "Oslo", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 706, "date": "2025-04-16", "customer": "Goran Gupta", "town": "Lisbon", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 707, "date": "2025-02-26", "customer": "Mateo Evans", "town": "Lisbon", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 708, "date": "2025-04-06", "customer": "Tara Gupta", "town": "Nairobi", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 709, "date": "2025-05-09", "customer": "Goran Ito", "town": "Leeds", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 710, "date": "2025-09-19", "customer": "Ada Ito", "town": "Lisbon", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 711, "date": "2025-01-19", "customer": "Tara Haddad", "town": "Leeds", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 712, "date": "2025-04-25", "customer": "Elif Okafor", "town": "Quito", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 713, "date": "2025-01-27", "customer": "Farah Weber", "town": "Lyon", "item": "Backpack", "quantity": 6, "total": 359.4}
+{"order": 714, "date": "2025-10-20", "customer": "Kofi Dutta", "town": "Austin", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 715, "date": "2025-11-13", "customer": "Farah Haddad", "town": "Lisbon", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 716, "date": "2025-02-14", "customer": "Elif Silva", "town": "Quito", "item": "Backpack", "quantity": 6, "total": 359.4}
+{"order": 717, "date": "2025-09-26", "customer": "Rosa Weber", "town": "Leeds", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 718, "date": "2025-10-15", "customer": "Juno Dutta", "town": "Quito", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 719, "date": "2025-09-15", "customer": "Priya Fischer", "town": "Lyon", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 720, "date": "2025-11-09", "customer": "Goran Almeida", "town": "Leeds", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 721, "date": "2025-09-23", "customer": "Farah Tanaka", "town": "Lyon", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 722, "date": "2025-10-05", "customer": "Juno Rossi", "town": "Perth", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 723, "date": "2025-12-04", "customer": "Sami Jensen", "town": "Lyon", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 724, "date": "2025-04-10", "customer": "Juno Lopez", "town": "Austin", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 725, "date": "2025-03-12", "customer": "Elif Rossi", "town": "Perth", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 726, "date": "2025-07-15", "customer": "Chitra Dutta", "town": "Lisbon", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 727, "date": "2025-07-24", "customer": "Priya Weber", "town": "Nairobi", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 728, "date": "2025-05-03", "customer": "Rosa Baker", "town": "Austin", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 729, "date": "2025-12-06", "customer": "Mateo Rossi", "town": "Lyon", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 730, "date": "2025-03-01", "customer": "Elif Fischer", "town": "Pune", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 731, "date": "2025-04-10", "customer": "Chitra Okafor", "town": "Lisbon", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 732, "date": "2025-02-21", "customer": "Omar Fischer", "town": "Oslo", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 733, "date": "2025-05-28", "customer": "Diego Weber", "town": "Nairobi", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 734, "date": "2025-01-26", "customer": "Sami Weber", "town": "Austin", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 735, "date": "2025-10-22", "customer": "Ivan Khan", "town": "Nairobi", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 736, "date": "2025-08-12", "customer": "Juno Patel", "town": "Pune", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 737, "date": "2025-04-15", "customer": "Hana Novak", "town": "Oslo", "item": "Bike bell", "quantity": 4, "total": 38.0}
+{"order": 738, "date": "2025-10-21", "customer": "Priya Fischer", "town": "Leeds", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 739, "date": "2025-05-14", "customer": "Nia Patel", "town": "Quito", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 740, "date": "2025-08-13", "customer": "Mateo Novak", "town": "Lyon", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 741, "date": "2025-09-14", "customer": "Rosa Haddad", "town": "Pune", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 742, "date": "2025-06-04", "customer": "Ada Rossi", "town": "Lisbon", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 743, "date": "2025-03-16", "customer": "Diego Okafor", "town": "Lisbon", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 744, "date": "2025-01-22", "customer": "Ben Mwangi", "town": "Oslo", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 745, "date": "2025-10-21", "customer": "Hana Tanaka", "town": "Osaka", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 746, "date": "2025-08-12", "customer": "Lena Patel", "town": "Osaka", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 747, "date": "2025-08-08", "customer": "Goran Fischer", "town": "Perth", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 748, "date": "2025-04-19", "customer": "Ben Chen", "town": "Lyon", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 749, "date": "2025-03-11", "customer": "Quinn Mwangi", "town": "Osaka", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 750, "date": "2025-12-19", "customer": "Ivan Baker", "town": "Oslo", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 751, "date": "2025-08-07", "customer": "Quinn Fischer", "town": "Quito", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 752, "date": "2025-01-04", "customer": "Chitra Baker", "town": "Nairobi", "item": "Notebook", "quantity": 2, "total": 8.4}
+{"order": 753, "date": "2025-05-26", "customer": "Sami Okafor", "town": "Oslo", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 754, "date": "2025-11-28", "customer": "Rosa Weber", "town": "Leeds", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 755, "date": "2025-04-23", "customer": "Nia Rossi", "town": "Leeds", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 756, "date": "2025-03-03", "customer": "Quinn Haddad", "town": "Pune", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 757, "date": "2025-01-12", "customer": "Nia Okafor", "town": "Quito", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 758, "date": "2025-07-09", "customer": "Diego Mwangi", "town": "Oslo", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 759, "date": "2025-02-17", "customer": "Lena Mwangi", "town": "Leeds", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 760, "date": "2025-08-10", "customer": "Quinn Evans", "town": "Perth", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 761, "date": "2025-01-08", "customer": "Kofi Weber", "town": "Nairobi", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 762, "date": "2025-07-17", "customer": "Lena Silva", "town": "Osaka", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 763, "date": "2025-10-09", "customer": "Juno Novak", "town": "Lyon", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 764, "date": "2025-12-12", "customer": "Elif Tanaka", "town": "Osaka", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 765, "date": "2025-03-24", "customer": "Ada Evans", "town": "Nairobi", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 766, "date": "2025-12-01", "customer": "Priya Fischer", "town": "Lisbon", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 767, "date": "2025-08-08", "customer": "Ada Rossi", "town": "Leeds", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 768, "date": "2025-01-26", "customer": "Sami Weber", "town": "Pune", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 769, "date": "2025-02-25", "customer": "Goran Jensen", "town": "Nairobi", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 770, "date": "2025-07-21", "customer": "Sami Tanaka", "town": "Perth", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 771, "date": "2025-09-12", "customer": "Goran Chen", "town": "Nairobi", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 772, "date": "2025-02-22", "customer": "Juno Haddad", "town": "Lyon", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 773, "date": "2025-07-20", "customer": "Lena Novak", "town": "Leeds", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 774, "date": "2025-12-01", "customer": "Elif Khan", "town": "Perth", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 775, "date": "2025-08-03", "customer": "Nia Tanaka", "town": "Lisbon", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 776, "date": "2025-11-15", "customer": "Quinn Jensen", "town": "Oslo", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 777, "date": "2025-07-08", "customer": "Rosa Rossi", "town": "Austin", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 778, "date": "2025-01-26", "customer": "Ivan Patel", "town": "Nairobi", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 779, "date": "2025-02-26", "customer": "Ivan Almeida", "town": "Pune", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 780, "date": "2025-06-21", "customer": "Quinn Weber", "town": "Pune", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 781, "date": "2025-04-16", "customer": "Kofi Jensen", "town": "Pune", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 782, "date": "2025-01-19", "customer": "Tara Tanaka", "town": "Lyon", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 783, "date": "2025-07-24", "customer": "Chitra Tanaka", "town": "Lyon", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 784, "date": "2025-05-24", "customer": "Rosa Chen", "town": "Lyon", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 785, "date": "2025-01-11", "customer": "Omar Haddad", "town": "Leeds", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 786, "date": "2025-05-09", "customer": "Sami Patel", "town": "Leeds", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 787, "date": "2025-06-18", "customer": "Sami Novak", "town": "Pune", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 788, "date": "2025-02-13", "customer": "Ada Rossi", "town": "Perth", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 789, "date": "2025-10-12", "customer": "Kofi Jensen", "town": "Oslo", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 790, "date": "2025-07-22", "customer": "Mateo Fischer", "town": "Osaka", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 791, "date": "2025-05-13", "customer": "Lena Mwangi", "town": "Leeds", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 792, "date": "2025-06-08", "customer": "Farah Fischer", "town": "Austin", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 793, "date": "2025-06-09", "customer": "Farah Novak", "town": "Leeds", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 794, "date": "2025-05-13", "customer": "Omar Novak", "town": "Pune", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 795, "date": "2025-01-12", "customer": "Sami Khan", "town": "Austin", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 796, "date": "2025-08-03", "customer": "Nia Almeida", "town": "Perth", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 797, "date": "2025-03-22", "customer": "Kofi Haddad", "town": "Lyon", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 798, "date": "2025-10-24", "customer": "Omar Haddad", "town": "Quito", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 799, "date": "2025-06-11", "customer": "Hana Baker", "town": "Nairobi", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 800, "date": "2025-11-24", "customer": "Priya Chen", "town": "Lyon", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 801, "date": "2025-07-10", "customer": "Hana Fischer", "town": "Austin", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 802, "date": "2025-06-01", "customer": "Quinn Fischer", "town": "Osaka", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 803, "date": "2025-09-05", "customer": "Priya Fischer", "town": "Quito", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 804, "date": "2025-09-23", "customer": "Quinn Jensen", "town": "Oslo", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 805, "date": "2025-12-27", "customer": "Ben Mwangi", "town": "Leeds", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 806, "date": "2025-09-18", "customer": "Elif Chen", "town": "Perth", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 807, "date": "2025-09-05", "customer": "Ivan Weber", "town": "Pune", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 808, "date": "2025-03-21", "customer": "Omar Okafor", "town": "Nairobi", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 809, "date": "2025-05-19", "customer": "Diego Mwangi", "town": "Perth", "item": "Desk lamp", "quantity": 1, "total": 34.5}
+{"order": 810, "date": "2025-04-26", "customer": "Kofi Rossi", "town": "Quito", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 811, "date": "2025-08-01", "customer": "Lena Baker", "town": "Lisbon", "item": "Tea pot", "quantity": 7, "total": 222.25}
+{"order": 812, "date": "2025-09-02", "customer": "Rosa Dutta", "town": "Lyon", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 813, "date": "2025-02-21", "customer": "Kofi Okafor", "town": "Leeds", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 814, "date": "2025-07-08", "customer": "Quinn Baker", "town": "Leeds", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 815, "date": "2025-10-11", "customer": "Quinn Rossi", "town": "Austin", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 816, "date": "2025-08-01", "customer": "Omar Fischer", "town": "Quito", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 817, "date": "2025-09-20", "customer": "Omar Chen", "town": "Lisbon", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 818, "date": "2025-09-02", "customer": "Nia Fischer", "town": "Oslo", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 819, "date": "2025-09-02", "customer": "Tara Mwangi", "town": "Pune", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 820, "date": "2025-03-28", "customer": "Quinn Fischer", "town": "Perth", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 821, "date": "2025-08-09", "customer": "Priya Fischer", "town": "Pune", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 822, "date": "2025-11-02", "customer": "Goran Ito", "town": "Austin", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 823, "date": "2025-02-21", "customer": "Rosa Okafor", "town": "Quito", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 824, "date": "2025-12-03", "customer": "Tara Baker", "town": "Osaka", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 825, "date": "2025-03-02", "customer": "Tara Fischer", "town": "Osaka", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 826, "date": "2025-11-02", "customer": "Mateo Novak", "town": "Osaka", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 827, "date": "2025-02-25", "customer": "Mateo Gupta", "town": "Austin", "item": "Backpack", "quantity": 5, "total": 299.5}
+{"order": 828, "date": "2025-03-11", "customer": "Ben Fischer", "town": "Austin", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 829, "date": "2025-05-06", "customer": "Chitra Okafor", "town": "Osaka", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 830, "date": "2025-10-27", "customer": "Chitra Tanaka", "town": "Lyon", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 831, "date": "2025-08-01", "customer": "Omar Novak", "town": "Perth", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 832, "date": "2025-10-15", "customer": "Elif Ito", "town": "Perth", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 833, "date": "2025-01-10", "customer": "Tara Okafor", "town": "Lyon", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 834, "date": "2025-11-23", "customer": "Omar Gupta", "town": "Quito", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 835, "date": "2025-09-03", "customer": "Kofi Baker", "town": "Pune", "item": "Tea pot", "quantity": 5, "total": 158.75}
+{"order": 836, "date": "2025-08-01", "customer": "Juno Patel", "town": "Leeds", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 837, "date": "2025-08-14", "customer": "Ben Gupta", "town": "Lisbon", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 838, "date": "2025-09-15", "customer": "Quinn Chen", "town": "Quito", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 839, "date": "2025-09-05", "customer": "Sami Patel", "town": "Quito", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 840, "date": "2025-10-22", "customer": "Ivan Gupta", "town": "Lyon", "item": "Tea pot", "quantity": 8, "total": 254.0}
+{"order": 841, "date": "2025-06-24", "customer": "Goran Weber", "town": "Nairobi", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 842, "date": "2025-10-25", "customer": "Juno Khan", "town": "Oslo", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 843, "date": "2025-06-21", "customer": "Elif Evans", "town": "Pune", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 844, "date": "2025-09-26", "customer": "Rosa Patel", "town": "Oslo", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 845, "date": "2025-01-08", "customer": "Diego Mwangi", "town": "Oslo", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 846, "date": "2025-07-10", "customer": "Mateo Silva", "town": "Leeds", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 847, "date": "2025-05-16", "customer": "Ben Jensen", "town": "Lisbon", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 848, "date": "2025-11-20", "customer": "Chitra Chen", "town": "Osaka", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 849, "date": "2025-11-25", "customer": "Quinn Lopez", "town": "Osaka", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 850, "date": "2025-09-03", "customer": "Goran Patel", "town": "Lyon", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 851, "date": "2025-10-03", "customer": "Mateo Novak", "town": "Austin", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 852, "date": "2025-07-25", "customer": "Diego Dutta", "town": "Osaka", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 853, "date": "2025-07-08", "customer": "Hana Weber", "town": "Lyon", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 854, "date": "2025-03-12", "customer": "Elif Silva", "town": "Oslo", "item": "Backpack", "quantity": 7, "total": 419.3}
+{"order": 855, "date": "2025-12-03", "customer": "Chitra Novak", "town": "Oslo", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 856, "date": "2025-04-13", "customer": "Omar Evans", "town": "Lisbon", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 857, "date": "2025-06-05", "customer": "Mateo Rossi", "town": "Nairobi", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 858, "date": "2025-10-25", "customer": "Juno Mwangi", "town": "Lisbon", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 859, "date": "2025-03-06", "customer": "Mateo Jensen", "town": "Lisbon", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 860, "date": "2025-04-23", "customer": "Nia Chen", "town": "Perth", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 861, "date": "2025-08-06", "customer": "Rosa Ito", "town": "Pune", "item": "Water bottle", "quantity": 3, "total": 54}
+{"order": 862, "date": "2025-10-07", "customer": "Hana Weber", "town": "Lisbon", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 863, "date": "2025-12-28", "customer": "Goran Jensen", "town": "Lyon", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 864, "date": "2025-04-13", "customer": "Hana Patel", "town": "Osaka", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 865, "date": "2025-05-19", "customer": "Omar Chen", "town": "Pune", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 866, "date": "2025-08-17", "customer": "Tara Tanaka", "town": "Lisbon", "item": "Wall clock", "quantity": 3, "total": 81}
+{"order": 867, "date": "2025-07-12", "customer": "Farah Jensen", "town": "Osaka", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 868, "date": "2025-01-01", "customer": "Omar Weber", "town": "Perth", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 869, "date": "2025-12-15", "customer": "Goran Patel", "town": "Perth", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 870, "date": "2025-02-12", "customer": "Elif Evans", "town": "Oslo", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 871, "date": "2025-07-04", "customer": "Juno Almeida", "town": "Quito", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 872, "date": "2025-01-20", "customer": "Quinn Dutta", "town": "Oslo", "item": "Bike bell", "quantity": 8, "total": 76.0}
+{"order": 873, "date": "2025-12-16", "customer": "Tara Silva", "town": "Perth", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 874, "date": "2025-05-08", "customer": "Goran Baker", "town": "Nairobi", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 875, "date": "2025-12-12", "customer": "Priya Almeida", "town": "Oslo", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 876, "date": "2025-10-26", "customer": "Mateo Patel", "town": "Perth", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 877, "date": "2025-12-13", "customer": "Kofi Chen", "town": "Nairobi", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 878, "date": "2025-09-21", "customer": "Quinn Ito", "town": "Austin", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 879, "date": "2025-02-07", "customer": "Ben Haddad", "town": "Austin", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 880, "date": "2025-03-24", "customer": "Hana Tanaka", "town": "Osaka", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 881, "date": "2025-05-05", "customer": "Tara Almeida", "town": "Perth", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 882, "date": "2025-05-10", "customer": "Elif Fischer", "town": "Nairobi", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 883, "date": "2025-12-09", "customer": "Quinn Ito", "town": "Quito", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 884, "date": "2025-05-09", "customer": "Sami Weber", "town": "Oslo", "item": "Notebook", "quantity": 3, "total": 12.6}
+{"order": 885, "date": "2025-01-03", "customer": "Mateo Okafor", "town": "Leeds", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 886, "date": "2025-01-09", "customer": "Lena Chen", "town": "Nairobi", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 887, "date": "2025-12-28", "customer": "Rosa Weber", "town": "Oslo", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 888, "date": "2025-09-02", "customer": "Quinn Chen", "town": "Pune", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 889, "date": "2025-01-26", "customer": "Hana Tanaka", "town": "Quito", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 890, "date": "2025-02-19", "customer": "Kofi Chen", "town": "Osaka", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 891, "date": "2025-03-14", "customer": "Kofi Tanaka", "town": "Pune", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 892, "date": "2025-11-03", "customer": "Tara Evans", "town": "Nairobi", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 893, "date": "2025-10-28", "customer": "Tara Evans", "town": "Pune", "item": "Tea pot", "quantity": 4, "total": 127.0}
+{"order": 894, "date": "2025-04-03", "customer": "Rosa Haddad", "town": "Lisbon", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 895, "date": "2025-07-19", "customer": "Elif Dutta", "town": "Quito", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 896, "date": "2025-08-02", "customer": "Diego Dutta", "town": "Lyon", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 897, "date": "2025-02-17", "customer": "Quinn Chen", "town": "Lisbon", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 898, "date": "2025-09-18", "customer": "Omar Mwangi", "town": "Oslo", "item": "Wall clock", "quantity": 8, "total": 216}
+{"order": 899, "date": "2025-04-08", "customer": "Lena Baker", "town": "Leeds", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 900, "date": "2025-06-14", "customer": "Priya Okafor", "town": "Lyon", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 901, "date": "2025-04-19", "customer": "Ivan Novak", "town": "Perth", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 902, "date": "2025-12-15", "customer": "Goran Ito", "town": "Osaka", "item": "Wall clock", "quantity": 2, "total": 54}
+{"order": 903, "date": "2025-06-01", "customer": "Goran Lopez", "town": "Lyon", "item": "Wall clock", "quantity": 1, "total": 27}
+{"order": 904, "date": "2025-04-08", "customer": "Ivan Fischer", "town": "Pune", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 905, "date": "2025-01-07", "customer": "Ada Khan", "town": "Lyon", "item": "Desk lamp", "quantity": 3, "total": 103.5}
+{"order": 906, "date": "2025-02-01", "customer": "Ben Almeida", "town": "Oslo", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 907, "date": "2025-06-01", "customer": "Kofi Lopez", "town": "Lyon", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 908, "date": "2025-10-07", "customer": "Nia Khan", "town": "Lisbon", "item": "Water bottle", "quantity": 1, "total": 18}
+{"order": 909, "date": "2025-02-10", "customer": "Omar Khan", "town": "Leeds", "item": "Water bottle", "quantity": 6, "total": 108}
+{"order": 910, "date": "2025-03-23", "customer": "Kofi Lopez", "town": "Osaka", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 911, "date": "2025-01-13", "customer": "Rosa Dutta", "town": "Perth", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 912, "date": "2025-11-27", "customer": "Quinn Haddad", "town": "Lisbon", "item": "Wall clock", "quantity": 3, "total": 81}
+{"order": 913, "date": "2025-01-07", "customer": "Juno Almeida", "town": "Quito", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 914, "date": "2025-08-16", "customer": "Chitra Rossi", "town": "Lisbon", "item": "Tea pot", "quantity": 9, "total": 285.75}
+{"order": 915, "date": "2025-03-12", "customer": "Kofi Baker", "town": "Austin", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 916, "date": "2025-08-05", "customer": "Ben Ito", "town": "Quito", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 917, "date": "2025-07-19", "customer": "Tara Evans", "town": "Nairobi", "item": "Notebook", "quantity": 7, "total": 29.4}
+{"order": 918, "date": "2025-06-24", "customer": "Nia Okafor", "town": "Quito", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 919, "date": "2025-09-06", "customer": "Lena Tanaka", "town": "Leeds", "item": "Notebook", "quantity": 5, "total": 21.0}
+{"order": 920, "date": "2025-11-12", "customer": "Priya Okafor", "town": "Lyon", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 921, "date": "2025-06-27", "customer": "Lena Haddad", "town": "Osaka", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 922, "date": "2025-04-05", "customer": "Ada Chen", "town": "Quito", "item": "Water bottle", "quantity": 5, "total": 90}
+{"order": 923, "date": "2025-10-15", "customer": "Chitra Dutta", "town": "Austin", "item": "Wall clock", "quantity": 6, "total": 162}
+{"order": 924, "date": "2025-06-21", "customer": "Chitra Patel", "town": "Leeds", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 925, "date": "2025-01-10", "customer": "Priya Tanaka", "town": "Lyon", "item": "Water bottle", "quantity": 7, "total": 126}
+{"order": 926, "date": "2025-12-13", "customer": "Chitra Novak", "town": "Lisbon", "item": "Backpack", "quantity": 6, "total": 359.4}
+{"order": 927, "date": "2025-03-12", "customer": "Diego Haddad", "town": "Osaka", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 928, "date": "2025-04-11", "customer": "Lena Chen", "town": "Pune", "item": "Desk lamp", "quantity": 9, "total": 310.5}
+{"order": 929, "date": "2025-08-02", "customer": "Chitra Khan", "town": "Lyon", "item": "Umbrella", "quantity": 3, "total": 66}
+{"order": 930, "date": "2025-09-08", "customer": "Nia Ito", "town": "Lyon", "item": "Bike bell", "quantity": 3, "total": 28.5}
+{"order": 931, "date": "2025-08-26", "customer": "Kofi Khan", "town": "Osaka", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 932, "date": "2025-09-25", "customer": "Diego Ito", "town": "Nairobi", "item": "Umbrella", "quantity": 5, "total": 110}
+{"order": 933, "date": "2025-11-24", "customer": "Hana Lopez", "town": "Lyon", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 934, "date": "2025-06-06", "customer": "Rosa Mwangi", "town": "Lyon", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 935, "date": "2025-07-18", "customer": "Ivan Gupta", "town": "Nairobi", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 936, "date": "2025-02-03", "customer": "Tara Okafor", "town": "Quito", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 937, "date": "2025-02-13", "customer": "Tara Lopez", "town": "Oslo", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 938, "date": "2025-02-08", "customer": "Tara Lopez", "town": "Quito", "item": "Notebook", "quantity": 6, "total": 25.2}
+{"order": 939, "date": "2025-04-17", "customer": "Diego Fischer", "town": "Oslo", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 940, "date": "2025-11-26", "customer": "Farah Lopez", "town": "Pune", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 941, "date": "2025-12-12", "customer": "Tara Almeida", "town": "Lisbon", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 942, "date": "2025-09-13", "customer": "Ivan Silva", "town": "Lyon", "item": "Tea pot", "quantity": 1, "total": 31.75}
+{"order": 943, "date": "2025-09-20", "customer": "Lena Mwangi", "town": "Quito", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 944, "date": "2025-04-28", "customer": "Kofi Chen", "town": "Perth", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 945, "date": "2025-08-26", "customer": "Tara Gupta", "town": "Austin", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 946, "date": "2025-01-01", "customer": "Quinn Baker", "town": "Osaka", "item": "Backpack", "quantity": 9, "total": 539.1}
+{"order": 947, "date": "2025-01-12", "customer": "Priya Chen", "town": "Leeds", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 948, "date": "2025-02-01", "customer": "Hana Evans", "town": "Nairobi", "item": "Notebook", "quantity": 1, "total": 4.2}
+{"order": 949, "date": "2025-04-01", "customer": "Elif Okafor", "town": "Austin", "item": "Backpack", "quantity": 1, "total": 59.9}
+{"order": 950, "date": "2025-12-18", "customer": "Kofi Baker", "town": "Lyon", "item": "Tea pot", "quantity": 2, "total": 63.5}
+{"order": 951, "date": "2025-10-15", "customer": "Sami Baker", "town": "Lisbon", "item": "Desk lamp", "quantity": 7, "total": 241.5}
+{"order": 952, "date": "2025-11-28", "customer": "Juno Patel", "town": "Perth", "item": "Backpack", "quantity": 8, "total": 479.2}
+{"order": 953, "date": "2025-12-28", "customer": "Ada Okafor", "town": "Osaka", "item": "Umbrella", "quantity": 4, "total": 88}
+{"order": 954, "date": "2025-02-01", "customer": "Diego Khan", "town": "Quito", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 955, "date": "2025-11-22", "customer": "Elif Baker", "town": "Osaka", "item": "Backpack", "quantity": 4, "total": 239.6}
+{"order": 956, "date": "2025-09-26", "customer": "Nia Chen", "town": "Nairobi", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 957, "date": "2025-12-22", "customer": "Chitra Khan", "town": "Pune", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 958, "date": "2025-04-06", "customer": "Lena Fischer", "town": "Pune", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 959, "date": "2025-08-07", "customer": "Priya Almeida", "town": "Osaka", "item": "Tea pot", "quantity": 3, "total": 95.25}
+{"order": 960, "date": "2025-09-14", "customer": "Chitra Okafor", "town": "Austin", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 961, "date": "2025-06-20", "customer": "Tara Baker", "town": "Lisbon", "item": "Backpack", "quantity": 2, "total": 119.8}
+{"order": 962, "date": "2025-12-22", "customer": "Ben Khan", "town": "Austin", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 963, "date": "2025-09-27", "customer": "Priya Patel", "town": "Oslo", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 964, "date": "2025-03-03", "customer": "Hana Almeida", "town": "Pune", "item": "Desk lamp", "quantity": 8, "total": 276.0}
+{"order": 965, "date": "2025-01-16", "customer": "Mateo Dutta", "town": "Austin", "item": "Desk lamp", "quantity": 6, "total": 207.0}
+{"order": 966, "date": "2025-04-23", "customer": "Sami Lopez", "town": "Austin", "item": "Notebook", "quantity": 4, "total": 16.8}
+{"order": 967, "date": "2025-02-16", "customer": "Tara Novak", "town": "Perth", "item": "Umbrella", "quantity": 2, "total": 44}
+{"order": 968, "date": "2025-08-23", "customer": "Kofi Mwangi", "town": "Nairobi", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 969, "date": "2025-11-13", "customer": "Goran Okafor", "town": "Pune", "item": "Bike bell", "quantity": 1, "total": 9.5}
+{"order": 970, "date": "2025-04-28", "customer": "Mateo Weber", "town": "Perth", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 971, "date": "2025-03-24", "customer": "Mateo Rossi", "town": "Lyon", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 972, "date": "2025-07-18", "customer": "Sami Gupta", "town": "Oslo", "item": "Water bottle", "quantity": 4, "total": 72}
+{"order": 973, "date": "2025-10-16", "customer": "Ivan Okafor", "town": "Quito", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 974, "date": "2025-09-10", "customer": "Elif Okafor", "town": "Oslo", "item": "Backpack", "quantity": 3, "total": 179.7}
+{"order": 975, "date": "2025-08-13", "customer": "Ada Okafor", "town": "Perth", "item": "Bike bell", "quantity": 2, "total": 19.0}
+{"order": 976, "date": "2025-09-03", "customer": "Farah Khan", "town": "Pune", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 977, "date": "2025-07-17", "customer": "Ivan Tanaka", "town": "Lisbon", "item": "Umbrella", "quantity": 8, "total": 176}
+{"order": 978, "date": "2025-08-18", "customer": "Ivan Tanaka", "town": "Pune", "item": "Desk lamp", "quantity": 4, "total": 138.0}
+{"order": 979, "date": "2025-11-24", "customer": "Tara Lopez", "town": "Nairobi", "item": "Bike bell", "quantity": 9, "total": 85.5}
+{"order": 980, "date": "2025-10-24", "customer": "Omar Gupta", "town": "Austin", "item": "Water bottle", "quantity": 2, "total": 36}
+{"order": 981, "date": "2025-05-01", "customer": "Rosa Silva", "town": "Nairobi", "item": "Umbrella", "quantity": 1, "total": 22}
+{"order": 982, "date": "2025-08-16", "customer": "Kofi Silva", "town": "Lyon", "item": "Desk lamp", "quantity": 5, "total": 172.5}
+{"order": 983, "date": "2025-08-01", "customer": "Lena Silva", "town": "Nairobi", "item": "Water bottle", "quantity": 8, "total": 144}
+{"order": 984, "date": "2025-06-03", "customer": "Nia Silva", "town": "Lisbon", "item": "Wall clock", "quantity": 4, "total": 108}
+{"order": 985, "date": "2025-11-10", "customer": "Farah Chen", "town": "Perth", "item": "Umbrella", "quantity": 9, "total": 198}
+{"order": 986, "date": "2025-09-07", "customer": "Rosa Khan", "town": "Lyon", "item": "Tea pot", "quantity": 6, "total": 190.5}
+{"order": 987, "date": "2025-03-25", "customer": "Priya Lopez", "town": "Nairobi", "item": "Umbrella", "quantity": 6, "total": 132}
+{"order": 988, "date": "2025-07-23", "customer": "Quinn Silva", "town": "Austin", "item": "Wall clock", "quantity": 7, "total": 189}
+{"order": 989, "date": "2025-08-15", "customer": "Mateo Chen", "town": "Osaka", "item": "Wall clock", "quantity": 5, "total": 135}
+{"order": 990, "date": "2025-09-24", "customer": "Ivan Novak", "town": "Osaka", "item": "Notebook", "quantity": 9, "total": 37.8}
+{"order": 991, "date": "2025-05-26", "customer": "Ivan Evans", "town": "Quito", "item": "Water bottle", "quantity": 9, "total": 162}
+{"order": 992, "date": "2025-11-02", "customer": "Rosa Fischer", "town": "Austin", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 993, "date": "2025-11-03", "customer": "Goran Almeida", "town": "Lyon", "item": "Umbrella", "quantity": 7, "total": 154}
+{"order": 994, "date": "2025-11-17", "customer": "Hana Evans", "town": "Lyon", "item": "Desk lamp", "quantity": 2, "total": 69.0}
+{"order": 995, "date": "2025-05-06", "customer": "Chitra Weber", "town": "Nairobi", "item": "Bike bell", "quantity": 6, "total": 57.0}
+{"order": 996, "date": "2025-09-06", "customer": "Tara Patel", "town": "Austin", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 997, "date": "2025-11-09", "customer": "Diego Patel", "town": "Osaka", "item": "Bike bell", "quantity": 5, "total": 47.5}
+{"order": 998, "date": "2025-01-22", "customer": "Chitra Haddad", "town": "Lyon", "item": "Notebook", "quantity": 8, "total": 33.6}
+{"order": 999, "date": "2025-08-15", "customer": "Quinn Gupta", "town": "Pune", "item": "Wall clock", "quantity": 9, "total": 243}
+{"order": 1000, "date": "2025-11-18", "customer": "Lena Fischer", "town": "Oslo", "item": "Tea pot", "quantity": 5, "total": 158.75}

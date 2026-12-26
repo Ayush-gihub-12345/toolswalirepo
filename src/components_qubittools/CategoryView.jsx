@@ -41,7 +41,7 @@ export default async function CategoryView({ cat = null, theme = null }) {
       </nav>
       <header className="mt-4">
         <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{title}</h1>
-        <p className="text-muted mt-2 max-w-3xl leading-relaxed">{about} <span className="tabular-nums">{tools.length} {tools.length === 1 ? "tool" : "tools"}.</span></p>
+        <p className="text-muted mt-2 max-w-3xl leading-relaxed">{about} <span className="tabular-nums">{tools.length} {["online-radio", "sample-files"].includes(cat?.id) ? "pages" : tools.length === 1 ? "tool" : "tools"}.</span></p>
       </header>
       {cat?.id === "tarot" && <div className="tc-glow overflow-hidden"><TarotFan cards={[17, 1, 6, 19, 18].map((i) => DECK[i])} /></div>}
       {SIGNS[cat?.id] && <div className="nm-hero" aria-hidden="true">{SIGNS[cat.id].map((n, i) => <span key={i} style={{ "--i": i, ...(n.length > 2 ? { fontSize: "1rem" } : {}) }}>{n}</span>)}</div>}

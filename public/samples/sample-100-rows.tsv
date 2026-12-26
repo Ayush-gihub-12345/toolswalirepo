@@ -1,0 +1,101 @@
+order	date	customer	town	item	quantity	total
+1	2025-08-15	Quinn Tanaka	Leeds	Bike bell	9	85.5
+2	2025-08-21	Tara Fischer	Osaka	Water bottle	9	162
+3	2025-03-03	Rosa Baker	Lyon	Bike bell	5	47.5
+4	2025-11-24	Tara Fischer	Lyon	Umbrella	8	176
+5	2025-02-02	Ben Gupta	Leeds	Desk lamp	9	310.5
+6	2025-06-15	Sami Gupta	Nairobi	Desk lamp	8	276.0
+7	2025-08-01	Chitra Okafor	Quito	Backpack	5	299.5
+8	2025-02-23	Ivan Khan	Leeds	Umbrella	9	198
+9	2025-02-19	Diego Mwangi	Osaka	Wall clock	1	27
+10	2025-02-01	Ada Gupta	Leeds	Wall clock	7	189
+11	2025-07-23	Mateo Novak	Osaka	Desk lamp	8	276.0
+12	2025-06-03	Juno Khan	Lisbon	Backpack	5	299.5
+13	2025-03-08	Diego Almeida	Lisbon	Umbrella	2	44
+14	2025-03-22	Rosa Gupta	Perth	Bike bell	8	76.0
+15	2025-07-21	Mateo Dutta	Austin	Backpack	3	179.7
+16	2025-01-09	Sami Jensen	Lisbon	Umbrella	4	88
+17	2025-07-28	Tara Tanaka	Osaka	Backpack	3	179.7
+18	2025-04-15	Ivan Almeida	Lyon	Desk lamp	3	103.5
+19	2025-07-03	Chitra Chen	Leeds	Tea pot	5	158.75
+20	2025-10-12	Lena Weber	Perth	Backpack	1	59.9
+21	2025-10-05	Mateo Fischer	Pune	Water bottle	8	144
+22	2025-10-08	Goran Fischer	Nairobi	Wall clock	4	108
+23	2025-08-20	Chitra Novak	Lisbon	Backpack	7	419.3
+24	2025-01-17	Ivan Haddad	Austin	Notebook	2	8.4
+25	2025-10-16	Juno Rossi	Pune	Wall clock	7	189
+26	2025-04-16	Rosa Weber	Lyon	Notebook	3	12.6
+27	2025-04-07	Ada Chen	Quito	Notebook	5	21.0
+28	2025-04-02	Ben Fischer	Quito	Umbrella	8	176
+29	2025-10-05	Chitra Lopez	Pune	Tea pot	9	285.75
+30	2025-11-24	Quinn Tanaka	Pune	Bike bell	6	57.0
+31	2025-08-12	Juno Baker	Lisbon	Desk lamp	1	34.5
+32	2025-02-24	Juno Khan	Pune	Notebook	8	33.6
+33	2025-08-18	Lena Baker	Pune	Notebook	2	8.4
+34	2025-02-22	Priya Chen	Austin	Tea pot	6	190.5
+35	2025-10-01	Tara Mwangi	Austin	Desk lamp	8	276.0
+36	2025-02-03	Diego Ito	Austin	Desk lamp	2	69.0
+37	2025-12-23	Sami Okafor	Perth	Tea pot	7	222.25
+38	2025-02-17	Quinn Almeida	Quito	Bike bell	9	85.5
+39	2025-01-08	Diego Patel	Lyon	Notebook	8	33.6
+40	2025-01-12	Juno Evans	Lyon	Bike bell	5	47.5
+41	2025-03-25	Kofi Okafor	Perth	Backpack	9	539.1
+42	2025-07-22	Ivan Gupta	Austin	Backpack	6	359.4
+43	2025-07-08	Sami Khan	Leeds	Backpack	4	239.6
+44	2025-08-12	Ben Chen	Quito	Water bottle	3	54
+45	2025-08-16	Ivan Gupta	Austin	Water bottle	2	36
+46	2025-08-22	Kofi Weber	Perth	Umbrella	9	198
+47	2025-01-09	Tara Baker	Quito	Tea pot	2	63.5
+48	2025-11-26	Sami Almeida	Pune	Tea pot	5	158.75
+49	2025-04-01	Ivan Haddad	Pune	Umbrella	8	176
+50	2025-08-04	Rosa Lopez	Osaka	Desk lamp	2	69.0
+51	2025-08-09	Farah Almeida	Perth	Backpack	4	239.6
+52	2025-04-09	Lena Silva	Nairobi	Desk lamp	3	103.5
+53	2025-12-08	Chitra Novak	Austin	Water bottle	7	126
+54	2025-08-07	Ada Mwangi	Nairobi	Water bottle	8	144
+55	2025-06-21	Goran Dutta	Osaka	Tea pot	8	254.0
+56	2025-07-03	Juno Silva	Oslo	Backpack	4	239.6
+57	2025-06-17	Chitra Baker	Perth	Wall clock	1	27
+58	2025-07-25	Ivan Patel	Lisbon	Tea pot	9	285.75
+59	2025-07-26	Ben Fischer	Nairobi	Backpack	2	119.8
+60	2025-08-05	Quinn Rossi	Perth	Tea pot	3	95.25
+61	2025-04-15	Quinn Silva	Quito	Bike bell	2	19.0
+62	2025-09-27	Rosa Ito	Quito	Water bottle	9	162
+63	2025-05-28	Elif Silva	Nairobi	Umbrella	4	88
+64	2025-04-14	Rosa Dutta	Nairobi	Wall clock	8	216
+65	2025-01-18	Ben Rossi	Austin	Desk lamp	7	241.5
+66	2025-02-23	Farah Chen	Nairobi	Notebook	8	33.6
+67	2025-07-09	Hana Patel	Perth	Bike bell	7	66.5
+68	2025-07-27	Priya Rossi	Oslo	Water bottle	6	108
+69	2025-07-20	Ada Ito	Pune	Notebook	4	16.8
+70	2025-04-05	Hana Almeida	Quito	Desk lamp	1	34.5
+71	2025-04-20	Priya Dutta	Perth	Tea pot	6	190.5
+72	2025-10-09	Goran Rossi	Austin	Notebook	9	37.8
+73	2025-11-14	Quinn Weber	Pune	Desk lamp	7	241.5
+74	2025-11-07	Quinn Gupta	Nairobi	Backpack	9	539.1
+75	2025-12-21	Lena Fischer	Oslo	Water bottle	4	72
+76	2025-04-25	Goran Dutta	Pune	Tea pot	4	127.0
+77	2025-12-03	Ivan Mwangi	Osaka	Backpack	3	179.7
+78	2025-09-26	Elif Gupta	Austin	Umbrella	7	154
+79	2025-04-19	Lena Lopez	Osaka	Desk lamp	2	69.0
+80	2025-11-27	Goran Chen	Perth	Tea pot	9	285.75
+81	2025-01-25	Rosa Weber	Nairobi	Notebook	1	4.2
+82	2025-04-06	Diego Gupta	Pune	Bike bell	3	28.5
+83	2025-11-04	Sami Baker	Pune	Water bottle	5	90
+84	2025-02-11	Mateo Okafor	Austin	Bike bell	2	19.0
+85	2025-04-20	Lena Almeida	Lisbon	Tea pot	7	222.25
+86	2025-07-15	Lena Lopez	Austin	Backpack	3	179.7
+87	2025-02-17	Ada Khan	Osaka	Backpack	3	179.7
+88	2025-09-19	Kofi Ito	Quito	Umbrella	4	88
+89	2025-07-05	Kofi Silva	Oslo	Notebook	3	12.6
+90	2025-07-07	Farah Chen	Oslo	Umbrella	3	66
+91	2025-02-01	Lena Weber	Lisbon	Wall clock	8	216
+92	2025-11-10	Kofi Gupta	Austin	Backpack	5	299.5
+93	2025-02-13	Quinn Patel	Leeds	Water bottle	9	162
+94	2025-10-01	Diego Weber	Osaka	Notebook	7	29.4
+95	2025-08-13	Quinn Baker	Leeds	Backpack	5	299.5
+96	2025-02-09	Ivan Ito	Oslo	Umbrella	1	22
+97	2025-10-28	Diego Okafor	Osaka	Umbrella	9	198
+98	2025-03-13	Priya Fischer	Perth	Desk lamp	7	241.5
+99	2025-08-14	Juno Rossi	Austin	Desk lamp	7	241.5
+100	2025-09-10	Priya Ito	Nairobi	Wall clock	6	162

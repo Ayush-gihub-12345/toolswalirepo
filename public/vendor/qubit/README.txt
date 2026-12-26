@@ -10,4 +10,5 @@ Self-hosted libraries for QubitTools (loaded lazily, only on the tool that needs
 - SheetJS 0.18.12 (Apache-2.0)   xlsx.full.min.js (+ xlsx-LICENSE.txt)   read and write Excel, ODS and CSV files (Excel tools)
 - mammoth 1.13.1 (BSD-2-Clause)   mammoth.browser.min.js (+ mammoth-LICENSE.txt)   read .docx files (Word tools)
 - 7z-wasm 1.2.0 (7-Zip: LGPL + unRAR restriction)   7zz.umd.js, 7zz.wasm (+ 7z-LICENSE.txt), run by our 7z-run.js and 7z-worker.js   7z and RAR tools
+- hls.js 1.7.5 light build (Apache-2.0)   hls.light.min.js (+ hls-LICENSE.txt)   plays live radio in browsers that cannot open .m3u8 streams (Online radio)
 All work happens in the visitor's browser; files are never uploaded.

@@ -417,7 +417,7 @@ export function ImagesToPdf() {
 }
 
 // ---------- PDF to JPG ----------
-async function renderPage(page, scale, quality) {
+export async function renderPage(page, scale, quality) {
   let vp = page.getViewport({ scale });
   const max = 16_000_000; // keep the canvas inside what phones allow
   if (vp.width * vp.height > max) vp = page.getViewport({ scale: scale * Math.sqrt(max / (vp.width * vp.height)) });

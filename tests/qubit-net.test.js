@@ -205,7 +205,8 @@ import { MORE_TOOLS } from "@/lib/qubit-tools-more.js";
 
 describe("network tools wiring", () => {
   it("every registry tool has a runner and every network tool has text", () => {
-    expect([...TOOL_IDS, ...MORE_TOOLS.map((t) => t.id)].sort()).toEqual(QUBIT_TOOLS.map((t) => t.id).sort());
+    // Radio and sample file pages are drawn by MediaPage, not by a runner.
+    expect([...TOOL_IDS, ...MORE_TOOLS.map((t) => t.id)].sort()).toEqual(QUBIT_TOOLS.filter((t) => !["online-radio", "sample-files"].includes(t.cat)).map((t) => t.id).sort());
     for (const t of toolsIn("network")) { expect(t.about.length).toBeGreaterThan(10); expect(t.icon).toBeTruthy(); }
   });
 });

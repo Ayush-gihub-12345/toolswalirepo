@@ -1,0 +1,63 @@
+{
+  "shop": "Corner Store",
+  "open": true,
+  "address": {
+    "town": "Leeds",
+    "location": {
+      "lat": 53.8,
+      "lon": -1.55
+    }
+  },
+  "tags": [
+    "books",
+    "tea"
+  ],
+  "owner": null,
+  "orders": [
+    {
+      "order": 1,
+      "date": "2025-08-15",
+      "customer": "Quinn Tanaka",
+      "town": "Leeds",
+      "item": "Bike bell",
+      "quantity": 9,
+      "total": 85.5
+    },
+    {
+      "order": 2,
+      "date": "2025-08-21",
+      "customer": "Tara Fischer",
+      "town": "Osaka",
+      "item": "Water bottle",
+      "quantity": 9,
+      "total": 162
+    },
+    {
+      "order": 3,
+      "date": "2025-03-03",
+      "customer": "Rosa Baker",
+      "town": "Lyon",
+      "item": "Bike bell",
+      "quantity": 5,
+      "total": 47.5
+    },
+    {
+      "order": 4,
+      "date": "2025-11-24",
+      "customer": "Tara Fischer",
+      "town": "Lyon",
+      "item": "Umbrella",
+      "quantity": 8,
+      "total": 176
+    },
+    {
+      "order": 5,
+      "date": "2025-02-02",
+      "customer": "Ben Gupta",
+      "town": "Leeds",
+      "item": "Desk lamp",
+      "quantity": 9,
+      "total": 310.5
+    }
+  ]
+}

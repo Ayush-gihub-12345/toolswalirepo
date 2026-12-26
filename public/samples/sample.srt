@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+Good morning, Kestrel Point.
+
+2
+00:00:03,000 --> 00:00:05,500
+The wind is from the west.
+
+3
+00:00:06,000 --> 00:00:08,500
+And the light is burning well.
+
+4
+00:00:09,000 --> 00:00:11,500
+See you at the top.

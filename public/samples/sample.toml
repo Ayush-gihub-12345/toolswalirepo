@@ -1,0 +1,12 @@
+# A sample settings file
+name = "corner-store"
+version = "1.4.0"
+debug = false
+
+[server]
+host = "localhost"
+port = 8080
+
+[[items]]
+name = "Desk lamp"
+price = 34.5

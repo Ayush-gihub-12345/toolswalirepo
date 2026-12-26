@@ -1,0 +1,1001 @@
+order,date,customer,town,item,quantity,total
+1,2025-08-15,Quinn Tanaka,Leeds,Bike bell,9,85.5
+2,2025-08-21,Tara Fischer,Osaka,Water bottle,9,162
+3,2025-03-03,Rosa Baker,Lyon,Bike bell,5,47.5
+4,2025-11-24,Tara Fischer,Lyon,Umbrella,8,176
+5,2025-02-02,Ben Gupta,Leeds,Desk lamp,9,310.5
+6,2025-06-15,Sami Gupta,Nairobi,Desk lamp,8,276.0
+7,2025-08-01,Chitra Okafor,Quito,Backpack,5,299.5
+8,2025-02-23,Ivan Khan,Leeds,Umbrella,9,198
+9,2025-02-19,Diego Mwangi,Osaka,Wall clock,1,27
+10,2025-02-01,Ada Gupta,Leeds,Wall clock,7,189
+11,2025-07-23,Mateo Novak,Osaka,Desk lamp,8,276.0
+12,2025-06-03,Juno Khan,Lisbon,Backpack,5,299.5
+13,2025-03-08,Diego Almeida,Lisbon,Umbrella,2,44
+14,2025-03-22,Rosa Gupta,Perth,Bike bell,8,76.0
+15,2025-07-21,Mateo Dutta,Austin,Backpack,3,179.7
+16,2025-01-09,Sami Jensen,Lisbon,Umbrella,4,88
+17,2025-07-28,Tara Tanaka,Osaka,Backpack,3,179.7
+18,2025-04-15,Ivan Almeida,Lyon,Desk lamp,3,103.5
+19,2025-07-03,Chitra Chen,Leeds,Tea pot,5,158.75
+20,2025-10-12,Lena Weber,Perth,Backpack,1,59.9
+21,2025-10-05,Mateo Fischer,Pune,Water bottle,8,144
+22,2025-10-08,Goran Fischer,Nairobi,Wall clock,4,108
+23,2025-08-20,Chitra Novak,Lisbon,Backpack,7,419.3
+24,2025-01-17,Ivan Haddad,Austin,Notebook,2,8.4
+25,2025-10-16,Juno Rossi,Pune,Wall clock,7,189
+26,2025-04-16,Rosa Weber,Lyon,Notebook,3,12.6
+27,2025-04-07,Ada Chen,Quito,Notebook,5,21.0
+28,2025-04-02,Ben Fischer,Quito,Umbrella,8,176
+29,2025-10-05,Chitra Lopez,Pune,Tea pot,9,285.75
+30,2025-11-24,Quinn Tanaka,Pune,Bike bell,6,57.0
+31,2025-08-12,Juno Baker,Lisbon,Desk lamp,1,34.5
+32,2025-02-24,Juno Khan,Pune,Notebook,8,33.6
+33,2025-08-18,Lena Baker,Pune,Notebook,2,8.4
+34,2025-02-22,Priya Chen,Austin,Tea pot,6,190.5
+35,2025-10-01,Tara Mwangi,Austin,Desk lamp,8,276.0
+36,2025-02-03,Diego Ito,Austin,Desk lamp,2,69.0
+37,2025-12-23,Sami Okafor,Perth,Tea pot,7,222.25
+38,2025-02-17,Quinn Almeida,Quito,Bike bell,9,85.5
+39,2025-01-08,Diego Patel,Lyon,Notebook,8,33.6
+40,2025-01-12,Juno Evans,Lyon,Bike bell,5,47.5
+41,2025-03-25,Kofi Okafor,Perth,Backpack,9,539.1
+42,2025-07-22,Ivan Gupta,Austin,Backpack,6,359.4
+43,2025-07-08,Sami Khan,Leeds,Backpack,4,239.6
+44,2025-08-12,Ben Chen,Quito,Water bottle,3,54
+45,2025-08-16,Ivan Gupta,Austin,Water bottle,2,36
+46,2025-08-22,Kofi Weber,Perth,Umbrella,9,198
+47,2025-01-09,Tara Baker,Quito,Tea pot,2,63.5
+48,2025-11-26,Sami Almeida,Pune,Tea pot,5,158.75
+49,2025-04-01,Ivan Haddad,Pune,Umbrella,8,176
+50,2025-08-04,Rosa Lopez,Osaka,Desk lamp,2,69.0
+51,2025-08-09,Farah Almeida,Perth,Backpack,4,239.6
+52,2025-04-09,Lena Silva,Nairobi,Desk lamp,3,103.5
+53,2025-12-08,Chitra Novak,Austin,Water bottle,7,126
+54,2025-08-07,Ada Mwangi,Nairobi,Water bottle,8,144
+55,2025-06-21,Goran Dutta,Osaka,Tea pot,8,254.0
+56,2025-07-03,Juno Silva,Oslo,Backpack,4,239.6
+57,2025-06-17,Chitra Baker,Perth,Wall clock,1,27
+58,2025-07-25,Ivan Patel,Lisbon,Tea pot,9,285.75
+59,2025-07-26,Ben Fischer,Nairobi,Backpack,2,119.8
+60,2025-08-05,Quinn Rossi,Perth,Tea pot,3,95.25
+61,2025-04-15,Quinn Silva,Quito,Bike bell,2,19.0
+62,2025-09-27,Rosa Ito,Quito,Water bottle,9,162
+63,2025-05-28,Elif Silva,Nairobi,Umbrella,4,88
+64,2025-04-14,Rosa Dutta,Nairobi,Wall clock,8,216
+65,2025-01-18,Ben Rossi,Austin,Desk lamp,7,241.5
+66,2025-02-23,Farah Chen,Nairobi,Notebook,8,33.6
+67,2025-07-09,Hana Patel,Perth,Bike bell,7,66.5
+68,2025-07-27,Priya Rossi,Oslo,Water bottle,6,108
+69,2025-07-20,Ada Ito,Pune,Notebook,4,16.8
+70,2025-04-05,Hana Almeida,Quito,Desk lamp,1,34.5
+71,2025-04-20,Priya Dutta,Perth,Tea pot,6,190.5
+72,2025-10-09,Goran Rossi,Austin,Notebook,9,37.8
+73,2025-11-14,Quinn Weber,Pune,Desk lamp,7,241.5
+74,2025-11-07,Quinn Gupta,Nairobi,Backpack,9,539.1
+75,2025-12-21,Lena Fischer,Oslo,Water bottle,4,72
+76,2025-04-25,Goran Dutta,Pune,Tea pot,4,127.0
+77,2025-12-03,Ivan Mwangi,Osaka,Backpack,3,179.7
+78,2025-09-26,Elif Gupta,Austin,Umbrella,7,154
+79,2025-04-19,Lena Lopez,Osaka,Desk lamp,2,69.0
+80,2025-11-27,Goran Chen,Perth,Tea pot,9,285.75
+81,2025-01-25,Rosa Weber,Nairobi,Notebook,1,4.2
+82,2025-04-06,Diego Gupta,Pune,Bike bell,3,28.5
+83,2025-11-04,Sami Baker,Pune,Water bottle,5,90
+84,2025-02-11,Mateo Okafor,Austin,Bike bell,2,19.0
+85,2025-04-20,Lena Almeida,Lisbon,Tea pot,7,222.25
+86,2025-07-15,Lena Lopez,Austin,Backpack,3,179.7
+87,2025-02-17,Ada Khan,Osaka,Backpack,3,179.7
+88,2025-09-19,Kofi Ito,Quito,Umbrella,4,88
+89,2025-07-05,Kofi Silva,Oslo,Notebook,3,12.6
+90,2025-07-07,Farah Chen,Oslo,Umbrella,3,66
+91,2025-02-01,Lena Weber,Lisbon,Wall clock,8,216
+92,2025-11-10,Kofi Gupta,Austin,Backpack,5,299.5
+93,2025-02-13,Quinn Patel,Leeds,Water bottle,9,162
+94,2025-10-01,Diego Weber,Osaka,Notebook,7,29.4
+95,2025-08-13,Quinn Baker,Leeds,Backpack,5,299.5
+96,2025-02-09,Ivan Ito,Oslo,Umbrella,1,22
+97,2025-10-28,Diego Okafor,Osaka,Umbrella,9,198
+98,2025-03-13,Priya Fischer,Perth,Desk lamp,7,241.5
+99,2025-08-14,Juno Rossi,Austin,Desk lamp,7,241.5
+100,2025-09-10,Priya Ito,Nairobi,Wall clock,6,162
+101,2025-01-01,Hana Tanaka,Lisbon,Wall clock,5,135
+102,2025-11-13,Ben Khan,Austin,Water bottle,7,126
+103,2025-02-26,Hana Novak,Perth,Desk lamp,6,207.0
+104,2025-01-17,Diego Okafor,Pune,Wall clock,4,108
+105,2025-01-20,Nia Okafor,Osaka,Backpack,2,119.8
+106,2025-06-17,Elif Dutta,Oslo,Backpack,1,59.9
+107,2025-11-14,Omar Weber,Quito,Bike bell,3,28.5
+108,2025-12-17,Elif Jensen,Pune,Umbrella,6,132
+109,2025-02-17,Juno Rossi,Lyon,Backpack,8,479.2
+110,2025-05-20,Sami Tanaka,Leeds,Tea pot,5,158.75
+111,2025-04-08,Quinn Gupta,Lisbon,Wall clock,4,108
+112,2025-05-09,Nia Almeida,Lyon,Desk lamp,1,34.5
+113,2025-04-18,Ivan Chen,Osaka,Desk lamp,2,69.0
+114,2025-04-21,Lena Patel,Perth,Water bottle,9,162
+115,2025-06-11,Priya Evans,Osaka,Tea pot,4,127.0
+116,2025-10-27,Goran Okafor,Austin,Notebook,8,33.6
+117,2025-03-12,Elif Weber,Oslo,Wall clock,7,189
+118,2025-12-27,Farah Novak,Oslo,Wall clock,9,243
+119,2025-06-03,Rosa Chen,Austin,Notebook,8,33.6
+120,2025-05-27,Ada Chen,Quito,Bike bell,8,76.0
+121,2025-12-10,Priya Khan,Quito,Backpack,2,119.8
+122,2025-06-22,Kofi Lopez,Osaka,Water bottle,4,72
+123,2025-10-20,Ivan Okafor,Nairobi,Tea pot,8,254.0
+124,2025-06-08,Mateo Rossi,Leeds,Wall clock,8,216
+125,2025-06-01,Lena Mwangi,Lyon,Notebook,6,25.2
+126,2025-12-19,Lena Mwangi,Nairobi,Umbrella,4,88
+127,2025-03-03,Omar Jensen,Lisbon,Water bottle,3,54
+128,2025-01-18,Farah Tanaka,Quito,Backpack,9,539.1
+129,2025-02-19,Rosa Jensen,Nairobi,Desk lamp,7,241.5
+130,2025-02-09,Diego Khan,Osaka,Notebook,6,25.2
+131,2025-02-24,Nia Haddad,Leeds,Desk lamp,3,103.5
+132,2025-06-25,Omar Mwangi,Oslo,Bike bell,9,85.5
+133,2025-11-05,Priya Patel,Nairobi,Tea pot,6,190.5
+134,2025-07-25,Lena Almeida,Austin,Notebook,1,4.2
+135,2025-09-21,Ada Rossi,Oslo,Notebook,8,33.6
+136,2025-07-14,Elif Haddad,Pune,Desk lamp,2,69.0
+137,2025-06-07,Mateo Novak,Nairobi,Umbrella,3,66
+138,2025-01-16,Juno Dutta,Quito,Wall clock,5,135
+139,2025-01-25,Omar Almeida,Lyon,Water bottle,3,54
+140,2025-06-04,Goran Fischer,Oslo,Bike bell,1,9.5
+141,2025-10-23,Priya Weber,Nairobi,Backpack,4,239.6
+142,2025-03-09,Mateo Fischer,Quito,Backpack,8,479.2
+143,2025-08-13,Kofi Silva,Osaka,Bike bell,5,47.5
+144,2025-07-02,Goran Evans,Austin,Bike bell,4,38.0
+145,2025-11-08,Ada Patel,Oslo,Wall clock,1,27
+146,2025-12-14,Tara Fischer,Austin,Bike bell,4,38.0
+147,2025-03-09,Quinn Evans,Lyon,Water bottle,6,108
+148,2025-09-02,Elif Tanaka,Pune,Wall clock,9,243
+149,2025-03-27,Elif Chen,Oslo,Desk lamp,4,138.0
+150,2025-02-16,Omar Chen,Lyon,Wall clock,9,243
+151,2025-04-14,Goran Chen,Perth,Wall clock,1,27
+152,2025-09-14,Quinn Patel,Pune,Backpack,1,59.9
+153,2025-05-13,Chitra Silva,Quito,Wall clock,6,162
+154,2025-06-03,Elif Dutta,Austin,Bike bell,2,19.0
+155,2025-11-15,Ada Mwangi,Perth,Bike bell,2,19.0
+156,2025-10-04,Omar Almeida,Leeds,Backpack,5,299.5
+157,2025-11-13,Rosa Jensen,Oslo,Water bottle,5,90
+158,2025-11-03,Ivan Gupta,Leeds,Umbrella,9,198
+159,2025-06-10,Ivan Tanaka,Perth,Umbrella,2,44
+160,2025-07-03,Diego Evans,Lyon,Tea pot,8,254.0
+161,2025-11-21,Farah Fischer,Leeds,Notebook,3,12.6
+162,2025-08-19,Chitra Dutta,Leeds,Umbrella,1,22
+163,2025-02-14,Nia Chen,Oslo,Desk lamp,3,103.5
+164,2025-03-21,Goran Evans,Austin,Umbrella,9,198
+165,2025-07-20,Ada Mwangi,Lyon,Bike bell,6,57.0
+166,2025-11-20,Quinn Almeida,Quito,Tea pot,4,127.0
+167,2025-06-10,Omar Dutta,Nairobi,Tea pot,4,127.0
+168,2025-09-11,Juno Dutta,Lyon,Umbrella,4,88
+169,2025-09-10,Rosa Haddad,Oslo,Water bottle,5,90
+170,2025-09-23,Goran Tanaka,Lisbon,Water bottle,4,72
+171,2025-03-08,Priya Tanaka,Austin,Backpack,2,119.8
+172,2025-02-28,Lena Ito,Perth,Tea pot,6,190.5
+173,2025-12-05,Hana Tanaka,Nairobi,Notebook,8,33.6
+174,2025-05-06,Kofi Weber,Pune,Notebook,9,37.8
+175,2025-05-22,Lena Haddad,Lyon,Notebook,1,4.2
+176,2025-03-20,Rosa Chen,Perth,Tea pot,3,95.25
+177,2025-03-26,Elif Jensen,Austin,Desk lamp,7,241.5
+178,2025-04-14,Omar Baker,Pune,Desk lamp,3,103.5
+179,2025-10-13,Farah Khan,Nairobi,Umbrella,2,44
+180,2025-04-19,Kofi Baker,Lisbon,Water bottle,5,90
+181,2025-08-20,Diego Patel,Oslo,Water bottle,7,126
+182,2025-05-16,Omar Novak,Austin,Umbrella,7,154
+183,2025-09-11,Quinn Rossi,Austin,Notebook,2,8.4
+184,2025-06-02,Juno Weber,Austin,Umbrella,1,22
+185,2025-05-19,Chitra Haddad,Osaka,Umbrella,6,132
+186,2025-09-28,Mateo Baker,Perth,Bike bell,4,38.0
+187,2025-04-18,Juno Mwangi,Leeds,Notebook,9,37.8
+188,2025-09-14,Sami Fischer,Leeds,Notebook,6,25.2
+189,2025-02-04,Quinn Evans,Osaka,Umbrella,2,44
+190,2025-05-08,Juno Almeida,Oslo,Bike bell,1,9.5
+191,2025-08-15,Quinn Mwangi,Pune,Water bottle,2,36
+192,2025-01-10,Ada Okafor,Oslo,Tea pot,4,127.0
+193,2025-08-05,Priya Gupta,Leeds,Wall clock,6,162
+194,2025-04-11,Lena Patel,Lisbon,Wall clock,1,27
+195,2025-04-18,Hana Gupta,Lisbon,Water bottle,9,162
+196,2025-12-27,Kofi Ito,Austin,Notebook,5,21.0
+197,2025-12-25,Omar Novak,Osaka,Water bottle,6,108
+198,2025-05-04,Goran Ito,Pune,Water bottle,4,72
+199,2025-11-10,Ivan Lopez,Nairobi,Backpack,9,539.1
+200,2025-04-10,Farah Haddad,Quito,Notebook,9,37.8
+201,2025-08-03,Omar Rossi,Osaka,Water bottle,2,36
+202,2025-10-19,Juno Silva,Quito,Desk lamp,1,34.5
+203,2025-03-10,Goran Haddad,Pune,Umbrella,2,44
+204,2025-01-06,Elif Baker,Lyon,Wall clock,9,243
+205,2025-01-16,Ben Fischer,Osaka,Bike bell,7,66.5
+206,2025-11-16,Ben Rossi,Quito,Tea pot,6,190.5
+207,2025-02-20,Nia Haddad,Perth,Water bottle,3,54
+208,2025-05-16,Rosa Haddad,Lyon,Wall clock,4,108
+209,2025-01-07,Tara Baker,Lyon,Bike bell,5,47.5
+210,2025-06-05,Tara Almeida,Lyon,Bike bell,3,28.5
+211,2025-09-15,Ivan Almeida,Osaka,Bike bell,7,66.5
+212,2025-10-21,Rosa Tanaka,Leeds,Notebook,3,12.6
+213,2025-05-14,Ben Khan,Lyon,Water bottle,1,18
+214,2025-02-21,Quinn Fischer,Austin,Wall clock,8,216
+215,2025-03-16,Tara Okafor,Lisbon,Wall clock,4,108
+216,2025-08-12,Goran Baker,Pune,Tea pot,7,222.25
+217,2025-03-24,Omar Rossi,Lisbon,Bike bell,3,28.5
+218,2025-07-17,Elif Chen,Austin,Desk lamp,4,138.0
+219,2025-07-03,Ben Weber,Leeds,Wall clock,8,216
+220,2025-02-18,Hana Novak,Perth,Wall clock,5,135
+221,2025-06-10,Kofi Weber,Leeds,Notebook,4,16.8
+222,2025-07-19,Ben Khan,Lyon,Desk lamp,3,103.5
+223,2025-07-27,Goran Mwangi,Austin,Water bottle,8,144
+224,2025-07-12,Hana Fischer,Nairobi,Desk lamp,4,138.0
+225,2025-04-13,Goran Weber,Perth,Water bottle,8,144
+226,2025-08-16,Farah Patel,Leeds,Wall clock,8,216
+227,2025-02-02,Ivan Lopez,Quito,Umbrella,7,154
+228,2025-03-24,Ivan Rossi,Austin,Desk lamp,9,310.5
+229,2025-02-12,Ben Evans,Oslo,Backpack,5,299.5
+230,2025-12-27,Diego Almeida,Oslo,Water bottle,4,72
+231,2025-02-28,Mateo Khan,Quito,Umbrella,8,176
+232,2025-07-20,Hana Patel,Lisbon,Desk lamp,5,172.5
+233,2025-09-20,Elif Baker,Leeds,Backpack,3,179.7
+234,2025-07-16,Rosa Evans,Nairobi,Wall clock,7,189
+235,2025-12-15,Mateo Evans,Leeds,Wall clock,6,162
+236,2025-12-15,Mateo Evans,Austin,Wall clock,9,243
+237,2025-02-10,Lena Lopez,Lyon,Tea pot,4,127.0
+238,2025-01-28,Ada Patel,Lyon,Backpack,3,179.7
+239,2025-11-22,Chitra Gupta,Nairobi,Desk lamp,5,172.5
+240,2025-06-08,Ivan Chen,Austin,Tea pot,2,63.5
+241,2025-08-02,Priya Mwangi,Oslo,Notebook,7,29.4
+242,2025-12-09,Hana Fischer,Austin,Wall clock,8,216
+243,2025-03-12,Hana Rossi,Osaka,Backpack,8,479.2
+244,2025-03-16,Sami Ito,Nairobi,Tea pot,7,222.25
+245,2025-07-04,Lena Chen,Austin,Wall clock,1,27
+246,2025-07-16,Sami Jensen,Perth,Wall clock,1,27
+247,2025-02-01,Ben Lopez,Oslo,Tea pot,5,158.75
+248,2025-05-27,Farah Patel,Austin,Tea pot,5,158.75
+249,2025-01-19,Goran Chen,Lisbon,Tea pot,6,190.5
+250,2025-02-09,Chitra Okafor,Perth,Umbrella,7,154
+251,2025-01-26,Elif Rossi,Quito,Umbrella,7,154
+252,2025-06-16,Ada Evans,Lyon,Wall clock,8,216
+253,2025-04-09,Hana Haddad,Nairobi,Backpack,5,299.5
+254,2025-07-01,Hana Silva,Perth,Desk lamp,9,310.5
+255,2025-12-26,Kofi Ito,Oslo,Notebook,9,37.8
+256,2025-06-26,Goran Mwangi,Pune,Notebook,1,4.2
+257,2025-03-11,Tara Patel,Lyon,Backpack,3,179.7
+258,2025-07-10,Lena Silva,Perth,Wall clock,6,162
+259,2025-06-11,Farah Rossi,Pune,Backpack,4,239.6
+260,2025-02-23,Juno Dutta,Perth,Notebook,2,8.4
+261,2025-03-20,Nia Patel,Lisbon,Bike bell,1,9.5
+262,2025-07-17,Mateo Ito,Quito,Tea pot,5,158.75
+263,2025-03-11,Goran Tanaka,Pune,Tea pot,6,190.5
+264,2025-10-24,Ivan Fischer,Pune,Umbrella,3,66
+265,2025-10-22,Juno Haddad,Pune,Backpack,7,419.3
+266,2025-10-23,Elif Ito,Quito,Desk lamp,8,276.0
+267,2025-11-22,Mateo Mwangi,Pune,Umbrella,5,110
+268,2025-12-04,Ben Gupta,Quito,Desk lamp,3,103.5
+269,2025-02-13,Kofi Almeida,Nairobi,Tea pot,9,285.75
+270,2025-06-03,Juno Okafor,Quito,Bike bell,3,28.5
+271,2025-12-20,Nia Evans,Lyon,Backpack,7,419.3
+272,2025-09-10,Elif Okafor,Pune,Umbrella,4,88
+273,2025-05-16,Nia Dutta,Pune,Notebook,9,37.8
+274,2025-05-19,Sami Evans,Quito,Tea pot,1,31.75
+275,2025-06-08,Chitra Patel,Leeds,Umbrella,5,110
+276,2025-05-18,Ben Evans,Osaka,Tea pot,9,285.75
+277,2025-11-03,Ada Fischer,Oslo,Desk lamp,5,172.5
+278,2025-04-28,Nia Patel,Lisbon,Bike bell,3,28.5
+279,2025-09-13,Rosa Baker,Leeds,Umbrella,6,132
+280,2025-04-10,Hana Okafor,Lyon,Wall clock,5,135
+281,2025-01-06,Rosa Dutta,Osaka,Desk lamp,3,103.5
+282,2025-01-25,Rosa Jensen,Osaka,Wall clock,6,162
+283,2025-04-03,Lena Almeida,Nairobi,Bike bell,1,9.5
+284,2025-12-16,Mateo Jensen,Nairobi,Wall clock,4,108
+285,2025-07-27,Nia Ito,Lyon,Notebook,8,33.6
+286,2025-10-05,Hana Khan,Austin,Desk lamp,1,34.5
+287,2025-11-09,Lena Okafor,Oslo,Tea pot,9,285.75
+288,2025-02-21,Kofi Weber,Osaka,Wall clock,5,135
+289,2025-04-24,Farah Gupta,Lisbon,Wall clock,6,162
+290,2025-05-22,Goran Fischer,Oslo,Water bottle,9,162
+291,2025-03-12,Lena Fischer,Austin,Notebook,3,12.6
+292,2025-07-17,Ben Mwangi,Osaka,Desk lamp,1,34.5
+293,2025-04-01,Farah Khan,Osaka,Tea pot,9,285.75
+294,2025-07-16,Hana Patel,Austin,Notebook,6,25.2
+295,2025-02-22,Mateo Khan,Pune,Water bottle,5,90
+296,2025-01-05,Mateo Baker,Leeds,Tea pot,9,285.75
+297,2025-12-21,Nia Rossi,Lyon,Tea pot,8,254.0
+298,2025-12-23,Omar Novak,Perth,Notebook,2,8.4
+299,2025-09-08,Mateo Weber,Nairobi,Umbrella,7,154
+300,2025-01-17,Omar Okafor,Quito,Desk lamp,9,310.5
+301,2025-06-05,Rosa Okafor,Oslo,Desk lamp,1,34.5
+302,2025-04-24,Priya Silva,Austin,Wall clock,6,162
+303,2025-08-04,Hana Fischer,Pune,Desk lamp,3,103.5
+304,2025-09-09,Ivan Chen,Pune,Notebook,2,8.4
+305,2025-05-17,Lena Okafor,Leeds,Desk lamp,6,207.0
+306,2025-04-16,Ivan Haddad,Osaka,Desk lamp,7,241.5
+307,2025-08-26,Priya Haddad,Osaka,Notebook,9,37.8
+308,2025-09-03,Elif Lopez,Pune,Bike bell,1,9.5
+309,2025-01-12,Hana Jensen,Osaka,Notebook,6,25.2
+310,2025-10-13,Ada Weber,Perth,Umbrella,3,66
+311,2025-02-21,Goran Silva,Oslo,Bike bell,2,19.0
+312,2025-11-14,Mateo Almeida,Oslo,Backpack,9,539.1
+313,2025-11-20,Goran Gupta,Pune,Tea pot,5,158.75
+314,2025-12-19,Omar Baker,Pune,Water bottle,3,54
+315,2025-05-12,Tara Weber,Oslo,Wall clock,2,54
+316,2025-01-03,Goran Lopez,Quito,Wall clock,4,108
+317,2025-03-03,Ivan Novak,Oslo,Umbrella,4,88
+318,2025-08-05,Quinn Dutta,Osaka,Umbrella,5,110
+319,2025-12-14,Hana Patel,Lyon,Tea pot,9,285.75
+320,2025-02-28,Juno Chen,Perth,Notebook,5,21.0
+321,2025-07-07,Nia Weber,Leeds,Backpack,8,479.2
+322,2025-06-14,Kofi Jensen,Lyon,Bike bell,2,19.0
+323,2025-05-22,Ada Weber,Leeds,Bike bell,5,47.5
+324,2025-06-05,Sami Ito,Austin,Desk lamp,7,241.5
+325,2025-06-04,Sami Dutta,Nairobi,Umbrella,5,110
+326,2025-04-03,Lena Almeida,Oslo,Notebook,8,33.6
+327,2025-01-22,Elif Patel,Osaka,Desk lamp,6,207.0
+328,2025-08-17,Kofi Patel,Lyon,Tea pot,3,95.25
+329,2025-01-26,Mateo Novak,Leeds,Desk lamp,4,138.0
+330,2025-02-15,Mateo Gupta,Nairobi,Notebook,1,4.2
+331,2025-06-27,Elif Rossi,Austin,Backpack,8,479.2
+332,2025-01-06,Tara Ito,Perth,Notebook,2,8.4
+333,2025-08-05,Ada Lopez,Oslo,Notebook,7,29.4
+334,2025-06-14,Rosa Silva,Nairobi,Desk lamp,2,69.0
+335,2025-05-17,Sami Dutta,Osaka,Notebook,2,8.4
+336,2025-11-03,Quinn Rossi,Quito,Backpack,3,179.7
+337,2025-04-08,Sami Novak,Perth,Wall clock,6,162
+338,2025-10-15,Farah Silva,Osaka,Desk lamp,4,138.0
+339,2025-02-26,Quinn Evans,Pune,Bike bell,3,28.5
+340,2025-10-20,Diego Novak,Lisbon,Water bottle,7,126
+341,2025-02-24,Mateo Fischer,Quito,Backpack,3,179.7
+342,2025-02-16,Juno Silva,Lisbon,Desk lamp,7,241.5
+343,2025-05-03,Goran Ito,Nairobi,Umbrella,7,154
+344,2025-06-16,Goran Silva,Pune,Notebook,7,29.4
+345,2025-11-10,Ivan Weber,Quito,Notebook,7,29.4
+346,2025-02-14,Priya Mwangi,Oslo,Backpack,6,359.4
+347,2025-08-04,Ben Jensen,Nairobi,Umbrella,6,132
+348,2025-09-13,Rosa Khan,Austin,Desk lamp,3,103.5
+349,2025-12-12,Ben Khan,Oslo,Backpack,2,119.8
+350,2025-09-24,Quinn Patel,Lisbon,Bike bell,4,38.0
+351,2025-10-04,Ada Tanaka,Oslo,Tea pot,7,222.25
+352,2025-10-23,Lena Jensen,Leeds,Backpack,6,359.4
+353,2025-03-16,Diego Rossi,Oslo,Desk lamp,6,207.0
+354,2025-04-09,Sami Ito,Austin,Desk lamp,2,69.0
+355,2025-02-10,Sami Dutta,Osaka,Tea pot,7,222.25
+356,2025-05-11,Ben Khan,Pune,Umbrella,4,88
+357,2025-11-10,Ben Patel,Lisbon,Water bottle,5,90
+358,2025-09-05,Kofi Almeida,Lyon,Umbrella,2,44
+359,2025-01-27,Priya Novak,Oslo,Backpack,9,539.1
+360,2025-02-15,Elif Mwangi,Perth,Notebook,3,12.6
+361,2025-08-11,Chitra Dutta,Oslo,Umbrella,2,44
+362,2025-07-10,Rosa Dutta,Leeds,Notebook,2,8.4
+363,2025-06-18,Elif Dutta,Pune,Notebook,7,29.4
+364,2025-07-02,Nia Mwangi,Leeds,Wall clock,8,216
+365,2025-07-23,Mateo Rossi,Perth,Bike bell,8,76.0
+366,2025-12-28,Farah Tanaka,Oslo,Notebook,9,37.8
+367,2025-06-27,Farah Lopez,Austin,Backpack,1,59.9
+368,2025-10-19,Omar Lopez,Lyon,Umbrella,8,176
+369,2025-12-13,Kofi Chen,Perth,Water bottle,8,144
+370,2025-06-24,Nia Tanaka,Lisbon,Backpack,5,299.5
+371,2025-05-13,Hana Gupta,Austin,Wall clock,2,54
+372,2025-03-14,Quinn Okafor,Austin,Notebook,9,37.8
+373,2025-04-06,Tara Dutta,Quito,Bike bell,2,19.0
+374,2025-12-12,Sami Fischer,Nairobi,Water bottle,1,18
+375,2025-08-05,Omar Lopez,Quito,Bike bell,6,57.0
+376,2025-03-07,Goran Silva,Lyon,Notebook,4,16.8
+377,2025-03-25,Goran Tanaka,Pune,Tea pot,2,63.5
+378,2025-06-04,Juno Weber,Quito,Tea pot,6,190.5
+379,2025-06-01,Farah Silva,Quito,Notebook,4,16.8
+380,2025-05-18,Elif Ito,Perth,Wall clock,5,135
+381,2025-01-10,Ivan Rossi,Pune,Notebook,5,21.0
+382,2025-09-28,Elif Weber,Osaka,Umbrella,3,66
+383,2025-11-23,Sami Ito,Quito,Water bottle,9,162
+384,2025-06-21,Rosa Haddad,Perth,Desk lamp,7,241.5
+385,2025-06-24,Goran Rossi,Quito,Bike bell,6,57.0
+386,2025-02-18,Diego Tanaka,Osaka,Tea pot,4,127.0
+387,2025-02-19,Diego Gupta,Oslo,Wall clock,1,27
+388,2025-03-02,Chitra Evans,Lisbon,Wall clock,6,162
+389,2025-11-28,Quinn Silva,Osaka,Umbrella,3,66
+390,2025-11-06,Chitra Rossi,Oslo,Umbrella,9,198
+391,2025-12-04,Nia Evans,Perth,Bike bell,4,38.0
+392,2025-12-16,Ada Silva,Nairobi,Backpack,2,119.8
+393,2025-05-09,Kofi Haddad,Quito,Notebook,3,12.6
+394,2025-03-28,Nia Almeida,Lyon,Water bottle,9,162
+395,2025-03-03,Quinn Fischer,Lisbon,Bike bell,6,57.0
+396,2025-05-28,Juno Almeida,Austin,Notebook,2,8.4
+397,2025-03-23,Tara Rossi,Lyon,Desk lamp,3,103.5
+398,2025-06-03,Goran Mwangi,Leeds,Notebook,1,4.2
+399,2025-06-08,Lena Mwangi,Lisbon,Umbrella,6,132
+400,2025-01-19,Lena Rossi,Oslo,Backpack,5,299.5
+401,2025-11-08,Nia Fischer,Leeds,Tea pot,8,254.0
+402,2025-05-15,Priya Haddad,Oslo,Water bottle,4,72
+403,2025-11-21,Tara Ito,Lyon,Water bottle,4,72
+404,2025-03-10,Hana Chen,Quito,Wall clock,1,27
+405,2025-11-02,Hana Silva,Osaka,Tea pot,4,127.0
+406,2025-04-15,Goran Baker,Austin,Notebook,9,37.8
+407,2025-11-12,Chitra Chen,Austin,Water bottle,6,108
+408,2025-11-26,Hana Khan,Leeds,Water bottle,7,126
+409,2025-09-19,Chitra Patel,Lisbon,Umbrella,5,110
+410,2025-01-13,Chitra Novak,Pune,Desk lamp,8,276.0
+411,2025-04-06,Priya Haddad,Oslo,Water bottle,2,36
+412,2025-03-05,Kofi Baker,Leeds,Tea pot,3,95.25
+413,2025-12-22,Hana Okafor,Oslo,Backpack,3,179.7
+414,2025-05-05,Chitra Fischer,Oslo,Tea pot,2,63.5
+415,2025-05-11,Farah Tanaka,Osaka,Desk lamp,2,69.0
+416,2025-09-18,Sami Okafor,Nairobi,Wall clock,9,243
+417,2025-02-21,Hana Almeida,Osaka,Wall clock,2,54
+418,2025-03-06,Kofi Tanaka,Osaka,Wall clock,9,243
+419,2025-10-15,Lena Weber,Perth,Wall clock,8,216
+420,2025-04-05,Priya Almeida,Perth,Bike bell,1,9.5
+421,2025-01-10,Farah Baker,Pune,Umbrella,9,198
+422,2025-01-01,Hana Novak,Perth,Umbrella,4,88
+423,2025-01-06,Kofi Almeida,Pune,Notebook,8,33.6
+424,2025-06-09,Tara Silva,Oslo,Wall clock,1,27
+425,2025-10-24,Kofi Fischer,Oslo,Bike bell,5,47.5
+426,2025-07-18,Sami Okafor,Quito,Water bottle,7,126
+427,2025-04-22,Tara Fischer,Perth,Tea pot,8,254.0
+428,2025-12-11,Hana Silva,Lyon,Wall clock,3,81
+429,2025-12-11,Juno Dutta,Lisbon,Umbrella,3,66
+430,2025-09-04,Priya Rossi,Austin,Tea pot,8,254.0
+431,2025-07-09,Priya Tanaka,Lyon,Desk lamp,8,276.0
+432,2025-02-11,Priya Patel,Lisbon,Bike bell,1,9.5
+433,2025-05-18,Omar Baker,Osaka,Water bottle,1,18
+434,2025-04-19,Mateo Baker,Quito,Wall clock,1,27
+435,2025-02-14,Lena Silva,Lisbon,Backpack,9,539.1
+436,2025-08-05,Juno Khan,Nairobi,Notebook,8,33.6
+437,2025-11-07,Omar Jensen,Pune,Tea pot,4,127.0
+438,2025-05-26,Farah Dutta,Perth,Backpack,5,299.5
+439,2025-01-26,Ada Rossi,Oslo,Wall clock,4,108
+440,2025-11-28,Chitra Fischer,Osaka,Bike bell,7,66.5
+441,2025-07-10,Ivan Fischer,Lyon,Wall clock,5,135
+442,2025-12-24,Ben Novak,Austin,Wall clock,3,81
+443,2025-10-09,Priya Patel,Leeds,Umbrella,1,22
+444,2025-01-01,Farah Patel,Leeds,Umbrella,6,132
+445,2025-12-05,Quinn Novak,Oslo,Backpack,2,119.8
+446,2025-12-06,Ada Ito,Osaka,Bike bell,5,47.5
+447,2025-01-01,Juno Silva,Lyon,Tea pot,6,190.5
+448,2025-01-11,Diego Ito,Leeds,Wall clock,8,216
+449,2025-01-04,Rosa Baker,Perth,Bike bell,2,19.0
+450,2025-04-19,Lena Haddad,Austin,Backpack,5,299.5
+451,2025-02-11,Ben Lopez,Quito,Tea pot,7,222.25
+452,2025-07-08,Priya Chen,Osaka,Umbrella,4,88
+453,2025-08-22,Nia Silva,Nairobi,Umbrella,7,154
+454,2025-07-01,Quinn Chen,Leeds,Wall clock,9,243
+455,2025-10-05,Farah Silva,Quito,Water bottle,1,18
+456,2025-11-02,Ben Okafor,Lisbon,Tea pot,5,158.75
+457,2025-08-07,Ivan Baker,Nairobi,Umbrella,2,44
+458,2025-05-15,Tara Okafor,Pune,Notebook,1,4.2
+459,2025-10-26,Hana Mwangi,Leeds,Umbrella,8,176
+460,2025-02-23,Sami Evans,Leeds,Umbrella,1,22
+461,2025-07-01,Mateo Chen,Austin,Desk lamp,8,276.0
+462,2025-04-08,Priya Tanaka,Oslo,Bike bell,2,19.0
+463,2025-05-01,Hana Rossi,Lyon,Notebook,6,25.2
+464,2025-04-09,Ben Chen,Quito,Umbrella,7,154
+465,2025-06-22,Nia Gupta,Perth,Bike bell,4,38.0
+466,2025-04-20,Ada Novak,Quito,Umbrella,6,132
+467,2025-12-16,Rosa Okafor,Austin,Notebook,8,33.6
+468,2025-12-08,Juno Haddad,Lyon,Umbrella,2,44
+469,2025-04-21,Juno Haddad,Lyon,Bike bell,7,66.5
+470,2025-10-24,Kofi Tanaka,Austin,Notebook,9,37.8
+471,2025-06-25,Nia Ito,Osaka,Desk lamp,7,241.5
+472,2025-07-10,Goran Novak,Lisbon,Umbrella,4,88
+473,2025-04-27,Mateo Chen,Lyon,Bike bell,1,9.5
+474,2025-10-16,Ivan Ito,Nairobi,Tea pot,6,190.5
+475,2025-03-01,Elif Tanaka,Oslo,Umbrella,9,198
+476,2025-10-11,Quinn Patel,Oslo,Desk lamp,5,172.5
+477,2025-11-16,Juno Novak,Pune,Water bottle,8,144
+478,2025-08-15,Quinn Silva,Perth,Notebook,1,4.2
+479,2025-06-14,Ben Chen,Lisbon,Desk lamp,5,172.5
+480,2025-12-06,Lena Gupta,Austin,Wall clock,9,243
+481,2025-06-19,Rosa Rossi,Lisbon,Wall clock,3,81
+482,2025-11-13,Elif Jensen,Lyon,Tea pot,7,222.25
+483,2025-03-01,Diego Chen,Lisbon,Backpack,4,239.6
+484,2025-01-16,Ben Tanaka,Lisbon,Backpack,5,299.5
+485,2025-04-20,Lena Khan,Oslo,Wall clock,6,162
+486,2025-12-11,Ada Okafor,Lyon,Backpack,8,479.2
+487,2025-06-08,Rosa Haddad,Lyon,Wall clock,9,243
+488,2025-11-11,Omar Novak,Pune,Tea pot,3,95.25
+489,2025-08-12,Tara Lopez,Leeds,Water bottle,3,54
+490,2025-08-12,Ben Haddad,Perth,Tea pot,4,127.0
+491,2025-11-18,Sami Almeida,Osaka,Desk lamp,2,69.0
+492,2025-10-12,Priya Weber,Nairobi,Tea pot,1,31.75
+493,2025-02-14,Ada Weber,Pune,Umbrella,2,44
+494,2025-11-05,Kofi Baker,Perth,Wall clock,1,27
+495,2025-09-01,Lena Haddad,Oslo,Wall clock,4,108
+496,2025-05-10,Ivan Almeida,Lisbon,Desk lamp,4,138.0
+497,2025-07-19,Farah Ito,Pune,Tea pot,5,158.75
+498,2025-02-16,Quinn Gupta,Quito,Notebook,3,12.6
+499,2025-04-14,Mateo Lopez,Nairobi,Bike bell,9,85.5
+500,2025-08-17,Sami Silva,Leeds,Wall clock,8,216
+501,2025-05-10,Mateo Baker,Lisbon,Wall clock,1,27
+502,2025-09-07,Lena Silva,Perth,Bike bell,5,47.5
+503,2025-02-13,Quinn Silva,Leeds,Tea pot,8,254.0
+504,2025-02-08,Rosa Khan,Nairobi,Backpack,2,119.8
+505,2025-09-10,Ben Jensen,Nairobi,Umbrella,9,198
+506,2025-09-04,Ada Evans,Austin,Tea pot,2,63.5
+507,2025-09-14,Sami Silva,Lyon,Notebook,8,33.6
+508,2025-02-15,Hana Patel,Leeds,Desk lamp,3,103.5
+509,2025-06-19,Tara Almeida,Lisbon,Bike bell,9,85.5
+510,2025-10-03,Hana Jensen,Oslo,Backpack,4,239.6
+511,2025-09-04,Farah Ito,Leeds,Water bottle,9,162
+512,2025-01-12,Ben Evans,Leeds,Backpack,3,179.7
+513,2025-08-21,Kofi Ito,Pune,Desk lamp,3,103.5
+514,2025-10-01,Ben Tanaka,Quito,Tea pot,2,63.5
+515,2025-07-23,Farah Novak,Perth,Umbrella,5,110
+516,2025-10-09,Ivan Gupta,Osaka,Desk lamp,4,138.0
+517,2025-03-23,Hana Mwangi,Quito,Notebook,5,21.0
+518,2025-12-11,Priya Almeida,Lisbon,Notebook,7,29.4
+519,2025-10-13,Diego Rossi,Quito,Umbrella,8,176
+520,2025-01-12,Tara Lopez,Nairobi,Desk lamp,2,69.0
+521,2025-03-19,Tara Fischer,Leeds,Tea pot,7,222.25
+522,2025-11-25,Sami Haddad,Perth,Desk lamp,8,276.0
+523,2025-12-02,Chitra Silva,Lisbon,Backpack,8,479.2
+524,2025-07-15,Hana Novak,Lyon,Water bottle,4,72
+525,2025-06-24,Ben Lopez,Osaka,Umbrella,3,66
+526,2025-03-20,Ben Almeida,Leeds,Water bottle,5,90
+527,2025-02-23,Ben Evans,Oslo,Umbrella,3,66
+528,2025-04-10,Farah Gupta,Perth,Desk lamp,2,69.0
+529,2025-04-03,Quinn Fischer,Osaka,Notebook,7,29.4
+530,2025-07-14,Elif Mwangi,Lyon,Water bottle,9,162
+531,2025-01-16,Juno Baker,Lyon,Notebook,7,29.4
+532,2025-06-01,Nia Tanaka,Austin,Desk lamp,4,138.0
+533,2025-05-22,Elif Fischer,Austin,Wall clock,9,243
+534,2025-11-02,Ivan Jensen,Quito,Tea pot,2,63.5
+535,2025-02-23,Farah Mwangi,Oslo,Wall clock,4,108
+536,2025-09-04,Nia Lopez,Lyon,Wall clock,2,54
+537,2025-08-21,Ivan Tanaka,Pune,Wall clock,4,108
+538,2025-08-19,Chitra Evans,Lisbon,Wall clock,7,189
+539,2025-04-11,Tara Mwangi,Leeds,Umbrella,5,110
+540,2025-11-28,Ada Ito,Pune,Wall clock,8,216
+541,2025-12-20,Goran Silva,Quito,Tea pot,9,285.75
+542,2025-09-20,Kofi Almeida,Osaka,Backpack,7,419.3
+543,2025-11-11,Ivan Patel,Nairobi,Desk lamp,1,34.5
+544,2025-07-23,Hana Patel,Pune,Desk lamp,2,69.0
+545,2025-11-14,Ivan Khan,Nairobi,Bike bell,8,76.0
+546,2025-06-24,Omar Silva,Lyon,Umbrella,4,88
+547,2025-03-20,Tara Fischer,Lisbon,Water bottle,4,72
+548,2025-03-18,Goran Tanaka,Oslo,Umbrella,7,154
+549,2025-02-02,Elif Okafor,Quito,Desk lamp,6,207.0
+550,2025-08-28,Lena Dutta,Lisbon,Wall clock,9,243
+551,2025-04-04,Ada Tanaka,Pune,Desk lamp,8,276.0
+552,2025-09-12,Elif Chen,Lyon,Notebook,3,12.6
+553,2025-06-22,Lena Novak,Nairobi,Tea pot,2,63.5
+554,2025-11-18,Kofi Jensen,Perth,Backpack,1,59.9
+555,2025-08-07,Ada Okafor,Perth,Wall clock,7,189
+556,2025-10-17,Farah Rossi,Quito,Wall clock,8,216
+557,2025-03-12,Tara Lopez,Osaka,Desk lamp,9,310.5
+558,2025-08-20,Quinn Novak,Quito,Wall clock,2,54
+559,2025-07-22,Priya Lopez,Osaka,Umbrella,8,176
+560,2025-12-13,Rosa Chen,Pune,Notebook,1,4.2
+561,2025-10-14,Diego Weber,Leeds,Bike bell,3,28.5
+562,2025-11-10,Juno Lopez,Austin,Water bottle,8,144
+563,2025-01-06,Priya Evans,Pune,Backpack,1,59.9
+564,2025-02-24,Chitra Tanaka,Pune,Water bottle,3,54
+565,2025-08-06,Tara Baker,Quito,Backpack,6,359.4
+566,2025-12-05,Nia Chen,Osaka,Desk lamp,6,207.0
+567,2025-08-13,Goran Baker,Lyon,Desk lamp,6,207.0
+568,2025-08-10,Juno Novak,Leeds,Water bottle,8,144
+569,2025-03-15,Tara Fischer,Oslo,Notebook,7,29.4
+570,2025-01-27,Quinn Haddad,Pune,Desk lamp,7,241.5
+571,2025-03-18,Quinn Khan,Pune,Wall clock,4,108
+572,2025-06-22,Nia Haddad,Perth,Wall clock,4,108
+573,2025-09-04,Hana Fischer,Leeds,Notebook,2,8.4
+574,2025-11-16,Lena Gupta,Oslo,Umbrella,8,176
+575,2025-04-20,Tara Haddad,Pune,Notebook,3,12.6
+576,2025-10-17,Tara Weber,Austin,Notebook,9,37.8
+577,2025-11-12,Nia Lopez,Osaka,Umbrella,4,88
+578,2025-08-12,Rosa Ito,Pune,Wall clock,6,162
+579,2025-11-21,Ben Ito,Austin,Wall clock,7,189
+580,2025-03-10,Sami Mwangi,Osaka,Tea pot,2,63.5
+581,2025-11-03,Rosa Ito,Perth,Water bottle,9,162
+582,2025-02-12,Priya Gupta,Quito,Backpack,2,119.8
+583,2025-05-24,Priya Almeida,Leeds,Umbrella,5,110
+584,2025-04-01,Diego Novak,Osaka,Tea pot,8,254.0
+585,2025-01-08,Omar Okafor,Lyon,Notebook,9,37.8
+586,2025-06-02,Quinn Novak,Perth,Bike bell,6,57.0
+587,2025-03-12,Tara Tanaka,Osaka,Tea pot,5,158.75
+588,2025-11-03,Farah Silva,Osaka,Water bottle,6,108
+589,2025-07-20,Farah Jensen,Oslo,Notebook,3,12.6
+590,2025-02-25,Omar Baker,Perth,Wall clock,5,135
+591,2025-11-04,Farah Rossi,Nairobi,Water bottle,6,108
+592,2025-12-23,Tara Tanaka,Perth,Umbrella,9,198
+593,2025-12-02,Farah Jensen,Osaka,Notebook,3,12.6
+594,2025-08-06,Sami Tanaka,Quito,Bike bell,3,28.5
+595,2025-06-26,Nia Almeida,Perth,Tea pot,2,63.5
+596,2025-04-03,Lena Ito,Lyon,Umbrella,2,44
+597,2025-06-17,Goran Novak,Perth,Water bottle,7,126
+598,2025-01-22,Omar Dutta,Nairobi,Desk lamp,5,172.5
+599,2025-10-18,Rosa Tanaka,Perth,Water bottle,4,72
+600,2025-11-13,Farah Patel,Perth,Desk lamp,4,138.0
+601,2025-10-07,Diego Lopez,Pune,Water bottle,8,144
+602,2025-02-01,Priya Evans,Oslo,Umbrella,4,88
+603,2025-05-21,Rosa Lopez,Austin,Notebook,4,16.8
+604,2025-08-25,Lena Okafor,Nairobi,Bike bell,1,9.5
+605,2025-03-02,Quinn Mwangi,Lyon,Tea pot,3,95.25
+606,2025-09-03,Nia Haddad,Oslo,Tea pot,1,31.75
+607,2025-06-08,Lena Dutta,Quito,Desk lamp,2,69.0
+608,2025-10-22,Tara Mwangi,Oslo,Water bottle,1,18
+609,2025-02-11,Ada Okafor,Leeds,Water bottle,3,54
+610,2025-04-07,Mateo Khan,Perth,Water bottle,2,36
+611,2025-01-15,Priya Lopez,Osaka,Notebook,5,21.0
+612,2025-05-26,Chitra Jensen,Lyon,Bike bell,2,19.0
+613,2025-02-06,Kofi Gupta,Leeds,Tea pot,9,285.75
+614,2025-05-15,Chitra Tanaka,Oslo,Notebook,8,33.6
+615,2025-07-28,Quinn Baker,Lisbon,Backpack,2,119.8
+616,2025-05-26,Nia Mwangi,Osaka,Wall clock,5,135
+617,2025-07-08,Mateo Weber,Oslo,Umbrella,2,44
+618,2025-08-03,Ben Jensen,Austin,Bike bell,4,38.0
+619,2025-05-13,Sami Silva,Quito,Wall clock,9,243
+620,2025-08-22,Ben Khan,Lyon,Tea pot,1,31.75
+621,2025-02-09,Tara Baker,Lisbon,Bike bell,7,66.5
+622,2025-03-04,Hana Almeida,Perth,Wall clock,5,135
+623,2025-06-01,Omar Silva,Nairobi,Desk lamp,1,34.5
+624,2025-07-04,Mateo Silva,Perth,Water bottle,1,18
+625,2025-07-25,Ivan Rossi,Austin,Notebook,6,25.2
+626,2025-08-18,Sami Rossi,Nairobi,Water bottle,5,90
+627,2025-10-18,Ben Weber,Perth,Desk lamp,9,310.5
+628,2025-01-19,Farah Tanaka,Quito,Water bottle,7,126
+629,2025-02-24,Juno Novak,Lisbon,Water bottle,8,144
+630,2025-12-13,Ivan Chen,Austin,Tea pot,4,127.0
+631,2025-10-23,Quinn Chen,Lisbon,Bike bell,1,9.5
+632,2025-04-11,Farah Dutta,Lyon,Bike bell,8,76.0
+633,2025-02-26,Omar Evans,Quito,Umbrella,8,176
+634,2025-06-13,Nia Rossi,Perth,Notebook,3,12.6
+635,2025-10-10,Ada Rossi,Leeds,Umbrella,3,66
+636,2025-08-21,Priya Weber,Oslo,Backpack,4,239.6
+637,2025-11-01,Elif Chen,Leeds,Wall clock,5,135
+638,2025-02-08,Diego Chen,Quito,Desk lamp,4,138.0
+639,2025-05-23,Sami Patel,Pune,Notebook,8,33.6
+640,2025-05-17,Tara Khan,Pune,Tea pot,9,285.75
+641,2025-04-06,Hana Dutta,Lisbon,Water bottle,5,90
+642,2025-10-22,Chitra Baker,Lisbon,Umbrella,6,132
+643,2025-09-24,Priya Baker,Lyon,Umbrella,1,22
+644,2025-11-11,Nia Lopez,Lisbon,Bike bell,4,38.0
+645,2025-12-23,Mateo Okafor,Leeds,Notebook,7,29.4
+646,2025-08-22,Rosa Dutta,Pune,Water bottle,8,144
+647,2025-04-27,Hana Evans,Leeds,Desk lamp,7,241.5
+648,2025-11-26,Ada Weber,Pune,Umbrella,3,66
+649,2025-06-03,Kofi Chen,Oslo,Wall clock,3,81
+650,2025-01-22,Omar Weber,Perth,Desk lamp,9,310.5
+651,2025-08-25,Ada Weber,Lyon,Notebook,8,33.6
+652,2025-06-02,Ada Khan,Lyon,Water bottle,6,108
+653,2025-10-07,Ben Weber,Leeds,Bike bell,8,76.0
+654,2025-12-01,Rosa Khan,Oslo,Bike bell,7,66.5
+655,2025-06-09,Chitra Dutta,Lyon,Desk lamp,7,241.5
+656,2025-12-04,Chitra Weber,Nairobi,Wall clock,7,189
+657,2025-01-11,Tara Gupta,Lyon,Umbrella,6,132
+658,2025-06-01,Quinn Jensen,Austin,Wall clock,4,108
+659,2025-08-28,Quinn Weber,Quito,Wall clock,6,162
+660,2025-07-12,Juno Weber,Pune,Tea pot,2,63.5
+661,2025-01-12,Elif Haddad,Osaka,Wall clock,7,189
+662,2025-10-15,Tara Okafor,Pune,Water bottle,2,36
+663,2025-09-09,Ben Okafor,Austin,Umbrella,6,132
+664,2025-05-04,Goran Fischer,Quito,Notebook,1,4.2
+665,2025-06-28,Rosa Gupta,Quito,Bike bell,7,66.5
+666,2025-10-19,Chitra Patel,Osaka,Tea pot,2,63.5
+667,2025-12-24,Quinn Tanaka,Lisbon,Water bottle,4,72
+668,2025-12-16,Omar Patel,Lisbon,Water bottle,1,18
+669,2025-01-21,Quinn Almeida,Perth,Bike bell,5,47.5
+670,2025-12-06,Nia Khan,Lyon,Notebook,6,25.2
+671,2025-09-17,Ivan Jensen,Quito,Water bottle,7,126
+672,2025-07-12,Goran Gupta,Lisbon,Tea pot,2,63.5
+673,2025-10-16,Ben Patel,Pune,Notebook,2,8.4
+674,2025-10-13,Juno Ito,Leeds,Desk lamp,6,207.0
+675,2025-01-05,Ada Fischer,Perth,Notebook,4,16.8
+676,2025-06-18,Kofi Jensen,Leeds,Umbrella,7,154
+677,2025-08-01,Lena Weber,Lyon,Umbrella,2,44
+678,2025-12-05,Hana Khan,Leeds,Desk lamp,4,138.0
+679,2025-03-17,Priya Dutta,Leeds,Backpack,5,299.5
+680,2025-06-28,Goran Chen,Pune,Bike bell,1,9.5
+681,2025-01-12,Chitra Lopez,Lisbon,Wall clock,1,27
+682,2025-04-20,Hana Dutta,Oslo,Backpack,7,419.3
+683,2025-03-15,Diego Ito,Perth,Wall clock,1,27
+684,2025-10-13,Ivan Almeida,Nairobi,Notebook,4,16.8
+685,2025-04-23,Omar Evans,Perth,Umbrella,9,198
+686,2025-02-16,Juno Haddad,Nairobi,Backpack,4,239.6
+687,2025-12-12,Nia Baker,Nairobi,Notebook,9,37.8
+688,2025-11-28,Omar Mwangi,Leeds,Notebook,1,4.2
+689,2025-12-15,Rosa Gupta,Lisbon,Water bottle,2,36
+690,2025-08-03,Lena Weber,Perth,Backpack,3,179.7
+691,2025-11-01,Elif Jensen,Pune,Umbrella,2,44
+692,2025-11-26,Tara Evans,Lyon,Desk lamp,5,172.5
+693,2025-03-13,Priya Rossi,Lisbon,Wall clock,8,216
+694,2025-03-27,Priya Gupta,Oslo,Water bottle,8,144
+695,2025-01-15,Omar Patel,Perth,Tea pot,4,127.0
+696,2025-05-14,Juno Gupta,Quito,Water bottle,5,90
+697,2025-02-22,Sami Rossi,Lyon,Wall clock,9,243
+698,2025-10-18,Chitra Lopez,Perth,Water bottle,9,162
+699,2025-08-27,Goran Chen,Austin,Notebook,7,29.4
+700,2025-08-26,Ben Dutta,Lyon,Bike bell,9,85.5
+701,2025-11-15,Chitra Evans,Osaka,Umbrella,3,66
+702,2025-02-05,Diego Chen,Lyon,Notebook,7,29.4
+703,2025-09-22,Farah Ito,Lyon,Notebook,8,33.6
+704,2025-04-12,Nia Dutta,Pune,Desk lamp,1,34.5
+705,2025-03-02,Goran Silva,Oslo,Notebook,5,21.0
+706,2025-04-16,Goran Gupta,Lisbon,Umbrella,9,198
+707,2025-02-26,Mateo Evans,Lisbon,Umbrella,1,22
+708,2025-04-06,Tara Gupta,Nairobi,Tea pot,6,190.5
+709,2025-05-09,Goran Ito,Leeds,Wall clock,9,243
+710,2025-09-19,Ada Ito,Lisbon,Tea pot,3,95.25
+711,2025-01-19,Tara Haddad,Leeds,Wall clock,2,54
+712,2025-04-25,Elif Okafor,Quito,Notebook,2,8.4
+713,2025-01-27,Farah Weber,Lyon,Backpack,6,359.4
+714,2025-10-20,Kofi Dutta,Austin,Backpack,4,239.6
+715,2025-11-13,Farah Haddad,Lisbon,Wall clock,4,108
+716,2025-02-14,Elif Silva,Quito,Backpack,6,359.4
+717,2025-09-26,Rosa Weber,Leeds,Desk lamp,3,103.5
+718,2025-10-15,Juno Dutta,Quito,Wall clock,2,54
+719,2025-09-15,Priya Fischer,Lyon,Desk lamp,7,241.5
+720,2025-11-09,Goran Almeida,Leeds,Notebook,4,16.8
+721,2025-09-23,Farah Tanaka,Lyon,Notebook,3,12.6
+722,2025-10-05,Juno Rossi,Perth,Bike bell,8,76.0
+723,2025-12-04,Sami Jensen,Lyon,Backpack,5,299.5
+724,2025-04-10,Juno Lopez,Austin,Wall clock,9,243
+725,2025-03-12,Elif Rossi,Perth,Bike bell,9,85.5
+726,2025-07-15,Chitra Dutta,Lisbon,Tea pot,3,95.25
+727,2025-07-24,Priya Weber,Nairobi,Tea pot,4,127.0
+728,2025-05-03,Rosa Baker,Austin,Tea pot,9,285.75
+729,2025-12-06,Mateo Rossi,Lyon,Bike bell,8,76.0
+730,2025-03-01,Elif Fischer,Pune,Tea pot,5,158.75
+731,2025-04-10,Chitra Okafor,Lisbon,Water bottle,9,162
+732,2025-02-21,Omar Fischer,Oslo,Backpack,8,479.2
+733,2025-05-28,Diego Weber,Nairobi,Tea pot,8,254.0
+734,2025-01-26,Sami Weber,Austin,Bike bell,9,85.5
+735,2025-10-22,Ivan Khan,Nairobi,Tea pot,4,127.0
+736,2025-08-12,Juno Patel,Pune,Desk lamp,4,138.0
+737,2025-04-15,Hana Novak,Oslo,Bike bell,4,38.0
+738,2025-10-21,Priya Fischer,Leeds,Wall clock,8,216
+739,2025-05-14,Nia Patel,Quito,Tea pot,6,190.5
+740,2025-08-13,Mateo Novak,Lyon,Wall clock,7,189
+741,2025-09-14,Rosa Haddad,Pune,Water bottle,9,162
+742,2025-06-04,Ada Rossi,Lisbon,Backpack,2,119.8
+743,2025-03-16,Diego Okafor,Lisbon,Wall clock,1,27
+744,2025-01-22,Ben Mwangi,Oslo,Water bottle,6,108
+745,2025-10-21,Hana Tanaka,Osaka,Bike bell,8,76.0
+746,2025-08-12,Lena Patel,Osaka,Desk lamp,4,138.0
+747,2025-08-08,Goran Fischer,Perth,Umbrella,7,154
+748,2025-04-19,Ben Chen,Lyon,Bike bell,5,47.5
+749,2025-03-11,Quinn Mwangi,Osaka,Backpack,1,59.9
+750,2025-12-19,Ivan Baker,Oslo,Backpack,1,59.9
+751,2025-08-07,Quinn Fischer,Quito,Backpack,8,479.2
+752,2025-01-04,Chitra Baker,Nairobi,Notebook,2,8.4
+753,2025-05-26,Sami Okafor,Oslo,Desk lamp,4,138.0
+754,2025-11-28,Rosa Weber,Leeds,Water bottle,8,144
+755,2025-04-23,Nia Rossi,Leeds,Bike bell,9,85.5
+756,2025-03-03,Quinn Haddad,Pune,Desk lamp,2,69.0
+757,2025-01-12,Nia Okafor,Quito,Wall clock,5,135
+758,2025-07-09,Diego Mwangi,Oslo,Desk lamp,8,276.0
+759,2025-02-17,Lena Mwangi,Leeds,Umbrella,6,132
+760,2025-08-10,Quinn Evans,Perth,Tea pot,1,31.75
+761,2025-01-08,Kofi Weber,Nairobi,Wall clock,7,189
+762,2025-07-17,Lena Silva,Osaka,Umbrella,9,198
+763,2025-10-09,Juno Novak,Lyon,Bike bell,8,76.0
+764,2025-12-12,Elif Tanaka,Osaka,Bike bell,2,19.0
+765,2025-03-24,Ada Evans,Nairobi,Umbrella,4,88
+766,2025-12-01,Priya Fischer,Lisbon,Wall clock,6,162
+767,2025-08-08,Ada Rossi,Leeds,Bike bell,2,19.0
+768,2025-01-26,Sami Weber,Pune,Bike bell,9,85.5
+769,2025-02-25,Goran Jensen,Nairobi,Water bottle,4,72
+770,2025-07-21,Sami Tanaka,Perth,Bike bell,8,76.0
+771,2025-09-12,Goran Chen,Nairobi,Umbrella,8,176
+772,2025-02-22,Juno Haddad,Lyon,Backpack,2,119.8
+773,2025-07-20,Lena Novak,Leeds,Water bottle,9,162
+774,2025-12-01,Elif Khan,Perth,Water bottle,5,90
+775,2025-08-03,Nia Tanaka,Lisbon,Tea pot,9,285.75
+776,2025-11-15,Quinn Jensen,Oslo,Umbrella,8,176
+777,2025-07-08,Rosa Rossi,Austin,Backpack,5,299.5
+778,2025-01-26,Ivan Patel,Nairobi,Tea pot,5,158.75
+779,2025-02-26,Ivan Almeida,Pune,Water bottle,2,36
+780,2025-06-21,Quinn Weber,Pune,Notebook,5,21.0
+781,2025-04-16,Kofi Jensen,Pune,Notebook,7,29.4
+782,2025-01-19,Tara Tanaka,Lyon,Bike bell,5,47.5
+783,2025-07-24,Chitra Tanaka,Lyon,Umbrella,8,176
+784,2025-05-24,Rosa Chen,Lyon,Water bottle,9,162
+785,2025-01-11,Omar Haddad,Leeds,Tea pot,8,254.0
+786,2025-05-09,Sami Patel,Leeds,Water bottle,9,162
+787,2025-06-18,Sami Novak,Pune,Bike bell,1,9.5
+788,2025-02-13,Ada Rossi,Perth,Wall clock,4,108
+789,2025-10-12,Kofi Jensen,Oslo,Umbrella,3,66
+790,2025-07-22,Mateo Fischer,Osaka,Backpack,4,239.6
+791,2025-05-13,Lena Mwangi,Leeds,Notebook,3,12.6
+792,2025-06-08,Farah Fischer,Austin,Tea pot,5,158.75
+793,2025-06-09,Farah Novak,Leeds,Notebook,5,21.0
+794,2025-05-13,Omar Novak,Pune,Notebook,8,33.6
+795,2025-01-12,Sami Khan,Austin,Bike bell,2,19.0
+796,2025-08-03,Nia Almeida,Perth,Tea pot,1,31.75
+797,2025-03-22,Kofi Haddad,Lyon,Desk lamp,2,69.0
+798,2025-10-24,Omar Haddad,Quito,Water bottle,7,126
+799,2025-06-11,Hana Baker,Nairobi,Wall clock,6,162
+800,2025-11-24,Priya Chen,Lyon,Notebook,6,25.2
+801,2025-07-10,Hana Fischer,Austin,Desk lamp,3,103.5
+802,2025-06-01,Quinn Fischer,Osaka,Wall clock,2,54
+803,2025-09-05,Priya Fischer,Quito,Bike bell,2,19.0
+804,2025-09-23,Quinn Jensen,Oslo,Umbrella,9,198
+805,2025-12-27,Ben Mwangi,Leeds,Wall clock,1,27
+806,2025-09-18,Elif Chen,Perth,Notebook,7,29.4
+807,2025-09-05,Ivan Weber,Pune,Wall clock,7,189
+808,2025-03-21,Omar Okafor,Nairobi,Bike bell,2,19.0
+809,2025-05-19,Diego Mwangi,Perth,Desk lamp,1,34.5
+810,2025-04-26,Kofi Rossi,Quito,Tea pot,5,158.75
+811,2025-08-01,Lena Baker,Lisbon,Tea pot,7,222.25
+812,2025-09-02,Rosa Dutta,Lyon,Umbrella,5,110
+813,2025-02-21,Kofi Okafor,Leeds,Umbrella,7,154
+814,2025-07-08,Quinn Baker,Leeds,Bike bell,8,76.0
+815,2025-10-11,Quinn Rossi,Austin,Water bottle,8,144
+816,2025-08-01,Omar Fischer,Quito,Umbrella,7,154
+817,2025-09-20,Omar Chen,Lisbon,Water bottle,2,36
+818,2025-09-02,Nia Fischer,Oslo,Bike bell,5,47.5
+819,2025-09-02,Tara Mwangi,Pune,Backpack,8,479.2
+820,2025-03-28,Quinn Fischer,Perth,Bike bell,2,19.0
+821,2025-08-09,Priya Fischer,Pune,Backpack,3,179.7
+822,2025-11-02,Goran Ito,Austin,Tea pot,1,31.75
+823,2025-02-21,Rosa Okafor,Quito,Bike bell,3,28.5
+824,2025-12-03,Tara Baker,Osaka,Notebook,5,21.0
+825,2025-03-02,Tara Fischer,Osaka,Water bottle,5,90
+826,2025-11-02,Mateo Novak,Osaka,Tea pot,2,63.5
+827,2025-02-25,Mateo Gupta,Austin,Backpack,5,299.5
+828,2025-03-11,Ben Fischer,Austin,Bike bell,1,9.5
+829,2025-05-06,Chitra Okafor,Osaka,Backpack,8,479.2
+830,2025-10-27,Chitra Tanaka,Lyon,Wall clock,2,54
+831,2025-08-01,Omar Novak,Perth,Bike bell,9,85.5
+832,2025-10-15,Elif Ito,Perth,Water bottle,6,108
+833,2025-01-10,Tara Okafor,Lyon,Bike bell,6,57.0
+834,2025-11-23,Omar Gupta,Quito,Backpack,3,179.7
+835,2025-09-03,Kofi Baker,Pune,Tea pot,5,158.75
+836,2025-08-01,Juno Patel,Leeds,Notebook,5,21.0
+837,2025-08-14,Ben Gupta,Lisbon,Desk lamp,6,207.0
+838,2025-09-15,Quinn Chen,Quito,Notebook,8,33.6
+839,2025-09-05,Sami Patel,Quito,Water bottle,4,72
+840,2025-10-22,Ivan Gupta,Lyon,Tea pot,8,254.0
+841,2025-06-24,Goran Weber,Nairobi,Umbrella,5,110
+842,2025-10-25,Juno Khan,Oslo,Umbrella,9,198
+843,2025-06-21,Elif Evans,Pune,Desk lamp,5,172.5
+844,2025-09-26,Rosa Patel,Oslo,Notebook,7,29.4
+845,2025-01-08,Diego Mwangi,Oslo,Tea pot,6,190.5
+846,2025-07-10,Mateo Silva,Leeds,Wall clock,1,27
+847,2025-05-16,Ben Jensen,Lisbon,Bike bell,2,19.0
+848,2025-11-20,Chitra Chen,Osaka,Tea pot,2,63.5
+849,2025-11-25,Quinn Lopez,Osaka,Bike bell,3,28.5
+850,2025-09-03,Goran Patel,Lyon,Wall clock,2,54
+851,2025-10-03,Mateo Novak,Austin,Water bottle,3,54
+852,2025-07-25,Diego Dutta,Osaka,Wall clock,1,27
+853,2025-07-08,Hana Weber,Lyon,Notebook,8,33.6
+854,2025-03-12,Elif Silva,Oslo,Backpack,7,419.3
+855,2025-12-03,Chitra Novak,Oslo,Desk lamp,8,276.0
+856,2025-04-13,Omar Evans,Lisbon,Desk lamp,8,276.0
+857,2025-06-05,Mateo Rossi,Nairobi,Tea pot,2,63.5
+858,2025-10-25,Juno Mwangi,Lisbon,Backpack,8,479.2
+859,2025-03-06,Mateo Jensen,Lisbon,Bike bell,8,76.0
+860,2025-04-23,Nia Chen,Perth,Notebook,7,29.4
+861,2025-08-06,Rosa Ito,Pune,Water bottle,3,54
+862,2025-10-07,Hana Weber,Lisbon,Backpack,1,59.9
+863,2025-12-28,Goran Jensen,Lyon,Water bottle,5,90
+864,2025-04-13,Hana Patel,Osaka,Wall clock,9,243
+865,2025-05-19,Omar Chen,Pune,Wall clock,1,27
+866,2025-08-17,Tara Tanaka,Lisbon,Wall clock,3,81
+867,2025-07-12,Farah Jensen,Osaka,Umbrella,7,154
+868,2025-01-01,Omar Weber,Perth,Backpack,8,479.2
+869,2025-12-15,Goran Patel,Perth,Tea pot,4,127.0
+870,2025-02-12,Elif Evans,Oslo,Tea pot,6,190.5
+871,2025-07-04,Juno Almeida,Quito,Water bottle,7,126
+872,2025-01-20,Quinn Dutta,Oslo,Bike bell,8,76.0
+873,2025-12-16,Tara Silva,Perth,Bike bell,1,9.5
+874,2025-05-08,Goran Baker,Nairobi,Tea pot,9,285.75
+875,2025-12-12,Priya Almeida,Oslo,Wall clock,4,108
+876,2025-10-26,Mateo Patel,Perth,Backpack,3,179.7
+877,2025-12-13,Kofi Chen,Nairobi,Tea pot,2,63.5
+878,2025-09-21,Quinn Ito,Austin,Bike bell,3,28.5
+879,2025-02-07,Ben Haddad,Austin,Wall clock,8,216
+880,2025-03-24,Hana Tanaka,Osaka,Backpack,8,479.2
+881,2025-05-05,Tara Almeida,Perth,Notebook,1,4.2
+882,2025-05-10,Elif Fischer,Nairobi,Wall clock,9,243
+883,2025-12-09,Quinn Ito,Quito,Notebook,5,21.0
+884,2025-05-09,Sami Weber,Oslo,Notebook,3,12.6
+885,2025-01-03,Mateo Okafor,Leeds,Tea pot,3,95.25
+886,2025-01-09,Lena Chen,Nairobi,Notebook,9,37.8
+887,2025-12-28,Rosa Weber,Oslo,Notebook,1,4.2
+888,2025-09-02,Quinn Chen,Pune,Water bottle,8,144
+889,2025-01-26,Hana Tanaka,Quito,Backpack,8,479.2
+890,2025-02-19,Kofi Chen,Osaka,Desk lamp,4,138.0
+891,2025-03-14,Kofi Tanaka,Pune,Desk lamp,6,207.0
+892,2025-11-03,Tara Evans,Nairobi,Notebook,1,4.2
+893,2025-10-28,Tara Evans,Pune,Tea pot,4,127.0
+894,2025-04-03,Rosa Haddad,Lisbon,Backpack,8,479.2
+895,2025-07-19,Elif Dutta,Quito,Tea pot,1,31.75
+896,2025-08-02,Diego Dutta,Lyon,Backpack,9,539.1
+897,2025-02-17,Quinn Chen,Lisbon,Umbrella,3,66
+898,2025-09-18,Omar Mwangi,Oslo,Wall clock,8,216
+899,2025-04-08,Lena Baker,Leeds,Tea pot,9,285.75
+900,2025-06-14,Priya Okafor,Lyon,Desk lamp,4,138.0
+901,2025-04-19,Ivan Novak,Perth,Backpack,8,479.2
+902,2025-12-15,Goran Ito,Osaka,Wall clock,2,54
+903,2025-06-01,Goran Lopez,Lyon,Wall clock,1,27
+904,2025-04-08,Ivan Fischer,Pune,Umbrella,1,22
+905,2025-01-07,Ada Khan,Lyon,Desk lamp,3,103.5
+906,2025-02-01,Ben Almeida,Oslo,Umbrella,3,66
+907,2025-06-01,Kofi Lopez,Lyon,Water bottle,7,126
+908,2025-10-07,Nia Khan,Lisbon,Water bottle,1,18
+909,2025-02-10,Omar Khan,Leeds,Water bottle,6,108
+910,2025-03-23,Kofi Lopez,Osaka,Backpack,2,119.8
+911,2025-01-13,Rosa Dutta,Perth,Backpack,9,539.1
+912,2025-11-27,Quinn Haddad,Lisbon,Wall clock,3,81
+913,2025-01-07,Juno Almeida,Quito,Desk lamp,2,69.0
+914,2025-08-16,Chitra Rossi,Lisbon,Tea pot,9,285.75
+915,2025-03-12,Kofi Baker,Austin,Umbrella,4,88
+916,2025-08-05,Ben Ito,Quito,Desk lamp,7,241.5
+917,2025-07-19,Tara Evans,Nairobi,Notebook,7,29.4
+918,2025-06-24,Nia Okafor,Quito,Umbrella,9,198
+919,2025-09-06,Lena Tanaka,Leeds,Notebook,5,21.0
+920,2025-11-12,Priya Okafor,Lyon,Water bottle,8,144
+921,2025-06-27,Lena Haddad,Osaka,Umbrella,6,132
+922,2025-04-05,Ada Chen,Quito,Water bottle,5,90
+923,2025-10-15,Chitra Dutta,Austin,Wall clock,6,162
+924,2025-06-21,Chitra Patel,Leeds,Umbrella,8,176
+925,2025-01-10,Priya Tanaka,Lyon,Water bottle,7,126
+926,2025-12-13,Chitra Novak,Lisbon,Backpack,6,359.4
+927,2025-03-12,Diego Haddad,Osaka,Bike bell,2,19.0
+928,2025-04-11,Lena Chen,Pune,Desk lamp,9,310.5
+929,2025-08-02,Chitra Khan,Lyon,Umbrella,3,66
+930,2025-09-08,Nia Ito,Lyon,Bike bell,3,28.5
+931,2025-08-26,Kofi Khan,Osaka,Desk lamp,4,138.0
+932,2025-09-25,Diego Ito,Nairobi,Umbrella,5,110
+933,2025-11-24,Hana Lopez,Lyon,Desk lamp,6,207.0
+934,2025-06-06,Rosa Mwangi,Lyon,Notebook,4,16.8
+935,2025-07-18,Ivan Gupta,Nairobi,Bike bell,1,9.5
+936,2025-02-03,Tara Okafor,Quito,Backpack,2,119.8
+937,2025-02-13,Tara Lopez,Oslo,Wall clock,7,189
+938,2025-02-08,Tara Lopez,Quito,Notebook,6,25.2
+939,2025-04-17,Diego Fischer,Oslo,Desk lamp,2,69.0
+940,2025-11-26,Farah Lopez,Pune,Water bottle,8,144
+941,2025-12-12,Tara Almeida,Lisbon,Wall clock,4,108
+942,2025-09-13,Ivan Silva,Lyon,Tea pot,1,31.75
+943,2025-09-20,Lena Mwangi,Quito,Notebook,8,33.6
+944,2025-04-28,Kofi Chen,Perth,Wall clock,5,135
+945,2025-08-26,Tara Gupta,Austin,Notebook,9,37.8
+946,2025-01-01,Quinn Baker,Osaka,Backpack,9,539.1
+947,2025-01-12,Priya Chen,Leeds,Bike bell,2,19.0
+948,2025-02-01,Hana Evans,Nairobi,Notebook,1,4.2
+949,2025-04-01,Elif Okafor,Austin,Backpack,1,59.9
+950,2025-12-18,Kofi Baker,Lyon,Tea pot,2,63.5
+951,2025-10-15,Sami Baker,Lisbon,Desk lamp,7,241.5
+952,2025-11-28,Juno Patel,Perth,Backpack,8,479.2
+953,2025-12-28,Ada Okafor,Osaka,Umbrella,4,88
+954,2025-02-01,Diego Khan,Quito,Umbrella,2,44
+955,2025-11-22,Elif Baker,Osaka,Backpack,4,239.6
+956,2025-09-26,Nia Chen,Nairobi,Wall clock,7,189
+957,2025-12-22,Chitra Khan,Pune,Bike bell,9,85.5
+958,2025-04-06,Lena Fischer,Pune,Desk lamp,4,138.0
+959,2025-08-07,Priya Almeida,Osaka,Tea pot,3,95.25
+960,2025-09-14,Chitra Okafor,Austin,Umbrella,9,198
+961,2025-06-20,Tara Baker,Lisbon,Backpack,2,119.8
+962,2025-12-22,Ben Khan,Austin,Desk lamp,5,172.5
+963,2025-09-27,Priya Patel,Oslo,Umbrella,2,44
+964,2025-03-03,Hana Almeida,Pune,Desk lamp,8,276.0
+965,2025-01-16,Mateo Dutta,Austin,Desk lamp,6,207.0
+966,2025-04-23,Sami Lopez,Austin,Notebook,4,16.8
+967,2025-02-16,Tara Novak,Perth,Umbrella,2,44
+968,2025-08-23,Kofi Mwangi,Nairobi,Wall clock,9,243
+969,2025-11-13,Goran Okafor,Pune,Bike bell,1,9.5
+970,2025-04-28,Mateo Weber,Perth,Desk lamp,5,172.5
+971,2025-03-24,Mateo Rossi,Lyon,Bike bell,6,57.0
+972,2025-07-18,Sami Gupta,Oslo,Water bottle,4,72
+973,2025-10-16,Ivan Okafor,Quito,Desk lamp,5,172.5
+974,2025-09-10,Elif Okafor,Oslo,Backpack,3,179.7
+975,2025-08-13,Ada Okafor,Perth,Bike bell,2,19.0
+976,2025-09-03,Farah Khan,Pune,Umbrella,6,132
+977,2025-07-17,Ivan Tanaka,Lisbon,Umbrella,8,176
+978,2025-08-18,Ivan Tanaka,Pune,Desk lamp,4,138.0
+979,2025-11-24,Tara Lopez,Nairobi,Bike bell,9,85.5
+980,2025-10-24,Omar Gupta,Austin,Water bottle,2,36
+981,2025-05-01,Rosa Silva,Nairobi,Umbrella,1,22
+982,2025-08-16,Kofi Silva,Lyon,Desk lamp,5,172.5
+983,2025-08-01,Lena Silva,Nairobi,Water bottle,8,144
+984,2025-06-03,Nia Silva,Lisbon,Wall clock,4,108
+985,2025-11-10,Farah Chen,Perth,Umbrella,9,198
+986,2025-09-07,Rosa Khan,Lyon,Tea pot,6,190.5
+987,2025-03-25,Priya Lopez,Nairobi,Umbrella,6,132
+988,2025-07-23,Quinn Silva,Austin,Wall clock,7,189
+989,2025-08-15,Mateo Chen,Osaka,Wall clock,5,135
+990,2025-09-24,Ivan Novak,Osaka,Notebook,9,37.8
+991,2025-05-26,Ivan Evans,Quito,Water bottle,9,162
+992,2025-11-02,Rosa Fischer,Austin,Bike bell,6,57.0
+993,2025-11-03,Goran Almeida,Lyon,Umbrella,7,154
+994,2025-11-17,Hana Evans,Lyon,Desk lamp,2,69.0
+995,2025-05-06,Chitra Weber,Nairobi,Bike bell,6,57.0
+996,2025-09-06,Tara Patel,Austin,Wall clock,9,243
+997,2025-11-09,Diego Patel,Osaka,Bike bell,5,47.5
+998,2025-01-22,Chitra Haddad,Lyon,Notebook,8,33.6
+999,2025-08-15,Quinn Gupta,Pune,Wall clock,9,243
+1000,2025-11-18,Lena Fischer,Oslo,Tea pot,5,158.75

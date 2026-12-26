@@ -1,0 +1,8 @@
+:root { --ink: #14213d; --sun: #ffba78; }
+
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: var(--ink); }
+
+.card { padding: 1rem; border: 1px solid #ddd; border-radius: .75rem; }
+.card:hover { background: var(--sun); }
+
+@media (min-width: 48rem) { .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } }

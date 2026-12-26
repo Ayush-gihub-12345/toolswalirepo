@@ -24,6 +24,7 @@ const pick = (loader, name) =>
     loading: Loading,
   });
 const pdf = () => import("./pdf_tools/pdf-tools.jsx");
+const pcv = () => import("./pdf_tools/pdf-convert.jsx");
 const img = () => import("./image_tools/image-tools.jsx");
 const txt = () => import("./text_tools/text-tools.jsx");
 const utl = () => import("./utility_tools/util-tools.jsx");
@@ -178,6 +179,14 @@ const TOOLS = {
   "hindu-calendar": pick(clt, "HinduCalendar"),
   "calendar-converter": pick(clt, "CalendarConverter"),
   "date-calculator": pick(clt, "DateCalculator"),
+  "pdf-to-word": pick(pcv, "PdfToWord"),
+  "pdf-to-excel": pick(pcv, "PdfToExcel"),
+  "pdf-to-powerpoint": pick(pcv, "PdfToPowerpoint"),
+  "html-to-pdf": pick(pcv, "HtmlToPdf"),
+  "protect-pdf": pick(pcv, "ProtectPdf"),
+  "unlock-pdf": pick(pcv, "UnlockPdf"),
+  "repair-pdf": pick(pcv, "RepairPdf"),
+  "sign-pdf": pick(ped, "PdfEditor"),
   "merge-pdf": pick(pdf, "MergePdf"),
   "split-pdf": pick(pdf, "SplitPdf"),
   "compress-pdf": pick(pdf, "CompressPdf"),

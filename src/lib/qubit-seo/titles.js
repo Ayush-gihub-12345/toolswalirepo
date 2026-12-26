@@ -13,6 +13,8 @@ export const ABOUT_META = { title: "About QubitTools: one free toolbox, thousand
 
 // Category: title | description
 const CATS = `
+sample-files | Free sample files: PDF, MP4, CSV, JPG and 70 more to test | Need a file that is exactly 5 MB? Download free sample files of every format, or make your own size, and see what your upload form is made of.
+online-radio | Listen to Indian radio online free: FM, AIR, Vividh Bharati | Your grandmother's radio, minus the aerial. Listen free to Akashvani, Vividh Bharati and FM stations by language, state and town.
 pdf | Free PDF tools: merge, split and shrink without the sighing | Too big, too many, wrong way round? These free PDF tools join, split, shrink, turn and convert your pages in a few clicks.
 image | Free image tools: resize, compress and convert in a snap | Make photos smaller, just the right size or a whole new format. Free image tools for JPG, PNG and WebP, plus collages and favicons.
 video | Free video tools: trim, join, caption, compress, record | Cut the boring part, add captions, make it vertical or record your screen. Free video tools, with no watermark.
@@ -146,6 +148,28 @@ const TOP = `
 pdf-editor | Free PDF editor: fix the typo, sign it, send it
 image-editor | Free image editor: crop, write, draw and hide faces
 csv-excel-cleaner | Free CSV and Excel cleaner: tame messy names and dates
+pdf-to-word | PDF to Word converter free: a DOCX you can really edit
+pdf-to-excel | PDF to Excel converter free: get those tables out
+pdf-to-powerpoint | PDF to PowerPoint free: every page becomes a slide
+html-to-pdf | HTML to PDF converter free: code in, PDF out
+protect-pdf | Protect PDF free: put a password on it
+unlock-pdf | Unlock PDF free: remove a password you know
+sign-pdf | Sign PDF free: draw your name, no printer needed
+repair-pdf | Repair PDF free: bring a broken file back
+jpg-to-pdf | JPG to PDF free: turn pictures into one PDF
+pdf-to-jpg | PDF to JPG free: every page as a picture
+word-to-pdf | Word to PDF converter free: DOCX in, PDF out
+remove-pages | Remove PDF pages free: delete the ones you don't need
+mortgage-calculator | Free mortgage calculator: payment, tax and insurance
+auto-loan-calculator | Free auto loan calculator: what will the car cost a month?
+calorie-calculator | Free calorie calculator: how much do you need a day?
+fraction-calculator | Free fraction calculator: add, subtract, multiply, divide
+random-number-generator | Free random number generator: pick a number, any number
+dummy-file-generator | Free dummy file generator: a test file of any size
+all-india-radio-live | All India Radio live: listen to AIR stations online free
+vividh-bharati | Vividh Bharati live: listen online free, all day
+fm-gold-delhi | AIR FM Gold Delhi live: listen online free
+hindi-fm-radio | Hindi FM radio live: listen to 100+ stations online free
 merge-pdf | Merge PDF free: many files in, one tidy PDF out
 split-pdf | Split PDF free: keep the pages you want, lose the rest
 compress-pdf | Compress PDF free: small enough to send at last
@@ -238,6 +262,8 @@ const CALM_LINES = ["free, clear and quick", "a free and clear answer", "free, w
 const LINES = {
   finance: ["free, no spreadsheet needed", "free, so the sums are on us", "free money maths, plain answers", "see where the money goes, free", "free numbers before you sign", "free, quick and jargon-light"],
   math: ["free, minus the headache", "free help for question seven", "free answer, happy homework", "free maths without the tears", "free, fast and always awake", "check your working, free"],
+  "online-radio": ["listen live online free", "live radio, free", "listen live, free", "live, free"],
+  "sample-files": ["free test files to download", "free downloads", "free download"],
   physics: ["free, Newton would approve", "free answers at light speed", "free, any unit you like", "free physics, no lab coat", "solve it free, skip the algebra", "heavy maths made light, free"],
   conversion: ["free answer in a blink", "free, no mental maths", "type it, done, free", "free and quicker than guessing", "free, fast and spot on"],
   statistics: ["what are the odds? Free answer", "free stats without the snooze", "free, no textbook needed", "free answers with confidence", "free, far from average"],
@@ -290,10 +316,15 @@ const CLOSE = [
   (x) => `One free ${x}, zero sign-ups, one less thing to do.`,
 ];
 const CALM_CLOSE = [(x) => `Free ${x} with clear steps. No sign-up.`, (x) => `A free ${x} that is simple to use. No sign-up.`, (x) => `Use this free ${x} and get a clear answer. No sign-up.`];
+// Radio and sample file pages are not things to work out, so they end on their own lines.
+const OWN_CLOSE = {
+  "online-radio": [() => "Free to listen, no app, no sign-up.", () => "Free, live and no aerial to wiggle.", () => "Listen free on your phone or computer."],
+  "sample-files": [() => "Free test files, no sign-up.", () => "Free to use in tests, demos and lessons.", () => "Free downloads with links that stay put."],
+};
 const upTo = 160;
 
 export function toolDescription(t, steps = []) {
-  const n = hash(`${t.id}.`), noun = ([...t.name.matchAll(NOUN)].at(-1)?.[1] || "tool").toLowerCase(), close = calm(t) ? CALM_CLOSE : CLOSE, end = close[n % close.length](noun);
+  const n = hash(`${t.id}.`), noun = ([...t.name.matchAll(NOUN)].at(-1)?.[1] || "tool").toLowerCase(), close = OWN_CLOSE[t.cat] || (calm(t) ? CALM_CLOSE : CLOSE), end = close[n % close.length](noun);
   const about = /[.!?]$/.test(t.about) ? t.about : `${t.about}.`, step = steps[0] && `${about} ${steps[0]} ${end}`;
   if (step && step.length <= upTo) return step;
   return about.length + 1 + end.length <= upTo + 5 ? `${about} ${end}` : `${about} Free to use.`;

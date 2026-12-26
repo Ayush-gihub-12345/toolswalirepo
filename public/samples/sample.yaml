@@ -1,0 +1,13 @@
+# A sample settings file
+name: corner-store
+version: 1.4.0
+debug: false
+server:
+  host: localhost
+  port: 8080
+tags:
+  - books
+  - tea
+description: |
+  Two lines
+  kept as they are.

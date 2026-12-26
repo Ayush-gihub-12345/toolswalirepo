@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import ToolRunner from "@/components_qubittools/ToolRunner";
+import MediaPage, { isMediaPage } from "@/components_qubittools/MediaPage";
 import CopyLink from "@/components_qubittools/CopyLink";
 import ExampleButton from "@/components_qubittools/ExampleButton";
 import FavButtons from "@/components/fav/FavButtons";
@@ -84,7 +85,7 @@ export default async function ToolPage({ params }) {
   // The tools listed next to this one: the ones that follow it in its own group first, so each page leads to different tools.
   const at = inKind.indexOf(t);
   const round = [...inKind.slice(at + 1), ...inKind.slice(0, at)];
-  const sameKind = t.file || t.like ? [...round.filter((x) => x.sub === t.sub), ...round.filter((x) => x.sub !== t.sub)] : inKind.filter((x) => x !== t);
+  const sameKind = t.file || t.like || isMediaPage(t) ? [...round.filter((x) => x.sub === t.sub), ...round.filter((x) => x.sub !== t.sub)] : inKind.filter((x) => x !== t);
   // Tools of other kinds that share a tool set with this one: the next thing someone doing this job often needs.
   const pairedIds = [...new Set(THEMES.filter((th) => th.tools.includes(t.id)).flatMap((th) => th.tools))];
   const paired = pairedIds.map(toolById).filter((x) => x && x.cat !== t.cat && isOn(x)).slice(0, 6);
@@ -96,7 +97,7 @@ export default async function ToolPage({ params }) {
   return (
     <div className="container-bq max-w-6xl py-6 sm:py-8">
       {!maintenance.on && <RecordRecent id={t.id} />}
-      {!maintenance.on && <RecordHistory key={t.id} id={t.id} name={t.name} cat={t.cat} />}
+      {!maintenance.on && !isMediaPage(t) && <RecordHistory key={t.id} id={t.id} name={t.name} cat={t.cat} />}
       {!maintenance.on && isCalculator(t) && !KEYPADS.has(t.id) && <CalcGate key={`gate-${t.id}`} verb={verbOf(t)} />}
       {!maintenance.on && isCalculator(t) && <AnswerLoader key={`loader-${t.id}`} scene={sceneOf(t)} words={wordsOf(t.name)} />}
       {!maintenance.on && SCREEN[t.id] && <ScreenWorking key={`steps-${t.id}`} id={t.id} />}
@@ -115,15 +116,15 @@ export default async function ToolPage({ params }) {
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          {!maintenance.on && <ExampleButton key={t.id} id={t.id} />}
+          {!maintenance.on && !isMediaPage(t) && <ExampleButton key={t.id} id={t.id} />}
           <FavButtons item={{ kind: "tool", href: `/qubittools/${t.id}`, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
           <CopyLink />
-          {!maintenance.on && <ShareResult key={`share-${t.id}`} id={t.id} name={t.name} />}
+          {!maintenance.on && !isMediaPage(t) && <ShareResult key={`share-${t.id}`} id={t.id} name={t.name} />}
         </div>
       </header>
 
       {!maintenance.on && <SharedNote key={`shared-${t.id}`} id={t.id} />}
-      <div className="qt-panel mt-6 sm:p-6" data-tool-cat={t.cat}>{maintenance.on ? <Paused text={maintenance.text} /> : <ToolRunner id={t.id} tone={t.tone} file={t.file} like={t.like} start={t.start} />}</div>
+      <div className="qt-panel mt-6 sm:p-6" data-tool-cat={t.cat}>{maintenance.on ? <Paused text={maintenance.text} /> : isMediaPage(t) ? <MediaPage t={t} /> : <ToolRunner id={t.id} tone={t.tone} file={t.file} like={t.like} start={t.start} />}</div>
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <section aria-labelledby="faq-h" className="max-w-2xl">
