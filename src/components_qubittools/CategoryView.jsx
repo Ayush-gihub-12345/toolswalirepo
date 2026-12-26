@@ -11,7 +11,7 @@ import SectionSkin from "@/components_qubittools/SectionSkin";
 import { THEMES } from "@/lib/qubit-tools";
 import { allToolsIn, anyTool } from "@/lib/qubit-tools-all";
 import { siteSettings } from "@/lib/admin/site";
-import { headingsIn } from "@/lib/qubit-tools-subs";
+import { PER_PAGE, headingsIn, headingsOnPage, pageAt, pageCount } from "@/lib/qubit-tools-subs";
 import { CAT_SEO, categoryJsonLd } from "@/lib/qubit-seo";
 import { catsInSection, sectionById, sectionOf } from "@/lib/qubit-tools-groups";
 
@@ -26,10 +26,14 @@ const Cards = ({ tools }) => <ul className="qt-cards">{tools.map((t) => <ToolCar
 
 // One kind of tool (/qubittools/pdf) or one tool set (/qubittools?for=business): a heading with a short intro, links to
 // the groups on the page, then every group as a heading with its tools under it.
-export default async function CategoryView({ cat = null, theme = null }) {
+export default async function CategoryView({ cat = null, theme = null, page = 1 }) {
   const { off } = await siteSettings();
   const tools = (cat ? allToolsIn(cat.id) : theme.tools.map(anyTool).filter(Boolean)).filter((t) => !off.includes(t.id));
-  const groups = cat ? headingsIn(cat.id, off) : [{ id: "all", label: "", tools }];
+  const all = cat ? headingsIn(cat.id, off) : [{ id: "all", label: "", tools }];
+  const pages = pageCount(tools.length), at = pageAt(page, pages);
+  const from = (at - 1) * PER_PAGE, to = Math.min(from + PER_PAGE, tools.length);
+  const groups = pages > 1 ? headingsOnPage(all, from, to) : all;
+  const pageHref = (n) => (n === 1 ? `/${cat ? cat.id : ""}` : `/${cat ? cat.id : ""}?page=${n}`);
   const title = cat ? (CAT_SEO[cat.id]?.title || cat.label).split(":")[0] : `Tools for ${theme.label.toLowerCase()}`;
   // Which of the three sections this kind lives in: its colour, where its breadcrumb goes back to, and the other kinds
   // listed at the foot of the page all follow from it.
@@ -47,7 +51,7 @@ export default async function CategoryView({ cat = null, theme = null }) {
       </nav>
       <header className="mt-4">
         <h1 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{title}</h1>
-        <p className="text-muted mt-2 max-w-3xl leading-relaxed">{about} <span className="tabular-nums">{tools.length} {tools.length === 1 ? "tool" : "tools"}.</span></p>
+        <p className="text-muted mt-2 max-w-3xl leading-relaxed">{about} <span className="tabular-nums">{tools.length.toLocaleString("en-US")} {tools.length === 1 ? "tool" : "tools"}{pages > 1 ? `, ${(from + 1).toLocaleString("en-US")} to ${to.toLocaleString("en-US")} on this page` : ""}.</span></p>
       </header>
       {cat?.id === "tarot" && <div className="tc-glow overflow-hidden"><TarotFan cards={[17, 1, 6, 19, 18].map((i) => DECK[i])} /></div>}
       {SIGNS[cat?.id] && <div className="nm-hero" aria-hidden="true">{SIGNS[cat.id].map((n, i) => <span key={i} style={{ "--i": i, ...(n.length > 2 ? { fontSize: "1rem" } : {}) }}>{n}</span>)}</div>}
@@ -68,6 +72,25 @@ export default async function CategoryView({ cat = null, theme = null }) {
           <Cards tools={g.tools} />
         </section>
       ) : <div key={g.id} className="mt-8"><Cards tools={g.tools} /></div>)}
+
+      {pages > 1 && (
+        <nav aria-label="More tools of this kind" className="qt-pager">
+          {at > 1 ? <Link href={pageHref(at - 1)} prefetch={false} rel="prev" className="qt-chip">Back</Link> : <span />}
+          <span className="text-muted text-sm tabular-nums">Page {at} of {pages}</span>
+          {at < pages ? <Link href={pageHref(at + 1)} prefetch={false} rel="next" className="qt-chip">More tools</Link> : <span />}
+        </nav>
+      )}
+      {pages > 1 && (
+        <ol className="qt-pages" aria-label="Pages">
+          {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+            <li key={n}>
+              {n === at
+                ? <span aria-current="page" className="qt-chip" data-here>{n}</span>
+                : <Link href={pageHref(n)} prefetch={false} className="qt-chip">{n}</Link>}
+            </li>
+          ))}
+        </ol>
+      )}
 
       {cat && (
         <section className="mt-14 border-t border-[var(--line)] pt-8" aria-labelledby="other-cats">

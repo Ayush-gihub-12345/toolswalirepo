@@ -55,6 +55,13 @@
 @media (min-width: 640px) { .qt-cards { gap: .75rem; } }
 @media (min-width: 1024px) { .qt-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .qt-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* A kind too big for one page: Back and More at the foot of the tools, then every page number under it, so each page
+   can be reached in one hop and a crawler finds them all. */
+.qt-pager { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.qt-pages { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .875rem; }
+.qt-pages .qt-chip { min-width: 2.25rem; justify-content: center; padding-inline: .5rem; font-variant-numeric: tabular-nums; }
+.qt-pages .qt-chip[data-here] { border-color: var(--qt-accent); background: color-mix(in srgb, var(--qt-accent) 12%, var(--bg)); font-weight: 700; }
+
 /* Links to the groups on the page: a row to swipe on a phone, wrapped lines on a wide screen. */
 .qt-jump { display: flex; gap: .5rem; margin-top: 1.5rem; overflow-x: auto; padding-block: .25rem; scrollbar-width: none; }
 .qt-jump .qt-chip { flex: none; }

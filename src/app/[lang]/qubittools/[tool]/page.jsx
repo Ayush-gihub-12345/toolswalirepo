@@ -27,13 +27,18 @@ import { sectionById, sectionOf } from "@/lib/qubit-tools-groups";
 
 // /qubittools/<tool> is one tool; /qubittools/<kind>, such as /qubittools/pdf, is every tool of that kind.
 // Every language copy points to the English page as its main address: they show the same English text.
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params, searchParams }) {
   const { tool } = await params;
   const cat = categoryById(tool);
   if (cat) {
-    const title = pageTitle(CAT_META[cat.id]?.title || `Free ${cat.label} tools`);
+    // A kind with more tools than fit on one page shows the rest at ?page=2 and on. Each of those is its own address,
+    // with its own number in the title, so no two pages of a kind look the same thing to a search engine.
+    const n = pageNumber((await searchParams)?.page);
+    const where = n > 1 ? `/${cat.id}?page=${n}` : `/${cat.id}`;
+    const name = CAT_META[cat.id]?.title || `Free ${cat.label} tools`;
+    const title = pageTitle(n > 1 ? `${name.split(":")[0]} (page ${n})` : name);
     const description = CAT_META[cat.id]?.description || `${cat.about}. Free to use.`;
-    return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${cat.id}`) }, ...shareMeta(title, description, qtUrl(`/${cat.id}`)) };
+    return { title: { absolute: title }, description, alternates: { canonical: qtUrl(where) }, ...shareMeta(title, description, qtUrl(where)) };
   }
   const t = anyTool(tool);
   if (!t) return {};
@@ -42,6 +47,9 @@ export async function generateMetadata({ params }) {
   const description = toolDescription(t, toolSeo(t).steps);
   return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${t.id}`) }, ...shareMeta(title, description, qtUrl(`/${t.id}`)) };
 }
+
+/** ?page=3 -> 3. Anything else, including a missing or silly value, is the first page. */
+const pageNumber = (v) => Math.max(1, Math.floor(Number(Array.isArray(v) ? v[0] : v)) || 1);
 
 // These have keys of their own to press.
 const KEYPADS = new Set(["basic-calculator", "scientific-calculator"]);
@@ -65,10 +73,10 @@ const TurnedOff = ({ t, cat }) => (
 
 // One tool: where it sits, its name and what it does, the tool itself in a panel, then common questions and the other
 // tools of the same kind.
-export default async function ToolPage({ params }) {
+export default async function ToolPage({ params, searchParams }) {
   const { tool } = await params;
   const kind = categoryById(tool);
-  if (kind) return <CategoryView cat={kind} />;
+  if (kind) return <CategoryView cat={kind} page={pageNumber((await searchParams)?.page)} />;
   const t = anyTool(tool);
   if (!t) {
     // Another name for a tool, such as "sin-1-calculator", moves to the page of the tool itself.

@@ -10,6 +10,13 @@ import { kitSubs3 } from "./qubit-tools-kits3.js";
 import { kitSubs4 } from "./qubit-tools-kits4.js";
 import { kitSubs5 } from "./qubit-tools-kits5.js";
 import { kitSubs6 } from "./qubit-tools-kits6.js";
+import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, KIT_COUNTS6 } from "./qubit-tools-kits-count.js";
+
+// A kit set gives up its headings only once it is built, and building one costs up to a tenth of a second, so the
+// counts written by scripts/build-kits.mjs decide which sets are asked at all: a kind that no set holds costs nothing,
+// and a kind one set holds costs only that set, which allToolsIn has built already.
+const KIT_SUBS = [[kitSubs, KIT_COUNTS], [kitSubs2, KIT_COUNTS2], [kitSubs3, KIT_COUNTS3], [kitSubs4, KIT_COUNTS4], [kitSubs5, KIT_COUNTS5], [kitSubs6, KIT_COUNTS6]];
+const kitHeadings = (cat) => KIT_SUBS.filter(([, counts]) => counts[cat]).flatMap(([subs]) => subs().filter((x) => x.cat === cat));
 
 export const HEADINGS = {
   files: {
@@ -325,14 +332,53 @@ const short = (id) => id.replace(/-(calculator|converter)$/, "");
 export function headingsIn(cat, off = []) {
   // Tools made by kits are already in order of size; the rest are listed by name.
   const tools = allToolsIn(cat).filter((t) => !off.includes(t.id)).sort((a, b) => (a.kit && b.kit ? 0 : a.name.localeCompare(b.name, "en")));
-  const rows = HEADINGS[cat] ? Object.entries(HEADINGS[cat]).map(([id, v]) => ({ id, label: [v].flat()[0], ids: [v].flat()[1] || "" })) : [...subsIn(cat), ...kitSubs().filter((x) => x.cat === cat), ...kitSubs2().filter((x) => x.cat === cat), ...kitSubs3().filter((x) => x.cat === cat), ...kitSubs4().filter((x) => x.cat === cat), ...kitSubs5().filter((x) => x.cat === cat), ...kitSubs6().filter((x) => x.cat === cat)].map((x) => ({ id: x.id, label: x.label, ids: "" }));
-  const left = new Set(tools);
-  const groups = rows.map(({ id, label, ids }) => {
-    const named = new Set(ids.split(" "));
-    const mine = tools.filter((t) => left.has(t) && (named.size && named.has(short(t.id)) || named.has(t.id) || t.sub === id || (ids === "*" && !t.sub)));
-    mine.forEach((t) => left.delete(t));
-    return { id, label, tools: mine };
-  }).filter((g) => g.tools.length);
-  if (left.size) groups.push({ id: "more", label: groups.length ? "More" : "", tools: [...left] });
+  const rows = HEADINGS[cat] ? Object.entries(HEADINGS[cat]).map(([id, v]) => ({ id, label: [v].flat()[0], ids: [v].flat()[1] || "" })) : [...subsIn(cat), ...kitHeadings(cat)].map((x) => ({ id: x.id, label: x.label, ids: "" }));
+  // Which heading each tool belongs to is worked out once per tool. Walking the whole list once per heading instead
+  // would mean 274,000 steps for the world clock, which has 12,464 tools under 22 headings, and a Worker has only a
+  // few hundred milliseconds to answer. A tool goes under the first heading that claims it, so the lowest row wins.
+  const byName = new Map(); // a tool a heading asks for by name -> the first heading that asks
+  const bySub = new Map();  // a heading id, for the tools whose own `sub` names it
+  let star = Infinity;      // the first heading that takes everything with no `sub` of its own
+  rows.forEach(({ id, ids }, i) => {
+    if (!bySub.has(id)) bySub.set(id, i);
+    if (ids === "*") star = Math.min(star, i);
+    else for (const name of ids.split(" ")) if (name && !byName.has(name)) byName.set(name, i);
+  });
+  const at = (t) => Math.min(
+    byName.get(short(t.id)) ?? Infinity,
+    byName.get(t.id) ?? Infinity,
+    t.sub ? bySub.get(t.sub) ?? Infinity : star,
+  );
+  const mine = rows.map(({ id, label }) => ({ id, label, tools: [] })), left = [];
+  for (const t of tools) { const i = at(t); if (i === Infinity) left.push(t); else mine[i].tools.push(t); }
+  const groups = mine.filter((g) => g.tools.length);
+  if (left.length) groups.push({ id: "more", label: groups.length ? "More" : "", tools: left });
   return groups;
+}
+
+// How many tools one page of a kind shows. A kind can hold twelve thousand of them, and a Worker has a few hundred
+// milliseconds of processor time to draw a page, so the rest wait on pages of their own. Twenty kinds are over this
+// line; the other hundred and sixty never show a pager.
+export const PER_PAGE = 600;
+
+/** How many pages a kind of `n` tools needs. */
+export const pageCount = (n) => Math.max(1, Math.ceil(n / PER_PAGE));
+
+/** The page `at` of `pages`, as a number between 1 and `pages`, from whatever ?page= held. */
+export const pageAt = (page, pages) => Math.min(Math.max(1, Math.floor(Number(page)) || 1), pages);
+
+/**
+ * The headings that fall inside one page, each cut down to the tools on it. Headings carry on across a page break, so
+ * a heading can appear at the foot of one page and the head of the next.
+ */
+export function headingsOnPage(groups, from, to) {
+  const out = [];
+  let seen = 0;
+  for (const g of groups) {
+    const start = seen, end = seen + g.tools.length;
+    seen = end;
+    if (end <= from || start >= to) continue;
+    out.push({ ...g, tools: g.tools.slice(Math.max(0, from - start), Math.min(g.tools.length, to - start)) });
+  }
+  return out;
 }
