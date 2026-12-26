@@ -57,6 +57,10 @@ v | kaal-sarp-dosha-calculator | Kaal Sarp dosha calculator | See if all your pl
 v | kundli-yoga-calculator | Yogas in your kundli | Find Gajakesari, Budhaditya, raja yogas and other combinations in your chart. | sparkles | raj yoga dhana yoga gajakesari
 v | ashtakavarga-calculator | Ashtakavarga calculator | The bindus of every sign in your chart, planet by planet. | barChart | sarvashtakavarga bindu transit strength
 v | atmakaraka-calculator | Atmakaraka calculator | Your Jaimini chara karakas, from Atmakaraka to Darakaraka. | user | jaimini karaka darakaraka soul planet
+v | gand-mool-nakshatra-calculator | Gand Mool nakshatra calculator | See whether the birth star is one of the six Gand Mool nakshatras, and which pada. | star | gandmool mool dosha shanti ashlesha jyeshtha revati
+v | arudha-lagna-calculator | Arudha Lagna and Upapada | All twelve arudha padas of your chart, with the Arudha Lagna and the Upapada. | eye | arudha pada upapada jaimini al ul dara
+v | pitra-dosh-calculator | Pitra dosh calculator | The four checks most schools share, and which of them your own chart meets. | users | pitru dosh shradh ancestors sun rahu ninth house
+v | bhava-chalit-calculator | Bhava Chalit chart | Houses measured from your rising degree, set beside the houses by sign. | grid | chalit sripati bhava cusp house chart porphyry
 v | gochar-calculator | Gochar (Vedic transits) | Where the nine grahas are now, counted from your Moon sign. | refresh | gochar rashifal transit moon sign
 v | tara-bala-chandra-bala-calculator | Tara bala and Chandra bala | Good and weak days for you over the next 30 days, from your birth star. | calendar | tarabalam chandrabalam lucky days
 v | baby-name-letter-calculator | Baby name letter by nakshatra | The first letter for a baby's name from the time and place of birth. | user | namkaran rashi letter naksha naming

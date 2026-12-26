@@ -18,4 +18,4 @@ export const KIT4_KINDS = ["faithYear","festivalDate","prayerCity","rudraksha"];
 export const KIT5_KINDS = ["gif","psd"];
 export const KIT6_KINDS = ["radioList","sampleEdge","sampleFile","samplePack"];
 // Every tool there is, counted here so a page header need not build the whole list.
-export const TOOL_TOTAL = 51262;
+export const TOOL_TOTAL = 51266;

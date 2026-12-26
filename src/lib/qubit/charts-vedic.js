@@ -1,6 +1,6 @@
 // Vedic (Jyotish) chart tools: kundli, divisional charts, dashas, kundli matching, doshas, muhurat and choghadiya.
 // Sidereal zodiac, mean Lahiri ayanamsa, whole sign houses, mean nodes. Pure; same shape as charts-west.js.
-import { DAY, norm, gap, sidLon, lahiri, speed, signOf, dms, angles, ingresses, crossings, elong, lon, dayText, clock, when, instantAt, sunDay, utc } from "./ephem.js";
+import { DAY, norm, gap, sidLon, lahiri, speed, signOf, dms, angles, houses, ingresses, crossings, elong, lon, dayText, clock, when, instantAt, sunDay, utc } from "./ephem.js";
 import { RASHIS, NAKSHATRAS } from "./astro.js";
 import { NAK, DASHA_ORDER, DASHA_TEXT, GRAHA } from "./astro-text.js";
 
@@ -182,7 +182,101 @@ export function nameRashi(name) {
   return [...hit, ...near];
 }
 
+
+// ─── Gand Mool, arudha padas, Pitra dosh and the Bhava Chalit chart ──────────
+// The six nakshatras of Ketu and Mercury. Three sit at the start of a sign and three at its end, and the pada on that
+// joint (gandanta) is the one tradition treats as strongest.
+const GAND_MOOL = { 0: "start", 8: "end", 9: "start", 17: "end", 18: "start", 26: "end" };
+/** The day the Moon comes back to the same nakshatra, about 27 days later: the day shanti is traditionally done. */
+const moonReturn = (p, i) => crossings((d) => gap(sidLon("Moon", d), i * SPAN), new Date(+p.date + 20 * DAY), new Date(+p.date + 35 * DAY), DAY / 2)[0]?.date;
+
+/**
+ * The arudha pada of a sign: count from the sign to its lord, then as far again from the lord. When that lands back on
+ * the sign itself, or on the seventh from it, tradition moves it to the tenth from there instead.
+ */
+export function arudha(sign, at) {
+  const lordAt = signOf(at(LORD[sign])), step = (lordAt - sign + 12) % 12;
+  const a = (lordAt + step) % 12;
+  return a === sign || (a - sign + 12) % 12 === 6 ? (a + 9) % 12 : a;
+}
+const ARUDHA_NAME = ["AL (Arudha Lagna)", "A2", "A3", "A4", "A5", "A6", "A7 (Dara Pada)", "A8", "A9", "A10", "A11", "UL (Upapada)"];
+const ARUDHA_OF = ["how others see you", "what you are taken to own", "your courage, as it shows", "home and mother, as they show", "learning and children, as they show", "debts and rivals, as they show", "the marriage, as others see it", "troubles, as they show", "luck and faith, as they show", "your standing and work", "gains and friends, as they show", "the spouse and the family joined by marriage"];
+
+/** The checks for Pitra dosh that most schools agree on, and whether each one holds. */
+export function pitraDosh(c) {
+  const sun = signOf(c.at("Sun")), l = c.lagna == null ? null : signOf(c.lagna);
+  const sign = (n) => signOf(c.at(n));
+  const house = (s) => (l == null ? null : from(s, l));
+  const ninth = l == null ? null : (l + 8) % 12;
+  const inNinth = ninth == null ? [] : SEVEN.concat(["Rahu", "Ketu"]).filter((n) => sign(n) === ninth);
+  const ninthLordHouse = ninth == null ? null : house(sign(LORD[ninth]));
+  return [
+    ["Sun with Rahu or Ketu", sign("Rahu") === sun || sign("Ketu") === sun, "The Sun stands for the father and the line before you."],
+    ["Sun with Saturn", sign("Saturn") === sun, "Saturn with the Sun is read as the weight of what came before."],
+    ["Rahu, Ketu or Saturn in the 9th", inNinth.some((n) => /Rahu|Ketu|Saturn/.test(n)), "The 9th house is the house of the father and of what was handed down."],
+    ["The 9th lord in the 6th, 8th or 12th", [6, 8, 12].includes(ninthLordHouse), ninth == null ? "Needs the birth time." : `The 9th is ${rn(ninth)}, so its lord is ${LORD[ninth]}.`],
+  ];
+}
+
+/** The Sripati (Bhava Chalit) houses: the Porphyry cusps are the middles, and the edges sit halfway between them. */
+export function chalit(p) {
+  const ay = lahiri(p.date);
+  const mid = houses(p.date, p.at.lat, p.at.lon, "porphyry").map((x) => norm(x - ay));
+  const edge = mid.map((x, i) => norm(x + ((mid[(i + 1) % 12] - x + 360) % 360) / 2));
+  const houseOf = (x) => {
+    for (let i = 0; i < 12; i++) {
+      const start = edge[(i + 11) % 12];
+      if ((norm(x - start)) < (norm(edge[i] - start))) return i + 1;
+    }
+    return 1;
+  };
+  return { mid, edge, houseOf };
+}
+
 export const VEDIC = {
+  "gand-mool-nakshatra-calculator": { people: BIRTH, fields: [], run: ({ p: [a] }) => {
+    const c = kundli(a), n = nak(c.moon), side = GAND_MOOL[n.i], joint = side && (side === "start" ? n.pada === 1 : n.pada === 4);
+    const back = side ? moonReturn(a, n.i) : null;
+    return { headline: { label: "Gand Mool", value: side ? "Yes" : "No", note: `${n.name}, pada ${n.pada}, ruled by ${n.lord}` },
+      rows: [["Janma nakshatra", `${n.name}, pada ${n.pada}`], ["Ruling planet", n.lord], ["Moon sign", rn(signOf(c.moon))], ["Moon at", pos(c.moon)],
+        ...(side ? [["Where in the sign", side === "start" ? "at the start of a sign" : "at the end of a sign"], ["On the joint (gandanta) pada", joint ? "yes, the pada tradition weighs most" : "no, a middle pada"],
+          ...(back ? [["Moon back in this nakshatra", dayText(back, a.at.tz)]] : [])] : [])],
+      notes: [side ? "Gand Mool means birth under one of the six nakshatras of Ketu and Mercury: Ashwini, Ashlesha, Magha, Jyeshtha, Mula and Revati. Families traditionally do a shanti on the day the Moon comes back to the nakshatra, about 27 days after the birth." : "Only Ashwini, Ashlesha, Magha, Jyeshtha, Mula and Revati count as Gand Mool, so there is nothing to do here.",
+        ...(side && !joint ? ["The pada here is away from the joint between two signs, which tradition reads as the mildest kind."] : []),
+        ...(n.used < 0.03 || n.used > 0.97 ? ["The Moon was very close to the edge of this nakshatra, so a few minutes of birth time can change the answer."] : []),
+        ...(a.unknown ? [NO_TIME] : []), METHOD, NOTE] };
+  } },
+  "arudha-lagna-calculator": { people: BIRTH, fields: [], run: ({ p: [a] }) => {
+    timed(a); const c = kundli(a), l = signOf(c.lagna), at = (n) => c.at(n);
+    const rows = Array.from({ length: 12 }, (_, i) => { const sign = (l + i) % 12, pada = arudha(sign, at); return [ARUDHA_NAME[i], i + 1, rn(sign), LORD[sign], rn(pada), from(pada, l), ARUDHA_OF[i]]; });
+    const al = arudha(l, at), ul = arudha((l + 11) % 12, at);
+    return { headline: { label: "Arudha Lagna (AL)", value: rn(al), note: `house ${from(al, l)} from the Lagna` },
+      rows: [["Lagna", rn(l)], ["Lagna lord", `${LORD[l]} in ${rn(signOf(at(LORD[l])))}`], ["Upapada (UL)", `${rn(ul)}, house ${from(ul, l)}`], ["AL and UL apart", `${from(ul, al)} signs`]],
+      tables: [{ title: "All twelve arudha padas", head: ["Pada", "House", "Sign", "Its lord", "Pada falls in", "House from Lagna", "Read for"], rows }],
+      notes: ["Count from a house to its lord, then as far again from the lord. If that lands back on the house or on the seventh from it, tradition moves the pada to the tenth from there.",
+        "Jaimini reads the Arudha Lagna as the life others see, next to the Lagna as the life lived. The Upapada is read for the marriage.",
+        "The traditional lords are used, so Rahu and Ketu do not rule a sign here.", METHOD, NOTE] };
+  } },
+  "pitra-dosh-calculator": { people: BIRTH, fields: [], run: ({ p: [a] }) => {
+    const c = kundli(a), checks = pitraDosh(c), hit = checks.filter((x) => x[1]);
+    return { headline: { label: "Pitra dosh", value: hit.length ? `${hit.length} of 4 checks` : "None of the 4 checks" , note: hit.length ? hit[0][0] : "on the readings below" },
+      rows: [["Sun", pos(c.at("Sun"))], ["Saturn", pos(c.at("Saturn"))], ["Rahu", pos(c.at("Rahu"))], ["Ketu", pos(c.at("Ketu"))], ...(c.lagna == null ? [] : [["9th house", rn((signOf(c.lagna) + 8) % 12)]])],
+      tables: [{ title: "The four checks", head: ["Check", "In this chart", "Why it is read that way"], rows: checks.map((x) => [x[0], x[1] ? "yes" : "no", x[2]]) }],
+      notes: ["Schools differ on Pitra dosh, and the oldest texts do not name it. These are the four checks most of them share, so treat the count as a reading and not a verdict.",
+        "Where it is read, the remedy is service to the line before you: Shradh in Pitru Paksha, Tarpan, and care for elders.",
+        ...(c.lagna == null ? ["Without a birth time there is no Lagna, so the two house checks cannot run."] : []), METHOD, NOTE] };
+  } },
+  "bhava-chalit-calculator": { people: BIRTH, fields: [STYLE], run: ({ p: [a], f }) => {
+    timed(a); const c = kundli(a), b = chalit(a), l = signOf(c.lagna);
+    const moved = c.list.filter((x) => b.houseOf(x.lon) !== from(signOf(x.lon), l));
+    return { headline: { label: "Planets in a different house", value: `${moved.length} of 9`, note: moved.length ? moved.map((x) => x.name).join(", ") : "the two charts agree" },
+      tables: [{ title: "Rashi house against Bhava Chalit house", head: ["Graha", "Position", "Sign", "House by sign", "House by bhava"], rows: c.list.map((x) => [x.name, pos(x.lon), R[signOf(x.lon)], from(signOf(x.lon), l), b.houseOf(x.lon)]) },
+        { title: "Bhava middles and edges", head: ["Bhava", "Starts", "Middle", "Ends"], rows: b.mid.map((m, i) => [i + 1, pos(b.edge[(i + 11) % 12]), pos(m), pos(b.edge[i])]) }],
+      draw: drawing(c, 1, f.style),
+      notes: ["The Rashi chart puts a planet in the house of its sign. The Bhava Chalit chart measures the houses from the rising degree, so a planet near the edge of a sign often reads as one house earlier or later.",
+        "Sripati bhavas: the Porphyry cusps are the middles of the houses, and the edges sit halfway between them. The drawing above is still the Rashi chart.",
+        "Both are used side by side. Where they disagree, many astrologers read the planet as working on the Bhava Chalit house.", METHOD, NOTE] };
+  } },
   "kundli-calculator": { people: BIRTH, fields: [STYLE], run: ({ p: [a], f, now }) => {
     const c = kundli(a), base = signOf(c.lagna ?? c.moon), n = nak(c.moon), d = vimshottari(c.moon, a.date).find((x) => now >= x.from && now < x.to);
     return { headline: { label: c.lagna == null ? "Moon sign (Rashi)" : "Lagna (rising sign)", value: rn(base), note: `Moon in ${rn(signOf(c.moon))}` }, rows: [["Janma nakshatra", nk(c.moon)], ["Rashi lord", LORD[signOf(c.moon)]], ["Tithi at birth", tithiName(Math.floor(elong(a.date) / 12))], ["Gana, yoni, nadi", `${GANA_NAME[GANA[n.i]]}, ${YONI_NAME[YONI[n.i]]}, ${NADI_NAME[NADI[n.i % 6]]}`], ...(d ? [["Mahadasha now", `${d.lord} until ${dayText(d.to, a.at.tz)}`]] : [])],

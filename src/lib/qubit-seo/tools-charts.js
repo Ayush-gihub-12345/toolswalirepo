@@ -50,6 +50,10 @@ kaal-sarp-dosha-calculator | Rahu and Ketu check | When does Kaal Sarp dosha for
 kundli-yoga-calculator | about 20 combinations | What is Gajakesari yoga? | Jupiter in the 1st, 4th, 7th or 10th from the Moon. It is linked with a good name and good sense.
 ashtakavarga-calculator | bindus sign by sign | What is a good Ashtakavarga score? | The average is 28. A sign with 30 or more is read as strong and one under 25 as weak.
 atmakaraka-calculator | seven Jaimini karakas | What is the Atmakaraka? | The planet that has moved farthest through its sign at your birth. Jaimini astrology reads it as the soul's planet.
+gand-mool-nakshatra-calculator | the six Gand Mool stars | Which nakshatras are Gand Mool? | Ashwini, Ashlesha, Magha, Jyeshtha, Mula and Revati, the six ruled by Ketu and Mercury. Three sit at the start of a sign and three at the end.
+arudha-lagna-calculator | all twelve arudha padas | What is the Arudha Lagna? | The sign Jaimini astrology reads for the life other people see. Count from the Lagna to its lord, then as far again from the lord.
+pitra-dosh-calculator | the four checks | What is Pitra dosh? | A reading of the Sun, Saturn, Rahu, Ketu and the 9th house as the weight of the line before you. The oldest classical texts do not name it.
+bhava-chalit-calculator | houses from your rising degree | How is Bhava Chalit different from the Rashi chart? | The Rashi chart puts a planet in the house of its sign. Bhava Chalit measures the houses from the rising degree, so a planet near the edge of a sign can move a house.
 gochar-calculator | nine grahas from your Moon | Why count from the Moon sign? | Indian transit reading starts from the Moon sign, because the Moon stands for the mind.
 tara-bala-chandra-bala-calculator | 30 days for your star | What is Tara bala? | It counts from your birth nakshatra to the day's nakshatra in groups of nine. The 3rd, 5th and 7th are avoided.
 baby-name-letter-calculator | nakshatra and pada | How is the first letter chosen? | Each nakshatra has four padas with one sound each. The Moon's pada at birth gives the sound.

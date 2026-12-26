@@ -2,7 +2,7 @@
 
 # 🧰 QubitTools: all tools
 
-**51,262 tools** in **182 categories**
+**51,266 tools** in **182 categories**
 
 ## Contents
 
@@ -66,7 +66,7 @@
 
 **✶ Birth chart**
 
-[Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (123) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113)
+[Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (127) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113)
 
 **🔮 Readings**
 
@@ -53158,13 +53158,16 @@
 
 <a id="vedic-astrology"></a>
 
-## Vedic astrology (123)
+## Vedic astrology (127)
 
 ### Kundli, dasha and dosha calculators
 
+- Arudha Lagna and Upapada
 - Ashtakavarga calculator
 - Atmakaraka calculator
 - Baby name letter by nakshatra
+- Bhava Chalit chart
+- Gand Mool nakshatra calculator
 - Gochar (Vedic transits)
 - Ishta Devata calculator
 - Kaal Sarp dosha calculator
@@ -53176,6 +53179,7 @@
 - Nakshatra calculator
 - Nakshatra matching for marriage
 - Navamsa and divisional charts
+- Pitra dosh calculator
 - Rashi by name calculator
 - Sade Sati calculator
 - Tara bala and Chandra bala

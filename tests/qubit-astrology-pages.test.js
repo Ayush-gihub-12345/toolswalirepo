@@ -18,7 +18,7 @@ describe("the astrology pages", () => {
   it("have a section for each system, with every page under a heading and the older tools placed too", () => {
     expect(subsIn("astrology").map((x) => x.id)).toEqual(["astro-charts", "astro-sky", "astro-matrix", "astro-western", "astro-pairs"]);
     const cats = ["horoscopes", "astrology", "vedic-astrology", "chinese-astrology", "mayan-astrology", "panchang", "vastu"];
-    expect(cats.map((c) => toolsIn(c).length)).toEqual([9, 145, 123, 108, 101, 24, 5]);
+    expect(cats.map((c) => toolsIn(c).length)).toEqual([9, 145, 127, 108, 101, 24, 5]);
     for (const c of cats.slice(0, 6)) { const subs = subsIn(c).map((s) => s.id); for (const t of toolsIn(c)) expect(subs, t.id).toContain(t.sub); for (const s of subs) expect(toolsIn(c).some((t) => t.sub === s), s).toBe(true); }
     expect(toolById("zodiac-sign").sub).toBe("astro-western");
     expect(toolById("moon-sign").sub).toBe("astro-vedic");
