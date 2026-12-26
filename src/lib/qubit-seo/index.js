@@ -1,49 +1,20 @@
 // Search and sharing details for QubitTools: the live address, page titles, category intros, each tool's steps and
 // questions, and the structured data (schema.org JSON-LD) that tells search engines what a page is.
 // Everything here is also shown on the page. The titles and lines made for search results are in titles.js.
-import { RADIO_SEO } from "./tools-radio.js";
-import { SAMPLE_SEO } from "./tools-samples.js";
-import { PDF_MORE_SEO } from "./tools-pdf.js";
 import { isCalculator } from "../qubit/loader-scene.js";
 import { verbOf } from "../qubit/verb.js";
 import { TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { ALL_TOOLS } from "@/lib/qubit-tools-all";
 import { calcSeo } from "./calc";
-import { QT_ORIGIN } from "./origin";
-import { DOC_SEO } from "./tools-docs";
-import { CALC_SEO } from "./tools-calc";
-import { WEB_SEO } from "./tools-web";
-import { LIFE_SEO } from "./tools-life";
-import { DATA_SEO } from "./tools-data";
-import { STATS_SEO } from "./tools-stats";
-import { PROB_SEO } from "./tools-prob";
-import { SIM_SEO } from "./tools-sim";
-import { ASTRO_SEO } from "./tools-astro";
-import { CHART_SEO } from "./tools-charts";
-import { TAROT_SEO } from "./tools-tarot";
-import { PALM_SEO } from "./tools-palm";
-import { HORO_SEO } from "./tools-horoscope";
-import { FAITH_SEO } from "./tools-faith";
-import { LAB_SEO } from "./tools-lab";
-import { WORLD_SEO } from "./tools-world";
-import { DIST_SEO } from "./tools-dist";
-import { CSV_SEO } from "./tools-csv";
-import { MORE_SEO } from "./tools-more";
-import { CREATOR_SEO } from "./tools-creator.js";
-import { SEO_TOOLS_TEXT } from "./tools-seo.js";
-import { WEB_CAT_SEO, WEB_TOOLS_TEXT } from "./tools-sites.js";
+import { CALC_TEXT } from "./calc-data/index.js";
+import { WEB_CAT_SEO } from "./tools-sites.js";
+import { QT_ICONS, QT_NAME, QT_OG_IMAGE, QT_ORIGIN } from "./origin";
 import { homeMeta } from "./titles.js";
 
-export { QT_ORIGIN };
-export const QT_NAME = "QubitTools";
-// The icons and the sharing image load from the same address as the page. Google picks a site's favicon from its own
-// domain, so a picture served from another address (the Worker's workers.dev name) is not used for the search result.
-export const QT_ICONS = "/icons/qubittools";
-export const QT_OG_IMAGE = `${QT_ORIGIN}/icons/qubittools/og.png`;
+export { QT_ICONS, QT_NAME, QT_OG_IMAGE, QT_ORIGIN };
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
 export const CONTENT_UPDATED = "2026-12-26";
 
-const TOOL_SEO = { ...RADIO_SEO, ...SAMPLE_SEO, ...PDF_MORE_SEO, ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT, ...WEB_TOOLS_TEXT };
 
 // Every page's main address is the English one: the other language copies show the same English text.
 export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
@@ -178,17 +149,22 @@ const LIVE = /, which (updates|changes) as you type(, and copy it)?/;
 /** Calculators work the answer out when their button is pressed, so their steps say so. */
 const pressed = (t, seo) => (isCalculator(t) && seo.steps.some((s) => LIVE.test(s)) ? { ...seo, steps: seo.steps.map((s) => (LIVE.test(s) ? `Press ${verbOf(t)}, or Enter in the last box. ${s.replace(LIVE, " and copy it")}` : s)) } : seo);
 
-export function toolSeo(t) {
-  const own = TOOL_SEO[t.id];
-  if (own) return pressed(t, own);
-  if (t.file) return calcSeo(t);
+/** The text of a tool from what is written about it: own is the hand-written text, data the entry of a calculator. */
+export function seoFrom(t, own, data) {
+  if (own[t.id]) return pressed(t, own[t.id]);
+  if (t.file) return calcSeo(t, data);
   // A second name of an older tool: the same steps and questions under its own name.
-  if (t.like && TOOL_SEO[t.like]) return pressed(t, { ...TOOL_SEO[t.like], title: `${t.name} online` });
+  if (t.like && own[t.like]) return pressed(t, { ...own[t.like], title: `${t.name} online` });
   return {
     title: `${t.name} online`,
     steps: [`Open ${t.name}.`, "Add your file or type what you need.", "Copy or download the result."],
     faq: [],
   };
+}
+/** The same, loading only the file this one tool needs. */
+export async function loadToolSeo(t) {
+  if (t.file) return seoFrom(t, {}, (await CALC_TEXT[t.file]()).default[t.id]);
+  return seoFrom(t, (await import("./own-text.js")).TOOL_SEO);
 }
 
 const crumb = (items) => ({
@@ -203,9 +179,8 @@ const SITE_REF = { "@type": "WebSite", "@id": `${QT_ORIGIN}/#website`, name: QT_
 const ORG_REF = { "@type": "Organization", "@id": `${QT_ORIGIN}/#organization`, name: QT_NAME, url: QT_ORIGIN };
 
 // Structured data for one tool page: what the tool is, the steps, the questions shown on the page and where it sits.
-export function toolJsonLd(t, faq) {
+export function toolJsonLd(t, faq, seo) {
   const cat = categoryById(t.cat);
-  const seo = toolSeo(t);
   const url = qtUrl(`/${t.id}`);
   return {
     "@context": "https://schema.org",
@@ -280,7 +255,6 @@ export function homeJsonLd() {
       {
         ...ORG_REF,
         logo: `${QT_ORIGIN}${QT_ICONS}/icon-512.png`,
-        parentOrganization: { "@type": "Organization", name: "BookQubit", url: "https://www.bookqubit.com" },
       },
       {
         "@type": "ItemList",
@@ -290,6 +264,9 @@ export function homeJsonLd() {
     ],
   };
 }
+
+/** The About page, the one place that says which family QubitTools belongs to. */
+export const aboutJsonLd = () => ({ "@context": "https://schema.org", "@type": "AboutPage", url: qtUrl("/about"), isPartOf: SITE_REF, about: { ...ORG_REF, parentOrganization: { "@type": "Organization", name: "BookQubit", url: "https://www.bookqubit.com" } } });
 
 // Open Graph and Twitter details for a page, with the QubitTools sharing image.
 export function shareMeta(title, description, url) {

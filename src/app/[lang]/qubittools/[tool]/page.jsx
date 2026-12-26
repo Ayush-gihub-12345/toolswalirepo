@@ -23,7 +23,7 @@ import ToolCard from "@/components_qubittools/ToolCard";
 import CategoryView from "@/components_qubittools/CategoryView";
 import JsonLd from "@/components_qubittools/JsonLd";
 import { siteSettings } from "@/lib/admin/site";
-import { categoryById, pageTitle, qtUrl, shareMeta, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
+import { categoryById, pageTitle, qtUrl, shareMeta, loadToolSeo, toolJsonLd } from "@/lib/qubit-seo";
 import { CAT_META, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
 
 // /qubittools/<tool> is one tool; /qubittools/<kind>, such as /qubittools/pdf, is every tool of that kind.
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
   if (!t) return {};
   if ((await siteSettings()).off.includes(t.id)) return { title: { absolute: pageTitle(t.name) }, robots: { index: false, follow: true } };
   const title = pageTitle(toolTitle(t));
-  const description = toolDescription(t, toolSeo(t).steps);
+  const description = toolDescription(t, (await loadToolSeo(t)).steps);
   return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${t.id}`) }, ...shareMeta(title, description, qtUrl(`/${t.id}`)) };
 }
 
@@ -77,7 +77,7 @@ export default async function ToolPage({ params }) {
     if (to) permanentRedirect(`/${to}`);
     notFound();
   }
-  const seo = toolSeo(t), guide = guideOf(t.id), table = await tableOf(t), answer = seo.answer || guide?.answer;
+  const seo = await loadToolSeo(t), guide = guideOf(t.id), table = await tableOf(t), answer = seo.answer || guide?.answer;
   const cat = TOOL_CATEGORIES.find((c) => c.id === t.cat);
   const { off, maintenance } = await siteSettings(), isOn = (x) => !off.includes(x.id);
   if (!isOn(t)) return <TurnedOff t={t} cat={cat} />;
@@ -103,7 +103,7 @@ export default async function ToolPage({ params }) {
       {!maintenance.on && isCalculator(t) && !KEYPADS.has(t.id) && <CalcGate key={`gate-${t.id}`} verb={verbOf(t)} />}
       {!maintenance.on && isCalculator(t) && <AnswerLoader key={`loader-${t.id}`} scene={sceneOf(t)} words={wordsOf(t.name)} />}
       {!maintenance.on && SCREEN[t.id] && <ScreenWorking key={`steps-${t.id}`} id={t.id} />}
-      <JsonLd data={toolJsonLd(t, faq)} />
+      <JsonLd data={toolJsonLd(t, faq, seo)} />
       <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
         <Link href="/" prefetch={false} className="qt-link">All tools</Link>
         {cat && <><Icon name="chevronRight" size={14} /><Link href={`/${cat.id}`} prefetch={false} className="qt-link">{cat.label}</Link></>}

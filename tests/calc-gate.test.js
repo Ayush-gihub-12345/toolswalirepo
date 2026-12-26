@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ALL_TOOLS } from "@/lib/qubit-tools-all.js";
 import { isCalculator } from "@/lib/qubit/loader-scene.js";
 import { verbOf } from "@/lib/qubit/verb.js";
-import { toolSeo } from "@/lib/qubit-seo";
+import { toolSeo } from "@/lib/qubit-seo/all.js";
 
 const v = (name, cat = "math") => verbOf({ name, cat });
 describe("a calculator's button", () => {

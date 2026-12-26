@@ -73,7 +73,7 @@ import SavedSync from "@/components/SavedSync";
 import NavPending from "@/components/NavPending";
 import { LIVE, PREFETCH_RULES } from "@/lib/app-address";
 import { ANALYTICS_TAG } from "@/lib/analytics-tag";
-import { QT_ICONS, QT_OG_IMAGE, QT_ORIGIN } from "@/lib/qubit-seo";
+import { QT_ICONS, QT_OG_IMAGE, QT_ORIGIN } from "@/lib/qubit-seo/origin.js";
 
 // This deployment serves QubitTools only, so the defaults every page starts from are QubitTools' own. Pages set
 // their own title, description, main address and sharing details (lib/qubit-seo).

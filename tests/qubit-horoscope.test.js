@@ -9,7 +9,7 @@ import { chineseZodiac } from "../src/lib/qubit/astro.js";
 import { utc } from "../src/lib/qubit/ephem.js";
 import { subsIn, toolById, toolsIn } from "../src/lib/qubit-tools.js";
 import { CHECK_PAGES, HORO_PAGES } from "../src/lib/qubit-tools-horoscope.js";
-import { toolSeo } from "../src/lib/qubit-seo/index.js";
+import { toolSeo } from "../src/lib/qubit-seo/all.js";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);

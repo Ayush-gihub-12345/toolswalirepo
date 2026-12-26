@@ -26,7 +26,7 @@ export default async function SectionShell({ section, children }) {
         <div className="flex flex-1">
           <main id="main-content" className="min-w-0 flex-1">{children}</main>
         </div>
-        {section.id === "qubittools" ? <ToolsFooter section={section} home={home} mainHref={mainHref} site={site} /> : (
+        {section.id === "qubittools" ? <ToolsFooter section={section} home={home} site={site} /> : (
         <footer className="mt-auto border-t border-[var(--line)] bg-[var(--surface)] py-8">
           <div className="container-bq flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>

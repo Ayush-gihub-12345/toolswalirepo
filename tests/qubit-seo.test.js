@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { ALL_TOOLS } from "@/lib/qubit-tools-all";
-import { CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
+import { aboutJsonLd, CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, loadToolSeo, toolJsonLd } from "@/lib/qubit-seo";
+import { TOOL_SEO, toolSeo } from "@/lib/qubit-seo/all.js";
 import { ABOUT_META, CAT_META, homeMeta, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
 import sitemap from "@/app/sitemap";
 
@@ -74,13 +75,13 @@ describe("structured data", () => {
   it("describes a tool with its steps, questions and breadcrumb", () => {
     const t = QUBIT_TOOLS.find((x) => x.id === "merge-pdf");
     const faq = [["Q?", "A."]];
-    const types = toolJsonLd(t, faq)["@graph"].map((n) => n["@type"]);
+    const types = toolJsonLd(t, faq, toolSeo(t))["@graph"].map((n) => n["@type"]);
     expect(types).toEqual(["WebApplication", "HowTo", "FAQPage", "BreadcrumbList"]);
   });
 
   it("leaves out the question list when a page shows none", () => {
     const t = QUBIT_TOOLS[0];
-    expect(toolJsonLd(t, [])["@graph"].map((n) => n["@type"])).not.toContain("FAQPage");
+    expect(toolJsonLd(t, [], toolSeo(t))["@graph"].map((n) => n["@type"])).not.toContain("FAQPage");
   });
 
   it("lists a category's tools in order", () => {
@@ -104,5 +105,17 @@ describe("sitemap", () => {
     expect(urls).toContain(qtUrl("/pdf"));
     expect(urls).toContain(qtUrl("/merge-pdf"));
     expect(urls.every((u) => u.startsWith("https://www.qubittools.bookqubit.com/"))).toBe(true);
+  });
+});
+
+describe("one page's own text", () => {
+  it("is the same as in the full list", async () => {
+    expect(ALL_TOOLS.filter((t) => t.file && TOOL_SEO[t.id]).map((t) => t.id)).toEqual([]); // loadToolSeo looks in one place only
+    for (const t of ALL_TOOLS.filter((x, i) => i % 97 === 0 || x.like)) expect(await loadToolSeo(t), t.id).toEqual(toolSeo(t));
+  });
+  it("names the family on the About page only", () => {
+    expect(JSON.stringify(aboutJsonLd())).toContain("BookQubit");
+    const t = ALL_TOOLS[0], rest = [homeJsonLd(), toolJsonLd(t, [], toolSeo(t)), categoryJsonLd(TOOL_CATEGORIES[0], [t]), homeMeta(ALL_TOOLS.length), ALL_TOOLS.map((x) => [toolTitle(x), toolDescription(x, toolSeo(x).steps)]), CAT_META];
+    expect(JSON.stringify(rest)).not.toMatch(/BookQubit/);
   });
 });

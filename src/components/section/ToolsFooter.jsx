@@ -3,16 +3,19 @@ import { BrandMark } from "@/components/Logo";
 import { THEMES, TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { ALL_TOOLS, anyTool } from "@/lib/qubit-tools-all";
 
-// QubitTools' footer: who we are, then the way into every part of the site: popular tools,
-// every kind of tool, the tool sets, and the pages about QubitTools.
-export default function ToolsFooter({ section, home, mainHref, site }) {
+// From A to Z, read down each column.
+const CATS = [...TOOL_CATEGORIES].sort((a, b) => a.label.localeCompare(b.label, "en"));
+
+// QubitTools' footer: who we are, popular tools, the tool sets and the pages about QubitTools in one row,
+// then every category across the full width.
+export default function ToolsFooter({ section, home, site }) {
   const popular = site.popular.filter((id) => !site.off.includes(id)).map(anyTool).filter(Boolean);
   const heading = "mb-3 text-sm font-bold text-[var(--fg)]";
   const link = "text-sm text-[var(--muted)] hover:text-[var(--fg)]";
   return (
     <footer className="mt-auto border-t border-[var(--line)] bg-[var(--surface)]">
-      <div className="container-bq grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)_minmax(0,1.7fr)_minmax(0,0.9fr)]">
-        <div className="max-w-sm">
+      <div className="container-bq grid grid-cols-2 gap-x-6 gap-y-10 pt-12 pb-10 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+        <div className="col-span-2 max-w-sm lg:col-span-1">
           <Link href={home} prefetch={false} className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--fg)]">
             <BrandMark app={section.id} size={34} />{section.name}
           </Link>
@@ -29,32 +32,30 @@ export default function ToolsFooter({ section, home, mainHref, site }) {
           </ul>
         </nav>
 
-        <nav aria-labelledby="ft-cats">
-          <h2 id="ft-cats" className={heading}>Categories</h2>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-            {TOOL_CATEGORIES.map((c) => <li key={c.id} className="min-w-0 truncate"><Link href={`/${c.id}`} prefetch={false} className={link}>{c.label}</Link></li>)}
+        <nav aria-labelledby="ft-sets">
+          <h2 id="ft-sets" className={heading}>Tool sets</h2>
+          <ul className="grid gap-2">
+            {THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} className={link}>For {th.label.toLowerCase()}</Link></li>)}
           </ul>
         </nav>
 
-        <div className="grid content-start gap-8">
-          <nav aria-labelledby="ft-sets">
-            <h2 id="ft-sets" className={heading}>Tool sets</h2>
-            <ul className="grid gap-2">
-              {THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} className={link}>For {th.label.toLowerCase()}</Link></li>)}
-            </ul>
-          </nav>
-          <nav aria-labelledby="ft-about">
-            <h2 id="ft-about" className={heading}>QubitTools</h2>
-            <ul className="grid gap-2">
-              <li><Link href="/about" prefetch={false} className={link}>About</Link></li>
-              <li><a href={mainHref} className={link}>BookQubit</a></li>
-            </ul>
-          </nav>
-        </div>
+        <nav aria-labelledby="ft-about">
+          <h2 id="ft-about" className={heading}>QubitTools</h2>
+          <ul className="grid gap-2">
+            <li><Link href="/about" prefetch={false} className={link}>About</Link></li>
+          </ul>
+        </nav>
       </div>
+      <nav aria-labelledby="ft-cats" className="container-bq pb-12">
+        <div className="border-t border-[var(--line)] pt-8">
+          <h2 id="ft-cats" className={heading}>All categories</h2>
+          <ul className="columns-2 gap-x-6 sm:columns-3 lg:columns-4 xl:columns-6">
+            {CATS.map((c) => <li key={c.id} className="break-inside-avoid pb-2 leading-snug"><Link href={`/${c.id}`} prefetch={false} className={link}>{c.label}</Link></li>)}
+          </ul>
+        </div>
+      </nav>
       <div className="border-t border-[var(--line)]">
-        {/* On a desktop the back-to-top button sits at the bottom left, next to the rail: keep the line clear of it. */}
-        <p className="container-bq py-5 text-sm text-[var(--muted)] lg:!ps-24">© {new Date().getFullYear()} {section.name}. Part of the BookQubit family.</p>
+        <p className="container-bq py-5 text-sm text-[var(--muted)]">© {new Date().getFullYear()} {section.name}.</p>
       </div>
     </footer>
   );

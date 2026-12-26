@@ -1,12 +1,11 @@
 // Search title, steps and questions for the calculators in calculators/*.calc, written from what each one takes and gives.
-import { CALC_DATA } from "./calc-data";
 import { verbOf } from "../qubit/verb.js";
 
 const low = (s) => s.replace(/\s*\([^)]*\)\s*$/, "").replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
 const list = (a, and = "and") => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} ${and} ${a.at(-1)}`);
 
-export function calcSeo(t) {
-  const d = CALC_DATA[t.id];
+/** d is the calculator's entry in calc-data. */
+export function calcSeo(t, d) {
   const first = low(d.out[0] || "answer"), inputs = d.in.map(low);
   // The title adds what the calculator finds, unless its name already says so.
   const said = t.name.toLowerCase().includes(first.toLowerCase());

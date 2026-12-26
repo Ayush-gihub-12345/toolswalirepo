@@ -14,7 +14,7 @@ import { TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 import { CALC_TOOLS } from "@/lib/qubit-tools-calc.js";
 import { ALIASES } from "@/lib/qubit-tools-alias.js";
 import { HEADINGS, headingsIn } from "@/lib/qubit-tools-subs.js";
-import { toolSeo } from "@/lib/qubit-seo";
+import { toolSeo } from "@/lib/qubit-seo/all.js";
 import { FILES } from "@/components_qubittools/calc/files.js";
 import { readInput, run, startValues } from "@/components_qubittools/calc/engine.js";
 

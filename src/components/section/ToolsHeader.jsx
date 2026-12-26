@@ -133,7 +133,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
             <BrandMark app={section.id} size={32} />
             <span className="whitespace-nowrap max-[345px]:hidden">{section.name}</span>
           </Link>
-          <button type="button" onClick={() => setApps((o) => !o)} aria-expanded={apps} aria-label="Switch between BookQubit and its other apps"
+          <button type="button" onClick={() => setApps((o) => !o)} aria-expanded={apps} aria-label="Switch between our apps"
             className="grid h-11 w-8 place-items-center rounded-full text-[var(--muted)] hover:text-[var(--fg)]">
             <Icon name="chevronDown" size={14} className={`transition-transform ${apps ? "rotate-180" : ""}`} />
           </button>

@@ -30,7 +30,7 @@ describe("structured data", () => {
     const home = homeJsonLd()["@graph"], site = home.find((x) => x["@type"] === "WebSite");
     expect(site.alternateName).toContain("Qubit Tools");
     expect(home.find((x) => x["@type"] === "Organization")["@id"]).toBe(site.publisher["@id"]);
-    const app = toolJsonLd(ALL_TOOLS[0], [])["@graph"][0];
+    const app = toolJsonLd(ALL_TOOLS[0], [], { title: "", steps: [] })["@graph"][0];
     expect(app.offers.price).toBe("0");
     expect(app.isPartOf["@id"]).toBe(site["@id"]);
   });

@@ -288,7 +288,13 @@ write("src/lib/qubit-tools-calc.js", `${MADE}const ROWS = [\n${tools.map((t) => 
 write("src/lib/qubit-tools-count.js", `${MADE}export const CALC_TOTAL = ${tools.length};\n// How many there are of each kind.\nexport const CALC_COUNTS = ${JSON.stringify(tools.reduce((m, t) => ({ ...m, [t[1]]: (m[t[1]] || 0) + 1 }), {}))};\n`);
 write("src/lib/qubit-tools-alias.js", `${MADE}// Other addresses people may use for a tool, and the tool each one leads to.\nexport const ALIASES = ${JSON.stringify(alias, null, 0).replace(/","/g, '",\n"')};\n`);
 write("src/lib/qubit-tools-ids.js", `${MADE}// The addresses alone, for the middleware, which has no use for the names and descriptions.\nexport const CALC_IDS = ${JSON.stringify(tools.map((t) => t[0]).join(" "))}.split(" ");\n`);
-write("src/lib/qubit-seo/calc-data.js", `${MADE}// f formulas, w what each letter means, in/out labels, s what can be solved for, n note, x worked example.\nexport const CALC_DATA = {\n${Object.entries(seo).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n};\n`);
+// One file for each .calc file, so a page loads only the one it needs.
+const textDir = path.join(ROOT, "src/lib/qubit-seo/calc-data"), texts = {};
+fs.mkdirSync(textDir, { recursive: true });
+for (const t of tools) if (t[7] && seo[t[0]]) (texts[t[7]] ||= []).push(`${JSON.stringify(t[0])}: ${JSON.stringify(seo[t[0]])}`);
+for (const [f, rows] of Object.entries(texts)) write(`src/lib/qubit-seo/calc-data/${f}.js`, `${MADE}// f formulas, w what each letter means, in/out labels, s what can be solved for, n note, x worked example.\nexport default {\n${rows.join(",\n")}\n};\n`);
+for (const f of fs.readdirSync(textDir)) if (f !== "index.js" && !texts[f.replace(/\.js$/, "")]) fs.unlinkSync(path.join(textDir, f));
+write("src/lib/qubit-seo/calc-data/index.js", `${MADE}export const CALC_TEXT = {\n${Object.keys(texts).sort().map((f) => `  ${JSON.stringify(f)}: () => import("./${f}.js"),`).join("\n")}\n};\n`);
 write("src/components_qubittools/calc/files.js", `${MADE}export const FILES = {\n${files.map((f) => `  ${JSON.stringify(f.replace(/\.calc$/, ""))}: () => import("./data/${f.replace(/\.calc$/, ".js")}"),`).join("\n")}\n};\n`);
 write("tests/calc-cases.json", `${JSON.stringify(cases, null, 0).replace(/\],/g, "],\n")}\n`);
 console.log(`${tools.length} calculators, ${Object.keys(alias).length} other addresses, ${Object.keys(cases).length} with a known answer, ${tools.filter((t) => seo[t[0]]?.s).length} solve backwards`);
