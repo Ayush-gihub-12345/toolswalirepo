@@ -160,6 +160,85 @@ export async function mergeDocx(list) {
 }
 
 /** Paragraph by paragraph: [{ type: "same" | "added" | "removed", text }] */
+// ─── Pages ───────────────────────────────────────────────────────────────────
+// A .docx carries no pages. Word lays them out as it draws, from the page size, the margins and how much fits, and
+// nothing in the file records where a page ended. What a file does carry is the breaks it was told about: a page break
+// inside a run, a paragraph set to start on a new page, and a section break. Those are the edges used here, so a
+// "page" means one stretch between two breaks the document itself holds.
+
+/** Every top-level child of <w:body>, as a start and end in the XML. Paragraphs inside a table are not counted. */
+export function bodyBlocks(body) {
+  const re = /<(\/?)(?:w:)?([A-Za-z][\w.-]*)(?:\s[^>]*?)?(\/?)>/g;
+  const out = [];
+  let depth = 0, start = -1, m;
+  while ((m = re.exec(body))) {
+    if (m[1]) { depth -= 1; if (depth === 0 && start >= 0) { out.push({ start, end: re.lastIndex }); start = -1; } }
+    else if (m[3]) { if (depth === 0) out.push({ start: m.index, end: re.lastIndex }); }
+    else { if (depth === 0) start = m.index; depth += 1; }
+  }
+  return out;
+}
+
+const BODY = /<(?:w:)?body(?:\s[^>]*)?>([\s\S]*)<\/(?:w:)?body>/;
+const BREAK = /<(?:w:)?br\b[^>]*\btype\s*=\s*["']page["'][^>]*\/?>/;
+const BEFORE = /<(?:w:)?pageBreakBefore\b[^>]*(?:\/>|>[\s\S]*?<\/(?:w:)?pageBreakBefore>)/;
+const SECT = /<(?:w:)?sectPr\b/;
+const TEXT = /<(?:w:)?t(?:\s[^>]*)?>([^<]*)<\/(?:w:)?t>/g;
+
+/**
+ * The pages of word/document.xml: for each, the blocks it holds, the words in it and a line to show. The last block of
+ * the body is usually the document's own <w:sectPr>, which carries the page size; it is marked `tail` and always kept.
+ */
+export function docxPages(xml) {
+  const m = BODY.exec(xml);
+  if (!m) throw new Error("This .docx has no document body.");
+  const body = m[1], at = m.index + m[0].indexOf(body);
+  const all = bodyBlocks(body).map((b) => ({ ...b, xml: body.slice(b.start, b.end) }));
+  // A <w:sectPr> sitting on its own at the end belongs to the document, not to a page.
+  const tail = all.length && SECT.test(all.at(-1).xml) && !/^<(?:w:)?p[\s>]/.test(all.at(-1).xml) ? all.pop() : null;
+  const pages = [];
+  let page = null;
+  for (const b of all) {
+    if (!page || BEFORE.test(b.xml)) { page = { blocks: [], }; pages.push(page); }
+    page.blocks.push(b);
+    // A page break or a section break inside this block closes the page after it.
+    if (BREAK.test(b.xml) || SECT.test(b.xml)) page = null;
+  }
+  return {
+    at,
+    body,
+    tail,
+    pages: pages.map((x, i) => {
+      const text = x.blocks.map((b) => [...b.xml.matchAll(TEXT)].map((t) => unXml(t[1])).join("")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+      return { n: i + 1, blocks: x.blocks, text, words: text ? text.split(/\s+/).length : 0 };
+    }),
+  };
+}
+
+/** The same, read straight from a .docx file. */
+export async function pagesIn(bytes) {
+  return docxPages(await readPart(open(bytes).get("word/document.xml")));
+}
+
+/**
+ * A .docx with the pages in `drop` (1-based) taken out. Everything else in the file is left byte for byte, so styles,
+ * fonts, headers, footers, tables and pictures stay as they were.
+ */
+export async function removePages(bytes, drop) {
+  const files = open(bytes), xml = await readPart(files.get("word/document.xml"));
+  const doc = docxPages(xml);
+  const out = new Set(drop);
+  const keep = doc.pages.filter((p) => !out.has(p.n));
+  if (!keep.length) throw new Error("That would remove every page. Keep at least one.");
+  if (keep.length === doc.pages.length) throw new Error("Choose at least one page to remove.");
+  // The kept blocks in their own order, then the document's section properties.
+  const body = keep.flatMap((p) => p.blocks).map((b) => b.xml).join("") + (doc.tail ? doc.tail.xml : "");
+  const next = xml.slice(0, doc.at) + body + xml.slice(doc.at + doc.body.length);
+  const files2 = new Map(files);
+  files2.set("word/document.xml", await writePart(next));
+  return { bytes: zipOf(files2), kept: keep.length, removed: doc.pages.length - keep.length };
+}
+
 export function diffLines(before, after) {
   const a = before.split("\n").map((s) => s.trim()).filter(Boolean), b = after.split("\n").map((s) => s.trim()).filter(Boolean);
   if (a.length * b.length > 9e6) throw new Error("These documents are too long to compare here.");

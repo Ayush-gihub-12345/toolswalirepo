@@ -64,14 +64,15 @@ export function useDocx(convert) {
   return { doc, load, reset: () => { setDoc(null); forget(); }, busy: !!busy, error, took };
 }
 
-export function DocDrop({ d, title = "Drop your Word file here", hint = "A .docx file." }) {
+// `example` lets a tool offer an example of its own: the page tools need one with page breaks in it.
+export function DocDrop({ d, title = "Drop your Word file here", hint = "A .docx file.", example }) {
   if (d.doc) return null;
   return (
     <div className="grid gap-3">
       <ErrorNote>{d.error}</ErrorNote>
       <Dropzone multiple={false} accept=".docx,.doc" filter={(f) => isDocx(f) || /\.doc$/i.test(f.name)} onFiles={(f) => d.load(f[0])} title={d.busy ? "Opening your document…" : title} hint={hint} icon="newspaper" />
       {d.busy && <Working label="Uploading and reading your file…" bar />}
-      <div><button type="button" className="btn btn-soft" data-example onClick={async () => d.load(await exampleDocFile())}>Load example</button></div>
+      <div><button type="button" className="btn btn-soft" data-example onClick={async () => d.load(example ? await example() : await exampleDocFile())}>Load example</button></div>
     </div>
   );
 }

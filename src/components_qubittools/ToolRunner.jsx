@@ -410,6 +410,7 @@ const TOOLS = {
   "excel-case-changer": pick(() => import("./tools/excel_tools/case-changer.jsx"), "CaseChanger"),
   "word-find-replace": pick(wrm, "WordFindReplace"),
   "word-compare": pick(wrm, "WordCompare"),
+  "word-remove-pages": pick(wrm, "WordRemovePages"),
   "word-to-pdf": pick(wrm, "WordToPdf"),
   "markdown-to-word": pick(wrm, "MarkdownToWord"),
   "html-to-word": pick(wrm, "HtmlToWord"),

@@ -35,7 +35,8 @@ export const HEADINGS = {
   word: {
     view: ["View and check", "word-viewer word-stats word-find-replace word-compare"],
     turn: ["Convert", "word-to-text word-to-html word-to-markdown text-to-word word-to-pdf markdown-to-word html-to-word"],
-    edit: ["Combine and edit", "word-merge word-case-changer word-extract-images"],
+    edit: ["Combine and edit", "word-merge word-remove-pages word-case-changer word-extract-images"],
+
     templates: ["Templates", "word-template-resume word-template-cover-letter word-template-letter word-template-invoice word-template-meeting-minutes word-template-report"],
   },
   excel: {

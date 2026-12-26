@@ -32,3 +32,18 @@ export async function exampleDocx(text = EXAMPLE_TEXT) {
   out.set("word/media/square.png", { data: Uint8Array.from(atob(PNG), (c) => c.charCodeAt(0)) });
   return makeZip([...out].map(([name, e]) => ({ name, ...e })));
 }
+
+// An example with real page breaks in it, for the tools that work on whole pages. A .docx records no pages of its own,
+// so without breaks there is nothing for those tools to take hold of.
+export const EXAMPLE_PAGED_TEXT = "# Project update\n\nThis example has three pages, each one held apart by a page break, so the page tools have something to work on.\n\n# Work done\n\nThis is page two. The table and the list below sit on it.\n\n- The website is live\n- Forty orders came in\n\n| Week | Orders |\n|---|---|\n| 1 | 15 |\n| 2 | 25 |\n\n# What is next\n\nThis is page three. Asha will send the next update on Friday.";
+const PAGE_BREAK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+export async function pagedExampleDocx() {
+  const files = entries(await exampleDocx(EXAMPLE_PAGED_TEXT));
+  let xml = await readPart(files.get("word/document.xml"));
+  for (const heading of ["Work done", "What is next"]) {
+    xml = xml.replace(new RegExp(`(<w:p[^>]*>(?:(?!</w:p>)[\\s\\S])*?${heading}[\\s\\S]*?</w:p>)`), `${PAGE_BREAK}$1`);
+  }
+  const out = new Map(files);
+  out.set("word/document.xml", { data: new TextEncoder().encode(xml) });
+  return makeZip([...out].map(([name, e]) => ({ name, ...e })));
+}

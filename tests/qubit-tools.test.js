@@ -8,9 +8,9 @@ import { targetSize, formatBytes, swapExt } from "@/lib/qubit/image-math.js";
 import { QUBIT_TOOLS, TOOL_CATEGORIES, SUB_CATEGORIES, subsIn, toolById, toolsIn, searchTools } from "@/lib/qubit-tools.js";
 
 describe("registry", () => {
-  it("has 2649 tools with unique ids in known categories", () => {
-    expect(QUBIT_TOOLS).toHaveLength(2649);
-    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(2649);
+  it("has 2650 tools with unique ids in known categories", () => {
+    expect(QUBIT_TOOLS).toHaveLength(2650);
+    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(2650);
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     for (const t of QUBIT_TOOLS) expect(cats.has(t.cat)).toBe(true);
     expect(toolsIn("pdf")).toHaveLength(25);
@@ -32,7 +32,7 @@ describe("registry", () => {
     expect(toolsIn("music")).toHaveLength(7);
     expect(toolsIn("sleep")).toHaveLength(7);
     expect(toolsIn("excel")).toHaveLength(30);
-    expect(toolsIn("word")).toHaveLength(20);
+    expect(toolsIn("word")).toHaveLength(21);
     expect(toolsIn("powerpoint")).toHaveLength(19);
     expect(toolsIn("files")).toHaveLength(23);
     expect(toolsIn("data")).toHaveLength(14);
@@ -48,7 +48,7 @@ describe("registry", () => {
   it("searches names, text and keywords", () => {
     expect(searchTools("merge").map((t) => t.id)).toContain("merge-pdf");
     expect(searchTools("jpeg").map((t) => t.id)).toContain("convert-image");
-    expect(searchTools("")).toHaveLength(2649);
+    expect(searchTools("")).toHaveLength(2650);
     expect(searchTools("fast.com").map((t) => t.id)).toContain("speed-test");
     expect(searchTools("nslookup").map((t) => t.id)).toContain("dns-lookup");
     expect(searchTools("zzzz")).toHaveLength(0);

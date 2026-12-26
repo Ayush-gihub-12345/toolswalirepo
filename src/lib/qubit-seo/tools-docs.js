@@ -447,10 +447,10 @@ export const DOC_SEO = {
   },
   "word-to-pdf": {
     title: "Word to PDF converter in your browser",
-    steps: ["Open your file, or press Load example.", "Check the preview and choose the settings.", "Run it and download the result."],
+    steps: ["Open your file, or press Load example.", "Look at the pages, laid out the way Word lays them out.", "Download the PDF, or let your browser write it."],
     faq: [
-      ["Will it look like Word?", "The layout is simpler. Fonts, headers and columns are not copied."],
-      ["Which languages work?", "English and other Latin letters. Other scripts show as question marks."],
+      ["Will it look like Word?", "Yes. The fonts, sizes, colours, spacing, tables, pictures, headers, footers and page size of the document are all used."],
+      ["Which should I choose?", "Download PDF is one press and the words become a picture. Save as PDF goes through your browser's print window and keeps the words as text you can select and search."],
     ],
   },
   "markdown-to-word": {
@@ -467,6 +467,14 @@ export const DOC_SEO = {
     faq: [
       ["Is the design of the page kept?", "No. Headings, paragraphs, lists, bold, italic and tables are kept."],
       ["Are pictures kept?", "No."],
+    ],
+  },
+  "word-remove-pages": {
+    title: "Remove pages from a Word document",
+    steps: ["Open your .docx file.", "Tap the pages you want gone.", "Remove them and download the file."],
+    faq: [
+      ["How does it know where a page ends?", "By the breaks in the file: a page break, a paragraph set to start on a new page, or a section break. A Word file does not record where Word draws its pages."],
+      ["Does the formatting stay?", "Yes. Only the pages you choose are taken out; fonts, styles, headers, footers, tables and pictures are left as they were."],
     ],
   },
   "word-merge": {

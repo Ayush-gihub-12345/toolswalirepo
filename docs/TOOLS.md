@@ -2,7 +2,7 @@
 
 # 🧰 QubitTools: all tools
 
-**51,266 tools** in **182 categories**
+**51,267 tools** in **182 categories**
 
 ## Contents
 
@@ -10,7 +10,7 @@
 
 **📁 Files**
 
-[PDF](#pdf) (25) · [Image](#image) (33) · [Photoshop (PSD) tools](#psd-tools) (12) · [GIF tools](#gif-tools) (14) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17) · [File types](#file-types) (194) · [Paper sizes](#paper-sizes) (165) · [Sample files](#sample-files) (72)
+[PDF](#pdf) (25) · [Image](#image) (33) · [Photoshop (PSD) tools](#psd-tools) (12) · [GIF tools](#gif-tools) (14) · [Video tools](#video) (25) · [Word tools](#word) (21) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17) · [File types](#file-types) (194) · [Paper sizes](#paper-sizes) (165) · [Sample files](#sample-files) (72)
 
 **💰 Money and work**
 
@@ -272,7 +272,7 @@
 
 <a id="word"></a>
 
-## Word tools (20)
+## Word tools (21)
 
 ### View and check
 
@@ -295,6 +295,7 @@
 
 - Extract Images from Word
 - Merge Word Files
+- Remove Pages from Word
 - Word Text Case Changer
 
 ### Templates

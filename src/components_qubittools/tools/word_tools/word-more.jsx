@@ -8,11 +8,14 @@ import { Fold } from "../excel_tools/shared.jsx";
 import { Status, Working, useTimed } from "./fx.jsx";
 import { DOCX_MIME, DocBar, DocDrop, Preview, exampleDocFile, isDocx, loadMammoth, loadTurndown, safeName, toHtml, useDocx } from "../docs_tools/word-tools.jsx";
 import { buildDocx, stem, textToBlocks } from "@/lib/qubit/office.js";
-import { changeCase, diffLines, mergeDocx, pictures, replaceText } from "@/lib/qubit/docx-edit.js";
-import { EXAMPLE_TEXT, EXAMPLE_TEXT_2, WORD_TEMPLATES } from "@/lib/qubit/word-templates.js";
+import { changeCase, diffLines, mergeDocx, pagesIn, pictures, removePages, replaceText } from "@/lib/qubit/docx-edit.js";
+import { EXAMPLE_TEXT, EXAMPLE_TEXT_2, WORD_TEMPLATES, pagedExampleDocx } from "@/lib/qubit/word-templates.js";
 import { clean as caseRule } from "@/lib/qubit/table-clean.js";
+import { DocxPages, pagesToPdf, printDocx } from "./word-pdf.jsx";
 
 const docBlob = (bytes) => new Blob([bytes], { type: DOCX_MIME });
+/** For the tools that do not want mammoth's reading of the file, only its checks on it. */
+const nothing = async () => ({});
 const bytesOf = async (file) => new Uint8Array(await file.arrayBuffer());
 /** A .docx shown as a reading view. */
 async function htmlOf(blob) {
@@ -127,68 +130,105 @@ export function WordExtractImages() {
   );
 }
 
-/** Text of the headings, paragraphs, lists and tables, placed on A4 pages. The PDF font has Latin letters only. */
-async function htmlToPdf(html) {
-  const { PDFDocument, StandardFonts } = await import("pdf-lib");
-  const pdf = await PDFDocument.create(), plain = await pdf.embedFont(StandardFonts.Helvetica), bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  const W = 595, H = 842, M = 56;
-  let page = pdf.addPage([W, H]), y = H - M, lost = false;
-  const latin = (s) => s.replace(/₹/g, "Rs ").replace(/\s+/g, " ").replace(/[^\x20-\x7e\xa0-\xff€‘’“”•–—…]/g, () => { lost = true; return "?"; });
-  const room = (h) => { if (y - h < M) { page = pdf.addPage([W, H]); y = H - M; } };
-  const write = (text, { size = 11, font = plain, indent = 0, after = 6 } = {}) => {
-    const width = W - M * 2 - indent;
-    let line = "";
-    const out = () => { if (!line) return; room(size * 1.4); y -= size * 1.4; page.drawText(line, { x: M + indent, y, size, font }); line = ""; };
-    for (let word of latin(text).trim().split(" ")) {
-      const next = line ? `${line} ${word}` : word;
-      if (font.widthOfTextAtSize(next, size) <= width) { line = next; continue; }
-      out();
-      // A word longer than the line is cut.
-      while (font.widthOfTextAtSize(word, size) > width) { let n = word.length - 1; while (n > 1 && font.widthOfTextAtSize(word.slice(0, n), size) > width) n--; line = word.slice(0, n); out(); word = word.slice(n); }
-      line = word;
-    }
-    out();
-    y -= after;
+/**
+ * Take pages out of a .docx. A Word file holds no pages of its own: Word lays them out as it draws. What the file does
+ * hold are the breaks it was told about, so a page here is one stretch between two of those breaks.
+ */
+export function WordRemovePages() {
+  const d = useDocx(toHtml), job = useTimed();
+  const [pages, setPages] = useState(null);
+  const [drop, setDrop] = useState([]);
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    setResult(null); setPages(null); setDrop([]); job.reset();
+    if (!d.doc) return undefined;
+    let on = true;
+    bytesOf(d.doc.file).then((b) => pagesIn(b)).then((x) => { if (on) setPages(x.pages.map(({ n, text, words }) => ({ n, text, words }))); }, () => { if (on) setPages([]); });
+    return () => { on = false; };
+  }, [d.doc]); // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = (n) => { setResult(null); setDrop((l) => (l.includes(n) ? l.filter((x) => x !== n) : [...l, n].sort((a, b) => a - b))); };
+  const go = async () => {
+    setResult(null);
+    const out = await job.run("Taking the pages out…", async () => {
+      const made = await removePages(await bytesOf(d.doc.file), drop);
+      const blob = docBlob(made.bytes);
+      return { ...made, blob, html: await htmlOf(blob) };
+    });
+    if (out) setResult(out);
   };
-  const picture = async (img) => {
-    const m = /^data:image\/(png|jpe?g);base64,(.+)$/.exec(img.getAttribute("src") || "");
-    if (!m) return;
-    const data = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
-    const image = m[1] === "png" ? await pdf.embedPng(data) : await pdf.embedJpg(data);
-    const scale = Math.min(1, (W - M * 2) / image.width, (H - M * 2) / image.height);
-    const w = image.width * scale, h = image.height * scale;
-    room(h); y -= h; page.drawImage(image, { x: M, y, width: w, height: h }); y -= 8;
-  };
-  const walk = async (el, indent = 0) => {
-    const tag = el.tagName;
-    if (/^H[1-6]$/.test(tag)) write(el.textContent, { size: { H1: 20, H2: 16, H3: 13 }[tag] || 12, font: bold, after: 10, indent });
-    else if (tag === "P") { if (el.textContent.trim()) write(el.textContent, { indent }); for (const img of el.querySelectorAll("img")) await picture(img); }
-    else if (tag === "UL" || tag === "OL") {
-      let n = 0;
-      for (const li of el.children) {
-        const own = [...li.childNodes].filter((x) => !/^(UL|OL)$/.test(x.nodeName)).map((x) => x.textContent).join("");
-        write(`${tag === "OL" ? `${++n}.` : "•"} ${own}`, { indent: indent + 12, after: 2 });
-        for (const sub of li.querySelectorAll(":scope > ul, :scope > ol")) await walk(sub, indent + 18);
-      }
-      y -= 4;
-    } else if (tag === "TABLE") {
-      let first = true;
-      for (const tr of el.querySelectorAll("tr")) { write([...tr.children].map((c) => c.textContent.trim()).join("   |   "), { indent, after: 3, font: first ? bold : plain }); first = false; }
-      y -= 6;
-    } else if (tag === "IMG") await picture(el);
-    else for (const child of el.children) await walk(child, indent);
-  };
-  await walk(new DOMParser().parseFromString(html, "text/html").body);
-  return { bytes: await pdf.save(), lost };
+  const left = pages ? pages.length - drop.length : 0;
+  return (
+    <div className="grid gap-5">
+      <DocDrop d={d} title="Drop a Word file to take pages out of it" example={async () => new File([await pagedExampleDocx()], "example-with-three-pages.docx")} />
+      {d.doc && (
+        <>
+          <DocBar d={d} />
+          {!pages && <Working label="Looking for the page breaks…" bar />}
+          {pages && pages.length <= 1 && (
+            <ErrorNote>This document has no page breaks in it, so there is only one page to work with. Word decides where its pages fall as it draws them, and that is not written in the file. Put page breaks in Word first (Insert, Page Break), then come back.</ErrorNote>
+          )}
+          {pages && pages.length > 1 && (
+            <>
+              <p className="text-muted text-sm">{pages.length} pages, counted by the breaks in the file. Tap the ones to take out.</p>
+              <ul className="qt-pagepick">
+                {pages.map((x) => (
+                  <li key={x.n}>
+                    <button type="button" onClick={() => toggle(x.n)} aria-pressed={drop.includes(x.n)} className="qt-pagepick-card">
+                      <b>Page {x.n}</b>
+                      <span className="text-muted">{x.words} {x.words === 1 ? "word" : "words"}</span>
+                      <q>{x.text ? x.text.slice(0, 140) : "(nothing on this page)"}</q>
+                      <em>{drop.includes(x.n) ? "Taking it out" : "Keeping it"}</em>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap items-center gap-3">
+                <button type="button" className="btn btn-primary btn-lg" disabled={!!job.busy || !drop.length || left < 1} onClick={go}>
+                  {drop.length ? `Remove ${drop.length} ${drop.length === 1 ? "page" : "pages"}` : "Choose pages to remove"}
+                </button>
+                {drop.length > 0 && <button type="button" className="btn btn-ghost" onClick={() => { setDrop([]); setResult(null); }}>Keep them all</button>}
+                {drop.length > 0 && <span className="text-muted text-sm">{left} {left === 1 ? "page" : "pages"} left</span>}
+              </div>
+              <Status job={job} />
+              {result && (
+                <>
+                  <Fold><Preview html={result.html} /></Fold>
+                  <ResultCard title={`${result.removed} ${result.removed === 1 ? "page" : "pages"} taken out, ${result.kept} left`}
+                    files={[{ name: `${safeName(stem(d.doc.file.name))}-pages-removed.docx`, blob: result.blob }]}
+                    onReset={() => { setResult(null); setDrop([]); job.reset(); }} />
+                </>
+              )}
+              <p className="text-muted text-sm">The rest of the file is left as it was, so styles, fonts, headers, footers, tables and pictures stay. Word will lay the kept pages out again, so a page may end in a different place than before.</p>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
 }
 
+/**
+ * Word to PDF, keeping the document's own look. The file is laid out the way Word lays it out (word-pdf.jsx), and the
+ * visitor chooses how the PDF is written: drawn here as pictures of the pages, or printed by the browser as real text.
+ */
 export function WordToPdf() {
-  const d = useDocx(toHtml), job = useTimed();
+  const d = useDocx(nothing), job = useTimed();
+  const [pages, setPages] = useState(null);
   const [result, setResult] = useState(null);
-  useEffect(() => { setResult(null); job.reset(); }, [d.doc]); // eslint-disable-line react-hooks/exhaustive-deps
-  const go = async () => {
-    const out = await job.run("Making your PDF…", () => htmlToPdf(d.doc.html));
+  const [note, setNote] = useState("");
+  useEffect(() => { setResult(null); setPages(null); setNote(""); job.reset(); }, [d.doc]); // eslint-disable-line react-hooks/exhaustive-deps
+  const download = async () => {
+    setResult(null);
+    const out = await job.run("Drawing your pages…", async () => {
+      const bytes = await pagesToPdf(pages, { onPage: (i, n) => setNote(i < n ? `Page ${i + 1} of ${n}` : "Putting the PDF together…") });
+      return { bytes };
+    });
+    setNote("");
     if (out) setResult(out);
+  };
+  const print = async () => {
+    setResult(null);
+    await job.run("Opening the print window…", () => printDocx(d.doc.file, safeName(stem(d.doc.file.name))));
   };
   return (
     <div className="grid gap-5">
@@ -196,11 +236,26 @@ export function WordToPdf() {
       {d.doc && (
         <>
           <DocBar d={d} />
-          <Fold><Preview html={d.doc.html} /></Fold>
-          <p className="text-muted text-sm">The PDF has a simpler layout than Word and writes English and other Latin letters only.</p>
-          <div><button type="button" className="btn btn-primary btn-lg" disabled={!!job.busy} onClick={go}>Make PDF</button></div>
+          <DocxPages file={d.doc.file} onPages={setPages} onError={(e) => job.run("Laying it out…", () => { throw e; })} />
+          {pages && (
+            <>
+              <p className="text-muted text-sm">{pages.length} {pages.length === 1 ? "page" : "pages"}, laid out the way Word lays them out. Choose how to write the PDF.</p>
+              <div className="qt-two-up">
+                <div className="qt-way">
+                  <b>Download PDF</b>
+                  <p className="text-muted text-sm">One press. Looks the same as above, and the words become a picture, so they cannot be selected or searched.</p>
+                  <button type="button" className="btn btn-primary" disabled={!!job.busy} onClick={download}>Download PDF</button>
+                </div>
+                <div className="qt-way">
+                  <b>Save as PDF</b>
+                  <p className="text-muted text-sm">Your browser writes it, so the words stay real text you can select, search and copy. Pick Save as PDF in the window that opens.</p>
+                  <button type="button" className="btn btn-soft" disabled={!!job.busy} onClick={print}>Open the print window</button>
+                </div>
+              </div>
+            </>
+          )}
           <Status job={job} />
-          {result?.lost && <p className="font-semibold" role="status">Some letters cannot be written and show as question marks.</p>}
+          {note && <p className="text-muted text-sm" role="status">{note}</p>}
           {result && <ResultCard title="Your PDF is ready" files={[{ name: `${safeName(stem(d.doc.file.name))}.pdf`, blob: new Blob([result.bytes], { type: "application/pdf" }) }]} onReset={() => { setResult(null); job.reset(); }} />}
         </>
       )}
