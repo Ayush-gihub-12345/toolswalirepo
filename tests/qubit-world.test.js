@@ -17,8 +17,8 @@ import { RECIPES, STEPS, newStep, runSteps } from "../src/lib/qubit/text-steps.j
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {}, loadScript: async () => {} }));
 vi.stubGlobal("React", React);
-const { VEHICLE } = await import("../src/components_qubittools/vehicle_tools/vehicle-specs.js"), { FAITH } = await import("../src/components_qubittools/faith_tools/faith-specs.js"), A = await import("../src/components_qubittools/automation_tools/automation-specs.js");
-const C = { ...(await import("../src/components_qubittools/quiz_tools/quiz-tools.jsx")), ...(await import("../src/components_qubittools/vehicle_tools/vehicle-tools.jsx")), ...(await import("../src/components_qubittools/keyboard_tools/keyboard-tools.jsx")), ...(await import("../src/components_qubittools/keyboard_tools/typing-tools.jsx")), ...(await import("../src/components_qubittools/faith_tools/faith-tools.jsx")), ...(await import("../src/components_qubittools/automation_tools/AutomationTool.jsx")) };
+const { VEHICLE } = await import("../src/components_qubittools/tools/vehicle_tools/vehicle-specs.js"), { FAITH } = await import("../src/components_qubittools/astro/faith_tools/faith-specs.js"), A = await import("../src/components_qubittools/tools/automation_tools/automation-specs.js");
+const C = { ...(await import("../src/components_qubittools/shared/quiz_tools/quiz-tools.jsx")), ...(await import("../src/components_qubittools/tools/vehicle_tools/vehicle-tools.jsx")), ...(await import("../src/components_qubittools/tools/keyboard_tools/keyboard-tools.jsx")), ...(await import("../src/components_qubittools/tools/keyboard_tools/typing-tools.jsx")), ...(await import("../src/components_qubittools/astro/faith_tools/faith-tools.jsx")), ...(await import("../src/components_qubittools/tools/automation_tools/AutomationTool.jsx")) };
 const html = (K, p = {}) => renderToString(React.createElement(K, p)), JUNK = /NaN|undefined|\[object|Invalid Date/, day = (j) => D.long(j);
 const first = (t) => Object.fromEntries(t.fields.map((f) => [f.k, f.d ?? (f.t === "check" ? false : f.t === "pick" ? (Array.isArray(f.o[0]) ? f.o[0][0] : f.o[0]) : "")]));
 

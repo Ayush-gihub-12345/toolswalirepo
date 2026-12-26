@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import ToolCard from "@/components_qubittools/ToolCard";
-import { TarotFan } from "@/components_qubittools/tarot_tools/TarotCard";
+import { TarotFan } from "@/components_qubittools/astro/tarot_tools/TarotCard";
 import { DECK } from "@/lib/qubit/tarot";
-import Hand from "@/components_qubittools/palm_tools/Hand";
+import Hand from "@/components_qubittools/astro/palm_tools/Hand";
 import { BASE, MOUNT_AT } from "@/lib/qubit/palmistry-more";
-import "@/components_qubittools/horoscope_tools/horoscope.css";
+import "@/components_qubittools/astro/horoscope_tools/horoscope.css";
 import JsonLd from "@/components_qubittools/JsonLd";
 import SectionSkin from "@/components_qubittools/SectionSkin";
 import { THEMES } from "@/lib/qubit-tools";

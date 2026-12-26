@@ -28,77 +28,77 @@ const pick = (loader, name) =>
     ssr: false,
     loading: Loading,
   });
-const pdf = () => import("./pdf_tools/pdf-tools.jsx");
-const img = () => import("./image_tools/image-tools.jsx");
-const txt = () => import("./text_tools/text-tools.jsx");
-const utl = () => import("./utility_tools/util-tools.jsx");
-const shr = () => import("./share_tools/share-tools.jsx");
-const sht = () => import("./shortlink_tools/short-tools.jsx");
-const net = () => import("./network_tools/net-tools.jsx");
-const cod = () => import("./code_tools/code-tools.jsx");
-const mdt = () => import("./markdown_tools/md-tools.jsx");
-const xls = () => import("./excel_tools/excel-tools.jsx");
-const wrd = () => import("./docs_tools/word-tools.jsx");
-const wrm = () => import("./word_tools/word-more.jsx");
-const arc = () => import("./files_tools/archive-tools.jsx");
-const lnk = () => import("./share_tools/link-tools.jsx");
-const fil = () => import("./files_tools/file-tools.jsx");
-const ppt = () => import("./ppt_tools/ppt-tools.jsx");
-const prs = () => import("./ppt_tools/presenter.jsx");
-const ast = () => import("./astrology_tools/astro-tools.jsx");
+const pdf = () => import("./tools/pdf_tools/pdf-tools.jsx");
+const img = () => import("./tools/image_tools/image-tools.jsx");
+const txt = () => import("./tools/text_tools/text-tools.jsx");
+const utl = () => import("./tools/utility_tools/util-tools.jsx");
+const shr = () => import("./tools/share_tools/share-tools.jsx");
+const sht = () => import("./tools/shortlink_tools/short-tools.jsx");
+const net = () => import("./tools/network_tools/net-tools.jsx");
+const cod = () => import("./tools/code_tools/code-tools.jsx");
+const mdt = () => import("./tools/markdown_tools/md-tools.jsx");
+const xls = () => import("./tools/excel_tools/excel-tools.jsx");
+const wrd = () => import("./tools/docs_tools/word-tools.jsx");
+const wrm = () => import("./tools/word_tools/word-more.jsx");
+const arc = () => import("./tools/files_tools/archive-tools.jsx");
+const lnk = () => import("./tools/share_tools/link-tools.jsx");
+const fil = () => import("./tools/files_tools/file-tools.jsx");
+const ppt = () => import("./tools/ppt_tools/ppt-tools.jsx");
+const prs = () => import("./tools/ppt_tools/presenter.jsx");
+const ast = () => import("./astro/astrology_tools/astro-tools.jsx");
 const cal = () => import("./calc-tools.jsx");
-const bio = () => import("./biology_tools/bio-tools.jsx");
-const chm = () => import("./chemistry_tools/chem-tools.jsx");
-const ipt = () => import("./network_tools/ip-tools.jsx");
-const lov = () => import("./love_tools/love-tools.jsx");
-const pet = () => import("./pet_tools/pet-tools.jsx");
-const aut = () => import("./automation_tools/auto-tools.jsx");
-const clt = () => import("./calendar_tools/calendar-tools.jsx");
-const cnv = () => import("./conversion_tools/convert-tools.jsx");
-const isl = () => import("./islamic_tools/islamic-tools.jsx");
-const mys = () => import("./mystic_tools/mystic-tools.jsx");
-const csx = () => import("./css_tools/css-tools.jsx");
-const aud = () => import("./audio_tools/audio-tools.jsx");
-const mus = () => import("./music_tools/music-tools.jsx");
-const slp = () => import("./sleep_tools/sleep-tools.jsx");
-const sta = () => import("./statistics_tools/stats-tools.jsx");
-const pro = () => import("./statistics_tools/prob-tools.jsx");
-const dis = () => import("./statistics_tools/dist-tools.jsx");
-const sim = () => import("./simulator_tools/sim-tools.jsx");
-const astro = () => import("./astrology_tools/astro-pages.jsx");
-const csv = () => import("./csv_tools/csv-tools.jsx");
-const cln = () => import("./csv_tools/table-cleaner.jsx");
-const xlc = () => import("./excel_tools/excel-converters.jsx");
-const xlp = () => import("./excel_tools/excel-power.jsx");
-const xlt = () => import("./excel_tools/excel-templates.jsx");
-const ped = () => import("./editor_tools/pdf-editor.jsx");
-const ied = () => import("./editor_tools/image-editor.jsx");
-const dat = () => import("./data_tools/data-tools.jsx");
-const fav = () => import("./image_tools/favicon-tools.jsx");
-const col = () => import("./image_tools/collage-tools.jsx");
-const vid = () => import("./video_tools/video-tools.jsx");
-const vcl = () => import("./video_tools/video-collage.jsx");
+const bio = () => import("./tools/biology_tools/bio-tools.jsx");
+const chm = () => import("./tools/chemistry_tools/chem-tools.jsx");
+const ipt = () => import("./tools/network_tools/ip-tools.jsx");
+const lov = () => import("./tools/love_tools/love-tools.jsx");
+const pet = () => import("./tools/pet_tools/pet-tools.jsx");
+const aut = () => import("./tools/automation_tools/auto-tools.jsx");
+const clt = () => import("./astro/calendar_tools/calendar-tools.jsx");
+const cnv = () => import("./tools/conversion_tools/convert-tools.jsx");
+const isl = () => import("./astro/islamic_tools/islamic-tools.jsx");
+const mys = () => import("./astro/mystic_tools/mystic-tools.jsx");
+const csx = () => import("./canvas/css_tools/css-tools.jsx");
+const aud = () => import("./tools/audio_tools/audio-tools.jsx");
+const mus = () => import("./tools/music_tools/music-tools.jsx");
+const slp = () => import("./tools/sleep_tools/sleep-tools.jsx");
+const sta = () => import("./tools/statistics_tools/stats-tools.jsx");
+const pro = () => import("./tools/statistics_tools/prob-tools.jsx");
+const dis = () => import("./tools/statistics_tools/dist-tools.jsx");
+const sim = () => import("./tools/simulator_tools/sim-tools.jsx");
+const astro = () => import("./astro/astrology_tools/astro-pages.jsx");
+const csv = () => import("./tools/csv_tools/csv-tools.jsx");
+const cln = () => import("./tools/csv_tools/table-cleaner.jsx");
+const xlc = () => import("./tools/excel_tools/excel-converters.jsx");
+const xlp = () => import("./tools/excel_tools/excel-power.jsx");
+const xlt = () => import("./tools/excel_tools/excel-templates.jsx");
+const ped = () => import("./tools/editor_tools/pdf-editor.jsx");
+const ied = () => import("./tools/editor_tools/image-editor.jsx");
+const dat = () => import("./tools/data_tools/data-tools.jsx");
+const fav = () => import("./tools/image_tools/favicon-tools.jsx");
+const col = () => import("./tools/image_tools/collage-tools.jsx");
+const vid = () => import("./tools/video_tools/video-tools.jsx");
+const vcl = () => import("./tools/video_tools/video-collage.jsx");
 
 // Every astrology page is the same screen; the id picks the page.
 const AstroScreen = pick(astro, "AstroPage");
-const trt = () => import("./tarot_tools/tarot-tools.jsx");
+const trt = () => import("./astro/tarot_tools/tarot-tools.jsx");
 const TarotScreen = pick(trt, "TarotPage"), TarotReadingScreen = pick(trt, "SubjectReading");
 const ASTRO_RUNNERS = Object.fromEntries(ASTRO_PAGES.map((p) => [p.id, p.kind.startsWith("t-") ? TarotScreen : AstroScreen]));
 // Every chart calculator is one screen too.
-const ChartScreen = pick(() => import("./astrology_tools/chart-tools.jsx"), "ChartScreen");
+const ChartScreen = pick(() => import("./astro/astrology_tools/chart-tools.jsx"), "ChartScreen");
 const CHART_RUNNERS = Object.fromEntries(CHART_IDS.map((id) => [id, ChartScreen]));
-const plm = () => import("./palm_tools/palm-tools.jsx");
+const plm = () => import("./astro/palm_tools/palm-tools.jsx");
 const PalmLine = pick(plm, "LineReading");
-const hor = () => import("./horoscope_tools/horoscope-tools.jsx"), num = () => import("./numerology_tools/num-tools.jsx");
+const hor = () => import("./astro/horoscope_tools/horoscope-tools.jsx"), num = () => import("./astro/numerology_tools/num-tools.jsx");
 const HoroscopeScreen = pick(hor, "Horoscope"), CheckScreen = pick(num, "NumberCheck");
-const PanchangScreen = pick(() => import("./panchang_tools/panchang-tools.jsx"), "PanchangToday");
-const vas = () => import("./vastu_tools/vastu-tools.jsx"), NamePair = pick(() => import("./love_tools/name-match.jsx"), "NamePair");
+const PanchangScreen = pick(() => import("./astro/panchang_tools/panchang-tools.jsx"), "PanchangToday");
+const vas = () => import("./astro/vastu_tools/vastu-tools.jsx"), NamePair = pick(() => import("./tools/love_tools/name-match.jsx"), "NamePair");
 const same = (ids, Tool) => Object.fromEntries(ids.map((id) => [id, Tool]));
-const elm = () => import("./element_tools/element-tools.jsx"), dsa = () => import("./dsa_tools/dsa-tools.jsx"), sfx = () => import("./sfx_tools/sfx-tools.jsx"), aum = () => import("./audio_tools/audio-more.jsx"), vmo = () => import("./video_tools/video-more.jsx");
+const elm = () => import("./tools/element_tools/element-tools.jsx"), dsa = () => import("./tools/dsa_tools/dsa-tools.jsx"), sfx = () => import("./tools/sfx_tools/sfx-tools.jsx"), aum = () => import("./tools/audio_tools/audio-more.jsx"), vmo = () => import("./tools/video_tools/video-more.jsx");
 // First the screen that most tools of a kind share, then the ones with a screen of their own.
 const LAB = {
-  ...same(idsOf("seo"), dynamic(() => import("./seo_tools/SeoTool.jsx"), { ssr: false, loading: Loading })),
-  ...same(idsOf("countries"), dynamic(() => import("./country_tools/CountryTool.jsx"), { ssr: false, loading: Loading })),
+  ...same(idsOf("seo"), dynamic(() => import("./tools/seo_tools/SeoTool.jsx"), { ssr: false, loading: Loading })),
+  ...same(idsOf("countries"), dynamic(() => import("./tools/country_tools/CountryTool.jsx"), { ssr: false, loading: Loading })),
   ...same(ELEMENT_TOOLS.map((t) => t.id), pick(elm, "ElementPage")), ...same(idsOf("dsa"), pick(dsa, "DsaScreen")), ...same(idsOf("sfx"), pick(sfx, "MakerScreen")), ...same(idsOf("audio"), pick(aum, "AudioEffect")), ...same(idsOf("video"), pick(vmo, "VideoEdit")),
   "interactive-periodic-table": pick(elm, "PeriodicTable"), "periodic-table-trends": pick(elm, "Trends"), "compare-elements": pick(elm, "CompareElements"), "electron-shell-calculator": pick(elm, "ElectronConfig"), "periodic-table-quiz": pick(elm, "TableQuiz"), "spell-with-elements": pick(elm, "SpellWithElements"), "printable-periodic-table": pick(elm, "PrintTable"),
   "pathfinding-visualizer": pick(dsa, "GridTool"), "maze-generator-visualizer": pick(dsa, "GridTool"), "big-o-complexity-chart": pick(dsa, "BigOChart"),
@@ -107,7 +107,7 @@ const LAB = {
   "video-merger": pick(vmo, "VideoMerger"), "photo-slideshow-maker": pick(vmo, "VideoMerger"), "screen-recorder": pick(vmo, "Recorder"), "webcam-recorder": pick(vmo, "Recorder"), "audio-visualizer-video-maker": pick(vmo, "SoundVideo"), "subtitle-converter": pick(vmo, "SubtitleTool"),
 };
 // Personality tests, vehicles, keyboards, religions and automation.
-const qzt = () => import("./quiz_tools/quiz-tools.jsx"), veh = () => import("./vehicle_tools/vehicle-tools.jsx"), kbd = () => import("./keyboard_tools/keyboard-tools.jsx"), typ = () => import("./keyboard_tools/typing-tools.jsx"), fth = () => import("./faith_tools/faith-tools.jsx"), atl = () => import("./automation_tools/AutomationTool.jsx");
+const qzt = () => import("./shared/quiz_tools/quiz-tools.jsx"), veh = () => import("./tools/vehicle_tools/vehicle-tools.jsx"), kbd = () => import("./tools/keyboard_tools/keyboard-tools.jsx"), typ = () => import("./tools/keyboard_tools/typing-tools.jsx"), fth = () => import("./astro/faith_tools/faith-tools.jsx"), atl = () => import("./tools/automation_tools/AutomationTool.jsx");
 const Lines = pick(typ, "LanguageTyping"), Beads = pick(fth, "BeadCounter"), Verse = pick(fth, "VerseOfDay"), Bell = pick(fth, "BellTimer"), Clicks = pick(typ, "ClickTester");
 const WORLD = {
   ...same(worldIds("personality"), pick(qzt, "PersonalityTest")), "16-types-compatibility": pick(qzt, "TypeCompare"),
@@ -123,11 +123,11 @@ const WORLD = {
   ...same(["road-sign-quiz", "road-rules-quiz", "ramayana-quiz", "mahabharata-quiz", "bible-quiz", "world-religions-quiz"], pick(qzt, "KnowledgeQuiz")),
 };
 const TOOLS = {
-  ...same(VLAB_TOOLS.map((t) => t.id), dynamic(() => import("./vlab_tools/vlab-tools.jsx"), { ssr: false, loading: Loading })),
-  ...same(BENCH_TOOLS.map((t) => t.id), dynamic(() => import("./simulator_tools/bench-sim.jsx"), { ssr: false, loading: Loading })),
-  ...same(LAND_TOOLS.map((t) => t.id), dynamic(() => import("./land_tools/land-tools.jsx"), { ssr: false, loading: Loading })),
-  ...same(NICHE_TOOLS.map((t) => t.id), dynamic(() => import("./niche_tools/niche-tools.jsx"), { ssr: false, loading: Loading })),
-  ...same(MOON_TOOLS.map((t) => t.id), dynamic(() => import("./moon_tools/moon-tools.jsx"), { ssr: false, loading: Loading })),
+  ...same(VLAB_TOOLS.map((t) => t.id), dynamic(() => import("./tools/vlab_tools/vlab-tools.jsx"), { ssr: false, loading: Loading })),
+  ...same(BENCH_TOOLS.map((t) => t.id), dynamic(() => import("./tools/simulator_tools/bench-sim.jsx"), { ssr: false, loading: Loading })),
+  ...same(LAND_TOOLS.map((t) => t.id), dynamic(() => import("./tools/land_tools/land-tools.jsx"), { ssr: false, loading: Loading })),
+  ...same(NICHE_TOOLS.map((t) => t.id), dynamic(() => import("./tools/niche_tools/niche-tools.jsx"), { ssr: false, loading: Loading })),
+  ...same(MOON_TOOLS.map((t) => t.id), dynamic(() => import("./tools/moon_tools/moon-tools.jsx"), { ssr: false, loading: Loading })),
   ...LAB,
   ...WORLD,
   ...Object.fromEntries(PANCHANG_PAGES.map((id) => [id, PanchangScreen])),
@@ -399,15 +399,15 @@ const TOOLS = {
   "excel-template-stock-list": pick(xlt, "ExcelTemplate"),
   "excel-template-sales-report": pick(xlt, "ExcelTemplate"),
   "excel-template-todo-list": pick(xlt, "ExcelTemplate"),
-  "excel-fit-to-a4": pick(() => import("./excel_tools/excel-fit-a4.jsx"), "ExcelFitA4"),
-  "excel-editor": pick(() => import("./excel_tools/excel-editor.jsx"), "ExcelEditor"),
+  "excel-fit-to-a4": pick(() => import("./tools/excel_tools/excel-fit-a4.jsx"), "ExcelFitA4"),
+  "excel-editor": pick(() => import("./tools/excel_tools/excel-editor.jsx"), "ExcelEditor"),
   "excel-data-cleaner": pick(cln, "TableCleaner"),
   "excel-to-pdf": pick(xlc, "ExcelToPdf"),
   "excel-to-html": pick(xlc, "ExcelToHtml"),
   "excel-to-xml": pick(xlc, "ExcelToXml"),
   "excel-to-sql": pick(xlc, "ExcelToSql"),
   "xls-to-xlsx": pick(xlc, "XlsToXlsx"),
-  "excel-case-changer": pick(() => import("./excel_tools/case-changer.jsx"), "CaseChanger"),
+  "excel-case-changer": pick(() => import("./tools/excel_tools/case-changer.jsx"), "CaseChanger"),
   "word-find-replace": pick(wrm, "WordFindReplace"),
   "word-compare": pick(wrm, "WordCompare"),
   "word-to-pdf": pick(wrm, "WordToPdf"),
@@ -509,18 +509,18 @@ const TOOLS = {
 export const TOOL_IDS = Object.keys(TOOLS);
 
 // The tools in lib/qubit-tools-more.js share one loader, which picks the right code by id.
-const More = dynamic(() => import("./more_tools/MoreTool.jsx"), { ssr: false, loading: Loading });
+const More = dynamic(() => import("./shared/more_tools/MoreTool.jsx"), { ssr: false, loading: Loading });
 
 // The calculators in calculators/*.calc: `file` says which part of them this one is in.
-const Calc = dynamic(() => import("./calc/CalcTool.jsx"), { ssr: false, loading: Loading });
+const Calc = dynamic(() => import("./shared/calc/CalcTool.jsx"), { ssr: false, loading: Loading });
 
 // Tools made by the kits in lib/qubit-tools-kits.js: `kit` picks the screen and `p` says what it works on.
-const Kit = dynamic(() => import("./kit_tools/KitScreen.jsx"), { ssr: false, loading: Loading });
-const Kit2 = dynamic(() => import("./kit_tools/Kit2Screen.jsx"), { ssr: false, loading: Loading });
-const Kit3 = dynamic(() => import("./kit_tools/Kit3Screen.jsx"), { ssr: false, loading: Loading });
-const Kit4 = dynamic(() => import("./kit_tools/Kit4Screen.jsx"), { ssr: false, loading: Loading });
-const Kit5 = dynamic(() => import("./kit_tools/Kit5Screen.jsx"), { ssr: false, loading: Loading });
-const Kit6 = dynamic(() => import("./kit_tools/Kit6Screen.jsx"), { ssr: false, loading: Loading });
+const Kit = dynamic(() => import("./shared/kit_tools/KitScreen.jsx"), { ssr: false, loading: Loading });
+const Kit2 = dynamic(() => import("./shared/kit_tools/Kit2Screen.jsx"), { ssr: false, loading: Loading });
+const Kit3 = dynamic(() => import("./shared/kit_tools/Kit3Screen.jsx"), { ssr: false, loading: Loading });
+const Kit4 = dynamic(() => import("./shared/kit_tools/Kit4Screen.jsx"), { ssr: false, loading: Loading });
+const Kit5 = dynamic(() => import("./shared/kit_tools/Kit5Screen.jsx"), { ssr: false, loading: Loading });
+const Kit6 = dynamic(() => import("./shared/kit_tools/Kit6Screen.jsx"), { ssr: false, loading: Loading });
 
 // `like` is the tool this page shares its code with, when it is a second name for one; `start` is what it opens with.
 export default function ToolRunner({ id, tone, file, like, start, kit, p }) {

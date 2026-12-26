@@ -1,5 +1,5 @@
 // More tools, listed the same way as in qubit-tools.js, which adds them to QUBIT_TOOLS. Their code is in
-// components_qubittools/more_tools; their search titles, steps and questions are in lib/qubit-seo/tools-more.js.
+// components_qubittools/shared/more_tools; their search titles, steps and questions are in lib/qubit-seo/tools-more.js.
 import { CREATOR_TOOLS } from "./qubit-tools-creator.js";
 import { SEO_TOOLS } from "./qubit-tools-seo.js";
 import { WEB_TOOLS } from "./qubit-tools-web.js";

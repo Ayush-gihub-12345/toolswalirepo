@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { FILES } from "@/components_qubittools/calc/files.js";
-import { readInput, startValues } from "@/components_qubittools/calc/engine.js";
-import { olderWorking, parse, shownIn, working } from "@/components_qubittools/calc/working.js";
-import { OLDER, SCREEN } from "@/components_qubittools/calc/older-steps.js";
-import { runFormula, sampleInputs, typedInputs } from "@/components_qubittools/more_tools/formula.js";
-import { FORMULA_GROUP, loadFormula } from "@/components_qubittools/more_tools/registry.js";
+import { FILES } from "@/components_qubittools/shared/calc/files.js";
+import { readInput, startValues } from "@/components_qubittools/shared/calc/engine.js";
+import { olderWorking, parse, shownIn, working } from "@/components_qubittools/shared/calc/working.js";
+import { OLDER, SCREEN } from "@/components_qubittools/shared/calc/older-steps.js";
+import { runFormula, sampleInputs, typedInputs } from "@/components_qubittools/shared/more_tools/formula.js";
+import { FORMULA_GROUP, loadFormula } from "@/components_qubittools/shared/more_tools/registry.js";
 import { allTools } from "@/lib/qubit-tools-all.js";
 const ALL_TOOLS_ = allTools();
 

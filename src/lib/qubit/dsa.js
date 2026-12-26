@@ -1,6 +1,6 @@
 // Data structures and algorithms, step by step. Every tool here turns its inputs into a list of frames:
 //   { v: what to draw, say: one sentence, line: the line of `code` that runs, info: [["Comparisons", 3]] }
-// components_qubittools/dsa_tools draws them. Pure: no browser, no clock and no chance, so a run always looks the same.
+// components_qubittools/tools/dsa_tools draws them. Pure: no browser, no clock and no chance, so a run always looks the same.
 
 const MAX = 4000;
 function film() { const f = []; return { f, add: (v, say, line = -1, info = null) => { if (f.length < MAX) f.push({ v, say, line, info }); } }; }

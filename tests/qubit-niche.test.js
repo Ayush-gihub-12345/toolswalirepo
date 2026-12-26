@@ -6,7 +6,7 @@ import { NICHE_TOOLS } from "@/lib/qubit-tools-niche.js";
 import { NICHE_SEO } from "@/lib/qubit-seo/tools-niche.js";
 import { isCalculator } from "@/lib/qubit/loader-scene.js";
 import { skipTool } from "@/lib/history/rules.js";
-import * as S from "@/components_qubittools/niche_tools/niche-tools.jsx";
+import * as S from "@/components_qubittools/tools/niche_tools/niche-tools.jsx";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {}, drawQr: async () => true }));
 vi.stubGlobal("React", React);

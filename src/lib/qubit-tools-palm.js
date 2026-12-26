@@ -1,5 +1,5 @@
 // The Palmistry kind: its groups and the newer tools. The questions are in lib/qubit/palmistry-more.js and the screens
-// in components_qubittools/palm_tools.
+// in components_qubittools/astro/palm_tools.
 export const PALM_SUBS = [
   ["palm-read", "Read your hand", "The whole palm, both hands, two people or a photo of your own", "eye"],
   ["palm-lines", "Line by line", "Heart, head, life, fate, sun, marriage, money, travel and rare lines", "activity"],

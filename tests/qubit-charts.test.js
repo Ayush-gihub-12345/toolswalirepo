@@ -13,7 +13,7 @@ import { CHART_TOOLS } from "../src/lib/qubit-tools-charts.js";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);
-const { ChartScreen, CHARTS } = await import("../src/components_qubittools/astrology_tools/chart-tools.jsx");
+const { ChartScreen, CHARTS } = await import("../src/components_qubittools/astro/astrology_tools/chart-tools.jsx");
 
 const DELHI = { lat: 28.6139, lon: 77.209, tz: "Asia/Kolkata" };
 const born = (y, m, d, hh, mm, at = DELHI) => ({ y, m, d, hh, mm, at, unknown: false, date: E.instantAt(y, m, d, hh, mm, at.tz) });

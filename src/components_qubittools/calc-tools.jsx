@@ -300,11 +300,11 @@ export function EmiCalculator() {
   );
 }
 
-export { default as ScientificCalculator } from "./calculators/scientific_calculator/scientific_calculator.jsx";
-export { default as BasicCalculator } from "./calculators/basic_calculators/basic-calculator.jsx";
-export { default as AgeCalculator } from "./calculators/basic_calculators/age-calculator.jsx";
-export { default as UnitConverter } from "./calculators/basic_calculators/unit-converter.jsx";
-export { default as BmiCalculator } from "./calculators/basic_calculators/bmi-calculator.jsx";
-export { default as DiscountCalculator } from "./calculators/basic_calculators/discount-calculator.jsx";
-export { default as TipCalculator } from "./calculators/basic_calculators/tip-calculator.jsx";
-export { default as SimpleInterest } from "./calculators/basic_calculators/simple-interest.jsx";
+export { default as ScientificCalculator } from "./shared/calculators/scientific_calculator/scientific_calculator.jsx";
+export { default as BasicCalculator } from "./shared/calculators/basic_calculators/basic-calculator.jsx";
+export { default as AgeCalculator } from "./shared/calculators/basic_calculators/age-calculator.jsx";
+export { default as UnitConverter } from "./shared/calculators/basic_calculators/unit-converter.jsx";
+export { default as BmiCalculator } from "./shared/calculators/basic_calculators/bmi-calculator.jsx";
+export { default as DiscountCalculator } from "./shared/calculators/basic_calculators/discount-calculator.jsx";
+export { default as TipCalculator } from "./shared/calculators/basic_calculators/tip-calculator.jsx";
+export { default as SimpleInterest } from "./shared/calculators/basic_calculators/simple-interest.jsx";

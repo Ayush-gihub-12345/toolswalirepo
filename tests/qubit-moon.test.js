@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import * as M from "@/lib/qubit/moon.js";
 import { MOON_TOOLS } from "@/lib/qubit-tools-moon.js";
 import { MOON_SEO } from "@/lib/qubit-seo/tools-moon.js";
-import { MOON_SPECS } from "@/components_qubittools/moon_tools/moon-tools.jsx";
+import { MOON_SPECS } from "@/components_qubittools/tools/moon_tools/moon-tools.jsx";
 
 // The components are written for Next's automatic JSX; here they need React in scope.
 vi.stubGlobal("React", React);

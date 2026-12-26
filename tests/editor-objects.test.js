@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { boxOf, dragCorner, fitTo, hitAt, moveBy, turnRight } from "@/components_qubittools/editor_tools/objects.js";
-import { pageMatrix, savePdf } from "@/components_qubittools/editor_tools/pdf-save.js";
+import { boxOf, dragCorner, fitTo, hitAt, moveBy, turnRight } from "@/components_qubittools/tools/editor_tools/objects.js";
+import { pageMatrix, savePdf } from "@/components_qubittools/tools/editor_tools/pdf-save.js";
 import * as P from "pdf-lib";
 
 const box = { id: "b", type: "rect", x: 10, y: 20, w: 30, h: 40, size: 2, color: "#000000" }, line = { id: "l", type: "line", pts: [[0, 0], [100, 0]], size: 2, color: "#000000" };

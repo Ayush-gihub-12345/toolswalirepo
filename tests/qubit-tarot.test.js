@@ -10,9 +10,9 @@ import { MATRIX } from "../src/lib/qubit/destiny-matrix.js";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);
-const { default: TarotCard } = await import("../src/components_qubittools/tarot_tools/TarotCard.jsx");
-const S = await import("../src/components_qubittools/tarot_tools/tarot-tools.jsx");
-const M = await import("../src/components_qubittools/mystic_tools/mystic-tools.jsx");
+const { default: TarotCard } = await import("../src/components_qubittools/astro/tarot_tools/TarotCard.jsx");
+const S = await import("../src/components_qubittools/astro/tarot_tools/tarot-tools.jsx");
+const M = await import("../src/components_qubittools/astro/mystic_tools/mystic-tools.jsx");
 const html = (C, p) => renderToString(React.createElement(C, p));
 
 describe("the Tarot kind", () => {

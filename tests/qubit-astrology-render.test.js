@@ -6,8 +6,8 @@ import { renderToString } from "react-dom/server";
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);
 
-const { AstroPage: Plain } = await import("../src/components_qubittools/astrology_tools/astro-pages.jsx");
-const { TarotPage } = await import("../src/components_qubittools/tarot_tools/tarot-tools.jsx");
+const { AstroPage: Plain } = await import("../src/components_qubittools/astro/astrology_tools/astro-pages.jsx");
+const { TarotPage } = await import("../src/components_qubittools/astro/tarot_tools/tarot-tools.jsx");
 const AstroPage = ({ id }) => React.createElement(/tarot/.test(id) ? TarotPage : Plain, { id });
 const { ASTRO_PAGES } = await import("../src/lib/qubit/astro-index.js");
 

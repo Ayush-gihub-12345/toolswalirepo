@@ -4,9 +4,9 @@ import { renderToString } from "react-dom/server";
 import * as L from "@/lib/qubit/vlab.js";
 import { BENCH_TOOLS, VLAB_TOOLS } from "@/lib/qubit-tools-vlab.js";
 import { VLAB_SEO } from "@/lib/qubit-seo/tools-vlab.js";
-import { LABS } from "@/components_qubittools/simulator_tools/bench-specs.jsx";
-import { EXPERIMENTS, accepts, resultRight, shown } from "@/components_qubittools/vlab_tools/experiments.js";
-import Instrument from "@/components_qubittools/vlab_tools/instruments.jsx";
+import { LABS } from "@/components_qubittools/tools/simulator_tools/bench-specs.jsx";
+import { EXPERIMENTS, accepts, resultRight, shown } from "@/components_qubittools/tools/vlab_tools/experiments.js";
+import Instrument from "@/components_qubittools/tools/vlab_tools/instruments.jsx";
 
 // The components are written for Next's automatic JSX; here they need React in scope.
 vi.stubGlobal("React", React);

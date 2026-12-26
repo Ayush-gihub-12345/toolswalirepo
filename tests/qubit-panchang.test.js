@@ -13,10 +13,10 @@ import { FAITH_SEO } from "../src/lib/qubit-seo/tools-faith.js";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 globalThis.React = React;
-const { PanchangToday } = await import("../src/components_qubittools/panchang_tools/panchang-tools.jsx");
-const V = await import("../src/components_qubittools/vastu_tools/vastu-tools.jsx");
-const { NamePair } = await import("../src/components_qubittools/love_tools/name-match.jsx");
-const { LuckyName } = await import("../src/components_qubittools/numerology_tools/num-tools.jsx");
+const { PanchangToday } = await import("../src/components_qubittools/astro/panchang_tools/panchang-tools.jsx");
+const V = await import("../src/components_qubittools/astro/vastu_tools/vastu-tools.jsx");
+const { NamePair } = await import("../src/components_qubittools/tools/love_tools/name-match.jsx");
+const { LuckyName } = await import("../src/components_qubittools/astro/numerology_tools/num-tools.jsx");
 const DELHI = { name: "New Delhi", lat: 28.6139, lon: 77.209, tz: "Asia/Kolkata" }, NY = { name: "New York", lat: 40.7128, lon: -74.006, tz: "America/New_York" };
 const near = (a, b, min) => expect(Math.abs(a - b) / 60000).toBeLessThan(min);
 

@@ -581,7 +581,7 @@ select:not([multiple]) { cursor: pointer; }
 .ed-tools .pill { padding-inline: .8rem; }
 @media (max-width: 767px) { .ed-tools { padding-bottom: .5rem; } .ed-top > p { flex-basis: 100%; } }
 
-/* ─── The loader in the answer's place (components_qubittools/loader) ────────────── */
+/* ─── The loader in the answer's place (components_qubittools/shared/loader) ────────────── */
 /* A calculator's button, and its answer until the button is pressed (CalcGate) */
 .qt-gate { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.25rem; width: 100%; grid-column: 1 / -1; }
 .qt-gate .btn { min-width: 9rem; } .qt-bar > .qt-gate { width: auto; margin-top: 1.65rem; }

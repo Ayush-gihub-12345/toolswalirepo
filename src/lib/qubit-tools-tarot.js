@@ -1,5 +1,5 @@
 // The Tarot kind: its groups and the newer tools. The hundred card, suit, rank and spread pages are named in
-// lib/qubit/astro-index.js; the tools' screens are in components_qubittools/tarot_tools.
+// lib/qubit/astro-index.js; the tools' screens are in components_qubittools/astro/tarot_tools.
 export const TAROT_SUBS = [
   ["tarot-read", "Readings", "Shuffle, draw and turn over cards for your question", "sparkles"],
   ["tarot-learn", "Learn and play", "Your own cards, pairs of cards, a quiz and a memory game", "graduation"],

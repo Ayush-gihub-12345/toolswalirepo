@@ -1,5 +1,5 @@
-// Twenty experiments, each in two forms: a hands-on virtual lab (components_qubittools/vlab_tools) and a free-play
-// simulator under Simulators (components_qubittools/simulator_tools/bench-sim.jsx). Names only.
+// Twenty experiments, each in two forms: a hands-on virtual lab (components_qubittools/tools/vlab_tools) and a free-play
+// simulator under Simulators (components_qubittools/tools/simulator_tools/bench-sim.jsx). Names only.
 const GROUPS = [
   ["mech", "Mechanics", "Pendulum, spring, ramp, falling ball and balance", "scale"],
   ["optics", "Optics and waves", "Lenses, refraction, prism and the resonance tube", "eye"],

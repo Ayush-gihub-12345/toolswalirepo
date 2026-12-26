@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import * as L from "@/lib/qubit/land.js";
 import { LAND_SUBS, LAND_TOOLS } from "@/lib/qubit-tools-land.js";
 import { LAND_SEO } from "@/lib/qubit-seo/tools-land.js";
-import LandTool, { screenOf } from "@/components_qubittools/land_tools/land-tools.jsx";
+import LandTool, { screenOf } from "@/components_qubittools/tools/land_tools/land-tools.jsx";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);

@@ -1,4 +1,4 @@
-// Planners and printables that few sites have. Names only: the screens are in components_qubittools/niche_tools and
+// Planners and printables that few sites have. Names only: the screens are in components_qubittools/tools/niche_tools and
 // the sums in lib/qubit/niche.js. `live` tools work as you type, so they take no Calculate button.
 // id | category | name | what it does | icon | colour | search words
 const LIST = `

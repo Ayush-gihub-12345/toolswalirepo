@@ -7,7 +7,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { getQuiet, getState, subscribe } from "@/lib/qubit/radio-player.js";
 
-const ui = () => import("./kit_tools/radio-ui.jsx");
+const ui = () => import("./shared/kit_tools/radio-ui.jsx");
 const Dock = dynamic(() => ui().then((m) => m.Dock), { ssr: false });
 const FullPlayer = dynamic(() => ui().then((m) => m.FullPlayer), { ssr: false });
 

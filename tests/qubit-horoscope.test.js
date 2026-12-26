@@ -13,8 +13,8 @@ import { toolSeo } from "../src/lib/qubit-seo/index.js";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);
-const H = await import("../src/components_qubittools/horoscope_tools/horoscope-tools.jsx");
-const N = await import("../src/components_qubittools/numerology_tools/num-tools.jsx");
+const H = await import("../src/components_qubittools/astro/horoscope_tools/horoscope-tools.jsx");
+const N = await import("../src/components_qubittools/astro/numerology_tools/num-tools.jsx");
 const html = (C, p) => renderToString(React.createElement(C, p)), BAD = /NaN|undefined|\[object|>null</;
 afterEach(() => vi.useRealTimers());
 

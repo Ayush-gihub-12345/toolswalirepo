@@ -1,4 +1,4 @@
-// The Moon tools: names only, the screens are in components_qubittools/moon_tools and the sums in lib/qubit/moon.js.
+// The Moon tools: names only, the screens are in components_qubittools/tools/moon_tools and the sums in lib/qubit/moon.js.
 export const MOON_SUBS = [
   ["moon-dates", "Phases and calendar", "Phase, age, next full Moon, supermoons and your birth Moon", "calendar"],
   ["moon-sky", "Position and observing", "Moonrise, height, distance, size and the best time to look", "compass"],

@@ -1,4 +1,4 @@
-// The sums behind the planners and printables in components_qubittools/niche_tools. All pure; anything random takes a
+// The sums behind the planners and printables in components_qubittools/tools/niche_tools. All pure; anything random takes a
 // seed, so the same seed gives the same sheet.
 const DAY = 86400000;
 export const lines = (text) => String(text || "").split("\n").map((s) => s.trim()).filter(Boolean);

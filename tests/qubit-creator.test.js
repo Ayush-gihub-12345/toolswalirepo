@@ -8,8 +8,8 @@ import { chaptersIn, chaptersWork, hashtagsIn, isoSeconds, length, playlistId, s
 import { askedIn, bestUpload, median, playlistLink, reachGoal, shuffled, uploadTime } from "@/lib/qubit/youtube-sums.js";
 import { aboutChannel, nameIdeas, script, shortsCaptions, shortsTags, titleChecks, titleIdeas, userNames, videoIdeas } from "@/lib/qubit/youtube-ideas.js";
 import { combine, groupWords } from "@/lib/qubit/seo-text.js";
-import { lookAt } from "@/components_qubittools/more_tools/creator/draw.js";
-import { YOUTUBE } from "@/components_qubittools/more_tools/creator/youtube-specs.js";
+import { lookAt } from "@/components_qubittools/shared/more_tools/creator/draw.js";
+import { YOUTUBE } from "@/components_qubittools/shared/more_tools/creator/youtube-specs.js";
 import { YOUTUBE_CALLS } from "@/lib/qubit/youtube-calls.js";
 import { youtubeUrl } from "@/lib/qubit/youtube.js";
 
@@ -21,7 +21,7 @@ describe("creator tools", () => {
     for (const [id, s] of Object.entries(CREATOR_SEO)) { expect(s.steps.length, id).toBe(3); expect(s.faq.length, id).toBeGreaterThan(1); for (const [q, a] of s.faq) { expect(q, id).toMatch(/\?$/); expect(a.length, `${id}: ${q}`).toBeGreaterThan(10); } }
   });
   it("only ask YouTube for calls they are allowed to make", async () => {
-    const fs = await import("node:fs"), src = ["youtube-specs", "youtube-more-specs"].map((f) => fs.readFileSync(`src/components_qubittools/more_tools/creator/${f}.js`, "utf8")).join("\n");
+    const fs = await import("node:fs"), src = ["youtube-specs", "youtube-more-specs"].map((f) => fs.readFileSync(`src/components_qubittools/shared/more_tools/creator/${f}.js`, "utf8")).join("\n");
     for (const m of src.matchAll(/yt\("([a-z-]+)", "([a-zA-Z]+)"/g)) expect(YOUTUBE_CALLS[m[1]]?.[m[2]], `${m[1]} ${m[2]}`).toBeTruthy();
     for (const m of src.matchAll(/get(Video|Channel|Comments)\("([a-z-]+)"/g)) expect(YOUTUBE_CALLS[m[2]]?.[{ Video: "video", Channel: "byId", Comments: "comments" }[m[1]]], m[0]).toBeTruthy();
     expect(youtubeUrl("youtube-top-channels", "popular", { region: "IN" }).href).toContain("regionCode=IN");

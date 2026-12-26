@@ -1,5 +1,5 @@
 // Land units: converters that ask for the state, since a bigha has no single size, and calculators for plots, shares and
-// prices. Names only: the sizes are in lib/qubit/land.js and the screens in components_qubittools/land_tools.
+// prices. Names only: the sizes are in lib/qubit/land.js and the screens in components_qubittools/tools/land_tools.
 export const LAND_CATEGORY = { id: "land-units", label: "Land units", about: "Bigha, katha, kanal, guntha, acre and more, by state, with British and American units", icon: "ruler", tone: "#15803d" };
 export const LAND_SUBS = [
   ["land-work", "Plots, shares and prices", "Measure a plot, divide it and compare prices", "calculator"],

@@ -1,5 +1,5 @@
 // Sound effects made from numbers: waves, noise, sweeps and filters, mixed into one row of samples. No recordings are used.
-// The same settings and seed always give the same sound. Pure: components_qubittools/sfx_tools plays and saves them.
+// The same settings and seed always give the same sound. Pure: components_qubittools/tools/sfx_tools plays and saves them.
 
 const TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export const seeded = (s) => { let a = (s * 2654435761) >>> 0 || 1; return () => { a ^= a << 13; a >>>= 0; a ^= a >>> 17; a ^= a << 5; a >>>= 0; return a / 4294967296; }; };

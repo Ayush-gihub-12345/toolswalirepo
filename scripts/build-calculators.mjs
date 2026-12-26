@@ -30,7 +30,7 @@ import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = path.join(ROOT, "calculators"), OUT = path.join(ROOT, "src/components_qubittools/calc"), DATA = path.join(OUT, "data");
+const SRC = path.join(ROOT, "calculators"), OUT = path.join(ROOT, "src/components_qubittools/shared/calc"), DATA = path.join(OUT, "data");
 const load = (f) => import(`${pathToFileURL(f).href}?${fs.statSync(f).mtimeMs}`);
 const lib = await load(path.join(OUT, "lib.js")), { unitsLike, convert, kindOf, LONG } = await load(path.join(OUT, "units.js")), engine = await load(path.join(OUT, "engine.js")), { like } = await load(path.join(OUT, "like.js"));
 const LIB = Object.keys(lib), MATH = Object.getOwnPropertyNames(Math);
@@ -289,7 +289,7 @@ write("src/lib/qubit-tools-count.js", `${MADE}export const CALC_TOTAL = ${tools.
 write("src/lib/qubit-tools-alias.js", `${MADE}// Other addresses people may use for a tool, and the tool each one leads to.\nexport const ALIASES = ${JSON.stringify(alias, null, 0).replace(/","/g, '",\n"')};\n`);
 write("src/lib/qubit-tools-ids.js", `${MADE}// The addresses alone, for the middleware, which has no use for the names and descriptions.\nexport const CALC_IDS = ${JSON.stringify(tools.map((t) => t[0]).join(" "))}.split(" ");\n`);
 write("src/lib/qubit-seo/calc-data.js", `${MADE}// f formulas, w what each letter means, in/out labels, s what can be solved for, n note, x worked example.\nexport const CALC_DATA = {\n${Object.entries(seo).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n};\n`);
-write("src/components_qubittools/calc/files.js", `${MADE}export const FILES = {\n${files.map((f) => `  ${JSON.stringify(f.replace(/\.calc$/, ""))}: () => import("./data/${f.replace(/\.calc$/, ".js")}"),`).join("\n")}\n};\n`);
+write("src/components_qubittools/shared/calc/files.js", `${MADE}export const FILES = {\n${files.map((f) => `  ${JSON.stringify(f.replace(/\.calc$/, ""))}: () => import("./data/${f.replace(/\.calc$/, ".js")}"),`).join("\n")}\n};\n`);
 write("tests/calc-cases.json", `${JSON.stringify(cases, null, 0).replace(/\],/g, "],\n")}\n`);
 console.log(`${tools.length} calculators, ${Object.keys(alias).length} other addresses, ${Object.keys(cases).length} with a known answer, ${tools.filter((t) => seo[t[0]]?.s).length} solve backwards`);
 if (process.argv.includes("--units")) console.log("units with no switch:", [...FREE_UNITS].join(" | "));

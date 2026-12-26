@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import React from "react";
 import { renderToString } from "react-dom/server";
-import * as S from "@/components_qubittools/simulator_tools/sim-tools.jsx";
+import * as S from "@/components_qubittools/tools/simulator_tools/sim-tools.jsx";
 import { SIM_TOOLS } from "@/lib/qubit-tools-sim.js";
 
 // The screens only need the two helpers below from utils.js, whose other half loads a browser-only PDF file.

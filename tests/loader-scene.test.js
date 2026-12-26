@@ -7,7 +7,7 @@ import { isCalculator, sceneOf, wordsOf } from "@/lib/qubit/loader-scene.js";
 import React from "react";
 
 globalThis.React = React; // the test runner compiles JSX the classic way
-const { SCENES } = await import("@/components_qubittools/loader/scenes.jsx");
+const { SCENES } = await import("@/components_qubittools/shared/loader/scenes.jsx");
 
 describe("the answer loader", () => {
   it("has a picture for every calculator, and uses each picture", () => {

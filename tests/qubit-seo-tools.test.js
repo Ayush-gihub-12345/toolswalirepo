@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SEO } from "@/components_qubittools/more_tools/creator/seo-specs.js";
+import { SEO } from "@/components_qubittools/shared/more_tools/creator/seo-specs.js";
 import { SEO_TOOLS } from "@/lib/qubit-tools-seo.js";
 import { SEO_TOOLS_TEXT } from "@/lib/qubit-seo/tools-seo.js";
 import { jsonLd, parseRobots, parseSitemap, robotsAllow, makeSitemap, urlChecks } from "@/lib/qubit/seo-text.js";

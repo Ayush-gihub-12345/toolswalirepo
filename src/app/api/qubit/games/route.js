@@ -2,8 +2,8 @@ import { getCf } from "@/lib/cf/env";
 import { clientKey } from "@/lib/qubit-server";
 import { allow } from "@/lib/qubit/rooms";
 import { fromOwnSite, makeCache } from "@/lib/qubit/own-site";
-import { parseSteamDetail } from "@/components_qubittools/more_tools/lib/game-library";
-import { buildTasteProfile, scoreCandidates } from "@/components_qubittools/more_tools/lib/game-recommend";
+import { parseSteamDetail } from "@/components_qubittools/shared/more_tools/lib/game-library";
+import { buildTasteProfile, scoreCandidates } from "@/components_qubittools/shared/more_tools/lib/game-recommend";
 
 // Game details for the gaming tools, from public store listings. Only the name or ids typed are sent on.
 // GET ?q=name                  ->  { enabled, results: [{ id, external, thumb }] }        (CheapShark)

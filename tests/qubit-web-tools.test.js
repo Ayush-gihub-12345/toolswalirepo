@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { WEB_LOOK } from "@/components_qubittools/more_tools/creator/web-look-specs.js";
-import { WEB_MAKE } from "@/components_qubittools/more_tools/creator/web-make-specs.js";
-import { WEB_MORE, checkDigit, sampleFor } from "@/components_qubittools/more_tools/creator/web-more-specs.js";
+import { WEB_LOOK } from "@/components_qubittools/shared/more_tools/creator/web-look-specs.js";
+import { WEB_MAKE } from "@/components_qubittools/shared/more_tools/creator/web-make-specs.js";
+import { WEB_MORE, checkDigit, sampleFor } from "@/components_qubittools/shared/more_tools/creator/web-more-specs.js";
 import { WEB_CATEGORIES, WEB_SUBS, WEB_TOOLS } from "@/lib/qubit-tools-web.js";
 import { WEB_TOOLS_TEXT } from "@/lib/qubit-seo/tools-sites.js";
 import { hostOf, rootOf, rowsOf, slug, spfParts, starsNeeded, tagsOf, threadOf, topicsIn, xLength } from "@/lib/qubit/web-work.js";

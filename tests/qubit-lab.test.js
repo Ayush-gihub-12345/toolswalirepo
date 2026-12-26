@@ -15,10 +15,10 @@ import { checkSubs, move, readSubs, stamp, toSrt, toVtt } from "../src/lib/qubit
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {}, loadScript: async () => {}, makeCanvas: () => ({}), toBlob: async () => ({}), loadBitmap: async () => ({}), sizeOf: () => ({}), isImage: () => true, uid: () => 1, EXT: {} }));
 vi.stubGlobal("React", React);
-const { DsaScreen, GridTool, BigOChart } = await import("../src/components_qubittools/dsa_tools/dsa-tools.jsx");
-const { Picture } = await import("../src/components_qubittools/dsa_tools/dsa-views.jsx");
-const E = await import("../src/components_qubittools/element_tools/element-tools.jsx"), X = await import("../src/components_qubittools/sfx_tools/sfx-tools.jsx"), M = await import("../src/components_qubittools/audio_tools/audio-more.jsx"), V = await import("../src/components_qubittools/video_tools/video-more.jsx");
-const { COUNTRY } = await import("../src/components_qubittools/country_tools/country-specs.js"), { SEO } = await import("../src/components_qubittools/seo_tools/seo-specs.js");
+const { DsaScreen, GridTool, BigOChart } = await import("../src/components_qubittools/tools/dsa_tools/dsa-tools.jsx");
+const { Picture } = await import("../src/components_qubittools/tools/dsa_tools/dsa-views.jsx");
+const E = await import("../src/components_qubittools/tools/element_tools/element-tools.jsx"), X = await import("../src/components_qubittools/tools/sfx_tools/sfx-tools.jsx"), M = await import("../src/components_qubittools/tools/audio_tools/audio-more.jsx"), V = await import("../src/components_qubittools/tools/video_tools/video-more.jsx");
+const { COUNTRY } = await import("../src/components_qubittools/tools/country_tools/country-specs.js"), { SEO } = await import("../src/components_qubittools/tools/seo_tools/seo-specs.js");
 const html = (C, p = {}) => renderToString(React.createElement(C, p)), JUNK = /NaN|undefined|\[object|Invalid Date/, start = (t) => Object.fromEntries(t.fields.map((f) => [f.k, f.d]));
 const last = (id, q = {}) => DSA[id].run({ ...start(DSA[id]), ...q }).at(-1);
 

@@ -51,7 +51,9 @@ not run on every Windows machine.
 ## Layout
 
 - `src/app/[lang]/qubittools/`: the hub, one page per tool, about. `/` shows the hub (`src/middleware.js`).
-- `src/components_qubittools/`: the tools themselves (client side).
+- `src/components_qubittools/`: the tools themselves (client side), one folder per section of the site:
+  `tools/`, `canvas/`, `astro/`, and `shared/` for the machinery more than one section leans on (the kit screens,
+  the calculator engine, the loader, the MoreTool framework, the quiz screens). `ToolRunner.jsx` names them all.
 - `src/lib/qubit/`: tool logic, tested in `tests/`.
 - `src/app/api/qubit/`: the few server routes (IP, DNS, ping, TURN, share rooms in D1).
 - `public/vendor/qubit/`: pdf-lib, pdf.js, jsQR and qrcode, loaded on demand.

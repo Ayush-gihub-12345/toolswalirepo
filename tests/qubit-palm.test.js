@@ -10,8 +10,8 @@ import { PALM_LINE_IDS } from "../src/lib/qubit-tools-palm.js";
 
 vi.mock("@/components_qubittools/utils.js", () => ({ copyText: async () => {}, saveBlob: () => {} }));
 vi.stubGlobal("React", React);
-const { default: Hand } = await import("../src/components_qubittools/palm_tools/Hand.jsx");
-const P = await import("../src/components_qubittools/palm_tools/palm-tools.jsx");
+const { default: Hand } = await import("../src/components_qubittools/astro/palm_tools/Hand.jsx");
+const P = await import("../src/components_qubittools/astro/palm_tools/palm-tools.jsx");
 const html = (C, p) => renderToString(React.createElement(C, p));
 
 describe("the Palmistry kind", () => {

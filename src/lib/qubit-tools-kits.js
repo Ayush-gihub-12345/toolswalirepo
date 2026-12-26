@@ -1,5 +1,5 @@
 // Tools made by kits: one screen and a table of data or a formula give many tools, each with its own page. `kit` picks
-// the screen (components_qubittools/kit_tools) and `p` says what that screen works on. After changing this list run
+// the screen (components_qubittools/shared/kit_tools) and `p` says what that screen works on. After changing this list run
 // node scripts/build-kits.mjs.
 import { range, slug } from "./qubit-kits/make.js";
 import { BEARINGS, BUTTON, CHAINS, HEX, KEYS, MODULES, PIPES, SECTIONS, SOCKET, WASHER, lengthsFor } from "./qubit-kits/mech.js";
