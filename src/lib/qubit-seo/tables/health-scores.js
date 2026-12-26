@@ -1,0 +1,32 @@
+// Made by scripts/build-tables.mjs. Do not edit by hand.
+// id: [[input, unit], [[answer, unit]...], rows, what the other inputs were]
+export default {
+"grace-score":[["Age","years"],[["Score",""]],[["30","58"],["45","75"],["60","108"],["75","125"],["90","150"]],"Heart rate 80 bpm, Upper blood pressure 130 mmHg, Creatinine 1 mg/dL, Heart failure signs None (Killip 1)"],
+"duke-treadmill-score":[["Exercise time, Bruce test","min"],[["Score",""]],[["5","5"],["7","7"],["9","9"],["11","11"],["14","14"],["18","18"],["23","23"],["27","27"]],"Chest pain None"],
+"injury-severity-score":[["Worst area, grade 0 to 6",""],[["Score",""]],[["2","8"],["3","13"],["4","20"],["5","29"],["6","75"],["8","75"],["9","75"]],"Second area, grade 0 to 6 2"],
+"apache-ii-score":[["Breaths a minute",""],[["Score",""]],[["8","4"],["12","2"],["16","2"],["20","2"],["24","2"],["32","3"],["40","5"],["50","6"]],"Temperature 37 °C, Mean arterial pressure 85 mmHg, Heart rate 85 bpm, Oxygen given 21%"],
+"nedocs-calculator":[["Patients in the department",""],[["Score",""]],[["20","74.64"],["30","103.24"],["40","131.84"],["50","160.44"],["60","189.04"],["80","200"],["100","200"],["120","200"]],"Department beds 30, Waiting for a hospital bed 5, Hospital beds 300, Patients on ventilators 1"],
+"time-of-death-calculator":[["Body temperature","°F"],[["Hours since death","h"]],[["45","35.6"],["70","18.9333"],["90","5.6"],["115","-11.0667"],["135","-24.4"],["180","-54.4"],["230","-87.7333"],["270","-114.4"]],"Normal temperature 98.4 °F"],
+"pneumonia-severity-index-calculator":[["Age","years"],[["Points",""]],[["30","30"],["45","45"],["60","60"],["75","75"],["90","90"]],"Sex Male, Lives in a nursing home No, Cancer No, Liver disease No"],
+"ahi-calculator":[["Breathing stops in the night",""],[["Events an hour",""]],[["15","7.8571"],["23","9"],["30","10"],["38","11.1429"],["45","12.1429"],["60","14.2857"],["75","16.4286"],["90","18.5714"]],"Shallow breaths in the night 40, Time asleep 7 h"],
+"lights-criteria-calculator":[["Fluid protein","g/dL"],[["Protein ratio",""]],[["2","0.28571"],["3","0.42857"],["4","0.57143"],["5","0.71429"],["6","0.85714"],["8","1.1429"],["10","1.4286"],["12","1.7143"]],"Blood protein 7 g/dL, Fluid LDH 250 U/L, Blood LDH 300 U/L, Normal upper limit of blood LDH 222 U/L"],
+"meld-score":[["Bilirubin","mg/dL"],[["MELD score",""]],[["1","13"],["2","15"],["3","17"],["4","18"],["5","19"],["6","19"]],"INR 1.5, Creatinine 1.2 mg/dL, Sodium 135 mmol/L, Dialysis twice in the last week No"],
+"apri-calculator":[["AST","U/L"],[["APRI",""]],[["30","0.41667"],["45","0.625"],["60","0.83333"],["75","1.0417"],["90","1.25"],["120","1.6667"],["150","2.0833"],["180","2.5"]],"Normal upper limit of AST 40 U/L, Platelets 180 ×10⁹/L"],
+"fib-4-calculator":[["Age","years"],[["FIB-4",""]],[["25","0.79057"],["38","1.2017"],["50","1.5811"],["65","2.0555"],["75","2.3717"]],"AST 40 U/L, ALT 40 U/L, Platelets 200 ×10⁹/L"],
+"nafld-fibrosis-score":[["Age","years"],[["Score",""]],[["25","-2.572"],["38","-2.091"],["50","-1.647"],["65","-1.092"],["75","-0.722"]],"BMI 30, Diabetes or raised blood sugar No, AST 40 U/L, ALT 40 U/L"],
+"fatty-liver-index-hsi-calculator":[["ALT","U/L"],[["HSI",""]],[["15","32.8"],["23","35.36"],["30","37.6"],["38","40.16"],["45","42.4"],["60","47.2"],["75","52"],["90","56.8"]],"AST 25 U/L, BMI 28, Sex Male, Diabetes No"],
+"maddreys-discriminant-function-calculator":[["Prothrombin time","s"],[["Score",""]],[["9","-5.8"],["14","17.2"],["18","35.6"],["23","58.6"],["27","77"],["36","118.4"],["45","159.8"],["55","205.8"]],"Normal prothrombin time 12 s, Bilirubin 8 mg/dL"],
+"lille-score":[["Age","years"],[["Lille score",""]],[["25","0.0072304"],["38","0.02636"],["50","0.083386"],["65","0.29272"],["75","0.53191"]],"Albumin at the start 30 g/L, Bilirubin at the start 200 µmol/L, Bilirubin on day 7 120 µmol/L, Creatinine over 115 µmol/L No"],
+"saag-calculator":[["Blood albumin","g/dL"],[["SAAG","g/dL"]],[["1.6","0.1"],["2.4","0.9"],["3.2","1.7"],["4","2.5"],["4.8","3.3"],["6.4","4.9"],["8","6.5"],["9.6","8.1"]],"Fluid albumin 1.5 g/dL"],
+"fatigue-severity-score-meaning":[["Your total for nine answers (9 to 63)",""],[["Average",""]],[["18","2"],["27","3"],["36","4"],["45","5"],["55","6.1111"],["70","7.7778"],["90","10"],["110","12.2222"]],""],
+"brain-bleed-volume-calculator":[["Longest width","cm"],[["Volume","mL"]],[["2","9"],["3","13.5"],["4","18"],["5","22.5"],["6","27"],["8","36"],["10","45"],["12","54"]],"Width across it 3 cm, Height 3 cm, Shape Round or oval"],
+"tinetti-score-meaning":[["Balance part (0 to 16)",""],[["Total",""]],[["7","18"],["11","22"],["14","25"],["18","29"],["21","32"],["28","39"],["35","46"],["40","51"]],"Walking part 11"],
+"finnegan-score-meaning":[["First score",""],[["Average",""]],[["3","5"],["5","5.6667"],["6","6"],["8","6.6667"],["9","7"],["12","8"],["15","9"],["18","10"]],"Second score 6, Third score 6"],
+"osteoporosis-risk-calculator":[["Weight","kg"],[["OST score",""]],[["30","-6"],["45","-3"],["60","0"],["75","3"],["90","6"],["120","12"],["150","18"],["180","24"]],"Age 60 years"],
+"kidney-failure-risk-calculator":[["Age","years"],[["In 5 years","%"],["In 2 years","%"]],[["30","26.8483","9.5287"],["45","20.1266","6.9451"],["60","14.9165","5.0425"],["75","10.9628","3.6509"],["90","8.0077","2.638"]],"Sex Male, eGFR 35 mL/min, Urine albumin to creatinine 300 mg/g"],
+"mipi-score":[["Age","years"],[["Score",""]],[["30","4.6205"],["45","5.1508"],["60","5.681"],["75","6.2113"],["90","6.7415"]],"Needs help in daily life (ECOG 2 or more) No, LDH 220 U/L, Normal upper limit of LDH 240 U/L, White cells 7 ×10⁹/L"],
+"easi-score":[["Head: redness, thickness, scratches and lines added (0 to 12)",""],[["EASI",""]],[["2","7.4"],["3","7.5"],["4","7.6"],["5","7.7"],["6","7.8"],["8","8"],["9","8.1"]],"Head: area 1, Arms: the four added 4, Arms: area 2, Body: the four added 4"],
+"scorad-calculator":[["Skin affected","%"],[["SCORAD",""]],[["10","29"],["15","30"],["20","31"],["25","32"],["30","33"],["40","35"],["50","37"],["60","39"]],"Strength: six signs added 6, Itch 4, Lost sleep 2"],
+"basdai-calculator":[["Tiredness (0 to 10)",""],[["BASDAI",""]],[["2","3.2"],["3","3.4"],["4","3.6"],["5","3.8"],["6","4"],["8","4.4"],["10","4.8"],["12","5.2"]],"Neck, back or hip pain 5, Other joint pain 2, Pain on touch 3, Morning stiffness, strength 4"],
+"etg-calculator":[["Exercise time, Bruce test","min"],[["Score",""]],[["4","-1"],["5","0"],["7","2"],["9","4"],["11","6"],["14","9"],["18","13"],["21","16"]],"Largest ST change 1 mm, Chest pain None"]
+};

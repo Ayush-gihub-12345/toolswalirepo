@@ -3,6 +3,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import ToolRunner from "@/components_qubittools/ToolRunner";
 import MediaPage, { isMediaPage } from "@/components_qubittools/MediaPage";
+import { Guide, ResultsTable, tableOf } from "@/components_qubittools/Guide";
+import { guideOf } from "@/lib/qubit-seo/guides.js";
 import CopyLink from "@/components_qubittools/CopyLink";
 import ExampleButton from "@/components_qubittools/ExampleButton";
 import FavButtons from "@/components/fav/FavButtons";
@@ -75,7 +77,7 @@ export default async function ToolPage({ params }) {
     if (to) permanentRedirect(`/${to}`);
     notFound();
   }
-  const seo = toolSeo(t);
+  const seo = toolSeo(t), guide = guideOf(t.id), table = await tableOf(t), answer = seo.answer || guide?.answer;
   const cat = TOOL_CATEGORIES.find((c) => c.id === t.cat);
   const { off, maintenance } = await siteSettings(), isOn = (x) => !off.includes(x.id);
   if (!isOn(t)) return <TurnedOff t={t} cat={cat} />;
@@ -128,12 +130,13 @@ export default async function ToolPage({ params }) {
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <section aria-labelledby="faq-h" className="max-w-2xl">
-          {seo.answer && (
+          {answer && (
             <section aria-labelledby="answer-h" className="mb-12">
               <h2 id="answer-h" className="text-xl font-extrabold tracking-tight">Quick answer</h2>
-              <p className="mt-3 leading-relaxed">{seo.answer}</p>
+              <p className="mt-3 leading-relaxed">{answer}</p>
             </section>
           )}
+          {table && <ResultsTable t={t} table={table} />}
           <section aria-labelledby="how-h" className="mb-12">
             <h2 id="how-h" className="text-xl font-extrabold tracking-tight">How to use {t.name}</h2>
             <ol className="mt-4 grid gap-3">
@@ -145,6 +148,7 @@ export default async function ToolPage({ params }) {
               ))}
             </ol>
           </section>
+          {guide && <Guide parts={guide.parts} />}
           {seo.formula?.length > 0 && (
             <section aria-labelledby="formula-h" className="mb-12">
               <h2 id="formula-h" className="text-xl font-extrabold tracking-tight">The formula</h2>

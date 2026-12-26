@@ -145,6 +145,21 @@ export const CAT_META = Object.fromEntries(CATS.trim().split("\n").map((l) => { 
 
 // The tools most people look for. id | title
 const TOP = `
+cm-to-in-converter | Free cm to inches converter with a full chart
+in-to-cm-converter | Free inches to cm converter with a full chart
+kg-to-lbs-converter | Free kg to lbs converter: kilos to pounds chart
+lbs-to-kg-converter | Free lbs to kg converter: pounds to kilos chart
+celsius-to-fahrenheit-converter | Free Celsius to Fahrenheit converter and chart
+fahrenheit-to-celsius-converter | Free Fahrenheit to Celsius converter and chart
+ft-to-m-converter | Free feet to metres converter with a full chart
+meters-to-feet-converter | Free metres to feet converter with a full chart
+g-to-oz-converter | Free grams to ounces converter with a full chart
+l-to-gal-converter | Free litres to gallons converter with a full chart
+mm-to-inches-converter | Free mm to inches converter with a full chart
+emi-calculator | Free EMI calculator with a chart for home and car loans
+sip-calculator | Free SIP calculator: what a monthly SIP can become
+gst-calculator | Free GST calculator: add or remove 5%, 18% or 40%
+compound-interest-calculator | Free compound interest calculator with a growth chart
 pdf-editor | Free PDF editor: fix the typo, sign it, send it
 image-editor | Free image editor: crop, write, draw and hide faces
 csv-excel-cleaner | Free CSV and Excel cleaner: tame messy names and dates

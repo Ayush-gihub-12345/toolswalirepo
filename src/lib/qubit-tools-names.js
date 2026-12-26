@@ -13,10 +13,10 @@ random-number-generator: random-number
 jpg-to-pdf: image-to-pdf images-to-pdf png-to-pdf photo-to-pdf jpeg-to-pdf
 pdf-to-jpg: pdf-to-image pdf-to-jpeg pdf-to-images
 merge-pdf: pdf-merge pdf-merger combine-pdf join-pdf merge-pdf-files
-split-pdf: pdf-split pdf-splitter extract-pdf-pages separate-pdf
+split-pdf: pdf-split pdf-splitter extract-pdf-pages extract-pages separate-pdf
 compress-pdf: pdf-compressor reduce-pdf-size shrink-pdf pdf-compress
 remove-pages: remove-pdf-pages delete-pdf-pages remove-pages-from-pdf
-number-pages: add-page-numbers add-page-numbers-to-pdf pdf-page-numbers
+number-pages: add-page-numbers add-page-numbers-to-pdf pdf-page-numbers page-numbers
 reorder-pdf-pages: organize-pdf organise-pdf rearrange-pdf
 pdf-editor: edit-pdf edit-pdf-online
 watermark-pdf: pdf-watermark add-watermark add-watermark-to-pdf
@@ -39,6 +39,35 @@ compress-image: image-compressor compress-jpg compress-jpeg compress-png reduce-
 resize-image: image-resizer photo-resizer
 remove-image-background-color: remove-background
 meme-maker: meme-generator
+auto-loan-calculator: car-loan-calculator car-payment-calculator auto-loan
+simple-interest: simple-interest-calculator
+fixed-deposit-calculator: fd-calculator fd-interest-calculator
+take-home-paycheck-calculator: take-home-pay-calculator paycheck-calculator
+hra-exemption-calculator: hra-calculator
+pregnancy-conception-calculator: conception-calculator
+log-calculator: logarithm-calculator
+gcf-calculator: hcf-calculator
+cumulative-gpa-calculator: cgpa-calculator
+cm-to-in-converter: cm-to-inches centimeters-to-inches cm-to-inch cm-to-inches-converter
+cm-to-ft-in-converter: cm-to-feet cm-to-feet-converter
+foot-to-centimeter-converter: feet-to-cm ft-to-cm
+ft-to-m-converter: feet-to-meters ft-to-meters feet-to-metres
+g-to-oz-converter: grams-to-ounces g-to-oz grams-to-oz
+l-to-gal-converter: liters-to-gallons litres-to-gallons l-to-gal
+square-meters-to-square-feet-converter: sq-m-to-sq-ft sqm-to-sqft
+acres-to-square-feet-converter: acre-to-square-feet acre-to-sq-ft
+qr-code: qr-code-generator qr-generator qr-code-maker qr
+base64: base64-encode base64-decode base64-encoder base64-decoder base64-converter
+url-encoder: url-decoder url-encode url-decode
+text-diff: diff-checker text-compare compare-text diff
+color-picker-from-image: color-picker colour-picker
+typing-speed-test: typing-test wpm-test
+speed-test: internet-speed-test wifi-speed-test
+my-ip: what-is-my-ip what-is-my-ip-address ip-address
+countdown-timer: timer online-timer
+notepad: online-notepad
+audio-trimmer: audio-cutter mp3-cutter mp3-trimmer
+image-convert-hub: webp-to-jpg heic-to-jpg svg-to-png
 word-counter: letter-counter
 `;
 const own = Object.fromEntries(NAMES.trim().split("\n").flatMap((l) => { const [to, names] = l.split(": "); return names.split(" ").map((n) => [n, to]); }));
