@@ -138,7 +138,7 @@ export default async function ToolPage({ params }) {
           )}
           {table && <ResultsTable t={t} table={table} />}
           <section aria-labelledby="how-h" className="mb-12">
-            <h2 id="how-h" className="text-xl font-extrabold tracking-tight">How to use {t.name}</h2>
+            <h2 id="how-h" className="text-xl font-extrabold tracking-tight">{`How to use ${t.name}`}</h2>
             <ol className="mt-4 grid gap-3">
               {seo.steps.map((step, i) => (
                 <li key={step} className="flex items-start gap-3">

@@ -6,6 +6,7 @@ import BackToTop from "@/customization/widgets/BackToTop";
 import { SurpriseProvider } from "@/components/surprise/SurpriseMe";
 import { getLang } from "@/lib/lang";
 import { cookies } from "next/headers";
+import Welcome from "@/components/section/Welcome";
 import SiteNotice from "@/components/section/SiteNotice";
 import SiteProvider from "@/components_qubittools/site-context";
 import { siteSettings, forBrowser, noteId } from "@/lib/admin/site";
@@ -22,6 +23,7 @@ export default async function SectionShell({ section, children }) {
       <SurpriseProvider locale={lang}>
         <a href="#main-content" className="skip-link">Skip to content</a>
         {note.on && seen !== noteId(note) && <SiteNotice key={noteId(note)} note={note} id={noteId(note)} />}
+        {section.id === "qubittools" && <Welcome />}
         <PlatformHeader section={section} lang={lang} />
         <div className="flex flex-1">
           <main id="main-content" className="min-w-0 flex-1">{children}</main>

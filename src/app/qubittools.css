@@ -627,3 +627,20 @@ select:not([multiple]) { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .qt-steps li { animation: qt-step-in .4s ease-out both; animation-delay: calc(min(var(--i), 9) * .16s); } }
 @keyframes qt-step-in { from { opacity: 0; transform: translateY(8px); } }
 @media print { .qt-steps li { animation: none; break-inside: avoid; } }
+
+/* The welcome card of a first visit (components/section/Welcome.jsx). */
+.wl { width: min(27rem, calc(100vw - 2rem)); max-height: none; margin: auto; overflow: visible; padding: 1.75rem; border: 1px solid var(--line); border-radius: 1.4rem; background: var(--surface); color: var(--fg); }
+.wl::backdrop { background: rgb(12 14 32 / .55); }
+.wl h2 { margin-top: .8rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
+.wl hr { margin: 1.25rem 0 1rem; border: 0; border-top: 1px solid var(--line); }
+.wl-pick, .wl-yes, .wl-no { display: flex; width: 100%; min-height: 2.9rem; align-items: center; justify-content: center; gap: .6rem; padding: .5rem 1rem; border: 1px solid var(--line-strong); border-radius: .8rem; font-weight: 600; }
+.wl-pick { margin-top: .3rem; background: var(--bg); }
+.wl-yes { background: var(--app-accent, #4f1dff); border-color: transparent; color: #fff; }
+.wl-no { margin-top: .6rem; }
+.wl-no:hover, .wl-pick:hover { background: var(--surface-2); }
+.wl-yes:hover { filter: brightness(1.1); }
+.wl-list { position: absolute; z-index: 1; inset-inline: 0; top: calc(100% + .4rem); padding: .6rem; border: 1px solid var(--line-strong); border-radius: .9rem; background: var(--surface); box-shadow: 0 12px 32px rgb(12 14 32 / .22); }
+.wl-list input { width: 100%; padding: .55rem .8rem; border: 1px solid var(--line-strong); border-radius: .65rem; background: var(--bg); font-size: 1rem; }
+.wl-list ul { max-height: 11.5rem; margin-top: .4rem; overflow-y: auto; scrollbar-width: thin; }
+.wl-list li button { display: flex; width: 100%; min-height: 2.6rem; align-items: center; justify-content: space-between; gap: 1rem; padding: .35rem .7rem; border-radius: .55rem; text-align: start; }
+.wl-list li button:hover, .wl-list li button[aria-pressed="true"] { background: var(--surface-2); }

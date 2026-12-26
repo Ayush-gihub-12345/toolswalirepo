@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/Logo";
+import { WelcomeButton } from "@/components/section/Welcome";
 import { THEMES, TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { ALL_TOOLS, anyTool } from "@/lib/qubit-tools-all";
 
@@ -43,6 +44,7 @@ export default function ToolsFooter({ section, home, site }) {
           <h2 id="ft-about" className={heading}>QubitTools</h2>
           <ul className="grid gap-2">
             <li><Link href="/about" prefetch={false} className={link}>About</Link></li>
+            <li><WelcomeButton className={`${link} text-start`} /></li>
           </ul>
         </nav>
       </div>
