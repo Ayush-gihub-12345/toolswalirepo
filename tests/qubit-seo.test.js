@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { allTools } from "@/lib/qubit-tools-all";
+import { TOOL_SECTIONS } from "@/lib/qubit-tools-groups";
 
 const ALL_TOOLS_ = allTools();
 import { CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
@@ -100,12 +101,14 @@ describe("structured data", () => {
 });
 
 describe("sitemap", () => {
-  it("lists the hub, every kind, every tool and the about page once each", async () => {
+  it("lists the hub, each section, every kind, every tool and the about page once each", async () => {
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + ALL_TOOLS_.length + 1);
+    const sections = TOOL_SECTIONS.filter((x) => x.slug); // the hub itself has no address of its own
+    expect(urls).toHaveLength(1 + sections.length + TOOL_CATEGORIES.length + ALL_TOOLS_.length + 1);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain(qtUrl("/pdf"));
     expect(urls).toContain(qtUrl("/merge-pdf"));
+    for (const x of sections) expect(urls, x.id).toContain(qtUrl(`/${x.slug}`));
     expect(urls.every((u) => u.startsWith("https://www.qubittools.bookqubit.com/"))).toBe(true);
   });
 });

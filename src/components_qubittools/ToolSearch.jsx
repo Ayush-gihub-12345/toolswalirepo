@@ -26,7 +26,8 @@ export function rankTools(q, tools, popular = null, max = 8) {
 const catLabel = (id) => TOOL_CATEGORIES.find((c) => c.id === id)?.label;
 
 // `focus` puts the cursor in it when it appears (the header's search dialog); `onPick` runs when a tool is chosen.
-export default function ToolSearch({ size = "header", focus = false, onPick }) {
+// `hint` is what the large box suggests typing: each section's home asks for something from its own tools.
+export default function ToolSearch({ size = "header", focus = false, onPick, hint = "" }) {
   const hero = size === "hero";
   const ids = `tool-search-${size}${focus ? "-dialog" : ""}`;
   const router = useRouter();
@@ -70,7 +71,7 @@ export default function ToolSearch({ size = "header", focus = false, onPick }) {
         <input
           ref={input} value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
           type="text" role="combobox" aria-expanded={!!showList} aria-controls={`${ids}-list`} aria-autocomplete="list" aria-activedescendant={showList && list[at] ? `${ids}-${list[at].id}` : undefined}
-          aria-label={label} placeholder={hero ? "Try “merge pdf” or “bmi”" : `${label}, like PDF, EMI or DNA`} autoComplete="off" spellCheck={false} enterKeyHint="go"
+          aria-label={label} placeholder={hero ? hint || "Try “merge pdf” or “bmi”" : `${label}, like PDF, EMI or DNA`} autoComplete="off" spellCheck={false} enterKeyHint="go"
           className={hero ? "qt-hero-search" : "h-11 w-full rounded-full border border-[var(--line)] bg-[var(--surface)] ps-11 pe-12 text-sm text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--ring)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--ring)_25%,transparent)]"}
         />
         {q ? (

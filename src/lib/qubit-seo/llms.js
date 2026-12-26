@@ -1,7 +1,7 @@
 // The site described in plain Markdown for AI assistants (llmstxt.org): /llms.txt is the short map with every kind of
 // tool, /llms-full.txt also lists every tool with its address and what it does.
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools";
-import { CAT_GROUPS } from "@/lib/qubit-tools-groups";
+import { CAT_GROUPS, TOOL_SECTIONS, groupsInSection } from "@/lib/qubit-tools-groups";
 import { allTools } from "@/lib/qubit-tools-all";
 import { CAT_SEO, CONTENT_UPDATED, qtUrl } from "@/lib/qubit-seo";
 
@@ -22,10 +22,13 @@ function head(tools) {
 export function llmsText(off = []) {
   const tools = allTools().filter((t) => !off.includes(t.id)), by = group(tools);
   const out = head(tools);
-  for (const g of CAT_GROUPS) {
-    out.push(`## ${g.label}`, "");
-    for (const c of g.cats) out.push(`- [${c.label}](${qtUrl(`/${c.id}`)}): ${line(CAT_SEO[c.id]?.intro || c.about)} ${n(by.get(c.id)?.length || 0)} tools.`);
-    out.push("");
+  for (const s of TOOL_SECTIONS) {
+    out.push(`## ${s.name}: ${s.about}`, "", `Its home page: ${qtUrl(`/${s.slug}`)}`, "");
+    for (const g of groupsInSection(s.id)) {
+      out.push(`### ${g.label}`, "");
+      for (const c of g.cats) out.push(`- [${c.label}](${qtUrl(`/${c.id}`)}): ${line(CAT_SEO[c.id]?.intro || c.about)} ${n(by.get(c.id)?.length || 0)} tools.`);
+      out.push("");
+    }
   }
   out.push("## Optional", "", `- [Every tool, one a line](${qtUrl("/llms-full.txt")}): the name, address and purpose of all ${n(tools.length)} tools`, `- [About QubitTools](${qtUrl("/about")}): what the site is`, `- [Sitemap](${qtUrl("/sitemap.xml")}): every page address`, "");
   return out.join("\n");

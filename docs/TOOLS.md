@@ -6,6 +6,8 @@
 
 ## Contents
 
+### 🧰 QubitTools — Tools and calculators
+
 **📁 Files**
 
 [PDF](#pdf) (25) · [Image](#image) (33) · [Photoshop (PSD) tools](#psd-tools) (12) · [GIF tools](#gif-tools) (14) · [Video tools](#video) (25) · [Word tools](#word) (20) · [Excel tools](#excel) (30) · [PowerPoint tools](#powerpoint) (19) · [ZIP and file tools](#files) (23) · [CSV tools](#csv) (18) · [Share](#share) (7) · [Photo, screens and print](#photography) (78) · [Templates](#templates) (122) · [Printable paper](#printable-paper) (325) · [Printable calendars](#printable-calendars) (481) · [Generators](#generators) (87) · [Sign and stamp](#esign) (115) · [OCR: picture to text](#ocr) (436) · [DXF and DWG tools](#dxf-tools) (17) · [File types](#file-types) (194) · [Paper sizes](#paper-sizes) (165) · [Sample files](#sample-files) (72)
@@ -36,7 +38,7 @@
 
 **💻 Developer**
 
-[Developer tools](#developer) (19) · [Automation](#automation) (27) · [Code](#code) (1) · [CSS tools](#css) (13) · [Data tools](#data) (14) · [Utilities](#utility) (6) · [Network](#network) (17) · [Cyber security](#cyber-security) (417) · [DSA visualizers](#dsa) (40) · [Command reference](#command-reference) (103) · [Characters and symbols](#characters) (125) · [Screens and resolutions](#screen-sizes) (81)
+[Developer tools](#developer) (19) · [Automation](#automation) (27) · [Code](#code) (1) · [Data tools](#data) (14) · [Utilities](#utility) (6) · [Network](#network) (17) · [Cyber security](#cyber-security) (417) · [DSA visualizers](#dsa) (40) · [Command reference](#command-reference) (103)
 
 **🌐 Web and SEO**
 
@@ -44,11 +46,35 @@
 
 **🎬 Media and games**
 
-[Paint and colour](#paint) (478) · [YouTube tools](#youtube) (133) · [Gaming](#gaming) (88) · [Audio tools](#audio) (22) · [Audio converters](#audio-convert) (230) · [Radio](#radio) (145) · [Sound effects](#sfx) (9) · [Music instruments](#music) (26)
+[YouTube tools](#youtube) (133) · [Gaming](#gaming) (88) · [Audio tools](#audio) (22) · [Audio converters](#audio-convert) (230) · [Radio](#radio) (145) · [Sound effects](#sfx) (9) · [Music instruments](#music) (26)
 
-**✨ Faith and stars**
+### 🎨 QubitTools Canvas — Colours, gradients and CSS
 
-[Hindu tools](#hindu) (16) · [Islamic tools](#islamic) (9) · [Other religions](#religions) (27) · [Calendars](#calendars) (9) · [Panchang](#panchang) (24) · [Horoscopes](#horoscopes) (9) · [Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (123) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113) · [Tarot](#tarot) (121) · [Palmistry](#palmistry) (22) · [Vastu and feng shui](#vastu) (5) · [Gemstone astrology](#gem-astrology) (79) · [Festival dates](#festival-dates) (812) · [Festival calendars](#faith-calendars) (136) · [Rudraksha](#rudraksha) (21) · [Prayer times by city](#prayer-times-cities) (31)
+**🎨 Colour and CSS**
+
+[CSS tools](#css) (13) · [Paint and colour](#paint) (478)
+
+**✦ Symbols and screens**
+
+[Characters and symbols](#characters) (125) · [Screens and resolutions](#screen-sizes) (81)
+
+### ✨ QubitTools Astro — Panchang, horoscopes and numbers
+
+**☸ Today**
+
+[Panchang](#panchang) (24) · [Horoscopes](#horoscopes) (9) · [Prayer times by city](#prayer-times-cities) (31)
+
+**✶ Birth chart**
+
+[Astrology](#astrology) (145) · [Vedic astrology](#vedic-astrology) (123) · [Chinese astrology](#chinese-astrology) (108) · [Mayan astrology](#mayan-astrology) (101) · [Numerology](#numerology) (113)
+
+**🔮 Readings**
+
+[Tarot](#tarot) (121) · [Palmistry](#palmistry) (22) · [Vastu and feng shui](#vastu) (5) · [Gemstone astrology](#gem-astrology) (79) · [Rudraksha](#rudraksha) (21)
+
+**🪔 Faith and festivals**
+
+[Hindu tools](#hindu) (16) · [Islamic tools](#islamic) (9) · [Other religions](#religions) (27) · [Calendars](#calendars) (9) · [Festival calendars](#faith-calendars) (136) · [Festival dates](#festival-dates) (812)
 
 ---
 
@@ -50181,31 +50207,6 @@
 
 [↑ Contents](#contents)
 
-<a id="css"></a>
-
-## CSS tools (13)
-
-### Looks
-
-- Border radius generator
-- Box shadow generator
-- Color contrast checker
-- Color palette generator
-- CSS animation generator
-- CSS triangle generator
-- Gradient generator
-
-### Layout and code
-
-- CSS grid generator
-- CSS minifier and beautifier
-- CSS specificity calculator
-- CSS unit converter
-- Flexbox playground
-- Fluid type with clamp()
-
-[↑ Contents](#contents)
-
 <a id="data"></a>
 
 ## Data tools (14)
@@ -50912,234 +50913,6 @@
 
 [↑ Contents](#contents)
 
-<a id="characters"></a>
-
-## Characters and symbols (125)
-
-- Copyright sign (©) symbol
-- Registered trade mark (®) symbol
-- Trade mark (™) symbol
-- Service mark (℠) symbol
-- Euro sign (€) symbol
-- Pound sign (£) symbol
-- Yen sign (¥) symbol
-- Indian rupee sign (₹) symbol
-- Cent sign (¢) symbol
-- Russian ruble sign (₽) symbol
-- Won sign (₩) symbol
-- Turkish lira sign (₺) symbol
-- Peso sign (₱) symbol
-- Baht sign (฿) symbol
-- Currency sign (¤) symbol
-- Degree sign (°) symbol
-- Plus-minus sign (±) symbol
-- Multiplication sign (×) symbol
-- Division sign (÷) symbol
-- Almost equal to (≈) symbol
-- Not equal to (≠) symbol
-- Less than or equal to (≤) symbol
-- Greater than or equal to (≥) symbol
-- Infinity (∞) symbol
-- Square root (√) symbol
-- Sum (∑) symbol
-- Product (∏) symbol
-- Integral (∫) symbol
-- Partial differential (∂) symbol
-- Pi (π) symbol
-- Micro sign (µ) symbol
-- Ohm sign (Ω) symbol
-- Angstrom (Å) symbol
-- Per mille (‰) symbol
-- Prime (′) symbol
-- Double prime (″) symbol
-- Em dash (—) symbol
-- En dash (–) symbol
-- Hyphen (‐) symbol
-- Ellipsis (…) symbol
-- Bullet (•) symbol
-- Middle dot (·) symbol
-- Dagger (†) symbol
-- Double dagger (‡) symbol
-- Section sign (§) symbol
-- Pilcrow (¶) symbol
-- Left guillemet («) symbol
-- Right guillemet (») symbol
-- Left double quote (“) symbol
-- Right double quote (”) symbol
-- Left single quote (‘) symbol
-- Right single quote (’) symbol
-- Inverted exclamation (¡) symbol
-- Inverted question mark (¿) symbol
-- Left arrow (←) symbol
-- Right arrow (→) symbol
-- Up arrow (↑) symbol
-- Down arrow (↓) symbol
-- Left right arrow (↔) symbol
-- Double right arrow (⇒) symbol
-- Black star (★) symbol
-- White star (☆) symbol
-- Heart (♥) symbol
-- Diamond (♦) symbol
-- Club (♣) symbol
-- Spade (♠) symbol
-- Eighth note (♪) symbol
-- Beamed notes (♫) symbol
-- Sun (☀) symbol
-- Cloud (☁) symbol
-- Umbrella (☂) symbol
-- Snowman (☃) symbol
-- Check mark (✓) symbol
-- Heavy check mark (✔) symbol
-- Ballot X (✗) symbol
-- Heavy ballot X (✘) symbol
-- Pencil (✎) symbol
-- Envelope (✉) symbol
-- Telephone (☎) symbol
-- Command key (⌘) symbol
-- Option key (⌥) symbol
-- Shift key (⇧) symbol
-- Delete key (⌫) symbol
-- Space (␣) symbol
-- Not sign (¬) symbol
-- Broken bar (¦) symbol
-- Sharp s (ß) symbol
-- Ash (æ) symbol
-- O with stroke (ø) symbol
-- A with ring (å) symbol
-- N with tilde (ñ) symbol
-- C with cedilla (ç) symbol
-- U with diaeresis (ü) symbol
-- E with acute (é) symbol
-- E with grave (è) symbol
-- E with circumflex (ê) symbol
-- Greek alpha with tonos (ά) symbol
-- Greek alpha (α) symbol
-- Greek beta (β) symbol
-- Greek gamma (γ) symbol
-- Greek delta (δ) symbol
-- Greek theta (θ) symbol
-- Greek lambda (λ) symbol
-- Greek sigma (σ) symbol
-- Greek tau (τ) symbol
-- Greek phi (φ) symbol
-- Greek omega (ω) symbol
-- Greek capital delta (Δ) symbol
-- Greek capital sigma (Σ) symbol
-- Greek capital phi (Φ) symbol
-- Greek capital psi (Ψ) symbol
-- One half (½) symbol
-- One quarter (¼) symbol
-- Three quarters (¾) symbol
-- One third (⅓) symbol
-- Two thirds (⅔) symbol
-- One eighth (⅛) symbol
-- Superscript two (²) symbol
-- Superscript three (³) symbol
-- Superscript one (¹) symbol
-- Feminine ordinal (ª) symbol
-- Masculine ordinal (º) symbol
-- Numero sign (№) symbol
-- Degree Celsius (℃) symbol
-- Degree Fahrenheit (℉) symbol
-
-[↑ Contents](#contents)
-
-<a id="screen-sizes"></a>
-
-## Screens and resolutions (81)
-
-### Resolutions
-
-- QVGA resolution (320 × 240)
-- HVGA resolution (480 × 320)
-- VGA resolution (640 × 480)
-- WVGA resolution (800 × 480)
-- SVGA resolution (800 × 600)
-- qHD (quarter Full HD) resolution (960 × 540)
-- XGA resolution (1024 × 768)
-- WXGA resolution (1280 × 800)
-- HD resolution (1280 × 720)
-- SXGA resolution (1280 × 1024)
-- HD+ resolution (1600 × 900)
-- UXGA resolution (1600 × 1200)
-- WSXGA+ resolution (1680 × 1050)
-- Full HD resolution (1920 × 1080)
-- WUXGA resolution (1920 × 1200)
-- QWXGA resolution (2048 × 1152)
-- QHD resolution (2560 × 1440)
-- WQXGA resolution (2560 × 1600)
-- UWFHD resolution (2560 × 1080)
-- QHD+ resolution (3200 × 1800)
-- 4K UHD resolution (3840 × 2160)
-- UWQHD resolution (3440 × 1440)
-- DCI 4K resolution (4096 × 2160)
-- 5K resolution (5120 × 2880)
-- Dual UHD resolution (5120 × 1440)
-- 6K resolution (6144 × 3456)
-- 8K UHD resolution (7680 × 4320)
-- iPhone 15 Pro resolution (1179 × 2556)
-- iPad Pro 12.9 resolution (2048 × 2732)
-- Steam Deck resolution (1280 × 800)
-- Nintendo Switch resolution (1280 × 720)
-
-### Pixel density
-
-- 5 inch screen: pixels per inch
-- 5.5 inch screen: pixels per inch
-- 6 inch screen: pixels per inch
-- 6.1 inch screen: pixels per inch
-- 6.7 inch screen: pixels per inch
-- 7 inch screen: pixels per inch
-- 8 inch screen: pixels per inch
-- 9.7 inch screen: pixels per inch
-- 10.1 inch screen: pixels per inch
-- 11 inch screen: pixels per inch
-- 12.9 inch screen: pixels per inch
-- 13.3 inch screen: pixels per inch
-- 14 inch screen: pixels per inch
-- 15.6 inch screen: pixels per inch
-- 16 inch screen: pixels per inch
-- 17.3 inch screen: pixels per inch
-- 21.5 inch screen: pixels per inch
-- 24 inch screen: pixels per inch
-- 27 inch screen: pixels per inch
-- 32 inch screen: pixels per inch
-- 34 inch screen: pixels per inch
-- 43 inch screen: pixels per inch
-- 55 inch screen: pixels per inch
-- 65 inch screen: pixels per inch
-- 75 inch screen: pixels per inch
-
-### Width and height
-
-- 5 inch screen size in cm
-- 5.5 inch screen size in cm
-- 6 inch screen size in cm
-- 6.1 inch screen size in cm
-- 6.7 inch screen size in cm
-- 7 inch screen size in cm
-- 8 inch screen size in cm
-- 9.7 inch screen size in cm
-- 10.1 inch screen size in cm
-- 11 inch screen size in cm
-- 12.9 inch screen size in cm
-- 13.3 inch screen size in cm
-- 14 inch screen size in cm
-- 15.6 inch screen size in cm
-- 16 inch screen size in cm
-- 17.3 inch screen size in cm
-- 21.5 inch screen size in cm
-- 24 inch screen size in cm
-- 27 inch screen size in cm
-- 32 inch screen size in cm
-- 34 inch screen size in cm
-- 43 inch screen size in cm
-- 55 inch screen size in cm
-- 65 inch screen size in cm
-- 75 inch screen size in cm
-
-[↑ Contents](#contents)
-
 ---
 
 # 🌐 Web and SEO
@@ -51558,505 +51331,6 @@
 ---
 
 # 🎬 Media and games
-
-<a id="paint"></a>
-
-## Paint and colour (478)
-
-### Paint canvases
-
-- Paint: Square 1080 × 1080
-- Paint: Instagram portrait 4:5
-- Paint: Phone story 9:16
-- Paint: HD 1280 × 720
-- Paint: Full HD 1920 × 1080
-- Paint: YouTube thumbnail
-- Paint: YouTube channel banner
-- Paint: Facebook cover
-- Paint: X (Twitter) header
-- Paint: LinkedIn banner
-- Paint: Pinterest pin
-- Paint: Twitch banner
-- Paint: Discord banner
-- Paint: A4 portrait at 150 dpi
-- Paint: A4 landscape at 150 dpi
-- Paint: A3 portrait at 150 dpi
-- Paint: Letter portrait at 150 dpi
-- Paint: Postcard 6 × 4 in at 300 dpi
-- Paint: Phone wallpaper
-- Paint: Tablet wallpaper
-- Paint: Desktop 4K wallpaper
-- Paint: Avatar 512 × 512
-- Paint: Sticker 512 × 512 with clear background
-- Paint: Emoji 128 × 128
-- Paint: App icon 1024 × 1024
-- Paint: Kids drawing board
-- Paint: Whiteboard
-- Paint: Signature pad
-
-### Pixel art
-
-- 8 × 8 pixel art maker
-- 12 × 12 pixel art maker
-- 16 × 16 pixel art maker
-- 20 × 20 pixel art maker
-- 24 × 24 pixel art maker
-- 32 × 32 pixel art maker
-- 40 × 40 pixel art maker
-- 48 × 48 pixel art maker
-- 64 × 64 pixel art maker
-
-### Mandala colouring pages
-
-- 6-fold petal mandala colouring page
-- 7-fold petal mandala colouring page
-- 8-fold petal mandala colouring page
-- 9-fold petal mandala colouring page
-- 10-fold petal mandala colouring page
-- 11-fold petal mandala colouring page
-- 12-fold petal mandala colouring page
-- 13-fold petal mandala colouring page
-- 14-fold petal mandala colouring page
-- 15-fold petal mandala colouring page
-- 16-fold petal mandala colouring page
-- 17-fold petal mandala colouring page
-- 18-fold petal mandala colouring page
-- 19-fold petal mandala colouring page
-- 20-fold petal mandala colouring page
-- 21-fold petal mandala colouring page
-- 22-fold petal mandala colouring page
-- 23-fold petal mandala colouring page
-- 24-fold petal mandala colouring page
-- 6-fold star mandala colouring page
-- 7-fold star mandala colouring page
-- 8-fold star mandala colouring page
-- 9-fold star mandala colouring page
-- 10-fold star mandala colouring page
-- 11-fold star mandala colouring page
-- 12-fold star mandala colouring page
-- 13-fold star mandala colouring page
-- 14-fold star mandala colouring page
-- 15-fold star mandala colouring page
-- 16-fold star mandala colouring page
-- 17-fold star mandala colouring page
-- 18-fold star mandala colouring page
-- 19-fold star mandala colouring page
-- 20-fold star mandala colouring page
-- 21-fold star mandala colouring page
-- 22-fold star mandala colouring page
-- 23-fold star mandala colouring page
-- 24-fold star mandala colouring page
-- 6-fold lace mandala colouring page
-- 7-fold lace mandala colouring page
-- 8-fold lace mandala colouring page
-- 9-fold lace mandala colouring page
-- 10-fold lace mandala colouring page
-- 11-fold lace mandala colouring page
-- 12-fold lace mandala colouring page
-- 13-fold lace mandala colouring page
-- 14-fold lace mandala colouring page
-- 15-fold lace mandala colouring page
-- 16-fold lace mandala colouring page
-- 17-fold lace mandala colouring page
-- 18-fold lace mandala colouring page
-- 19-fold lace mandala colouring page
-- 20-fold lace mandala colouring page
-- 21-fold lace mandala colouring page
-- 22-fold lace mandala colouring page
-- 23-fold lace mandala colouring page
-- 24-fold lace mandala colouring page
-- 6-fold sunburst mandala colouring page
-- 7-fold sunburst mandala colouring page
-- 8-fold sunburst mandala colouring page
-- 9-fold sunburst mandala colouring page
-- 10-fold sunburst mandala colouring page
-- 11-fold sunburst mandala colouring page
-- 12-fold sunburst mandala colouring page
-- 13-fold sunburst mandala colouring page
-- 14-fold sunburst mandala colouring page
-- 15-fold sunburst mandala colouring page
-- 16-fold sunburst mandala colouring page
-- 17-fold sunburst mandala colouring page
-- 18-fold sunburst mandala colouring page
-- 19-fold sunburst mandala colouring page
-- 20-fold sunburst mandala colouring page
-- 21-fold sunburst mandala colouring page
-- 22-fold sunburst mandala colouring page
-- 23-fold sunburst mandala colouring page
-- 24-fold sunburst mandala colouring page
-- 6-fold lotus mandala colouring page
-- 7-fold lotus mandala colouring page
-- 8-fold lotus mandala colouring page
-- 9-fold lotus mandala colouring page
-- 10-fold lotus mandala colouring page
-- 11-fold lotus mandala colouring page
-- 12-fold lotus mandala colouring page
-- 13-fold lotus mandala colouring page
-- 14-fold lotus mandala colouring page
-- 15-fold lotus mandala colouring page
-- 16-fold lotus mandala colouring page
-- 17-fold lotus mandala colouring page
-- 18-fold lotus mandala colouring page
-- 19-fold lotus mandala colouring page
-- 20-fold lotus mandala colouring page
-- 21-fold lotus mandala colouring page
-- 22-fold lotus mandala colouring page
-- 23-fold lotus mandala colouring page
-- 24-fold lotus mandala colouring page
-
-### Named colours
-
-- Alice Blue colour code
-- Antique White colour code
-- Aqua colour code
-- Aquamarine colour code
-- Azure colour code
-- Beige colour code
-- Bisque colour code
-- Black colour code
-- Blanched Almond colour code
-- Blue colour code
-- Blue Violet colour code
-- Brown colour code
-- Burly Wood colour code
-- Cadet Blue colour code
-- Chartreuse colour code
-- Chocolate colour code
-- Coral colour code
-- Cornflower Blue colour code
-- Cornsilk colour code
-- Crimson colour code
-- Dark Blue colour code
-- Dark Cyan colour code
-- Dark Goldenrod colour code
-- Dark Gray colour code
-- Dark Green colour code
-- Dark Khaki colour code
-- Dark Magenta colour code
-- Dark Olive Green colour code
-- Dark Orange colour code
-- Dark Orchid colour code
-- Dark Red colour code
-- Dark Salmon colour code
-- Dark Sea Green colour code
-- Dark Slate Blue colour code
-- Dark Slate Gray colour code
-- Dark Turquoise colour code
-- Dark Violet colour code
-- Deep Pink colour code
-- Deep Sky Blue colour code
-- Dim Gray colour code
-- Dodger Blue colour code
-- Fire Brick colour code
-- Floral White colour code
-- Forest Green colour code
-- Fuchsia colour code
-- Gainsboro colour code
-- Ghost White colour code
-- Gold colour code
-- Goldenrod colour code
-- Gray colour code
-- Green colour code
-- Green Yellow colour code
-- Honeydew colour code
-- Hot Pink colour code
-- Indian Red colour code
-- Indigo colour code
-- Ivory colour code
-- Khaki colour code
-- Lavender colour code
-- Lavender Blush colour code
-- Lawn Green colour code
-- Lemon Chiffon colour code
-- Light Blue colour code
-- Light Coral colour code
-- Light Cyan colour code
-- Light Goldenrod Yellow colour code
-- Light Gray colour code
-- Light Green colour code
-- Light Pink colour code
-- Light Salmon colour code
-- Light Sea Green colour code
-- Light Sky Blue colour code
-- Light Slate Gray colour code
-- Light Steel Blue colour code
-- Light Yellow colour code
-- Lime colour code
-- Lime Green colour code
-- Linen colour code
-- Maroon colour code
-- Medium Aquamarine colour code
-- Medium Blue colour code
-- Medium Orchid colour code
-- Medium Purple colour code
-- Medium Sea Green colour code
-- Medium Slate Blue colour code
-- Medium Spring Green colour code
-- Medium Turquoise colour code
-- Medium Violet Red colour code
-- Midnight Blue colour code
-- Mint Cream colour code
-- Misty Rose colour code
-- Moccasin colour code
-- Navajo White colour code
-- Navy colour code
-- Old Lace colour code
-- Olive colour code
-- Olive Drab colour code
-- Orange colour code
-- Orange Red colour code
-- Orchid colour code
-- Pale Goldenrod colour code
-- Pale Green colour code
-- Pale Turquoise colour code
-- Pale Violet Red colour code
-- Papaya Whip colour code
-- Peach Puff colour code
-- Peru colour code
-- Pink colour code
-- Plum colour code
-- Powder Blue colour code
-- Purple colour code
-- Rebecca Purple colour code
-- Red colour code
-- Rosy Brown colour code
-- Royal Blue colour code
-- Saddle Brown colour code
-- Salmon colour code
-- Sandy Brown colour code
-- Sea Green colour code
-- Seashell colour code
-- Sienna colour code
-- Silver colour code
-- Sky Blue colour code
-- Slate Blue colour code
-- Slate Gray colour code
-- Snow colour code
-- Spring Green colour code
-- Steel Blue colour code
-- Tan colour code
-- Teal colour code
-- Thistle colour code
-- Tomato colour code
-- Turquoise colour code
-- Violet colour code
-- Wheat colour code
-- White colour code
-- White Smoke colour code
-- Yellow colour code
-- Yellow Green colour code
-
-### Web-safe colours
-
-- Colour #000033 code and palette
-- Colour #000066 code and palette
-- Colour #000099 code and palette
-- Colour #0000CC code and palette
-- Colour #003300 code and palette
-- Colour #003333 code and palette
-- Colour #003366 code and palette
-- Colour #003399 code and palette
-- Colour #0033CC code and palette
-- Colour #0033FF code and palette
-- Colour #006600 code and palette
-- Colour #006633 code and palette
-- Colour #006666 code and palette
-- Colour #006699 code and palette
-- Colour #0066CC code and palette
-- Colour #0066FF code and palette
-- Colour #009900 code and palette
-- Colour #009933 code and palette
-- Colour #009966 code and palette
-- Colour #009999 code and palette
-- Colour #0099CC code and palette
-- Colour #0099FF code and palette
-- Colour #00CC00 code and palette
-- Colour #00CC33 code and palette
-- Colour #00CC66 code and palette
-- Colour #00CC99 code and palette
-- Colour #00CCCC code and palette
-- Colour #00CCFF code and palette
-- Colour #00FF33 code and palette
-- Colour #00FF66 code and palette
-- Colour #00FF99 code and palette
-- Colour #00FFCC code and palette
-- Colour #330000 code and palette
-- Colour #330033 code and palette
-- Colour #330066 code and palette
-- Colour #330099 code and palette
-- Colour #3300CC code and palette
-- Colour #3300FF code and palette
-- Colour #333300 code and palette
-- Colour #333333 code and palette
-- Colour #333366 code and palette
-- Colour #333399 code and palette
-- Colour #3333CC code and palette
-- Colour #3333FF code and palette
-- Colour #336600 code and palette
-- Colour #336633 code and palette
-- Colour #336666 code and palette
-- Colour #336699 code and palette
-- Colour #3366CC code and palette
-- Colour #3366FF code and palette
-- Colour #339900 code and palette
-- Colour #339933 code and palette
-- Colour #339966 code and palette
-- Colour #339999 code and palette
-- Colour #3399CC code and palette
-- Colour #3399FF code and palette
-- Colour #33CC00 code and palette
-- Colour #33CC33 code and palette
-- Colour #33CC66 code and palette
-- Colour #33CC99 code and palette
-- Colour #33CCCC code and palette
-- Colour #33CCFF code and palette
-- Colour #33FF00 code and palette
-- Colour #33FF33 code and palette
-- Colour #33FF66 code and palette
-- Colour #33FF99 code and palette
-- Colour #33FFCC code and palette
-- Colour #33FFFF code and palette
-- Colour #660000 code and palette
-- Colour #660033 code and palette
-- Colour #660066 code and palette
-- Colour #660099 code and palette
-- Colour #6600CC code and palette
-- Colour #6600FF code and palette
-- Colour #663300 code and palette
-- Colour #663333 code and palette
-- Colour #663366 code and palette
-- Colour #6633CC code and palette
-- Colour #6633FF code and palette
-- Colour #666600 code and palette
-- Colour #666633 code and palette
-- Colour #666666 code and palette
-- Colour #666699 code and palette
-- Colour #6666CC code and palette
-- Colour #6666FF code and palette
-- Colour #669900 code and palette
-- Colour #669933 code and palette
-- Colour #669966 code and palette
-- Colour #669999 code and palette
-- Colour #6699CC code and palette
-- Colour #6699FF code and palette
-- Colour #66CC00 code and palette
-- Colour #66CC33 code and palette
-- Colour #66CC66 code and palette
-- Colour #66CC99 code and palette
-- Colour #66CCCC code and palette
-- Colour #66CCFF code and palette
-- Colour #66FF00 code and palette
-- Colour #66FF33 code and palette
-- Colour #66FF66 code and palette
-- Colour #66FF99 code and palette
-- Colour #66FFCC code and palette
-- Colour #66FFFF code and palette
-- Colour #990000 code and palette
-- Colour #990033 code and palette
-- Colour #990066 code and palette
-- Colour #990099 code and palette
-- Colour #9900CC code and palette
-- Colour #9900FF code and palette
-- Colour #993300 code and palette
-- Colour #993333 code and palette
-- Colour #993366 code and palette
-- Colour #993399 code and palette
-- Colour #9933CC code and palette
-- Colour #9933FF code and palette
-- Colour #996600 code and palette
-- Colour #996633 code and palette
-- Colour #996666 code and palette
-- Colour #996699 code and palette
-- Colour #9966CC code and palette
-- Colour #9966FF code and palette
-- Colour #999900 code and palette
-- Colour #999933 code and palette
-- Colour #999966 code and palette
-- Colour #999999 code and palette
-- Colour #9999CC code and palette
-- Colour #9999FF code and palette
-- Colour #99CC00 code and palette
-- Colour #99CC33 code and palette
-- Colour #99CC66 code and palette
-- Colour #99CC99 code and palette
-- Colour #99CCCC code and palette
-- Colour #99CCFF code and palette
-- Colour #99FF00 code and palette
-- Colour #99FF33 code and palette
-- Colour #99FF66 code and palette
-- Colour #99FF99 code and palette
-- Colour #99FFCC code and palette
-- Colour #99FFFF code and palette
-- Colour #CC0000 code and palette
-- Colour #CC0033 code and palette
-- Colour #CC0066 code and palette
-- Colour #CC0099 code and palette
-- Colour #CC00CC code and palette
-- Colour #CC00FF code and palette
-- Colour #CC3300 code and palette
-- Colour #CC3333 code and palette
-- Colour #CC3366 code and palette
-- Colour #CC3399 code and palette
-- Colour #CC33CC code and palette
-- Colour #CC33FF code and palette
-- Colour #CC6600 code and palette
-- Colour #CC6633 code and palette
-- Colour #CC6666 code and palette
-- Colour #CC6699 code and palette
-- Colour #CC66CC code and palette
-- Colour #CC66FF code and palette
-- Colour #CC9900 code and palette
-- Colour #CC9933 code and palette
-- Colour #CC9966 code and palette
-- Colour #CC9999 code and palette
-- Colour #CC99CC code and palette
-- Colour #CC99FF code and palette
-- Colour #CCCC00 code and palette
-- Colour #CCCC33 code and palette
-- Colour #CCCC66 code and palette
-- Colour #CCCC99 code and palette
-- Colour #CCCCCC code and palette
-- Colour #CCCCFF code and palette
-- Colour #CCFF00 code and palette
-- Colour #CCFF33 code and palette
-- Colour #CCFF66 code and palette
-- Colour #CCFF99 code and palette
-- Colour #CCFFCC code and palette
-- Colour #CCFFFF code and palette
-- Colour #FF0033 code and palette
-- Colour #FF0066 code and palette
-- Colour #FF0099 code and palette
-- Colour #FF00CC code and palette
-- Colour #FF3300 code and palette
-- Colour #FF3333 code and palette
-- Colour #FF3366 code and palette
-- Colour #FF3399 code and palette
-- Colour #FF33CC code and palette
-- Colour #FF33FF code and palette
-- Colour #FF6600 code and palette
-- Colour #FF6633 code and palette
-- Colour #FF6666 code and palette
-- Colour #FF6699 code and palette
-- Colour #FF66CC code and palette
-- Colour #FF66FF code and palette
-- Colour #FF9900 code and palette
-- Colour #FF9933 code and palette
-- Colour #FF9966 code and palette
-- Colour #FF9999 code and palette
-- Colour #FF99CC code and palette
-- Colour #FF99FF code and palette
-- Colour #FFCC00 code and palette
-- Colour #FFCC33 code and palette
-- Colour #FFCC66 code and palette
-- Colour #FFCC99 code and palette
-- Colour #FFCCCC code and palette
-- Colour #FFCCFF code and palette
-- Colour #FFFF33 code and palette
-- Colour #FFFF66 code and palette
-- Colour #FFFF99 code and palette
-- Colour #FFFFCC code and palette
-
-[↑ Contents](#contents)
 
 <a id="youtube"></a>
 
@@ -52855,126 +52129,767 @@
 
 ---
 
-# ✨ Faith and stars
+# 🎨 Colour and CSS
 
-<a id="hindu"></a>
+<a id="css"></a>
 
-## Hindu tools (16)
+## CSS tools (13)
 
-### Prayer and chanting
+### Looks
 
-- Hanuman Chalisa with meaning
-- Hindu mantras with meaning
-- Mantra jaap counter
-- Om chanting timer
+- Border radius generator
+- Box shadow generator
+- Color contrast checker
+- Color palette generator
+- CSS animation generator
+- CSS triangle generator
+- Gradient generator
 
-### Learn
+### Layout and code
 
-- 16 sanskars
-- Bhagavad Gita chapters
-- Bhagavad Gita verse of the day
-- Hindu gods and their mantras
-- Hindu pilgrimage guide
-- Mahabharata quiz
-- Ramayana quiz
-
-### Dates, puja and names
-
-- Hindu baby name finder
-- Hindu year name finder
-- Puja samagri list
-- Tithi birthday and shraddh finder
-- Vrat food guide
+- CSS grid generator
+- CSS minifier and beautifier
+- CSS specificity calculator
+- CSS unit converter
+- Flexbox playground
+- Fluid type with clamp()
 
 [↑ Contents](#contents)
 
-<a id="islamic"></a>
+<a id="paint"></a>
 
-## Islamic tools (9)
+## Paint and colour (478)
 
-- 99 names of Allah
-- Daily duas
-- Islamic holidays calendar
-- Prayer times
-- Qibla direction
-- Ramadan timetable
-- Salah rakat guide
-- Tasbih counter
-- Zakat calculator
+### Paint canvases
+
+- Paint: Square 1080 × 1080
+- Paint: Instagram portrait 4:5
+- Paint: Phone story 9:16
+- Paint: HD 1280 × 720
+- Paint: Full HD 1920 × 1080
+- Paint: YouTube thumbnail
+- Paint: YouTube channel banner
+- Paint: Facebook cover
+- Paint: X (Twitter) header
+- Paint: LinkedIn banner
+- Paint: Pinterest pin
+- Paint: Twitch banner
+- Paint: Discord banner
+- Paint: A4 portrait at 150 dpi
+- Paint: A4 landscape at 150 dpi
+- Paint: A3 portrait at 150 dpi
+- Paint: Letter portrait at 150 dpi
+- Paint: Postcard 6 × 4 in at 300 dpi
+- Paint: Phone wallpaper
+- Paint: Tablet wallpaper
+- Paint: Desktop 4K wallpaper
+- Paint: Avatar 512 × 512
+- Paint: Sticker 512 × 512 with clear background
+- Paint: Emoji 128 × 128
+- Paint: App icon 1024 × 1024
+- Paint: Kids drawing board
+- Paint: Whiteboard
+- Paint: Signature pad
+
+### Pixel art
+
+- 8 × 8 pixel art maker
+- 12 × 12 pixel art maker
+- 16 × 16 pixel art maker
+- 20 × 20 pixel art maker
+- 24 × 24 pixel art maker
+- 32 × 32 pixel art maker
+- 40 × 40 pixel art maker
+- 48 × 48 pixel art maker
+- 64 × 64 pixel art maker
+
+### Mandala colouring pages
+
+- 6-fold petal mandala colouring page
+- 7-fold petal mandala colouring page
+- 8-fold petal mandala colouring page
+- 9-fold petal mandala colouring page
+- 10-fold petal mandala colouring page
+- 11-fold petal mandala colouring page
+- 12-fold petal mandala colouring page
+- 13-fold petal mandala colouring page
+- 14-fold petal mandala colouring page
+- 15-fold petal mandala colouring page
+- 16-fold petal mandala colouring page
+- 17-fold petal mandala colouring page
+- 18-fold petal mandala colouring page
+- 19-fold petal mandala colouring page
+- 20-fold petal mandala colouring page
+- 21-fold petal mandala colouring page
+- 22-fold petal mandala colouring page
+- 23-fold petal mandala colouring page
+- 24-fold petal mandala colouring page
+- 6-fold star mandala colouring page
+- 7-fold star mandala colouring page
+- 8-fold star mandala colouring page
+- 9-fold star mandala colouring page
+- 10-fold star mandala colouring page
+- 11-fold star mandala colouring page
+- 12-fold star mandala colouring page
+- 13-fold star mandala colouring page
+- 14-fold star mandala colouring page
+- 15-fold star mandala colouring page
+- 16-fold star mandala colouring page
+- 17-fold star mandala colouring page
+- 18-fold star mandala colouring page
+- 19-fold star mandala colouring page
+- 20-fold star mandala colouring page
+- 21-fold star mandala colouring page
+- 22-fold star mandala colouring page
+- 23-fold star mandala colouring page
+- 24-fold star mandala colouring page
+- 6-fold lace mandala colouring page
+- 7-fold lace mandala colouring page
+- 8-fold lace mandala colouring page
+- 9-fold lace mandala colouring page
+- 10-fold lace mandala colouring page
+- 11-fold lace mandala colouring page
+- 12-fold lace mandala colouring page
+- 13-fold lace mandala colouring page
+- 14-fold lace mandala colouring page
+- 15-fold lace mandala colouring page
+- 16-fold lace mandala colouring page
+- 17-fold lace mandala colouring page
+- 18-fold lace mandala colouring page
+- 19-fold lace mandala colouring page
+- 20-fold lace mandala colouring page
+- 21-fold lace mandala colouring page
+- 22-fold lace mandala colouring page
+- 23-fold lace mandala colouring page
+- 24-fold lace mandala colouring page
+- 6-fold sunburst mandala colouring page
+- 7-fold sunburst mandala colouring page
+- 8-fold sunburst mandala colouring page
+- 9-fold sunburst mandala colouring page
+- 10-fold sunburst mandala colouring page
+- 11-fold sunburst mandala colouring page
+- 12-fold sunburst mandala colouring page
+- 13-fold sunburst mandala colouring page
+- 14-fold sunburst mandala colouring page
+- 15-fold sunburst mandala colouring page
+- 16-fold sunburst mandala colouring page
+- 17-fold sunburst mandala colouring page
+- 18-fold sunburst mandala colouring page
+- 19-fold sunburst mandala colouring page
+- 20-fold sunburst mandala colouring page
+- 21-fold sunburst mandala colouring page
+- 22-fold sunburst mandala colouring page
+- 23-fold sunburst mandala colouring page
+- 24-fold sunburst mandala colouring page
+- 6-fold lotus mandala colouring page
+- 7-fold lotus mandala colouring page
+- 8-fold lotus mandala colouring page
+- 9-fold lotus mandala colouring page
+- 10-fold lotus mandala colouring page
+- 11-fold lotus mandala colouring page
+- 12-fold lotus mandala colouring page
+- 13-fold lotus mandala colouring page
+- 14-fold lotus mandala colouring page
+- 15-fold lotus mandala colouring page
+- 16-fold lotus mandala colouring page
+- 17-fold lotus mandala colouring page
+- 18-fold lotus mandala colouring page
+- 19-fold lotus mandala colouring page
+- 20-fold lotus mandala colouring page
+- 21-fold lotus mandala colouring page
+- 22-fold lotus mandala colouring page
+- 23-fold lotus mandala colouring page
+- 24-fold lotus mandala colouring page
+
+### Named colours
+
+- Alice Blue colour code
+- Antique White colour code
+- Aqua colour code
+- Aquamarine colour code
+- Azure colour code
+- Beige colour code
+- Bisque colour code
+- Black colour code
+- Blanched Almond colour code
+- Blue colour code
+- Blue Violet colour code
+- Brown colour code
+- Burly Wood colour code
+- Cadet Blue colour code
+- Chartreuse colour code
+- Chocolate colour code
+- Coral colour code
+- Cornflower Blue colour code
+- Cornsilk colour code
+- Crimson colour code
+- Dark Blue colour code
+- Dark Cyan colour code
+- Dark Goldenrod colour code
+- Dark Gray colour code
+- Dark Green colour code
+- Dark Khaki colour code
+- Dark Magenta colour code
+- Dark Olive Green colour code
+- Dark Orange colour code
+- Dark Orchid colour code
+- Dark Red colour code
+- Dark Salmon colour code
+- Dark Sea Green colour code
+- Dark Slate Blue colour code
+- Dark Slate Gray colour code
+- Dark Turquoise colour code
+- Dark Violet colour code
+- Deep Pink colour code
+- Deep Sky Blue colour code
+- Dim Gray colour code
+- Dodger Blue colour code
+- Fire Brick colour code
+- Floral White colour code
+- Forest Green colour code
+- Fuchsia colour code
+- Gainsboro colour code
+- Ghost White colour code
+- Gold colour code
+- Goldenrod colour code
+- Gray colour code
+- Green colour code
+- Green Yellow colour code
+- Honeydew colour code
+- Hot Pink colour code
+- Indian Red colour code
+- Indigo colour code
+- Ivory colour code
+- Khaki colour code
+- Lavender colour code
+- Lavender Blush colour code
+- Lawn Green colour code
+- Lemon Chiffon colour code
+- Light Blue colour code
+- Light Coral colour code
+- Light Cyan colour code
+- Light Goldenrod Yellow colour code
+- Light Gray colour code
+- Light Green colour code
+- Light Pink colour code
+- Light Salmon colour code
+- Light Sea Green colour code
+- Light Sky Blue colour code
+- Light Slate Gray colour code
+- Light Steel Blue colour code
+- Light Yellow colour code
+- Lime colour code
+- Lime Green colour code
+- Linen colour code
+- Maroon colour code
+- Medium Aquamarine colour code
+- Medium Blue colour code
+- Medium Orchid colour code
+- Medium Purple colour code
+- Medium Sea Green colour code
+- Medium Slate Blue colour code
+- Medium Spring Green colour code
+- Medium Turquoise colour code
+- Medium Violet Red colour code
+- Midnight Blue colour code
+- Mint Cream colour code
+- Misty Rose colour code
+- Moccasin colour code
+- Navajo White colour code
+- Navy colour code
+- Old Lace colour code
+- Olive colour code
+- Olive Drab colour code
+- Orange colour code
+- Orange Red colour code
+- Orchid colour code
+- Pale Goldenrod colour code
+- Pale Green colour code
+- Pale Turquoise colour code
+- Pale Violet Red colour code
+- Papaya Whip colour code
+- Peach Puff colour code
+- Peru colour code
+- Pink colour code
+- Plum colour code
+- Powder Blue colour code
+- Purple colour code
+- Rebecca Purple colour code
+- Red colour code
+- Rosy Brown colour code
+- Royal Blue colour code
+- Saddle Brown colour code
+- Salmon colour code
+- Sandy Brown colour code
+- Sea Green colour code
+- Seashell colour code
+- Sienna colour code
+- Silver colour code
+- Sky Blue colour code
+- Slate Blue colour code
+- Slate Gray colour code
+- Snow colour code
+- Spring Green colour code
+- Steel Blue colour code
+- Tan colour code
+- Teal colour code
+- Thistle colour code
+- Tomato colour code
+- Turquoise colour code
+- Violet colour code
+- Wheat colour code
+- White colour code
+- White Smoke colour code
+- Yellow colour code
+- Yellow Green colour code
+
+### Web-safe colours
+
+- Colour #000033 code and palette
+- Colour #000066 code and palette
+- Colour #000099 code and palette
+- Colour #0000CC code and palette
+- Colour #003300 code and palette
+- Colour #003333 code and palette
+- Colour #003366 code and palette
+- Colour #003399 code and palette
+- Colour #0033CC code and palette
+- Colour #0033FF code and palette
+- Colour #006600 code and palette
+- Colour #006633 code and palette
+- Colour #006666 code and palette
+- Colour #006699 code and palette
+- Colour #0066CC code and palette
+- Colour #0066FF code and palette
+- Colour #009900 code and palette
+- Colour #009933 code and palette
+- Colour #009966 code and palette
+- Colour #009999 code and palette
+- Colour #0099CC code and palette
+- Colour #0099FF code and palette
+- Colour #00CC00 code and palette
+- Colour #00CC33 code and palette
+- Colour #00CC66 code and palette
+- Colour #00CC99 code and palette
+- Colour #00CCCC code and palette
+- Colour #00CCFF code and palette
+- Colour #00FF33 code and palette
+- Colour #00FF66 code and palette
+- Colour #00FF99 code and palette
+- Colour #00FFCC code and palette
+- Colour #330000 code and palette
+- Colour #330033 code and palette
+- Colour #330066 code and palette
+- Colour #330099 code and palette
+- Colour #3300CC code and palette
+- Colour #3300FF code and palette
+- Colour #333300 code and palette
+- Colour #333333 code and palette
+- Colour #333366 code and palette
+- Colour #333399 code and palette
+- Colour #3333CC code and palette
+- Colour #3333FF code and palette
+- Colour #336600 code and palette
+- Colour #336633 code and palette
+- Colour #336666 code and palette
+- Colour #336699 code and palette
+- Colour #3366CC code and palette
+- Colour #3366FF code and palette
+- Colour #339900 code and palette
+- Colour #339933 code and palette
+- Colour #339966 code and palette
+- Colour #339999 code and palette
+- Colour #3399CC code and palette
+- Colour #3399FF code and palette
+- Colour #33CC00 code and palette
+- Colour #33CC33 code and palette
+- Colour #33CC66 code and palette
+- Colour #33CC99 code and palette
+- Colour #33CCCC code and palette
+- Colour #33CCFF code and palette
+- Colour #33FF00 code and palette
+- Colour #33FF33 code and palette
+- Colour #33FF66 code and palette
+- Colour #33FF99 code and palette
+- Colour #33FFCC code and palette
+- Colour #33FFFF code and palette
+- Colour #660000 code and palette
+- Colour #660033 code and palette
+- Colour #660066 code and palette
+- Colour #660099 code and palette
+- Colour #6600CC code and palette
+- Colour #6600FF code and palette
+- Colour #663300 code and palette
+- Colour #663333 code and palette
+- Colour #663366 code and palette
+- Colour #6633CC code and palette
+- Colour #6633FF code and palette
+- Colour #666600 code and palette
+- Colour #666633 code and palette
+- Colour #666666 code and palette
+- Colour #666699 code and palette
+- Colour #6666CC code and palette
+- Colour #6666FF code and palette
+- Colour #669900 code and palette
+- Colour #669933 code and palette
+- Colour #669966 code and palette
+- Colour #669999 code and palette
+- Colour #6699CC code and palette
+- Colour #6699FF code and palette
+- Colour #66CC00 code and palette
+- Colour #66CC33 code and palette
+- Colour #66CC66 code and palette
+- Colour #66CC99 code and palette
+- Colour #66CCCC code and palette
+- Colour #66CCFF code and palette
+- Colour #66FF00 code and palette
+- Colour #66FF33 code and palette
+- Colour #66FF66 code and palette
+- Colour #66FF99 code and palette
+- Colour #66FFCC code and palette
+- Colour #66FFFF code and palette
+- Colour #990000 code and palette
+- Colour #990033 code and palette
+- Colour #990066 code and palette
+- Colour #990099 code and palette
+- Colour #9900CC code and palette
+- Colour #9900FF code and palette
+- Colour #993300 code and palette
+- Colour #993333 code and palette
+- Colour #993366 code and palette
+- Colour #993399 code and palette
+- Colour #9933CC code and palette
+- Colour #9933FF code and palette
+- Colour #996600 code and palette
+- Colour #996633 code and palette
+- Colour #996666 code and palette
+- Colour #996699 code and palette
+- Colour #9966CC code and palette
+- Colour #9966FF code and palette
+- Colour #999900 code and palette
+- Colour #999933 code and palette
+- Colour #999966 code and palette
+- Colour #999999 code and palette
+- Colour #9999CC code and palette
+- Colour #9999FF code and palette
+- Colour #99CC00 code and palette
+- Colour #99CC33 code and palette
+- Colour #99CC66 code and palette
+- Colour #99CC99 code and palette
+- Colour #99CCCC code and palette
+- Colour #99CCFF code and palette
+- Colour #99FF00 code and palette
+- Colour #99FF33 code and palette
+- Colour #99FF66 code and palette
+- Colour #99FF99 code and palette
+- Colour #99FFCC code and palette
+- Colour #99FFFF code and palette
+- Colour #CC0000 code and palette
+- Colour #CC0033 code and palette
+- Colour #CC0066 code and palette
+- Colour #CC0099 code and palette
+- Colour #CC00CC code and palette
+- Colour #CC00FF code and palette
+- Colour #CC3300 code and palette
+- Colour #CC3333 code and palette
+- Colour #CC3366 code and palette
+- Colour #CC3399 code and palette
+- Colour #CC33CC code and palette
+- Colour #CC33FF code and palette
+- Colour #CC6600 code and palette
+- Colour #CC6633 code and palette
+- Colour #CC6666 code and palette
+- Colour #CC6699 code and palette
+- Colour #CC66CC code and palette
+- Colour #CC66FF code and palette
+- Colour #CC9900 code and palette
+- Colour #CC9933 code and palette
+- Colour #CC9966 code and palette
+- Colour #CC9999 code and palette
+- Colour #CC99CC code and palette
+- Colour #CC99FF code and palette
+- Colour #CCCC00 code and palette
+- Colour #CCCC33 code and palette
+- Colour #CCCC66 code and palette
+- Colour #CCCC99 code and palette
+- Colour #CCCCCC code and palette
+- Colour #CCCCFF code and palette
+- Colour #CCFF00 code and palette
+- Colour #CCFF33 code and palette
+- Colour #CCFF66 code and palette
+- Colour #CCFF99 code and palette
+- Colour #CCFFCC code and palette
+- Colour #CCFFFF code and palette
+- Colour #FF0033 code and palette
+- Colour #FF0066 code and palette
+- Colour #FF0099 code and palette
+- Colour #FF00CC code and palette
+- Colour #FF3300 code and palette
+- Colour #FF3333 code and palette
+- Colour #FF3366 code and palette
+- Colour #FF3399 code and palette
+- Colour #FF33CC code and palette
+- Colour #FF33FF code and palette
+- Colour #FF6600 code and palette
+- Colour #FF6633 code and palette
+- Colour #FF6666 code and palette
+- Colour #FF6699 code and palette
+- Colour #FF66CC code and palette
+- Colour #FF66FF code and palette
+- Colour #FF9900 code and palette
+- Colour #FF9933 code and palette
+- Colour #FF9966 code and palette
+- Colour #FF9999 code and palette
+- Colour #FF99CC code and palette
+- Colour #FF99FF code and palette
+- Colour #FFCC00 code and palette
+- Colour #FFCC33 code and palette
+- Colour #FFCC66 code and palette
+- Colour #FFCC99 code and palette
+- Colour #FFCCCC code and palette
+- Colour #FFCCFF code and palette
+- Colour #FFFF33 code and palette
+- Colour #FFFF66 code and palette
+- Colour #FFFF99 code and palette
+- Colour #FFFFCC code and palette
 
 [↑ Contents](#contents)
 
-<a id="religions"></a>
+---
 
-## Other religions (27)
+# ✦ Symbols and screens
 
-### All faiths
+<a id="characters"></a>
 
-- Place of worship etiquette
-- Prayer journal
-- Religious greetings guide
-- World religions quiz
-- World religious holidays calendar
+## Characters and symbols (125)
 
-### Christian
-
-- Bible quiz
-- Bible reading plan generator
-- Bible verse of the day
-- Books of the Bible
-- Christian holy days calendar
-- Rosary guide
-
-### Sikh
-
-- Mool Mantar meaning
-- Nanakshahi calendar converter
-- Sikh Gurus guide
-- Waheguru simran counter
-
-### Jain
-
-- 24 Tirthankaras and symbols
-- Jain calendar
-- Navkar mantra counter
-- Pachkhan times
-
-### Buddhist
-
-- Buddhist holy days calendar
-- Buddhist mala counter
-- Meditation bell timer
-- Noble Eightfold Path guide
-
-### Jewish
-
-- Hebrew date converter
-- Jewish holidays calendar
-- Shabbat times
-- Yahrzeit and Hebrew birthday calculator
+- Copyright sign (©) symbol
+- Registered trade mark (®) symbol
+- Trade mark (™) symbol
+- Service mark (℠) symbol
+- Euro sign (€) symbol
+- Pound sign (£) symbol
+- Yen sign (¥) symbol
+- Indian rupee sign (₹) symbol
+- Cent sign (¢) symbol
+- Russian ruble sign (₽) symbol
+- Won sign (₩) symbol
+- Turkish lira sign (₺) symbol
+- Peso sign (₱) symbol
+- Baht sign (฿) symbol
+- Currency sign (¤) symbol
+- Degree sign (°) symbol
+- Plus-minus sign (±) symbol
+- Multiplication sign (×) symbol
+- Division sign (÷) symbol
+- Almost equal to (≈) symbol
+- Not equal to (≠) symbol
+- Less than or equal to (≤) symbol
+- Greater than or equal to (≥) symbol
+- Infinity (∞) symbol
+- Square root (√) symbol
+- Sum (∑) symbol
+- Product (∏) symbol
+- Integral (∫) symbol
+- Partial differential (∂) symbol
+- Pi (π) symbol
+- Micro sign (µ) symbol
+- Ohm sign (Ω) symbol
+- Angstrom (Å) symbol
+- Per mille (‰) symbol
+- Prime (′) symbol
+- Double prime (″) symbol
+- Em dash (—) symbol
+- En dash (–) symbol
+- Hyphen (‐) symbol
+- Ellipsis (…) symbol
+- Bullet (•) symbol
+- Middle dot (·) symbol
+- Dagger (†) symbol
+- Double dagger (‡) symbol
+- Section sign (§) symbol
+- Pilcrow (¶) symbol
+- Left guillemet («) symbol
+- Right guillemet (») symbol
+- Left double quote (“) symbol
+- Right double quote (”) symbol
+- Left single quote (‘) symbol
+- Right single quote (’) symbol
+- Inverted exclamation (¡) symbol
+- Inverted question mark (¿) symbol
+- Left arrow (←) symbol
+- Right arrow (→) symbol
+- Up arrow (↑) symbol
+- Down arrow (↓) symbol
+- Left right arrow (↔) symbol
+- Double right arrow (⇒) symbol
+- Black star (★) symbol
+- White star (☆) symbol
+- Heart (♥) symbol
+- Diamond (♦) symbol
+- Club (♣) symbol
+- Spade (♠) symbol
+- Eighth note (♪) symbol
+- Beamed notes (♫) symbol
+- Sun (☀) symbol
+- Cloud (☁) symbol
+- Umbrella (☂) symbol
+- Snowman (☃) symbol
+- Check mark (✓) symbol
+- Heavy check mark (✔) symbol
+- Ballot X (✗) symbol
+- Heavy ballot X (✘) symbol
+- Pencil (✎) symbol
+- Envelope (✉) symbol
+- Telephone (☎) symbol
+- Command key (⌘) symbol
+- Option key (⌥) symbol
+- Shift key (⇧) symbol
+- Delete key (⌫) symbol
+- Space (␣) symbol
+- Not sign (¬) symbol
+- Broken bar (¦) symbol
+- Sharp s (ß) symbol
+- Ash (æ) symbol
+- O with stroke (ø) symbol
+- A with ring (å) symbol
+- N with tilde (ñ) symbol
+- C with cedilla (ç) symbol
+- U with diaeresis (ü) symbol
+- E with acute (é) symbol
+- E with grave (è) symbol
+- E with circumflex (ê) symbol
+- Greek alpha with tonos (ά) symbol
+- Greek alpha (α) symbol
+- Greek beta (β) symbol
+- Greek gamma (γ) symbol
+- Greek delta (δ) symbol
+- Greek theta (θ) symbol
+- Greek lambda (λ) symbol
+- Greek sigma (σ) symbol
+- Greek tau (τ) symbol
+- Greek phi (φ) symbol
+- Greek omega (ω) symbol
+- Greek capital delta (Δ) symbol
+- Greek capital sigma (Σ) symbol
+- Greek capital phi (Φ) symbol
+- Greek capital psi (Ψ) symbol
+- One half (½) symbol
+- One quarter (¼) symbol
+- Three quarters (¾) symbol
+- One third (⅓) symbol
+- Two thirds (⅔) symbol
+- One eighth (⅛) symbol
+- Superscript two (²) symbol
+- Superscript three (³) symbol
+- Superscript one (¹) symbol
+- Feminine ordinal (ª) symbol
+- Masculine ordinal (º) symbol
+- Numero sign (№) symbol
+- Degree Celsius (℃) symbol
+- Degree Fahrenheit (℉) symbol
 
 [↑ Contents](#contents)
 
-<a id="calendars"></a>
+<a id="screen-sizes"></a>
 
-## Calendars (9)
+## Screens and resolutions (81)
 
-### Calendars
+### Resolutions
 
-- Calendar converter
-- Hijri (Islamic) calendar
-- Hindu calendar and festivals
+- QVGA resolution (320 × 240)
+- HVGA resolution (480 × 320)
+- VGA resolution (640 × 480)
+- WVGA resolution (800 × 480)
+- SVGA resolution (800 × 600)
+- qHD (quarter Full HD) resolution (960 × 540)
+- XGA resolution (1024 × 768)
+- WXGA resolution (1280 × 800)
+- HD resolution (1280 × 720)
+- SXGA resolution (1280 × 1024)
+- HD+ resolution (1600 × 900)
+- UXGA resolution (1600 × 1200)
+- WSXGA+ resolution (1680 × 1050)
+- Full HD resolution (1920 × 1080)
+- WUXGA resolution (1920 × 1200)
+- QWXGA resolution (2048 × 1152)
+- QHD resolution (2560 × 1440)
+- WQXGA resolution (2560 × 1600)
+- UWFHD resolution (2560 × 1080)
+- QHD+ resolution (3200 × 1800)
+- 4K UHD resolution (3840 × 2160)
+- UWQHD resolution (3440 × 1440)
+- DCI 4K resolution (4096 × 2160)
+- 5K resolution (5120 × 2880)
+- Dual UHD resolution (5120 × 1440)
+- 6K resolution (6144 × 3456)
+- 8K UHD resolution (7680 × 4320)
+- iPhone 15 Pro resolution (1179 × 2556)
+- iPad Pro 12.9 resolution (2048 × 2732)
+- Steam Deck resolution (1280 × 800)
+- Nintendo Switch resolution (1280 × 720)
 
-### Days and countdowns
+### Pixel density
 
-- Age difference calculator
-- Date calculator
-- Days until birthday calculator
-- Event countdown calculator
-- Leap year checker
-- Travel time calculator
+- 5 inch screen: pixels per inch
+- 5.5 inch screen: pixels per inch
+- 6 inch screen: pixels per inch
+- 6.1 inch screen: pixels per inch
+- 6.7 inch screen: pixels per inch
+- 7 inch screen: pixels per inch
+- 8 inch screen: pixels per inch
+- 9.7 inch screen: pixels per inch
+- 10.1 inch screen: pixels per inch
+- 11 inch screen: pixels per inch
+- 12.9 inch screen: pixels per inch
+- 13.3 inch screen: pixels per inch
+- 14 inch screen: pixels per inch
+- 15.6 inch screen: pixels per inch
+- 16 inch screen: pixels per inch
+- 17.3 inch screen: pixels per inch
+- 21.5 inch screen: pixels per inch
+- 24 inch screen: pixels per inch
+- 27 inch screen: pixels per inch
+- 32 inch screen: pixels per inch
+- 34 inch screen: pixels per inch
+- 43 inch screen: pixels per inch
+- 55 inch screen: pixels per inch
+- 65 inch screen: pixels per inch
+- 75 inch screen: pixels per inch
+
+### Width and height
+
+- 5 inch screen size in cm
+- 5.5 inch screen size in cm
+- 6 inch screen size in cm
+- 6.1 inch screen size in cm
+- 6.7 inch screen size in cm
+- 7 inch screen size in cm
+- 8 inch screen size in cm
+- 9.7 inch screen size in cm
+- 10.1 inch screen size in cm
+- 11 inch screen size in cm
+- 12.9 inch screen size in cm
+- 13.3 inch screen size in cm
+- 14 inch screen size in cm
+- 15.6 inch screen size in cm
+- 16 inch screen size in cm
+- 17.3 inch screen size in cm
+- 21.5 inch screen size in cm
+- 24 inch screen size in cm
+- 27 inch screen size in cm
+- 32 inch screen size in cm
+- 34 inch screen size in cm
+- 43 inch screen size in cm
+- 55 inch screen size in cm
+- 65 inch screen size in cm
+- 75 inch screen size in cm
 
 [↑ Contents](#contents)
+
+---
+
+# ☸ Today
 
 <a id="panchang"></a>
 
@@ -53032,6 +52947,48 @@
 - Planetary transits 2027
 
 [↑ Contents](#contents)
+
+<a id="prayer-times-cities"></a>
+
+## Prayer times by city (31)
+
+- Prayer times in New Delhi
+- Prayer times in Mumbai
+- Prayer times in Kolkata
+- Prayer times in Chennai
+- Prayer times in Bengaluru
+- Prayer times in Hyderabad
+- Prayer times in Ahmedabad
+- Prayer times in Pune
+- Prayer times in Jaipur
+- Prayer times in Lucknow
+- Prayer times in Bhopal
+- Prayer times in Jabalpur
+- Prayer times in Varanasi
+- Prayer times in Patna
+- Prayer times in Kathmandu
+- Prayer times in Dhaka
+- Prayer times in Karachi
+- Prayer times in Dubai
+- Prayer times in Singapore
+- Prayer times in London
+- Prayer times in New York
+- Prayer times in Toronto
+- Prayer times in Sydney
+- Prayer times in Riyadh
+- Prayer times in Makkah
+- Prayer times in Madinah
+- Prayer times in Cairo
+- Prayer times in Istanbul
+- Prayer times in Lahore
+- Prayer times in Jakarta
+- Prayer times in Kuala Lumpur
+
+[↑ Contents](#contents)
+
+---
+
+# ✶ Birth chart
 
 <a id="astrology"></a>
 
@@ -53716,6 +53673,10 @@
 
 [↑ Contents](#contents)
 
+---
+
+# 🔮 Readings
+
 <a id="tarot"></a>
 
 ## Tarot (121)
@@ -54019,6 +53980,323 @@
 - Gem certificate reader
 - Gemstone price calculator
 - Gemstone ring metal weight
+
+[↑ Contents](#contents)
+
+<a id="rudraksha"></a>
+
+## Rudraksha (21)
+
+- 1 mukhi rudraksha
+- 2 mukhi rudraksha
+- 3 mukhi rudraksha
+- 4 mukhi rudraksha
+- 5 mukhi rudraksha
+- 6 mukhi rudraksha
+- 7 mukhi rudraksha
+- 8 mukhi rudraksha
+- 9 mukhi rudraksha
+- 10 mukhi rudraksha
+- 11 mukhi rudraksha
+- 12 mukhi rudraksha
+- 13 mukhi rudraksha
+- 14 mukhi rudraksha
+- 15 mukhi rudraksha
+- 16 mukhi rudraksha
+- 17 mukhi rudraksha
+- 18 mukhi rudraksha
+- 19 mukhi rudraksha
+- 20 mukhi rudraksha
+- 21 mukhi rudraksha
+
+[↑ Contents](#contents)
+
+---
+
+# 🪔 Faith and festivals
+
+<a id="hindu"></a>
+
+## Hindu tools (16)
+
+### Prayer and chanting
+
+- Hanuman Chalisa with meaning
+- Hindu mantras with meaning
+- Mantra jaap counter
+- Om chanting timer
+
+### Learn
+
+- 16 sanskars
+- Bhagavad Gita chapters
+- Bhagavad Gita verse of the day
+- Hindu gods and their mantras
+- Hindu pilgrimage guide
+- Mahabharata quiz
+- Ramayana quiz
+
+### Dates, puja and names
+
+- Hindu baby name finder
+- Hindu year name finder
+- Puja samagri list
+- Tithi birthday and shraddh finder
+- Vrat food guide
+
+[↑ Contents](#contents)
+
+<a id="islamic"></a>
+
+## Islamic tools (9)
+
+- 99 names of Allah
+- Daily duas
+- Islamic holidays calendar
+- Prayer times
+- Qibla direction
+- Ramadan timetable
+- Salah rakat guide
+- Tasbih counter
+- Zakat calculator
+
+[↑ Contents](#contents)
+
+<a id="religions"></a>
+
+## Other religions (27)
+
+### All faiths
+
+- Place of worship etiquette
+- Prayer journal
+- Religious greetings guide
+- World religions quiz
+- World religious holidays calendar
+
+### Christian
+
+- Bible quiz
+- Bible reading plan generator
+- Bible verse of the day
+- Books of the Bible
+- Christian holy days calendar
+- Rosary guide
+
+### Sikh
+
+- Mool Mantar meaning
+- Nanakshahi calendar converter
+- Sikh Gurus guide
+- Waheguru simran counter
+
+### Jain
+
+- 24 Tirthankaras and symbols
+- Jain calendar
+- Navkar mantra counter
+- Pachkhan times
+
+### Buddhist
+
+- Buddhist holy days calendar
+- Buddhist mala counter
+- Meditation bell timer
+- Noble Eightfold Path guide
+
+### Jewish
+
+- Hebrew date converter
+- Jewish holidays calendar
+- Shabbat times
+- Yahrzeit and Hebrew birthday calculator
+
+[↑ Contents](#contents)
+
+<a id="calendars"></a>
+
+## Calendars (9)
+
+### Calendars
+
+- Calendar converter
+- Hijri (Islamic) calendar
+- Hindu calendar and festivals
+
+### Days and countdowns
+
+- Age difference calculator
+- Date calculator
+- Days until birthday calculator
+- Event countdown calculator
+- Leap year checker
+- Travel time calculator
+
+[↑ Contents](#contents)
+
+<a id="faith-calendars"></a>
+
+## Festival calendars (136)
+
+### Hindu festivals
+
+- Hindu festivals in 2024
+- Hindu festivals in 2025
+- Hindu festivals in 2026
+- Hindu festivals in 2027
+- Hindu festivals in 2028
+- Hindu festivals in 2029
+- Hindu festivals in 2030
+- Hindu festivals in 2031
+- Hindu festivals in 2032
+- Hindu festivals in 2033
+- Hindu festivals in 2034
+- Hindu festivals in 2035
+- Hindu festivals in 2036
+- Hindu festivals in 2037
+- Hindu festivals in 2038
+- Hindu festivals in 2039
+- Hindu festivals in 2040
+
+### Muslim festivals
+
+- Muslim festivals in 2024
+- Muslim festivals in 2025
+- Muslim festivals in 2026
+- Muslim festivals in 2027
+- Muslim festivals in 2028
+- Muslim festivals in 2029
+- Muslim festivals in 2030
+- Muslim festivals in 2031
+- Muslim festivals in 2032
+- Muslim festivals in 2033
+- Muslim festivals in 2034
+- Muslim festivals in 2035
+- Muslim festivals in 2036
+- Muslim festivals in 2037
+- Muslim festivals in 2038
+- Muslim festivals in 2039
+- Muslim festivals in 2040
+
+### Christian festivals
+
+- Christian festivals in 2024
+- Christian festivals in 2025
+- Christian festivals in 2026
+- Christian festivals in 2027
+- Christian festivals in 2028
+- Christian festivals in 2029
+- Christian festivals in 2030
+- Christian festivals in 2031
+- Christian festivals in 2032
+- Christian festivals in 2033
+- Christian festivals in 2034
+- Christian festivals in 2035
+- Christian festivals in 2036
+- Christian festivals in 2037
+- Christian festivals in 2038
+- Christian festivals in 2039
+- Christian festivals in 2040
+
+### Sikh festivals
+
+- Sikh festivals in 2024
+- Sikh festivals in 2025
+- Sikh festivals in 2026
+- Sikh festivals in 2027
+- Sikh festivals in 2028
+- Sikh festivals in 2029
+- Sikh festivals in 2030
+- Sikh festivals in 2031
+- Sikh festivals in 2032
+- Sikh festivals in 2033
+- Sikh festivals in 2034
+- Sikh festivals in 2035
+- Sikh festivals in 2036
+- Sikh festivals in 2037
+- Sikh festivals in 2038
+- Sikh festivals in 2039
+- Sikh festivals in 2040
+
+### Jewish festivals
+
+- Jewish festivals in 2024
+- Jewish festivals in 2025
+- Jewish festivals in 2026
+- Jewish festivals in 2027
+- Jewish festivals in 2028
+- Jewish festivals in 2029
+- Jewish festivals in 2030
+- Jewish festivals in 2031
+- Jewish festivals in 2032
+- Jewish festivals in 2033
+- Jewish festivals in 2034
+- Jewish festivals in 2035
+- Jewish festivals in 2036
+- Jewish festivals in 2037
+- Jewish festivals in 2038
+- Jewish festivals in 2039
+- Jewish festivals in 2040
+
+### Jain festivals
+
+- Jain festivals in 2024
+- Jain festivals in 2025
+- Jain festivals in 2026
+- Jain festivals in 2027
+- Jain festivals in 2028
+- Jain festivals in 2029
+- Jain festivals in 2030
+- Jain festivals in 2031
+- Jain festivals in 2032
+- Jain festivals in 2033
+- Jain festivals in 2034
+- Jain festivals in 2035
+- Jain festivals in 2036
+- Jain festivals in 2037
+- Jain festivals in 2038
+- Jain festivals in 2039
+- Jain festivals in 2040
+
+### Buddhist festivals
+
+- Buddhist festivals in 2024
+- Buddhist festivals in 2025
+- Buddhist festivals in 2026
+- Buddhist festivals in 2027
+- Buddhist festivals in 2028
+- Buddhist festivals in 2029
+- Buddhist festivals in 2030
+- Buddhist festivals in 2031
+- Buddhist festivals in 2032
+- Buddhist festivals in 2033
+- Buddhist festivals in 2034
+- Buddhist festivals in 2035
+- Buddhist festivals in 2036
+- Buddhist festivals in 2037
+- Buddhist festivals in 2038
+- Buddhist festivals in 2039
+- Buddhist festivals in 2040
+
+### Parsi and Baha'i festivals
+
+- Parsi and Baha'i festivals in 2024
+- Parsi and Baha'i festivals in 2025
+- Parsi and Baha'i festivals in 2026
+- Parsi and Baha'i festivals in 2027
+- Parsi and Baha'i festivals in 2028
+- Parsi and Baha'i festivals in 2029
+- Parsi and Baha'i festivals in 2030
+- Parsi and Baha'i festivals in 2031
+- Parsi and Baha'i festivals in 2032
+- Parsi and Baha'i festivals in 2033
+- Parsi and Baha'i festivals in 2034
+- Parsi and Baha'i festivals in 2035
+- Parsi and Baha'i festivals in 2036
+- Parsi and Baha'i festivals in 2037
+- Parsi and Baha'i festivals in 2038
+- Parsi and Baha'i festivals in 2039
+- Parsi and Baha'i festivals in 2040
 
 [↑ Contents](#contents)
 
@@ -54861,237 +55139,5 @@
 - Parsi New Year 2033 date
 - Navroz 2034 date
 - Parsi New Year 2034 date
-
-[↑ Contents](#contents)
-
-<a id="faith-calendars"></a>
-
-## Festival calendars (136)
-
-### Hindu festivals
-
-- Hindu festivals in 2024
-- Hindu festivals in 2025
-- Hindu festivals in 2026
-- Hindu festivals in 2027
-- Hindu festivals in 2028
-- Hindu festivals in 2029
-- Hindu festivals in 2030
-- Hindu festivals in 2031
-- Hindu festivals in 2032
-- Hindu festivals in 2033
-- Hindu festivals in 2034
-- Hindu festivals in 2035
-- Hindu festivals in 2036
-- Hindu festivals in 2037
-- Hindu festivals in 2038
-- Hindu festivals in 2039
-- Hindu festivals in 2040
-
-### Muslim festivals
-
-- Muslim festivals in 2024
-- Muslim festivals in 2025
-- Muslim festivals in 2026
-- Muslim festivals in 2027
-- Muslim festivals in 2028
-- Muslim festivals in 2029
-- Muslim festivals in 2030
-- Muslim festivals in 2031
-- Muslim festivals in 2032
-- Muslim festivals in 2033
-- Muslim festivals in 2034
-- Muslim festivals in 2035
-- Muslim festivals in 2036
-- Muslim festivals in 2037
-- Muslim festivals in 2038
-- Muslim festivals in 2039
-- Muslim festivals in 2040
-
-### Christian festivals
-
-- Christian festivals in 2024
-- Christian festivals in 2025
-- Christian festivals in 2026
-- Christian festivals in 2027
-- Christian festivals in 2028
-- Christian festivals in 2029
-- Christian festivals in 2030
-- Christian festivals in 2031
-- Christian festivals in 2032
-- Christian festivals in 2033
-- Christian festivals in 2034
-- Christian festivals in 2035
-- Christian festivals in 2036
-- Christian festivals in 2037
-- Christian festivals in 2038
-- Christian festivals in 2039
-- Christian festivals in 2040
-
-### Sikh festivals
-
-- Sikh festivals in 2024
-- Sikh festivals in 2025
-- Sikh festivals in 2026
-- Sikh festivals in 2027
-- Sikh festivals in 2028
-- Sikh festivals in 2029
-- Sikh festivals in 2030
-- Sikh festivals in 2031
-- Sikh festivals in 2032
-- Sikh festivals in 2033
-- Sikh festivals in 2034
-- Sikh festivals in 2035
-- Sikh festivals in 2036
-- Sikh festivals in 2037
-- Sikh festivals in 2038
-- Sikh festivals in 2039
-- Sikh festivals in 2040
-
-### Jewish festivals
-
-- Jewish festivals in 2024
-- Jewish festivals in 2025
-- Jewish festivals in 2026
-- Jewish festivals in 2027
-- Jewish festivals in 2028
-- Jewish festivals in 2029
-- Jewish festivals in 2030
-- Jewish festivals in 2031
-- Jewish festivals in 2032
-- Jewish festivals in 2033
-- Jewish festivals in 2034
-- Jewish festivals in 2035
-- Jewish festivals in 2036
-- Jewish festivals in 2037
-- Jewish festivals in 2038
-- Jewish festivals in 2039
-- Jewish festivals in 2040
-
-### Jain festivals
-
-- Jain festivals in 2024
-- Jain festivals in 2025
-- Jain festivals in 2026
-- Jain festivals in 2027
-- Jain festivals in 2028
-- Jain festivals in 2029
-- Jain festivals in 2030
-- Jain festivals in 2031
-- Jain festivals in 2032
-- Jain festivals in 2033
-- Jain festivals in 2034
-- Jain festivals in 2035
-- Jain festivals in 2036
-- Jain festivals in 2037
-- Jain festivals in 2038
-- Jain festivals in 2039
-- Jain festivals in 2040
-
-### Buddhist festivals
-
-- Buddhist festivals in 2024
-- Buddhist festivals in 2025
-- Buddhist festivals in 2026
-- Buddhist festivals in 2027
-- Buddhist festivals in 2028
-- Buddhist festivals in 2029
-- Buddhist festivals in 2030
-- Buddhist festivals in 2031
-- Buddhist festivals in 2032
-- Buddhist festivals in 2033
-- Buddhist festivals in 2034
-- Buddhist festivals in 2035
-- Buddhist festivals in 2036
-- Buddhist festivals in 2037
-- Buddhist festivals in 2038
-- Buddhist festivals in 2039
-- Buddhist festivals in 2040
-
-### Parsi and Baha'i festivals
-
-- Parsi and Baha'i festivals in 2024
-- Parsi and Baha'i festivals in 2025
-- Parsi and Baha'i festivals in 2026
-- Parsi and Baha'i festivals in 2027
-- Parsi and Baha'i festivals in 2028
-- Parsi and Baha'i festivals in 2029
-- Parsi and Baha'i festivals in 2030
-- Parsi and Baha'i festivals in 2031
-- Parsi and Baha'i festivals in 2032
-- Parsi and Baha'i festivals in 2033
-- Parsi and Baha'i festivals in 2034
-- Parsi and Baha'i festivals in 2035
-- Parsi and Baha'i festivals in 2036
-- Parsi and Baha'i festivals in 2037
-- Parsi and Baha'i festivals in 2038
-- Parsi and Baha'i festivals in 2039
-- Parsi and Baha'i festivals in 2040
-
-[↑ Contents](#contents)
-
-<a id="rudraksha"></a>
-
-## Rudraksha (21)
-
-- 1 mukhi rudraksha
-- 2 mukhi rudraksha
-- 3 mukhi rudraksha
-- 4 mukhi rudraksha
-- 5 mukhi rudraksha
-- 6 mukhi rudraksha
-- 7 mukhi rudraksha
-- 8 mukhi rudraksha
-- 9 mukhi rudraksha
-- 10 mukhi rudraksha
-- 11 mukhi rudraksha
-- 12 mukhi rudraksha
-- 13 mukhi rudraksha
-- 14 mukhi rudraksha
-- 15 mukhi rudraksha
-- 16 mukhi rudraksha
-- 17 mukhi rudraksha
-- 18 mukhi rudraksha
-- 19 mukhi rudraksha
-- 20 mukhi rudraksha
-- 21 mukhi rudraksha
-
-[↑ Contents](#contents)
-
-<a id="prayer-times-cities"></a>
-
-## Prayer times by city (31)
-
-- Prayer times in New Delhi
-- Prayer times in Mumbai
-- Prayer times in Kolkata
-- Prayer times in Chennai
-- Prayer times in Bengaluru
-- Prayer times in Hyderabad
-- Prayer times in Ahmedabad
-- Prayer times in Pune
-- Prayer times in Jaipur
-- Prayer times in Lucknow
-- Prayer times in Bhopal
-- Prayer times in Jabalpur
-- Prayer times in Varanasi
-- Prayer times in Patna
-- Prayer times in Kathmandu
-- Prayer times in Dhaka
-- Prayer times in Karachi
-- Prayer times in Dubai
-- Prayer times in Singapore
-- Prayer times in London
-- Prayer times in New York
-- Prayer times in Toronto
-- Prayer times in Sydney
-- Prayer times in Riyadh
-- Prayer times in Makkah
-- Prayer times in Madinah
-- Prayer times in Cairo
-- Prayer times in Istanbul
-- Prayer times in Lahore
-- Prayer times in Jakarta
-- Prayer times in Kuala Lumpur
 
 [↑ Contents](#contents)

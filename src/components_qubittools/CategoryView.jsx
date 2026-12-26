@@ -7,11 +7,13 @@ import Hand from "@/components_qubittools/palm_tools/Hand";
 import { BASE, MOUNT_AT } from "@/lib/qubit/palmistry-more";
 import "@/components_qubittools/horoscope_tools/horoscope.css";
 import JsonLd from "@/components_qubittools/JsonLd";
-import { TOOL_CATEGORIES, THEMES } from "@/lib/qubit-tools";
+import SectionSkin from "@/components_qubittools/SectionSkin";
+import { THEMES } from "@/lib/qubit-tools";
 import { allToolsIn, anyTool } from "@/lib/qubit-tools-all";
 import { siteSettings } from "@/lib/admin/site";
 import { headingsIn } from "@/lib/qubit-tools-subs";
 import { CAT_SEO, categoryJsonLd } from "@/lib/qubit-seo";
+import { catsInSection, sectionById, sectionOf } from "@/lib/qubit-tools-groups";
 
 // Every tool shows its icon. A tarot card's own page shows a little card, and a page about a number shows the number.
 // A row of signs above the tools of these kinds.
@@ -29,13 +31,17 @@ export default async function CategoryView({ cat = null, theme = null }) {
   const tools = (cat ? allToolsIn(cat.id) : theme.tools.map(anyTool).filter(Boolean)).filter((t) => !off.includes(t.id));
   const groups = cat ? headingsIn(cat.id, off) : [{ id: "all", label: "", tools }];
   const title = cat ? (CAT_SEO[cat.id]?.title || cat.label).split(":")[0] : `Tools for ${theme.label.toLowerCase()}`;
+  // Which of the three sections this kind lives in: its colour, where its breadcrumb goes back to, and the other kinds
+  // listed at the foot of the page all follow from it.
+  const home = sectionById(cat ? sectionOf(cat.id) : "tools");
   const about = cat ? CAT_SEO[cat.id]?.intro || `${cat.about}.` : `${theme.about}.`;
 
   return (
     <div className="container-bq py-6 sm:py-8">
       {cat && <JsonLd data={categoryJsonLd(cat, tools)} />}
+      <SectionSkin id={home.id} />
       <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
-        <Link href="/" prefetch={false} className="qt-link">All tools</Link>
+        <Link href={`/${home.slug}`} prefetch={false} className="qt-link">{home.id === "tools" ? "All tools" : home.name}</Link>
         <Icon name="chevronRight" size={14} aria-hidden />
         <span aria-current="page" className="text-[var(--fg)]">{cat ? cat.label : theme.label}</span>
       </nav>
@@ -67,7 +73,7 @@ export default async function CategoryView({ cat = null, theme = null }) {
         <section className="mt-14 border-t border-[var(--line)] pt-8" aria-labelledby="other-cats">
           <h2 id="other-cats" className="text-lg font-bold">Other categories</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
-            {TOOL_CATEGORIES.filter((c) => c.id !== cat.id).map((c) => (
+            {catsInSection(home.id).filter((c) => c.id !== cat.id).map((c) => (
               <li key={c.id}><Link href={`/${c.id}`} prefetch={false} className="qt-chip">{c.label}</Link></li>
             ))}
           </ul>

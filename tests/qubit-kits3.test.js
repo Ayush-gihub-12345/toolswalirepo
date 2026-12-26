@@ -199,13 +199,13 @@ describe("things people look up", () => {
 });
 
 describe("Faith and stars", () => {
-  it("adds 1,000 tools, all inside the Faith and stars group", async () => {
+  it("adds 1,000 tools, all inside the Astro section", async () => {
     const { kitTools4 } = await import("@/lib/qubit-tools-kits4.js");
     const { KIT4_KINDS, KIT_COUNTS4 } = await import("@/lib/qubit-tools-kits-count.js");
-    const { CAT_GROUPS } = await import("@/lib/qubit-tools-groups.js");
+    const { catsInSection } = await import("@/lib/qubit-tools-groups.js");
     const tools = kitTools4();
     expect(tools).toHaveLength(1000);
-    const faith = CAT_GROUPS.find((g) => g.id === "faith").cats.map((c) => c.id);
+    const faith = catsInSection("astro").map((c) => c.id);
     for (const t of tools) {
       expect(faith.includes(t.cat), `${t.id} is in ${t.cat}`).toBe(true);
       expect(KIT4_KINDS.includes(t.kit), t.kit).toBe(true);

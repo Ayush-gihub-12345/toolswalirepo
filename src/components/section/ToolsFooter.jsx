@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/Logo";
 import { THEMES, TOOL_CATEGORIES } from "@/lib/qubit-tools";
+import { TOOL_SECTIONS } from "@/lib/qubit-tools-groups";
 import { anyTool } from "@/lib/qubit-tools-all";
 import { TOOL_TOTAL } from "@/lib/qubit-tools-kits-count";
 
@@ -17,7 +18,7 @@ export default function ToolsFooter({ section, home, mainHref, site }) {
           <Link href={home} prefetch={false} className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--fg)]">
             <BrandMark app={section.id} size={34} />{section.name}
           </Link>
-          <p className="mt-3 text-sm text-[var(--muted)]">{(TOOL_TOTAL - site.off.length).toLocaleString("en-US")} tools in {TOOL_CATEGORIES.length} categories, for PDFs, pictures, text, maths and more.</p>
+          <p className="mt-3 text-sm text-[var(--muted)]">{(TOOL_TOTAL - site.off.length).toLocaleString("en-US")} tools in {TOOL_CATEGORIES.length} categories, across Tools, Canvas and Astro.</p>
           <p className="mt-3 hidden items-center gap-2 text-sm text-[var(--muted)] md:flex">
             Press <kbd className="rounded-md border border-[var(--line-strong)] bg-[var(--bg)] px-1.5 text-xs text-[var(--fg)]">/</kbd> on any page to search.
           </p>
@@ -42,6 +43,12 @@ export default function ToolsFooter({ section, home, mainHref, site }) {
             <h2 id="ft-sets" className={heading}>Tool sets</h2>
             <ul className="grid gap-2">
               {THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} className={link}>For {th.label.toLowerCase()}</Link></li>)}
+            </ul>
+          </nav>
+          <nav aria-labelledby="ft-sections">
+            <h2 id="ft-sections" className={heading}>Sections</h2>
+            <ul className="grid gap-2">
+              {TOOL_SECTIONS.map((o) => <li key={o.id}><Link href={`/${o.slug}`} prefetch={false} className={link}>{o.name}</Link></li>)}
             </ul>
           </nav>
           <nav aria-labelledby="ft-about">

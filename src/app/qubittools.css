@@ -67,6 +67,43 @@
 .qt-tab[data-here]::after, .qt-tab[aria-expanded="true"]::after { transform: scaleX(1); }
 .qt-tab:focus-visible { outline-offset: -4px; }
 
+/* The three sections of QubitTools: Tools, Canvas and Astro, as one row under the header. It scrolls away with the
+   page, the way the header's own groups do not. Which tab is filled in comes from the mark the page itself renders
+   (SectionSkin), so it is right in the first paint, before any script has run. */
+.qt-sections { display: flex; gap: .25rem; width: min(26rem, calc(100% - 2rem)); margin: .625rem auto 0; padding: .25rem; border-radius: 14px; background: var(--surface-2); }
+.qt-sec-tab {
+  display: flex; flex: 1; align-items: center; justify-content: center; gap: .375rem;
+  min-height: 2.25rem; border-radius: 11px;
+  color: var(--muted); font-size: .9375rem; font-weight: 600; white-space: nowrap;
+}
+.qt-sec-tab:hover { color: var(--fg); }
+.qt-sec-tab svg { flex: none; }
+
+/* Each section's own colour, for its tab, its title, its search box and the links on its pages. The page says which
+   section it is in; :has() carries that up to the header, which is drawn above the page. */
+:is(html, body):has([data-qt-section="canvas"]) { --qt-accent: #d6247f; --qt-accent-soft: #d6247f; --qt-cyan: #ff9ecb; }
+:is(html, body):has([data-qt-section="astro"]) { --qt-accent: #b86200; --qt-accent-soft: #b86200; --qt-cyan: #f0b429; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="canvas"]) { --qt-accent: #ff8fc4; --qt-accent-soft: #e0479e; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="astro"]) { --qt-accent: #f3b765; --qt-accent-soft: #c97a14; }
+body:has([data-qt-section="tools"]) .qt-sec-tab[data-sec="tools"],
+body:has([data-qt-section="canvas"]) .qt-sec-tab[data-sec="canvas"],
+body:has([data-qt-section="astro"]) .qt-sec-tab[data-sec="astro"],
+body:not(:has([data-qt-section])) .qt-sec-tab[data-sec="tools"] { background: var(--qt-accent-soft); color: #fff; }
+
+/* The part of the brand after "QubitTools", so the header names the section without waiting for a script. */
+body:has([data-qt-section="canvas"]) .qt-brand-sec::after { content: " Canvas"; }
+body:has([data-qt-section="astro"]) .qt-brand-sec::after { content: " Astro"; }
+
+/* At the foot of a section's home: a card for each of the other two. */
+.qt-entry {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  height: 100%; padding: 1rem 1.125rem; border-radius: 18px;
+  background: linear-gradient(120deg, var(--sec), color-mix(in srgb, var(--sec) 35%, #4f1dff));
+  color: #fff; font-size: .9375rem; line-height: 1.35;
+}
+.qt-entry b { display: block; font-size: 1.0625rem; }
+.qt-entry-go { display: inline-flex; align-items: center; gap: .25rem; flex: none; padding: .5rem .75rem; border-radius: 12px; background: #fff; color: #171a2e; font-weight: 700; }
+
 /* The menu drawer and the search that open over the page. */
 .qt-drawer, .qt-finder { color: var(--fg); }
 .qt-drawer::backdrop, .qt-finder::backdrop { background: rgb(8 10 20 / .5); }

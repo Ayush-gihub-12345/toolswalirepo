@@ -12,17 +12,16 @@ import { catLook } from "@/components_qubittools/look";
 import { useAllTools } from "@/components_qubittools/use-all-tools";
 import { useSite } from "@/components_qubittools/site-context";
 import { BrandMark } from "@/components/Logo";
-import { QUBIT_TOOLS, THEMES } from "@/lib/qubit-tools.js";
-import { CALC_COUNTS } from "@/lib/qubit-tools-count.js";
-import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, KIT_COUNTS6 } from "@/lib/qubit-tools-kits-count.js";
-import { CAT_GROUPS, groupOf } from "@/lib/qubit-tools-groups.js";
+import { THEMES } from "@/lib/qubit-tools.js";
+import { countIn } from "@/lib/qubit-tools-tally.js";
+import { TOOL_SECTIONS, groupsInSection, sectionById } from "@/lib/qubit-tools-groups.js";
+import { useHere } from "@/components_qubittools/use-section";
 
 // QubitTools' own header: one bar. On a wide screen the groups of tools sit in it and each opens a panel with its kinds
 // and their first tools. On anything narrower one Menu button opens the same groups in a drawer. Search opens over the
 // page; on a wide screen the home page leaves the button out, since its own large search is right there.
+// The bar carries the groups of the section the visitor is in, and the row of sections sits under it (SectionTabs).
 // The background is solid on purpose: a backdrop filter would trap the fixed preferences drawer.
-
-const countIn = (id) => QUBIT_TOOLS.filter((t) => t.cat === id).length + (CALC_COUNTS[id] || 0) + (KIT_COUNTS[id] || 0) + (KIT_COUNTS2[id] || 0) + (KIT_COUNTS3[id] || 0) + (KIT_COUNTS4[id] || 0) + (KIT_COUNTS5[id] || 0) + (KIT_COUNTS6[id] || 0);
 
 /** A native modal dialog: the browser keeps the focus inside, closes it on Escape and gives the focus back. */
 function Sheet({ open, onClose, label, className, children }) {
@@ -43,7 +42,11 @@ function Sheet({ open, onClose, label, className, children }) {
 export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
   const pathname = usePathname() || "";
   const query = useSearchParams()?.toString() || "";
-  const atHome = (pathname === "/" || pathname === `/${lang}/${section.segment}`) && !query;
+  const { cat: hereCat, group: hereGroup, section: sec, atSectionHome } = useHere(); // which of the three sections of QubitTools
+  const here = sectionById(sec);
+  const groups = groupsInSection(sec);
+  // A section's home carries its own large search, so the button in the bar is left out there.
+  const atHome = (atSectionHome || pathname === `/${lang}/${section.segment}`) && !query;
   const [apps, setApps] = useState(false);
   const [group, setGroup] = useState(""); // the group whose panel is open
   const [drawer, setDrawer] = useState(false);
@@ -110,13 +113,8 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
   const { offIn } = useSite();
   const total = (id) => countIn(id) - (offIn[id] || 0);
   const [tools] = useAllTools(!!group); // some kinds hold only calculators, so the full list is fetched when a panel opens
-  // Which group the page belongs to. A calculator is not in the main list, so its page says which kind it is.
-  const [pageCat, setPageCat] = useState("");
-  useEffect(() => { setPageCat(document.querySelector("[data-tool-cat]")?.dataset.toolCat || ""); }, [pathname]);
   const last = pathname.split("/").filter(Boolean).at(-1);
-  const hereCat = groupOf(last) ? last : QUBIT_TOOLS.find((t) => t.id === last)?.cat || pageCat;
-  const hereGroup = groupOf(hereCat);
-  const open = CAT_GROUPS.find((g) => g.id === group);
+  const open = groups.find((g) => g.id === group);
   const firstTools = useMemo(() => {
     const m = {};
     for (const t of tools) { const l = (m[t.cat] ??= []); if (l.length < 4) l.push(t); }
@@ -132,7 +130,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
         <div ref={appBox} className="relative flex shrink-0 items-center">
           <Link href={home} prefetch={false} aria-label={`${section.name} home`} className="flex h-11 items-center gap-1.5 text-base font-bold tracking-tight text-[var(--fg)] min-[380px]:gap-2.5 min-[380px]:text-lg">
             <BrandMark app={section.id} size={32} />
-            <span className="whitespace-nowrap max-[345px]:hidden">{section.name}</span>
+            <span className="whitespace-nowrap max-[345px]:hidden">{section.name}<span aria-hidden className="qt-brand-sec" /></span>
           </Link>
           <button type="button" onClick={() => setApps((o) => !o)} aria-expanded={apps} aria-label="Switch between BookQubit and its other apps"
             className="grid h-11 w-8 place-items-center rounded-full text-[var(--muted)] hover:text-[var(--fg)]">
@@ -141,8 +139,8 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
           {apps && <AppMenu current={section.id} onClose={() => setApps(false)} className="animate-pop top-[calc(100%+10px)]" hrefs={{ books: mainHref, [section.id]: home }} />}
         </div>
 
-        <nav data-qt-menu aria-label="Kinds of tools" className="mx-7 hidden h-full min-w-0 flex-1 items-stretch justify-between xl:flex">
-          {CAT_GROUPS.map((g) => (
+        <nav data-qt-menu aria-label={`Kinds of tool in ${here.name}`} className="mx-7 hidden h-full min-w-0 flex-1 items-stretch justify-between xl:flex">
+          {groups.map((g) => (
             <button key={g.id} id={`qt-group-${g.id}`} type="button" onClick={() => { setApps(false); setGroup(group === g.id ? "" : g.id); }}
               aria-expanded={group === g.id} aria-controls={group === g.id ? "qt-group-panel" : undefined} data-here={(!group && hereGroup === g.id) || undefined} aria-label={g.tab && g.label} className="qt-tab">
               {g.tab || g.label}
@@ -183,12 +181,12 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
 
       <Sheet open={drawer} onClose={() => setDrawer(false)} label="Menu" className="qt-drawer">
         <div className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-[var(--line)] bg-[var(--bg)] ps-5 pe-3">
-          <p className="text-lg font-bold">All tools</p>
+          <p className="text-lg font-bold">{here.name}</p>
           <button type="button" onClick={() => setDrawer(false)} aria-label="Close menu" className={round}><Icon name="x" size={20} /></button>
         </div>
-        <nav aria-label="Kinds of tools" className="px-3 pb-10 pt-2">
-          {CAT_GROUPS.map((g) => (
-            <details key={g.id} name="qt-drawer" open={g.id === (hereGroup || "files")} className="qt-fold">
+        <nav aria-label={`Kinds of tool in ${here.name}`} className="px-3 pb-10 pt-2">
+          {groups.map((g) => (
+            <details key={g.id} name="qt-drawer" open={g.id === (hereGroup || groups[0]?.id)} className="qt-fold">
               <summary>{g.label}<Icon name="chevronDown" size={18} /></summary>
               <ul className="pb-3">
                 {g.cats.map((c) => {
@@ -205,8 +203,12 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
               </ul>
             </details>
           ))}
-          <h2 className="px-2 pt-6 text-sm font-bold text-[var(--muted)]">Tool sets</h2>
-          <ul>{THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} onClick={() => setDrawer(false)} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": th.tone }}><Icon name={th.icon} size={18} /></span>{th.label}</Link></li>)}</ul>
+          {sec === "tools" && <>
+            <h2 className="px-2 pt-6 text-sm font-bold text-[var(--muted)]">Tool sets</h2>
+            <ul>{THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} onClick={() => setDrawer(false)} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": th.tone }}><Icon name={th.icon} size={18} /></span>{th.label}</Link></li>)}</ul>
+          </>}
+          <h2 className="px-2 pt-6 text-sm font-bold text-[var(--muted)]">Sections</h2>
+          <ul>{TOOL_SECTIONS.map((o) => <li key={o.id}><Link href={`/${o.slug}`} prefetch={false} onClick={() => setDrawer(false)} aria-current={o.id === sec ? "page" : undefined} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": o.accent }}><Icon name={o.icon} size={18} /></span><span className="min-w-0 flex-1">{o.name}</span></Link></li>)}</ul>
         </nav>
       </Sheet>
 

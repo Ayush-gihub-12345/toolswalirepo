@@ -18,10 +18,12 @@ import { THEMES, TOOL_CATEGORIES, toolById } from "@/lib/qubit-tools";
 import { aliasOf, allToolsIn, anyTool } from "@/lib/qubit-tools-all";
 import ToolCard from "@/components_qubittools/ToolCard";
 import CategoryView from "@/components_qubittools/CategoryView";
+import SectionSkin from "@/components_qubittools/SectionSkin";
 import JsonLd from "@/components_qubittools/JsonLd";
 import { siteSettings } from "@/lib/admin/site";
 import { categoryById, pageTitle, qtUrl, shareMeta, toolJsonLd, toolSeo } from "@/lib/qubit-seo";
 import { CAT_META, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
+import { sectionById, sectionOf } from "@/lib/qubit-tools-groups";
 
 // /qubittools/<tool> is one tool; /qubittools/<kind>, such as /qubittools/pdf, is every tool of that kind.
 // Every language copy points to the English page as its main address: they show the same English text.
@@ -88,6 +90,7 @@ export default async function ToolPage({ params }) {
   // Tools of other kinds that share a tool set with this one: the next thing someone doing this job often needs.
   const pairedIds = [...new Set(THEMES.filter((th) => th.tools.includes(t.id)).flatMap((th) => th.tools))];
   const paired = pairedIds.map(toolById).filter((x) => x && x.cat !== t.cat && isOn(x)).slice(0, 6);
+  const home = sectionById(sectionOf(t.cat));
   const faq = [
     ...seo.faq,
     ["Do I need an account?", "No. Open the page and start. There's nothing to install, and you can use it as often as you like."],
@@ -101,8 +104,9 @@ export default async function ToolPage({ params }) {
       {!maintenance.on && isCalculator(t) && <AnswerLoader key={`loader-${t.id}`} scene={sceneOf(t)} words={wordsOf(t.name)} />}
       {!maintenance.on && SCREEN[t.id] && <ScreenWorking key={`steps-${t.id}`} id={t.id} />}
       <JsonLd data={toolJsonLd(t, faq)} />
+      <SectionSkin id={home.id} />
       <nav aria-label="Breadcrumb" className="text-muted flex items-center gap-1 text-sm">
-        <Link href="/" prefetch={false} className="qt-link">All tools</Link>
+        <Link href={`/${home.slug}`} prefetch={false} className="qt-link">{home.id === "tools" ? "All tools" : home.name}</Link>
         {cat && <><Icon name="chevronRight" size={14} /><Link href={`/${cat.id}`} prefetch={false} className="qt-link">{cat.label}</Link></>}
       </nav>
 

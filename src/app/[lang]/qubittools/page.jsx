@@ -1,16 +1,12 @@
 import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import Icon from "@/components/Icon";
-import ToolSearch from "@/components_qubittools/ToolSearch";
-import { catLook as look } from "@/components_qubittools/look";
 import Workbench from "@/components/qubittools/Workbench";
 import CategoryView from "@/components_qubittools/CategoryView";
+import SectionHome from "@/components_qubittools/SectionHome";
 import JsonLd from "@/components_qubittools/JsonLd";
-import { TOOL_CATEGORIES, THEMES, themeById, toolById } from "@/lib/qubit-tools";
-import { CAT_GROUPS } from "@/lib/qubit-tools-groups";
-import { allTools } from "@/lib/qubit-tools-all";
+import { TOOL_CATEGORIES, THEMES, themeById } from "@/lib/qubit-tools";
 import { TOOL_TOTAL } from "@/lib/qubit-tools-kits-count";
-import { siteSettings } from "@/lib/admin/site";
 import { homeJsonLd, qtUrl, shareMeta } from "@/lib/qubit-seo";
 import { homeMeta } from "@/lib/qubit-seo/titles.js";
 
@@ -23,53 +19,21 @@ export async function generateMetadata() {
 }
 
 
-// The QubitTools hub (qubittools.bookqubit.com). Home: the search, then every category in its group, then the
-// tool sets. ?for=business shows a tool set; each kind has its own page (/qubittools/pdf).
+// The QubitTools hub (qubittools.bookqubit.com): the home of the tools and calculators. It counts its own section, not
+// the whole site; the footer is the one place that adds all three up. Canvas and Astro have homes of the same shape at
+// /canvas and /astro. ?for=business shows a tool set; each kind has its own page (/pdf).
 export default async function QubitToolsPage({ searchParams }) {
   const sp = await searchParams;
   const cat = TOOL_CATEGORIES.find((c) => c.id === sp.cat) || null;
   const theme = themeById(sp.for);
-  const themeIds = theme ? theme.tools.filter((id) => toolById(id)) : null;
-  const { off } = await siteSettings(), shown = allTools().filter((t) => !off.includes(t.id)), count = {};
-  for (const t of shown) count[t.cat] = (count[t.cat] || 0) + 1;
 
-  // Kinds of tools have their own address now (/qubittools/pdf); old ?cat= links move there for good.
+  // Kinds of tools have their own address now (/pdf); old ?cat= links move there for good.
   if (cat) permanentRedirect(`/${cat.id}`);
   if (theme) return <CategoryView theme={theme} />;
 
-  const all = shown.length.toLocaleString("en-US");
   return (
-    <div className="container-bq pb-20">
+    <SectionHome id="tools" hero={<Workbench />}>
       <JsonLd data={homeJsonLd()} />
-      <section className="mx-auto max-w-2xl pb-12 pt-12 text-center sm:pb-16 sm:pt-20">
-        <h1 className="qt-hero-title">Find a tool or calculator</h1>
-        <p className="mb-7 mt-3 text-lg text-[var(--muted)]">{all} of them, in {TOOL_CATEGORIES.length} categories.</p>
-        <ToolSearch size="hero" />
-        <Workbench />
-      </section>
-
-      <div className="qt-index">
-        {CAT_GROUPS.map((g) => (
-          <section key={g.id} aria-labelledby={`g-${g.id}`} className="qt-index-group">
-            <h2 id={`g-${g.id}`} className="px-2 text-xl font-bold tracking-tight">{g.label}</h2>
-            <ul className="mt-1.5">
-              {g.cats.map((c) => {
-                const l = look(c.id), n = count[c.id] || 0;
-                return (
-                  <li key={c.id}>
-                    <Link href={`/${c.id}`} prefetch={false} className="qt-row">
-                      <span aria-hidden className="qt-cat-icon" style={{ "--tone": l.tone }}><Icon name={l.icon} size={18} /></span>
-                      <span className="min-w-0 flex-1">{c.label}</span>
-                      <span className="text-sm tabular-nums text-[var(--muted)]">{n}<span className="sr-only"> {n === 1 ? "tool" : "tools"}</span></span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-      </div>
-
       <section aria-labelledby="sets-h" className="mt-14">
         <h2 id="sets-h" className="px-2 text-xl font-bold tracking-tight">Tool sets</h2>
         <ul className="mt-1.5 grid sm:grid-cols-2 lg:grid-cols-5">
@@ -82,6 +46,6 @@ export default async function QubitToolsPage({ searchParams }) {
           ))}
         </ul>
       </section>
-    </div>
+    </SectionHome>
   );
 }
