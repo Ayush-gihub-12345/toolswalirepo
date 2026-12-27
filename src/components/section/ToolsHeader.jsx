@@ -21,8 +21,8 @@ import { useHere } from "@/components_qubittools/use-section";
 // and their first tools. On anything narrower one Menu button opens the same groups in a drawer. Search opens over the
 // page; on a wide screen the home page leaves the button out, since its own large search is right there.
 // The bar carries the groups of the section the visitor is in, and the row of sections sits under it (SectionTabs).
-// The hub is the exception: it holds every group, which is far too many for one bar, so there it carries the sections
-// themselves as plain links. Picking a part of the site is the thing to do at the hub anyway.
+// The hub is the exception: it holds every group, which is far too many for one bar, so there the bar stays empty and
+// the row of sections under it is the way between them.
 // The background is solid on purpose: a backdrop filter would trap the fixed preferences drawer.
 
 /** A native modal dialog: the browser keeps the focus inside, closes it on Escape and gives the focus back. */
@@ -133,7 +133,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
         <div ref={appBox} className="relative flex shrink-0 items-center">
           <Link href={home} prefetch={false} aria-label={`${section.name} home`} className="flex h-11 items-center gap-1.5 text-base font-bold tracking-tight text-[var(--fg)] min-[380px]:gap-2.5 min-[380px]:text-lg">
             <BrandMark app={section.id} size={32} />
-            <span className="whitespace-nowrap max-[345px]:hidden">{section.name}<span aria-hidden className="qt-brand-sec" /></span>
+            <span className="whitespace-nowrap max-[345px]:hidden">{section.name}</span>
           </Link>
           <button type="button" onClick={() => setApps((o) => !o)} aria-expanded={apps} aria-label="Switch between BookQubit and its other apps"
             className="grid h-11 w-8 place-items-center rounded-full text-[var(--muted)] hover:text-[var(--fg)]">
@@ -142,10 +142,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
           {apps && <AppMenu current={section.id} onClose={() => setApps(false)} className="animate-pop top-[calc(100%+10px)]" hrefs={{ books: mainHref, [section.id]: home }} />}
         </div>
 
-        <nav data-qt-menu aria-label={hub ? "Sections of QubitTools" : `Kinds of tool in ${here.name}`} className="mx-7 hidden h-full min-w-0 flex-1 items-stretch justify-between xl:flex">
-          {hub && TOOL_SECTIONS.filter((o) => !o.all).map((o) => (
-            <Link key={o.id} href={`/${o.slug}`} prefetch={false} title={o.about} className="qt-tab">{o.tab}</Link>
-          ))}
+        <nav data-qt-menu aria-label={`Kinds of tool in ${here.name}`} className="mx-7 hidden h-full min-w-0 flex-1 items-stretch justify-between xl:flex">
           {groups.map((g) => (
             <button key={g.id} id={`qt-group-${g.id}`} type="button" onClick={() => { setApps(false); setGroup(group === g.id ? "" : g.id); }}
               aria-expanded={group === g.id} aria-controls={group === g.id ? "qt-group-panel" : undefined} data-here={(!group && hereGroup === g.id) || undefined} aria-label={g.tab && g.label} className="qt-tab">
@@ -214,7 +211,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
             <ul>{THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} onClick={() => setDrawer(false)} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": th.tone }}><Icon name={th.icon} size={18} /></span>{th.label}</Link></li>)}</ul>
           </>}
           <h2 className="px-2 pt-6 text-sm font-bold text-[var(--muted)]">Sections</h2>
-          <ul>{TOOL_SECTIONS.map((o) => <li key={o.id}><Link href={`/${o.slug}`} prefetch={false} onClick={() => setDrawer(false)} aria-current={o.id === sec ? "page" : undefined} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": o.accent }}><Icon name={o.icon} size={18} /></span><span className="min-w-0 flex-1">{o.name}</span></Link></li>)}</ul>
+          <ul>{TOOL_SECTIONS.map((o) => <li key={o.id}><Link href={`/${o.slug}`} prefetch={false} onClick={() => setDrawer(false)} aria-current={o.id === sec ? "page" : undefined} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": o.accent }}><Icon name={o.icon} size={18} /></span><span className="min-w-0 flex-1">{o.tab}</span></Link></li>)}</ul>
         </nav>
       </Sheet>
 

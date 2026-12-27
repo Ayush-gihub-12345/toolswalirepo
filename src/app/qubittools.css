@@ -196,18 +196,6 @@ body:has([data-qt-section="forge"]) .qt-sec-tab[data-sec="forge"],
 body:has([data-qt-section="seo"]) .qt-sec-tab[data-sec="seo"],
 body:not(:has([data-qt-section])) .qt-sec-tab[data-sec="tools"] { background: var(--qt-accent-soft); color: #fff; }
 
-/* The part of the brand after "QubitTools", so the header names the section without waiting for a script. */
-.qt-brand-sec::after {
-  display: inline-block; margin-inline-start: .4em; padding: .08em .5em .14em;
-  border-radius: 999px; background: var(--qt-accent-soft); color: #fff;
-  font-size: .68em; font-weight: 700; line-height: 1.5; vertical-align: .14em;
-}
-body:has([data-qt-section="files"]) .qt-brand-sec::after { content: "Files"; }
-body:has([data-qt-section="calc"]) .qt-brand-sec::after { content: "Calc"; }
-body:has([data-qt-section="canvas"]) .qt-brand-sec::after { content: "Canvas"; }
-body:has([data-qt-section="forge"]) .qt-brand-sec::after { content: "Forge"; }
-body:has([data-qt-section="seo"]) .qt-brand-sec::after { content: "SEO"; }
-
 /* What a section leads with: a few of its best tools, before the list of every kind. */
 .qt-pop { display: grid; gap: .5rem; margin-top: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 640px) { .qt-pop { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
