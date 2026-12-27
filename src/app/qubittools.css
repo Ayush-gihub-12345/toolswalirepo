@@ -70,6 +70,56 @@
 .qt-way b { font-size: 1rem; }
 .qt-way .btn { justify-self: start; }
 
+/* The chosen PDFs, each shown as its own first page. A page is drawn on white and whole, never cropped, so it reads
+   as a sheet of paper; the number in the corner is the order it will be joined in. */
+.qt-pdf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .875rem; }
+.qt-pdf-card { position: relative; display: grid; gap: .35rem; padding: .75rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); cursor: grab; }
+.qt-pdf-card:active { cursor: grabbing; }
+.qt-pdf-card[data-dragging] { opacity: .45; }
+.qt-pdf-card[data-over] { border-color: var(--qt-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--qt-accent) 25%, transparent); }
+.qt-pdf-cover { position: relative; display: block; aspect-ratio: 1 / 1.414; border-radius: 8px; border: 1px solid var(--line); background: #fff; overflow: hidden; }
+@media (max-width: 520px) { .qt-pdf-grid { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .625rem; }
+  .qt-pdf-cover { aspect-ratio: auto; height: 8.5rem; } .qt-pdf-add button { min-height: 8.5rem; } }
+.qt-pdf-cover img { width: 100%; height: 100%; object-fit: contain; }
+.qt-pdf-wait { display: grid; width: 100%; height: 100%; place-items: center; color: var(--muted); }
+.qt-pdf-cover b { position: absolute; inset-block-start: .25rem; inset-inline-start: .25rem; min-width: 1.35rem; padding: 0 .3rem; border-radius: 6px; background: var(--tool, var(--qt-accent)); color: #fff; font-size: .7rem; line-height: 1.35rem; text-align: center; }
+.qt-pdf-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; font-weight: 600; }
+/* The last tile of the grid: another way in, where the eye already is after the last file. */
+.qt-pdf-add button { display: grid; place-content: center; justify-items: center; gap: .5rem; width: 100%; height: 100%;
+  min-height: 12rem; padding: .75rem; border: 2px dashed var(--line-strong, var(--line)); border-radius: 16px;
+  background: none; color: var(--muted); font-size: .875rem; font-weight: 600; }
+.qt-pdf-add button:hover { border-color: var(--qt-accent); color: var(--qt-accent); background: color-mix(in srgb, var(--qt-accent) 6%, transparent); }
+.qt-pdf-acts { display: flex; gap: .125rem; }
+/* These set their own size rather than borrowing a utility, because a utility marked important sits in a layer and
+   would win against this file whatever the specificity. A finger needs a bigger target than a pointer does. */
+.qt-pdf-btn { height: 2rem; min-height: 0; width: 2rem; }
+/* Pin and share at the top of a tool page: the same round button, a size down from the default. */
+.qt-head-btn { width: 2.25rem; min-height: 2.25rem; }
+@media (pointer: coarse), (max-width: 520px) { .qt-pdf-btn { height: 2.5rem; width: 2.5rem; } }
+.qt-pdf-card .qt-pdf-acts { justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .qt-pdf-card { transition: none; } }
+
+/* The button that does the job stays in reach instead of being pushed down the page as more files are added. */
+.qt-stick { position: sticky; bottom: 0; z-index: 5; margin-top: .25rem; padding: .875rem 0;
+  border-top: 1px solid var(--line); background: var(--bg); }
+
+/* One file's pages, down the side. A drawer on a narrow screen, a column beside the list on a wide one. */
+.qt-pdf-scrim { position: fixed; inset: 0; z-index: 59; background: #171a2e5c; border: 0; }
+.qt-pdf-side { position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 60; display: flex; flex-direction: column;
+  width: min(22rem, 100vw); border-inline-start: 1px solid var(--line); background: var(--bg); box-shadow: -8px 0 28px -18px #0006; }
+@media (max-width: 520px) { .qt-pdf-side { width: 100vw; } .qt-pdf-sideacts .btn { flex: 1 1 7rem; justify-content: center; } }
+.qt-pdf-side header { display: flex; align-items: center; gap: .75rem; padding: .875rem 1rem; border-bottom: 1px solid var(--line); }
+.qt-pdf-side header span { flex: 1; }
+.qt-pdf-sideacts { display: flex; flex-wrap: wrap; gap: .375rem; padding: .625rem 1rem .25rem; }
+.qt-pdf-drop { color: #b91c1c; }
+.qt-pdf-side ol { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: .75rem; padding: 1rem; }
+.qt-pdf-side ol[data-wide] { grid-template-columns: 1fr 1fr; }
+.qt-pdf-side li { position: relative; }
+.qt-pdf-side img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.qt-pdf-side li > span { position: absolute; inset-block-end: .4rem; inset-inline-end: .4rem; padding: 0 .4rem;
+  border-radius: 6px; background: #171a2ecc; color: #fff; font-size: .7rem; line-height: 1.25rem; }
+.qt-pdf-sidewait { color: var(--muted); font-size: .8125rem; text-align: center; }
+
 /* Picking pages to take out of a Word file: one card a page, pressed means it goes. */
 .qt-pagepick { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .625rem; }
 .qt-pagepick-card { display: grid; gap: .25rem; width: 100%; height: 100%; padding: .75rem .875rem; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg); text-align: start; font-size: .875rem; }
@@ -102,7 +152,11 @@
 /* The sections of QubitTools, Tools and Canvas, and the way to AstroQubit, as one row under the header. It scrolls away with the
    page, the way the header's own groups do not. Which tab is filled in comes from the mark the page itself renders
    (SectionSkin), so it is right in the first paint, before any script has run. */
-.qt-sections { display: flex; gap: .25rem; width: min(26rem, calc(100% - 2rem)); margin: .625rem auto 0; padding: .25rem; border-radius: 14px; background: var(--surface-2); }
+/* The row of sections is for choosing between them, which is something you do on a section's own home. On a tool page
+   or a kind's page the header already carries that section's groups, so the row would only be in the way: it is drawn
+   only where the page marks itself a home. */
+.qt-sections { display: none; gap: .25rem; width: min(26rem, calc(100% - 2rem)); margin: .625rem auto 0; padding: .25rem; border-radius: 14px; background: var(--surface-2); }
+body:has([data-qt-home]) .qt-sections { display: flex; }
 .qt-sec-tab {
   display: flex; flex: 1; align-items: center; justify-content: center; gap: .375rem;
   min-height: 2.25rem; border-radius: 11px;

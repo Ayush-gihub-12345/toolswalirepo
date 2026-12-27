@@ -5,6 +5,7 @@ import Icon from "@/components/Icon";
 import { parseRanges, pagesLabel, formatRanges, toggleIndex } from "@/lib/qubit/ranges.js";
 import { makeZip } from "@/lib/qubit/zip.js";
 import { baseName, formatBytes } from "@/lib/qubit/image-math.js";
+import FileGrid from "./file-grid.jsx";
 import {
   ActionBar, Dropzone, ErrorNote, Field, FileList, Panel, ResultCard, Segmented, Slider, Toggle, moveItem, useJob,
 } from "../../kit.jsx";
@@ -13,6 +14,62 @@ import {
 } from "../../utils.js";
 
 const PDF = "application/pdf";
+
+/**
+ * The first page of a PDF, drawn small, so a list of files shows what is in them and not just their names. The page is
+ * drawn on white, because a PDF page has no background of its own and would otherwise come out see-through.
+ */
+export async function firstPage(file, width = 280) {
+  const js = await loadPdfJs();
+  const bytes = await readBytes(file);
+  const pdf = await js.getDocument({ data: bytes.slice() }).promise;
+  try {
+    const page = await pdf.getPage(1);
+    const view = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    const canvas = makeCanvas(Math.max(1, Math.round(view.width)), Math.max(1, Math.round(view.height)));
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport: view }).promise;
+    return canvas.toDataURL("image/png");
+  } finally {
+    pdf.destroy?.();
+  }
+}
+
+/**
+ * Every page of a PDF, drawn small, for looking through a file before it is merged. The pages are handed over one at a
+ * time through `onPage`, so the first appears straight away instead of after the last.
+ */
+export async function eachPage(file, onPage, width = 640) {
+  const js = await loadPdfJs();
+  const bytes = await readBytes(file);
+  const pdf = await js.getDocument({ data: bytes.slice() }).promise;
+  try {
+    for (let n = 1; n <= pdf.numPages; n += 1) {
+      const page = await pdf.getPage(n);
+      const view = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+      const canvas = makeCanvas(Math.max(1, Math.round(view.width)), Math.max(1, Math.round(view.height)));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: view }).promise;
+      if (onPage(canvas.toDataURL("image/png"), n, pdf.numPages) === false) return; // the panel was closed
+    }
+  } finally {
+    pdf.destroy?.();
+  }
+}
+
+/** Fills in each file's picture once the list is already on screen, so nothing waits for them. */
+function withPages(list, setItems) {
+  for (const it of list) {
+    firstPage(it.file).then(
+      (thumb) => setItems((l) => l.map((x) => (x.id === it.id ? { ...x, thumb } : x))),
+      () => {}, // a file that cannot be drawn keeps its icon
+    );
+  }
+}
 
 // One PDF in, with its page count. Returns [pdf, pick, clear] and reports problems through the job.
 function usePdf(job) {
@@ -86,6 +143,7 @@ function PagePreview({ file, pages, selected, onToggle, mark = "Remove" }) {
 export function MergePdf() {
   const job = useJob();
   const [items, setItems] = useState([]);
+  const [covers, setCovers] = useState(true);
   const [out, setOut] = useState(null);
   const add = (files) => job.run(async () => {
     const PDFLib = await loadPdfLib();
@@ -95,6 +153,7 @@ export function MergePdf() {
       catch (e) { job.setError(e.message); }
     }
     setItems((p) => [...p, ...next]);
+    withPages(next, setItems);
   });
   const merge = () => job.run(async (progress) => {
     const PDFLib = await loadPdfLib();
@@ -108,15 +167,18 @@ export function MergePdf() {
     const bytes = await doc.save();
     setOut([{ blob: asBlob(bytes, PDF), name: "merged.pdf", extra: pagesLabel(doc.getPageCount()) }]);
   });
-  if (out) return <ResultCard files={out} note={`${items.length} PDFs combined.`} onReset={() => { setOut(null); setItems([]); }} />;
+  // Going back keeps the files that were chosen, so a forgotten one can be added without picking them all again.
+  if (out) return <ResultCard files={out} note={`${items.length} PDFs combined.`} onBack={() => setOut(null)} backLabel="Back to my PDFs" onReset={() => { setOut(null); setItems([]); }} />;
   return (
     <div className="grid gap-5">
       {!items.length ? <PdfPicker multiple onFiles={add} title="Drop the PDFs to merge" /> : (
         <>
-          <FileList items={items} onMove={(i, d) => setItems((l) => moveItem(l, i, d))} onRemove={(i) => setItems((l) => l.filter((_, k) => k !== i))} />
+          <FileGrid items={items} setItems={setItems} covers={covers} setCovers={setCovers}
+            onRemove={(i) => setItems((l) => l.filter((_, k) => k !== i))} onClear={() => setItems([])} eachPage={eachPage} onFiles={add} />
           <Dropzone compact accept="application/pdf,.pdf" filter={isPdf} onFiles={add} title="Add more PDFs" />
-          <p className="text-muted text-sm">Files are joined from top to bottom. Use the arrows to change the order.</p>
-          <ActionBar onClick={merge} busy={job.busy} progress={job.progress} disabled={items.length < 2}>Merge {items.length} PDFs</ActionBar>
+          <div className="qt-stick">
+            <ActionBar onClick={merge} busy={job.busy} progress={job.progress} disabled={items.length < 2}>Merge {items.length} PDFs</ActionBar>
+          </div>
         </>
       )}
       <ErrorNote>{job.error}</ErrorNote>

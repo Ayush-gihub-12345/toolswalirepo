@@ -50,8 +50,13 @@ export function FileList({ items, onMove, onRemove, thumbs }) {
     <ul className="grid gap-2">
       {items.map((it, i) => (
         <li key={it.id} className="card flex items-center gap-3 p-3">
-          {thumbs && it.thumb ? <img src={it.thumb} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" /> : (
-            <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-lg text-white" style={{ background: "var(--tool)" }}><Icon name="book" size={20} /></span>
+          {thumbs && it.thumb ? (
+            // A page is shown whole, on white, in the shape it really is; a photo is cropped square.
+            <img src={it.thumb} alt="" className={thumbs === "page"
+              ? "h-16 w-12 shrink-0 rounded-md border border-[var(--line)] bg-white object-contain"
+              : "h-12 w-12 shrink-0 rounded-lg object-cover"} />
+          ) : (
+            <span aria-hidden className={`grid shrink-0 place-items-center text-white ${thumbs === "page" ? "h-16 w-12 rounded-md" : "h-12 w-12 rounded-lg"}`} style={{ background: "var(--tool)" }}><Icon name="book" size={20} /></span>
           )}
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{it.file.name}</p>
@@ -166,10 +171,19 @@ export function ActionBar({ onClick, busy, disabled, children, progress, seconda
   );
 }
 
-export function ResultCard({ title = "Your file is ready", files, note, onReset }) {
+/**
+ * The finished file, and the ways on from it. `onBack` goes back to what was chosen, with it all still chosen: someone
+ * who left a file out should not have to pick the others again. `onReset` clears everything and starts over.
+ */
+export function ResultCard({ title = "Your file is ready", files, note, onReset, onBack, backLabel = "Back to my files" }) {
   // files: [{ blob, name }]
   return (
-    <Result title={<span className="flex items-center gap-2"><Icon name="check" size={20} className="text-[#15803d] dark:text-[#4ade80]" />{title}</span>} actions={onReset && <button type="button" className="btn btn-ghost btn-sm" onClick={onReset}>Start over</button>}>
+    <Result title={<span className="flex items-center gap-2"><Icon name="check" size={20} className="text-[#15803d] dark:text-[#4ade80]" />{title}</span>} actions={(onBack || onReset) && (
+      <span className="flex flex-wrap gap-2">
+        {onBack && <button type="button" className="btn btn-soft btn-sm" onClick={onBack}>{backLabel}</button>}
+        {onReset && <button type="button" className="btn btn-ghost btn-sm" onClick={onReset}>Start new</button>}
+      </span>
+    )}>
       {note && <p className="text-muted mb-3 text-sm">{note}</p>}
       <ul className="grid divide-y divide-[var(--line)]">
         {files.map((f) => (

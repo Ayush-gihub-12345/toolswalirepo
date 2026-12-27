@@ -128,8 +128,8 @@ export default async function ToolPage({ params, searchParams }) {
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           {!maintenance.on && !t.kit && <ExampleButton key={t.id} id={t.id} />}
-          <FavButtons item={{ kind: "tool", href: `/qubittools/${t.id}`, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
-          <CopyLink />
+          <FavButtons variant="icon" item={{ kind: "tool", href: `/qubittools/${t.id}`, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
+          <CopyLink icon />
           {!maintenance.on && <ShareResult key={`share-${t.id}`} id={t.id} name={t.name} />}
         </div>
       </header>

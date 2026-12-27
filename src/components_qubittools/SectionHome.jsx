@@ -20,7 +20,7 @@ export default async function SectionHome({ id, hero = null, children = null }) 
 
   return (
     <div className="container-bq pb-20">
-      <SectionSkin id={s.id} />
+      <SectionSkin id={s.id} home />
       <section className="mx-auto max-w-2xl pb-12 pt-12 text-center sm:pb-16 sm:pt-20">
         <h1 className="qt-hero-title">{s.title}</h1>
         <p className="mb-7 mt-3 text-lg text-[var(--muted)]">

@@ -23,6 +23,14 @@ export default function FavButtons({ item, variant = "row", only, labels, classN
       {actions.map((a) => {
         const on = !!mine?.[a.field];
         const label = `${on ? a.on : a.off}: ${item.title}`;
+        if (variant === "icon") {
+          return (
+            <button key={a.field} type="button" onClick={press(a.field)} aria-pressed={on} aria-label={label} title={on ? a.on : a.off}
+              className="btn-icon qt-head-btn">
+              <Icon name={a.icon} size={16} className={on ? `${a.tone} fill-current` : ""} />
+            </button>
+          );
+        }
         return variant === "overlay" ? (
           <button key={a.field} type="button" onClick={press(a.field)} aria-pressed={on} aria-label={label} title={on ? a.on : a.off}
             className={`grid h-8 w-8 place-items-center rounded-full bg-black/65 backdrop-blur-sm transition-transform active:scale-90 ${on ? (a.field === "like" ? "text-[#fb7185]" : "text-[#fbbf24]") : "text-white"}`}>

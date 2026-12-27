@@ -30,7 +30,7 @@ export default function ExampleButton({ id }) {
   if (!on) return null;
   const load = async () => { setBusy(true); try { const { fillExample } = await import("./example-fill.js"); await fillExample(panelOf(), id); } catch { /* the tool says itself what it could not read */ } setBusy(false); };
   return (
-    <button type="button" onClick={load} disabled={busy} data-example className="btn-ghost inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold">
+    <button type="button" onClick={load} disabled={busy} data-example className="btn-ghost inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-semibold">
       <span className="qt-dot" aria-hidden="true" />{busy ? "Loading…" : "Load example"}
     </button>
   );
