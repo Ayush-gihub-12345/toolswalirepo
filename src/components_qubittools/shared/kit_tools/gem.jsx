@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CLARITY, COLOURS, GEMS, MONTH_GEMS, NAVRATNA, SHAPES, SIGN_GEMS, caratToRatti, colourNote, diamondMm, gemWeight, rattiFor } from "@/lib/qubit-kits/gems.js";
+import { CLARITY, COLOURS, GEMS, SHAPES, caratToRatti, colourNote, diamondMm, gemWeight, rattiFor } from "@/lib/qubit-kits/gems.js";
 import { trim } from "@/lib/qubit-kits/make.js";
 import { Panel } from "../../kit.jsx";
 import { Facts, Num } from "./facts.jsx";
@@ -110,79 +110,6 @@ export function DiamondGrade({ p }) {
       <Panel title={`Colour ${p.colour}`} out><Facts rows={[["Grade", p.colour], ["Group", colourNote(p.colour)], ["Where it sits", `${at + 1} of ${COLOURS.length} grades`], ["Shows colour to the eye?", at <= 3 ? "No" : at <= 6 ? "Only against a whiter stone" : at <= 9 ? "A faint warmth, face up" : "Yes"], ["Suits", at <= 5 ? "white gold and platinum" : at <= 9 ? "yellow or rose gold, which hides the warmth" : "yellow gold, or a stone chosen for its warm colour"]]} /></Panel>
       <Panel title="The scale"><Facts rows={[["D, E, F", "Colourless"], ["G, H, I, J", "Near colourless: the best value for most people"], ["K, L, M", "Faint yellow, warm and often charming in yellow gold"], ["N to R", "Very light yellow"], ["S to Z", "Light yellow"]]} /></Panel>
       <p className="text-muted text-sm">Colour is graded face down against a white card, which is not how anyone wears a ring. In a setting, G to J looks white to almost everyone.</p>
-    </div>
-  );
-}
-
-/* ---------- astrology ---------- */
-export function Navratna({ p }) {
-  const n = NAVRATNA.find((x) => x.planet === p.planet);
-  return (
-    <div className="grid gap-5">
-      <Panel title={`${n.stone} for ${n.planet}`} out>
-        <Facts rows={[["Planet", n.planet], ["Main stone", n.stone], ["Substitutes", n.also], ["Metal", n.metal], ["Finger", n.finger], ["Day to begin", n.day], ["Mantra", n.mantra]]} />
-      </Panel>
-      <Panel title="Why people wear it"><p className="text-sm leading-relaxed">{n.why}.</p></Panel>
-      <Panel title="Before you buy">
-        <Facts rows={[["Weight", "usually one ratti for every twelve pounds of body weight"], ["Setting", "the stone must touch the skin, so the back of the setting is left open"], ["Natural stone", "ask for a laboratory report: heated, glass-filled and lab-grown stones are sold as natural every day"], ["Trial", "many astrologers suggest wearing it for a month before buying something costly"]]} />
-      </Panel>
-      <p className="text-muted text-sm">Gemstone astrology is a matter of belief and tradition, not of science. Nothing here is medical, legal or financial advice, and a stone is no substitute for treatment.</p>
-    </div>
-  );
-}
-
-export function GemRatti({ p }) {
-  const [kg, setKg] = useState("60");
-  const ratti = rattiFor(Number(kg) || 0);
-  return (
-    <div className="grid gap-5">
-      <div className="max-w-xs"><Num label="Your body weight (kg)" value={kg} onChange={setKg} /></div>
-      <Panel title={`${p.stone} weight`} out>
-        <Facts rows={[["Body weight", `${trim(Number(kg) || 0, 1)} kg, ${trim((Number(kg) || 0) * 2.20462, 1)} lb`], ["Suggested weight", `${trim(ratti, 2)} ratti`], ["In carats", `${trim(ratti * 0.90625, 2)} ct`], ["In grams", `${trim(ratti * 0.18125, 3)} g`], ["Round up to", `${Math.ceil(ratti)} ratti, as stones are sold in whole ratti`]]} />
-      </Panel>
-      <Facts rows={[["The rule used", "one ratti for every twelve pounds of body weight"], ["One ratti", "0.18125 g, or about 0.906 carat"], ["Lighter stones", "a smaller stone is often advised for a first trial"]]} />
-      <p className="text-muted text-sm">Astrologers differ on weight, and some go by the chart rather than by the body. This is the most commonly quoted rule, not a settled one.</p>
-    </div>
-  );
-}
-
-export function SignGem({ p }) {
-  const s = SIGN_GEMS.find((x) => x.sign === p.sign);
-  const vedic = NAVRATNA.find((x) => x.stone === s.vedic) || NAVRATNA.find((x) => x.planet === s.planet);
-  return (
-    <div className="grid gap-5">
-      <Panel title={`Stones for ${s.sign}`} out>
-        <Facts rows={[["Western birthstone", s.western], ["Vedic stone", s.vedic], ["Ruling planet", s.planet], ["Metal", vedic?.metal || "gold or silver"], ["Finger", vedic?.finger || "ring finger"], ["Day to begin", vedic?.day || "the planet's own day"]]} />
-      </Panel>
-      <Panel title="The two traditions">
-        <Facts rows={[["Western", "goes by the month you were born in, and is mostly a modern jewellery custom"], ["Vedic", "goes by the planet ruling your sign or your moon sign, and is older"], ["Which to follow", "they often disagree; pick the tradition you actually follow, not both at once"]]} />
-      </Panel>
-      <p className="text-muted text-sm">Written for interest. A stone chosen by a chart reading, rather than by sun sign alone, is what a Vedic astrologer would advise.</p>
-    </div>
-  );
-}
-
-export function MonthGem({ p }) {
-  const m = MONTH_GEMS.find((x) => x.month === p.month);
-  const at = MONTH_GEMS.findIndex((x) => x.month === p.month);
-  const sign = SIGN_GEMS[(at + 3) % 12];
-  return (
-    <div className="grid gap-5">
-      <Panel title={`${m.month} birthstone`} out><Facts rows={[["Stone", m.stone], ["Said to stand for", m.means], ["Signs in this month", `${SIGN_GEMS[(at + 9) % 12].sign} and ${sign.sign}`]]} /></Panel>
-      <Panel title="All twelve months"><Facts rows={MONTH_GEMS.map((x) => [x.month, x.stone])} /></Panel>
-      <p className="text-muted text-sm">The modern birthstone list was settled by the American jewellery trade in 1912 and has been added to since. Older lists differ, which is why you sometimes see two stones for a month.</p>
-    </div>
-  );
-}
-
-export function NakGem({ p }) {
-  const n = NAVRATNA.find((x) => x.planet === p.lord);
-  return (
-    <div className="grid gap-5">
-      <Panel title={`${p.nakshatra} nakshatra`} out>
-        <Facts rows={[["Nakshatra", p.nakshatra], ["Ruling planet", p.lord], ["Stone", n?.stone || p.stone], ["Substitutes", n?.also || "ask your astrologer"], ["Metal", n?.metal || "gold or silver"], ["Finger", n?.finger || "ring finger"], ["Day to begin", n?.day || "the planet's own day"], ["Mantra", n?.mantra || ""]]} />
-      </Panel>
-      <p className="text-muted text-sm">A nakshatra is the lunar mansion the Moon sat in at your birth, worked out from your birth time and place. The stone follows the planet that rules it.</p>
     </div>
   );
 }

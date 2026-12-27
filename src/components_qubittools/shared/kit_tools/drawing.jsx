@@ -30,6 +30,44 @@ export function Drawing({ p, id }) {
   );
 }
 
+
+/**
+ * One spur gear drawing maker, in place of the 1,646 pages that were the same drawing with the module and the tooth
+ * count already filled in. Everything those pages showed is here, and anything between them is here too: a module they
+ * did not cover, or a tooth count past the hundred they stopped at.
+ */
+export function GearMaker({ id = "spur-gear" }) {
+  const [m, setM] = useState("2");
+  const [z, setZ] = useState("24");
+  const [bore, setBore] = useState("");
+  const mod = Math.min(50, Math.max(0.1, Number(m) || 1));
+  const teeth = Math.min(400, Math.max(6, Math.round(Number(z) || 24)));
+  const part = useMemo(() => drawPart({ shape: "gear", m: mod, z: teeth, ...(Number(bore) > 0 ? { bore: Number(bore) } : {}) }), [mod, teeth, bore]);
+  const svg = useMemo(() => toSvg(part), [part]);
+  const name = `spur-gear-module-${String(mod).replace(".", "-")}-${teeth}-teeth`;
+  return (
+    <div className="grid gap-5">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Num label="Module (mm)" value={m} onChange={setM} min="0.1" step="0.1" />
+        <Num label="Number of teeth" value={z} onChange={setZ} min="6" step="1" />
+        <Num label="Bore diameter (mm)" value={bore} onChange={setBore} min="0" />
+      </div>
+      <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white p-3" role="img"
+        aria-label={`Dimensioned drawing of a module ${mod} spur gear with ${teeth} teeth`}
+        dangerouslySetInnerHTML={{ __html: svg.replace(/ width="[^"]*" height="[^"]*"/, ' style="width:100%;height:auto;max-height:70vh"') }} />
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn btn-primary" onClick={() => saveText(toDxf(part), `${name}.dxf`, "application/dxf")}>Download DXF</button>
+        <button type="button" className="btn btn-soft" onClick={() => saveText(svg, `${name}.svg`, "image/svg+xml")}>Download SVG</button>
+        <button type="button" className="btn btn-soft" onClick={() => savePng(svg, `${name}.png`, 2000)}>Download PNG</button>
+        <button type="button" className="btn btn-soft" onClick={() => printHtml(svg.replace(/ width="[^"]*" height="[^"]*"/, ' style="width:100%;height:auto;max-height:260mm"'))}>Print</button>
+      </div>
+      <Panel title="Sizes"><Facts rows={part.table} /></Panel>
+      {part.note && <p className="text-muted text-sm">{part.note}</p>}
+      <p className="text-muted text-xs">A 20° pressure angle, the common one. The DXF is the outline at full size in millimetres, without dimensions, so it can go straight into CAD or CAM. Check important sizes against the current standard before making parts.</p>
+    </div>
+  );
+}
+
 const um = (v) => `${v > 0 ? "+" : ""}${trim(v, 1)} µm`;
 export function Fit({ p }) {
   const hole = p.zone[0] === p.zone[0].toUpperCase();

@@ -8,7 +8,7 @@ import { ALIASES } from "@/lib/qubit-tools-alias";
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { toolSeo } from "@/lib/qubit-seo";
 import { pageRoute } from "@/lib/routing.js";
-import { FORMULAS, GUIDES } from "@/lib/qubit-kits/formulas.js";
+import { FORMULAS } from "@/lib/qubit-kits/formulas.js";
 import { KARATS, RING_LIST, WEIGHTS, chainWeight, hallmark, plating, ringSizes, usToMm, mmToUs, ukSize } from "@/lib/qubit-kits/jewel.js";
 import { GEMS, SHAPES, caratToRatti, diamondMm, gemWeight, mmToCarat, rattiFor } from "@/lib/qubit-kits/gems.js";
 import { bbox, bearing, destination, fromGeohash, fromMgrs, fromUtm, haversine, readGeo, resolution, ringArea, toDms, toGeohash, toMgrs, toUtm, utmZone, vincenty, writeGeo } from "@/lib/qubit-kits/gis.js";
@@ -26,8 +26,8 @@ const sane = (v) => expect(String(v)).not.toMatch(/NaN|undefined|Infinity/);
 const near = (a, b, tol) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol);
 
 describe("second kit registry", () => {
-  it("adds 10,100 tools with their own addresses and names", () => {
-    expect(KIT_TOOLS2_).toHaveLength(10100);
+  it("adds 10,089 tools with their own addresses and names", () => {
+    expect(KIT_TOOLS2_).toHaveLength(10089);
     expect(KIT_TOTAL2).toBe(KIT_TOOLS2_.length); // run node scripts/build-kits.mjs
     expect(new Set(ALL_TOOLS_.map((t) => t.id)).size).toBe(ALL_TOOLS_.length);
     // No kit tool may take a name another tool already uses. (A handful of older calculators share a name with each
@@ -74,12 +74,11 @@ describe("second kit registry", () => {
       expect(rows.length, id).toBeGreaterThan(0);
       for (const [label, value] of rows) { expect(label, id).toBeTruthy(); sane(value); }
     }
-    for (const [id, g] of Object.entries(GUIDES)) { expect(g.rows.length, id).toBeGreaterThan(0); for (const [a, b] of g.rows) { expect(a, id).toBeTruthy(); expect(b, id).toBeTruthy(); } }
     // The kinds whose pages are driven by the formula table; the file-handling screens carry their own code.
-    const driven = ["jewelCalc", "ringTool", "gemGuide", "hairTool", "skinTool", "beautyTool", "geoTool", "braTool"];
+    const driven = ["jewelCalc", "ringTool", "hairTool", "skinTool", "beautyTool", "geoTool", "braTool"];
     const used = KIT_TOOLS2_.filter((t) => driven.includes(t.kit)).map((t) => t.p.tool);
     expect(used.length).toBeGreaterThan(100);
-    for (const id of used) expect(FORMULAS[id] || GUIDES[id], id).toBeTruthy();
+    for (const id of used) expect(FORMULAS[id], id).toBeTruthy();
   });
 });
 

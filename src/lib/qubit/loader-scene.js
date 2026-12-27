@@ -33,9 +33,9 @@ pot | food kitchen-measures food-calories
 paw | pets vets
 wheel | vehicles
 run | sports fitness
-orbit | astronomy astrology vedic-astrology chinese-astrology mayan-astrology numerology panchang vastu tarot palmistry horoscopes
+orbit | astronomy
 rain | weather earth-science
-clock | time-zones countdowns calendars islamic hindu religions
+clock | time-zones countdowns
 ruler | conversion surveying-and-maps clothing-sizes photography image sewing-and-knitting crafts
 thermo | heating-and-cooling
 drop | water-and-plumbing

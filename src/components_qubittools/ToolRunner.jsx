@@ -1,19 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { ASTRO_PAGES } from "@/lib/qubit/astro-index.js";
-import { CHART_IDS } from "@/lib/qubit-tools-charts.js";
-import { TAROT_READINGS } from "@/lib/qubit-tools-tarot.js";
-import { PALM_LINE_IDS } from "@/lib/qubit-tools-palm.js";
-import { CHECK_PAGES, HORO_PAGES, YEAR_PAGES } from "@/lib/qubit-tools-horoscope.js";
-import { PANCHANG_PAGES } from "@/lib/qubit-tools-faith.js";
 import { ELEMENT_TOOLS, idsOf } from "@/lib/qubit-tools-lab.js";
 import { worldIds } from "@/lib/qubit-tools-world.js";
 import { LAND_TOOLS } from "@/lib/qubit-tools-land.js";
 import { NICHE_TOOLS } from "@/lib/qubit-tools-niche.js";
 import { MOON_TOOLS } from "@/lib/qubit-tools-moon.js";
 import { BENCH_TOOLS, VLAB_TOOLS } from "@/lib/qubit-tools-vlab.js";
-import { KIT2_KINDS, KIT3_KINDS, KIT4_KINDS, KIT5_KINDS, KIT6_KINDS } from "@/lib/qubit-tools-kits-count.js";
+import { KIT2_KINDS, KIT3_KINDS, KIT5_KINDS, KIT6_KINDS } from "@/lib/qubit-tools-kits-count.js";
 
 // While a tool's code loads: the rough shape of a tool (a work area and a button) instead of a line of text.
 const Loading = () => (
@@ -45,7 +39,6 @@ const lnk = () => import("./tools/share_tools/link-tools.jsx");
 const fil = () => import("./tools/files_tools/file-tools.jsx");
 const ppt = () => import("./tools/ppt_tools/ppt-tools.jsx");
 const prs = () => import("./tools/ppt_tools/presenter.jsx");
-const ast = () => import("./astro/astrology_tools/astro-tools.jsx");
 const cal = () => import("./calc-tools.jsx");
 const bio = () => import("./tools/biology_tools/bio-tools.jsx");
 const chm = () => import("./tools/chemistry_tools/chem-tools.jsx");
@@ -53,10 +46,7 @@ const ipt = () => import("./tools/network_tools/ip-tools.jsx");
 const lov = () => import("./tools/love_tools/love-tools.jsx");
 const pet = () => import("./tools/pet_tools/pet-tools.jsx");
 const aut = () => import("./tools/automation_tools/auto-tools.jsx");
-const clt = () => import("./astro/calendar_tools/calendar-tools.jsx");
 const cnv = () => import("./tools/conversion_tools/convert-tools.jsx");
-const isl = () => import("./astro/islamic_tools/islamic-tools.jsx");
-const mys = () => import("./astro/mystic_tools/mystic-tools.jsx");
 const csx = () => import("./canvas/css_tools/css-tools.jsx");
 const aud = () => import("./tools/audio_tools/audio-tools.jsx");
 const mus = () => import("./tools/music_tools/music-tools.jsx");
@@ -65,7 +55,6 @@ const sta = () => import("./tools/statistics_tools/stats-tools.jsx");
 const pro = () => import("./tools/statistics_tools/prob-tools.jsx");
 const dis = () => import("./tools/statistics_tools/dist-tools.jsx");
 const sim = () => import("./tools/simulator_tools/sim-tools.jsx");
-const astro = () => import("./astro/astrology_tools/astro-pages.jsx");
 const csv = () => import("./tools/csv_tools/csv-tools.jsx");
 const cln = () => import("./tools/csv_tools/table-cleaner.jsx");
 const xlc = () => import("./tools/excel_tools/excel-converters.jsx");
@@ -79,20 +68,7 @@ const col = () => import("./tools/image_tools/collage-tools.jsx");
 const vid = () => import("./tools/video_tools/video-tools.jsx");
 const vcl = () => import("./tools/video_tools/video-collage.jsx");
 
-// Every astrology page is the same screen; the id picks the page.
-const AstroScreen = pick(astro, "AstroPage");
-const trt = () => import("./astro/tarot_tools/tarot-tools.jsx");
-const TarotScreen = pick(trt, "TarotPage"), TarotReadingScreen = pick(trt, "SubjectReading");
-const ASTRO_RUNNERS = Object.fromEntries(ASTRO_PAGES.map((p) => [p.id, p.kind.startsWith("t-") ? TarotScreen : AstroScreen]));
-// Every chart calculator is one screen too.
-const ChartScreen = pick(() => import("./astro/astrology_tools/chart-tools.jsx"), "ChartScreen");
-const CHART_RUNNERS = Object.fromEntries(CHART_IDS.map((id) => [id, ChartScreen]));
-const plm = () => import("./astro/palm_tools/palm-tools.jsx");
-const PalmLine = pick(plm, "LineReading");
-const hor = () => import("./astro/horoscope_tools/horoscope-tools.jsx"), num = () => import("./astro/numerology_tools/num-tools.jsx");
-const HoroscopeScreen = pick(hor, "Horoscope"), CheckScreen = pick(num, "NumberCheck");
-const PanchangScreen = pick(() => import("./astro/panchang_tools/panchang-tools.jsx"), "PanchangToday");
-const vas = () => import("./astro/vastu_tools/vastu-tools.jsx"), NamePair = pick(() => import("./tools/love_tools/name-match.jsx"), "NamePair");
+const NamePair = pick(() => import("./tools/love_tools/name-match.jsx"), "NamePair");
 const same = (ids, Tool) => Object.fromEntries(ids.map((id) => [id, Tool]));
 const elm = () => import("./tools/element_tools/element-tools.jsx"), dsa = () => import("./tools/dsa_tools/dsa-tools.jsx"), sfx = () => import("./tools/sfx_tools/sfx-tools.jsx"), aum = () => import("./tools/audio_tools/audio-more.jsx"), vmo = () => import("./tools/video_tools/video-more.jsx");
 // First the screen that most tools of a kind share, then the ones with a screen of their own.
@@ -106,21 +82,17 @@ const LAB = {
   "voice-recorder": pick(aum, "VoiceRecorder"), "audio-visualizer": pick(aum, "AudioVisualizer"),
   "video-merger": pick(vmo, "VideoMerger"), "photo-slideshow-maker": pick(vmo, "VideoMerger"), "screen-recorder": pick(vmo, "Recorder"), "webcam-recorder": pick(vmo, "Recorder"), "audio-visualizer-video-maker": pick(vmo, "SoundVideo"), "subtitle-converter": pick(vmo, "SubtitleTool"),
 };
-// Personality tests, vehicles, keyboards, religions and automation.
-const qzt = () => import("./shared/quiz_tools/quiz-tools.jsx"), veh = () => import("./tools/vehicle_tools/vehicle-tools.jsx"), kbd = () => import("./tools/keyboard_tools/keyboard-tools.jsx"), typ = () => import("./tools/keyboard_tools/typing-tools.jsx"), fth = () => import("./astro/faith_tools/faith-tools.jsx"), atl = () => import("./tools/automation_tools/AutomationTool.jsx");
-const Lines = pick(typ, "LanguageTyping"), Beads = pick(fth, "BeadCounter"), Verse = pick(fth, "VerseOfDay"), Bell = pick(fth, "BellTimer"), Clicks = pick(typ, "ClickTester");
+// Personality tests, vehicles, keyboards and automation.
+const qzt = () => import("./shared/quiz_tools/quiz-tools.jsx"), veh = () => import("./tools/vehicle_tools/vehicle-tools.jsx"), kbd = () => import("./tools/keyboard_tools/keyboard-tools.jsx"), typ = () => import("./tools/keyboard_tools/typing-tools.jsx"), atl = () => import("./tools/automation_tools/AutomationTool.jsx");
+const Lines = pick(typ, "LanguageTyping"), Clicks = pick(typ, "ClickTester");
 const WORLD = {
   ...same(worldIds("personality"), pick(qzt, "PersonalityTest")), "16-types-compatibility": pick(qzt, "TypeCompare"),
   ...same(worldIds("vehicles"), pick(veh, "default")), "dashboard-warning-lights": pick(veh, "DashboardLights"), "road-sign-meanings": pick(veh, "RoadSigns"), "fuel-log": pick(veh, "FuelLog"),
   ...same(worldIds("kb-boards"), pick(kbd, "LanguageKeyboard")), ...same(worldIds("kb-write"), pick(kbd, "PhoneticTyping")), "hindi-to-hinglish-converter": pick(kbd, "HindiToHinglish"), ...same(worldIds("kb-signs"), pick(kbd, "SymbolBoard")),
   ...same(worldIds("kb-tests"), Lines), "multilingual-typing-test": Lines, "typing-test-for-exams": pick(typ, "ExamTyping"), "typing-lessons": pick(typ, "TypingLessons"), "typing-game": pick(typ, "TypingGame"), "code-typing-test": pick(typ, "CodeTyping"), "numeric-keypad-typing-test": pick(typ, "NumpadTyping"),
   "keyboard-tester": pick(typ, "KeyTester"), "key-code-finder": pick(typ, "KeyCodes"), "mouse-tester": pick(typ, "MouseTester"), "click-speed-test": Clicks, "spacebar-counter": Clicks,
-  ...same([...worldIds("hindu"), ...worldIds("religions"), "islamic-holidays-calendar"], pick(fth, "default")),
-  ...same("hindu-mantras-with-meaning hindu-gods-guide bhagavad-gita-chapters-summary solah-sanskar-list hindu-pilgrimage-guide 99-names-of-allah daily-duas salah-rakat-guide sikh-gurus-guide mool-mantar-meaning eightfold-path-guide 24-tirthankaras-list religious-greetings-guide place-of-worship-etiquette".split(" "), pick(fth, "Browse")),
-  ...same(["mantra-jaap-counter", "navkar-mantra-counter", "waheguru-simran-counter", "buddhist-mala-counter"], Beads), "bhagavad-gita-verse-of-the-day": Verse, "bible-verse-of-the-day": Verse, "om-chanting-timer": Bell, "meditation-bell-timer": Bell,
-  "hanuman-chalisa": pick(fth, "ChalisaReader"), "rosary-guide": pick(fth, "RosaryGuide"), "puja-samagri-list": pick(fth, "PujaList"), "prayer-journal": pick(fth, "PrayerJournal"),
   ...same(worldIds("automation"), pick(atl, "default")), "text-workflow-builder": pick(atl, "TextWorkflow"),
-  ...same(["road-sign-quiz", "road-rules-quiz", "ramayana-quiz", "mahabharata-quiz", "bible-quiz", "world-religions-quiz"], pick(qzt, "KnowledgeQuiz")),
+  ...same(["road-sign-quiz", "road-rules-quiz"], pick(qzt, "KnowledgeQuiz")),
 };
 const TOOLS = {
   ...same(VLAB_TOOLS.map((t) => t.id), dynamic(() => import("./tools/vlab_tools/vlab-tools.jsx"), { ssr: false, loading: Loading })),
@@ -130,14 +102,8 @@ const TOOLS = {
   ...same(MOON_TOOLS.map((t) => t.id), dynamic(() => import("./tools/moon_tools/moon-tools.jsx"), { ssr: false, loading: Loading })),
   ...LAB,
   ...WORLD,
-  ...Object.fromEntries(PANCHANG_PAGES.map((id) => [id, PanchangScreen])),
-  "vastu-room-direction-checker": pick(vas, "RoomChecker"),
-  "vastu-score-calculator": pick(vas, "HomeScore"),
-  "vastu-sleeping-direction": pick(vas, "SleepDirection"),
-  "feng-shui-bagua-map": pick(vas, "BaguaMap"),
   "friendship-calculator": NamePair,
   "name-compatibility-calculator": NamePair,
-  "lucky-name-numerology-calculator": pick(num, "LuckyName"),
   "number-base-converter": pick(cnv, "NumberBase"),
   "roman-numerals": pick(cnv, "RomanNumerals"),
   "number-to-words": pick(cnv, "NumberToWords"),
@@ -145,16 +111,6 @@ const TOOLS = {
   "fuel-economy-converter": pick(cnv, "FuelEconomy"),
   "cooking-converter": pick(cnv, "CookingConverter"),
   "time-zone-converter": pick(cnv, "TimeZoneConverter"),
-  "prayer-times": pick(isl, "PrayerTimes"),
-  "ramadan-timetable": pick(isl, "RamadanTimetable"),
-  "qibla-direction": pick(isl, "QiblaDirection"),
-  "zakat-calculator": pick(isl, "ZakatCalculator"),
-  "tasbih-counter": pick(isl, "TasbihCounter"),
-  "tarot-reading": pick(mys, "TarotReading"),
-  "daily-tarot": pick(mys, "DailyTarot"),
-  "tarot-card-meanings": pick(mys, "TarotMeanings"),
-  "palm-reader": pick(plm, "PalmReader"),
-  "palmistry-guide": pick(plm, "PalmistryGuide"),
   "css-gradient": pick(csx, "GradientGenerator"),
   "box-shadow": pick(csx, "BoxShadowGenerator"),
   "border-radius": pick(csx, "BorderRadiusGenerator"),
@@ -183,11 +139,7 @@ const TOOLS = {
   "binaural-beats": pick(slp, "BinauralBeats"),
   "lullaby-music-box": pick(slp, "LullabyMusicBox"),
   "breathing-478": pick(slp, "BreathingGuide"),
-  "hijri-calendar": pick(clt, "HijriCalendar"),
-  "vedic-panchang": pick(clt, "VedicPanchang"),
-  "hindu-calendar": pick(clt, "HinduCalendar"),
-  "calendar-converter": pick(clt, "CalendarConverter"),
-  "date-calculator": pick(clt, "DateCalculator"),
+  "date-calculator": pick(() => import("./tools/date_tools/date-calculator.jsx"), "DateCalculator"),
   "merge-pdf": pick(pdf, "MergePdf"),
   "split-pdf": pick(pdf, "SplitPdf"),
   "compress-pdf": pick(pdf, "CompressPdf"),
@@ -280,33 +232,7 @@ const TOOLS = {
   "page-replacement-simulator": pick(sim, "PageReplacementSimulator"),
   "disk-scheduling-simulator": pick(sim, "DiskSchedulingSimulator"),
   "sorting-algorithm-visualizer": pick(sim, "SortingVisualizer"),
-  ...ASTRO_RUNNERS,
-  ...CHART_RUNNERS,
-  ...Object.fromEntries(TAROT_READINGS.map((id) => [id, TarotReadingScreen])),
-  "pick-a-card-tarot": pick(trt, "PickACard"),
-  "tarot-card-combinations": pick(trt, "Combinations"),
-  "zodiac-tarot-cards": pick(trt, "ZodiacCards"),
-  "tarot-quiz": pick(trt, "TarotQuiz"),
-  "tarot-memory-game": pick(trt, "MemoryGame"),
-  ...Object.fromEntries([...HORO_PAGES.map((id) => [id, HoroscopeScreen]), ...YEAR_PAGES.map((id) => [id, ChartScreen]), ...CHECK_PAGES.map((id) => [id, CheckScreen])]),
-  "sun-sign-calculator": pick(hor, "SunSign"),
-  "flames-calculator": pick(hor, "FlamesGame"),
-  "lo-shu-grid-calculator": pick(num, "LoShuGrid"),
-  "lucky-numbers-by-date-of-birth": pick(num, "LuckyNumbers"),
-  "personal-day-calculator": pick(num, "PersonalDay"),
-  "numerology-compatibility-calculator": pick(num, "NumberMatch"),
-  ...Object.fromEntries(PALM_LINE_IDS.map((id) => [id, PalmLine])),
-  "left-and-right-hand-reading": pick(plm, "TwoHands"),
-  "palmistry-compatibility": pick(plm, "HandMatch"),
-  "palm-line-tracer": pick(plm, "PalmTracer"),
-  "rare-palm-lines": pick(plm, "RareLines"),
-  "hand-shape-calculator": pick(plm, "HandShape"),
-  "finger-length-palmistry": pick(plm, "FingerReading"),
-  "thumb-reading": pick(plm, "ThumbReading"),
-  "palm-mounts-reading": pick(plm, "MountReading"),
-  "palm-markings-meaning": pick(plm, "PalmMarks"),
-  "fingerprint-palmistry": pick(plm, "Fingerprints"),
-  "palmistry-quiz": pick(plm, "PalmQuiz"),
+  "flames-calculator": pick(() => import("./tools/love_tools/flames.jsx"), "FlamesGame"),
   "benfords-law-calculator": pick(dis, "BenfordsLaw"),
   "beta-distribution-calculator": pick(dis, "BetaDistribution"),
   "binomial-distribution-calculator": pick(dis, "BinomialDistribution"),
@@ -410,6 +336,7 @@ const TOOLS = {
   "excel-case-changer": pick(() => import("./tools/excel_tools/case-changer.jsx"), "CaseChanger"),
   "word-find-replace": pick(wrm, "WordFindReplace"),
   "word-compare": pick(wrm, "WordCompare"),
+  "gear-drawing-maker": dynamic(() => import("./shared/kit_tools/drawing.jsx").then((m) => m.GearMaker), { ssr: false, loading: Loading }),
   "word-remove-pages": pick(wrm, "WordRemovePages"),
   "word-to-pdf": pick(wrm, "WordToPdf"),
   "markdown-to-word": pick(wrm, "MarkdownToWord"),
@@ -475,13 +402,6 @@ const TOOLS = {
   "word-to-markdown": pick(wrd, "WordToMarkdown"),
   "text-to-word": pick(wrd, "TextToWord"),
   "word-stats": pick(wrd, "WordStats"),
-  "numerology-calculator": pick(ast, "NumerologyCalculator"),
-  "name-number": pick(ast, "NameNumber"),
-  "mulank-bhagyank": pick(ast, "MulankBhagyank"),
-  "zodiac-sign": pick(ast, "ZodiacSign"),
-  "moon-sign": pick(ast, "MoonSign"),
-  "moon-phase": pick(ast, "MoonPhase"),
-  "zodiac-compatibility": pick(ast, "ZodiacCompatibility"),
   "percentage-calculator": pick(cal, "PercentageCalculator"),
   "emi-calculator": pick(cal, "EmiCalculator"),
   "scientific-calculator": pick(cal, "ScientificCalculator"),
@@ -519,7 +439,6 @@ const Calc = dynamic(() => import("./shared/calc/CalcTool.jsx"), { ssr: false, l
 const Kit = dynamic(() => import("./shared/kit_tools/KitScreen.jsx"), { ssr: false, loading: Loading });
 const Kit2 = dynamic(() => import("./shared/kit_tools/Kit2Screen.jsx"), { ssr: false, loading: Loading });
 const Kit3 = dynamic(() => import("./shared/kit_tools/Kit3Screen.jsx"), { ssr: false, loading: Loading });
-const Kit4 = dynamic(() => import("./shared/kit_tools/Kit4Screen.jsx"), { ssr: false, loading: Loading });
 const Kit5 = dynamic(() => import("./shared/kit_tools/Kit5Screen.jsx"), { ssr: false, loading: Loading });
 const Kit6 = dynamic(() => import("./shared/kit_tools/Kit6Screen.jsx"), { ssr: false, loading: Loading });
 
@@ -528,7 +447,7 @@ export default function ToolRunner({ id, tone, file, like, start, kit, p }) {
   const code = file ? id : like || id, Tool = file ? Calc : TOOLS[code] || More;
   return (
     <div style={{ "--tool": tone }}>
-      {kit ? (KIT6_KINDS.includes(kit) ? <Kit6 id={id} kit={kit} p={p} /> : KIT5_KINDS.includes(kit) ? <Kit5 id={id} kit={kit} p={p} /> : KIT4_KINDS.includes(kit) ? <Kit4 id={id} kit={kit} p={p} /> : KIT3_KINDS.includes(kit) ? <Kit3 id={id} kit={kit} p={p} /> : KIT2_KINDS.includes(kit) ? <Kit2 id={id} kit={kit} p={p} /> : <Kit id={id} kit={kit} p={p} />) : <Tool id={code} file={file} start={start} />}
+      {kit ? (KIT6_KINDS.includes(kit) ? <Kit6 id={id} kit={kit} p={p} /> : KIT5_KINDS.includes(kit) ? <Kit5 id={id} kit={kit} p={p} /> : KIT3_KINDS.includes(kit) ? <Kit3 id={id} kit={kit} p={p} /> : KIT2_KINDS.includes(kit) ? <Kit2 id={id} kit={kit} p={p} /> : <Kit id={id} kit={kit} p={p} />) : <Tool id={code} file={file} start={start} />}
     </div>
   );
 }

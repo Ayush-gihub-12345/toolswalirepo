@@ -1,4 +1,4 @@
-// Search copy for the personality tests, vehicle, keyboard, Hindu, religion and automation tools.
+// Search copy for the personality tests, vehicle, keyboard and automation tools.
 import { BOARD_IDS, PHONETIC_IDS, TEST_IDS, WORLD_TOOLS } from "../qubit-tools-world.js";
 import { PERSONALITY } from "../qubit/personality.js";
 import { TYPING_LANGS } from "../qubit/typing.js";
@@ -48,53 +48,6 @@ ipa-keyboard | all sounds of the alphabet | What is the IPA? | An alphabet in wh
 special-characters-keyboard | accents, arrows and stars | Can I use them in a name or a bio? | Mostly yes. Some sites allow only plain letters in user names.
 currency-symbols-keyboard | rupee, euro, pound and more | How do I type the rupee sign? | On Indian keyboards with AltGr and 4. Otherwise copy it here.
 braille-keyboard | all 64 patterns | Can a blind reader read this? | A screen reader or a Braille display can. Print for the fingers needs raised dots.
-hanuman-chalisa | Hindi text and English meaning | How many verses are there? | Forty chaupais, which give it its name, with dohas at the start and the end.
-mantra-jaap-counter | a mala of 108 beads | Why 108? | It is a holy number in Hindu, Jain and Buddhist tradition, and there are many explanations for it.
-hindu-mantras-with-meaning | Sanskrit, sound and sense | Must the sound be perfect? | Try to say it clearly. Tradition values care and attention, and a teacher helps with the rest.
-om-chanting-timer | one Om with every breath | Which tone is it? | About 136 hertz, which many teachers use for Om.
-bhagavad-gita-verse-of-the-day | a shloka and its meaning | Whose translation is it? | Our own plain words. For study, read a full edition with a commentary.
-bhagavad-gita-chapters-summary | 18 chapters, one line each | How many verses are there? | 700 in most editions. Some count 701, with one more in chapter 13.
-hindu-gods-guide | vahana, day and mantra | Why are there so many? | Many Hindus see them as faces of one reality.
-solah-sanskar-list | from birth to the last rites | Are all sixteen kept today? | Rarely. Naming, first food, first haircut, thread, wedding and last rites are the most common.
-hindu-pilgrimage-guide | Jyotirlingas and Char Dham | When is Kedarnath open? | From about May to the end of October. The exact days are fixed each year.
-ramayana-quiz | how well do you know the story? | Which telling is it based on? | Mostly on Valmiki's Ramayana. Other tellings differ in details.
-mahabharata-quiz | from the dice game to the heavens | How long is the epic? | About 100,000 verses, the longest poem in the world.
-tithi-birthday-finder | dates for the years ahead | Why does the date move? | A lunar year is about 11 days shorter than a solar one, and an extra month sets it right every few years.
-puja-samagri-list | eight pujas to tick off | Is the list complete? | It holds the common things. Show it to your priest, because customs differ.
-vrat-food-guide | what to eat in each fast | Who should not fast? | Children, those who are pregnant, and people with diabetes or on daily medicine should ask a doctor first.
-hindu-baby-name-finder | by letter and meaning | How do I find the lucky letter? | It comes from the birth star. The nakshatra calculator shows it.
-hindu-year-name-finder | the 60 Samvatsaras | Why is the northern name different? | The north follows Jupiter's own pace, so its count has moved ahead over the centuries.
-world-religious-holidays-calendar | nine faiths in one year | Are the Eid dates certain? | They are worked out ahead. The sighting of the Moon can move them by a day.
-religious-greetings-guide | what to say and how to answer | May I use a greeting of another faith? | Yes, said with respect it is almost always welcome.
-place-of-worship-etiquette | how to be a good guest | What works everywhere? | Modest clothes, a quiet phone, and shoes that come off easily.
-world-religions-quiz | 18 questions on many faiths | Is it neutral? | It asks for facts, such as names, books and days, and takes no side.
-prayer-journal | write, keep and look back | Who can read it? | Only people who use the same browser on the same device.
-christian-holy-days-calendar | Easter and all moving days | Why does Easter move? | It is the first Sunday after the first full Moon of spring, by church tables.
-bible-verse-of-the-day | King James Version | Why the old English? | This version is from 1611 and its sound is loved by many. Newer ones are easier to read.
-bible-reading-plan-generator | in a year or your own time | How long does a year plan take? | Three to four chapters a day, which is about 15 minutes.
-books-of-the-bible-list | 66 books and 1,189 chapters | Why do Catholic Bibles have more? | They hold seven more books of the Old Testament, from the Greek Bible.
-rosary-guide | each bead, prayer and mystery | Which mysteries are for today? | They follow the weekday, and the page picks them for you.
-bible-quiz | from Genesis to Revelation | Which Bible is it based on? | On stories that are the same in all of them.
-nanakshahi-calendar-converter | today's Sikh date | Why do gurdwaras differ? | Some use the fixed calendar of 2003 and some the later form that moves with the Moon.
-sikh-gurus-guide | from Guru Nanak to the Granth | Who is the Guru today? | The Guru Granth Sahib, since 1708.
-mool-mantar-meaning | word by word | Where does it stand? | At the very beginning of the Guru Granth Sahib.
-waheguru-simran-counter | 108 beads for naam simran | Do Sikhs need a mala? | No. It is only a help. Remembering the name is what counts.
-pachkhan-times | Navkarsi to Chauvihar | How is Navkarsi worked out? | It is 48 minutes after sunrise at your place.
-jain-calendar | feasts, Atham and Chaudas | Is it for Shvetambara or Digambara? | Both. The feasts of each are marked.
-navkar-mantra-counter | Namokar on 108 beads | Whom does the mantra name? | No single person. It bows to five kinds of worthy beings.
-24-tirthankaras-list | names and symbols | Who was the first? | Rishabhanatha, also called Adinatha.
-buddhist-holy-days-calendar | Vesak and Uposatha days | Why do countries differ? | They follow lunar calendars that add the extra month at different times.
-buddhist-mala-counter | 108 beads or breaths | How do I use a mala? | One bead for each mantra or breath, and turn round at the large bead.
-meditation-bell-timer | begin, pause and end | How long should I sit? | Five to ten minutes each day helps more than an hour once a month.
-eightfold-path-guide | eight parts for daily life | Must I follow them in order? | No. They grow together.
-hebrew-date-converter | today's Jewish date | When does the day change? | At sunset, not at midnight.
-jewish-holidays-calendar | Rosh Hashanah to Tisha B'Av | Why do they move? | The Hebrew calendar follows the Moon and adds a month in 7 of 19 years.
-yahrzeit-hebrew-birthday-calculator | dates for years ahead | What about Adar? | In a leap year this page uses Adar II. Ask your rabbi, because customs differ.
-shabbat-times | candles and havdalah in your city | How many minutes before sunset? | 18 is the most common custom, and 40 in Jerusalem.
-99-names-of-allah | Arabic and meaning | Where do they come from? | From the Quran and the tradition of the Prophet. Lists differ a little.
-daily-duas | Arabic, sound and meaning | Must I say them in Arabic? | Personal prayers can be said in any language.
-salah-rakat-guide | sunnah, fard and witr | Is it the same in every school? | The fard units are. Sunnah units are counted differently in some schools.
-islamic-holidays-calendar | Ramadan and both Eids | Why can Eid be a day later? | Many countries wait until the new Moon has been seen.
 cron-expression-converter | GitHub, AWS, Quartz, systemd | Why does AWS need a question mark? | It wants one of the two day fields left open, and marks that with a question mark.
 repeat-rule-generator | RRULE and .ics file | Which calendars read it? | Google Calendar, Outlook, Apple Calendar and most others.
 reminder-schedule-generator | follow-ups on the right day | Does it send messages? | No. It gives you the dates and a calendar file that reminds you.
@@ -126,15 +79,14 @@ const HERE = ["Do I need to install anything?", "No. It runs right here on the p
 const STEPS = {
   personality: ["Read a statement.", "Say how much you agree.", "See your result and copy it."], quiz: ["Choose 10 questions or all of them.", "Pick an answer and read why.", "See your score and go over the mistakes."], vehicles: ["Fill in the boxes. An example is there already.", "Read the answer, which changes as you type.", "Copy it, or save the table."],
   "kb-test": ["Pick a time or a lesson.", "Type what you see. The clock starts with your first key.", "Read your speed and try again."], "kb-tools": ["Click into the page.", "Press the keys or buttons you want to test.", "Read the numbers, and start again if you like."], "kb-signs": ["Choose a group of signs.", "Press the ones you want.", "Copy the text."],
-  list: ["Look through the list or search it.", "Choose a group to see less.", "Copy what you need."], spec: ["Pick a date, a year or a place.", "Read the answer and the table.", "Save the table, or add the days to your calendar."], beads: ["Choose what you repeat.", "Tap the ring for each bead.", "The count is kept until you start again."], automation: ["Fill in the boxes for your own case.", "Read what the page wrote for you.", "Copy or save it, and try it on a copy first."],
+  spec: ["Pick a date, a year or a place.", "Read the answer and the table.", "Save the table, or add the days to your calendar."], automation: ["Fill in the boxes for your own case.", "Read what the page wrote for you.", "Copy or save it, and try it on a copy first."],
 };
 const OWN = {
   "16-types-compatibility": ["Pick your type.", "Pick the other person's type.", "Read what you share and where you differ."], "dashboard-warning-lights": ["Find the light by colour or by name.", "Press it.", "Read what it means and what to do."], "road-sign-meanings": ["Choose a kind of sign.", "Read what it asks of you.", "Test yourself with the quiz."], "fuel-log": ["Add each fill-up with the kilometres on the clock.", "Tick the box when the tank is full.", "Watch your mileage and save the log."],
-  "hindi-to-hinglish-converter": ["Paste your Hindi text.", "Read it in English letters.", "Copy it."], "hanuman-chalisa": ["Read, or press Read along.", "Set the pace and the size of the letters.", "Switch the English meaning on or off."], "om-chanting-timer": ["Choose the minutes and the length of one Om.", "Press Begin and chant with the tone.", "A bell tells you when the time is up."], "meditation-bell-timer": ["Choose the minutes.", "Add a bell in between if you like.", "Press Begin and sit."], "puja-samagri-list": ["Choose the puja.", "Tick what you have and add your own things.", "Copy or print the list."], "prayer-journal": ["Choose a kind.", "Write your prayer and keep it.", "Mark it when it is answered."], "rosary-guide": ["Look at the mysteries of today.", "Press Next after each prayer.", "The ring shows where you are."],
-  "bhagavad-gita-verse-of-the-day": ["Read the verse of the day.", "Go on to another one if you like.", "Copy or share it."], "bible-verse-of-the-day": ["Read the verse of the day.", "Look through the others.", "Copy or share it."], "text-workflow-builder": ["Paste your text.", "Add steps and put them in order.", "Copy the result. The steps stay for next time."],
+  "hindi-to-hinglish-converter": ["Paste your Hindi text.", "Read it in English letters.", "Copy it."],
+  "text-workflow-builder": ["Paste your text.", "Add steps and put them in order.", "Copy the result. The steps stay for next time."],
 };
-const LISTS = "hindu-mantras-with-meaning bhagavad-gita-chapters-summary hindu-gods-guide solah-sanskar-list hindu-pilgrimage-guide religious-greetings-guide place-of-worship-etiquette sikh-gurus-guide mool-mantar-meaning 24-tirthankaras-list eightfold-path-guide 99-names-of-allah daily-duas salah-rakat-guide".split(" ");
-const kind = (t) => (/-quiz$/.test(t.id) && t.id !== "spirit-animal-quiz" ? "quiz" : STEPS[t.sub] ? t.sub : LISTS.includes(t.id) ? "list" : /-counter$/.test(t.id) ? "beads" : STEPS[t.cat] ? t.cat : "spec");
+const kind = (t) => (/-quiz$/.test(t.id) && t.id !== "spirit-animal-quiz" ? "quiz" : STEPS[t.sub] ? t.sub : STEPS[t.cat] ? t.cat : "spec");
 const TAIL = { "big-five-personality-test": "five scores in three minutes", "16-personality-types-test": "find your four letters", "enneagram-test": "which of the nine are you?", "disc-personality-test": "D, I, S or C?", "four-temperaments-test": "an old idea, a quick look", "introvert-extrovert-test": "or are you in between?" };
 function copy(t) {
   const c = BY[t.id], p = PERSONALITY[t.id], steps = OWN[t.id] || STEPS[kind(t)];
@@ -142,6 +94,6 @@ function copy(t) {
   const [, board] = /^(.*)-keyboard$/.exec(t.id) || []; if (BOARD_IDS.includes(board)) { const l = LANGS.find((x) => x.id === board); return { title: `${t.name} online: type ${l.own}`, steps: ["Click the keys, or type with your own keyboard.", "Press Shift for the second set of letters.", "Copy your text or save it."], faq: [[`Do I need to install anything to type ${l.name}?`, "No. The page turns your keys into the letters of the language."], ["Which layout is it?", `The usual one of ${l.name} computer keyboards, with extra letters in a row below.`], HERE] }; }
   const [, ph] = /^english-to-(.*)-typing$/.exec(t.id) || []; if (PHONETIC_IDS.includes(ph)) { const eg = { japanese: "sushi", vietnamese: "Vieejt" }[ph] || "namaste", n = LANGS.find((x) => x.id === ph).name; return { title: `${t.name}: write ${eg}, get ${writeText(eg, ph)}`, steps: ["Type a word with English letters.", "Press space, and it changes.", "Pick another spelling if you meant a different word."], faq: [["What if a word comes out wrong?", "Look at the suggestions under the box while you type, and press the right one."], ["Does it work on a phone?", `Yes, with the normal English keyboard. You need no ${n} keys.`], HERE] }; }
   const [, ty] = /^(.*)-typing-test$/.exec(t.id) || []; if (TEST_IDS.includes(ty)) { const l = TYPING_LANGS[ty]; return { title: `${t.name}: words per minute, live`, steps: ["Pick how long the test runs.", "Type the marked word and press space.", "Read your speed and the words to practise."], faq: [["Which words are used?", `${l.words.length} common ones, such as ${l.words.slice(0, 3).join(", ")}, in a new order each time.`], ["How is the speed counted?", "Five letters make one word, and only words typed right count."], HERE] }; }
-  return { title: `${t.name}: ${c.tail}`, steps, faq: [[c.q, c.a], t.id === "prayer-journal" ? ["Can I keep a copy?", "Yes. Copy everything and paste it where you like."] : HERE] };
+  return { title: `${t.name}: ${c.tail}`, steps, faq: [[c.q, c.a], HERE] };
 }
 export const WORLD_SEO = Object.fromEntries(WORLD_TOOLS.map((t) => [t.id, copy(t)]));

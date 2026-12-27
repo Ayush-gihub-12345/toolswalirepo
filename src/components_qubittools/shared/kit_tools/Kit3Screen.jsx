@@ -10,7 +10,7 @@ const clock = () => import("./clock.jsx"), cook = () => import("./cook.jsx"), re
 const SCREENS = {
   clockPair: pick(clock, "ClockPair"), cityTime: pick(clock, "CityTime"), sunCity: pick(clock, "SunCity"),
   ingredient: pick(cook, "Ingredient"), measure: pick(cook, "Measure"), cookTime: pick(cook, "CookTime"), swap: pick(cook, "Swap"), tin: pick(cook, "Tin"),
-  fileType: pick(refer, "FileType"), character: pick(refer, "Character"), command: pick(refer, "Command"), paperSize: pick(refer, "PaperSize"), resolution: pick(refer, "Resolution"), ppi: pick(refer, "Ppi"),
+  character: pick(refer, "Character"), command: pick(refer, "Command"), paperSize: pick(refer, "PaperSize"), resolution: pick(refer, "Resolution"), ppi: pick(refer, "Ppi"),
   countryPlug: pick(refer, "CountryPlug"), countryPhone: pick(refer, "CountryPhone"), countryFacts: pick(refer, "CountryFacts"),
 };
 export const KIT3_SCREENS = Object.keys(SCREENS);

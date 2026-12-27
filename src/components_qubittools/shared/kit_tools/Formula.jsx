@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FORMULAS, GUIDES } from "@/lib/qubit-kits/formulas.js";
+import { FORMULAS } from "@/lib/qubit-kits/formulas.js";
 import { Field, Panel, textareaCls } from "../../kit.jsx";
 import { Facts } from "./facts.jsx";
 
@@ -38,20 +38,4 @@ export function Formula({ p }) {
       </div>
     </div>
   );
-}
-
-/** A page that only has something to tell you, with nothing to work out. */
-export function Guide({ p }) {
-  const g = GUIDES[p.tool];
-  return (
-    <div className="grid gap-4">
-      <Panel title="At a glance" out><Facts rows={g.rows} /></Panel>
-      {g.note && <p className="text-muted text-sm leading-relaxed">{g.note}</p>}
-    </div>
-  );
-}
-
-/** Some pages in a group work something out and others only tell you; this picks whichever the page needs. */
-export function FormulaOrGuide({ p }) {
-  return GUIDES[p.tool] ? <Guide p={p} /> : <Formula p={p} />;
 }

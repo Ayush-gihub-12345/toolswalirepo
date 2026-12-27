@@ -11,7 +11,6 @@ electronic-parts | Free resistor, capacitor and inductor code lookup | Free colo
 biotech | Free biotech tools: enzymes, buffers, cells and DNA | Free lab tools for restriction sites, buffer recipes, cell seeding, antibiotic stocks, codons and DNA and protein sequences.
 cyber-security | Free cyber security tools: ports, events, headers | Free defensive security reference: network ports, Windows event IDs, CWE and OWASP risks, web headers, subnets and checksums.
 paint | Free online paint, mandala colouring and colour codes | Paint in your browser, draw pixel art, colour mandalas and look up colour codes and palettes. Free, with picture downloads.
-printable-paper | Free printable graph, dot, lined and music paper | Free graph, dot, lined, isometric, hex, Cornell and music paper in A3, A4, A5, Letter and Legal, to print or save as PDF.
 worksheets | Free printable worksheets: maths and writing practice | Free worksheets for times tables, sums, fractions, percentages, algebra and letter tracing, with answer keys to print.
 printable-calendars | Free printable calendars: monthly and yearly | Free calendar pages for every month from 2024 to 2060. Start on Sunday or Monday, add notes, then print or save as PDF.
 templates | Free templates: letters, forms and checklists | Free fill-in templates for job, business, bank, rent, school and family letters, forms and checklists. Copy, save or print.

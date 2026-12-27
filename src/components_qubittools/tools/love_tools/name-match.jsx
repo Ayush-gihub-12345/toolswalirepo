@@ -1,6 +1,6 @@
 "use client";
 
-import "../../astro/panchang_tools/panchang.css";
+import "./love.css";
 import { useState } from "react";
 import { CopyButton, Field, Panel } from "../../kit.jsx";
 import { friendship, nameMatch } from "@/lib/qubit/name-match.js";

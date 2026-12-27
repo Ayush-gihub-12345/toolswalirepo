@@ -10,7 +10,6 @@ cooking-weights|Cooking weights|What a cup, spoon or millilitre of each ingredie
 cooking-times|Cooking times|Air fryer, oven and pressure cooker times and temperatures for everyday food|flame|#dc2626
 kitchen-swaps|Kitchen substitutes|What to use when you have run out of an ingredient|switch|#b45309
 country-guides|Country guides|Plugs, sockets, voltage, dialling codes, money and driving side by country|globe|#15803d
-file-types|File types|What each file extension is, what opens it, and whether it is safe|book|#4f46e5
 characters|Characters and symbols|Every symbol with its HTML code, how to type it and what it means|hash|#7c3aed
 command-reference|Command reference|Git, Linux, SQL, Docker and npm commands with worked examples|code|#334155
 paper-sizes|Paper sizes|A, B and C paper, envelopes, photos and cards, in millimetres and inches|crop|#0891b2

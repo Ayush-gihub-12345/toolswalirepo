@@ -469,6 +469,22 @@ export const DOC_SEO = {
       ["Are pictures kept?", "No."],
     ],
   },
+  "gemstone-finder": {
+    title: "Gemstone finder: which stone to wear",
+    steps: ["Choose whether to ask by planet, sign, birth star or month.", "Pick yours from the list.", "Read the stone, the metal, the finger and the day, and see it drawn."],
+    faq: [
+      ["Is the stone drawn the real cut?", "Yes. It is a round brilliant worked out from the published proportions: 33 crown facets as 1 table, 8 star, 8 kite and 16 upper girdle, with the table 53% of the width."],
+      ["How big would my stone be?", "A one carat round brilliant is about 6.5mm across. Weight follows volume, so the width follows the cube root of the weight: two carats is only about 26% wider, not twice as wide."],
+    ],
+  },
+  "gear-drawing-maker": {
+    title: "Spur gear drawing maker: DXF, SVG and PNG",
+    steps: ["Type the module and the number of teeth.", "Set a bore if you want one.", "Download the DXF, SVG or PNG, or print it."],
+    faq: [
+      ["What pressure angle does it use?", "20 degrees, the common one. The table gives the pitch, tip, root and base diameters, the circular pitch and the tooth depth."],
+      ["Is the DXF ready for CAD?", "Yes. It is the outline at full size in millimetres, without dimensions, so it can go straight into CAD or CAM. Check important sizes against the current standard before making parts."],
+    ],
+  },
   "word-remove-pages": {
     title: "Remove pages from a Word document",
     steps: ["Open your .docx file.", "Tap the pages you want gone.", "Remove them and download the file."],

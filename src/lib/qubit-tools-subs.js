@@ -7,15 +7,14 @@ import { allToolsIn } from "./qubit-tools-all.js";
 import { kitSubs } from "./qubit-tools-kits.js";
 import { kitSubs2 } from "./qubit-tools-kits2.js";
 import { kitSubs3 } from "./qubit-tools-kits3.js";
-import { kitSubs4 } from "./qubit-tools-kits4.js";
 import { kitSubs5 } from "./qubit-tools-kits5.js";
 import { kitSubs6 } from "./qubit-tools-kits6.js";
-import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, KIT_COUNTS6 } from "./qubit-tools-kits-count.js";
+import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS5, KIT_COUNTS6 } from "./qubit-tools-kits-count.js";
 
 // A kit set gives up its headings only once it is built, and building one costs up to a tenth of a second, so the
 // counts written by scripts/build-kits.mjs decide which sets are asked at all: a kind that no set holds costs nothing,
 // and a kind one set holds costs only that set, which allToolsIn has built already.
-const KIT_SUBS = [[kitSubs, KIT_COUNTS], [kitSubs2, KIT_COUNTS2], [kitSubs3, KIT_COUNTS3], [kitSubs4, KIT_COUNTS4], [kitSubs5, KIT_COUNTS5], [kitSubs6, KIT_COUNTS6]];
+const KIT_SUBS = [[kitSubs, KIT_COUNTS], [kitSubs2, KIT_COUNTS2], [kitSubs3, KIT_COUNTS3], [kitSubs5, KIT_COUNTS5], [kitSubs6, KIT_COUNTS6]];
 const kitHeadings = (cat) => KIT_SUBS.filter(([, counts]) => counts[cat]).flatMap(([subs]) => subs().filter((x) => x.cat === cat));
 
 export const HEADINGS = {
@@ -115,10 +114,6 @@ export const HEADINGS = {
     add: ["Add to a video", "add-text-to-video add-subtitles-to-video add-music-to-video add-logo-to-video video-filters"],
     make: ["Record and make", "screen-recorder webcam-recorder photo-slideshow-maker audio-visualizer-video-maker video-collage-maker teleprompter"],
     save: ["Save parts and convert", "video-to-screenshot video-to-gif video-to-audio subtitle-converter"],
-  },
-  calendars: {
-    see: ["Calendars", "calendar hijri-calendar hindu-calendar"],
-    days: ["Days and countdowns", "date event-countdown leap-year-checker age-difference days-until-birthday travel-time"],
   },
   physics: {
     motion: "How things move",
@@ -240,7 +235,7 @@ export const HEADINGS = {
   "countdowns": { "holidays": "Holidays and special days", "months-and-seasons": "Months and seasons" },
   ecology: { "food-carbon": "Carbon footprint of food", "water-footprint": "Water footprint", footprint: "Carbon and waste", energy: "Clean energy", water: "Water", nature: "Nature" },
   sports: { fixtures: ["Fixtures", "round-robin-schedule-maker"], running: "Running", cycling: "Cycling", triathlon: "Swimming and triathlon", strength: "Strength", heart: "Heart rate and fitness", calories: "Calories burned", outdoor: "Outdoor and water sports", stats: "Scores and statistics" },
-  everyday: { time: "Time", dates: ["Dates, trips and countdowns", "schengen-90-180 packing-list-maker"], age: "Age and birthdays", home: ["Home", "chore-rota-maker online-ruler"], shopping: "Shopping and prices", sizes: "Clothes and body sizes", sewing: "Sewing and crafts", reading: "Reading, screens and tests", work: "Work and shipping", fun: ["Seasons, nature and fun", "secret-santa-generator raffle-ticket-maker family-relationship-finder"] },
+  everyday: { time: "Time", dates: ["Dates, trips and countdowns", "schengen-90-180 packing-list-maker date event-countdown leap-year-checker travel-time"], age: ["Age and birthdays", "age-difference days-until-birthday"], home: ["Home", "chore-rota-maker online-ruler"], shopping: "Shopping and prices", sizes: "Clothes and body sizes", sewing: "Sewing and crafts", reading: "Reading, screens and tests", work: "Work and shipping", fun: ["Seasons, nature and fun", "secret-santa-generator raffle-ticket-maker family-relationship-finder"] },
   health: {
     body: ["Body measurements", "blood-pressure-category-checker"],
     nutrition: "Food and energy",

@@ -9,7 +9,6 @@ cooking-weights | Free cups to grams converter for every ingredient | Free weigh
 cooking-times | Free air fryer, oven and pressure cooker time charts | Free cooking times and temperatures for everyday food, with all three methods side by side and the temperature to cook to.
 kitchen-swaps | Free ingredient substitutes and cake tin converter | Free substitutes for ingredients you have run out of, with amounts, plus how to scale a recipe to the tin you own.
 country-guides | Free country guides: plugs, voltage and dialling codes | Free guides to plugs, sockets, voltage, dialling codes, money and driving side for more than 200 countries.
-file-types | Free file extension guide: what opens a file, and is it safe | Free guides to every common file extension: what the file is, which programs open it, and whether it is safe to open.
 characters | Free symbol and character finder with HTML codes | Free pages for every symbol with its HTML entity, Unicode number and how to type it on Windows, Mac, Linux and a phone.
 command-reference | Free Git, Linux, SQL and Docker command reference | Free explanations of the commands people look up, with the options that matter and examples you can copy.
 paper-sizes | Free paper size chart: A4, Letter and envelopes in mm | Free paper sizes in millimetres, inches and pixels at any resolution, for A, B and C series, envelopes, photos and cards.
@@ -37,7 +36,7 @@ const KINDS3 = {
   clockPair: clock, cityTime: city, sunCity: sun,
   ingredient: weigh, measure: weigh, cookTime: cook, swap, tin: swap,
   countryPlug: country, countryPhone: country, countryFacts: country,
-  fileType: refer, character: symbol, command, paperSize: sizes, resolution: sizes, ppi: sizes,
+  character: symbol, command, paperSize: sizes, resolution: sizes, ppi: sizes,
 };
 
 /** The steps and questions for a tool of the third set, or null when it belongs to an earlier one. */

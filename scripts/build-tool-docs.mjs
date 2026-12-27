@@ -6,8 +6,8 @@ import { headingsIn } from "../src/lib/qubit-tools-subs.js";
 import { allTools } from "../src/lib/qubit-tools-all.js";
 
 const EMOJI = { files: "📁", money: "💰", health: "🩺", science: "🔬", engineering: "🔧", home: "🏡", text: "📝", code: "💻", web: "🌐", media: "🎬", more: "🧰",
-  "canvas-colour": "🎨", "canvas-symbols": "✦", "astro-today": "☸", "astro-birth": "✶", "astro-readings": "🔮", faith: "🪔" };
-const SECTION_EMOJI = { tools: "🧰", canvas: "🎨", astro: "✨" };
+  "canvas-colour": "🎨", "canvas-symbols": "✦" };
+const SECTION_EMOJI = { tools: "🧰", canvas: "🎨" };
 const n = (x) => x.toLocaleString("en-US");
 const safe = (s) => s.replace(/\s+/g, " ").replace(/([\\*_`<[\]])/g, "\\$1").trim();
 const cats = CAT_GROUPS.flatMap((g) => g.cats.map((c) => ({ ...c, group: g, heads: headingsIn(c.id) }))).map((c) => ({ ...c, total: c.heads.reduce((s, h) => s + h.tools.length, 0) }));

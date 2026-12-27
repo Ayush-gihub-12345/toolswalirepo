@@ -1,0 +1,4 @@
+/* A row of signs above the tools of a kind. */
+.nm-hero { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; padding: 1.5rem 0 .5rem; } .nm-hero span { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; color: #fff; font-size: 1.4rem; font-weight: 800; background: linear-gradient(150deg, hsl(calc(200 + var(--i) * 18) 75% 58%), hsl(calc(230 + var(--i) * 18) 70% 42%)); box-shadow: 0 8px 16px -8px hsl(calc(230 + var(--i) * 18) 70% 42%); animation: hs-in .5s calc(var(--i) * 70ms) both, nm-hop 3.2s calc(var(--i) * 160ms) ease-in-out infinite; }
+@keyframes nm-hop { 12% { transform: translateY(-9px) rotate(-5deg); } 24% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nm-hero span { animation: none; } }

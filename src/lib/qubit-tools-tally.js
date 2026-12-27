@@ -1,10 +1,10 @@
 import { QUBIT_TOOLS } from "./qubit-tools.js";
 import { CALC_COUNTS } from "./qubit-tools-count.js";
-import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, KIT_COUNTS6 } from "./qubit-tools-kits-count.js";
+import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS5, KIT_COUNTS6 } from "./qubit-tools-kits-count.js";
 
 // How many tools each kind holds, added up from the counts that scripts/build-calculators.mjs and scripts/build-kits.mjs
 // write. Nothing is built to answer, so a page that only wants the numbers beside a list of kinds costs nothing.
-const KITS = [KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, KIT_COUNTS6];
+const KITS = [KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS5, KIT_COUNTS6];
 export const countIn = (id) =>
   QUBIT_TOOLS.filter((t) => t.cat === id).length + (CALC_COUNTS[id] || 0) + KITS.reduce((s, k) => s + (k[id] || 0), 0);
 

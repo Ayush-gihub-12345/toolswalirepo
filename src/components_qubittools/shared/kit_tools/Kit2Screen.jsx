@@ -11,7 +11,6 @@ const Formula = pick(form, "Formula");
 const SCREENS = {
   // the small calculators and the reference pages, all driven by lib/qubit-kits/formulas.js
   jewelCalc: Formula, ringTool: Formula, hairTool: Formula, skinTool: Formula, beautyTool: Formula, geoTool: Formula, braTool: Formula,
-  gemGuide: pick(form, "FormulaOrGuide"),
   // jewellery
   jewelWeight: pick(jwl, "JewelWeight"), karat: pick(jwl, "Karat"), karatCompare: pick(jwl, "KaratCompare"), metalValue: pick(jwl, "MetalValue"), hallmark: pick(jwl, "Hallmark"),
   metalWeight: pick(jwl, "MetalWeight"), casting: pick(jwl, "Casting"), alloy: pick(jwl, "Alloy"), plating: pick(jwl, "Plating"), setting: pick(jwl, "Setting"), gauge: pick(jwl, "Gauge"),
@@ -19,7 +18,6 @@ const SCREENS = {
   ringConvert: pick(jwl, "RingConvert"), ringSize: pick(jwl, "RingSize"), ringMm: pick(jwl, "RingMm"), bangle: pick(jwl, "Bangle"),
   // gemstones
   gem: pick(gem, "Gem"), gemCare: pick(gem, "GemCare"), gemWeight: pick(gem, "GemWeightTool"), diamondSize: pick(gem, "DiamondSize"), diamondGrade: pick(gem, "DiamondGrade"),
-  navratna: pick(gem, "Navratna"), gemRatti: pick(gem, "GemRatti"), signGem: pick(gem, "SignGem"), monthGem: pick(gem, "MonthGem"), nakGem: pick(gem, "NakGem"),
   // drawings, sound, reading and signing
   dxf: pick(() => import("./cad.jsx")), audio: pick(snd, "Audio"), audioBitrate: pick(snd, "AudioSetting"), audioRate: pick(snd, "AudioSetting"), audioTool: pick(snd, "AudioTool"),
   ocr: pick(() => import("./ocr.jsx")), sign: pick(sgn, "Sign"), formPhoto: pick(sgn, "FormPhoto"), photoSize: pick(sgn, "PhotoSize"),

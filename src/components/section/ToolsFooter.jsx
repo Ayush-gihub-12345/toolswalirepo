@@ -18,7 +18,7 @@ export default function ToolsFooter({ section, home, mainHref, site }) {
           <Link href={home} prefetch={false} className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--fg)]">
             <BrandMark app={section.id} size={34} />{section.name}
           </Link>
-          <p className="mt-3 text-sm text-[var(--muted)]">{(TOOL_TOTAL - site.off.length).toLocaleString("en-US")} tools in {TOOL_CATEGORIES.length} categories, across Tools, Canvas and Astro.</p>
+          <p className="mt-3 text-sm text-[var(--muted)]">{(TOOL_TOTAL - site.off.length).toLocaleString("en-US")} tools in {TOOL_CATEGORIES.length} categories, across Tools and Canvas.</p>
           <p className="mt-3 hidden items-center gap-2 text-sm text-[var(--muted)] md:flex">
             Press <kbd className="rounded-md border border-[var(--line-strong)] bg-[var(--bg)] px-1.5 text-xs text-[var(--fg)]">/</kbd> on any page to search.
           </p>
@@ -55,6 +55,7 @@ export default function ToolsFooter({ section, home, mainHref, site }) {
             <h2 id="ft-about" className={heading}>QubitTools</h2>
             <ul className="grid gap-2">
               <li><Link href="/about" prefetch={false} className={link}>About</Link></li>
+              <li><a href="https://astroqubit.bookqubit.com/" className={link}>AstroQubit</a></li>
               <li><a href={mainHref} className={link}>BookQubit</a></li>
             </ul>
           </nav>

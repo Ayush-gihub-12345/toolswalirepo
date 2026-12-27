@@ -11,7 +11,7 @@ import { buildDocx, stem, textToBlocks } from "@/lib/qubit/office.js";
 import { changeCase, diffLines, mergeDocx, pagesIn, pictures, removePages, replaceText } from "@/lib/qubit/docx-edit.js";
 import { EXAMPLE_TEXT, EXAMPLE_TEXT_2, WORD_TEMPLATES, pagedExampleDocx } from "@/lib/qubit/word-templates.js";
 import { clean as caseRule } from "@/lib/qubit/table-clean.js";
-import { DocxPages, pagesToPdf, printDocx } from "./word-pdf.jsx";
+import { DocxPages, framePagesToPdf, printFrame } from "./word-pdf.jsx";
 
 const docBlob = (bytes) => new Blob([bytes], { type: DOCX_MIME });
 /** For the tools that do not want mammoth's reading of the file, only its checks on it. */
@@ -213,14 +213,14 @@ export function WordRemovePages() {
  */
 export function WordToPdf() {
   const d = useDocx(nothing), job = useTimed();
-  const [pages, setPages] = useState(null);
+  const [laid, setLaid] = useState(null); // the frame the document is laid out in
   const [result, setResult] = useState(null);
   const [note, setNote] = useState("");
-  useEffect(() => { setResult(null); setPages(null); setNote(""); job.reset(); }, [d.doc]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setResult(null); setLaid(null); setNote(""); job.reset(); }, [d.doc]); // eslint-disable-line react-hooks/exhaustive-deps
   const download = async () => {
     setResult(null);
     const out = await job.run("Drawing your pages…", async () => {
-      const bytes = await pagesToPdf(pages, { onPage: (i, n) => setNote(i < n ? `Page ${i + 1} of ${n}` : "Putting the PDF together…") });
+      const bytes = await framePagesToPdf(laid, { onPage: (i, n) => setNote(i < n ? `Page ${i + 1} of ${n}` : "Putting the PDF together…") });
       return { bytes };
     });
     setNote("");
@@ -228,7 +228,7 @@ export function WordToPdf() {
   };
   const print = async () => {
     setResult(null);
-    await job.run("Opening the print window…", () => printDocx(d.doc.file, safeName(stem(d.doc.file.name))));
+    await job.run("Opening the print window…", () => printFrame(laid));
   };
   return (
     <div className="grid gap-5">
@@ -236,10 +236,10 @@ export function WordToPdf() {
       {d.doc && (
         <>
           <DocBar d={d} />
-          <DocxPages file={d.doc.file} onPages={setPages} onError={(e) => job.run("Laying it out…", () => { throw e; })} />
-          {pages && (
+          <DocxPages file={d.doc.file} name={safeName(stem(d.doc.file.name))} onReady={setLaid} onError={(e) => job.run("Laying it out…", () => { throw e; })} />
+          {laid && (
             <>
-              <p className="text-muted text-sm">{pages.length} {pages.length === 1 ? "page" : "pages"}, laid out the way Word lays them out. Choose how to write the PDF.</p>
+              <p className="text-muted text-sm">{laid.pages.length} {laid.pages.length === 1 ? "page" : "pages"}, laid out the way Word lays them out, away from this site's own styles. Choose how to write the PDF.</p>
               <div className="qt-two-up">
                 <div className="qt-way">
                   <b>Download PDF</b>

@@ -3,7 +3,7 @@
 // node scripts/build-kits.mjs
 import { range, slug, trim } from "./qubit-kits/make.js";
 import { ALLOYS, BANGLES, BS_GAUGES, CHAIN_LENGTHS, CHAIN_STYLES, HALLMARKS, KARATS, METALS, PLATING_METALS, RING_COUNTRIES, RING_LIST, SETTINGS, WEIGHTS, hallmark, ringSizes } from "./qubit-kits/jewel.js";
-import { CLARITY, COLOURS, GEMS, MONTH_GEMS, NAVRATNA, SHAPES, SIGN_GEMS } from "./qubit-kits/gems.js";
+import { CLARITY, COLOURS, GEMS, SHAPES } from "./qubit-kits/gems.js";
 import { EPSG, GIS_FORMATS, SCALES, UTM_ZONES } from "./qubit-kits/gis.js";
 import { AUDIO_IN, AUDIO_OUT, BITRATES, SAMPLE_RATES } from "./qubit-kits/media.js";
 import { LAYOUTS, OCR_LANGS } from "./qubit-kits/ocr.js";
@@ -15,7 +15,7 @@ import { CALC_IDS } from "./qubit-tools-ids.js";
 import { KIT_CATEGORIES2 } from "./qubit-tools-kit-cats2.js";
 
 export { KIT_CATEGORIES2 };
-const TARGET = 10100;
+const TARGET = 10089;
 
 // Nothing is built when this file is imported: a Worker has only a few hundred milliseconds to start up.
 // The list is made the first time something asks for it, and kept for the life of the isolate.
@@ -145,32 +145,6 @@ function build() {
   for (const g of GEMS) add("gemstones", "care", "Cleaning and care", "gemCare", `Can you clean ${g.name.toLowerCase()} in an ultrasonic?`, `Whether ${g.name.toLowerCase()} is safe in an ultrasonic or steam cleaner, and how to clean and store it instead.`, { name: g.name, care: true }, "gemstone cleaning ultrasonic steam safe care", `clean-${slug(g.name)}-ultrasonic`);
   for (const c of CLARITY) add("diamond-sizes", "clarity", "Clarity grades", "diamondGrade", `Diamond clarity ${c.code} explained`, `What the diamond clarity grade ${c.code} (${c.name.toLowerCase()}) means, and whether it shows to the eye.`, { clarity: c.code }, "diamond clarity grade gia chart", `diamond-clarity-${c.code.toLowerCase()}`);
   for (const c of COLOURS) add("diamond-sizes", "colour", "Colour grades", "diamondGrade", `Diamond colour ${c} explained`, `What the diamond colour grade ${c} looks like, where it sits on the scale, and which metals suit it.`, { colour: c }, "diamond colour grade gia d e f g", `diamond-colour-${c.toLowerCase()}`);
-
-  /* ---------- gemstone astrology ---------- */
-  for (const n of NAVRATNA) {
-    add("gem-astrology", "planets", "Stone for each planet", "navratna", `${n.stone} for ${n.planet}: who should wear it`, `${n.stone} is the stone of ${n.planet}: the metal, finger, day, mantra and the substitutes if it is out of reach.`, { planet: n.planet }, "navratna gemstone astrology wear which finger", `${slug(n.stone)}-for-${slug(n.planet)}`);
-    add("gem-astrology", "weight", "How heavy a stone to wear", "gemRatti", `${n.stone} weight in ratti for your body weight`, `How many ratti of ${n.stone.toLowerCase()} are usually advised for your body weight, and the same in carats and grams.`, { stone: n.stone }, "ratti weight body weight carat gemstone");
-  }
-  for (const s of SIGN_GEMS) add("gem-astrology", "signs", "Stone for each sign", "signGem", `Lucky gemstone for ${s.sign}`, `The western birthstone and the Vedic stone for ${s.sign}, its ruling planet, and how each is worn.`, { sign: s.sign }, "zodiac birthstone lucky stone rashi ratna", `lucky-gemstone-for-${slug(s.sign)}`);
-  const NAKSHATRAS = "Ashwini, Bharani, Krittika, Rohini, Mrigashira, Ardra, Punarvasu, Pushya, Ashlesha, Magha, Purva Phalguni, Uttara Phalguni, Hasta, Chitra, Swati, Vishakha, Anuradha, Jyeshtha, Mula, Purva Ashadha, Uttara Ashadha, Shravana, Dhanishta, Shatabhisha, Purva Bhadrapada, Uttara Bhadrapada, Revati".split(", ");
-  const NAK_LORDS = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"];
-  NAKSHATRAS.forEach((n, i) => {
-    const lord = NAK_LORDS[i % 9], stone = NAVRATNA.find((x) => x.planet === lord);
-    add("gem-astrology", "nakshatra", "Stone for each nakshatra", "nakGem", `Gemstone for ${n} nakshatra`, `The stone for ${n} nakshatra, whose lord is ${lord}: which to wear, in which metal, and on which finger.`, { nakshatra: n, lord, stone: stone?.stone || "Ruby" }, "nakshatra gemstone birth star ratna", `gemstone-for-${slug(n)}-nakshatra`);
-  });
-  for (const m of MONTH_GEMS) add("gem-astrology", "months", "Birthstone by month", "monthGem", `${m.month} birthstone`, `The birthstone for ${m.month}, what it is said to stand for, and what the stone is actually like to wear.`, { month: m.month }, "birthstone month meaning jewellery");
-  for (const [id, name, about] of `
-  gem-finger|Which finger for a gemstone|The finger and hand each planet's stone is worn on, and why.
-  gem-day|Day and time to wear a new stone|The day, hour and simple steps for first wearing a stone.
-  gem-metal|Metal for your gemstone|Which metal each planet's stone is set in, and what to use instead.
-  gem-substitute|Gemstone substitute finder|A cheaper stone with the same purpose when the main one is out of reach.
-  gem-combination|Gemstones you should not wear together|Which stones are said to clash, which go together, and why.
-  gem-cleanse|Gemstone cleansing guide|How to clean and energise a stone before wearing it.
-  gem-test|Is my gemstone real?|Simple checks at home, and the tests only a lab can do.
-  gem-certificate|Gem certificate reader|What every line on a gem laboratory report means, in plain words.
-  gem-price|Gemstone price calculator|Price a stone by carat, quality and the rate you were quoted.
-  gem-ring-size|Gemstone ring metal weight|Metal and seat size for mounting your stone in a ring.
-  `.trim().split("\n").map((l) => l.split("|").map((x) => x.trim()))) add("gem-astrology", "guides", "Wearing a stone", "gemGuide", name, about, { tool: id }, "gemstone astrology guide", id);
 
   /* ---------- DXF ---------- */
   for (const [id, name, about] of `

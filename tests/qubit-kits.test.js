@@ -28,8 +28,8 @@ const of = (kit) => KIT_TOOLS_.filter((t) => t.kit === kit);
 const sound = (text) => expect(text).not.toMatch(/NaN|undefined|Infinity/);
 
 describe("kit registry", () => {
-  it("adds 9600 tools with their own addresses and names", () => {
-    expect(KIT_TOOLS_).toHaveLength(9600);
+  it("adds 7,954 tools with their own addresses and names", () => {
+    expect(KIT_TOOLS_).toHaveLength(7954);
     expect(new Set(ALL_TOOLS_.map((t) => t.id)).size).toBe(ALL_TOOLS_.length);
     const others = new Set(ALL_TOOLS_.filter((t) => !t.kit).map((t) => t.name.toLowerCase()));
     const names = KIT_TOOLS_.map((t) => t.name.toLowerCase());
@@ -52,7 +52,7 @@ describe("kit registry", () => {
       expect(s.steps, t.id).toHaveLength(3);
       expect(s.faq.length, t.id).toBeGreaterThanOrEqual(2);
     }
-    for (const id of ["folder-share", "gear-drawings", "spur-gear-module-2-24-teeth", "25-h7-hole-tolerance", "port-22"]) expect(pageRoute(`/${id}`).rewrite, id).toBe(`/en/qubittools/${id}`);
+    for (const id of ["folder-share", "gear-drawings", "25-h7-hole-tolerance", "port-22"]) expect(pageRoute(`/${id}`).rewrite, id).toBe(`/en/qubittools/${id}`);
   });
 });
 

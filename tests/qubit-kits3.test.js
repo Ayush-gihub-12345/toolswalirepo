@@ -47,7 +47,7 @@ describe("third kit registry", () => {
       expect(s.steps, t.id).toHaveLength(3);
       expect(s.faq.length, t.id).toBeGreaterThanOrEqual(2);
     }
-    for (const id of ["time-in-tokyo-from-new-york", "time-in-london", "sunrise-sunset-in-delhi", "plain-flour-cup-to-grams", "chicken-wings-air-fryer-time", "buttermilk-substitute", "plugs-in-india", "pdf-file", "a4-paper-size", "git-commit-command"]) {
+    for (const id of ["time-in-tokyo-from-new-york", "time-in-london", "sunrise-sunset-in-delhi", "plain-flour-cup-to-grams", "chicken-wings-air-fryer-time", "buttermilk-substitute", "plugs-in-india", "a4-paper-size", "git-commit-command"]) {
       expect(KIT_TOOLS3_.some((t) => t.id === id), id).toBe(true);
       expect(pageRoute(`/${id}`).rewrite, id).toBe(`/en/qubittools/${id}`);
     }
@@ -196,53 +196,6 @@ describe("things people look up", () => {
     expect(RESOLUTIONS.find((r) => r.name === "Full HD")).toMatchObject({ w: 1920, h: 1080 });
     expect(new Set(RESOLUTIONS.map((r) => r.name)).size).toBe(RESOLUTIONS.length);
   });
-});
-
-describe("Faith and stars", () => {
-  it("adds 1,000 tools, all inside the Astro section", async () => {
-    const { kitTools4 } = await import("@/lib/qubit-tools-kits4.js");
-    const { KIT4_KINDS, KIT_COUNTS4 } = await import("@/lib/qubit-tools-kits-count.js");
-    const { catsInSection } = await import("@/lib/qubit-tools-groups.js");
-    const tools = kitTools4();
-    expect(tools).toHaveLength(1000);
-    const faith = catsInSection("astro").map((c) => c.id);
-    for (const t of tools) {
-      expect(faith.includes(t.cat), `${t.id} is in ${t.cat}`).toBe(true);
-      expect(KIT4_KINDS.includes(t.kit), t.kit).toBe(true);
-      expect(t.name.length, t.id).toBeLessThanOrEqual(62);
-      expect(t.about.length, t.id).toBeGreaterThanOrEqual(45);
-      expect(t.about.length, t.id).toBeLessThanOrEqual(150);
-      expect(t.id, t.name).toMatch(/^[a-z0-9-]+$/);
-    }
-    for (const [cat, n] of Object.entries(KIT_COUNTS4)) expect(n, cat).toBe(tools.filter((t) => t.cat === cat).length);
-    for (const id of ["diwali-2027", "eid-al-fitr-2027", "easter-sunday-2027", "hindu-festivals-2027", "5-mukhi-rudraksha", "prayer-times-in-dubai"]) {
-      expect(tools.some((t) => t.id === id), id).toBe(true);
-      expect(pageRoute(`/${id}`).rewrite, id).toBe(`/en/qubittools/${id}`);
-    }
-  });
-  it("names a festival every page can actually work out", async () => {
-    const { kitTools4 } = await import("@/lib/qubit-tools-kits4.js");
-    const { FESTIVAL_LIST } = await import("@/lib/qubit-kits/faith.js");
-    const { allFaithDays } = await import("@/lib/qubit/faith-dates.js");
-    const { PLACES } = await import("@/lib/qubit/calendars.js");
-    const names = new Set(Object.values(allFaithDays(2027, PLACES[0])).map((d) => d.name));
-    for (const f of FESTIVAL_LIST) expect(names.has(f.name), f.name).toBe(true);
-    for (const t of kitTools4().filter((x) => x.kit === "festivalDate")) expect(names.has(t.p.name), t.id).toBe(true);
-  }, 60000);
-  it("works out the festivals people look up", async () => {
-    const { allFaithDays } = await import("@/lib/qubit/faith-dates.js");
-    const { PLACES, jdnToGreg } = await import("@/lib/qubit/calendars.js");
-    const days = Object.values(allFaithDays(2027, PLACES[0]));
-    const on = (name) => { const d = days.find((x) => x.name === name); return d && jdnToGreg(d.j); };
-    // Christmas is fixed, and Easter 2027 is 28 March by the western reckoning.
-    expect(on("Christmas Day")).toMatchObject({ y: 2027, m: 12, d: 25 });
-    expect(on("Easter Sunday")).toMatchObject({ y: 2027, m: 3, d: 28 });
-    // Diwali 2027 falls in late October or early November, never outside it.
-    const diwali = on("Diwali (Lakshmi Puja)");
-    expect([10, 11]).toContain(diwali.m);
-    // Every festival lands inside the year asked for.
-    for (const d of days) expect(jdnToGreg(d.j).y, d.name).toBe(2027);
-  }, 60000);
 });
 
 describe("Photoshop and GIF tools", () => {

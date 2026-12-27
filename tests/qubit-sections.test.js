@@ -5,13 +5,13 @@ import { countIn } from "@/lib/qubit-tools-tally.js";
 import { TOOL_TOTAL } from "@/lib/qubit-tools-kits-count.js";
 import { pageRoute } from "@/lib/routing.js";
 
-// QubitTools is three sections: the tools and calculators, Canvas for design and Astro for panchang. Every kind of tool
-// belongs to exactly one of them, and each has a home page of its own.
-describe("the three sections", () => {
-  it("are Tools, Canvas and Astro, and the first one is the hub itself", () => {
-    expect(TOOL_SECTIONS.map((s) => s.id)).toEqual(["tools", "canvas", "astro"]);
+// QubitTools is two sections: the tools and calculators, and Canvas for design. Every kind of tool belongs to exactly one of
+// them, and each has a home page of its own.
+describe("the sections", () => {
+  it("are Tools and Canvas, and the first one is the hub itself", () => {
+    expect(TOOL_SECTIONS.map((s) => s.id)).toEqual(["tools", "canvas"]);
     expect(TOOL_SECTIONS[0].slug).toBe("");
-    expect(TOOL_SECTIONS.map((s) => s.tab)).toEqual(["Tools", "Canvas", "Astro"]);
+    expect(TOOL_SECTIONS.map((s) => s.tab)).toEqual(["Tools", "Canvas"]);
     for (const s of TOOL_SECTIONS) {
       expect(s.name.startsWith("QubitTools"), s.id).toBe(true);
       expect(s.accent, s.id).toMatch(/^#[0-9a-f]{6}$/);
@@ -42,12 +42,10 @@ describe("the three sections", () => {
     expect(CAT_GROUPS.filter((g) => g.section === "tools").map((g) => g.id))
       .toEqual(["files", "money", "health", "science", "engineering", "home", "text", "code", "web", "media"]);
     expect(groupsInSection("canvas").map((g) => g.label)).toEqual(["Colour and CSS", "Symbols and screens"]);
-    expect(groupsInSection("astro").map((g) => g.label)).toEqual(["Today", "Birth chart", "Readings", "Faith and festivals"]);
   });
 
-  it("put design in Canvas and panchang in Astro, and leave the rest in Tools", () => {
+  it("put design in Canvas, and leave the rest in Tools", () => {
     for (const id of ["css", "paint", "characters", "screen-sizes"]) expect(sectionOf(id), id).toBe("canvas");
-    for (const id of ["panchang", "horoscopes", "astrology", "numerology", "tarot", "palmistry", "hindu", "islamic", "festival-dates"]) expect(sectionOf(id), id).toBe("astro");
     for (const id of ["pdf", "image", "video", "finance", "health", "math", "radio", "sample-files", "moon", "astronomy"]) expect(sectionOf(id), id).toBe("tools");
   });
 

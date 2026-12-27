@@ -20,8 +20,8 @@ export async function generateMetadata() {
 
 
 // The QubitTools hub (qubittools.bookqubit.com): the home of the tools and calculators. It counts its own section, not
-// the whole site; the footer is the one place that adds all three up. Canvas and Astro have homes of the same shape at
-// /canvas and /astro. ?for=business shows a tool set; each kind has its own page (/pdf).
+// the whole site; the footer is the one place that adds both up. Canvas has a home of the same shape at
+// /canvas. ?for=business shows a tool set; each kind has its own page (/pdf).
 export default async function QubitToolsPage({ searchParams }) {
   const sp = await searchParams;
   const cat = TOOL_CATEGORIES.find((c) => c.id === sp.cat) || null;

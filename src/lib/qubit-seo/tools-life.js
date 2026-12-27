@@ -217,4 +217,7 @@ export const LIFE_SEO = {
       ["Should I follow the bag instead?", "Use both as a starting point, and ask your vet if your pet is gaining or losing weight."],
     ],
   },
+  "flames-calculator": {"title":"FLAMES calculator: play the name game step by step","steps":["Type two names.","Press the button to play it step by step.","See which letter is left."],"faq":[["What does FLAMES stand for?","Friends, Love, Affection, Marriage, Enemies and Siblings."],["How is it played?","Cross out the letters both names share, count what is left and use that number to count round the word."]]},
+  "friendship-calculator": {"title":"Friendship calculator: how close are two names","steps":["Type two names.","Read the percentage.","See which letters made it."],"faq":[["Is it real?","No. It counts letters for fun, so do not judge a friend by it."],["Does the order of the names matter?","No. Both ways give the same score."]]},
+  "name-compatibility-calculator": {"title":"Name compatibility calculator: numbers, letters and sound","steps":["Type two names.","Read the score.","Look at the three checks behind it."],"faq":[["How is the score made?","Half from the name numbers, a quarter from shared letters and a quarter from length and vowels."],["Should I use full names or nicknames?","Either. Try both and enjoy the difference."]]},
 };

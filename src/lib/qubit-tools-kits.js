@@ -33,8 +33,6 @@ function build() {
   tools.push({ id: "folder-share", cat: "share", name: "Folder share (PC to PC on the same network)", about: "Share a whole folder from one computer to another on the same Wi-Fi or LAN. Pick files and save them with their folders.", icon: "share", tone: "#0891b2", keywords: "share folder between two computers lan wifi network transfer directory pc to pc without usb", kit: "folder", p: {} });
 
   /* ---------- drawings ---------- */
-  const gear = (m, z) => add("gear-drawings", `m${slug(String(m))}`, `Module ${m}`, "drawing", `Spur gear drawing: module ${m}, ${z} teeth`, `Dimensioned drawing of a module ${m} spur gear with ${z} teeth and a 20° pressure angle. Save it as DXF or SVG.`, { shape: "gear", m, z }, "involute cad dxf gear generator", `spur-gear-module-${slug(String(m))}-${z}-teeth`);
-  for (const m of MODULES) for (const z of range(10, 100)) gear(m, z);
   for (const chain of Object.keys(CHAINS)) for (const z of range(9, 70)) add("sprocket-drawings", slug(chain), `${chain} chain`, "drawing", `${chain} sprocket drawing, ${z} teeth`, `Drawing and main diameters of a ${z} tooth sprocket for ${chain} roller chain. Save it as DXF or SVG.`, { shape: "sprocket", chain, z }, "roller chain wheel cad dxf");
   for (const [shape, label, sizes, standard] of [["hexBolt", "hex bolt", HEX, "ISO 4017"], ["capScrew", "socket head screw", SOCKET, "ISO 4762"], ["buttonScrew", "button head screw", BUTTON, "ISO 7380"]])
     for (const dia of Object.keys(sizes).map(Number)) for (const len of lengthsFor(dia)) add("fastener-drawings", slug(label), `${label[0].toUpperCase()}${label.slice(1)}s`, "drawing", `M${dia} × ${len} ${label} drawing`, `Sizes and a dimensioned drawing of an M${dia} × ${len} ${label} to ${standard}. Save it as DXF or SVG.`, { shape, dia, len }, `${standard} metric screw cad dxf`, `m${dia}-x-${len}-${slug(label)}-drawing`);
@@ -97,7 +95,6 @@ function build() {
   for (const hex of WEBSAFE.filter((h) => !named.has(h))) add("paint", "websafe", "Web-safe colours", "colour", `Colour ${hex.toUpperCase()} code and palette`, `RGB, HSL and CMYK of the colour ${hex.toUpperCase()}, with shades, tints and matching palettes.`, { hex }, "color hex palette web safe", `colour-${hex.slice(1)}`);
 
   /* ---------- pages to print ---------- */
-  for (const k of PAPERS) for (const gap of k.gaps) for (const size of Object.keys(SIZES)) add("printable-paper", k.id, k.name.replace(/ paper.*$/, " paper"), "paper", `${gap} mm ${k.name.toLowerCase()} (${size})`, `Print ${k.name.toLowerCase()} with ${gap} mm spacing on ${size}, at exact size, or save it as SVG.`, { kind: k.id, gap, size }, "printable template pdf download", `${gap}-mm-${slug(k.name)}-${size.toLowerCase()}`);
 
   const sheet = (sub, label, name, p, about = `${name.replace(/ worksheet$/, "")}: a fresh page of questions each time, with an answer key, ready to print.`) => add("worksheets", sub, label, "worksheet", name, about, p, "printable maths practice answers kids");
   for (const n of range(2, 100)) sheet("times", "Times tables", `${n} times table worksheet`, { kind: "times", n });
@@ -141,8 +138,6 @@ function build() {
   for (const kind of PATTERNS) add("generators", "patterns", "Background patterns", "pattern", `${kind[0].toUpperCase()}${kind.slice(1)} pattern generator`, `Make a seamless ${kind} background in your colours and save it as SVG, PNG or CSS.`, { kind }, "svg background seamless wallpaper");
   for (const kind of Object.keys(BARCODES)) add("generators", "barcodes", "Retail barcodes", "barcode", `${kind} barcode generator`, `Draw an ${kind} barcode from your number, with its check digit, as SVG or PNG.`, { kind }, "retail product barcode gtin");
 
-  // Gears beyond 100 teeth, sharing out the common modules, until there are exactly TARGET tools.
-  fill: for (let z = 101; ; z++) for (const m of [1, 1.5, 2, 2.5, 3, 4, 5]) { if (tools.length >= TARGET) break fill; gear(m, z); }
   return { tools, subs: [...subs.values()] };
 }
 const once = () => (made ??= build());

@@ -10,10 +10,9 @@ import { CALC_TOOLS } from "./qubit-tools-calc.js";
 import { kitTools } from "./qubit-tools-kits.js";
 import { kitTools2 } from "./qubit-tools-kits2.js";
 import { kitTools3 } from "./qubit-tools-kits3.js";
-import { kitTools4 } from "./qubit-tools-kits4.js";
 import { kitTools5 } from "./qubit-tools-kits5.js";
 import { kitTools6 } from "./qubit-tools-kits6.js";
-import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS4, KIT_COUNTS5, KIT_COUNTS6 } from "./qubit-tools-kits-count.js";
+import { KIT_COUNTS, KIT_COUNTS2, KIT_COUNTS3, KIT_COUNTS5, KIT_COUNTS6 } from "./qubit-tools-kits-count.js";
 import { ALIASES } from "./qubit-tools-alias.js";
 
 // Cheapest first: the plain tools and the calculators are ready as they are, and the kit sets cost from 16ms to 145ms
@@ -24,7 +23,6 @@ const SETS = [
   { tools: () => CALC_TOOLS, counts: null },
   { tools: kitTools5, counts: KIT_COUNTS5 },
   { tools: kitTools6, counts: KIT_COUNTS6 },
-  { tools: kitTools4, counts: KIT_COUNTS4 },
   { tools: kitTools, counts: KIT_COUNTS },
   { tools: kitTools2, counts: KIT_COUNTS2 },
   { tools: kitTools3, counts: KIT_COUNTS3 },

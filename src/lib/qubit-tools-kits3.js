@@ -62,7 +62,6 @@ function build() {
   }
 
   /* ---------- things people look up ---------- */
-  for (const f of FILE_TYPES) add("file-types", slug(f.kind), `${f.kind} files`, "fileType", `What is a .${f.ext} file?`, `What a .${f.ext} file is, which programs open it, how to convert it, and whether it is safe to open.`, { ext: f.ext }, "file extension open convert what is", `${f.ext}-file`);
   for (const ch of CHARACTERS) add("characters", "symbols", "Symbols", "character", `${ch.name} (${ch.char}) symbol`, `The ${ch.name.toLowerCase()} symbol: how to type it, its HTML and Unicode codes, and what it is used for.`, { code: ch.code }, "symbol copy paste html entity unicode alt code", `${slug(ch.name)}-symbol`);
   for (const c of COMMANDS) {
     const label = { git: "Git", linux: "Linux and Mac", sql: "SQL", docker: "Docker", npm: "npm and Node" }[c.tool];

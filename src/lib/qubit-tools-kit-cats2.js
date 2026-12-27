@@ -6,7 +6,6 @@ export const KIT_CATEGORIES2 = rows(`
 jewellery|Jewellery|Gold purity, jewellers' weights, metal weight, alloys, chains and plating|award|#b45309
 ring-sizes|Ring and bangle sizes|Ring sizes from country to country, and Indian bangle sizes|target|#be185d
 gemstones|Gemstones|What each stone is, and what a cut stone of any size weighs|sparkles|#7c3aed
-gem-astrology|Gemstone astrology|Navratna stones by planet, sign, nakshatra and birth month|star|#c2410c
 diamond-sizes|Diamond sizes|Carat to millimetres for every cut, with the grades explained|sparkles|#0891b2
 dxf-tools|DXF and DWG tools|Open, view, measure and convert DXF drawings, and read a DWG's version|ruler|#1d4ed8
 audio-convert|Audio converters|Turn any sound file into MP3 or WAV, and change bitrate and sample rate|headphones|#16a34a

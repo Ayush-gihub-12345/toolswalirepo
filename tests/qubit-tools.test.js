@@ -8,9 +8,9 @@ import { targetSize, formatBytes, swapExt } from "@/lib/qubit/image-math.js";
 import { QUBIT_TOOLS, TOOL_CATEGORIES, SUB_CATEGORIES, subsIn, toolById, toolsIn, searchTools } from "@/lib/qubit-tools.js";
 
 describe("registry", () => {
-  it("has 2650 tools with unique ids in known categories", () => {
-    expect(QUBIT_TOOLS).toHaveLength(2650);
-    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(2650);
+  it("has 1821 tools with unique ids in known categories", () => {
+    expect(QUBIT_TOOLS).toHaveLength(1821);
+    expect(new Set(QUBIT_TOOLS.map((t) => t.id)).size).toBe(1821);
     const cats = new Set(TOOL_CATEGORIES.map((c) => c.id));
     for (const t of QUBIT_TOOLS) expect(cats.has(t.cat)).toBe(true);
     expect(toolsIn("pdf")).toHaveLength(25);
@@ -23,10 +23,6 @@ describe("registry", () => {
     expect(toolsIn("gaming")).toHaveLength(71);
     expect(QUBIT_TOOLS.some((t) => /movie|tmdb|tv show/i.test(t.name))).toBe(false);
     expect(toolsIn("conversion")).toHaveLength(32);
-    expect(toolsIn("calendars")).toHaveLength(9);
-    expect(toolsIn("islamic")).toHaveLength(9);
-    expect(toolsIn("tarot")).toHaveLength(121);
-    expect(toolsIn("palmistry")).toHaveLength(22);
     expect(toolsIn("css")).toHaveLength(13);
     expect(toolsIn("audio")).toHaveLength(22);
     expect(toolsIn("music")).toHaveLength(7);
@@ -48,7 +44,7 @@ describe("registry", () => {
   it("searches names, text and keywords", () => {
     expect(searchTools("merge").map((t) => t.id)).toContain("merge-pdf");
     expect(searchTools("jpeg").map((t) => t.id)).toContain("convert-image");
-    expect(searchTools("")).toHaveLength(2650);
+    expect(searchTools("")).toHaveLength(1821);
     expect(searchTools("fast.com").map((t) => t.id)).toContain("speed-test");
     expect(searchTools("nslookup").map((t) => t.id)).toContain("dns-lookup");
     expect(searchTools("zzzz")).toHaveLength(0);

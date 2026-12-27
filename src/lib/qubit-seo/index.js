@@ -19,12 +19,6 @@ import { LAND_SEO } from "./tools-land";
 import { NICHE_SEO } from "./tools-niche";
 import { MOON_SEO } from "./tools-moon";
 import { VLAB_SEO } from "./tools-vlab";
-import { ASTRO_SEO } from "./tools-astro";
-import { CHART_SEO } from "./tools-charts";
-import { TAROT_SEO } from "./tools-tarot";
-import { PALM_SEO } from "./tools-palm";
-import { HORO_SEO } from "./tools-horoscope";
-import { FAITH_SEO } from "./tools-faith";
 import { LAB_SEO } from "./tools-lab";
 import { WORLD_SEO } from "./tools-world";
 import { DIST_SEO } from "./tools-dist";
@@ -37,7 +31,6 @@ import { homeMeta } from "./titles.js";
 import { KIT_CAT_SEO, kitSeo } from "./kits.js";
 import { KIT_CAT_SEO2, kitSeo2 } from "./kits2.js";
 import { KIT_CAT_SEO3, kitSeo3 } from "./kits3.js";
-import { KIT_CAT_SEO4, kitSeo4 } from "./kits4.js";
 import { KIT_CAT_SEO5, kitSeo5 } from "./kits5.js";
 import { KIT_CAT_SEO6, kitSeo6 } from "./kits6.js";
 
@@ -50,7 +43,7 @@ export const QT_OG_IMAGE = `${QT_ORIGIN}/icons/qubittools/og.png`;
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
 export const CONTENT_UPDATED = "2026-12-24";
 
-const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...MOON_SEO, ...NICHE_SEO, ...LAND_SEO, ...VLAB_SEO, ...ASTRO_SEO, ...CHART_SEO, ...TAROT_SEO, ...PALM_SEO, ...HORO_SEO, ...FAITH_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT, ...WEB_TOOLS_TEXT };
+const TOOL_SEO = { ...DOC_SEO, ...CALC_SEO, ...WEB_SEO, ...LIFE_SEO, ...DATA_SEO, ...STATS_SEO, ...PROB_SEO, ...DIST_SEO, ...SIM_SEO, ...MOON_SEO, ...NICHE_SEO, ...LAND_SEO, ...VLAB_SEO, ...LAB_SEO, ...WORLD_SEO, ...CSV_SEO, ...MORE_SEO, ...CREATOR_SEO, ...SEO_TOOLS_TEXT, ...WEB_TOOLS_TEXT };
 
 // Every page's main address is the English one: the other language copies show the same English text.
 export const qtUrl = (path = "") => `${QT_ORIGIN}${path || "/"}`;
@@ -61,7 +54,6 @@ export const CAT_SEO = {
   ...KIT_CAT_SEO,
   ...KIT_CAT_SEO2,
   ...KIT_CAT_SEO3,
-  ...KIT_CAT_SEO4,
   ...KIT_CAT_SEO5,
   ...KIT_CAT_SEO6,
   "land-units": { title: "Land units: bigha, acre, katha, kanal and guntha by state", intro: "A bigha in Bihar is three times a bigha in Himachal Pradesh. Choose your state and convert bigha, biswa, katha, kanal, marla, guntha, cent and acre, measure an uneven plot, divide land into shares, or read British and American deeds." },
@@ -105,18 +97,6 @@ export const CAT_SEO = {
   electronics: { title: "Electronics and computing calculators: PCB, battery, network, binary", intro: "Size circuit board traces, estimate battery life and transfer times, check parity and Hamming codes, and use classic ciphers." },
   biology: { title: "Biology calculators: pets, garden, crops, DNA and the lab", intro: "Find your dog or cat's age, food and due date, plan lawns, seeds, fertilizer and trees, look after farm animals, cross genes in a Punnett square, and work out cell counts, dilutions and DNA amounts in the lab." },
   chemistry: { title: "Chemistry tools: molar mass, pH and equation balancer", intro: "Find the molar mass of any formula, move between pH, pOH and concentrations, and balance chemical equations." },
-  numerology: { title: "Numerology calculators: life path, name number, Lo Shu grid and lucky numbers", intro: "What do your birthday, name, phone or house number add up to? Work it out here, then read what every life path, mulank, bhagyank, personal year and angel number is said to mean." },
-  panchang: { title: "Panchang today: tithi, nakshatra, Rahu Kaal and more", intro: "The five parts of the day, sunrise and moonrise, good times and times to avoid, all worked out for your own place. Look at today, tomorrow or a whole month, and find the dates of Ekadashi, Purnima, Pradosh, Sankashti and Sankranti." },
-  horoscopes: { title: "Horoscopes: today, this week, this month and the year ahead", intro: "Pick your sign and a date. The readings come from where the Moon and planets really are, by Western or Vedic sign. The pages for the coming year move on by themselves every December." },
-  astrology: { title: "Astrology: birth charts, transits and sun signs", intro: "Draw your birth chart, lay two charts over each other, and look up transits, returns, retrogrades, eclipses and Moon phases. Then read about every sun sign and every pair of signs. Vedic, Chinese and Mayan astrology have their own sections." },
-  "vedic-astrology": { title: "Vedic astrology: kundli, matching, dashas and nakshatras", intro: "Make a kundli, match two charts, and find your nakshatra, dasha, Sade Sati or Ishta Devata. Then read a page for every rashi, nakshatra, graha and mahadasha. The sidereal zodiac with the Lahiri ayanamsa is used throughout." },
-  "chinese-astrology": { title: "Chinese astrology: BaZi, the 12 animals and lucky days", intro: "Work out your Four Pillars and five elements, compare two people, and look up the almanac, lucky days and solar terms. Then read about the twelve animals and all sixty animal and element years." },
-  "mayan-astrology": { title: "Mayan astrology: day signs, tones and calendars", intro: "Turn any date into a Tzolkin day, a Haab' date or a Long Count, and write numbers the Mayan way. Then read about the 20 day signs, the 13 tones and the months of the Haab' year." },
-  vastu: { title: "Vastu and feng shui: rooms, directions and the bagua map", intro: "See which direction tradition gives to each room, score your home, turn the bed, lay the bagua over a room and find your Kua number. Old customs of home design, with light, air and safety first." },
-  tarot: { title: "Tarot online: card readings, card of the day and all 78 meanings", intro: "Shuffle the deck, turn over your cards and read them: love, career, yes or no, the week or the year ahead. Then meet all 78 cards one by one, or learn them with a quiz and a memory game." },
-  palmistry: { title: "Palmistry: palm reader and guide to the lines of the hand", intro: "Look at your own hand and pick what you see: the drawn palm follows along and your reading builds as you go. Take it line by line, check your hand shape, fingers and mounts, trace a photo or try the quiz." },
-  calendars: { title: "Calendars: Hijri, Hindu calendar and date converters", intro: "Today's Hijri date, a Hindu calendar with festivals, conversions between calendars, a date calculator and countdowns. The daily panchang has a section of its own." },
-  islamic: { title: "Islamic tools: prayer times, Ramadan timetable, Qibla and zakat", intro: "Prayer times for any place and method, a printable Ramadan timetable, the Qibla direction, a zakat calculator, a tasbih counter, the 99 names, daily duas and the holidays of any year." },
   love: { title: "Love tools: love calculator, FLAMES and friendship", intro: "A love percentage, FLAMES, friendship and name match for two names, just for fun, and a counter for the days since you got together." },
   pets: { title: "Pet calculators: dogs, cats, aquariums and horses", intro: "Guess how big a puppy will get, plan food and vet dates, size cages, tanks and stables, and keep aquarium water healthy." },
   "food-calories": { title: "Calories in food: fruit, meat, bread, snacks and drinks", intro: "Pick a food and an amount to see its calories, protein, carbs, fat and fibre, and the walk that burns it." },
@@ -170,8 +150,6 @@ export const CAT_SEO = {
   personality: { title: "Personality tests: Big Five, 16 types, Enneagram and careers", intro: "Short, honest tests about how you think, love, lead and spend. Each one says how far it can be trusted." },
   vehicles: { title: "Vehicle tools: VIN decoder, fault codes, road signs and running costs", intro: "Read a chassis number or a fault code, learn the lights and signs, compare petrol, diesel, CNG and electric, plan the next service and keep a fuel log. The car, fuel and engine calculators are here too." },
   keyboards: { title: "Keyboards and typing: 62 languages, typing tests and lessons", intro: "Type Hindi, Tamil, Arabic, Russian or Korean on screen or with your own keys, or write with English letters and get the right script. Then measure your speed, learn touch typing or test your keyboard and mouse." },
-  hindu: { title: "Hindu tools: Hanuman Chalisa, mantras, Gita and puja lists", intro: "Read the Hanuman Chalisa with its meaning, count your japa, take a verse of the Gita each day, and find tithi birthdays, puja lists, fasting food and names. The panchang and calendars have sections of their own." },
-  religions: { title: "Religion tools: Christian, Sikh, Jain, Buddhist and Jewish", intro: "Holy days of nine faiths in one calendar, prayer beads and bells, reading plans, converters for the Hebrew and Nanakshahi calendars, and how to be a good guest in any place of worship." },
   utility: { title: "Utilities: JSON formatter, Base64, QR codes and passwords", intro: "Format and check JSON, encode and decode Base64 and URLs, make QR codes and create strong passwords." },
   share: { title: "Share tools: send files between devices and short links", intro: "Send files straight from one device to another with a 6-digit code, and make short links without an account." },
   network: { title: "Network tools: speed test, IP, DNS, ping and subnet calculator", intro: "Test your connection, see your IP, look up DNS records, and work with subnets, CIDR blocks, ports and HTTP status codes." },
@@ -196,7 +174,7 @@ export function toolSeo(t) {
   const own = TOOL_SEO[t.id];
   if (own) return pressed(t, own);
   if (t.file) return calcSeo(t);
-  if (t.kit) return kitSeo6(t) || kitSeo5(t) || kitSeo4(t) || kitSeo3(t) || kitSeo2(t) || kitSeo(t);
+  if (t.kit) return kitSeo6(t) || kitSeo5(t) || kitSeo3(t) || kitSeo2(t) || kitSeo(t);
   // A second name of an older tool: the same steps and questions under its own name.
   if (t.like && TOOL_SEO[t.like]) return pressed(t, { ...TOOL_SEO[t.like], title: `${t.name} online` });
   return {

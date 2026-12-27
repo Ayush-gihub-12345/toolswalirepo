@@ -2,7 +2,15 @@
 // and the same names always give the same answer. Only for fun.
 import { lettersOf } from "./love.js";
 import { CHALDEAN, reduceNumber } from "./numerology.js";
-import { lifePathMatches } from "./astro-build.js";
+
+// Which numbers from 1 to 9 are said to go well together, and which take more work.
+const GOOD_PAIRS = ["1-3", "1-5", "1-9", "2-4", "2-6", "2-8", "3-5", "3-6", "3-9", "4-6", "4-8", "5-7", "6-9", "7-9"];
+const HARD_PAIRS = ["1-4", "1-8", "2-5", "2-9", "3-4", "3-7", "4-5", "4-9", "5-6", "6-7", "7-8", "8-9"];
+const base = (n) => ({ 11: 2, 22: 4, 33: 6 }[n] || n), pairKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`;
+function lifePathMatches(n) {
+  const b = base(n), all = [1, 2, 3, 4, 5, 6, 7, 8, 9], rel = (o) => (o === b ? "same" : GOOD_PAIRS.includes(pairKey(b, o)) ? "good" : HARD_PAIRS.includes(pairKey(b, o)) ? "hard" : "neutral");
+  return { good: all.filter((o) => rel(o) === "good"), hard: all.filter((o) => rel(o) === "hard"), neutral: all.filter((o) => ["neutral", "same"].includes(rel(o))) };
+}
 
 /** The "LOVES" way of counting, with any word: count its letters in both names, then add the outer pairs until two digits are left. */
 export function letterPercent(a, b, word) {

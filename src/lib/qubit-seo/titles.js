@@ -15,7 +15,6 @@ export const ABOUT_META = { title: "About QubitTools: one free toolbox, thousand
 import { KIT_CAT_META } from "./kits.js";
 import { KIT_CAT_META2 } from "./kits2.js";
 import { KIT_CAT_META3 } from "./kits3.js";
-import { KIT_CAT_META4 } from "./kits4.js";
 import { KIT_CAT_META5 } from "./kits5.js";
 import { KIT_CAT_META6 } from "./kits6.js";
 
@@ -74,18 +73,6 @@ simulators | Free simulators: orbits, pendulums, random walks and CPUs | Run a m
 statistics | Free statistics calculators: odds, tests, charts and more | What are the chances? Free calculators for probability, averages, distributions, tests and charts that explain themselves.
 data | Free data tools: JSON, XML, YAML and CSV converters | One wants JSON, the other wants XML. Keep the peace with free tools to convert, check and compare your data.
 csv | Free CSV tools: open, fix, edit and convert CSV files | Broken rows, twin rows, wrong separator? Free CSV tools to view, repair, filter and convert the file.
-numerology | Free numerology: life path, lucky and mobile numbers | What do your name, birthday and phone add up to? Free life path, Lo Shu grid, lucky number and Mulank calculators.
-panchang | Free panchang today: tithi, Rahu Kaal and choghadiya | Which tithi is it, and when is Rahu Kaal? Free panchang for your own city, today, tomorrow or all month, with every Ekadashi.
-horoscopes | Free horoscopes: daily, weekly, monthly and yearly | What is the sky up to for your sign? Free daily, weekly, monthly, love and money horoscopes from the real positions of the planets.
-astrology | Free birth chart and astrology tools: transits and signs | Free birth chart, synastry, transits, retrogrades and Moon phases, worked out from the real sky, plus every pair of sun signs.
-vedic-astrology | Free kundli and Vedic astrology: matching, dasha, nakshatra | Free janam kundli, guna milan, dashas, Sade Sati and Manglik check, plus a page for every rashi and nakshatra.
-chinese-astrology | Free Chinese astrology: BaZi, zodiac animals, lucky days | Which animal and element are you? Free BaZi chart, compatibility, almanac and a page for all 60 years.
-mayan-astrology | Free Mayan astrology: day sign, tone and Long Count | What is your Mayan day sign? Free Tzolkin, Haab' and Long Count calculators, with a page for every sign and tone.
-vastu | Free vastu and feng shui tools: rooms, bed and bagua | Is the kitchen in the right corner? Free vastu room checker, home score, sleeping direction and bagua map.
-tarot | Free tarot readings: draw your cards and see what they say | Ask a question, shuffle and turn your cards. Free love, career and yes or no tarot, all 78 card meanings, a quiz and a memory game.
-palmistry | Free palm reading: what do the lines on your hand say? | Heart, head, life, fate and marriage lines. Free palm reading with a hand that follows your answers, a photo tracer and a quiz.
-calendars | Free calendars: Hijri, Hindu and date converters | What is today in another calendar? Free Hijri dates, Hindu festivals, date converters and countdowns.
-islamic | Free Islamic tools: prayer times, Qibla, Ramadan and zakat | Prayer times for any place, the Qibla direction, a Ramadan timetable, a zakat calculator and a tasbih counter, all free.
 love | Free love calculator, FLAMES and days together counter | Is it fate or just spelling? Test two names with the free love calculator and FLAMES, then count your days together.
 pets | Free pet calculators: dogs, cats, fish tanks and horses | How big will that puppy get? Free calculators for bowls, beds, cages, fish tanks, stables and vet dates. No fur on the keyboard.
 food-calories | Free food calorie calculators: fruit, bread, meat, snacks | One banana or the whole bunch? Free calculators for calories, protein, carbs and fat in 200 everyday foods.
@@ -139,8 +126,6 @@ automation | Free automation tools: scripts, cron, macros, workflows | Let the m
 personality | Free personality tests: Big Five, 16 types, Enneagram | Who are you before coffee? Free personality, career, love and money tests with honest results, and a few just for fun.
 vehicles | Free vehicle tools: VIN decoder, fault codes, road signs | What is that light on the dash? Free VIN and fault code lookup, road signs, fuel costs, service plans and a mileage log.
 keyboards | Free online keyboards in 62 languages and typing tests | Type namaste, get नमस्ते. Free keyboards for 62 languages, typing speed tests, lessons and a keyboard tester.
-hindu | Free Hindu tools: Hanuman Chalisa, mantras, Gita, japa | Chalisa with meaning, a japa mala of 108, a Gita verse each day, puja lists and tithi birthdays. Free, and made with care.
-religions | Free religion tools: Christian, Sikh, Jain, Buddhist, Jewish | Nine faiths, one calendar. Free holy days, prayer beads, reading plans, Hebrew dates and a guide to visiting any place of worship.
 utility | Free utilities: JSON formatter, Base64, QR codes, passwords | Small tools, big relief. Format JSON, make QR codes, decode Base64 and get a strong password, all free.
 share | Free file sharing: device to device, plus short links | Send a file across the room with a 6-digit code, or shrink a monster link. Free, with no account to make.
 network | Free network tools: speed test, my IP, DNS and subnets | Is it the Wi-Fi or is it you? Test your speed, see your IP, look up DNS and work out subnets, all free.
@@ -149,7 +134,7 @@ sleep | Free sleep sounds: rain, waves, white noise and calm | Rain on the roof,
 music | Free online instruments: piano, guitar, synth and drums | No band? No problem. Play a free piano, guitar, synth or drum machine right on your screen and find any chord.
 css | Free CSS generators: gradients, shadows, clamp and flexbox | Drag, tweak, copy. Free CSS tools for gradients, shadows, fluid type and flexbox that finally behaves.
 code | Run code online free: JavaScript, Lua, SQL and more | Got an idea and no setup? Write code, press Run and see what happens. Free, in several languages.`;
-export const CAT_META = Object.fromEntries(`${CATS.trim()}\n${KIT_CAT_META.trim()}\n${KIT_CAT_META2.trim()}\n${KIT_CAT_META3.trim()}\n${KIT_CAT_META4.trim()}\n${KIT_CAT_META5.trim()}\n${KIT_CAT_META6.trim()}`.split("\n").map((l) => { const [id, title, description] = l.split(" | "); return [id, { title, description }]; }));
+export const CAT_META = Object.fromEntries(`${CATS.trim()}\n${KIT_CAT_META.trim()}\n${KIT_CAT_META2.trim()}\n${KIT_CAT_META3.trim()}\n${KIT_CAT_META5.trim()}\n${KIT_CAT_META6.trim()}`.split("\n").map((l) => { const [id, title, description] = l.split(" | "); return [id, { title, description }]; }));
 
 // The tools most people look for. id | title
 const TOP = `
@@ -268,7 +253,6 @@ const LINES = {
   developer: ["free, ship it sooner", "free, works on every machine", "free, and no config"],
   css: ["free, copy and paste ready", "tweak it, copy it, free"],
   network: ["free, find out right now", "free answers, no jargon"],
-  tarot: ["free, what will you draw?"], astrology: ["free, written in the stars"], horoscopes: ["free, for your sign"], "vedic-astrology": ["free, the Jyotish way"], "chinese-astrology": ["free, year by year"], "mayan-astrology": ["free, day by day"], panchang: ["free, for your city"], vastu: ["free, room by room"], numerology: ["free, what's your number?"], palmistry: ["free, take a closer look"], calendars: ["free, for any date"],
   seo: ["free, no login wall", "free, see what Google sees"],
   backlinks: ["free, no login wall", "free, link by link"], "website-research": ["free, no login wall", "free, know your rivals"], rankings: ["free, climb a little higher", "free, up we go"], "website-health": ["free check-up for your site", "free, find the slow bits"], "content-marketing": ["free, beat the blank page", "free, plan it and write it"], "online-ads": ["free, spend a little smarter", "free, make clicks count"], "local-seo": ["free, get found nearby", "free, be the talk of the town"], "social-media": ["free, post with ease", "free, ready to post"], "email-marketing": ["free, straight to the inbox", "free, dodge the spam folder"], "structured-data": ["free, copy and paste ready", "free, let Google read it"], "web-analytics": ["free, trust the numbers", "free, no guessing"], "online-store": ["free, for busy sellers", "free, ring up more sales"], copywriting: ["free, words that work", "free, write it better"],
   "land-units": ["free, for your state", "free, down to earth"],
@@ -282,7 +266,7 @@ const SHORT = ["free and quick", "free and easy", "free, in a tap"];
 
 const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const turn = (list, n) => list.map((_, i) => list[(i + n) % list.length]);
-const calm = (t) => CALM.test(`${t.id} ${t.name} ${t.about}`) || ["islamic", "health", "medical-scores", "lab-results", "nursing", "eyes-and-teeth", "vets"].includes(t.cat);
+const calm = (t) => CALM.test(`${t.id} ${t.name} ${t.about}`) || ["health", "medical-scores", "lab-results", "nursing", "eyes-and-teeth", "vets"].includes(t.cat);
 const FITS = 60;
 
 export function toolTitle(t) {

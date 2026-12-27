@@ -191,6 +191,25 @@ Aquarius|Amethyst|Blue sapphire|Saturn
 Pisces|Aquamarine|Yellow sapphire|Jupiter
 `).map(([sign, western, vedic, planet]) => ({ sign, western, vedic, planet }));
 
+// The 27 nakshatras in order and the planet that rules each. The cycle of nine repeats three times, so the stone for a
+// birth star is the stone of its lord.
+export const NAK_LORDS = "Ketu Venus Sun Moon Mars Rahu Jupiter Saturn Mercury".split(" ");
+export const NAKSHATRA_NAMES = "Ashwini, Bharani, Krittika, Rohini, Mrigashira, Ardra, Punarvasu, Pushya, Ashlesha, Magha, Purva Phalguni, Uttara Phalguni, Hasta, Chitra, Swati, Vishakha, Anuradha, Jyeshtha, Mula, Purva Ashadha, Uttara Ashadha, Shravana, Dhanishta, Shatabhisha, Purva Bhadrapada, Uttara Bhadrapada, Revati".split(", ");
+/** The ruling planet of a nakshatra, by its place in the list. */
+export const lordOfNakshatra = (i) => NAK_LORDS[i % 9];
+
+// What each stone looks like: the body colour, and how much light passes through it.
+export const GEM_LOOK = {
+  Ruby: ["#9b1128", 0.82], "Natural pearl": ["#efe6d8", 0.3], Pearl: ["#efe6d8", 0.3], "Red coral": ["#b8321f", 0.35],
+  Emerald: ["#0f7a46", 0.78], "Yellow sapphire": ["#d8a51b", 0.85], Diamond: ["#dfe9f2", 0.95], "Blue sapphire": ["#17388f", 0.8],
+  "Hessonite (gomed)": ["#b35a16", 0.78], "Cat's eye": ["#9a8a53", 0.4], Peridot: ["#8aa72b", 0.8], Sapphire: ["#17388f", 0.8],
+  Opal: ["#e4dbe8", 0.5], Topaz: ["#c8821f", 0.85], Turquoise: ["#2aa3ab", 0.35], Garnet: ["#7d1220", 0.8],
+  Amethyst: ["#6d3fa3", 0.82], Aquamarine: ["#7fc4cf", 0.88], Moonstone: ["#e2e6ea", 0.45], Alexandrite: ["#4b6b4a", 0.8],
+  Ruby_: ["#9b1128", 0.82],
+};
+/** The colour and clarity to draw a stone with; anything unknown is drawn as a pale stone. */
+export const lookOf = (name) => GEM_LOOK[name] || GEM_LOOK[String(name).split(/[,(]/)[0].trim()] || ["#c9ccd4", 0.7];
+
 export const MONTH_GEMS = rows(`
 January|Garnet|Protection on a journey
 February|Amethyst|A clear head

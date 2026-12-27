@@ -6,19 +6,12 @@ import { LAND_CATEGORY, LAND_SUBS, LAND_TOOLS } from "./qubit-tools-land.js";
 import { NICHE_TOOLS } from "./qubit-tools-niche.js";
 import { MOON_TOOLS, MOON_SUBS } from "./qubit-tools-moon.js";
 import { VLAB_TOOLS, VLAB_SUBS, BENCH_TOOLS, BENCH_SUBS } from "./qubit-tools-vlab.js";
-import { ASTRO_TOOLS, ASTRO_SUBS } from "./qubit-tools-astro.js";
-import { CHART_TOOLS, CHART_SUBS } from "./qubit-tools-charts.js";
-import { TAROT_TOOLS, TAROT_SUBS } from "./qubit-tools-tarot.js";
-import { PALM_TOOLS, PALM_SUBS } from "./qubit-tools-palm.js";
-import { HORO_TOOLS, HORO_SUBS, NUM_SUBS } from "./qubit-tools-horoscope.js";
-import { FAITH_TOOLS, FAITH_SUBS } from "./qubit-tools-faith.js";
 import { LAB_TOOLS, LAB_SUBS } from "./qubit-tools-lab.js";
 import { WORLD_TOOLS, WORLD_SUBS } from "./qubit-tools-world.js";
 import { WEB_CATEGORIES, WEB_SUBS } from "./qubit-tools-web.js";
 import { KIT_CATEGORIES } from "./qubit-tools-kit-cats.js";
 import { KIT_CATEGORIES2 } from "./qubit-tools-kit-cats2.js";
 import { KIT_CATEGORIES3 } from "./qubit-tools-kit-cats3.js";
-import { KIT_CATEGORIES4 } from "./qubit-tools-kit-cats4.js";
 import { KIT_CATEGORIES5 } from "./qubit-tools-kit-cats5.js";
 import { KIT_CATEGORIES6 } from "./qubit-tools-kit-cats6.js";
 
@@ -58,26 +51,12 @@ export const TOOL_CATEGORIES = [
   { id: "sports", label: "Sports", about: "Running, cycling, lifting, cricket, baseball and other sports numbers", icon: "trophy", tone: "#0f766e" },
   { id: "photography", label: "Photo, screens and print", about: "Depth of field, exposure, aspect ratios, screens and print sizes", icon: "eye", tone: "#9333ea" },
   { id: "electronics", label: "Electronics and computing", about: "Circuit boards, batteries, networks, binary codes and ciphers", icon: "hash", tone: "#334155" },
-  { id: "numerology", label: "Numerology", about: "Life path, name, mobile and lucky numbers, the Lo Shu grid and a page for every number" },
-  { id: "panchang", label: "Panchang", about: "Today's tithi, nakshatra, Rahu Kaal, hora and choghadiya, with fasts and good days all year", icon: "calendar", tone: "#c2410c" },
-  { id: "horoscopes", label: "Horoscopes", about: "Daily, weekly, monthly and yearly readings for every sign, and the year ahead", icon: "star", tone: "#d97706" },
-  { id: "astrology", label: "Astrology", about: "Birth charts, transits, Moon calendars, sun signs and every pair of signs", icon: "compass", tone: "#7c3aed" },
-  { id: "vedic-astrology", label: "Vedic astrology", about: "Kundli, matching, dashas and doshas, plus every rashi, nakshatra and graha", icon: "grid", tone: "#ea580c" },
-  { id: "chinese-astrology", label: "Chinese astrology", about: "BaZi, lucky days and the almanac, plus the 12 animals and all 60 years", icon: "flame", tone: "#dc2626" },
-  { id: "mayan-astrology", label: "Mayan astrology", about: "Tzolkin, Haab' and Long Count calculators, day signs, tones and months", icon: "layers", tone: "#0d9488" },
-  { id: "vastu", label: "Vastu and feng shui", about: "Room directions, a home score, sleeping direction, the bagua map and your Kua number", icon: "home", tone: "#0f766e" },
-  { id: "tarot", label: "Tarot", about: "Tarot readings with cards you turn over, a page for all 78 cards, a quiz and a memory game" },
-  { id: "palmistry", label: "Palmistry", about: "Read your palm line by line, with a drawn hand that follows your answers, a photo tracer and a quiz" },
-  { id: "calendars", label: "Calendars", about: "Hijri and Hindu calendars, date converters and countdowns" },
-  { id: "islamic", label: "Islamic tools", about: "Prayer times, Qibla, zakat, tasbih, the 99 names, duas and holidays" },
   { id: "love", label: "Love", about: "Love percentage, FLAMES, friendship, name match and days together" },
   { id: "pets", label: "Pets", about: "Dogs, cats, small pets, birds, aquariums and horses" },
   { id: "automation", label: "Automation", about: "Schedules, scripts, macros, workflows and settings files, written for you", icon: "refresh", tone: "#0891b2" },
   { id: "personality", label: "Personality tests", about: "Big Five, 16 types, Enneagram, careers, love and quizzes for fun", icon: "user", tone: "#7c3aed" },
   { id: "vehicles", label: "Vehicle tools", about: "VIN and fault codes, road signs, running costs, service plans and fuel sums", icon: "gauge", tone: "#b91c1c" },
   { id: "keyboards", label: "Keyboards and typing", about: "Keyboards of 62 languages, typing tests, lessons and key testers", icon: "languages", tone: "#4f46e5" },
-  { id: "hindu", label: "Hindu tools", about: "Hanuman Chalisa, mantras, japa mala, the Gita, puja lists and tithi dates", icon: "bell", tone: "#c2410c" },
-  { id: "religions", label: "Other religions", about: "Christian, Sikh, Jain, Buddhist and Jewish calendars, prayers and guides", icon: "globe", tone: "#0f766e" },
   { id: "utility", label: "Utilities", about: "JSON, Base64, QR codes and passwords" },
   { id: "csv", label: "CSV tools", about: "View, check, clean, edit and convert CSV files" },
   { id: "statistics", label: "Statistics", about: "Probability, distributions, charts, dice, coins, risk, ANOVA and Bayes' theorem" },
@@ -87,6 +66,7 @@ export const TOOL_CATEGORIES = [
   { id: "audio", label: "Audio tools", about: "Trim, join and clean up sound, change voices, add effects, record, tune and keep time" },
   { id: "sleep", label: "Sleep sounds", about: "Rain, ocean, noise, binaural beats, lullaby music box and breathing guide with a sleep timer" },
   { id: "music", label: "Music instruments", about: "Piano, synthesizer, drum machine, guitar, chord player, scale finder and theremin" },
+  { id: "gear-drawings", label: "Gear drawings", about: "Draw a spur gear for any module and tooth count, and save it as DXF, SVG or PNG", icon: "settings", tone: "#475569" },
   { id: "css", label: "CSS tools", about: "Gradients, shadows, border radius, fluid type, unit converter, minifier and flexbox" },
   { id: "code", label: "Code", about: "Write and run code in your browser" },
   LAND_CATEGORY,
@@ -143,7 +123,6 @@ export const TOOL_CATEGORIES = [
   ...KIT_CATEGORIES,
   ...KIT_CATEGORIES2,
   ...KIT_CATEGORIES3,
-  ...KIT_CATEGORIES4,
   ...KIT_CATEGORIES5,
   ...KIT_CATEGORIES6,
 ];
@@ -184,16 +163,9 @@ export const SUB_CATEGORIES = [
   ...VLAB_SUBS,
   ...BENCH_SUBS,
   ...MOON_SUBS,
-  ...FAITH_SUBS,
   ...LAB_SUBS,
   ...WORLD_SUBS,
   ...WEB_SUBS,
-  ...HORO_SUBS,
-  ...CHART_SUBS,
-  ...ASTRO_SUBS,
-  ...NUM_SUBS,
-  ...TAROT_SUBS,
-  ...PALM_SUBS,
 ];
 export const subsIn = (cat) => SUB_CATEGORIES.filter((x) => x.cat === cat);
 
@@ -251,16 +223,7 @@ export const QUBIT_TOOLS = [
   { id: "ph-calculator", cat: "chemistry", name: "pH calculator", about: "Switch between pH, pOH, [H+] and [OH-].", icon: "flame", tone: "#e11d48", keywords: "ph poh hydrogen ion concentration hydroxide acid base alkaline neutral" },
   { id: "equation-balancer", cat: "chemistry", name: "Chemical equation balancer", about: "Balance a chemical equation with whole-number coefficients.", icon: "gitCompare", tone: "#0891b2", keywords: "balance chemical equation reaction coefficients stoichiometry redox combustion" },
 
-  // ─── Numerology ──────────────────────────────────────────────────────
-  { id: "numerology-calculator", cat: "numerology", sub: "num-tools", name: "Numerology calculator", about: "Life path, expression, soul urge and personal year from your name and birthday.", icon: "hash", tone: "#7c3aed", keywords: "numerology life path destiny number birth date numerologist ank jyotish" },
-  { id: "name-number", cat: "numerology", sub: "num-tools", name: "Name number calculator", about: "Find the number of any name, with the Pythagorean or Chaldean chart.", icon: "user", tone: "#c026d3", keywords: "name numerology expression soul urge personality chaldean pythagorean baby name" },
-  { id: "mulank-bhagyank", cat: "numerology", sub: "num-tools", name: "Mulank and Bhagyank", about: "Your birth number and destiny number, the Indian way.", icon: "calendar", tone: "#ea580c", keywords: "mulank bhagyank moolank ank jyotish birth number destiny number indian numerology" },
 
-  // ─── Astrology ───────────────────────────────────────────────────────
-  { id: "zodiac-sign", cat: "astrology", sub: "astro-western", name: "Zodiac sign finder", about: "Your sun sign and Chinese zodiac animal from your birthday.", icon: "star", tone: "#f59e0b", keywords: "zodiac sun sign horoscope aries leo chinese animal year dragon rashi" },
-  { id: "moon-sign", cat: "vedic-astrology", sub: "astro-vedic", name: "Moon sign and nakshatra", about: "Find your Vedic moon sign (Rashi) and nakshatra from your birth time.", icon: "moon", tone: "#4f46e5", keywords: "rashi nakshatra vedic moon sign janma rashi lahiri sidereal jyotish kundli moon sign calculator rashi calculator" },
-  { id: "moon-phase", cat: "panchang", sub: "pn-today", name: "Moon phase and tithi", about: "The moon phase, tithi and the next new and full moon for any date.", icon: "moon", tone: "#0ea5e9", keywords: "moon phase full moon new moon purnima amavasya tithi paksha lunar calendar" },
-  { id: "zodiac-compatibility", cat: "astrology", sub: "astro-western", name: "Zodiac compatibility", about: "How well two sun signs get along, in a light-hearted guide.", icon: "heart", tone: "#e11d48", keywords: "love match compatibility zodiac signs relationship horoscope gun milan" },
 
   // ─── Conversion ──────────────────────────────────────────────────────
   { id: "number-base-converter", cat: "conversion", name: "Number base converter", about: "Binary, octal, decimal, hex and any base from 2 to 36, for numbers of any size.", icon: "hash", tone: "#0891b2", keywords: "binary hex octal decimal base converter base 2 base 16 base 36 number system bitwise programmer" },
@@ -271,28 +234,15 @@ export const QUBIT_TOOLS = [
   { id: "cooking-converter", cat: "conversion", name: "Cooking converter", about: "Cups, spoons, millilitres and grams for common ingredients, plus oven temperatures.", icon: "flame", tone: "#d97706", keywords: "cooking converter cup grams tablespoon teaspoon ml flour sugar butter oven temperature gas mark baking recipe" },
   { id: "time-zone-converter", cat: "conversion", name: "Time zone converter", about: "Turn a time in one place into the time in other cities, with daylight saving.", icon: "globe", tone: "#4f46e5", keywords: "time zone converter world clock ist utc est pst gmt meeting planner timezone offset difference" },
 
-  // ─── Tarot and palmistry ─────────────────────────────────────────────
-  { id: "tarot-reading", cat: "tarot", sub: "tarot-read", name: "Tarot card reading", about: "Draw one, three, five or ten cards for your question and read what each one means.", icon: "layers", tone: "#6d28d9", keywords: "tarot reading cards spread celtic cross three card past present future love relationship free online draw" },
-  { id: "daily-tarot", cat: "tarot", sub: "tarot-read", name: "Tarot card of the day", about: "A tarot card for today, the same all day, with the meaning upright or reversed.", icon: "sparkles", tone: "#7c3aed", keywords: "daily tarot card of the day today horoscope free reading one card" },
-  { id: "tarot-card-meanings", cat: "tarot", sub: "tarot-learn", name: "Tarot card meanings", about: "All 78 tarot cards with upright and reversed meanings, searchable by name or theme.", icon: "bookOpen", tone: "#4338ca", keywords: "tarot card meanings major arcana minor arcana wands cups swords pentacles upright reversed list guide" },
-  { id: "palm-reader", cat: "palmistry", sub: "palm-read", name: "Palm reader", about: "Look at your own palm, answer a few questions and get a palmistry reading.", icon: "eye", tone: "#be185d", keywords: "palm reading palmistry hand reader heart line head line life line fate line hast rekha free" },
-  { id: "palmistry-guide", cat: "palmistry", sub: "palm-learn", name: "Palmistry guide", about: "A picture of the main lines and mounts of the palm, and what each one traditionally means.", icon: "feather", tone: "#a21caf", keywords: "palmistry guide palm lines chart mounts jupiter saturn apollo mercury venus moon hand types hast rekha shastra" },
 
-  // ─── Calendars ───────────────────────────────────────────────────────
-  { id: "hijri-calendar", cat: "calendars", name: "Hijri (Islamic) calendar", about: "Today's Hijri date, a month view, converter and Islamic dates like Ramadan and Eid.", icon: "calendar", tone: "#0d9488", keywords: "hijri islamic calendar ramadan eid muharram umm al-qura date converter urdu arabic" },
-  { id: "vedic-panchang", cat: "panchang", sub: "pn-today", name: "Vedic panchang", about: "Tithi, nakshatra, yoga, karana, Rahu Kalam and sunrise for any date and place.", icon: "star", tone: "#ea580c", keywords: "panchang panchangam tithi nakshatra yoga karana rahu kalam muhurat sunrise vedic hindu daily" },
-  { id: "hindu-calendar", cat: "calendars", name: "Hindu calendar and festivals", about: "A month calendar with tithi, ekadashi, purnima, amavasya and major Hindu festivals.", icon: "calendar", tone: "#dc2626", keywords: "hindu calendar festivals diwali holi navratri ekadashi purnima amavasya vikram samvat shaka" },
-  { id: "calendar-converter", cat: "calendars", name: "Calendar converter", about: "One date in Hijri, Hindu, Persian, Hebrew, Chinese, Japanese, Buddhist and more.", icon: "switch", tone: "#7c3aed", keywords: "calendar converter hijri hindu hebrew persian chinese japanese buddhist coptic ethiopian shaka date" },
-  { id: "date-calculator", cat: "calendars", name: "Date calculator", about: "Days between two dates, add or subtract time, ISO week and day of the year.", icon: "clock", tone: "#2563eb", keywords: "date calculator days between dates add subtract weeks months age week number day of year" },
+  // ─── Dates ───────────────────────────────────────────────────────
+  { id: "date-calculator", cat: "everyday", name: "Date calculator", about: "Days between two dates, add or subtract time, ISO week and day of the year.", icon: "clock", tone: "#2563eb", keywords: "date calculator days between dates add subtract weeks months age week number day of year" },
 
-  // ─── Islamic tools ───────────────────────────────────────────────────
-  { id: "prayer-times", cat: "islamic", name: "Prayer times", about: "Fajr, Dhuhr, Asr, Maghrib and Isha for any date and place, with your choice of method.", icon: "clock", tone: "#0f766e", keywords: "prayer times namaz salah salat azan adhan fajr dhuhr zuhr asr maghrib isha timetable islamic hanafi shafi" },
-  { id: "ramadan-timetable", cat: "islamic", name: "Ramadan timetable", about: "Sehri and Iftar times for every day of Ramadan, ready to print.", icon: "moon", tone: "#7c3aed", keywords: "ramadan timetable calendar sehri suhoor iftar sehr fasting roza timing schedule print" },
-  { id: "qibla-direction", cat: "islamic", name: "Qibla direction", about: "The direction and distance to the Kaaba from any place, on a compass dial.", icon: "compass", tone: "#15803d", keywords: "qibla direction finder kaaba makkah mecca compass kiblah namaz bearing" },
-  { id: "zakat-calculator", cat: "islamic", name: "Zakat calculator", about: "Work out zakat on cash, gold, silver, investments and business stock against the nisab.", icon: "gift", tone: "#b45309", keywords: "zakat calculator nisab gold silver wealth charity 2.5 percent islamic zakah" },
-  { id: "tasbih-counter", cat: "islamic", name: "Tasbih counter", about: "A digital tasbih with 33, 99 and 100 counts, rounds and vibration.", icon: "hash", tone: "#0369a1", keywords: "tasbih counter dhikr zikr tally subhanallah alhamdulillah allahu akbar istighfar digital rosary misbaha" },
 
   // ─── Love ────────────────────────────────────────────────────────────
+  { id: "flames-calculator", cat: "love", name: "FLAMES calculator", about: "The school game for two names, with the letters crossed out step by step.", icon: "flame", tone: "#e11d48", keywords: "flames game friends love affection marriage enemies siblings names" },
+  { id: "friendship-calculator", cat: "love", name: "Friendship calculator", about: "A friendship percentage for two names, with the letters that make it.", icon: "users", tone: "#0891b2", keywords: "friend match friendship test bff percentage dosti" },
+  { id: "name-compatibility-calculator", cat: "love", name: "Name compatibility calculator", about: "How two names go together by their numbers, shared letters and sound.", icon: "heart", tone: "#e11d48", keywords: "name match naam milan couple names love compatibility by name" },
   { id: "love-calculator", cat: "love", name: "Love calculator", about: "A love percentage and FLAMES result for two names. Just for fun.", icon: "heart", tone: "#e11d48", keywords: "love calculator flames crush match compatibility names percentage relationship" },
   { id: "days-together", cat: "love", name: "Days together counter", about: "Days, weeks and years since your date, with the next anniversary and milestones.", icon: "calendar", tone: "#db2777", keywords: "days together anniversary relationship counter since date milestone 100 days 1000 days countdown" },
 
@@ -408,6 +358,7 @@ export const QUBIT_TOOLS = [
   { id: "markdown-to-word", cat: "word", name: "Markdown to Word", about: "Turn Markdown with headings, lists and tables into a .docx file.", icon: "switch", tone: "#475569", keywords: "markdown md to word docx convert" },
   { id: "html-to-word", cat: "word", name: "HTML to Word", about: "Turn HTML with headings, lists and tables into a .docx file.", icon: "switch", tone: "#ea580c", keywords: "html to word docx convert web page" },
   { id: "word-merge", cat: "word", name: "Merge Word Files", about: "Join Word files into one document, each starting on a new page.", icon: "layers", tone: "#7c3aed", keywords: "word docx merge combine join documents" },
+  { id: "gear-drawing-maker", cat: "gear-drawings", name: "Gear Drawing Maker", about: "Draw a spur gear for any module and tooth count, and save it as DXF, SVG or PNG.", icon: "settings", tone: "#0f766e", keywords: "spur gear involute dxf cad drawing module teeth pressure angle generator" },
   { id: "word-remove-pages", cat: "word", name: "Remove Pages from Word", about: "Take whole pages out of a Word file and keep its styles, tables and pictures.", icon: "x", tone: "#dc2626", keywords: "word docx delete page remover cut section break" },
   { id: "word-case-changer", cat: "word", name: "Word Text Case Changer", about: "Change all the text of a Word file to UPPER, lower, Title or Sentence case.", icon: "penSquare", tone: "#db2777", keywords: "word docx change case uppercase lowercase title sentence" },
   { id: "word-extract-images", cat: "word", name: "Extract Images from Word", about: "Take every picture out of a Word file and download it.", icon: "eye", tone: "#16a34a", keywords: "word docx extract images pictures photos save" },
@@ -590,14 +541,8 @@ export const QUBIT_TOOLS = [
   ...MOON_TOOLS,
   ...VLAB_TOOLS,
   ...BENCH_TOOLS,
-  ...HORO_TOOLS,
-  ...FAITH_TOOLS,
   ...LAB_TOOLS,
   ...WORLD_TOOLS,
-  ...CHART_TOOLS,
-  ...TAROT_TOOLS,
-  ...PALM_TOOLS,
-  ...ASTRO_TOOLS,
   ...MORE_TOOLS,
 ];
 
@@ -620,7 +565,7 @@ export const THEMES = [
   { id: "creators", label: "Creators", about: "Write, tidy, resize and share your pictures, words and sound", icon: "palette", tone: "#c026d3",
     tools: ["word-counter", "case-converter", "line-tools", "markdown-editor", "markdown-to-html", "compress-image", "resize-image", "convert-image", "rotate-image", "qr-code", "url-shortener", "color-converter", "css-gradient", "audio-trimmer", "audio-joiner", "tone-generator", "metronome", "virtual-piano", "text-to-word", "word-to-markdown", "favicon-generator", "collage-maker", "video-to-screenshot", "video-collage-maker", "video-crop-resize"] },
   { id: "everyday", label: "Everyday life", about: "Health, cooking, dates, pets and family, for every day at home", icon: "home", tone: "#ea580c",
-    tools: ["age-calculator", "bmi-calculator", "cooking-converter", "unit-converter", "tip-calculator", "date-calculator", "hindu-calendar", "calendar-converter", "pet-age-calculator", "pet-feeding-calculator", "days-together", "love-calculator", "zodiac-sign", "moon-phase", "sleep-mixer", "breathing-478"] },
+    tools: ["age-calculator", "bmi-calculator", "cooking-converter", "unit-converter", "tip-calculator", "date-calculator", "pet-age-calculator", "pet-feeding-calculator", "days-together", "love-calculator", "sleep-mixer", "breathing-478"] },
 ];
 export const themeById = (id) => THEMES.find((t) => t.id === id) || null;
 /** The theme's tools as registry entries, in suggested order. Unknown ids are skipped. */

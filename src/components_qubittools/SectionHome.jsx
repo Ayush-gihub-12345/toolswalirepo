@@ -9,8 +9,8 @@ import { anyTool } from "@/lib/qubit-tools-all";
 import { siteSettings } from "@/lib/admin/site";
 
 // The home page of a section: its title, the search, then every kind of tool in it under its group, and at the end a
-// card for each of the other two sections. The three homes are the same page with different contents, so a visitor who
-// learns one knows all three.
+// card for the other section. The two homes are the same page with different contents, so a visitor who
+// learns one knows both.
 export default async function SectionHome({ id, hero = null, children = null }) {
   const s = sectionById(id);
   const groups = groupsInSection(id), cats = catsInSection(id);

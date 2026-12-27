@@ -5,7 +5,7 @@ import { TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 
 // The biggest kinds. A Worker has a few hundred milliseconds of processor time, so their pages must neither group
 // tools by walking the whole list once per heading nor try to draw twelve thousand cards at once.
-const BIG = ["city-times", "cooking-weights", "diamond-sizes", "gemstones", "shaft-tolerances", "hole-tolerances", "gear-drawings"];
+const BIG = ["city-times", "cooking-weights", "diamond-sizes", "gemstones", "shaft-tolerances", "hole-tolerances"];
 
 describe("a kind with thousands of tools", () => {
   it("puts every tool under exactly one heading", () => {
