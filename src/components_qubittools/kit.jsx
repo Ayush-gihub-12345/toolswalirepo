@@ -175,11 +175,12 @@ export function ActionBar({ onClick, busy, disabled, children, progress, seconda
  * The finished file, and the ways on from it. `onBack` goes back to what was chosen, with it all still chosen: someone
  * who left a file out should not have to pick the others again. `onReset` clears everything and starts over.
  */
-export function ResultCard({ title = "Your file is ready", files, note, onReset, onBack, backLabel = "Back to my files" }) {
+export function ResultCard({ title = "Your file is ready", files, note, onReset, onBack, backLabel = "Back to my files", onPreview }) {
   // files: [{ blob, name }]
   return (
     <Result title={<span className="flex items-center gap-2"><Icon name="check" size={20} className="text-[#15803d] dark:text-[#4ade80]" />{title}</span>} actions={(onBack || onReset) && (
       <span className="flex flex-wrap gap-2">
+        {onPreview && <button type="button" className="btn btn-soft btn-sm" onClick={onPreview}><Icon name="eye" size={15} aria-hidden /> Preview</button>}
         {onBack && <button type="button" className="btn btn-soft btn-sm" onClick={onBack}>{backLabel}</button>}
         {onReset && <button type="button" className="btn btn-ghost btn-sm" onClick={onReset}>Start new</button>}
       </span>

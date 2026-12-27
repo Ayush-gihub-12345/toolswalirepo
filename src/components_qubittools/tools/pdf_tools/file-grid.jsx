@@ -27,7 +27,7 @@ export const byName = (list) =>
  * One file's pages, drawn down the side so a file can be looked through without leaving the list. Pages arrive one at a
  * time: on a long file the first is there at once rather than after the last.
  */
-function PagePanel({ item, at, count, eachPage, onClose, onMove, onRemove }) {
+export function PagePanel({ file, name, at, count, eachPage, onClose, onMove, onRemove }) {
   const [pages, setPages] = useState([]);
   const [total, setTotal] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -39,14 +39,14 @@ function PagePanel({ item, at, count, eachPage, onClose, onMove, onRemove }) {
     const shown = (list.current?.clientWidth || 340) - 32;
     const dots = Math.min(2, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1);
     const width = Math.max(320, Math.min(1000, Math.round(shown * dots)));
-    eachPage(item.file, (src, n, count) => {
+    eachPage(file, (src, n, count) => {
       if (!open) return false; // stops the drawing when the panel is shut
       setTotal(count);
       setPages((l) => [...l, { n, src }]);
       return true;
     }, width).catch(() => { if (open) setFailed(true); });
     return () => { open = false; };
-  }, [item, eachPage]);
+  }, [file, eachPage]);
   useEffect(() => {
     const esc = (e) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", esc);
@@ -57,21 +57,21 @@ function PagePanel({ item, at, count, eachPage, onClose, onMove, onRemove }) {
   return createPortal(
     <>
       <button type="button" className="qt-pdf-scrim" aria-label="Close the pages" onClick={onClose} />
-      <aside className="qt-pdf-side" aria-label={`Pages of ${item.file.name}`}>
+      <aside className="qt-pdf-side" aria-label={`Pages of ${name}`}>
       <header>
         <span className="min-w-0">
-          <b className="block truncate">{item.file.name}</b>
+          <b className="block truncate">{name}</b>
           <span className="text-muted text-xs">{total ? `${pages.length} of ${total} pages` : "Opening…"}</span>
         </span>
         <button type="button" className="btn-icon !h-9 !min-h-0 !w-9" aria-label="Close the pages" onClick={onClose}><Icon name="x" size={17} /></button>
       </header>
       <div className="qt-pdf-sideacts">
-        <button type="button" className="btn btn-soft btn-sm" disabled={at === 0} onClick={() => onMove(-1)}><Icon name="chevronUp" size={15} aria-hidden /> Earlier</button>
-        <button type="button" className="btn btn-soft btn-sm" disabled={at === count - 1} onClick={() => onMove(1)}><Icon name="chevronDown" size={15} aria-hidden /> Later</button>
+        {onMove && <button type="button" className="btn btn-soft btn-sm" disabled={at === 0} onClick={() => onMove(-1)}><Icon name="chevronUp" size={15} aria-hidden /> Earlier</button>}
+        {onMove && <button type="button" className="btn btn-soft btn-sm" disabled={at === count - 1} onClick={() => onMove(1)}><Icon name="chevronDown" size={15} aria-hidden /> Later</button>}
         <button type="button" className="btn btn-soft btn-sm" aria-pressed={wide} onClick={() => setWide((w) => !w)} title="Show the pages larger or smaller"><Icon name="grid" size={15} aria-hidden /> {wide ? "Smaller" : "Larger"}</button>
-        <button type="button" className="btn btn-soft btn-sm qt-pdf-drop" onClick={() => { onRemove(); onClose(); }}><Icon name="x" size={15} aria-hidden /> Remove</button>
+        {onRemove && <button type="button" className="btn btn-soft btn-sm qt-pdf-drop" onClick={() => { onRemove(); onClose(); }}><Icon name="x" size={15} aria-hidden /> Remove</button>}
       </div>
-      <p className="text-muted px-4 pb-1 text-xs">Number {at + 1} of {count} in the merge.</p>
+      {onMove && <p className="text-muted px-4 pb-1 text-xs">Number {at + 1} of {count} in the merge.</p>}
       {failed ? <p className="text-muted p-4 text-sm">These pages could not be drawn. The file may be protected.</p> : (
         <ol ref={list} data-wide={wide ? "" : undefined}>
           {pages.map((p) => <li key={p.n}><img src={p.src} alt="" loading="lazy" /><span>{p.n}</span></li>)}
@@ -191,7 +191,7 @@ export default function FileGrid({ items, setItems, covers, setCovers, onRemove,
         // Found by id, so moving or removing a file keeps the panel on the right one.
         const at = items.findIndex((x) => x.id === seeingId);
         return (
-          <PagePanel item={items[at]} at={at} count={items.length} eachPage={eachPage}
+          <PagePanel file={items[at].file} name={items[at].file.name} at={at} count={items.length} eachPage={eachPage}
             onMove={(by) => setItems((l) => moveTo(l, at, at + by))}
             onRemove={() => onRemove(at)}
             onClose={() => setSeeingId(null)} />

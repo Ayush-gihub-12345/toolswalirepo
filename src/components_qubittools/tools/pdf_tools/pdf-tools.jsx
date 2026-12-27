@@ -5,7 +5,7 @@ import Icon from "@/components/Icon";
 import { parseRanges, pagesLabel, formatRanges, toggleIndex } from "@/lib/qubit/ranges.js";
 import { makeZip } from "@/lib/qubit/zip.js";
 import { baseName, formatBytes } from "@/lib/qubit/image-math.js";
-import FileGrid from "./file-grid.jsx";
+import FileGrid, { PagePanel } from "./file-grid.jsx";
 import {
   ActionBar, Dropzone, ErrorNote, Field, FileList, Panel, ResultCard, Segmented, Slider, Toggle, moveItem, useJob,
 } from "../../kit.jsx";
@@ -145,6 +145,7 @@ export function MergePdf() {
   const [items, setItems] = useState([]);
   const [covers, setCovers] = useState(true);
   const [out, setOut] = useState(null);
+  const [seeOut, setSeeOut] = useState(false); // looking through what came out
   const add = (files) => job.run(async () => {
     const PDFLib = await loadPdfLib();
     const next = [];
@@ -168,7 +169,17 @@ export function MergePdf() {
     setOut([{ blob: asBlob(bytes, PDF), name: "merged.pdf", extra: pagesLabel(doc.getPageCount()) }]);
   });
   // Going back keeps the files that were chosen, so a forgotten one can be added without picking them all again.
-  if (out) return <ResultCard files={out} note={`${items.length} PDFs combined.`} onBack={() => setOut(null)} backLabel="Back to my PDFs" onReset={() => { setOut(null); setItems([]); }} />;
+  if (out) {
+    return (
+      <>
+        <ResultCard files={out} note={`${items.length} PDFs combined.`}
+          onPreview={() => setSeeOut(true)}
+          onBack={() => { setSeeOut(false); setOut(null); }} backLabel="Back to my PDFs"
+          onReset={() => { setSeeOut(false); setOut(null); setItems([]); }} />
+        {seeOut && <PagePanel file={out[0].blob} name={out[0].name} eachPage={eachPage} onClose={() => setSeeOut(false)} />}
+      </>
+    );
+  }
   return (
     <div className="grid gap-5">
       {!items.length ? <PdfPicker multiple onFiles={add} title="Drop the PDFs to merge" /> : (
