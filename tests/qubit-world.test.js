@@ -20,7 +20,7 @@ const html = (K, p = {}) => renderToString(React.createElement(K, p)), JUNK = /N
 const first = (t) => Object.fromEntries(t.fields.map((f) => [f.k, f.d ?? (f.t === "check" ? false : f.t === "pick" ? (Array.isArray(f.o[0]) ? f.o[0][0] : f.o[0]) : "")]));
 
 describe("the new kinds", () => {
-  it("sit under a heading and in a group", () => { for (const c of ["personality", "vehicles", "keyboards", "automation"]) { const s = subsIn(c).map((x) => x.id); for (const t of toolsIn(c)) expect(s, t.id).toContain(t.sub); } expect(CAT_GROUPS.find((g) => g.id === "code").label).toBe("Developer"); expect(toolsIn("automation").length).toBe(27); expect(BOARD_IDS).toEqual(expect.arrayContaining(LANGS.map((l) => l.id))); });
+  it("sit under a heading and in a group", () => { for (const c of ["personality", "vehicles", "keyboards", "automation"]) { const s = subsIn(c).map((x) => x.id); for (const t of toolsIn(c)) expect(s, t.id).toContain(t.sub); } expect(CAT_GROUPS.find((g) => g.id === "automation").cats.map((c) => c.id)).toContain("automation"); expect(toolsIn("automation").length).toBe(27); expect(BOARD_IDS).toEqual(expect.arrayContaining(LANGS.map((l) => l.id))); });
 });
 describe("form tools", () => {
   for (const [name, specs] of [["vehicles", VEHICLE], ["automation", A.AUTOMATION]]) it(`${name}: every tool and every choice gives an answer`, async () => {

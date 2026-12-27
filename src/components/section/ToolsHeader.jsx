@@ -21,6 +21,8 @@ import { useHere } from "@/components_qubittools/use-section";
 // and their first tools. On anything narrower one Menu button opens the same groups in a drawer. Search opens over the
 // page; on a wide screen the home page leaves the button out, since its own large search is right there.
 // The bar carries the groups of the section the visitor is in, and the row of sections sits under it (SectionTabs).
+// The hub is the exception: it holds every group, which is far too many for one bar, so there it carries the sections
+// themselves as plain links. Picking a part of the site is the thing to do at the hub anyway.
 // The background is solid on purpose: a backdrop filter would trap the fixed preferences drawer.
 
 /** A native modal dialog: the browser keeps the focus inside, closes it on Escape and gives the focus back. */
@@ -42,9 +44,10 @@ function Sheet({ open, onClose, label, className, children }) {
 export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
   const pathname = usePathname() || "";
   const query = useSearchParams()?.toString() || "";
-  const { cat: hereCat, group: hereGroup, section: sec, atSectionHome } = useHere(); // which of the three sections of QubitTools
+  const { cat: hereCat, group: hereGroup, section: sec, atSectionHome } = useHere(); // which section of QubitTools this page is in
   const here = sectionById(sec);
-  const groups = groupsInSection(sec);
+  const hub = !!here.all;
+  const groups = hub ? [] : groupsInSection(sec);
   // A section's home carries its own large search, so the button in the bar is left out there.
   const atHome = (atSectionHome || pathname === `/${lang}/${section.segment}`) && !query;
   const [apps, setApps] = useState(false);
@@ -139,7 +142,10 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
           {apps && <AppMenu current={section.id} onClose={() => setApps(false)} className="animate-pop top-[calc(100%+10px)]" hrefs={{ books: mainHref, [section.id]: home }} />}
         </div>
 
-        <nav data-qt-menu aria-label={`Kinds of tool in ${here.name}`} className="mx-7 hidden h-full min-w-0 flex-1 items-stretch justify-between xl:flex">
+        <nav data-qt-menu aria-label={hub ? "Sections of QubitTools" : `Kinds of tool in ${here.name}`} className="mx-7 hidden h-full min-w-0 flex-1 items-stretch justify-between xl:flex">
+          {hub && TOOL_SECTIONS.filter((o) => !o.all).map((o) => (
+            <Link key={o.id} href={`/${o.slug}`} prefetch={false} title={o.about} className="qt-tab">{o.tab}</Link>
+          ))}
           {groups.map((g) => (
             <button key={g.id} id={`qt-group-${g.id}`} type="button" onClick={() => { setApps(false); setGroup(group === g.id ? "" : g.id); }}
               aria-expanded={group === g.id} aria-controls={group === g.id ? "qt-group-panel" : undefined} data-here={(!group && hereGroup === g.id) || undefined} aria-label={g.tab && g.label} className="qt-tab">

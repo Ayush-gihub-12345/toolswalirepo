@@ -15,8 +15,9 @@ export default async function ToolsAbout() {
   return (
     <div className="ab" style={{ "--ab": "var(--app-accent, #4f1dff)" }}>
       <h1>About QubitTools</h1>
-      <p className="mt-3 text-lg">{TOOL_TOTAL.toLocaleString("en-US")} tools with no account, in three sections. Here is every kind, and what it is for.</p>
-      {TOOL_SECTIONS.map((s) => (
+      <p className="mt-3 text-lg">{TOOL_TOTAL.toLocaleString("en-US")} tools with no account, in six sections. Here is every kind, and what it is for.</p>
+      {/* The hub holds every kind, so it is left out here: its table would repeat all five below it. */}
+      {TOOL_SECTIONS.filter((s) => !s.all).map((s) => (
         <section key={s.id}>
           <h2 className="mt-10 text-xl font-bold tracking-tight">
             <Link href={`/${s.slug}`} prefetch={false} className="underline">{s.name}</Link>

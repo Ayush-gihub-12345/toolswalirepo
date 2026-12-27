@@ -30,7 +30,7 @@ export default async function CategoryView({ cat = null, theme = null, page = 1 
   const groups = pages > 1 ? headingsOnPage(all, from, to) : all;
   const pageHref = (n) => (n === 1 ? `/${cat ? cat.id : ""}` : `/${cat ? cat.id : ""}?page=${n}`);
   const title = cat ? (CAT_SEO[cat.id]?.title || cat.label).split(":")[0] : `Tools for ${theme.label.toLowerCase()}`;
-  // Which of the three sections this kind lives in: its colour, where its breadcrumb goes back to, and the other kinds
+  // Which section this kind lives in: its colour, where its breadcrumb goes back to, and the other kinds
   // listed at the foot of the page all follow from it.
   const home = sectionById(cat ? sectionOf(cat.id) : "tools");
   const about = cat ? CAT_SEO[cat.id]?.intro || `${cat.about}.` : `${theme.about}.`;

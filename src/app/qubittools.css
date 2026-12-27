@@ -155,7 +155,7 @@
 /* The row of sections is for choosing between them, which is something you do on a section's own home. On a tool page
    or a kind's page the header already carries that section's groups, so the row would only be in the way: it is drawn
    only where the page marks itself a home. */
-.qt-sections { display: none; gap: .25rem; width: min(26rem, calc(100% - 2rem)); margin: .625rem auto 0; padding: .25rem; border-radius: 14px; background: var(--surface-2); }
+.qt-sections { display: none; gap: .25rem; width: min(44rem, calc(100% - 2rem)); margin: .625rem auto 0; padding: .25rem; border-radius: 14px; background: var(--surface-2); }
 body:has([data-qt-home]) .qt-sections { display: flex; }
 .qt-sec-tab {
   display: flex; flex: 1; align-items: center; justify-content: center; gap: .375rem;
@@ -164,17 +164,60 @@ body:has([data-qt-home]) .qt-sections { display: flex; }
 }
 .qt-sec-tab:hover { color: var(--fg); }
 .qt-sec-tab svg { flex: none; }
+.qt-sec-short { display: none; }
+/* Six tabs do not fit a phone with their icons as well, and the word is the part that says where the tab goes. Where
+   even the word is too long the tab carries a shorter one, because a name cut off halfway says less than a short name
+   whole. */
+@media (max-width: 620px) {
+  .qt-sections { gap: .125rem; padding: .1875rem; }
+  .qt-sec-tab { gap: 0; font-size: .8125rem; }
+  .qt-sec-tab svg { display: none; }
+  .qt-sec-long { display: none; }
+  .qt-sec-short { display: inline; }
+}
 
 /* Each section's own colour, for its tab, its title, its search box and the links on its pages. The page says which
    section it is in; :has() carries that up to the header, which is drawn above the page. */
+:is(html, body):has([data-qt-section="files"]) { --qt-accent: #0369a1; --qt-accent-soft: #0369a1; --qt-cyan: #7dd3fc; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="files"]) { --qt-accent: #67c3f5; --qt-accent-soft: #0b7fc0; }
+:is(html, body):has([data-qt-section="calc"]) { --qt-accent: #b45309; --qt-accent-soft: #b45309; --qt-cyan: #f0b429; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="calc"]) { --qt-accent: #f6b93f; --qt-accent-soft: #c2660c; }
 :is(html, body):has([data-qt-section="canvas"]) { --qt-accent: #d6247f; --qt-accent-soft: #d6247f; --qt-cyan: #ff9ecb; }
 :is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="canvas"]) { --qt-accent: #ff8fc4; --qt-accent-soft: #e0479e; }
+:is(html, body):has([data-qt-section="forge"]) { --qt-accent: #047857; --qt-accent-soft: #047857; --qt-cyan: #5eead4; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="forge"]) { --qt-accent: #4ade9f; --qt-accent-soft: #0b8f68; }
+:is(html, body):has([data-qt-section="seo"]) { --qt-accent: #1d4ed8; --qt-accent-soft: #1d4ed8; --qt-cyan: #93c5fd; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="seo"]) { --qt-accent: #8ab2ff; --qt-accent-soft: #2f5fe0; }
 body:has([data-qt-section="tools"]) .qt-sec-tab[data-sec="tools"],
+body:has([data-qt-section="files"]) .qt-sec-tab[data-sec="files"],
+body:has([data-qt-section="calc"]) .qt-sec-tab[data-sec="calc"],
 body:has([data-qt-section="canvas"]) .qt-sec-tab[data-sec="canvas"],
+body:has([data-qt-section="forge"]) .qt-sec-tab[data-sec="forge"],
+body:has([data-qt-section="seo"]) .qt-sec-tab[data-sec="seo"],
 body:not(:has([data-qt-section])) .qt-sec-tab[data-sec="tools"] { background: var(--qt-accent-soft); color: #fff; }
 
 /* The part of the brand after "QubitTools", so the header names the section without waiting for a script. */
-body:has([data-qt-section="canvas"]) .qt-brand-sec::after { content: " Canvas"; }
+.qt-brand-sec::after {
+  display: inline-block; margin-inline-start: .4em; padding: .08em .5em .14em;
+  border-radius: 999px; background: var(--qt-accent-soft); color: #fff;
+  font-size: .68em; font-weight: 700; line-height: 1.5; vertical-align: .14em;
+}
+body:has([data-qt-section="files"]) .qt-brand-sec::after { content: "Files"; }
+body:has([data-qt-section="calc"]) .qt-brand-sec::after { content: "Calc"; }
+body:has([data-qt-section="canvas"]) .qt-brand-sec::after { content: "Canvas"; }
+body:has([data-qt-section="forge"]) .qt-brand-sec::after { content: "Forge"; }
+body:has([data-qt-section="seo"]) .qt-brand-sec::after { content: "SEO"; }
+
+/* What a section leads with: a few of its best tools, before the list of every kind. */
+.qt-pop { display: grid; gap: .5rem; margin-top: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .qt-pop { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .qt-pop { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.qt-pop-card {
+  display: flex; align-items: center; gap: .625rem; height: 100%; padding: .75rem;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+}
+.qt-pop-card:hover { border-color: var(--qt-accent-soft); background: var(--surface-2); }
+.qt-pop-card b { min-width: 0; font-size: .875rem; font-weight: 700; line-height: 1.25; }
 
 /* At the foot of a section's home: a card for the other one. */
 .qt-entry {

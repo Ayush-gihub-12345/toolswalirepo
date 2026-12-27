@@ -4,19 +4,21 @@ import ToolSearch from "@/components_qubittools/ToolSearch";
 import SectionSkin from "@/components_qubittools/SectionSkin";
 import { catLook as look } from "@/components_qubittools/look";
 import { TOOL_SECTIONS, catsInSection, groupsInSection, sectionById } from "@/lib/qubit-tools-groups";
+import { popularIn } from "@/components_qubittools/popular";
 import { tally } from "@/lib/qubit-tools-tally";
 import { anyTool } from "@/lib/qubit-tools-all";
 import { siteSettings } from "@/lib/admin/site";
 
 // The home page of a section: its title, the search, then every kind of tool in it under its group, and at the end a
-// card for the other section. The two homes are the same page with different contents, so a visitor who
-// learns one knows both.
+// card for each of the others. Every home is the same page with different contents, so a visitor who
+// learns one knows them all.
 export default async function SectionHome({ id, hero = null, children = null }) {
   const s = sectionById(id);
   const groups = groupsInSection(id), cats = catsInSection(id);
   const { off } = await siteSettings();
   const count = tally(cats, off, (x) => anyTool(x)?.cat || "");
   const total = cats.reduce((n, c) => n + (count[c.id] || 0), 0);
+  const popular = popularIn(s.id, off).map((id) => anyTool(id)).filter(Boolean);
 
   return (
     <div className="container-bq pb-20">
@@ -29,6 +31,25 @@ export default async function SectionHome({ id, hero = null, children = null }) 
         <ToolSearch size="hero" hint={s.hint} />
         {hero}
       </section>
+
+      {popular.length > 0 && (
+        <section aria-labelledby="popular-h" className="mb-12">
+          <h2 id="popular-h" className="px-2 text-xl font-bold tracking-tight">{s.all ? "Popular tools" : `Popular in ${s.tab}`}</h2>
+          <ul className="qt-pop">
+            {popular.map((t) => {
+              const l = look(t.cat);
+              return (
+                <li key={t.id}>
+                  <Link href={`/${t.id}`} prefetch={false} className="qt-pop-card">
+                    <span aria-hidden className="qt-cat-icon" style={{ "--tone": l.tone }}><Icon name={t.icon || l.icon} size={18} /></span>
+                    <b>{t.name}</b>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <div className="qt-index">
         {groups.map((g) => (

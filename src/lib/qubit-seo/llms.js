@@ -22,7 +22,8 @@ function head(tools) {
 export function llmsText(off = []) {
   const tools = allTools().filter((t) => !off.includes(t.id)), by = group(tools);
   const out = head(tools);
-  for (const s of TOOL_SECTIONS) {
+  // The hub repeats every group, so listing it as well would print the whole site twice.
+  for (const s of TOOL_SECTIONS.filter((x) => !x.all)) {
     out.push(`## ${s.name}: ${s.about}`, "", `Its home page: ${qtUrl(`/${s.slug}`)}`, "");
     for (const g of groupsInSection(s.id)) {
       out.push(`### ${g.label}`, "");

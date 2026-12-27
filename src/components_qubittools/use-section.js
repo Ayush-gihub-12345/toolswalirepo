@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { QUBIT_TOOLS } from "@/lib/qubit-tools.js";
-import { groupOf, sectionBySlug, sectionOf } from "@/lib/qubit-tools-groups.js";
+import { HUB, groupOf, sectionBySlug, sectionOf } from "@/lib/qubit-tools-groups.js";
 
 // Where the page the visitor is on sits: its kind of tool, its group and its section. The header and the section tabs
 // both ask, so they agree. A kind of tool and a section's own address are in the address itself; a plain tool's kind is
@@ -16,5 +16,6 @@ export function useHere() {
   useEffect(() => { setPageCat(document.querySelector("[data-tool-cat]")?.dataset.toolCat || ""); }, [pathname]);
   const own = sectionBySlug(last);
   const cat = groupOf(last) ? last : QUBIT_TOOLS.find((t) => t.id === last)?.cat || pageCat;
-  return { cat, group: groupOf(cat), section: own ? own.id : sectionOf(cat), atSectionHome: !!own || pathname === "/" };
+  // No kind and no section in the address means the hub, which is every section at once.
+  return { cat, group: groupOf(cat), section: own ? own.id : cat ? sectionOf(cat) : HUB.id, atSectionHome: !!own || pathname === "/" };
 }
