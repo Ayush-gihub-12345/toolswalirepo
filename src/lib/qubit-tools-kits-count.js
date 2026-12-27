@@ -1,6 +1,6 @@
 // Made by scripts/build-kits.mjs. Do not edit by hand.
-export const KIT_TOTAL = 7954;
-export const KIT_COUNTS = {"share":1,"sprocket-drawings":620,"fastener-drawings":482,"part-drawings":195,"hole-tolerances":1500,"shaft-tolerances":1620,"electronic-parts":842,"biotech":261,"cyber-security":417,"paint":478,"worksheets":848,"printable-calendars":481,"templates":122,"generators":87};
+export const KIT_TOTAL = 7106;
+export const KIT_COUNTS = {"share":1,"sprocket-drawings":620,"fastener-drawings":482,"part-drawings":195,"hole-tolerances":1500,"shaft-tolerances":1620,"electronic-parts":842,"biotech":261,"cyber-security":417,"paint":478,"printable-calendars":481,"templates":122,"generators":87};
 export const KIT_TOTAL2 = 10089;
 export const KIT_COUNTS2 = {"jewellery":787,"ring-sizes":751,"gemstones":1980,"diamond-sizes":3705,"dxf-tools":17,"audio-convert":230,"ocr":436,"esign":115,"gis":121,"map-grids":164,"hair-colour":534,"skincare":39,"beauty":29,"shoe-sizes":374,"size-charts":193,"bra-sizes":579,"tailoring":35};
 export const KIT_TOTAL3 = 20000;
@@ -15,4 +15,4 @@ export const KIT3_KINDS = ["character","cityTime","clockPair","command","cookTim
 export const KIT5_KINDS = ["gif","psd"];
 export const KIT6_KINDS = ["radioList","sampleEdge","sampleFile","samplePack"];
 // Every tool there is, counted here so a page header need not build the whole list.
-export const TOOL_TOTAL = 47781;
+export const TOOL_TOTAL = 46933;

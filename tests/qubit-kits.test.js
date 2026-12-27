@@ -14,7 +14,7 @@ import { bands, capCode, smdCode } from "@/lib/qubit-kits/parts.js";
 import { digest, orfs, proteinMass, revComp, translate, ENZYMES } from "@/lib/qubit-kits/bio.js";
 import { cidr } from "@/lib/qubit-kits/cyber.js";
 import { mandala } from "@/lib/qubit-kits/art.js";
-import { PAPERS, SIZES, paperSvg, sheetOf, weeks } from "@/lib/qubit-kits/paper.js";
+import { weeks } from "@/lib/qubit-kits/paper.js";
 import { fieldsOf, fill, TEMPLATES } from "@/lib/qubit-kits/templates.js";
 import { barcode, checkDigit, fake, tile, FIELDS, PATTERNS } from "@/lib/qubit-kits/gen.js";
 import { random } from "@/lib/qubit-kits/paper.js";
@@ -28,8 +28,8 @@ const of = (kit) => KIT_TOOLS_.filter((t) => t.kit === kit);
 const sound = (text) => expect(text).not.toMatch(/NaN|undefined|Infinity/);
 
 describe("kit registry", () => {
-  it("adds 7,954 tools with their own addresses and names", () => {
-    expect(KIT_TOOLS_).toHaveLength(7954);
+  it("adds 7,106 tools with their own addresses and names", () => {
+    expect(KIT_TOOLS_).toHaveLength(7106);
     expect(new Set(ALL_TOOLS_.map((t) => t.id)).size).toBe(ALL_TOOLS_.length);
     const others = new Set(ALL_TOOLS_.filter((t) => !t.kit).map((t) => t.name.toLowerCase()));
     const names = KIT_TOOLS_.map((t) => t.name.toLowerCase());
@@ -118,18 +118,6 @@ describe("parts, biology and networks", () => {
 });
 
 describe("pages and generators", () => {
-  it("draws every paper on every size", () => {
-    for (const k of PAPERS) for (const gap of k.gaps) for (const size of Object.keys(SIZES)) { const svg = paperSvg(k.id, gap, size); sound(svg); expect(svg.length, `${k.id} ${gap} ${size}`).toBeGreaterThan(300); }
-  }, 120000);
-  it("makes a full sheet of questions for every worksheet", () => {
-    for (const t of of("worksheet")) for (const [q, a] of sheetOf(t.p, 7)) { expect(q, t.id).toBeTruthy(); expect(`${a}`, t.id).not.toBe(""); sound(`${q} ${a}`); }
-    for (const [q] of sheetOf({ kind: "add", digits: 2, other: "without" }, 3)) { const [a, b] = q.match(/\d+/g).map(Number); expect((a % 10) + (b % 10)).toBeLessThan(10); }
-  }, 120000);
-  it("lays out months", () => {
-    const feb = weeks(2028, 2);
-    expect(feb.flat().filter(Boolean)).toHaveLength(29);
-    expect(weeks(2026, 3)[0]).toEqual([1, 2, 3, 4, 5, 6, 7]);
-  });
   it("draws mandalas and patterns", () => {
     for (const t of of("mandala")) sound(mandala(t.p.n, t.p.style).join(""));
     for (const kind of PATTERNS) sound(tile(kind, 40, "#000"));

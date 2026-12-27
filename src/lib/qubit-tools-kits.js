@@ -8,7 +8,7 @@ import { E12, E24, E96, eng } from "./qubit-kits/parts.js";
 import { AMINO, ANTIBIOTICS, CODONS, ENZYMES, RECIPES, SEQ_TOOLS, VESSELS } from "./qubit-kits/bio.js";
 import { CWES, EVENTS, HEADERS, OWASP, PORTS } from "./qubit-kits/cyber.js";
 import { CANVASES, MANDALA_STYLES, NAMED, PIXELS, WEBSAFE } from "./qubit-kits/art.js";
-import { HINDI, MONTHS, PAPERS, SIZES } from "./qubit-kits/paper.js";
+import { MONTHS } from "./qubit-kits/paper.js";
 import { TEMPLATES, TEMPLATE_GROUPS } from "./qubit-kits/templates.js";
 import { BARCODES, FIELDS, PATTERNS, PICKS } from "./qubit-kits/gen.js";
 import { KIT_CATEGORIES } from "./qubit-tools-kit-cats.js";
@@ -96,34 +96,6 @@ function build() {
 
   /* ---------- pages to print ---------- */
 
-  const sheet = (sub, label, name, p, about = `${name.replace(/ worksheet$/, "")}: a fresh page of questions each time, with an answer key, ready to print.`) => add("worksheets", sub, label, "worksheet", name, about, p, "printable maths practice answers kids");
-  for (const n of range(2, 100)) sheet("times", "Times tables", `${n} times table worksheet`, { kind: "times", n });
-  for (const n of range(2, 100)) sheet("divide-by", "Divide by a number", `Divide by ${n} worksheet`, { kind: "divide-by", n });
-  for (const n of range(1, 100)) sheet("add-n", "Add a number", `Adding ${n} worksheet`, { kind: "add-n", n });
-  for (const n of range(1, 100)) sheet("subtract-n", "Subtract a number", `Subtracting ${n} worksheet`, { kind: "subtract-n", n });
-  for (const [kind, noun] of [["add", "addition"], ["subtract", "subtraction"]]) for (const digits of range(1, 6)) for (const other of ["", "with", "without"]) sheet("sums", "Addition and subtraction", `${digits}-digit ${noun} worksheet${other ? `, ${other} ${kind === "add" ? "carrying" : "borrowing"}` : ""}`, { kind, digits, other });
-  for (const a of range(1, 4)) for (const b of range(1, 3)) sheet("long", "Multiplication and division", `${a}-digit by ${b}-digit multiplication worksheet`, { kind: "multiply", digits: a, other: b });
-  for (const a of range(2, 5)) for (const b of range(1, 2)) sheet("long", "Multiplication and division", `${a}-digit by ${b}-digit division worksheet`, { kind: "divide", digits: a, other: b });
-  for (const [n, noun] of [["+", "Adding"], ["−", "Subtracting"], ["×", "Multiplying"], ["÷", "Dividing"]]) for (const other of ["same", "different"]) sheet("fractions", "Fractions", `${noun} fractions worksheet, ${other} denominators`, { kind: "fraction", n, other });
-  for (const n of range(1, 99)) sheet("percent", "Percentages", `Find ${n}% of a number worksheet`, { kind: "percent", n }, `Practise finding ${n}% of numbers, with an answer key, ready to print.`);
-  for (const [n, noun, word] of [["+", "Adding", "add"], ["−", "Subtracting", "subtract"], ["×", "Multiplying", "multiply"]]) {
-    for (const other of [1, 2, 3]) sheet("decimals", "Decimals", `${noun} decimals worksheet, ${other} decimal place${other > 1 ? "s" : ""}`, { kind: "decimal", n, other });
-    for (const max of [10, 20, 50, 100]) sheet("negative", "Negative numbers", `${noun} negative numbers worksheet up to ${max}`, { kind: "negative", n, max }, `Practise how to ${word} positive and negative numbers up to ${max}, with answers.`);
-  }
-  for (const [n, noun] of [["square", "Square numbers"], ["root", "Square roots"], ["cube", "Cube numbers"]]) for (const max of [10, 12, 20, 30, 50, 100]) sheet("powers", "Squares, roots and cubes", `${noun} worksheet up to ${max}`, { kind: "square", n, max });
-  sheet("algebra", "Algebra", "Order of operations worksheet", { kind: "order" });
-  ["One-step", "Two-step", "Both-sides"].forEach((label, i) => sheet("algebra", "Algebra", `${label} equations worksheet`, { kind: "equation", n: i + 1 }));
-  for (const [n, noun] of [["+", "addition"], ["−", "subtraction"], ["×", "multiplication"]]) for (const max of [10, 20, 50, 100]) sheet("missing", "Missing numbers", `Missing number ${noun} worksheet up to ${max}`, { kind: "missing", n, max });
-  for (const digits of range(1, 7)) sheet("number", "Number sense", `Compare ${digits}-digit numbers worksheet`, { kind: "compare", digits });
-  for (const n of [10, 100, 1000, 10000]) sheet("number", "Number sense", `Rounding to the nearest ${n} worksheet`, { kind: "round", n });
-  for (const n of range(2, 100)) sheet("counting", "Skip counting", `Counting in ${n}s worksheet`, { kind: "count", n, max: 10 });
-  const trace = (name, text, about) => add("worksheets", "tracing", "Tracing sheets", "tracing", name, about, { text }, "handwriting practice preschool printable");
-  for (const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
-    trace(`Capital ${c} letter tracing sheet`, c, `Practise writing the capital letter ${c} by tracing over it. Print as many as you like.`);
-    trace(`Small ${c.toLowerCase()} letter tracing sheet`, c.toLowerCase(), `Practise writing the small letter ${c.toLowerCase()} by tracing over it. Print as many as you like.`);
-  }
-  for (const n of range(0, 20)) trace(`Number ${n} tracing sheet`, String(n), `Practise writing the number ${n} by tracing over it. Print as many as you like.`);
-  HINDI.forEach((c, i) => add("worksheets", "hindi", "Hindi letter tracing", "tracing", `Hindi letter ${c} tracing sheet`, `Practise writing the Hindi letter ${c} by tracing over it. Print as many as you like.`, { text: c }, "devanagari varnamala handwriting", `hindi-letter-${i + 1}-tracing-sheet`));
 
   for (const year of range(2024, 2060)) {
     const sub = `y${Math.floor(year / 10) * 10}`, label = `${Math.floor(year / 10) * 10}s`;
