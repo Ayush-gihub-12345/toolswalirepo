@@ -4,7 +4,7 @@ import RadioDock from "@/components_qubittools/RadioDock";
 import { SECTIONS } from "@/lib/sections";
 
 // QubitTools is its own app: its own header and footer (components/section), none of BookQubit's menus.
-// Under the header sit the sections of the site: Tools, Files, Calculators, Canvas, Forge and SEO, on every page.
+// Under the header sit the sections of the site: Tools, Files, Calculators, Canvas, Developer tools and SEO, on every page.
 // RadioDock shows nothing until a station is playing, and then keeps it playing from page to page.
 export default function SectionLayout({ children }) {
   return (

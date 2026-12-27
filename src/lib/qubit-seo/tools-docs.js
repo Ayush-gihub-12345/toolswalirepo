@@ -477,6 +477,14 @@ export const DOC_SEO = {
       ["How big would my stone be?", "A one carat round brilliant is about 6.5mm across. Weight follows volume, so the width follows the cube root of the weight: two carats is only about 26% wider, not twice as wide."],
     ],
   },
+  "printable-calendar-maker": {
+    title: "Printable calendar maker: any month, any year",
+    steps: ["Pick the year and the month, or all twelve on one page.", "Choose whether the week starts on Sunday or Monday.", "Write a note on any day, then print it or save it as a PDF."],
+    faq: [
+      ["Which years can I make?", "Any year from 1900 to 2200. The dates are worked out from the calendar itself, so leap years and the day each month starts on are right."],
+      ["Does it print on A4 or Letter?", "Both. A single month goes out as A4 landscape and the twelve-month page as A4 portrait; your print dialog can scale either to Letter."],
+    ],
+  },
   "gear-drawing-maker": {
     title: "Spur gear drawing maker: DXF, SVG and PNG",
     steps: ["Type the module and the number of teeth.", "Set a bore if you want one.", "Download the DXF, SVG or PNG, or print it."],

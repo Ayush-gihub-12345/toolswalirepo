@@ -833,6 +833,18 @@ hindi-letter-46-tracing-sheet hindi-letter-47-tracing-sheet hindi-letter-48-trac
 hindi-letter-49-tracing-sheet
 `;
 
+// One page per month per year from 2024 to 2060, and a year page with all twelve on it: 481 addresses holding two
+// numbers between them. printable-calendar-maker is the same sheet with the two numbers chosen on the page.
+const MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const CALENDAR_PAGES = () => {
+  const out = [];
+  for (let y = 2024; y <= 2060; y++) {
+    out.push(`${y}-year-calendar-to-print`);
+    for (const m of MONTH_NAMES) out.push(`${m}-${y}-calendar-to-print`);
+  }
+  return out;
+};
+
 export const MOVED = {
   ...Object.fromEntries(WORKSHEET_MATHS.trim().split(/\s+/).map((id) => [id, "maths-worksheet-maker"])),
   ...Object.fromEntries(WORKSHEET_HAND.trim().split(/\s+/).map((id) => [id, "handwriting-sheet-maker"])),
@@ -842,6 +854,10 @@ export const MOVED = {
   ...Object.fromEntries(PAPER_PAGES.trim().split(/\s+/).map((id) => [id, "graph-paper-maker"])),
   "file-types": "files",
   "printable-paper": "graph-paper-maker",
+  // The developer section went out as /forge for one afternoon on dev before it was named plainly.
+  forge: "developer-tools",
+  ...Object.fromEntries(CALENDAR_PAGES().map((id) => [id, "printable-calendar-maker"])),
+  "printable-calendars": "printable-calendar-maker",
 };
 
 /** The kind an old address now leads to, or null. */

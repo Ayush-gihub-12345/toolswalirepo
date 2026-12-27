@@ -97,12 +97,6 @@ function build() {
   /* ---------- pages to print ---------- */
 
 
-  for (const year of range(2024, 2060)) {
-    const sub = `y${Math.floor(year / 10) * 10}`, label = `${Math.floor(year / 10) * 10}s`;
-    add("printable-calendars", sub, label, "calendar", `${year} year calendar to print`, `All twelve months of ${year} on one page, with the week starting on Sunday or Monday.`, { year }, "yearly wall calendar pdf");
-    MONTHS.forEach((m, i) => add("printable-calendars", sub, label, "calendar", `${m} ${year} calendar to print`, `A clean ${m} ${year} month page with room to write. Add your notes, then print it.`, { year, month: i + 1 }, "monthly planner pdf blank"));
-  }
-
   /* ---------- templates and generators ---------- */
   for (const t of TEMPLATES) add("templates", t.group, TEMPLATE_GROUPS[t.group], "template", `${t.name} template`, `Fill in the blanks of this ${t.name.toLowerCase()} template, then copy, save or print it.`, { name: t.name }, "format sample letter form checklist");
   for (const x of PICKS) add("generators", "picks", "Random pickers", "pick", `Random ${x.what} generator`, `Get a random ${x.what} at the press of a button, one or several at a time.`, { what: x.what }, "picker randomiser");

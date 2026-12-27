@@ -7,25 +7,26 @@ import { countIn } from "@/lib/qubit-tools-tally.js";
 import { TOOL_TOTAL } from "@/lib/qubit-tools-kits-count.js";
 import { pageRoute } from "@/lib/routing.js";
 
-// QubitTools is six sections. Tools is the hub and holds every kind; the other five are ways into one part of it:
-// Files, Calculators, Canvas, Forge and SEO. Every kind of tool is owned by exactly one of the five, and each section
-// has a home page of its own.
+// QubitTools is fifteen sections. Tools is the hub and holds every kind; the other fourteen are ways into one part
+// of it. Every kind of tool is owned by exactly one of the fourteen, and each section has a home page of its own.
+// Earning, Career and Habits are small on purpose: they hold what the site has of them rather than repeating a
+// bigger section's tools.
 describe("the sections", () => {
-  it("are six, and the first one is the hub itself", () => {
-    expect(TOOL_SECTIONS.map((s) => s.id)).toEqual(["tools", "files", "calc", "canvas", "forge", "seo"]);
+  it("are fifteen, and the first one is the hub itself", () => {
+    expect(TOOL_SECTIONS.map((s) => s.id)).toEqual(["tools", "files", "calc", "everyday", "habits", "finance", "earning", "career", "skills", "science", "eng", "creator", "canvas", "dev", "seo"]);
     expect(TOOL_SECTIONS[0].slug).toBe("");
     expect(HUB).toBe(TOOL_SECTIONS[0]);
     expect(TOOL_SECTIONS.filter((s) => s.all).length).toBe(1);
-    expect(TOOL_SECTIONS.map((s) => s.tab)).toEqual(["Tools", "Files", "Calculators", "Canvas", "Forge", "SEO"]);
+    expect(TOOL_SECTIONS.map((s) => s.tab)).toEqual(["Tools", "Files", "Calculators", "Everyday", "Habits", "Finance", "Earning", "Career", "Skills", "Science", "Engineering", "Creator", "Canvas", "Developer tools", "SEO"]);
     for (const s of TOOL_SECTIONS) {
       expect(s.name.startsWith("QubitTools"), s.id).toBe(true);
       expect(s.accent, s.id).toMatch(/^#[0-9a-f]{6}$/);
       expect(s.about.length, s.id).toBeGreaterThan(14);
       expect(s.title.length, s.id).toBeLessThanOrEqual(34);
-      expect((s.short || s.tab).length, s.id).toBeLessThanOrEqual(7); // what fits a tab on a phone
       expect(groupsInSection(s.id).length, s.id).toBeGreaterThan(0);
     }
     expect(new Set(TOOL_SECTIONS.map((s) => s.accent)).size).toBe(TOOL_SECTIONS.length);
+    expect(new Set(TOOL_SECTIONS.map((s) => s.slug)).size).toBe(TOOL_SECTIONS.length);
     expect(sectionBySlug("canvas").id).toBe("canvas");
     expect(sectionBySlug("seo-tools").id).toBe("seo");
     expect(sectionBySlug("pdf")).toBe(null);
@@ -72,24 +73,43 @@ describe("the sections", () => {
       for (const c of g.cats) expect(sectionOf(c.id), c.id).toBe(g.section);
     }
     expect(CAT_GROUPS.filter((g) => g.section === "files").map((g) => g.id)).toEqual(["files", "text", "media"]);
-    expect(groupsInSection("calc").map((g) => g.id)).toEqual(["money", "health", "science", "engineering", "home"]);
+    expect(groupsInSection("calc").map((g) => g.id)).toEqual(["sums", "stones", "health", "home"]);
+    expect(groupsInSection("finance").map((g) => g.id)).toEqual(["banking", "invest", "tax"]);
+    expect(groupsInSection("career").map((g) => g.id)).toEqual(["pay"]);
+    expect(groupsInSection("earning").map((g) => g.id)).toEqual(["trade", "business"]);
+    expect(groupsInSection("habits").map((g) => g.id)).toEqual(["work", "rest"]);
+    expect(groupsInSection("skills").map((g) => g.id)).toEqual(["study", "typing", "tests"]);
+    expect(groupsInSection("everyday").map((g) => g.id)).toEqual(["day", "places", "living"]);
+    expect(groupsInSection("science").map((g) => g.id)).toEqual(["maths", "matter", "sky", "life", "circuits"]);
+    expect(groupsInSection("creator").map((g) => g.id)).toEqual(["video", "sound", "pictures", "posts"]);
+    expect(groupsInSection("eng").map((g) => g.id)).toEqual(["drawings", "trades", "systems"]);
     expect(groupsInSection("canvas").map((g) => g.label)).toEqual(["Colour and CSS", "Symbols and screens"]);
-    expect(groupsInSection("forge").map((g) => g.id)).toEqual(["code", "net", "automation"]);
+    expect(groupsInSection("dev").map((g) => g.id)).toEqual(["code", "net", "automation"]);
     expect(groupsInSection("seo").map((g) => g.id)).toEqual(["web", "site", "ads"]);
   });
 
   it("split the site by what a tool does, not by subject", () => {
     // Files makes or changes something you keep; Calc works out a number from what you type.
-    for (const id of ["pdf", "image", "video", "word", "text", "radio", "sample-files"]) expect(sectionOf(id), id).toBe("files");
-    for (const id of ["finance", "health", "math", "moon", "astronomy", "gear-drawings", "construction", "calculators"]) expect(sectionOf(id), id).toBe("calc");
+    for (const id of ["pdf", "image", "word", "text", "markdown", "gaming", "sample-files", "templates"]) expect(sectionOf(id), id).toBe("files");
+    for (const id of ["health", "fitness", "construction", "calculators", "gardening", "jewellery"]) expect(sectionOf(id), id).toBe("calc");
+    for (const id of ["finance", "personal-money", "property-investing", "insurance", "sales-tax-and-vat"]) expect(sectionOf(id), id).toBe("finance");
+    expect(sectionOf("hr-and-payroll")).toBe("career");
+    for (const id of ["small-business", "trading"]) expect(sectionOf(id), id).toBe("earning");
+    for (const id of ["productivity", "sleep"]) expect(sectionOf(id), id).toBe("habits");
+    for (const id of ["education", "keyboards", "personality"]) expect(sectionOf(id), id).toBe("skills");
+    for (const id of ["time-zones", "countdowns", "everyday", "countries", "pets", "vehicles"]) expect(sectionOf(id), id).toBe("everyday");
+    for (const id of ["math", "physics", "chemistry", "moon", "astronomy", "electronics"]) expect(sectionOf(id), id).toBe("science");
+    for (const id of ["youtube", "video", "audio", "music", "photography", "social-media", "copywriting"]) expect(sectionOf(id), id).toBe("creator");
+    for (const id of ["gear-drawings", "hole-tolerances", "civil-engineering", "aviation", "3d-printing"]) expect(sectionOf(id), id).toBe("eng");
     for (const id of ["css", "paint", "characters", "screen-sizes"]) expect(sectionOf(id), id).toBe("canvas");
-    for (const id of ["developer", "code", "data", "network", "cyber-security", "dsa"]) expect(sectionOf(id), id).toBe("forge");
-    for (const id of ["seo", "backlinks", "rankings", "online-ads", "copywriting"]) expect(sectionOf(id), id).toBe("seo");
+    for (const id of ["developer", "code", "data", "network", "cyber-security", "dsa"]) expect(sectionOf(id), id).toBe("dev");
+    for (const id of ["seo", "backlinks", "rankings", "online-ads", "online-store"]) expect(sectionOf(id), id).toBe("seo");
   });
 
   it("keep the kinds that share a section's name, at their own address", () => {
-    // /calculators, /developer and /seo are kinds of tool. The sections sit beside them, not on top of them.
-    for (const id of ["calculators", "developer", "seo"]) {
+    // /calculators, /developer, /seo, /finance and /everyday are kinds of tool. The sections sit beside them, not on
+    // top of them.
+    for (const id of ["calculators", "developer", "seo", "finance", "everyday"]) {
       expect(TOOL_CATEGORIES.some((c) => c.id === id), id).toBe(true);
       expect(pageRoute(`/${id}`), id).toEqual({ lang: "en", rewrite: `/en/qubittools/${id}` });
     }

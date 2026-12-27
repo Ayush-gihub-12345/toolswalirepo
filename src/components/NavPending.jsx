@@ -26,7 +26,8 @@ function Pending() {
       since.current = switching ? Date.now() : 0;
       const rel = url.pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
       // rail: the books app has a side rail on wide screens, which the skeleton leaves uncovered.
-      setPending({ app, switching, kind: skeletonKind(rel), rail: here === "books" });
+      // A path alone cannot say which app it is in -- /pdf is a tool here and a page there -- so the app decides.
+      setPending({ app, switching, kind: app === "qubittools" ? "tools" : skeletonKind(rel), rail: here === "books" });
       clearTimeout(timer.current);
       timer.current = setTimeout(clear, 15000);
     };

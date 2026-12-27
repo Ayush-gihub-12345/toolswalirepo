@@ -14,7 +14,7 @@ const SCREENS = {
   enzyme: pick(bio, "Enzyme"), recipe: pick(bio, "Recipe"), vessel: pick(bio, "Vessel"), antibiotic: pick(bio, "Antibiotic"), codon: pick(bio, "Codon"), amino: pick(bio, "Amino"), sequence: pick(bio, "SequenceTool"),
   port: pick(sec, "Port"), event: pick(sec, "WinEvent"), cwe: pick(sec, "Cwe"), owasp: pick(sec, "Owasp"), header: pick(sec, "Header"), cidr: pick(sec, "Cidr"), password: pick(sec, "Password"), checksum: pick(sec, "Checksum"),
   paint: pick(art, "Paint"), pixel: pick(art, "Pixel"), mandala: pick(art, "Mandala"), colour: pick(art, "Colour"),
-  calendar: pick(sht, "Calendar"), template: pick(sht, "Template"),
+  template: pick(sht, "Template"),
   pick: pick(gen, "Pick"), fake: pick(gen, "Fake"), pattern: pick(gen, "Pattern"), barcode: pick(gen, "Barcode"),
 };
 export const KIT_SCREENS = Object.keys(SCREENS);

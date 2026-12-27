@@ -155,25 +155,26 @@
 /* The row of sections is for choosing between them, which is something you do on a section's own home. On a tool page
    or a kind's page the header already carries that section's groups, so the row would only be in the way: it is drawn
    only where the page marks itself a home. */
-.qt-sections { display: none; gap: .25rem; width: min(44rem, calc(100% - 2rem)); margin: .625rem auto 0; padding: .25rem; border-radius: 14px; background: var(--surface-2); }
+.qt-sections {
+  display: none; gap: .25rem; width: fit-content; max-width: calc(100% - 1.5rem);
+  margin: .625rem auto 0; padding: .25rem; border-radius: 14px; background: var(--surface-2);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.qt-sections::-webkit-scrollbar { display: none; }
 body:has([data-qt-home]) .qt-sections { display: flex; }
+/* Each tab is as wide as its own name. Stretching all eight to one width made the row span the window on a wide
+   screen for the sake of the longest name; on a narrow one it squeezed them past reading. The row is only as wide as
+   its tabs now, and when that is wider than the window it scrolls. */
 .qt-sec-tab {
-  display: flex; flex: 1; align-items: center; justify-content: center; gap: .375rem;
-  min-height: 2.25rem; border-radius: 11px;
+  display: flex; flex: none; align-items: center; justify-content: center; gap: .375rem;
+  min-height: 2.25rem; padding: 0 .75rem; border-radius: 11px;
   color: var(--muted); font-size: .9375rem; font-weight: 600; white-space: nowrap;
 }
 .qt-sec-tab:hover { color: var(--fg); }
 .qt-sec-tab svg { flex: none; }
-.qt-sec-short { display: none; }
-/* Six tabs do not fit a phone with their icons as well, and the word is the part that says where the tab goes. Where
-   even the word is too long the tab carries a shorter one, because a name cut off halfway says less than a short name
-   whole. */
 @media (max-width: 620px) {
-  .qt-sections { gap: .125rem; padding: .1875rem; }
-  .qt-sec-tab { gap: 0; font-size: .8125rem; }
-  .qt-sec-tab svg { display: none; }
-  .qt-sec-long { display: none; }
-  .qt-sec-short { display: inline; }
+  .qt-sections { gap: .125rem; padding: .1875rem; max-width: calc(100% - 1rem); }
+  .qt-sec-tab { padding: 0 .625rem; font-size: .875rem; }
 }
 
 /* Each section's own colour, for its tab, its title, its search box and the links on its pages. The page says which
@@ -184,15 +185,42 @@ body:has([data-qt-home]) .qt-sections { display: flex; }
 :is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="calc"]) { --qt-accent: #f6b93f; --qt-accent-soft: #c2660c; }
 :is(html, body):has([data-qt-section="canvas"]) { --qt-accent: #d6247f; --qt-accent-soft: #d6247f; --qt-cyan: #ff9ecb; }
 :is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="canvas"]) { --qt-accent: #ff8fc4; --qt-accent-soft: #e0479e; }
-:is(html, body):has([data-qt-section="forge"]) { --qt-accent: #047857; --qt-accent-soft: #047857; --qt-cyan: #5eead4; }
-:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="forge"]) { --qt-accent: #4ade9f; --qt-accent-soft: #0b8f68; }
+:is(html, body):has([data-qt-section="habits"]) { --qt-accent: #6d28d9; --qt-accent-soft: #6d28d9; --qt-cyan: #ddd6fe; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="habits"]) { --qt-accent: #b69bf5; --qt-accent-soft: #7c3bd8; }
+:is(html, body):has([data-qt-section="earning"]) { --qt-accent: #a16207; --qt-accent-soft: #a16207; --qt-cyan: #fde68a; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="earning"]) { --qt-accent: #e3bb55; --qt-accent-soft: #b57314; }
+:is(html, body):has([data-qt-section="skills"]) { --qt-accent: #c2410c; --qt-accent-soft: #c2410c; --qt-cyan: #fed7aa; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="skills"]) { --qt-accent: #f1a173; --qt-accent-soft: #d4511b; }
+:is(html, body):has([data-qt-section="everyday"]) { --qt-accent: #4d7c0f; --qt-accent-soft: #4d7c0f; --qt-cyan: #bef264; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="everyday"]) { --qt-accent: #a3d14a; --qt-accent-soft: #5f8f15; }
+:is(html, body):has([data-qt-section="finance"]) { --qt-accent: #7e22ce; --qt-accent-soft: #7e22ce; --qt-cyan: #e9d5ff; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="finance"]) { --qt-accent: #c99cf5; --qt-accent-soft: #8f35db; }
+:is(html, body):has([data-qt-section="career"]) { --qt-accent: #0f766e; --qt-accent-soft: #0f766e; --qt-cyan: #99f6e4; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="career"]) { --qt-accent: #5fdbc8; --qt-accent-soft: #15897f; }
+:is(html, body):has([data-qt-section="science"]) { --qt-accent: #0e7490; --qt-accent-soft: #0e7490; --qt-cyan: #a5f3fc; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="science"]) { --qt-accent: #67d7ee; --qt-accent-soft: #1185a3; }
+:is(html, body):has([data-qt-section="creator"]) { --qt-accent: #be123c; --qt-accent-soft: #be123c; --qt-cyan: #fda4af; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="creator"]) { --qt-accent: #fb7f92; --qt-accent-soft: #d2374f; }
+:is(html, body):has([data-qt-section="eng"]) { --qt-accent: #334155; --qt-accent-soft: #334155; --qt-cyan: #94a3b8; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="eng"]) { --qt-accent: #a8bace; --qt-accent-soft: #4a5c75; }
+:is(html, body):has([data-qt-section="dev"]) { --qt-accent: #047857; --qt-accent-soft: #047857; --qt-cyan: #5eead4; }
+:is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="dev"]) { --qt-accent: #4ade9f; --qt-accent-soft: #0b8f68; }
 :is(html, body):has([data-qt-section="seo"]) { --qt-accent: #1d4ed8; --qt-accent-soft: #1d4ed8; --qt-cyan: #93c5fd; }
 :is([data-theme="dark"], [data-theme="midnight"], [data-theme="imperial"], [data-theme="mocha"], [data-theme="aurora"], [data-theme="noir"]):has([data-qt-section="seo"]) { --qt-accent: #8ab2ff; --qt-accent-soft: #2f5fe0; }
 body:has([data-qt-section="tools"]) .qt-sec-tab[data-sec="tools"],
 body:has([data-qt-section="files"]) .qt-sec-tab[data-sec="files"],
 body:has([data-qt-section="calc"]) .qt-sec-tab[data-sec="calc"],
 body:has([data-qt-section="canvas"]) .qt-sec-tab[data-sec="canvas"],
-body:has([data-qt-section="forge"]) .qt-sec-tab[data-sec="forge"],
+body:has([data-qt-section="habits"]) .qt-sec-tab[data-sec="habits"],
+body:has([data-qt-section="earning"]) .qt-sec-tab[data-sec="earning"],
+body:has([data-qt-section="skills"]) .qt-sec-tab[data-sec="skills"],
+body:has([data-qt-section="everyday"]) .qt-sec-tab[data-sec="everyday"],
+body:has([data-qt-section="finance"]) .qt-sec-tab[data-sec="finance"],
+body:has([data-qt-section="career"]) .qt-sec-tab[data-sec="career"],
+body:has([data-qt-section="science"]) .qt-sec-tab[data-sec="science"],
+body:has([data-qt-section="creator"]) .qt-sec-tab[data-sec="creator"],
+body:has([data-qt-section="eng"]) .qt-sec-tab[data-sec="eng"],
+body:has([data-qt-section="dev"]) .qt-sec-tab[data-sec="dev"],
 body:has([data-qt-section="seo"]) .qt-sec-tab[data-sec="seo"],
 body:not(:has([data-qt-section])) .qt-sec-tab[data-sec="tools"] { background: var(--qt-accent-soft); color: #fff; }
 

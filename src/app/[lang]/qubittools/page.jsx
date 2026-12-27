@@ -21,7 +21,7 @@ export async function generateMetadata() {
 
 // The QubitTools hub (qubittools.bookqubit.com): every tool on the site, under the group it belongs to. The five
 // other sections are ways into one part of it, each with a home of the same shape: /file-tools, /calc, /canvas,
-// /forge and /seo-tools. ?for=business shows a tool set; each kind has its own page (/pdf).
+// /developer-tools and /seo-tools. ?for=business shows a tool set; each kind has its own page (/pdf).
 export default async function QubitToolsPage({ searchParams }) {
   const sp = await searchParams;
   const cat = TOOL_CATEGORIES.find((c) => c.id === sp.cat) || null;

@@ -28,8 +28,8 @@ const of = (kit) => KIT_TOOLS_.filter((t) => t.kit === kit);
 const sound = (text) => expect(text).not.toMatch(/NaN|undefined|Infinity/);
 
 describe("kit registry", () => {
-  it("adds 7,106 tools with their own addresses and names", () => {
-    expect(KIT_TOOLS_).toHaveLength(7106);
+  it("adds 6,625 tools with their own addresses and names", () => {
+    expect(KIT_TOOLS_).toHaveLength(6625);
     expect(new Set(ALL_TOOLS_.map((t) => t.id)).size).toBe(ALL_TOOLS_.length);
     const others = new Set(ALL_TOOLS_.filter((t) => !t.kit).map((t) => t.name.toLowerCase()));
     const names = KIT_TOOLS_.map((t) => t.name.toLowerCase());

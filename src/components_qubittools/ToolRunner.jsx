@@ -336,6 +336,7 @@ const TOOLS = {
   "excel-case-changer": pick(() => import("./tools/excel_tools/case-changer.jsx"), "CaseChanger"),
   "word-find-replace": pick(wrm, "WordFindReplace"),
   "word-compare": pick(wrm, "WordCompare"),
+  "printable-calendar-maker": dynamic(() => import("./shared/kit_tools/sheets.jsx").then((m) => m.CalendarMaker), { ssr: false, loading: Loading }),
   "gear-drawing-maker": dynamic(() => import("./shared/kit_tools/drawing.jsx").then((m) => m.GearMaker), { ssr: false, loading: Loading }),
   "word-remove-pages": pick(wrm, "WordRemovePages"),
   "word-to-pdf": pick(wrm, "WordToPdf"),

@@ -60,6 +60,30 @@ export function PageSkeleton() {
   );
 }
 
+/** QubitTools: a title, the search, then rows of tools under their headings. Its pages carry no book covers, so the
+    grid above would have promised the wrong page. */
+export function ToolsSkeleton() {
+  const row = (i) => (
+    <div key={i} className="flex items-center gap-3 px-2 py-2.5">
+      <S className="h-9 w-9 shrink-0 !rounded-xl" /><S className="h-4 flex-1" />
+    </div>
+  );
+  return (
+    <div className="container-bq pb-20" aria-hidden data-bq-loading>
+      <div className="mx-auto max-w-2xl pb-12 pt-12 text-center sm:pb-16 sm:pt-20">
+        <S className="mx-auto h-11 w-4/5 sm:h-14" />
+        <S className="mx-auto mt-4 h-5 w-56" />
+        <S className="mt-7 h-14 w-full !rounded-2xl" />
+      </div>
+      <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 3 }, (_, g) => (
+          <div key={g}><S className="mx-2 h-6 w-40" /><div className="mt-1.5">{Array.from({ length: 6 }, (_, i) => row(i))}</div></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Which skeleton fits a path (without the /xx language prefix). */
 export function skeletonKind(path) {
   if (/^\/books\/[^/]+$/.test(path) || /^\/comics\/[^/]+$/.test(path)) return "book";
@@ -69,6 +93,7 @@ export function skeletonKind(path) {
 }
 
 export function SkeletonFor({ kind }) {
+  if (kind === "tools") return <ToolsSkeleton />;
   if (kind === "book") return <BookSkeleton />;
   if (kind === "author") return <AuthorSkeleton />;
   if (kind === "grid") return <GridSkeleton />;

@@ -9,22 +9,44 @@ import { savePng, saveText, esc, printHtml } from "./output.js";
 const fitted = (svg) => svg.replace(/ width="[^"]*" height="[^"]*"/, ' style="width:100%;height:auto"');
 const Sheet = ({ html }) => <div className="mx-auto w-full max-w-2xl overflow-x-auto rounded-xl border border-[var(--line)] bg-white p-4 text-[#111] shadow-sm" dangerouslySetInnerHTML={{ __html: html }} />;
 
-export function Calendar({ p }) {
-  const [start, setStart] = useState("0"), [notes, setNotes] = useState({}), [day, setDay] = useState("1");
-  const html = p.month
-    ? monthHtml(p.year, p.month, Number(start), notes, false)
-    : `<h2 style="text-align:center;margin:0 0 4mm">${p.year}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm">${MONTHS.map((_, i) => monthHtml(p.year, i + 1, Number(start), {}, true)).join("")}</div>`;
-  const days = p.month ? new Date(Date.UTC(p.year, p.month, 0)).getUTCDate() : 0;
+function monthHtml(year, month, start, notes, small) {
+  const names = Array.from({ length: 7 }, (_, i) => DAYS[(i + start) % 7].slice(0, small ? 1 : 3)), cell = small ? "padding:1px;text-align:center;font-size:8pt" : "border:1px solid #94a3b8;height:22mm;vertical-align:top;padding:2px 4px";
+  return `<table style="width:100%;border-collapse:collapse;table-layout:fixed"><caption style="font-weight:700;font-size:${small ? "11pt" : "20pt"};padding:4px">${MONTHS[month - 1]} ${year}</caption><thead><tr>${names.map((n) => `<th style="font-size:${small ? "8pt" : "11pt"}">${n}</th>`).join("")}</tr></thead><tbody>${weeks(year, month, start).map((w) => `<tr>${w.map((d) => `<td style="${cell}">${d || ""}${!small && d && notes[d] ? `<div style="font-size:8pt;word-wrap:break-word">${esc(notes[d])}</div>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/** One printable calendar: pick the year and the month, write on the days, print it. This replaces the 481 pages that
+    held a year and a month each -- the same sheet, with the two numbers chosen here instead of in the address. */
+export function CalendarMaker() {
+  const now = new Date();
+  const [year, setYear] = useState(String(now.getFullYear()));
+  const [month, setMonth] = useState(String(now.getMonth() + 1));
+  const [start, setStart] = useState("0");
+  const [notes, setNotes] = useState({});
+  const [day, setDay] = useState("1");
+  const y = Number(year) || now.getFullYear(), m = Number(month);
+  const html = m
+    ? monthHtml(y, m, Number(start), notes, false)
+    : `<h2 style="text-align:center;margin:0 0 4mm">${y}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm">${MONTHS.map((_, i) => monthHtml(y, i + 1, Number(start), {}, true)).join("")}</div>`;
+  const days = m ? new Date(Date.UTC(y, m, 0)).getUTCDate() : 0;
   return (
     <div className="grid gap-4">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="Year"><input className="input" type="number" min="1900" max="2200" value={year} onChange={(e) => setYear(e.target.value)} /></Field>
+        <Field label="Month">
+          <select className="input" value={month} onChange={(e) => { setMonth(e.target.value); setNotes({}); setDay("1"); }}>
+            <option value="0">All twelve, one page</option>
+            {MONTHS.map((n, i) => <option key={n} value={i + 1}>{n}</option>)}
+          </select>
+        </Field>
+      </div>
       <Segmented label="Week starts on" value={start} onChange={setStart} options={[{ value: "0", label: "Sunday first" }, { value: "1", label: "Monday first" }]} />
-      {p.month > 0 && (
+      {m > 0 && (
         <div className="grid gap-3 sm:grid-cols-[8rem_1fr]">
           <Field label="Day"><select className="input" value={day} onChange={(e) => setDay(e.target.value)}>{Array.from({ length: days }, (_, i) => <option key={i + 1}>{i + 1}</option>)}</select></Field>
           <Field label="Note for that day"><input className="input" maxLength={60} value={notes[day] || ""} onChange={(e) => setNotes({ ...notes, [day]: e.target.value })} /></Field>
         </div>
       )}
-      <div><button type="button" className="btn btn-primary btn-lg" onClick={() => printHtml(html, { page: p.month ? "A4 landscape" : "A4", margin: "10mm" })}>Print or save as PDF</button></div>
+      <div><button type="button" className="btn btn-primary btn-lg" onClick={() => printHtml(html, { page: m ? "A4 landscape" : "A4", margin: "10mm" })}>Print or save as PDF</button></div>
       <Sheet html={html} />
     </div>
   );
