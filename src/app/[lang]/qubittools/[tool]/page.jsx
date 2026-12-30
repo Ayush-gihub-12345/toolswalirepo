@@ -39,8 +39,7 @@ export async function generateMetadata({ params }) {
   const t = anyTool(tool);
   if (!t) return {};
   if ((await siteSettings()).off.includes(t.id)) return { title: { absolute: pageTitle(t.name) }, robots: { index: false, follow: true } };
-  const title = pageTitle(toolTitle(t));
-  const description = toolDescription(t, (await loadToolSeo(t)).steps);
+  const seo = await loadToolSeo(t), title = pageTitle(toolTitle(t, seo)), description = toolDescription(t, seo);
   return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${t.id}`) }, ...shareMeta(title, description, qtUrl(`/${t.id}`)) };
 }
 

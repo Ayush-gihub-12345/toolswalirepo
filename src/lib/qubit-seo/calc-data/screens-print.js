@@ -77,7 +77,7 @@ export default {
 "hamming-code-calculator": {"f":[],"w":[["b","Data bits",""],["k","Do",""]],"in":["Data bits","Do"],"out":["Result","Error at bit"],"x":["data bits 1011, do Encode","result 0110011 and error at bit Nothing to check"]},
 "hamming-distance-calculator": {"f":[],"w":[["d","Hamming distance",""],["a","First",""],["b","Second",""]],"in":["First","Second"],"out":["Hamming distance"]},
 "floating-point-calculator": {"f":[],"w":[["x","Number",""],["k","Size",""]],"in":["Number","Size"],"out":["Bits","Hex","Stored value"],"x":["number 0.1, size 32 bit","bits 0 01111011 10011001100110011001101 and hex 0x3dcccccd"]},
-"logic-gate-calculator": {"f":["o = String(f(a,b))"],"w":[["g","Gate",""],["a","Input A",""],["b","Input B",""]],"in":["Gate","Input A","Input B"],"out":["Output"],"x":["gate AND, input A 1, input B 1","output 1 and all inputs [object Object]"]},
+"logic-gate-calculator": {"f":["o = String(f(a,b))"],"w":[["g","Gate",""],["a","Input A",""],["b","Input B",""]],"in":["Gate","Input A","Input B"],"out":["Output"],"x":["gate AND, input A 1, input B 1","output 1"]},
 "hash-identifier-calculator": {"f":["l = s.length"],"w":[["l","Length",""],["h","Hash",""]],"in":["Hash"],"out":["Likely","Length"],"x":["hash 5d41402abc4b2a76b9719d911017c592","likely MD5 (or NTLM) and length 32"]},
 "parity-calculator": {"f":["s = bits(b) + n%2"],"w":[["b","Bits",""]],"in":["Bits"],"out":["Bits to send","If these bits were received"],"x":["bits 1101001","bits to send 11010010 and if these bits were received No error found"]}
 };

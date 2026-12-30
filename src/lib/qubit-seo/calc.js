@@ -1,7 +1,7 @@
 // Search title, steps and questions for the calculators in calculators/*.calc, written from what each one takes and gives.
 import { verbOf } from "../qubit/verb.js";
 
-const low = (s) => s.replace(/\s*\([^)]*\)\s*$/, "").replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
+const low = (s) => s.replace(/\s*\([^)]*\)\s*$/, "").replace(/^[A-Z](?=[a-z])(?!bA1c)/, (x) => x.toLowerCase());
 const list = (a, and = "and") => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} ${and} ${a.at(-1)}`);
 
 /** d is the calculator's entry in calc-data. */
@@ -9,7 +9,7 @@ export function calcSeo(t, d) {
   const first = low(d.out[0] || "answer"), inputs = d.in.map(low);
   // The title adds what the calculator finds, unless its name already says so.
   const said = t.name.toLowerCase().includes(first.toLowerCase());
-  const extra = d.out.map(low).filter((o) => !t.name.toLowerCase().includes(o.toLowerCase())).slice(0, 3);
+  const extra = d.out.map(low).filter((o) => !t.name.toLowerCase().includes(o.toLowerCase())).slice(0, 4);
   const titles = [3, 2, 1].map((n) => `${t.name}: ${list(extra.slice(0, n))}`);
   const title = (extra.length && titles.find((x) => x.length <= 60)) || (said ? t.name : [`${t.name}: ${first}`].find((x) => x.length <= 60) || t.name);
   const steps = [
@@ -26,5 +26,8 @@ export function calcSeo(t, d) {
   // The whole answer in a few plain sentences, for people in a hurry and for search and AI answers that quote a page.
   const fact = /^([^.]*\babout [\d.,]+|The (formula|half-life|refractive index|resistivity) of )/.test(d.n || "") ? d.n : ""; // "Banana has about 89 kcal in 100 g" is what people came for, so it goes first
   const answer = [fact || `${t.about.replace(/[.?!]?$/, ".")}`, d.x && d.x[0] && `With ${d.x[0]}, you get ${d.x[1]}.`, words && `The formula is ${words}.`].filter(Boolean).join(" ");
-  return { title, steps, faq, answer, formula: shown, where: shown.length ? d.w.map(([k, l, u]) => [k, low(l), u === "$" ? "money" : u]) : [] };
+  // What titles.js needs for the search result: what comes out, what goes in, and the worked example.
+const tidy = (a) => [...new Set(a)].filter((o) => !/^(1 |common amounts$|about$|from$|you\b)|,/.test(o));
+  const facts = { out: tidy(extra), all: tidy(d.out.map(low)), in: tidy(inputs), example: d.x };
+  return { title, steps, faq, answer, facts, formula: shown, where: shown.length ? d.w.map(([k, l, u]) => [k, low(l), u === "$" ? "money" : u]) : [] };
 }

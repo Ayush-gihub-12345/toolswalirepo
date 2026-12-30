@@ -1,5 +1,8 @@
+import { SEARCH_WORDS } from "./search-words.js";
+import { PLAIN_WORDS } from "./plain-words.js";
+
 // What people see in a search result: a title and a line of text for every page, each with the word "free" in it.
-// The home page, the categories and the most used tools have their own words. Every other tool gets a line that fits its subject.
+// The home page, the categories and the most used tools have their own words. Every other tool gets them from its own facts.
 // The headings and text on the pages themselves come from index.js and the tool lists.
 
 export const homeMeta = (count) => {
@@ -156,191 +159,83 @@ meters-to-feet-converter | Free metres to feet converter with a full chart
 g-to-oz-converter | Free grams to ounces converter with a full chart
 l-to-gal-converter | Free litres to gallons converter with a full chart
 mm-to-inches-converter | Free mm to inches converter with a full chart
-emi-calculator | Free EMI calculator with a chart for home and car loans
-sip-calculator | Free SIP calculator: what a monthly SIP can become
+emi-calculator | Free EMI calculator: monthly payment for home and car loans
+sip-calculator | Free SIP calculator: what a monthly SIP grows to
 gst-calculator | Free GST calculator: add or remove 5%, 18% or 40%
 compound-interest-calculator | Free compound interest calculator with a growth chart
-pdf-editor | Free PDF editor: fix the typo, sign it, send it
-image-editor | Free image editor: crop, write, draw and hide faces
-csv-excel-cleaner | Free CSV and Excel cleaner: tame messy names and dates
-pdf-to-word | PDF to Word converter free: a DOCX you can really edit
-pdf-to-excel | PDF to Excel converter free: get those tables out
-pdf-to-powerpoint | PDF to PowerPoint free: every page becomes a slide
-html-to-pdf | HTML to PDF converter free: code in, PDF out
-protect-pdf | Protect PDF free: put a password on it
-unlock-pdf | Unlock PDF free: remove a password you know
-sign-pdf | Sign PDF free: draw your name, no printer needed
-repair-pdf | Repair PDF free: bring a broken file back
-jpg-to-pdf | JPG to PDF free: turn pictures into one PDF
-pdf-to-jpg | PDF to JPG free: every page as a picture
-word-to-pdf | Word to PDF converter free: DOCX in, PDF out
-remove-pages | Remove PDF pages free: delete the ones you don't need
-mortgage-calculator | Free mortgage calculator: payment, tax and insurance
-auto-loan-calculator | Free auto loan calculator: what will the car cost a month?
-calorie-calculator | Free calorie calculator: how much do you need a day?
-fraction-calculator | Free fraction calculator: add, subtract, multiply, divide
-random-number-generator | Free random number generator: pick a number, any number
-dummy-file-generator | Free dummy file generator: a test file of any size
+pdf-editor | Free PDF editor: change text, sign, draw and add pictures
+image-editor | Free image editor: crop, add text, draw and blur faces
+html-to-pdf | Free HTML to PDF converter: from a file or pasted code
+word-to-pdf | Free Word to PDF converter: DOCX to PDF online
 all-india-radio-live | All India Radio live: listen to AIR stations online free
 vividh-bharati | Vividh Bharati live: listen online free, all day
 fm-gold-delhi | AIR FM Gold Delhi live: listen online free
 hindi-fm-radio | Hindi FM radio live: listen to 100+ stations online free
-merge-pdf | Merge PDF free: many files in, one tidy PDF out
-split-pdf | Split PDF free: keep the pages you want, lose the rest
-compress-pdf | Compress PDF free: small enough to send at last
-compress-image | Compress images free: smaller files, same good looks
-resize-image | Resize an image free: exact pixels, no squashed faces
-convert-image | Convert images free: JPG, PNG and WebP, any way round
-word-counter | Free word counter: are you there yet?
-case-converter | Free case converter: rescue text FROM CAPS LOCK
-qr-code | Free QR code generator: make it, scan it, share it
-password-generator | Free password generator: strong enough to forget
-percentage-calculator | Free percentage calculator: what percent is that?
-age-calculator | Free age calculator: how old are you, to the day?
-bmi-calculator | Free BMI calculator: your number in two taps
-emi-calculator | Free EMI calculator: what will the loan cost a month?
-tip-calculator | Free tip calculator: split the bill, stay friends
-scientific-calculator | Free scientific calculator: all the buttons, no batteries
-json-formatter | Free JSON formatter: from one long line to lovely
-speed-test | Free internet speed test: is it the Wi-Fi or you?
-coin-flipper | Flip a coin online free: heads or tails, settled
-dice-roller | Free dice roller: any dice, any number, no lost ones
-random-name-picker | Free random name picker: spin, stop, we have a winner
-decision-wheel | Free decision wheel: can't choose? Let it spin
-love-calculator | Free love calculator: what do your names say?
-stopwatch | Free online stopwatch: ready, steady, go
-countdown-timer | Free countdown timer: big numbers, loud finish
-typing-speed-test | Free typing speed test: how fast are your fingers?
-youtube-thumbnail-downloader | Free YouTube thumbnail downloader: full size, one click
-youtube-money-calculator | Free YouTube money calculator: what could views pay?
-youtube-title-generator | Free YouTube title generator: titles worth the click
-youtube-title-checker | Free YouTube title checker: will it get cut off?
-youtube-tag-generator | Free YouTube tag generator: tags people really search
-youtube-tag-extractor | Free YouTube tag extractor: peek at any video's tags
-youtube-keyword-tool | Free YouTube keyword tool: what are people typing?
-youtube-video-idea-generator | Free YouTube video ideas: never run dry again
-youtube-channel-name-generator | Free YouTube channel name generator: find the one
-youtube-subscriber-counter | Free YouTube subscriber counter: any channel, now
-youtube-comment-picker | Free YouTube comment picker: and the winner is...
-youtube-dislike-viewer | Free YouTube dislike viewer: see the hidden thumbs
-youtube-monetization-checker | Free YouTube monetization checker: are you there yet?
-youtube-thumbnail-tester | Free YouTube thumbnail tester: would you click it?
-youtube-deleted-video-finder | Free deleted YouTube video finder: what was it called?
-youtube-multi-view | Free YouTube multi view: nine videos, one screen
-random-youtube-video | Random YouTube video, free: press it, see what you get
-youtube-thumbnail-maker | Free YouTube thumbnail maker: stop the scroll
-youtube-loop-player | Free YouTube loop player: play it again, and again
-youtube-playlist-shuffler | Free YouTube playlist shuffler: properly shuffled
-youtube-playlist-maker | Free YouTube playlist maker: many videos, one link
-youtube-first-video-finder | Free first YouTube video finder: back to day one
-youtube-most-viewed-videos-finder | Free most viewed videos finder: the greatest hits
-youtube-watch-hours-calculator | Free 4,000 watch hours calculator: nearly there?
-youtube-end-screen-maker | Free YouTube end screen maker: finish in style
-youtube-shorts-safe-zone-checker | Free Shorts safe zone checker: mind the buttons
-youtube-sponsorship-rate-calculator | Free sponsorship rate calculator: name your price
-youtube-competitor-tag-finder | Free competitor tag finder: peek at the top videos
-youtube-live-stream-finder | Free YouTube live stream finder: what's on right now?
-video-to-gif | Free video to GIF converter: loop the best bit
-video-trimmer | Free video trimmer: keep the good part
-video-to-audio | Free video to audio converter: keep just the sound
-meta-tag-checker | Free meta tag checker: what does Google read?
-broken-link-checker | Free broken link checker: hunt down the dead ends
-redirect-checker | Free redirect checker: where does this link really go?
-robots-txt-tester | Free robots.txt tester: who gets past the door?
-sitemap-checker | Free sitemap checker: is your map any good?
-indexability-checker | Free indexability checker: can Google see me now?
-website-technology-checker | Free website technology checker: what's under the hood?
-page-seo-comparison | Free page SEO comparison: you versus them
-subdomain-finder | Free subdomain finder: the doors behind the domain
-question-keyword-finder | Free question keyword finder: what do people ask?
-related-keywords-finder | Free related keywords finder: six searches in one
-amazon-keyword-tool | Free Amazon keyword tool: what are shoppers typing?
-keyword-grouping-tool | Free keyword grouping tool: tame that giant list
-google-snippet-preview | Free Google snippet preview: would you click it?
-title-tag-generator | Free title tag generator: titles that beg a click
-schema-markup-generator | Free schema markup generator: no code headache
-xml-sitemap-generator | Free XML sitemap generator: show Google the way
-meta-tag-generator | Free meta tag generator: say it right to Google
-robots-txt-generator | Free robots.txt generator: house rules for bots
-utm-link-builder | Free UTM link builder: who sent all these people?
-google-review-link-generator | Free Google review link generator: ask in one tap
-website-worth-calculator | Free website worth calculator: what is yours worth?
-website-revenue-calculator | Free website revenue calculator: do clicks pay?
-seo-roi-calculator | Free SEO ROI calculator: when does it pay off?
-mm-to-inches-converter | MM to inches converter: free answer in a blink
-isosceles-triangle-a-calculator | Isosceles triangle angle A calculator: free and quick`;
+mortgage-calculator | Free mortgage calculator: payment, tax and insurance
+auto-loan-calculator | Free auto loan calculator: monthly car payment
+calorie-calculator | Free calorie calculator: how much do you need a day?
+fraction-calculator | Free fraction calculator: add, subtract, multiply, divide
+word-counter | Free word counter: words, characters and reading time
+qr-code | Free QR code generator for links, text and Wi-Fi
+percentage-calculator | Free percentage calculator: percent of, change, add, off
+bmi-calculator | Free BMI calculator: your BMI and healthy weight range
+au-to-km-converter | Free AU to km converter: 1 AU = 149,597,870.7 km
+stopwatch | Free online stopwatch with lap times
+decision-wheel | Free decision wheel: spin to pick from your own list
+robots-txt-generator | Free robots.txt generator: allow or block any bot
+youtube-monetization-checker | Free YouTube monetization checker: subs and watch hours
+isosceles-triangle-a-calculator | Free isosceles triangle calculator: find the top angle`;
 const OWN = Object.fromEntries(TOP.trim().split("\n").map((l) => l.split(" | ")));
 
-// Subjects where a joke would be out of place.
-const CALM = /pregnan|miscarr|due date|ovulat|fertil|ivf|birth|bab(y|ies)|child|infant|preterm|cancer|tumou?r|death|dying|mortal|surviv|funeral|suicid|depress|anxiety|alcohol|drink|bac\b|drug|dose|dosage|medic|stroke|cardiac|heart|kidney|renal|liver|blood|sepsis|diabet|insulin|hiv|covid|disease|risk|score|scale|index|alimony|divorce|bankrupt|debt|foreclos|payday|disab|benefit|prayer|zakat|qibla|ramadan|islam|hijri|tasbih|quran|inherit|weapon|rifle|bullet|recoil|smok|weight|bmi|fat\b/i;
-const CALM_LINES = ["free, clear and quick", "a free and clear answer", "free, with plain answers", "free and simple to use", "free answer in seconds", "free and easy to read"];
-const LINES = {
-  finance: ["free, no spreadsheet needed", "free, so the sums are on us", "free money maths, plain answers", "see where the money goes, free", "free numbers before you sign", "free, quick and jargon-light"],
-  math: ["free, minus the headache", "free help for question seven", "free answer, happy homework", "free maths without the tears", "free, fast and always awake", "check your working, free"],
-  "online-radio": ["listen live online free", "live radio, free", "listen live, free", "live, free"],
-  "sample-files": ["free test files to download", "free downloads", "free download"],
-  physics: ["free, Newton would approve", "free answers at light speed", "free, any unit you like", "free physics, no lab coat", "solve it free, skip the algebra", "heavy maths made light, free"],
-  conversion: ["free answer in a blink", "free, no mental maths", "type it, done, free", "free and quicker than guessing", "free, fast and spot on"],
-  statistics: ["what are the odds? Free answer", "free stats without the snooze", "free, no textbook needed", "free answers with confidence", "free, far from average"],
-  construction: ["free, measure twice, buy once", "free sums before you dig", "free, for a job done right", "buy enough, not too much, free", "free help for the big build"],
-  everyday: ["free answer to a small mystery", "free, for real life", "free, quick and handy", "settle it now, free", "free, because life has sums"],
-  food: ["free and best served fresh", "free help for hungry people", "free recipe for good maths", "free, taste not included", "get it just right, free"],
-  sports: ["free, no warm-up needed", "free numbers, no sweat", "free stats for your best game", "free, on your marks", "beat your best, free"],
-  biology: ["free, lab coat optional", "free science, naturally", "free answers from nature's maths", "free help, from seed to cell"],
-  chemistry: ["free, with a good reaction", "free, no explosions", "free, all the right elements", "solve it free, spill nothing"],
-  photography: ["free, picture perfect maths", "free, get the shot right", "free, sharp answers", "focus on the photo, free"],
-  electronics: ["free, no smoke escapes", "free and well connected", "free, bright-spark maths", "free answers, fully charged"],
-  ecology: ["free, kind to the planet", "free, for a greener guess", "small steps, free sums"],
-  education: ["free, and no homework", "free help before the bell", "free, top marks for effort", "study smarter, free"],
-  gaming: ["free, no loot boxes", "free, no grinding", "level up your maths, free", "free, press start"],
-  youtube: ["free for every creator", "free, and made for more views", "free help for your channel", "free, no subscribe needed", "free, lights, camera, go"],
-  music: ["free, and always in tune", "free, hit the right note", "play it free, right here"],
-  productivity: ["free, get it done today", "free, tick it off the list", "less fuss, more done, free"],
-  developer: ["free, ship it sooner", "free, works on every machine", "free, and no config"],
-  css: ["free, copy and paste ready", "tweak it, copy it, free"],
-  network: ["free, find out right now", "free answers, no jargon"],
-  tarot: ["free, what will you draw?"], astrology: ["free, written in the stars"], horoscopes: ["free, for your sign"], "vedic-astrology": ["free, the Jyotish way"], "chinese-astrology": ["free, year by year"], "mayan-astrology": ["free, day by day"], panchang: ["free, for your city"], vastu: ["free, room by room"], numerology: ["free, what's your number?"], palmistry: ["free, take a closer look"], calendars: ["free, for any date"],
-  seo: ["free, no login wall", "free, see what Google sees"],
-  backlinks: ["free, no login wall", "free, link by link"], "website-research": ["free, no login wall", "free, know your rivals"], rankings: ["free, climb a little higher", "free, up we go"], "website-health": ["free check-up for your site", "free, find the slow bits"], "content-marketing": ["free, beat the blank page", "free, plan it and write it"], "online-ads": ["free, spend a little smarter", "free, make clicks count"], "local-seo": ["free, get found nearby", "free, be the talk of the town"], "social-media": ["free, post with ease", "free, ready to post"], "email-marketing": ["free, straight to the inbox", "free, dodge the spam folder"], "structured-data": ["free, copy and paste ready", "free, let Google read it"], "web-analytics": ["free, trust the numbers", "free, no guessing"], "online-store": ["free, for busy sellers", "free, ring up more sales"], copywriting: ["free, words that work", "free, write it better"],
-  sfx: ["free, make some noise", "free, ready to drop in"], dsa: ["free, step by step", "free, watch it work"], "periodic-table": ["free, elementary", "free chemistry facts"], countries: ["free, checked in seconds", "free, wherever you are"], video: ["free, no watermark", "free, ready to post"],
-  sleep: ["free, close your eyes"], audio: ["free, sounds good already", "free, loud and clear"], pets: ["free, tail wags included"], love: ["free, just for fun"],
-  "": ["free, quick and easy", "free, done in a few clicks", "free and fuss-free", "free, and that's the job done", "sorted in seconds, free"],
+// Every other title is made from what the page really holds: the answers a calculator gives, its worked example, or the
+// title written for the page. No filler. Google rewrites or drops wording that repeats from page to page, and rewrites
+// titles least between 51 and 60 letters (developers.google.com/search/docs/appearance/title-link, zyppy.com title study).
+const FITS = 60, LINE = 158;
+const list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`);
+const small = (s) => s.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
+const plain = new Set(PLAIN_WORDS.split(" "));
+const sayFree = (s) => {
+  if (/\bfree\b/i.test(s)) return s;
+  const first = s.split(/[\s:,]/)[0];
+  return first !== "The" && plain.has(first.toLowerCase()) && /^[A-Z][a-z'-]*$/.test(first) ? `Free ${small(s)}` : /^[A-Z]{2,}\b|^[a-z]/.test(first) ? `Free ${s}` : `${s}, free`;
 };
-const SHORT = ["free and quick", "free and easy", "free, in a tap"];
-
-const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-const turn = (list, n) => list.map((_, i) => list[(i + n) % list.length]);
-const calm = (t) => CALM.test(`${t.id} ${t.name} ${t.about}`) || ["islamic", "health", "medical-scores", "lab-results", "nursing", "eyes-and-teeth", "vets"].includes(t.cat);
-const FITS = 60;
-
-export function toolTitle(t) {
-  if (OWN[t.id]) return OWN[t.id];
-  const n = hash(t.id), lines = [...turn(calm(t) ? CALM_LINES : LINES[t.cat] || LINES[""], n), ...turn(SHORT, n)];
-  const line = lines.find((x) => t.name.length + 2 + x.length <= FITS);
-  // Two long unit names leave no room for "converter".
-  return line ? `${t.name}: ${line}` : `${t.name.length > 62 ? t.name.replace(/ converter$/, "") : t.name}, free`;
+const VAGUE = /^(you\b|result$|weight$|mass$|answer$|add$|angle$|date$|amount$|total$|value$|normal from)/i; // says too little alone
+const STOCK = /install|selector|load example|fill in the fields|press play|press calculate|read the answer/i; // the same on many pages
+const DOSE = /dose|dosage|infusion|insulin|opioid|heparin|pump-rate/; // no amounts for these in a search result
+/** Long decimals cut to two: 107.143 mL is 107.14 mL. */
+const short = (s) => s.replace(/\d{2,}\.\d{3,}/g, (x) => { const r = String(Number(Number(x).toFixed(2))); return r.split(".")[0] === x.split(".")[0] ? r : x; });
+/** "90 min = 1.5 h", for a converter with one box. */
+function pair(t, f) {
+  if (!f?.example || f.in.length !== 1 || t.cat !== "conversion" && t.cat !== "science-units" && t.cat !== "kitchen-measures") return "";
+  const [a, b] = f.example, from = a.startsWith(`${f.in[0]} `) && a.slice(f.in[0].length + 1), to = f.all[0] && b.startsWith(`${f.all[0]} `) && b.slice(f.all[0].length + 1).split(" and ")[0];
+  return from && to && /[^\d.,\s-]/.test(from) && /[^\d.,\s-]/.test(to) ? `${from} = ${to}` : "";
 }
 
-const NOUN = /\b(calculator|converter|generator|checker|finder|counter|maker|planner|roller|extractor|formatter|editor|viewer|solver|timer|tracker|analyzer|translator|picker|builder|cleaner|tester)\b(?!')/gi;
-const CLOSE = [
-  (x) => `Free ${x}, no sign-up, no fuss.`,
-  (x) => `Give this free ${x} a go, it does the hard part.`,
-  (x) => `A free ${x} that gets straight to the point.`,
-  (x) => `Free ${x}, ready when you are. Your brain can take five.`,
-  (x) => `Try the free ${x} now and get on with your day.`,
-  (x) => `One free ${x}, zero sign-ups, one less thing to do.`,
-];
-const CALM_CLOSE = [(x) => `Free ${x} with clear steps. No sign-up.`, (x) => `A free ${x} that is simple to use. No sign-up.`, (x) => `Use this free ${x} and get a clear answer. No sign-up.`];
-// Radio and sample file pages are not things to work out, so they end on their own lines.
-const OWN_CLOSE = {
-  "online-radio": [() => "Free to listen, no app, no sign-up.", () => "Free, live and no aerial to wiggle.", () => "Listen free on your phone or computer."],
-  "sample-files": [() => "Free test files, no sign-up.", () => "Free to use in tests, demos and lessons.", () => "Free downloads with links that stay put."],
-};
-const upTo = 160;
+/** The title of a tool's page in a search result. seo is what loadToolSeo gives for it. */
+export function toolTitle(t, seo = {}) {
+  const asked = SEARCH_WORDS[t.id];
+  if (asked) return asked.title;
+  if (OWN[t.id]) return OWN[t.id];
+  const f = seo.facts, own = !f && seo.title && !/ online$/.test(seo.title) ? seo.title : "", example = pair(t, f), about = small(t.about.replace(/\.$/, ""));
+  const outs = f?.out.filter((o, i, all) => !/^(you\b|in |result$|meaning$|speed$|normal from)| (is|every|takes)$/i.test(o) && (all.length > 1 || !VAGUE.test(o))) || [], more = !t.name.includes(":");
+  const tries = [own, more && example && `${t.name}: ${example}`, ...[3, 2, 1].map((n) => more && outs.length >= n && !(n === 1 && VAGUE.test(outs[0])) && `${t.name}: ${list(outs.slice(0, n))}`), more && !/\. /.test(about) && `${t.name}: ${about}`, t.name].filter(Boolean);
+  return tries.map(sayFree).find((x) => x.length <= FITS) || `${t.name.length > 54 ? t.name.replace(/ converter$/, "") : t.name}, free`;
+}
 
-export function toolDescription(t, steps = []) {
-  const n = hash(`${t.id}.`), noun = ([...t.name.matchAll(NOUN)].at(-1)?.[1] || "tool").toLowerCase(), close = OWN_CLOSE[t.cat] || (calm(t) ? CALM_CLOSE : CLOSE), end = close[n % close.length](noun);
-  const about = /[.!?]$/.test(t.about) ? t.about : `${t.about}.`, step = steps[0] && `${about} ${steps[0]} ${end}`;
-  if (step && step.length <= upTo) return step;
-  return about.length + 1 + end.length <= upTo + 5 ? `${about} ${end}` : `${about} Free to use.`;
+/** The line under it: what the tool does, then a real example, what to type or an answer from the page. */
+export function toolDescription(t, seo = {}) {
+  if (SEARCH_WORDS[t.id]) return SEARCH_WORDS[t.id].description;
+  const f = seo.facts, about = /[.!?]$/.test(t.about) ? t.about : `${t.about}.`, end = t.cat === "online-radio" ? "Free to listen, no sign-up." : "Free, no sign-up.", eq = pair(t, f), tries = [];
+  if (eq) tries.push(`${eq}. ${about}`);
+  if (f?.example && !DOSE.test(t.id)) for (const out of [f.example[1], f.example[1].split(" and ")[0]]) tries.push(`${about} Example: ${f.example[0]} gives ${short(out).replace(/^you (get|need) /, "")}.`);
+  if (f?.in.length && f.all.length) for (const n of [4, 3, 2]) if (f.in.length <= n) tries.push(`${about} Enter ${list(f.in)} to get the ${list(f.all.slice(0, 2))}.`);
+  if (f) for (const n of [5, 4, 3, 2]) if (f.all.length >= n) tries.push(`${about} Shows the ${list(f.all.slice(0, n))}.`);
+  if (f) for (const n of [4, 3, 2, 1]) if (f.in.length >= n) tries.push(`${about} Works from the ${list(f.in.slice(0, n))}.`);
+  if (t.cat === "online-radio") tries.push(`${t.name}: ${small(about)}`);
+  for (const [q, a] of seo.faq || []) if (!STOCK.test(q + a) && !/^[A-Z][\w ]*: /.test(a)) tries.push(`${about} ${q} ${a}`);
+  const steps = (seo.steps || []).filter((x) => !STOCK.test(x));
+  if (steps.length) tries.push(`${about} ${steps.join(" ")}`, `${about} ${steps[0]}`);
+  if (t.about.length < 45) tries.push(`${t.name}: ${small(about)}`);
+  const best = tries.map((x) => x.replace(/\s+/g, " ")).find((x) => x.length + 1 + end.length <= LINE);
+  return `${best || (about.length + 1 + end.length <= LINE ? about : about.slice(0, about.lastIndexOf(" ", LINE - end.length - 3)).replace(/[,;:]$/, "…"))} ${end}`.replace(/([^.…!?]) Free,/, "$1… Free,");
 }

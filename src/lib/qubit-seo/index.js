@@ -13,7 +13,7 @@ import { homeMeta } from "./titles.js";
 
 export { QT_ICONS, QT_NAME, QT_OG_IMAGE, QT_ORIGIN };
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
-export const CONTENT_UPDATED = "2026-12-26";
+export const CONTENT_UPDATED = "2026-12-30";
 
 
 // Every page's main address is the English one: the other language copies show the same English text.
@@ -142,7 +142,7 @@ export const CAT_SEO = {
 export const categoryById = (id) => TOOL_CATEGORIES.find((c) => c.id === id) || null;
 
 // The tab and search-result title. Google shows about 60 characters, so a long title goes without the site name.
-export const pageTitle = (title) => (title.length + 13 <= 65 ? `${title} | ${QT_NAME}` : title);
+export const pageTitle = (title) => (title.length + 13 <= 60 ? `${title} - ${QT_NAME}` : title);
 
 // A tool's title, three steps and questions. A tool without its own copy still gets a sensible title and steps.
 const LIVE = /, which (updates|changes) as you type(, and copy it)?/;

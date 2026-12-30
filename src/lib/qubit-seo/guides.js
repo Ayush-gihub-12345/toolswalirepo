@@ -598,7 +598,67 @@ speed-test
 Wi-Fi is the usual reason. Stand next to the router or use a cable and test again. Stop other downloads, restart the router and try at another time of day.
 # Mbit or MB?
 Speeds are sold in megabits, files are shown in megabytes. 8 megabits are 1 megabyte, so 100 Mbit/s loads at most 12.5 MB a second.
+website-rank-comparison
+= To compare website rankings, type up to six addresses, one on each line, and press Compare. You see the world rank of each site, its best place in the last 30 days and the places it gained or lost. A smaller number means a busier site.
+# Ranks of 20 well known websites
+World ranks in the Tranco list of 29 December 2026.
+| Website | World rank
+| google.com | 1
+| facebook.com | 6
+| youtube.com | 9
+| instagram.com | 13
+| linkedin.com | 17
+| amazon.com | 30
+| github.com | 31
+| wikipedia.org | 34
+| netflix.com | 35
+| x.com | 44
+| bing.com | 49
+| pinterest.com | 54
+| whatsapp.com | 62
+| zoom.us | 64
+| yahoo.com | 71
+| spotify.com | 78
+| chatgpt.com | 102
+| reddit.com | 117
+| ebay.com | 209
+| flipkart.com | 886
+# How to read a comparison
+Rank 100 against rank 200 is a big gap. Rank 500,000 against rank 500,100 is almost none, because sites that far down differ by very little.
+Look at the places gained as well. A small site that climbs for a month can matter more than a big one that stands still.
+# World rank and Google position are two things
+A world rank says how much a whole website is used. A Google position belongs to one page and one search, so a small site can be first for its own subject.
 
+website-popularity-checker
+= To check how popular a website is, type its address. You see its place among the million busiest websites in the world, its best and lowest place, and how far it moved in the last month. Rank 1 is the busiest site of all.
+# What a rank tells you
+| World rank | What it usually means
+| 1 to 1,000 | Known around the world
+| 1,000 to 10,000 | A leader in its country or subject
+| 10,000 to 100,000 | A well established site
+| 100,000 to 1,000,000 | A smaller site with steady use
+| Not in the list | Most websites, which says nothing bad about them
+# Where some well known sites stand
+World ranks in the Tranco list of 29 December 2026.
+| Website | World rank
+| google.com | 1
+| youtube.com | 9
+| amazon.com | 30
+| wikipedia.org | 34
+| reddit.com | 117
+| flipkart.com | 886
+
+google-snippet-preview
+= This Google snippet tool shows how a page would look in the search results before you publish it. Type a title, a description and an address, and see where the text is cut off on a computer and on a phone.
+# How long each part can be
+| Part | What fits
+| Title | About 580 pixels, near 55 to 60 letters
+| Description | About 150 to 160 letters on a computer, fewer on a phone
+# Why Google shows another title
+Google makes its own title when the one on the page is very long, nearly empty, out of date or the same on many pages. It then often uses the main heading of the page.
+A title that names the page first, says one true thing about it and matches the heading is the most likely to stay.
+# Write a line people want to open
+Say what the page gives, add a number or an example, and leave out words that would fit any page. Google may still show another part of the page when that answers the search better.
 `;
 
 const GUIDES = {};
