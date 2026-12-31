@@ -65,6 +65,7 @@ describe("search results", () => {
     expect(Math.max(...ends.values()) / tools.length).toBeLessThan(0.03); // no ending on more than 3 in 100 pages
     expect(new Set(tools.map((m) => m.description)).size / tools.length).toBeGreaterThan(0.99);
   });
+  it("end a question with its own mark, not a comma after it", () => expect(meta.filter((m) => /[?!.],/.test(m.title)).map((m) => m.title)).toEqual([]));
   it("use the words people searched for, on pages that exist", () => {
     for (const [id, w] of Object.entries(SEARCH_WORDS)) {
       expect(ALL_TOOLS.some((t) => t.id === id), id).toBe(true);

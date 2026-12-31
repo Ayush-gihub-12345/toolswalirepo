@@ -36,7 +36,7 @@ web-analytics | Free analytics and A/B testing tools: know what works | Did the 
 online-store | Free online store tools: titles, feeds, SKUs and profit | What is really left from that sale? Free tools to check product titles and feeds, make SKUs, and count fees, postage and returns.
 copywriting | Free copywriting tools: say it better, sell it faster | Cut the waffle and keep the good bits. Free tools to find empty words and long sentences, and to write buttons, descriptions and press releases.
 sfx | Free sound effects: generator, soundboard, whoosh, siren | Pew, whoosh, boing. Make your own free sound effects for games and videos, or play 58 of them on a soundboard.
-dsa | Free DSA visualizers: sorting, trees, graphs, DP | See algorithms move. Free step-by-step visualizers for sorting, trees, graphs, recursion and dynamic programming, with your own data.
+dsa | Free DSA visualizer: sorting, trees, graphs and DP | Watch data structures and algorithms run step by step on your own data: sorting, stacks, queues, trees, graphs and dynamic programming. Free.
 periodic-table | Free periodic table: 118 elements, trends and a quiz | Tap an element and watch its electrons spin. Free interactive periodic table with trends, a quiz and a page for each element.
 countries | Free country tools: ID checks, holidays, plugs, postcodes | Is that number typed right? Free checks for ID, tax and bank numbers, plus holidays, plugs and postcodes by country.
 text | Free text tools: count, clean and flip words in seconds | Word counts, wonky capitals, messy lists: sorted. Free text tools for essays, posts and everything you paste.
@@ -97,7 +97,7 @@ radio-and-telecom | Free radio calculators: antennas, range and signal strength 
 heating-and-cooling | Free heating and cooling calculators: BTU, ducts and air | Too hot, too cold, just right. Free calculators for room BTU, duct size, air changes and running costs.
 water-and-plumbing | Free plumbing and water calculators: pipes, pumps, flow | Go with the flow. Free calculators for pipe size, pump power, pressure loss, tanks and water treatment.
 mechanical-engineering | Free mechanical engineering calculators: gears and springs | Shift your homework up a gear. Free calculators for gears, shafts, springs, bearings, bolts and vibration.
-manufacturing | Free manufacturing calculators: speeds, feeds and welding | Make it once, make it right. Free calculators for cutting speed, feeds, casting, sheet metal and welding.
+manufacturing | Free machining calculators: speeds, feeds and sheet metal | Free manufacturing calculators for milling, turning, feed rate, sheet metal bending, casting and welding, with the steps shown.
 quality-and-logistics | Free quality and logistics calculators: stock and output | Right thing, right place, right time. Free calculators for quality, stock, pallets and factory output.
 chemical-engineering | Free chemical engineering calculators: reactors and mixing | Big pots, big questions. Free calculators for reactors, mixing, heat exchangers and separation.
 aviation | Free aviation calculators: crosswind, fuel and altitude | Seat belts on. Free calculators for crosswind, density altitude, fuel, descent and weight and balance.
@@ -196,6 +196,7 @@ const small = (s) => s.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase());
 const plain = new Set(PLAIN_WORDS.split(" "));
 const sayFree = (s) => {
   if (/\bfree\b/i.test(s)) return s;
+  if (s.endsWith("?")) return `${s} Free`; // never "which works better?, free"
   const first = s.split(/[\s:,]/)[0];
   return first !== "The" && plain.has(first.toLowerCase()) && /^[A-Z][a-z'-]*$/.test(first) ? `Free ${small(s)}` : /^[A-Z]{2,}\b|^[a-z]/.test(first) ? `Free ${s}` : `${s}, free`;
 };

@@ -1,5 +1,5 @@
 // Pages whose search result is written for what people really typed, taken from the Search Console export
-// (npm run search:report shows which pages need it). tool id: the searches, a title up to 60 letters, a line up to 158.
+// (npm run search:report shows which pages need it) or, for a page too new to have any, from Google's own suggestions. tool id: the searches, a title up to 60 letters, a line up to 158.
 // heading is the big name on the page when it should be the words people use; those pages also get more links from others.
 export const SEARCH_WORDS = {
   "website-rank-comparison": {
@@ -51,5 +51,40 @@ export const SEARCH_WORDS = {
     asked: ["kda to da", "da to kda"],
     title: "Free kDa to Da converter: 1 kDa = 1,000 Da",
     description: "1 kDa = 1,000 Da. Turn kilodaltons into daltons, or Da back to kDa, with a table of common amounts for proteins. Free, no sign-up.",
+  },
+  "headline-checker": {
+    asked: ["headline analyzer", "headline checker", "seo headline checker"],
+    title: "Free headline analyzer: check length, words and width",
+    description: "Paste up to 100 headlines and compare them. This SEO headline checker counts letters and words and shows which ones Google would cut off. Free.",
+  },
+  "stack-visualizer": {
+    asked: ["stack visualizer online", "stack visualization", "stack data structure"],
+    title: "Free stack visualizer online: push and pop step by step",
+    description: "Stack data structure visualization with your own values: push, pop and bracket matching, one step at a time with the code. Free, no sign-up.",
+  },
+  "queue-visualizer": {
+    asked: ["queue visualizer online", "queue visualization", "circular queue", "priority queue"],
+    title: "Free queue visualizer online: circular and priority queue",
+    description: "Queue visualization with your own values: enqueue and dequeue in a plain, circular or priority queue, one step at a time. Free, no sign-up.",
+  },
+  "inflation-calculator": {
+    asked: ["inflation calculator", "future inflation calculator", "inflation calculator future value of money"],
+    title: "Free inflation calculator: future value of your money",
+    description: "See what your money will be worth in the future. Enter an amount, an inflation rate and the years to get a year-by-year chart. Free, no sign-up.",
+  },
+  "youtube-shorts-vs-long-videos": {
+    asked: ["youtube shorts vs long videos"],
+    title: "YouTube Shorts vs long videos: compare any channel free",
+    description: "Do Shorts or long videos get more views? Type a YouTube channel to compare views, likes and how often it posts, Shorts vs long. Free, no sign-up.",
+  },
+  "rank-change-checker": {
+    asked: ["rank change", "keyword rank checker"],
+    title: "Free rank change checker: which keywords moved up or down",
+    description: "Paste your old and new keyword positions to see each rank go up or down, plus the keywords that are new or lost. Free, no sign-up.",
+  },
+  "krypton-element": {
+    asked: ["krypton element", "krypton element symbol", "krypton atomic number", "krypton uses"],
+    title: "Krypton element (Kr): atomic number 36, facts and uses, free",
+    description: "Krypton is a noble gas with the symbol Kr and atomic number 36. See its electrons, atomic weight, melting point and uses. Free, no sign-up.",
   },
 };
