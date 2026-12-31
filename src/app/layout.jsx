@@ -79,7 +79,7 @@ import { QT_ICONS, QT_OG_IMAGE, QT_ORIGIN } from "@/lib/qubit-seo/origin.js";
 // their own title, description, main address and sharing details (lib/qubit-seo).
 export const metadata = {
   metadataBase: new URL(QT_ORIGIN),
-  title: { default: "QubitTools: free tools that do the boring bit for you", template: "%s | QubitTools" },
+  title: { default: "QubitTools: Free Online Tools and Calculators", template: "%s | QubitTools" },
   description: "Free tools and calculators for PDFs, pictures, words, money, maths and more. No sign-up, just answers.",
   applicationName: "QubitTools",
   openGraph: { siteName: "QubitTools", type: "website", images: [{ url: QT_OG_IMAGE, width: 1200, height: 630, alt: "QubitTools" }] },

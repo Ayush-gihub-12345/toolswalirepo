@@ -41,7 +41,7 @@ export default async function QubitToolsPage({ searchParams }) {
     <div className="container-bq pb-20">
       <JsonLd data={homeJsonLd()} />
       <section className="mx-auto max-w-2xl pb-12 pt-12 text-center sm:pb-16 sm:pt-20">
-        <h1 className="qt-hero-title">Find a tool or calculator</h1>
+        <h1 className="qt-hero-title">QubitTools: online tools and calculators</h1>
         <p className="mb-7 mt-3 text-lg text-[var(--muted)]">{all} of them, in {TOOL_CATEGORIES.length} categories.</p>
         <ToolSearch size="hero" />
         <Workbench />

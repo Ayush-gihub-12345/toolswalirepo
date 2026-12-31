@@ -87,6 +87,14 @@ describe("search results", () => {
 });
 
 describe("titles and addresses", () => {
+  it("starts the home page title and line with the site's name", () => {
+    const home = homeMeta(ALL_TOOLS.length);
+    expect(home.title).toMatch(/^QubitTools: /);
+    expect(home.description).toMatch(/^QubitTools /);
+    expect(home.title.length).toBeLessThanOrEqual(60);
+    expect(home.description.length).toBeLessThanOrEqual(158);
+  });
+
   it("adds the site name only when the title still fits a search result", () => {
     expect(pageTitle("Merge PDF")).toBe("Merge PDF - QubitTools");
     const long = "x".repeat(60);

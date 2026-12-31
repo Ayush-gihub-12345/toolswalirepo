@@ -5,11 +5,12 @@ import { PLAIN_WORDS } from "./plain-words.js";
 // The home page, the categories and the most used tools have their own words. Every other tool gets them from its own facts.
 // The headings and text on the pages themselves come from index.js and the tool lists.
 
+// The home page starts with the site's name, so a search for "qubittools" finds the name first.
 export const homeMeta = (count) => {
   const many = `${(Math.floor(count / 100) * 100).toLocaleString("en-US")}+`;
   return {
-    title: `${many} free tools that do the boring bit for you | QubitTools`,
-    description: `Shrink a PDF, split a bill, plan a loan, name a channel or settle a bet. ${many} free tools and calculators, ready when you are. No sign-up, just answers.`,
+    title: `QubitTools: ${many} Free Online Tools and Calculators`,
+    description: `QubitTools has ${many} free online tools: PDF and image tools, calculators, converters, text and developer tools. Open one and use it, no sign-up needed.`,
   };
 };
 export const ABOUT_META = { title: "About QubitTools: one free toolbox, thousands of tools", description: "Meet the free toolbox behind the quick fix: every kind of tool on QubitTools, how many there are, and what each one can take off your to-do list." };
