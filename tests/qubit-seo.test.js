@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { ALL_TOOLS } from "@/lib/qubit-tools-all";
-import { aboutJsonLd, CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, loadToolSeo, toolJsonLd } from "@/lib/qubit-seo";
+import { SAME_PAGE, aboutJsonLd, CAT_SEO, categoryById, categoryJsonLd, homeJsonLd, pageTitle, qtUrl, loadToolSeo, toolJsonLd } from "@/lib/qubit-seo";
 import { TOOL_SEO, toolSeo } from "@/lib/qubit-seo/all.js";
 import { ABOUT_META, CAT_META, homeMeta, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
 import { SEARCH_WORDS } from "@/lib/qubit-seo/search-words.js";
@@ -127,7 +127,8 @@ describe("structured data", () => {
 describe("sitemap", () => {
   it("lists the hub, every kind, every tool and the about page once each", async () => {
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + ALL_TOOLS.length + 1);
+    expect(urls).toHaveLength(1 + TOOL_CATEGORIES.length + ALL_TOOLS.length + 1 - Object.keys(SAME_PAGE).length);
+    for (const [from, to] of Object.entries(SAME_PAGE)) { expect(urls).not.toContain(qtUrl(`/${from}`)); expect(urls).toContain(qtUrl(`/${to}`)); }
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain(qtUrl("/pdf"));
     expect(urls).toContain(qtUrl("/merge-pdf"));

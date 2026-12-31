@@ -659,6 +659,38 @@ Google makes its own title when the one on the page is very long, nearly empty, 
 A title that names the page first, says one true thing about it and matches the heading is the most likely to stay.
 # Write a line people want to open
 Say what the page gives, add a number or an example, and leave out words that would fit any page. Google may still show another part of the page when that answers the search better.
+
+malnutrition-check-must
+= The MUST score adds up points for BMI, for weight lost in the last 3 to 6 months, and for being very ill without food. A score of 0 is low risk, 1 is medium risk, and 2 or more is high risk of malnutrition.
+# How the points are given
+| What is checked | 0 points | 1 point | 2 points
+| BMI | Over 20 | 18.5 to 20 | Under 18.5
+| Weight lost in 3 to 6 months | Under 5% | 5 to 10% | Over 10%
+| Very ill, and no food for 5 days | No | - | Yes
+# What the score means
+| Score | Risk | What usually follows
+| 0 | Low | Weigh again later
+| 1 | Medium | Write down food for 3 days, then check again
+| 2 or more | High | Ask a dietitian
+MUST stands for Malnutrition Universal Screening Tool. It was made for adults in hospitals, care homes and at home. It points to people who need a closer look, and a health worker decides what to do.
+
+powerpoint-viewer
+= To view a PowerPoint file without PowerPoint, open the .pptx here. You see the words, the pictures and the speaker notes of every slide, on a computer or a phone.
+# Which files can be opened
+| File | Can it be opened here?
+| .pptx | Yes
+| .ppt | Not directly. Save it as .pptx first
+# What you see
+The viewer shows what each slide says and the pictures on it. It does not draw the design, the colours or the animations of the slide.
+
+bleep-censor
+= To bleep a word, open the sound file and type the time range where the word is said, such as 0:01 - 0:01.6. Pick a beep or silence, listen to the result, and save it as WAV.
+# Beep or silence?
+| Cover with | Good for
+| A beep | Making it clear that a word was cut, as on television
+| Silence | A quieter cut that listeners may hardly notice
+# Finding the right times
+Play the sound and note when the word begins and ends. Tenths of a second work, such as 0:04.5 - 0:05.2. Start a little early, because the first letter alone can give a word away.
 `;
 
 const GUIDES = {};

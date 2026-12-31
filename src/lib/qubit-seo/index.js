@@ -13,7 +13,9 @@ import { homeMeta } from "./titles.js";
 
 export { QT_ICONS, QT_NAME, QT_OG_IMAGE, QT_ORIGIN };
 // When the tools or this copy last changed: the sitemap's lastmod. Move it forward when either changes.
-export const CONTENT_UPDATED = "2026-12-30";
+export const CONTENT_UPDATED = "2026-12-31";
+// Two pages with the same converter: search engines are told which one to keep, and the other stays out of the sitemap.
+export const SAME_PAGE = { "astronomical-unit-converter": "au-to-km-converter", "metric-to-inches-converter": "mm-to-inches-converter" };
 
 
 // Every page's main address is the English one: the other language copies show the same English text.

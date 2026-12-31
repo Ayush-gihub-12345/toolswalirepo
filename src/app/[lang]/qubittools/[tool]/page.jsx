@@ -23,7 +23,8 @@ import ToolCard from "@/components_qubittools/ToolCard";
 import CategoryView from "@/components_qubittools/CategoryView";
 import JsonLd from "@/components_qubittools/JsonLd";
 import { siteSettings } from "@/lib/admin/site";
-import { categoryById, pageTitle, qtUrl, shareMeta, loadToolSeo, toolJsonLd } from "@/lib/qubit-seo";
+import { SAME_PAGE, categoryById, pageTitle, qtUrl, shareMeta, loadToolSeo, toolJsonLd } from "@/lib/qubit-seo";
+import { SEARCH_WORDS } from "@/lib/qubit-seo/search-words.js";
 import { CAT_META, toolDescription, toolTitle } from "@/lib/qubit-seo/titles.js";
 
 // /qubittools/<tool> is one tool; /qubittools/<kind>, such as /qubittools/pdf, is every tool of that kind.
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }) {
   if (!t) return {};
   if ((await siteSettings()).off.includes(t.id)) return { title: { absolute: pageTitle(t.name) }, robots: { index: false, follow: true } };
   const seo = await loadToolSeo(t), title = pageTitle(toolTitle(t, seo)), description = toolDescription(t, seo);
-  return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${t.id}`) }, ...shareMeta(title, description, qtUrl(`/${t.id}`)) };
+  return { title: { absolute: title }, description, alternates: { canonical: qtUrl(`/${SAME_PAGE[t.id] || t.id}`) }, ...shareMeta(title, description, qtUrl(`/${t.id}`)) };
 }
 
 // These have keys of their own to press.
@@ -86,7 +87,9 @@ export default async function ToolPage({ params }) {
   // The tools listed next to this one: the ones that follow it in its own group first, so each page leads to different tools.
   const at = inKind.indexOf(t);
   const round = [...inKind.slice(at + 1), ...inKind.slice(0, at)];
-  const sameKind = t.file || t.like || isMediaPage(t) ? [...round.filter((x) => x.sub === t.sub), ...round.filter((x) => x.sub !== t.sub)] : inKind.filter((x) => x !== t);
+  const listed = t.file || t.like || isMediaPage(t) ? [...round.filter((x) => x.sub === t.sub), ...round.filter((x) => x.sub !== t.sub)] : inKind.filter((x) => x !== t);
+  // The pages people already find in Google come first, so every page of their kind links to them.
+  const asked = (x) => SEARCH_WORDS[x.id]?.heading ? 0 : 1, sameKind = [...listed].sort((a, b) => asked(a) - asked(b));
   // Tools of other kinds that share a tool set with this one: the next thing someone doing this job often needs.
   const pairedIds = [...new Set(THEMES.filter((th) => th.tools.includes(t.id)).flatMap((th) => th.tools))];
   const paired = pairedIds.map(toolById).filter((x) => x && x.cat !== t.cat && isOn(x)).slice(0, 6);
@@ -108,17 +111,18 @@ export default async function ToolPage({ params }) {
         {cat && <><Icon name="chevronRight" size={14} /><Link href={`/${cat.id}`} prefetch={false} className="qt-link">{cat.label}</Link></>}
       </nav>
 
-      <header className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-4">
+      {/* The buttons sit beside the name only where both fit in full; below that they go under it. */}
+      <header className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div className="flex min-w-0 items-center gap-4 lg:flex-1">
           <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white shadow-md" style={{ background: t.tone }}><Icon name={t.icon} size={28} /></span>
           <div className="min-w-0">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t.name}</h1>
+            <h1 className="text-3xl font-extrabold tracking-tight text-balance break-words sm:text-4xl">{SEARCH_WORDS[t.id]?.heading || t.name}</h1>
             <p className="text-muted mt-1">{t.about}</p>
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           {!maintenance.on && !isMediaPage(t) && <ExampleButton key={t.id} id={t.id} />}
-          <FavButtons item={{ kind: "tool", href: `/qubittools/${t.id}`, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
+          <FavButtons item={{ kind: "tool", id: t.id, title: t.name }} only="save" labels={{ on: "Pinned", off: "Pin" }} />
           <CopyLink />
           {!maintenance.on && !isMediaPage(t) && <ShareResult key={`share-${t.id}`} id={t.id} name={t.name} />}
         </div>

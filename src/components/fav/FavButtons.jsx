@@ -6,7 +6,10 @@ import { useFavs } from "@/lib/favs";
 // Like and Save for one thing. item = { kind, href (no language), title, image?, sub? }.
 // variant "overlay": two round buttons for the corner of a poster; "row": labelled buttons for a detail page.
 // only="save" (or "like") draws one of them, and `labels` renames it (QubitTools calls saving "Pin").
-export default function FavButtons({ item, variant = "row", only, labels, className = "" }) {
+// A tool gives its id in place of href: pins are kept under /qubittools/<id>, but that old address must not be written in the
+// page, where search engines find it, follow it and only get sent on.
+export default function FavButtons({ item: given, variant = "row", only, labels, className = "" }) {
+  const item = given.href ? given : { ...given, href: `/qubittools/${given.id}` };
   const { list, toggle } = useFavs();
   const mine = list?.find((x) => x.key === `${item.kind}:${item.href}`);
   const press = (field) => (e) => {
