@@ -3,7 +3,7 @@
 // The frame of the admin pages: a side menu on a wide screen, the same menu in a drawer on a phone, and one page at a time.
 // The page is kept in the address (/admin#tools), so Back and reload work.
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { BrandMark } from "@/components/Logo";
 import { useToast } from "@/components/Toast";

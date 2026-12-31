@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 
 // One tool as a small card with its name. `look` adds a picture in the tool's own colour: "icon", "card" for a tarot card, or a number or a symbol to show.

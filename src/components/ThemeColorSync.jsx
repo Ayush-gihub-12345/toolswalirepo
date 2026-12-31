@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { applyCustomVars, pickedTheme } from "@/lib/theme-client";
+import { decodeCustomTheme, paletteToCssVars } from "@/lib/customTheme";
 
 // Keeps the browser/app chrome colour (<meta name="theme-color">: the status bar, and the bar under the content in an
 // installed app) equal to the page's own background, whatever theme is active. The server sets the first value; this
@@ -8,6 +10,12 @@ import { useEffect } from "react";
 export default function ThemeColorSync() {
   useEffect(() => {
     const root = document.documentElement;
+    // Someone's own colours that were saved before pages kept them ready to use.
+    try {
+      const raw = pickedTheme() === "custom" && !localStorage.getItem("bq:custom-vars") && /(?:^|; )customTheme=([^;]+)/.exec(document.cookie)?.[1];
+      const palette = raw && decodeCustomTheme(raw);
+      if (palette) applyCustomVars(paletteToCssVars(palette));
+    } catch { /* the starting theme stays */ }
     const sync = () => {
       const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
       if (!bg) return;

@@ -19,7 +19,7 @@ export function forBrowser(s) {
   const offIn = {};
   for (const id of s.off) { const c = anyTool(id).cat; offIn[c] = (offIn[c] || 0) + 1; }
   const popular = s.popular.filter((id) => !s.off.includes(id)).map(anyTool).filter(Boolean).map(({ id, name, about, icon, tone, cat }) => ({ id, name, about, icon, tone, cat }));
-  return { off: s.off, offIn, popular, theme: s.theme, currency: s.currency };
+  return { off: s.off, offIn, popular, theme: s.theme, currency: s.currency, announcement: s.announcement, noteId: noteId(s.announcement), maintenance: s.maintenance };
 }
 
 /** A short name for this exact announcement, so closing it does not hide the next one. */
@@ -30,6 +30,7 @@ export function noteId({ text, link, tone }) {
 }
 
 export const siteSettings = cache(async () => {
+  if (process.env.QT_READY) return clean(null); // making the ready-made pages: they show the defaults
   if (memory && Date.now() - memory.at < KEEP_MS) return memory.value;
   let raw = null;
   try {

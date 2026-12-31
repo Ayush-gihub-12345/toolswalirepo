@@ -1,16 +1,19 @@
 "use client";
 
 // The owner's announcement: one line above the header. Closing it is remembered for this text, so a new one shows again.
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
+import { useSite } from "@/components_qubittools/site-context";
 
 const ICONS = { info: "info", good: "check", warning: "alertTriangle" };
 
-export default function SiteNotice({ note, id }) {
-  const [closed, setClosed] = useState(false);
-  if (closed) return null;
-  const close = () => { document.cookie = `qt_note=${id};path=/;max-age=2592000;samesite=lax`; setClosed(true); };
+export default function SiteNotice() {
+  const { announcement: note, noteId: id } = useSite();
+  const [closed, setClosed] = useState(""); // the announcement this visitor has closed
+  useEffect(() => { setClosed(/(?:^|; )qt_note=([^;]+)/.exec(document.cookie)?.[1] || ""); }, [id]);
+  if (!note.on || closed === id) return null;
+  const close = () => { document.cookie = `qt_note=${id};path=/;max-age=2592000;samesite=lax`; setClosed(id); };
   return (
     <aside aria-label="Announcement" className="qt-note" data-tone={note.tone}>
       <p>

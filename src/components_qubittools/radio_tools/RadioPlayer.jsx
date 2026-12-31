@@ -3,7 +3,7 @@
 // The online radio: one player and a list of stations. The page's server part hands over the stations, so their names and
 // links are in the page before any script runs. `stations` are { id, name, sub, url, native }, `own` is a station's own page.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { loadScript } from "../utils.js";
 import "./radio.css";

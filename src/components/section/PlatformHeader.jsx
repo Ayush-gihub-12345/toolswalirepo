@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import { headers } from "next/headers";
 import { getCf } from "@/lib/cf/env";
 import { serviceAccount } from "@/lib/sso";
@@ -30,16 +30,24 @@ function searchFor(id, base) {
 
 // The header every app with its own address shares.
 export default async function PlatformHeader({ section, lang }) {
-  const [theme, { ownHost, home, mainHref }, { env }] = await Promise.all([getTheme(), appAddresses(section, lang), getCf()]);
+  const [theme, { ownHost, home, mainHref }, { env }] = await Promise.all([section.id === "qubittools" ? "bq" : getTheme(), appAddresses(section, lang), section.id === "qubittools" ? { env: {} } : getCf()]);
+  // QubitTools has its own header, which needs little from here: what is passed to it is written into every page.
+  if (section.id === "qubittools") {
+    const { id, name, segment } = section;
+    return (
+      <Suspense fallback={<div className="h-14 border-b border-[var(--line)] md:h-[7.1rem]" />}>
+        <ToolsHeader section={{ id, name, segment }} lang={lang} home={home} mainHref={mainHref} prefs={{ theme }} />
+      </Suspense>
+    );
+  }
   // On its own address a sign-in only reaches this app through the shared session, so without it there is no button.
   const canSignIn = !ownHost || !!serviceAccount(env);
   const _ = t(lang);
   const labels = { signIn: _("signIn"), signOut: _("signOut"), likedBooks: _("navLikedBooks"), notifications: _("navNotifications") };
   const prefs = { theme, languages: LANGUAGES, themes: THEMES };
-  const Header = section.id === "qubittools" ? ToolsHeader : SectionHeader; // QubitTools has its own two-row header
   return (
-    <Suspense fallback={<div className={`h-14 border-b border-[var(--line)] ${section.id === "qubittools" ? "md:h-[7.1rem]" : "lg:h-16"}`} />}>
-      <Header section={section} lang={lang} home={home} mainHref={mainHref} labels={labels} canSignIn={canSignIn} prefs={prefs} search={searchFor(section.id, `/${lang}/${section.segment}`)} />
+    <Suspense fallback={<div className="h-14 border-b border-[var(--line)] lg:h-16" />}>
+      <SectionHeader section={section} lang={lang} home={home} mainHref={mainHref} labels={labels} canSignIn={canSignIn} prefs={prefs} search={searchFor(section.id, `/${lang}/${section.segment}`)} />
     </Suspense>
   );
 }

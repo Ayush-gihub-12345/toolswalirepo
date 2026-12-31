@@ -3,7 +3,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "qubittools-prod",
-  "main": ".open-next/worker.js",
+  // Pages are ready-made files in .open-next/assets (scripts/ready-pages.mjs); worker.js runs only for what is not a file.
+  "main": "worker.js",
   "compatibility_date": "2025-05-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },

@@ -2,7 +2,7 @@
 
 // Who is looking: checks the sign-in with the server, then shows the admin pages or says what is missing.
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { authFetch } from "@/lib/authFetch";
 import { firebaseEnabled, getFirebaseAuth } from "@/lib/firebase";

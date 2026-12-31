@@ -2,7 +2,7 @@
 import { anyTool, ALL_TOOLS } from "../qubit-tools-all";
 import { THEMES } from "../theme-list";
 import { changes } from "./settings";
-import { clean, remember } from "./site";
+import { clean, forBrowser, remember } from "./site";
 import { activity, loadSettings, overview, saveSettings } from "./store";
 
 const nameOf = (id) => anyTool(id)?.name || id;
@@ -53,7 +53,7 @@ export async function adminCall({ method, view, before, body, env, who }) {
   if (body.announcement?.on === true && !next.announcement.on) return { status: 400, body: { error: "Write the announcement first, then show it." } };
   if (body.announcement?.link && !next.announcement.link) return { status: 400, body: { error: "The link must be a page here, such as /pdf, or start with https://." } };
   const what = changes(now, next, nameOf, themeName);
-  if (what.length) await saveSettings(env.DB, next, who, what);
+  if (what.length) await saveSettings(env.DB, next, who, what, Date.now(), forBrowser(next));
   remember(next);
   return { status: 200, body: { settings: next, changed: what } };
 }

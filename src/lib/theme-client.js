@@ -18,6 +18,27 @@ export function writeThemeCookie(name, value) {
   try { localStorage.setItem(`bq:${name}`, value); } catch { /* private mode */ }
 }
 
+/** The theme this visitor picked, or null. */
+export const pickedTheme = () => {
+  const c = /(?:^|; )theme=([^;]+)/.exec(document.cookie)?.[1];
+  try { return c || localStorage.getItem("bq:theme"); } catch { return c || null; }
+};
+
+/** The owner's starting theme, for someone who has not picked one. Kept, so the next page opens in it at once. */
+export function startWithTheme(id) {
+  if (!id || pickedTheme()) return;
+  try { localStorage.setItem("qt:start-theme", id); } catch { /* private mode */ }
+  document.documentElement.dataset.theme = id === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : id;
+}
+
+/** Puts a visitor's own colours on the page and keeps them for the next page's first paint. */
+export function applyCustomVars(vars) {
+  const root = document.documentElement;
+  root.dataset.theme = "custom";
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  try { localStorage.setItem("bq:custom-vars", JSON.stringify(vars)); } catch { /* private mode */ }
+}
+
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Gold sparkles riding the wave from the top-right corner to the bottom-left (about 1.4 s, then removed). */

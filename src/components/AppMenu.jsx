@@ -1,7 +1,7 @@
 "use client";
 
 import { menuHref } from "@/lib/app-address";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { BrandMark, MARKS } from "@/components/Logo";
 

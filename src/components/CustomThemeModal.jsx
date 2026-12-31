@@ -1,8 +1,7 @@
 "use client";
 
-import { writeThemeCookie, sparkleSweep } from "@/lib/theme-client";
+import { applyCustomVars, writeThemeCookie, sparkleSweep } from "@/lib/theme-client";
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import Icon from "./Icon";
 import { deriveFullPalette, paletteToCssVars, encodeCustomTheme, decodeCustomTheme } from "@/lib/customTheme";
 import { useLang } from "@/lib/useLang";
@@ -28,7 +27,6 @@ function readSavedCustomTheme() {
 // is (a plain cookie, read server-side in app/layout.jsx), so there's no
 // flash of the wrong colors and no new backend/database work.
 export default function CustomThemeModal({ onClose }) {
-  const router = useRouter();
   const tr = t(useLang());
   const [saved] = useState(readSavedCustomTheme);
   const [bg, setBg] = useState(saved?.bg || "#0d1322");
@@ -45,7 +43,7 @@ export default function CustomThemeModal({ onClose }) {
     writeThemeCookie("theme", "custom");
     writeThemeCookie("customTheme", encoded);
     sparkleSweep();
-    router.refresh();
+    applyCustomVars(paletteToCssVars(palette));
     onClose();
   };
 

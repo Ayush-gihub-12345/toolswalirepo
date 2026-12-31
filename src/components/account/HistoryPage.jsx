@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { useToast } from "@/components/Toast";
 import { firebaseEnabled } from "@/lib/firebase";

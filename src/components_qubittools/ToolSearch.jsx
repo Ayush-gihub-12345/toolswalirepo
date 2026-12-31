@@ -3,8 +3,7 @@
 // The tool search: type, see matching tools at once, arrow keys to move, Enter to open. "/" focuses whichever copy is on
 // screen. The header carries the small copy; the hub's home page carries the large one (`size="hero"`) and hides the header's.
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 import { CALC_TOTAL } from "@/lib/qubit-tools-count.js";
@@ -28,7 +27,6 @@ const catLabel = (id) => TOOL_CATEGORIES.find((c) => c.id === id)?.label;
 export default function ToolSearch({ size = "header", focus = false, onPick }) {
   const hero = size === "hero";
   const ids = `tool-search-${size}${focus ? "-dialog" : ""}`;
-  const router = useRouter();
   const box = useRef(null);
   const input = useRef(null);
   const [q, setQ] = useState("");
@@ -53,7 +51,7 @@ export default function ToolSearch({ size = "header", focus = false, onPick }) {
     document.addEventListener("mousedown", away);
     return () => { document.removeEventListener("keydown", keys); document.removeEventListener("mousedown", away); };
   }, []);
-  const go = (t) => { setOpen(false); setQ(""); input.current?.blur(); onPick?.(); router.push(`/${t.id}`); };
+  const go = (t) => { setOpen(false); setQ(""); input.current?.blur(); onPick?.(); window.location.assign(`/${t.id}`); };
   const onKey = (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setAt((i) => Math.min(i + 1, list.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAt((i) => Math.max(i - 1, 0)); }

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { catLook } from "@/components_qubittools/look";
 import { pairs } from "@/lib/history/rules";

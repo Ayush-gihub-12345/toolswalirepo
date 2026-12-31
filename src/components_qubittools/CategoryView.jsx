@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import ToolCard from "@/components_qubittools/ToolCard";
 import { TarotFan } from "@/components_qubittools/tarot_tools/TarotCard";
@@ -9,7 +9,6 @@ import "@/components_qubittools/horoscope_tools/horoscope.css";
 import JsonLd from "@/components_qubittools/JsonLd";
 import { TOOL_CATEGORIES, THEMES } from "@/lib/qubit-tools";
 import { allToolsIn, anyTool } from "@/lib/qubit-tools-all";
-import { siteSettings } from "@/lib/admin/site";
 import { headingsIn } from "@/lib/qubit-tools-subs";
 import { CAT_SEO, categoryJsonLd } from "@/lib/qubit-seo";
 
@@ -27,10 +26,9 @@ const Cards = ({ tools }) => <ul className="qt-cards">{tools.map((t) => <ToolCar
 // In a long category, the tools most people come for stand first.
 const WANTED = "percentage-calculator age-calculator date-calculator random-number-generator mortgage-calculator emi-calculator loan-calculator auto-loan-calculator compound-interest-calculator sip-calculator gst-calculator salary-calculator margin-calculator discount-calculator tip-calculator bmi-calculator calorie-calculator bmr-calculator body-fat-calculator pregnancy-due-date-calculator ovulation-calculator pace-calculator ideal-weight-calculator fraction-calculator average-calculator quadratic-equation-solver lcm-calculator gcf-calculator long-division-calculator area-calculator volume-calculator standard-deviation-calculator mean-median-mode-calculator probability-calculator z-score-calculator sample-size-calculator cm-to-in-converter in-to-cm-converter kg-to-lbs-converter lbs-to-kg-converter celsius-to-fahrenheit-converter fahrenheit-to-celsius-converter ft-to-m-converter meters-to-feet-converter mm-to-inches-converter unit-converter length-converter weight-converter temperature-converter concrete-calculator gas-mileage-calculator fuel-cost-calculator hindi-fm-radio all-india-radio-live vividh-bharati fm-gold-delhi radio-mirchi-chennai telugu-fm-radio malayalam-fm-radio bengaluru-fm-radio sample-mp4 sample-pdf sample-csv sample-txt sample-jpg sample-xlsx sample-docx sample-json".split(" ");
 
-export default async function CategoryView({ cat = null, theme = null }) {
-  const { off } = await siteSettings();
-  const tools = (cat ? allToolsIn(cat.id) : theme.tools.map(anyTool).filter(Boolean)).filter((t) => !off.includes(t.id));
-  const groups = cat ? headingsIn(cat.id, off) : [{ id: "all", label: "", tools }];
+export default function CategoryView({ cat = null, theme = null }) {
+  const tools = (cat ? allToolsIn(cat.id) : theme.tools.map(anyTool).filter(Boolean));
+  const groups = cat ? headingsIn(cat.id) : [{ id: "all", label: "", tools }];
   const most = cat && tools.length > 40 ? WANTED.map((id) => tools.find((t) => t.id === id)).filter(Boolean).slice(0, 8) : [];
   const title = cat ? (CAT_SEO[cat.id]?.title || cat.label).split(":")[0] : `Tools for ${theme.label.toLowerCase()}`;
   const about = cat ? CAT_SEO[cat.id]?.intro || `${cat.about}.` : `${theme.about}.`;
@@ -52,7 +50,7 @@ export default async function CategoryView({ cat = null, theme = null }) {
       {cat?.id === "palmistry" && <div className="ph-hero"><Hand lines={BASE} mounts={Object.keys(MOUNT_AT)} label="A palm with its five main lines and six mounts" /></div>}
       {theme && (
         <nav className="mt-5 flex flex-wrap gap-2" aria-label="Tool sets">
-          {THEMES.map((th) => <Link key={th.id} href={`/?for=${th.id}`} prefetch={false} className="pill" data-active={th.id === theme.id} aria-current={th.id === theme.id ? "page" : undefined}>{th.label}</Link>)}
+          {THEMES.map((th) => <Link key={th.id} href={`/tools-for-${th.id}`} prefetch={false} className="pill" data-active={th.id === theme.id} aria-current={th.id === theme.id ? "page" : undefined}>{th.label}</Link>)}
         </nav>
       )}
       {groups.length > 2 && (

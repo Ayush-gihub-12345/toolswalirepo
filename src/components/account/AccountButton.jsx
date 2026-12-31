@@ -3,7 +3,7 @@
 // The round button at the end of the header, and its menu: who is signed in (or a way to), the last calculations, and
 // the person's own pages.
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import Icon from "@/components/Icon";
 import { isAdmin } from "@/components/admin/is-admin";

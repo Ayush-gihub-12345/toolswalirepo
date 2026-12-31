@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { pageRoute } from "../src/lib/routing.js";
 import { ALL_TOOLS } from "../src/lib/qubit-tools-all.js";
-import { TOOL_CATEGORIES } from "../src/lib/qubit-tools.js";
+import { THEMES, TOOL_CATEGORIES } from "../src/lib/qubit-tools.js";
 import { appHref } from "../src/lib/app-address.js";
 
 describe("pageRoute", () => {
@@ -28,6 +28,9 @@ describe("pageRoute", () => {
     expect(pageRoute("/hi/qubittools/merge-pdf").redirectPath).toBe("/merge-pdf");
   });
   it("sends BookQubit pages back to www", () => expect(pageRoute("/en/books/dune").redirect).toBe("https://www.bookqubit.com/en/books/dune"));
+});
+describe("tool sets", () => {
+  it("each has an address of its own", () => { for (const t of THEMES) expect(pageRoute(`/tools-for-${t.id}`)).toEqual({ lang: "en", rewrite: `/en/qubittools/tools-for-${t.id}` }); });
 });
 describe("appHref", () => {
   it("live hub is the bare host", () => expect(appHref("en", "/qubittools", true)).toBe("https://qubittools.bookqubit.com/"));

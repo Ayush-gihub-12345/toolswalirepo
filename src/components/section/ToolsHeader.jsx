@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname, useSearchParams } from "next/navigation";
 import Icon from "@/components/Icon";
 import AppMenu from "@/components/AppMenu";
@@ -13,6 +13,7 @@ import { useAllTools } from "@/components_qubittools/use-all-tools";
 import { useSite } from "@/components_qubittools/site-context";
 import { BrandMark } from "@/components/Logo";
 import { QUBIT_TOOLS, THEMES } from "@/lib/qubit-tools.js";
+import { THEMES as LOOKS } from "@/lib/theme-list";
 import { CALC_COUNTS } from "@/lib/qubit-tools-count.js";
 import { CAT_GROUPS, groupOf } from "@/lib/qubit-tools-groups.js";
 
@@ -21,9 +22,12 @@ import { CAT_GROUPS, groupOf } from "@/lib/qubit-tools-groups.js";
 // page; on a wide screen the home page leaves the button out, since its own large search is right there.
 // The background is solid on purpose: a backdrop filter would trap the fixed preferences drawer.
 
-const countIn = (id) => QUBIT_TOOLS.filter((t) => t.cat === id).length + (CALC_COUNTS[id] || 0);
+const COUNTS = { ...CALC_COUNTS };
+for (const t of QUBIT_TOOLS) COUNTS[t.cat] = (COUNTS[t.cat] || 0) + 1;
+const countIn = (id) => COUNTS[id] || 0;
 
-/** A native modal dialog: the browser keeps the focus inside, closes it on Escape and gives the focus back. */
+/** A native modal dialog: the browser keeps the focus inside, closes it on Escape and gives the focus back.
+ *  `children` is a function, so what is inside is only made once it opens, not on every page. */
 function Sheet({ open, onClose, label, className, children }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -34,7 +38,7 @@ function Sheet({ open, onClose, label, className, children }) {
   }, [open]);
   return (
     <dialog ref={ref} aria-label={label} onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }} className={className}>
-      {open && children}
+      {open && children()}
     </dialog>
   );
 }
@@ -151,7 +155,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
 
         <div className="ms-auto flex shrink-0 items-center gap-1">
           <button type="button" onClick={() => setFinding(true)} aria-haspopup="dialog" aria-label="Search tools" title={atHome ? "Search" : "Search ( / )"} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-2)] ${atHome ? "xl:hidden" : ""}`}><Icon name="search" size={18} /></button>
-          {prefs && <PrefsMenu lang={lang} theme={prefs.theme} themes={prefs.themes} appPath={`/${section.segment}`} />}
+          {prefs && <PrefsMenu lang={lang} theme={prefs.theme} themes={LOOKS} appPath={`/${section.segment}`} />}
           <AccountButton />
         </div>
       </div>
@@ -180,7 +184,7 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
         </div>
       )}
 
-      <Sheet open={drawer} onClose={() => setDrawer(false)} label="Menu" className="qt-drawer">
+      <Sheet open={drawer} onClose={() => setDrawer(false)} label="Menu" className="qt-drawer">{() => <>
         <div className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-[var(--line)] bg-[var(--bg)] ps-5 pe-3">
           <p className="text-lg font-bold">All tools</p>
           <button type="button" onClick={() => setDrawer(false)} aria-label="Close menu" className={round}><Icon name="x" size={20} /></button>
@@ -205,12 +209,12 @@ export default function ToolsHeader({ section, lang, home, mainHref, prefs }) {
             </details>
           ))}
           <h2 className="px-2 pt-6 text-sm font-bold text-[var(--muted)]">Tool sets</h2>
-          <ul>{THEMES.map((th) => <li key={th.id}><Link href={`/?for=${th.id}`} prefetch={false} onClick={() => setDrawer(false)} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": th.tone }}><Icon name={th.icon} size={18} /></span>{th.label}</Link></li>)}</ul>
+          <ul>{THEMES.map((th) => <li key={th.id}><Link href={`/tools-for-${th.id}`} prefetch={false} onClick={() => setDrawer(false)} className="qt-row"><span aria-hidden className="qt-cat-icon" style={{ "--tone": th.tone }}><Icon name={th.icon} size={18} /></span>{th.label}</Link></li>)}</ul>
         </nav>
-      </Sheet>
+      </>}</Sheet>
 
       <Sheet open={finding} onClose={() => setFinding(false)} label="Search tools" className="qt-finder">
-        <ToolSearch size="hero" onPick={() => setFinding(false)} focus />
+        {() => <ToolSearch size="hero" onPick={() => setFinding(false)} focus />}
       </Sheet>
     </header>
   );

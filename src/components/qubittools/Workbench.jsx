@@ -2,7 +2,7 @@
 
 // The line of pinned and last used tools under the home page's search. RecordRecent (on a tool's page) fills the second.
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useFavs } from "@/lib/favs";
 import { useAllTools } from "@/components_qubittools/use-all-tools";
 import { count } from "@/components_qubittools/count";

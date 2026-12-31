@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/Link";
 import { sendEmailVerification, sendPasswordResetEmail, updateProfile } from "firebase/auth";
 import Icon from "@/components/Icon";
 import { useToast } from "@/components/Toast";
@@ -68,8 +67,7 @@ export default function Dashboard() {
   // The menu links to #pinned from any page; the list is drawn after the page, so the browser cannot find it by itself.
   useEffect(() => { if (ready && window.location.hash === "#pinned") document.getElementById("pinned")?.scrollIntoView(); }, [ready]);
   // The dashboard is for signed-in people: anyone else is taken to the sign-in page and comes back here after it.
-  const router = useRouter();
-  useEffect(() => { if (ready && !user) router.replace("/login?next=/account"); }, [ready, user, router]);
+  useEffect(() => { if (ready && !user) window.location.replace("/login?next=/account"); }, [ready, user]);
   if (!user) return <div className="container-bq qa-page"><Skeleton rows={6} /></div>;
   const first = user.displayName?.split(" ")[0];
   return (

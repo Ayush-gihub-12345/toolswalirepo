@@ -26,10 +26,12 @@ export async function loadSettings(db) {
   }
 }
 
-export async function saveSettings(db, settings, who, what, now = Date.now()) {
+export async function saveSettings(db, settings, who, what, now = Date.now(), forBrowser = null) {
   await tables(db);
   await db.batch([
     db.prepare("INSERT INTO qt_settings (name, value) VALUES ('site', ?1) ON CONFLICT (name) DO UPDATE SET value = ?1").bind(JSON.stringify(settings)),
+    // The part every visitor's browser asks for, ready to send (public.js).
+    ...(forBrowser ? [db.prepare("INSERT INTO qt_settings (name, value) VALUES ('browser', ?1) ON CONFLICT (name) DO UPDATE SET value = ?1").bind(JSON.stringify(forBrowser))] : []),
     ...what.map((w) => db.prepare("INSERT INTO qt_log (at, who, what) VALUES (?1, ?2, ?3)").bind(now, who, w.slice(0, 400))),
   ]);
 }

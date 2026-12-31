@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { TOOL_CATEGORIES } from "@/lib/qubit-tools.js";
 import { MAX_POPULAR } from "@/lib/admin/settings";

@@ -2,7 +2,7 @@
 
 import "./elements.css";
 import { useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { CopyButton, ErrorNote, Field, Panel, Segmented, Slider } from "../kit.jsx";
 import { makeCanvas, saveBlob, toBlob } from "../utils.js";

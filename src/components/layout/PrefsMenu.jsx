@@ -4,13 +4,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/Link";
 import Icon from "../../components/Icon";
 import { setFestivalOn, useFestival } from "@/customization/festivals/FestivalSync";
 import { FESTIVAL_OPTIONS } from "@/lib/festival-state";
 import CustomThemeModal from "../../components/CustomThemeModal";
-import { applyTheme } from "../../lib/theme-client";
+import { applyTheme, pickedTheme } from "../../lib/theme-client";
 import { t } from "../../lib/i18n-en";
 import { countryOptions } from "@/customization/regions/countries";
 import { countryLabels } from "@/lib/language-labels";
@@ -85,8 +84,8 @@ export default function PrefsMenu({ lang, theme, themes, appPath = "" }) {
   const [prefsTab, setPrefsTab] = useState("general");
   const [showCustomTheme, setShowCustomTheme] = useState(false);
   const [restored, setRestored] = useState(false);
-  const router = useRouter();
 
+  const site = useSite();
   const prefsBtn = useRef(null);
   const panel = useRef(null);
 
@@ -114,26 +113,24 @@ export default function PrefsMenu({ lang, theme, themes, appPath = "" }) {
     };
   }, [prefsOpen]);
 
-  // Theme is a cookie read on the server (no flash). Applied on the page at once,
-  // saved for the server and for reloads.
+  // Applied on the page at once and saved for the next one, where a small script in the head puts it on before it shows.
   const [currentTheme, setCurrentTheme] = useState(theme);
+  useEffect(() => { setCurrentTheme(pickedTheme() || site.theme); }, [prefsOpen]); // eslint-disable-line react-hooks/exhaustive-deps
   const setTheme = (id) => {
     const th = themes.find((x) => x.id === id) || { id };
     setCurrentTheme(id);
     applyTheme(th);
   };
 
-  // Country: the page's books and tools for that country. Changing it reloads the page's data.
+  // Country: the page's books and tools for that country.
   const changeRegion = (code) => {
     setRegion(code);
-    router.refresh();
   };
 
   // Back to how the site first looks: default theme, country from the browser, default widgets, visual style and Kid Mode.
   const restoreDefaults = () => {
     setTheme(site.theme);
     resetCustomize();
-    router.refresh();
     setRestored(true);
     setTimeout(() => setRestored(false), 3000);
   };
@@ -145,7 +142,7 @@ export default function PrefsMenu({ lang, theme, themes, appPath = "" }) {
   const visualName = VISUAL_OPTIONS.find((v) => v.id === customPrefs.visual)?.name || "Default";
 
   // Country follows the browser until one is picked; the currency follows the country.
-  const site = useSite(), startCurrency = customPrefs.regionAuto && site.currency !== "auto" ? site.currency : "";
+  const startCurrency = customPrefs.regionAuto && site.currency !== "auto" ? site.currency : "";
   const currency = useMemo(() => (startCurrency ? codeLabel(startCurrency, lang) : currencyLabel(customPrefs.region, lang)), [startCurrency, customPrefs.region, lang]);
   const countries = useMemo(() => countryOptions(lang), [lang]);
   const countryList = useMemo(() => countryLabels(countries, lang), [countries, lang]);

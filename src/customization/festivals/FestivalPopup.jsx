@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import BookCover from "@/components/BookCover";
 
 // Once per festival per year, a popup greets the visitor and suggests five books for the occasion. The books come from

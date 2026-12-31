@@ -7,9 +7,9 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "test": "vitest run",
-    "deploy": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy",
-    "deploy:dev": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy --env dev",
-    "build:cf": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion"
+    "deploy": "npm run build:cf && opennextjs-cloudflare deploy",
+    "deploy:dev": "npm run build:cf && opennextjs-cloudflare deploy --env dev",
+    "build:cf": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/ready-pages.mjs"
   },
   "dependencies": {
     "firebase": "^12.0.0",

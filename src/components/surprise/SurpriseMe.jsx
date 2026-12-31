@@ -3,7 +3,7 @@
 // Surprise me (UI v2.1): a global provider plus a modal. Any component can call `useSurprise().open()`.
 // Filters (length, source), a shuffle animation, reroll (R key), no repeats, share and "Want to read".
 // Data comes from GET /api/surprise. Everything opens with a real link too (/surprise), so it works without JavaScript.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";

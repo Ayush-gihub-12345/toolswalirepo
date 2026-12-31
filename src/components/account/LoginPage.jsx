@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/Link";
 import { GoogleAuthProvider, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, updateProfile } from "firebase/auth";
 import Icon from "@/components/Icon";
 import { BrandMark } from "@/components/Logo";
@@ -29,10 +28,10 @@ const TEXT = {
 const SAMPLE = [["finance", "Loan calculator", "25,000 at 6% for 5 years", "483.32 a month"], ["health", "BMI calculator", "70 kg, 175 cm", "22.9"], ["conversion", "Unit converter", "12 miles", "19.31 km"]];
 
 export default function LoginPage() {
-  const { user, ready } = useAccount(), router = useRouter();
+  const { user, ready } = useAccount();
   const [mode, setMode] = useState("in"), [email, setEmail] = useState(""), [password, setPassword] = useState(""), [name, setName] = useState("");
   const [see, setSee] = useState(false), [busy, setBusy] = useState(""), [error, setError] = useState(""), [sent, setSent] = useState("");
-  useEffect(() => { if (ready && user && !busy) router.replace(nextPath(new URLSearchParams(window.location.search).get("next"))); }, [ready, user, busy, router]);
+  useEffect(() => { if (ready && user && !busy) window.location.replace(nextPath(new URLSearchParams(window.location.search).get("next"))); }, [ready, user, busy]);
 
   const run = async (what, work) => {
     setBusy(what); setError(""); setSent("");

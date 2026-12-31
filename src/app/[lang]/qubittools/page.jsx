@@ -1,44 +1,36 @@
-import Link from "next/link";
-import { permanentRedirect } from "next/navigation";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import ToolSearch from "@/components_qubittools/ToolSearch";
 import { catLook as look } from "@/components_qubittools/look";
 import Workbench from "@/components/qubittools/Workbench";
-import CategoryView from "@/components_qubittools/CategoryView";
 import JsonLd from "@/components_qubittools/JsonLd";
-import { TOOL_CATEGORIES, THEMES, themeById, toolById } from "@/lib/qubit-tools";
+import { TOOL_CATEGORIES, THEMES } from "@/lib/qubit-tools";
 import { CAT_GROUPS } from "@/lib/qubit-tools-groups";
 import { ALL_TOOLS } from "@/lib/qubit-tools-all";
-import { siteSettings } from "@/lib/admin/site";
 import { homeJsonLd, qtUrl, shareMeta } from "@/lib/qubit-seo";
 import { homeMeta } from "@/lib/qubit-seo/titles.js";
 
+// Older links to a kind (?cat=pdf) or a tool set (?for=business) go on to its own page. The page is a ready-made file, so
+// this happens in the browser, before anything shows.
+const OLD_LINKS = `(function(){var m=/[?&](cat|for)=([a-z-]+)(?:&|$)/.exec(location.search);if(m)location.replace((m[1]==="cat"?"/":"/tools-for-")+m[2])})()`;
+
 const { title: TITLE, description: DESCRIPTION } = homeMeta(ALL_TOOLS.length);
 
-// Every language copy of the hub points to the English home as its main address. A tool set (?for=) is a view of
-// the hub, so it points there too.
+// Every language copy of the hub points to the English home as its main address.
 export async function generateMetadata() {
   return { title: { absolute: TITLE }, description: DESCRIPTION, alternates: { canonical: qtUrl() }, ...shareMeta(TITLE, DESCRIPTION, qtUrl()) };
 }
 
 
 // The QubitTools hub (qubittools.bookqubit.com). Home: the search, then every category in its group, then the
-// tool sets. ?for=business shows a tool set; each kind has its own page (/qubittools/pdf).
-export default async function QubitToolsPage({ searchParams }) {
-  const sp = await searchParams;
-  const cat = TOOL_CATEGORIES.find((c) => c.id === sp.cat) || null;
-  const theme = themeById(sp.for);
-  const themeIds = theme ? theme.tools.filter((id) => toolById(id)) : null;
-  const { off } = await siteSettings(), shown = ALL_TOOLS.filter((t) => !off.includes(t.id)), count = {};
-  for (const t of shown) count[t.cat] = (count[t.cat] || 0) + 1;
-
-  // Kinds of tools have their own address now (/qubittools/pdf); old ?cat= links move there for good.
-  if (cat) permanentRedirect(`/${cat.id}`);
-  if (theme) return <CategoryView theme={theme} />;
-
-  const all = shown.length.toLocaleString("en-US");
+// tool sets. Each kind has its own page (/pdf), and so has each tool set (/tools-for-business).
+export default async function QubitToolsPage() {
+  const count = {};
+  for (const t of ALL_TOOLS) count[t.cat] = (count[t.cat] || 0) + 1;
+  const all = ALL_TOOLS.length.toLocaleString("en-US");
   return (
     <div className="container-bq pb-20">
+      <script dangerouslySetInnerHTML={{ __html: OLD_LINKS }} />
       <JsonLd data={homeJsonLd()} />
       <section className="mx-auto max-w-2xl pb-12 pt-12 text-center sm:pb-16 sm:pt-20">
         <h1 className="qt-hero-title">QubitTools: online tools and calculators</h1>
@@ -74,7 +66,7 @@ export default async function QubitToolsPage({ searchParams }) {
         <ul className="mt-1.5 grid sm:grid-cols-2 lg:grid-cols-5">
           {THEMES.map((th) => (
             <li key={th.id}>
-              <Link href={`/?for=${th.id}`} prefetch={false} className="qt-row">
+              <Link href={`/tools-for-${th.id}`} prefetch={false} className="qt-row">
                 <span aria-hidden className="qt-cat-icon" style={{ "--tone": th.tone }}><Icon name={th.icon} size={18} /></span>{th.label}
               </Link>
             </li>

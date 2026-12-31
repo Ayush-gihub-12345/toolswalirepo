@@ -1,6 +1,5 @@
 import Script from "next/script";
 import { FontProvider } from "@/customization/fonts/font-context";
-import { headers } from "next/headers";
 import {
   Noto_Sans, Noto_Sans_Devanagari, Noto_Sans_Bengali, Noto_Sans_Tamil, Noto_Sans_Telugu,
   Noto_Sans_Gujarati, Noto_Sans_Kannada, Noto_Sans_Malayalam, Noto_Sans_Gurmukhi,
@@ -60,8 +59,7 @@ const fredoka = Fredoka({ display: "swap", preload: false, subsets: ["latin"], v
 const creep = Creepster({ display: "swap", preload: false, subsets: ["latin"], weight: "400", variable: "--font-creep" });
 const FONT_VARS = [xmas, yatra, amiri, fredoka, creep, roboto, fraunces, jost, noto, deva, beng, taml, telu, gujr, knda, mlym, guru, arab, urdu].map((f) => f.variable).join(" ");
 import { getLang, RTL } from "@/lib/lang";
-import { getTheme, getCustomThemeColors, SYSTEM_THEME_SCRIPT, THEMES } from "@/lib/theme";
-import { paletteToCssVars } from "@/lib/customTheme";
+import { START_THEME, SYSTEM_THEME_SCRIPT, THEMES } from "@/lib/theme-script";
 import { ToastProvider } from "@/components/Toast";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import ThemeColorSync from "@/components/ThemeColorSync";
@@ -89,38 +87,27 @@ export const metadata = {
 
 // The browser/app chrome (status bar, and the bottom bar of an installed app) takes the page's own background colour,
 // like YouTube does, instead of a fixed brand colour. "Match device" follows the OS light/dark setting.
-export async function generateViewport() {
-  const id = await getTheme();
-  const t = THEMES.find((x) => x.id === id);
-  return {
-    themeColor: id === "system"
-      ? [{ media: "(prefers-color-scheme: light)", color: "#f7f3ea" }, { media: "(prefers-color-scheme: dark)", color: "#121110" }]
-      : t ? t.bg : "#f7f3ea",
-    viewportFit: "cover", // lets env(safe-area-inset-*) work on notched phones
-  };
-}
+// A page is made once for everyone in the starting theme; ThemeColorSync follows the visitor's own.
+export const viewport = {
+  themeColor: THEMES.find((t) => t.id === START_THEME).bg,
+  viewportFit: "cover", // lets env(safe-area-inset-*) work on notched phones
+};
 
 export default async function RootLayout({ children }) {
   // The dev deployment must not feed the production Google Analytics property:
   // its traffic is test traffic and would pollute the real numbers.
   const devEnv = isDevEnv();
-  const [lang, theme] = await Promise.all([getLang(), getTheme(), headers()]); // headers(): render per request, as before
+  const lang = await getLang();
   // Each app shows its own mark in the browser tab: Prasang and Chapters on their own addresses, BookQubit everywhere else.
   // This deployment is QubitTools only, so its tab icon is always the QubitTools mark (see QT_ICONS for where from).
   const iconDir = QT_ICONS;
-  // Only reads the customTheme cookie when it could possibly matter — every
-  // other theme switch is a plain CSS-class-driven [data-theme="X"] block,
-  // no extra cookie read needed.
-  const customColors = theme === "custom" ? await getCustomThemeColors() : null;
-  const customStyle = customColors ? paletteToCssVars(customColors) : undefined;
 
   return (
     <html
       lang={lang}
       dir={RTL.includes(lang) ? "rtl" : "ltr"}
-      data-theme={theme === "system" ? "light" : theme}
+      data-theme={START_THEME}
       suppressHydrationWarning
-      style={customStyle}
       translate="no"
       className={`${FONT_VARS} notranslate`}
     >

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { QUBIT_TOOLS, TOOL_CATEGORIES } from "@/lib/qubit-tools";
 import { CALC_COUNTS, CALC_TOTAL } from "@/lib/qubit-tools-count";
 import "@/components/about/about.css";

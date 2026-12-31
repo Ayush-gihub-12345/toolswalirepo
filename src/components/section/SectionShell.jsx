@@ -1,34 +1,30 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import PlatformHeader, { appAddresses } from "@/components/section/PlatformHeader";
 import ToolsFooter from "@/components/section/ToolsFooter";
 import { BrandMark } from "@/components/Logo";
 import BackToTop from "@/customization/widgets/BackToTop";
 import { SurpriseProvider } from "@/components/surprise/SurpriseMe";
 import { getLang } from "@/lib/lang";
-import { cookies } from "next/headers";
 import Welcome from "@/components/section/Welcome";
 import SiteNotice from "@/components/section/SiteNotice";
 import SiteProvider from "@/components_qubittools/site-context";
-import { siteSettings, forBrowser, noteId } from "@/lib/admin/site";
 
 // An app section's own page frame: the shared platform header and its own footer, none of BookQubit's menus.
 export default async function SectionShell({ section, children }) {
   const lang = await getLang();
   const { home, mainHref } = await appAddresses(section, lang);
   const base = `/${lang}/${section.segment}`;
-  const site = await siteSettings();
-  const note = site.announcement, seen = (await cookies()).get("qt_note")?.value;
   return (
-    <SiteProvider value={forBrowser(site)}>
+    <SiteProvider>
       <SurpriseProvider locale={lang}>
         <a href="#main-content" className="skip-link">Skip to content</a>
-        {note.on && seen !== noteId(note) && <SiteNotice key={noteId(note)} note={note} id={noteId(note)} />}
+        <SiteNotice />
         {section.id === "qubittools" && <Welcome />}
         <PlatformHeader section={section} lang={lang} />
         <div className="flex flex-1">
           <main id="main-content" className="min-w-0 flex-1">{children}</main>
         </div>
-        {section.id === "qubittools" ? <ToolsFooter section={section} home={home} site={site} /> : (
+        {section.id === "qubittools" ? <ToolsFooter id={section.id} name={section.name} home={home} year={new Date().getFullYear()} /> : (
         <footer className="mt-auto border-t border-[var(--line)] bg-[var(--surface)] py-8">
           <div className="container-bq flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>

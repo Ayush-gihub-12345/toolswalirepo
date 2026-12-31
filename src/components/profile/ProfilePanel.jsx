@@ -3,7 +3,7 @@
 // The reader's own drawer, the same in every app: who they are, and what they saved and liked across BookQubit.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import { KINDS, readFavs, toggleFav, writeFavs } from "@/lib/favs";
 
