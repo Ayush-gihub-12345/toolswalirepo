@@ -112,10 +112,10 @@ describe("YouTube lookups", () => {
 describe("server helpers", () => {
   const req = (h) => ({ headers: new Headers(h) });
   it("accept both of the site's addresses and nobody else", () => {
-    expect(fromOwnSite(req({ origin: "https://www.qubittools.bookqubit.com", "sec-fetch-site": "same-origin", host: "worker.dev" }))).toBe(true);
+    expect(fromOwnSite(req({ origin: "https://qubittools.bookqubit.com", "sec-fetch-site": "same-origin", host: "worker.dev" }))).toBe(true);
     expect(fromOwnSite(req({ origin: "https://qubittools.bookqubit.com", host: "worker.dev" }))).toBe(true);
     expect(fromOwnSite(req({ origin: "https://evil.example", host: "worker.dev" }))).toBe(false);
-    expect(fromOwnSite(req({ origin: "https://www.qubittools.bookqubit.com", "sec-fetch-site": "cross-site", host: "worker.dev" }))).toBe(false);
+    expect(fromOwnSite(req({ origin: "https://qubittools.bookqubit.com", "sec-fetch-site": "cross-site", host: "worker.dev" }))).toBe(false);
   });
   it("forget cached answers after a while and stay small", () => {
     const c = makeCache(100, 2);

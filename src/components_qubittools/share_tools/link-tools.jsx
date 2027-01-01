@@ -194,7 +194,7 @@ function Talk({ chat }) {
   const pair = usePair({ onData: (t) => add(false, t) });
   useEffect(() => { if (pair.phase === "idle") setItems([]); }, [pair.phase]);
   const send = () => { const t = draft.trim(); if (t && pair.send(t)) { add(true, t); setDraft(""); } };
-  const example = chat ? "Hi! Can you see this message?" : "https://www.qubittools.bookqubit.com/";
+  const example = chat ? "Hi! Can you see this message?" : "https://qubittools.bookqubit.com/";
   const list = items.length > 0 && (
     <ul className="card grid max-h-[420px] gap-2 overflow-auto p-3" aria-label={chat ? "Messages" : "Shared text"} aria-live="polite">
       {items.map((m, i) => (

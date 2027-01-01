@@ -73,6 +73,10 @@ import { LIVE, PREFETCH_RULES } from "@/lib/app-address";
 import { ANALYTICS_TAG } from "@/lib/analytics-tag";
 import { QT_ICONS, QT_OG_IMAGE, QT_ORIGIN } from "@/lib/qubit-seo/origin.js";
 
+// www.qubittools.bookqubit.com forwards to qubittools.bookqubit.com with "?from=www" (BookQubit's Worker does it): the
+// mark keeps browsers that remember the old redirect to www from looping. This takes it off the address bar.
+const DROP_MARK = "try{var q=location.search,c=q.replace(/([?&])from=www(&|$)/,function(m,a,b){return b?a:''});if(c!==q)history.replaceState(history.state,'',location.pathname+c+location.hash)}catch(e){}";
+
 // This deployment serves QubitTools only, so the defaults every page starts from are QubitTools' own. Pages set
 // their own title, description, main address and sharing details (lib/qubit-seo).
 export const metadata = {
@@ -114,6 +118,7 @@ export default async function RootLayout({ children }) {
       <head>
         {LIVE && <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify(PREFETCH_RULES) }} />}
         <script dangerouslySetInnerHTML={{ __html: SYSTEM_THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: DROP_MARK }} />
         <link rel="icon" href={`${iconDir}/favicon.ico`} sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href={`${iconDir}/icon.svg`} />
         <link rel="icon" type="image/png" sizes="48x48" href={`${iconDir}/favicon-48.png`} />

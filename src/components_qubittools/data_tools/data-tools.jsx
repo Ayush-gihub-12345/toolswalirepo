@@ -353,7 +353,7 @@ export function HashGenerator() {
 // ─── Regex tester ───
 const REGEX_EXAMPLES = [
   { label: "Email addresses", pattern: "[\\w.+-]+@[\\w-]+\\.[\\w.-]+", text: "Write to hello@qubit.com or ayush.s@bookqubit.com today." },
-  { label: "Web links", pattern: "https?:\\/\\/[^\\s)]+", text: "See https://www.qubittools.bookqubit.com/pdf and http://example.com/a?b=1 for more." },
+  { label: "Web links", pattern: "https?:\\/\\/[^\\s)]+", text: "See https://qubittools.bookqubit.com/pdf and http://example.com/a?b=1 for more." },
   { label: "Dates (YYYY-MM-DD)", pattern: "(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})", text: "Shipped on 2026-12-17, due 2027-01-05." },
   { label: "Indian mobile numbers", pattern: "(?:\\+91[\\s-]?)?[6-9]\\d{9}", text: "Call +91 98765 43210 or 9123456780." },
   { label: "Hex colours", pattern: "#(?:[0-9a-fA-F]{3}){1,2}\\b", text: "Use #fff, #4b45d6 and #1e2230 for the theme." },
