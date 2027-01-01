@@ -3,7 +3,7 @@ import { ANALYTICS_TAG } from "@/lib/analytics-tag";
 import { readCookie } from "@/lib/consent";
 
 describe("counting visits", () => {
-  const run = (cookie, hostname = "www.qubittools.bookqubit.com") => {
+  const run = (cookie, hostname = "qubittools.bookqubit.com") => {
     const on = {}, head = [], window = {};
     new Function("location", "document", "window", "addEventListener", ANALYTICS_TAG)({ hostname }, { cookie, createElement: () => ({}), head: { appendChild: (x) => head.push(x) } }, window, (n, f) => { on[n] = f; });
     return { head, window, choose: (detail) => on["qt-consent"]?.({ detail }) };
